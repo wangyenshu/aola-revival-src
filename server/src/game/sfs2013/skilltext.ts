@@ -162,7 +162,13 @@ export type Cond =
   /** The other is a 亚比 of that name (对红莲羽朱雀必定造成4倍伤害). */
   | { foeNamed: string }
   /** The other's 属性等级 of stat is n or less (对防御等级小于等于-2的目标). */
-  | { foeStageMax: { stat: StatKey; n: number } };
+  | { foeStageMax: { stat: StatKey; n: number } }
+  /** The other's 属性等级 added up are over the user's (若对方属性等级之和大于我方). */
+  | { foeStageSumMore: true }
+  /** The damage dealt has this digit in it (伤害数字含7). */
+  | { hasDigit: number }
+  /** All of these hold (幻灵圣域中秒杀已被混乱的目标: the field and the status). */
+  | { all: Cond[] };
 
 export interface Timed {
   who: "self" | "foe" | "both";
@@ -245,7 +251,8 @@ export interface Timed {
     | "stealEachTurn" // 每回合吸取抵抗能力N%并概率吸取X1级: each round f of the other's resistance, and by chance its stages
     | "statusHeal" // 自己造成的不良状态造成伤害值的N%转化回复自己: the hurt the other's statuses do heals the holder by f
     | "nextUse" // 下次使用X时…: the holder's next use of the skill named `mark` gives `bad` instead of its own statuses
-    | "cleanse"; // 每回合(有N%概率)清除自己不良状态: at each round's end, by chance, the holder's status goes
+    | "cleanse" // 每回合(有N%概率)清除自己不良状态: at each round's end, by chance, the holder's status goes
+    | "noHeal"; // 对方体力无法提升: the holder's heals give nothing
   /** onhurt: the holder's own raised stages go (光明切割: 对方每次受到伤害都有40%概率清除提升的属性等级). */
   clearOwnUps?: boolean;
   /** onhurt: the attacker's raised stages go (皇家救星: 每次受到攻击10%概率清空对方提升的能力等级). */
@@ -256,6 +263,12 @@ export interface Timed {
   orHeal?: number;
   /** stagesEachTurn: only at the end of a round the holder was not hurt in (幻甲: 每回合未受伤害则…). */
   unhurt?: boolean;
+  /** Placed only by this chance (50%概率保护自身属性3回合). */
+  placeChance?: number;
+  /** stackEachTurn: the layers go no higher (同一目标最多叠加6层). */
+  max?: number;
+  /** screen: f more taken off at each round's end (每回合提升伤害抗性10%). */
+  grow?: number;
   /** nextUse: n 不良或异常状态 at random, by the chance. */
   bad?: { n: number; chance: number };
   n?: number;
@@ -532,11 +545,31 @@ export interface SkillEffects {
   /** 清空全场X等级: those stages back to 0 on both sides. */
   resetStats?: StatKey[];
   /** 获得N层X (印记, 之印, 古魂 …): layers of a mark on the user, the other, or both. */
-  stacks?: { who: "self" | "foe" | "both"; name: string; n: number }[];
+  stacks?: { who: "self" | "foe" | "both"; name: string; n: number; cond?: Cond; chance?: number }[];
   /** 使对方身上古魂印记翻倍: the layers of a mark doubled. */
   stacksDouble?: { who: "self" | "foe"; name: string };
   /** 消耗所有X，每层…: for each layer of a mark (used up), points of values and a heal. */
-  perLayer?: { name: string; stats?: StatKey[]; n?: number; healF?: number }[];
+  perLayer?: {
+    name: string;
+    /** The other's layers (消耗对方身上所有X); kept, not used up (每层古魂印记额外回复…). */
+    from?: "foe";
+    keep?: boolean;
+    stats?: StatKey[];
+    n?: number;
+    healF?: number;
+    /** 回复扣除的属性数X200点体力值: points a layer; 全技能1点PP a layer. */
+    healN?: number;
+    pp?: number;
+    /** Levels a layer: `pick` of stats each, or `spread` single levels among them (共N级); on the other when foe. */
+    ups?: { stats: StatKey[]; delta: number; pick?: number; spread?: number; distinct?: boolean; foe?: boolean };
+    /** 每消耗1层印记保护属性1回合: rounds of guard a layer. */
+    guard?: number;
+    /** Before the blow: more hits, power N% and 秒杀 N% a layer; a status at N layers or more. */
+    hits?: number;
+    powerPct?: number;
+    ohko?: number;
+    statusAt?: { n: number; name: StatusName };
+  }[];
   /** 击破X: the other's layers of the mark go (its holder's 当X被击破时… on the user's side). */
   breakMark?: string;
   /** 提升全数值N点 / 吸取对方N点双防数值: points of the battle values (not 等级), on the user or the other, or taken. */
@@ -545,9 +578,11 @@ export interface SkillEffects {
   /** 清空对方身上持续性效果: the other's lasting effects go. */
   clearFoeTimed?: boolean;
   /** 令对方诅咒 (RECONSTRUCTED: the later status as a lasting 1/8 of the most 体力 a round, 3 rounds). */
-  curse?: { chance: number };
+  curse?: { chance: number; healOther?: boolean; perMark?: { name: string; add: number } };
+  /** 自身每拥有1层X则提升5%的转化率: the drain more for each layer of the user's mark. */
+  drainPerMark?: { name: string; add: number };
   /** 消耗所有X，每层使技能威力提升N / 每个X提升技能威力N点: power per layer of the user's mark (used up). */
-  stackPower?: { name: string; per: number; consume: boolean };
+  stackPower?: { name: string; per: number; consume: boolean; from?: "foe" };
   /** 斩杀N点体力以下亚比: a foe left with n or less falls (grow more for each round it has been out). */
   execute?: { n: number; grow?: number };
   /** 倒置: the stages turned over (all, or only the raised / lowered ones), on each side. */
@@ -558,6 +593,8 @@ export interface SkillEffects {
   badStatuses?: { n: number; chance: number };
   /** PP taken from every skill of the other: a range (吸取对方全部PP值1~3点), the user's back when stolen. */
   ppRange?: { a: number; b: number; steal?: boolean; chance: number; cond?: Cond; healPer?: number };
+  /** The flat heal's chance while this holds (月华圣域中回复概率上升至15%). */
+  healChanceIf?: { cond: Cond; chance: number };
   /** A flat heal that comes only when this holds (若已受到伤害则回复300点体力值). */
   healFlatIf?: { n: number; cond: Cond };
   cure?: boolean;
@@ -567,7 +604,7 @@ export interface SkillEffects {
   clearFoeStatus?: { name: StatusName; cond?: Cond };
   sleepAfter?: number;
   // ---- stages beside stages[]
-  clearFoeUps?: { chance: number; stats?: StatKey[]; cond?: Cond };
+  clearFoeUps?: { chance: number; stats?: StatKey[]; cond?: Cond; sureIf?: Cond };
   restoreOwn?: { chance: number; cond?: Cond };
   resetFoe?: boolean;
   /** resetFoe only by this chance (40%概率重置对方能力等级). */
@@ -671,7 +708,7 @@ export interface SkillEffects {
   /** Heals this fraction of the HP lost (龙神庇护). */
   healLost?: number;
   /** By this chance, heals f of the HP lost (风银破: 30%概率回复已损失血量的80%). */
-  healLostIf?: { f: number; chance: number };
+  healLostIf?: { f: number; chance: number; cond?: Cond };
   /** The heals' chances (healChance, healLostIf) are sure while this holds (若对方已混乱则必定回复). */
   healSure?: Cond;
   /** 束缚 for as many turns as hits (黏黏黏). */
@@ -718,6 +755,8 @@ export interface SkillEffects {
   perHitPower?: number;
   /** The power by the speeds (powerBySpeed) up to this, reached at twice the other's 速度 (神威冲击: 威力最高为500). */
   powerMax?: number;
+  /** 本回合被对方击败则满状态复活并令对方害怕 (不朽之念): with endure, the status on the one who felled it. */
+  reviveStatus?: StatusName;
   /** 若速度等级比对方低则交换双方速度 (刃爆): the 速度等级 swapped when the user's is lower. */
   swapSpdIfSlower?: boolean;
 }
@@ -736,6 +775,8 @@ export interface StatusRoll {
   doubleIf?: Cond;
   /** Another chance when this holds (斗破轩辕: 50% on a crit). */
   condChance?: { cond: Cond; chance: number };
+  /** 每层X提高6%概率: so much more for each layer of the mark (the other's, or the user's). */
+  perMark?: { name: string; add: number; from?: "self" | "foe" };
 }
 
 // ---------------------------------------------------------------- reading
@@ -760,6 +801,7 @@ export function normalise(desc: string): string {
     .replace(/机率/g, "概率")
     .replace(/回避/g, "闪避")
     .replace(/对手/g, "对方")
+    .replace(/连续攻击敌人/g, "连续攻击对方")
     .replace(/催眠/g, "睡眠")
     .replace(/先发后至/g, "先发")
     .replace(/普攻攻击/g, "普通攻击")
@@ -892,6 +934,30 @@ export function normalise(desc: string): string {
     .replace(/^攻击(\d+~\d+次)/g, "攻击对方$1")
     .replace(/(?<=转化来回复)自身(?:体力值?)?/g, "自己")
     .replace(/(?<=[，；]|^)必定(?=清除对方提升的能力等级(?:$|[，。；]))/g, "")
+    // 一定概率额外提升 (圣刃断云殇), 剑心圣域中有一定概率 (苍焰流空斩), 幻灵圣域内 (幻灵碎炎击) ….
+    .replace(/一定概率额外(?=提升|削弱|降低)/g, "一定概率")
+    .replace(/(?<=圣域中)有(?=一定概率|\d+%)/g, "")
+    .replace(/(?<=圣域)内/g, "中")
+    .replace(new RegExp(`概率提(?=${STAT_RE})`, "g"), "概率提升自己")
+    .replace(/若暴击则清空对方属性(?=，|$)/g, "若暴击则清除对方提升的能力等级")
+    .replace(/对方属性等级(\d+)回合内不能提升/g, "令对方属性不能提升$1回合")
+    .replace(/每回合有(\d+)%(?=保护(?:自身|自己)?属性|自己属性能力等级不能被削弱)/g, "每回合有$1%概率")
+    .replace(/(?<=，)(\d+)%(?=免疫伤害)/g, "$1%概率")
+    .replace(/、有(?=\d+%概率)/g, "，")
+    .replace(/提升伤害威力(\d+%)/g, "提升自己技能威力$1")
+    .replace(/恢复(?:自身|自己)?被削弱的属性(?!能力|等级)/g, "恢复自己被削弱的属性能力等级")
+    .replace(/当(自身|自己)体力值低于最大(?:体力)?值的?(\d+%|\d+\/\d+)时，?(?:则)?/g, "若$1体力值低于$2则")
+    .replace(/(?<=若)(?:出手前)?(自身|自己)体力值低于最大值的?(?=\d+%|\d+\/\d+)/g, "$1体力值低于")
+    .replace(/(若[^，。；则]{1,10}则)(威力提升至\d+)且/g, "$1$2，$1")
+    .replace(/提升我方(?=全属性|攻击|防御|特攻|特防|速度|命中|闪避|暴击)/g, "提升自己")
+    .replace(/通过命运的(?:诅咒|捉弄|血脉)，/g, "")
+    // 令对方附带火凤之印 / 给对方加上业火标记 / 令对方获得誓月标记: one layer of it; 为自身额外添加1层X.
+    .replace(/(?:令对方(?:附带|获得|附加)|给对方加上)(?!陶醉)(?=[^\d，。；、\s]{1,6}?(?:之印|印记|标记)(?!数))/g, "令对方获得1层")
+    .replace(/为(?:自身|自己)(?:额外)?添加(?=\d+层)/g, "自身获得")
+    .replace(/用于回复自身属性，/g, "用于回复自身，")
+    .replace(/(?<=转化来回复自己)属性(?=，)/g, "")
+    .replace(/(?<=，)先手则/g, "若先手则")
+    .replace(/(\d+)回合内对方属性不能提升/g, "令对方属性不能提升$1回合")
 
     .replace(/(?:自己|自身)属性(?:等级)?不能被降低/g, "自己属性能力等级不能被削弱")
     .replace(/免疫负面状态|不会进入不良或异常状态/g, "不会陷入异常状态")
@@ -1019,7 +1085,9 @@ const COND_HEADS: [RegExp, (m: RegExpMatchArray) => Cond | Cond[]][] = [
   [/(?:若|如果)(?:对方比自己先出手|对方先出手|(?:自己)?后出手|后手)(?:时)?，?(?:则)?/g, () => ({ second: true })],
   [/(?:若|如果)先手(?:时)?，?(?:则)?/g, () => ({ first: true })],
   [/(?:若|如果)?(?:在)?([^，。、；\s＿]{2})圣域中，?(?:时)?(?:则)?/g, (m) => ({ field: m[1] })],
-  [/(?:若|如果)?(?:本回合)?(?:出手时|使用时|使用技能前|出手前|攻击前)?(?:未|没有)受到?(?:过)?(?:伤害|攻击)(?:时)?，?(?:则)?/g, () => ({ hurt: false })],
+  [/(?:若|如果)?(?:本回合)?(?:出手时|使用时|使用技能前|使用前|出手前|攻击前)?(?:未|没有)受到?(?:过)?(?:伤害|攻击)(?:时)?，?(?:则)?/g, () => ({ hurt: false })],
+  [/(?:若|如果)对方(?:的)?属性等级之和大于我方(?:时)?，?(?:则)?/g, () => ({ foeStageSumMore: true })],
+  [/(?:若|如果)对方(?:身上)?(?:有|拥有|带有)([^，。；、\s＿]{1,6}?(?:之印|印记|标记))(?:的话)?，?(?:则)?(?:附加效果)?/g, (m) => ({ foeMark: m[1] })],
   [/(?:若|如果)(?:本回合)?(?:出手前|使用时)?(?:已|已经)?受到(?:过)?(?:伤害|攻击)(?:时)?，?(?:则)?/g, () => ({ hurt: true })],
   [/(?:若|如果)(?:攻击|命中)?次数为(\d+)(?:~(\d+))?(?:次)?(?:时)?，?(?:则)?/g, (m) => ({ hitsIn: [num(m[1]), num(m[2] || m[1])] })],
   [/(?:若|如果)(?:攻击|命中)?次数少于(\d+)(?:次)?(?:时)?，?(?:则)?/g, (m) => ({ hitsIn: [1, num(m[1]) - 1] })],
@@ -1046,7 +1114,7 @@ function powerOf(s: string): { mult?: number; multMax?: number; set?: number } |
   if ((m = s.match(/^(?:则)?(?:技能)?(?:威力|伤害)(?:提升|增加|提高|上升)(\d+)%$/))) return { mult: 1 + num(m[1]) / 100 };
   if ((m = s.match(/^(?:则)?(?:技能)?(?:威力|伤害)(?:提升|增加|提高)(?:为|至)?(\d+(?:\.\d+)?)倍$/))) return { mult: Number(m[1]) };
   if ((m = s.match(/^(?:则)?(?:技能)?(?:威力|伤害)(?:提升|增加|提高)(?:为|至)(\d+)~(\d+)倍$/))) return { mult: num(m[1]), multMax: num(m[2]) };
-  if ((m = s.match(/^(?:则)?(?:技能)?威力(?:提升|变)为(\d+)$/))) return { set: num(m[1]) };
+  if ((m = s.match(/^(?:则)?(?:技能)?威力(?:提升|变)(?:为|至)(\d+)$/))) return { set: num(m[1]) };
   return undefined;
 }
 
@@ -1058,9 +1126,17 @@ function underCond(sub: SkillEffects, c: Cond, e: SkillEffects): boolean {
   const after = "crit" in c || "dmgOver" in c || "dmgUnder" in c || "killed" in c || "hitsIn" in c;
   const set = Object.entries(sub).filter(([, v]) => (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== false));
   // status and heal are what statuses and healAfter say (for the shown skill): not kept under c.
-  const can = new Set(["stages", "statuses", "timed", "boost", "drain", "healAfter", "ppFoe", "ohko", "fixed", "fixedRange", "restoreOwn", "clearFoeStatus", "forceSwitch", "stealStages", "clearFoeUps", "perHit", "status", "heal", "stealHp", "healFull", "healFlat", "statPts"]);
+  const can = new Set(["stages", "statuses", "timed", "boost", "drain", "healAfter", "ppFoe", "ohko", "fixed", "fixedRange", "restoreOwn", "clearFoeStatus", "forceSwitch", "stealStages", "clearFoeUps", "perHit", "status", "heal", "stealHp", "healFull", "healFlat", "statPts", "ppRange", "stacks"]);
   if (!set.length || set.some(([k]) => !can.has(k))) return false;
-  if (sub.stages.some((x) => x.cond) || sub.statuses.some((x) => x.cond) || sub.timed.some((x) => x.placeIf)) return false;
+  // A condition in the clause (战王圣域中，若本回合没有受到伤害则…): both hold; not one that is
+  // known only as the statuses land.
+  const inner = [...sub.stages.map((x) => x.cond), ...sub.statuses.map((x) => x.cond), ...sub.timed.map((x) => x.placeIf)];
+  if (inner.some((x) => x && ("landed" in x || "all" in x))) return false;
+  // Only a clause wholly under its own condition: not one that has a part without (神圣考验: …，若受到攻击则…).
+  if (inner.some(Boolean) && (!inner.every(Boolean) || set.some(([k]) => !["stages", "statuses", "timed", "perHit", "status"].includes(k)))) return false;
+  const and = (x: Cond | undefined): Cond => (x ? { all: [c, x] } : c);
+  if (sub.ppRange && (sub.ppRange.cond || e.ppRange)) return false;
+  if (sub.stacks?.some((x) => x.cond)) return false;
   if (sub.boost && (after || sub.boost.some((x) => x.cond))) return false;
   if (sub.drain !== undefined && (sub.drainCond || after)) return false;
   if ((sub.healAfter || sub.healFull) && (sub.healAfter?.cond || e.healAfter || (sub.healAfter && sub.healFull))) return false;
@@ -1080,9 +1156,11 @@ function underCond(sub: SkillEffects, c: Cond, e: SkillEffects): boolean {
     e.statPts = sub.statPts;
     e.statPtsIf = c;
   }
-  for (const x of sub.stages) e.stages.push({ ...x, cond: c });
-  for (const x of sub.statuses) e.statuses.push({ ...x, cond: c });
-  for (const x of sub.timed) e.timed.push({ ...x, placeIf: c });
+  for (const x of sub.stages) e.stages.push({ ...x, cond: and(x.cond) });
+  for (const x of sub.statuses) e.statuses.push({ ...x, cond: and(x.cond) });
+  for (const x of sub.timed) e.timed.push({ ...x, placeIf: and(x.placeIf) });
+  if (sub.ppRange) e.ppRange = { ...sub.ppRange, cond: c };
+  if (sub.stacks) e.stacks = [...(e.stacks ?? []), ...sub.stacks.map((x) => ({ ...x, cond: c }))];
   for (const x of sub.boost ?? []) (e.boost ??= []).push({ ...x, cond: c });
   if (sub.drain !== undefined) (e.powerIf ??= []).push({ cond: c, drain: sub.drain });
   if (sub.healAfter) e.healAfter = { ...sub.healAfter, cond: c };
@@ -1487,7 +1565,7 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
   r.take(new RegExp(`(?<!结束时|回合末)(每次命中|每次攻击|每次|每回合)?(?:有)?(?:(\\d+)%概率)?(随机)?(提升|降低|削弱)(自己|自身|对方)?的?(${STAT_RE}(?:(?:、|和)${STAT_RE})*或${STAT_RE})(?:中|等级中|等级)?(?:任意)?(?:(\\d+)(?:种|项))?(?:属性)?(?:能力)?(?:等级)?(?:各)?(\\d+)级`), (m) => {
     // Random by its words (随机, each hit or round), or one of three or more; not under a condition (若先手则…).
     if (!m[3] && !m[1] && !(m[2] && m[6].includes("、"))) return false;
-    if (/则$/.test(r.rest.slice(0, m.index))) return false;
+    if (/(?:则|圣域中，?)$/.test(r.rest.slice(0, m.index))) return false;
     const stats = [...new Set(m[6].split(/、|和|或/).flatMap((w) => STAT_WORDS[w] ?? []))];
     const n = m[7] ? num(m[7]) : 1;
     const self = m[5] ? m[5] !== "对方" : m[4] === "提升";
@@ -1670,10 +1748,263 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
   // 一定概率打出2倍伤害 (天命审判): the era's 30%.
   r.take(/一定概率打出(\d+(?:\.\d+)?)倍(?:的)?伤害/, (m) => void (e.boost ??= []).push({ chance: 30, mult: Number(m[1]) }));
   // 回合末和下回合末额外触发1次 (混沌之躯): its own raise again at those two ends, read at the end.
-  let againEnds = 0;
-  r.take(/[，；]?回合末和下回合末(?:额外)?(?:再)?触发(?:1|一)次/, () => void (againEnds = 2));
+  let againEnds: { turns: number; chance: number } | undefined;
+  r.take(/[，；]?回合末和下回合末(?:额外)?(?:再)?触发(?:1|一)次/, () => void (againEnds = { turns: 2, chance: 100 }));
   // 若出手时未受到伤害则概率均翻倍 (女神裁决).
   r.take(/[，；]?若(?:本回合)?出手时未受到(?:伤害|攻击)，?则概率均?翻倍/, () => void (e.chanceDoubleIf = { hurt: false }));
+
+  // ---- batch D
+  // Words that a condition's head before them puts under it (则 …, X圣域中 …, 若…，…): the clause reader's.
+  const headed = (m: RegExpMatchArray) => /(?:则|圣域中，?|若[^，。；]*，)$/.test(r.rest.slice(0, m.index));
+  // …or later in that clause (出手时未受伤害则保护属性并锁定对方属性4回合).
+  const inClause = (m: RegExpMatchArray) => headed(m) || /(?<!命中)则[^，。；＿]*$/.test(r.rest.slice(0, m.index));
+  // X圣域中秒杀已被混乱的目标 (幻灵绝杀): sure, on such a foe in the field.
+  r.take(new RegExp(`[，；]?([^，。、；\\s＿]{2})圣域中秒杀已被?(${ST})的?目标`), (m) => void (e.ohkoIf = { chance: 100, cond: { all: [{ field: m[1] }, { foeStatus: statusOf(m[2]) }] } }));
+  // X圣域中命中已被烧伤目标回复自己200点体力值 / 清空对方PP (炽天九重焰, 焚心烈焰).
+  r.take(new RegExp(`[，；]?([^，。、；\\s＿]{2})圣域中命中已被?(${ST})的?目标，?(?:则)?(?:回复(?:自己|自身)(\\d+)点体力值?|(清空对方(?:所有)?PP(?:值)?))`), (m) => {
+    const cond: Cond = { all: [{ field: m[1] }, { foeStatus: statusOf(m[2]) }] };
+    if (m[3]) e.healFlatIf = { n: num(m[3]), cond };
+    else e.ppFoe = { n: "all", chance: 100, cond };
+  });
+  // X圣域中(，若)击败对方(，则)提升自己攻击数值15% (皇冠之墓, 剑刃归宗): for the battle.
+  r.take(new RegExp(`[。，；]?([^，。、；\\s＿]{2})圣域中，?(?:若)?击败对方，?(?:则)?提升(?:自己|自身)(${STAT_LIST})数值(\\d+)%`), (m) =>
+    void e.timed.push({ who: "self", kind: "statmult", turns: 99, stats: statsOf(m[2]), mult: 1 + num(m[3]) / 100, placeIf: { all: [{ field: m[1] }, { killed: true }] } }));
+  // 天武圣域中，每次受到攻击有40%清除对方所提升的属性等级，持续2回合 (神盾阻灭): the attacker's.
+  r.take(/[，；]?([^，。、；\s＿]{2})圣域中，?每次受到攻击有?(\d+)%(?:概率)?清除对方所?提升的(?:属性)?(?:能力)?等级，持续(\d+)回合/, (m) =>
+    void e.timed.push({ who: "self", kind: "onhurt", turns: num(m[3]), chance: num(m[2]), clearFoe: true, placeIf: { field: m[1] } }));
+  // 幻灵圣域中提升特攻概率上升为100% (神圣凝视), 月华圣域中害怕概率上升至60%，回复概率上升至15% (合金巨炮):
+  // the chances in the field (put on what they name at the end).
+  let raiseInField: { field: string; stats: StatKey[]; chance: number } | undefined;
+  let statusInField: { field: string; name: StatusName; chance: number } | undefined;
+  r.take(new RegExp(`[，；]?([^，。、；\\s＿]{2})圣域中提升(${STAT_LIST})(?:的)?概率上升(?:为|至)(\\d+)%`), (m) => void (raiseInField = { field: m[1], stats: statsOf(m[2]), chance: num(m[3]) }));
+  r.take(new RegExp(`[。，；\\s]*([^，。、；\\s＿]{2})圣域中(${ST})概率上升至(\\d+)%(?:，回复概率上升至(\\d+)%)?`), (m) => {
+    statusInField = { field: m[1], name: statusOf(m[2]), chance: num(m[3]) };
+    if (m[4]) e.healChanceIf = { cond: { field: m[1] }, chance: num(m[4]) };
+  });
+  // 幻灵圣域中属性下降效果为2级 (幻灵碎炎击): the lowering doubled there.
+  r.take(/[，；\s]*([^，。、；\s＿]{2})圣域中属性下降效果为\d+级/, (m) => void (lowerDoubleField = m[1]));
+  // 使用后4回合内伤害技能威力上升40 (幻灵捷雷破): points; 使用后4回合自身技能属性改变效果翻倍 (in 幻灵圣域).
+  r.take(/使用后(\d+)回合内伤害技能威力上升(\d+)(?![\d%])/, (m) => void e.timed.push({ who: "self", kind: "power", turns: num(m[1]), add: num(m[2]) }));
+  r.take(/使用后(\d+)回合(?:内)?(?:自身|自己)技能(?:的)?属性(?:改变|提升)效果翻倍/, (m) => (headed(m) ? false : void e.timed.push({ who: "self", kind: "upsTwice", turns: num(m[1]) })));
+  // 每回合有50%概率自己属性能力等级不能被削弱 (圣炎觉醒, 幻尊结界): each round by chance (before the guard reader).
+  r.take(/每回合有?(\d+)%概率自己属性能力等级不能被削弱/, (m) =>
+    void e.timed.push({ who: "self", kind: "stateEachTurn", turns: turnsOf(r.d, 3), chance: num(m[1]), then: { stages: [], statuses: [], timed: [{ who: "self", kind: "guard", turns: 2 }] } }));
+  // (每回合)20%概率免疫伤害，持续3回合 (幻尊结界).
+  r.take(/[，；]?(\d+)%概率免疫伤害，持续(\d+)回合/, (m) => void e.timed.push({ who: "self", kind: "dodge", turns: num(m[2]), phys: num(m[1]), spec: num(m[1]) }));
+  // 每回合自己属性能力等级不能被削弱并60%概率不会陷入异常状态 (交织雷火).
+  r.take(/每回合自己属性能力等级不能被削弱并(\d+)%概率不会陷入异常状态/, (m) => {
+    const turns = turnsOf(r.d, 3);
+    e.timed.push({ who: "self", kind: "guard", turns }, { who: "self", kind: "stateEachTurn", turns, chance: num(m[1]), then: { stages: [], statuses: [], timed: [{ who: "self", kind: "nostatus", turns: 2 }] } });
+  });
+  // 50%概率自己属性能力等级不能被削弱3回合并令对方烧伤 (神谕烈阳): each by that chance.
+  r.take(new RegExp(`(\\d+)%概率自己属性能力等级不能被削弱(\\d+)回合并令对方(${ST})`), (m) => {
+    e.timed.push({ who: "self", kind: "guard", turns: num(m[2]), placeChance: num(m[1]) });
+    e.statuses.push({ name: statusOf(m[3]), chance: num(m[1]) });
+  });
+  // 每回合持续倒置自己负面属性并回复200点体力，持续4回合 (★不朽).
+  r.take(/每回合(?:持续)?倒置(?:自己|自身)(?:的)?负面属性并回复(\d+)点体力值?，持续(\d+)回合/, (m) => {
+    const turns = num(m[2]);
+    e.timed.push({ who: "self", kind: "stateEachTurn", turns, chance: 100, then: { stages: [], statuses: [], timed: [], invert: { self: "down" } } }, { who: "self", kind: "regen", turns, n: num(m[1]) });
+  });
+  // 每回合末50%概率再清空1次，持续3回合 (★净世): the other's raised levels again.
+  r.take(/每回合末(\d+)%概率再清空(?:1|一)次，持续(\d+)回合/, (m) =>
+    void e.timed.push({ who: "self", kind: "stateEachTurn", turns: num(m[2]), chance: num(m[1]), then: { stages: [], statuses: [], timed: [], clearFoeUps: { chance: 100 } } }));
+  // 3回合内，免疫250点以下的伤害；若受到伤害，则提升防御或特防1级 (铠甲之力).
+  r.take(new RegExp(`(\\d+)回合内，?免疫(\\d+)点以下的?伤害；若受到伤害，?则提升(${STAT_RE})或(${STAT_RE})(\\d+)级`), (m) => {
+    const turns = num(m[1]);
+    e.timed.push({ who: "self", kind: "under", turns, n: num(m[2]) }, { who: "self", kind: "onhurt", turns, chance: 100, stats: [...STAT_WORDS[m[3]], ...STAT_WORDS[m[4]]], pick: 1, delta: num(m[5]), selfStage: true });
+  });
+  // 期间增加的体力会被扣除 (★禅定咒): while the other is stopped.
+  r.take(/[，；]?期间增加的体力会被扣除/, () => {
+    const t = r.d.match(/停止行动(\d+)(?:~(\d+))?回合/);
+    e.timed.push({ who: "foe", kind: "healHurt", turns: t ? num(t[2] ?? t[1]) : 3 });
+  });
+  // 回合末一定概率重复触发效果 (★旭日初升): its raise again at this round's end, the era's 30%.
+  r.take(/[，；]?回合末一定概率重复触发效果/, () => void (againEnds = { turns: 1, chance: 30 }));
+  // 使用后3回合每回合攻击必定命中并提升特攻和速度1级 (★王之凝视).
+  r.take(new RegExp(`使用后(\\d+)回合(?:内)?每回合攻击必定命中并提升(?:自己|自身)?(${STAT_LIST})(?:等级)?各?(\\d+)级`), (m) => {
+    const turns = num(m[1]);
+    e.timed.push({ who: "self", kind: "sure", turns }, { who: "self", kind: "stagesEachTurn", turns, chance: 100, stats: statsOf(m[2]), delta: num(m[3]) });
+  });
+  // 重置双方所有的能力等级 (无尽黑洞).
+  r.take(/重置双方所有的?能力等级(?:，(\d+)%概率令对方当回合攻击难以命中)?/, (m) => {
+    e.resetFoe = true;
+    e.resetSelf = true;
+    // As 无尽黑洞 of the era's words (重置双方提升的能力等级，…): a dodge this round by the chance.
+    if (m[1]) e.timed.push({ who: "self", kind: "dodge", turns: 1, phys: num(m[1]), spec: num(m[1]) });
+  });
+  // 不会陷入异常状态并降低对方伤害150点，持续4回合 (龙魂震慑): so much off the blows of each round.
+  r.take(/(?:并)?降低对方(?:的)?伤害(\d+)点/, (m) => void e.timed.push({ who: "self", kind: "absorb", turns: turnsOf(r.d, 3), n: num(m[1]) }));
+  // 本回合化解所有攻击，回合末提升攻击、速度和暴击2级 (星界护佑).
+  r.take(new RegExp(`本回合化解所有攻击，?回合末提升(?:自己|自身)?(${STAT_LIST})(?:等级)?各?(\\d+)级`), (m) => {
+    e.protect = true;
+    e.stages.push({ self: true, stats: statsOf(m[1]), delta: num(m[2]), chance: 100, atEnd: true });
+  });
+  // 每次命中提升自身攻击外任意1~2项属性1级 (童心裁决).
+  r.take(new RegExp(`每次命中提升(?:自身|自己)(${STAT_RE})外任意(\\d+)~(\\d+)项属性(\\d+)级`), (m) => {
+    const not = new Set(statsOf(m[1]));
+    e.stages.push({ self: true, stats: ALL_STATS.filter((k) => !not.has(k)), delta: num(m[4]), chance: 100, pick: [num(m[2]), num(m[3])] });
+    e.perHit = true;
+  });
+  // 锁定对方属性2回合 (龙焰火花).
+  r.take(/锁定对方(?:的)?(?:属性|能力)(?:能力)?(?:等级)?(\d+)回合/, (m) => (inClause(m) ? false : void e.timed.push({ who: "foe", kind: "lockStages", turns: num(m[1]) })));
+  // 连续攻击对方5回合，每回合削弱对方防御1级 (机械转换): five turns of the same blow, not growing.
+  r.take(new RegExp(`连续攻击对方(\\d+)回合，每回合(?:削弱|降低)对方(${STAT_LIST})(?:等级)?(\\d+)级`), (m) => {
+    e.rollout = { turns: num(m[1]), add: 0 };
+    e.stages.push({ self: false, stats: statsOf(m[2]), delta: -num(m[3]), chance: 100 });
+  });
+  // (天眼圣域中)使用后3回合造成伤害值的30%转化回复自己 (三清神诀): a lasting drain.
+  r.take(/使用后(\d+)回合(?:内)?(?:造成|将)?伤害值?的(\d+%)转化来?回复自己/, (m) => (headed(m) ? false : void e.timed.push({ who: "self", kind: "drain", turns: num(m[1]), f: frac(m[2]) })));
+  // 2回合对方体力无法提升 (噬灵破).
+  r.take(/[，；]?(\d+)回合(?:内)?对方体力(?:值)?无法(?:提升|回复)/, (m) => void e.timed.push({ who: "foe", kind: "noHeal", turns: num(m[1]) }));
+  // 对方受到烧伤伤害的2倍用于回复自身体力值 (圣阳耀天), 烧伤的伤害用于回复自身 (灼烧生灵).
+  r.take(new RegExp(`[，；]?(?:对方受到)?(${ST})的?伤害(?:的(\\d+)倍)?用于回复(?:自身|自己)(?:体力值?)?`), (m) => void e.timed.push({ who: "self", kind: "statusHeal", turns: 99, f: m[2] ? num(m[2]) : 1 }));
+  // 每回合回复自身已损失体力值的1/3 (万物甦醒).
+  r.take(/每回合回复(?:自身|自己)已损失体力值的?(\d+\/\d+|\d+%)/, (m) => void e.timed.push({ who: "self", kind: "regen", turns: turnsOf(r.d, 99), lost: true, f: frac(m[1]) }));
+  // 若对方已被束缚则必定命中 (灵魂置换).
+  r.take(new RegExp(`[，；]?若对方已被?(${ST})，?则必定命中`), (m) => void (e.sureIf = { foeStatus: statusOf(m[1]) }));
+  // 吸取对方全PP7点 (星灵审判, under 若使用时未受伤害).
+  r.take(/吸取对方全(?:技能)?PP(?:值)?(\d+)点/, (m) => (headed(m) ? false : void (e.ppRange = { a: num(m[1]), b: num(m[1]), steal: true, chance: 100 })));
+  // 70%概率无视对方特防等级 (超能火箭炮).
+  r.take(/(\d+)%概率无视对方(?:的)?(?:特防|防御)(?:等级)/, (m) => void (e.ignoreUps = num(m[1])));
+  // 使用后伤害的1/3返还给对方，受到伤害超过500则令对方害怕或混乱，持续5回合 (乱世枭雄).
+  r.take(new RegExp(`使用后(?:受到的?)?伤害的?(\\d+\\/\\d+|\\d+%)返还给对方，?受到伤害超过(\\d+)，?则令对方(${ST})或(${ST})，持续(\\d+)回合`), (m) => {
+    const turns = num(m[5]);
+    const pick = [statusOf(m[3]), statusOf(m[4])];
+    e.timed.push({ who: "self", kind: "reflect", turns, phys: frac(m[1]), spec: frac(m[1]) }, { who: "self", kind: "onhurt", turns, chance: 100, minLost: num(m[2]), status: pick[0], statusPick: pick });
+  });
+  // 使用后5回合内受到攻击返还1/4伤害给对方，自身承受3/4 (正负电能盾).
+  r.take(/使用后(\d+)回合内受到攻击返还(\d+\/\d+|\d+%)伤害给对方，?(?:自身|自己)承受(\d+\/\d+|\d+%)/, (m) => {
+    const turns = num(m[1]);
+    e.timed.push({ who: "self", kind: "reflect", turns, phys: frac(m[2]), spec: frac(m[2]) }, { who: "self", kind: "screen", turns, phys: frac(m[3]), spec: frac(m[3]) });
+  });
+  // 扣除自身最大体力值25% / 扣除自身1/4的最大体力值 (逆转命运, 命运诅咒); 并概率复制被清除的属性.
+  r.take(/(?<=^|[，；])扣除(?:自身|自己)(?:最大体力值(\d+%)|(\d+\/\d+|\d+%)的最大体力值)/, (m) => void (e.selfCost = { f: frac(m[1] ?? m[2]) }));
+  r.take(/(?:并)?(?:一定)?概率复制被清除的?属性/, () => void (e.copyFoeUps = { chance: 30 }));
+  // 当对方防御等级小于等于-3则保护自身属性2回合 (冷月春秋).
+  r.take(new RegExp(`[，；]?当对方(${STAT_RE})等级小于等于(-?\\d+)(?:时)?，?则自己属性能力等级不能被削弱(\\d+)回合`), (m) => {
+    const stat = statsOf(m[1])[0];
+    if (!stat) return false;
+    e.timed.push({ who: "self", kind: "guard", turns: num(m[3]), placeIf: { foeStageMax: { stat, n: num(m[2]) } } });
+  });
+  // 伤害数字含7则回复满状态 (七星流云).
+  r.take(/伤害数字含(\d)，?则回复满状态/, (m) => void (e.healAfter = { f: 1, chance: 100, cond: { hasDigit: num(m[1]) } }));
+  // 本回合被对方击败则满状态复活并令对方害怕 (不朽之念).
+  r.take(new RegExp(`(?:若)?本回合被对方(?:击败|打败)，?则满状态复活并令对方(${ST})`), (m) => {
+    e.endure = "revive";
+    e.reviveStatus = statusOf(m[1]);
+  });
+  // 使用后3回合内不会被击败 (灭杀意志): at least 1 体力 left for those rounds.
+  r.take(/使用后(\d+)回合(?:内)?不会被击败/, (m) => void e.timed.push({ who: "self", kind: "hold", turns: num(m[1]) }));
+  // 5回合内保护我方全场亚比属性等级并提升伤害抗性35% (神峰壁垒).
+  r.take(/(\d+)回合内保护我方全场(?:亚比)?(?:的)?属性(?:等级)?并提升伤害(?:抵抗能力|抗性)(\d+)%/, (m) => {
+    const turns = num(m[1]), f = 1 - num(m[2]) / 100;
+    e.timed.push({ who: "self", kind: "guard", turns }, { who: "self", kind: "screen", turns, phys: f, spec: f });
+  });
+
+  // ---- batch E: marks with layers of the later skills' families (古魂, 青龙, 玄武, 苍穹, 朱雀, 火凤 …).
+  const MK = "([^，。；、\\s＿：:层个]{0,6}?(?:之印|古魂印记|印记|标记|古魂|之灵|印|仁王盾))";
+  const MKN = MK.replace("(", "(?:");
+  const ofFoe = (w: string | undefined) => /目标|对方/.test(w ?? "");
+  // 消耗目标所有古魂印记，每层印记提升自己攻击数值200点 (星辰碎, 苍穹破).
+  r.take(new RegExp(`消耗(目标|对方(?:身上)?|自身|自己)?的?所有的?${MK}，?每层(?:印记|${MKN})?提升(?:自己|自身)(${STAT_LIST})数值(\\d+)点?`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[2], ...(ofFoe(m[1]) ? { from: "foe" as const } : {}), stats: statsOf(m[3]), n: num(m[4]) }));
+  // 消耗自身所有青龙之印，每层提升自身命中、闪避和攻击外任意3项属性各1级 (偃月暴雷).
+  r.take(new RegExp(`消耗(?:自身|自己)所有${MK}，?每层(?:${MKN})?提升(?:自身|自己)(${STAT_LIST})外任意(\\d+)项属性各?(\\d+)级`), (m) => {
+    const not = new Set(statsOf(m[2]));
+    (e.perLayer ??= []).push({ name: m[1], ups: { stats: ALL_STATS.filter((k) => !not.has(k)), delta: num(m[4]), pick: num(m[3]) } });
+  });
+  // 消耗自身所有玄武之印，每层玄武之印提升自身攻击、双防和暴击中任意属性共3级 (坚如磐石).
+  r.take(new RegExp(`消耗(?:自身|自己)所有${MK}，?每层(?:${MKN})?提升(?:自身|自己)(${STAT_LIST})中任意属性共(\\d+)级`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[1], ups: { stats: statsOf(m[2]), delta: 1, spread: num(m[3]) } }));
+  // 消耗对方身上所有苍穹印，每层印记削弱对方任意属性2级 (破穹之光).
+  r.take(new RegExp(`消耗对方(?:身上)?的?所有${MK}，?每层(?:印记|${MKN})?(?:削弱|降低)对方任意属性(\\d+)级`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[1], from: "foe", ups: { stats: [...ALL_STATS], delta: -num(m[2]), pick: 1, foe: true } }));
+  // 消耗对方身上每层青龙之印提升该技能威力100%，每层印记削弱对方防御外任意属性共2级；若消耗3层或以上则令对方麻痹 (雷龙缚印).
+  r.take(new RegExp(`消耗对方(?:身上)?每层${MK}提升该技能威力(\\d+)%，?每层(?:印记)?(?:削弱|降低)对方(${STAT_RE})外任意属性共(\\d+)级(?:；若消耗(\\d+)层或以上，?则令对方(${ST}))?`), (m) => {
+    const not = new Set(statsOf(m[3]));
+    (e.perLayer ??= []).push({ name: m[1], from: "foe", powerPct: num(m[2]), ups: { stats: ALL_STATS.filter((k) => !not.has(k)), delta: -1, spread: num(m[4]), foe: true }, ...(m[5] ? { statusAt: { n: num(m[5]), name: statusOf(m[6]) } } : {}) });
+  });
+  // 消耗所有武者标记，每个武者标记提升技能威力10% (双龙武极).
+  r.take(new RegExp(`消耗(?:自身|自己)?所有${MK}，?每(?:个|层)(?:${MKN})?提升技能威力(\\d+)%`), (m) => void (e.perLayer ??= []).push({ name: m[1], powerPct: num(m[2]) }));
+  // 消耗对方所有的浮云印记，每层浮云印记提升技能威力30点 (云鹤天寻).
+  r.take(new RegExp(`消耗对方(?:身上)?的?所有的?${MK}，?每层(?:${MKN})?提升技能威力(\\d+)点?`), (m) => void (e.stackPower = { name: m[1], per: num(m[2]), consume: true, from: "foe" }));
+  // (并)消耗所有魔龙之印，每层印记额外多攻击1次 (魔·碎神, 真·武阳升龙).
+  r.take(new RegExp(`(?:并)?消耗(?:自身|自己)?所有${MK}，?每(?:消耗1)?层(?:印记|${MKN})?(?:则)?(?:额外)?多攻击(\\d+)次`), (m) => void (e.perLayer ??= []).push({ name: m[1], hits: num(m[2]) }));
+  // 消耗自身所有朱雀之印，命中则概率秒杀对方，消耗朱雀之印越多概率越高 (燃烧殆尽): RECONSTRUCTED 10% a layer.
+  r.take(new RegExp(`消耗(?:自身|自己)所有${MK}，?(?:命中则)?(?:一定)?概率秒杀对方，?消耗${MKN}越多概率越高`), (m) => void (e.perLayer ??= []).push({ name: m[1], ohko: 10 }));
+  // 并消耗自身所有仁王盾，每层仁王盾回复自身10%最大体力值和全技能1点PP (龙之辉).
+  r.take(new RegExp(`(?:并)?消耗(?:自身|自己)所有${MK}，?每层(?:${MKN})?回复(?:自身|自己)(\\d+)%(?:的)?最大体力值和全技能(\\d+)点PP`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[1], healF: num(m[2]) / 100, pp: num(m[3]) }));
+  // 并消耗自身所有幽兰印记，每消耗1层印记保护属性1回合 (十年梦回).
+  r.take(new RegExp(`(?:并)?消耗(?:自身|自己)所有${MK}，?每消耗1层(?:印记|${MKN})?(?:保护(?:自身)?属性|自己属性能力等级不能被削弱)(\\d+)回合`), (m) => void (e.perLayer ??= []).push({ name: m[1], guard: num(m[2]) }));
+  // 消耗自身所有冥想之印削弱与印数量相等的对方双攻和速度任意属性等级 (神圣裁决).
+  r.take(new RegExp(`消耗(?:自身|自己)所有${MK}，?(?:削弱|降低)与印数量相等的对方(${STAT_LIST})任意属性等级`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[1], ups: { stats: statsOf(m[2]), delta: -1, spread: 1, foe: true } }));
+  // 命中则消耗自身所有白皇之印，随机扣除对方消耗白皇之印数的任意属性，回复扣除的属性数X200点体力值 (天命轮回).
+  r.take(new RegExp(`(?:命中则)?消耗(?:自身|自己)所有${MK}，?随机扣除对方消耗${MKN}数的任意属性，?回复扣除的属性数[X×*](\\d+)点体力值?`), (m) =>
+    void (e.perLayer ??= []).push({ name: m[1], ups: { stats: [...ALL_STATS], delta: -1, pick: 1, distinct: true, foe: true }, healN: num(m[2]) }));
+  // 每层古魂印记额外回复自身最大体力值10% (武神沧月): the other's layers, kept.
+  r.take(new RegExp(`[，；]?每层${MK}(?:额外)?回复(?:自身|自己)最大体力值的?(\\d+%)`), (m) => void (e.perLayer ??= []).push({ name: m[1], from: "foe", keep: true, healF: frac(m[2]) }));
+  // 每层古魂印记提高6%概率 (苍炎): the status's chance, read at the end.
+  let statusPerMark: { name: string; add: number } | undefined;
+  r.take(new RegExp(`[，；]?每层${MK}提高(\\d+)%概率`), (m) => void (statusPerMark = { name: m[1], add: num(m[2]) }));
+  // 自身每拥有1层幽兰印记则提升5%的转化率 (暗夜梅兰).
+  r.take(new RegExp(`[，；]?(?:自身|自己)每拥有1层${MK}，?则?提升(\\d+)%的?转化率`), (m) => void (e.drainPerMark = { name: m[1], add: num(m[2]) / 100 }));
+  // 概率令对方诅咒并将诅咒造成的伤害值用于回复自己，自身魔龙之印越多概率越高 (魔·诅咒): 30%, 10% more a layer.
+  r.take(new RegExp(`(?:一定)?概率令对方诅咒并将诅咒造成的伤害值用于回复自己，?(?:自身|自己)${MK}越多概率越高`), (m) => void (e.curse = { chance: 30, healOther: true, perMark: { name: m[1], add: 10 } }));
+  // 自身不死则每回合令对方附带1-2层古魂印记，同一目标最多叠加6层 (超上古之心).
+  r.take(new RegExp(`(?:自身不死，?则)?每回合令对方(?:附带|获得|附加)(\\d+)(?:~(\\d+))?层${MK}(?:，同一目标最多叠加(\\d+)层)?`), (m) =>
+    void e.timed.push({ who: "foe", kind: "stackEachTurn", turns: 99, mark: m[3], a: num(m[1]), b: m[2] ? num(m[2]) : num(m[1]), ...(m[4] ? { max: num(m[4]) } : {}) }));
+  // 使对方全场亚比不能回复体力值和提升自身属性等级，每回合附加1-2层苍穹印，持续3回合 (天锁连诀).
+  r.take(new RegExp(`使对方(?:全场)?(?:亚比)?不能回复体力值和提升自身属性等级，?每回合附加(\\d+)~(\\d+)层${MK}，持续(\\d+)回合`), (m) => {
+    const turns = num(m[4]);
+    e.timed.push({ who: "foe", kind: "noHeal", turns }, { who: "foe", kind: "noRise", turns }, { who: "foe", kind: "stackEachTurn", turns, mark: m[3], a: num(m[1]), b: num(m[2]) });
+  });
+  // 击败带印亚比时回复自身所有体力值 (万凤齐鸣): the mark this skill gives.
+  r.take(new RegExp(`[，；]?击败带(?:印|${MKN})的?亚比时，?回复(?:自身|自己)所有体力值`), () => {
+    const mk = r.d.match(new RegExp(`令对方获得1层${MK}`));
+    if (!mk) return false;
+    e.onKill = { heal: 1, ifMark: mk[1] };
+  });
+  // 若对方身上有魂斗之印则回复自身70%已损失体力值 (圣卡沧澜, 光佐星芒).
+  r.take(new RegExp(`若对方(?:身上)?(?:有|拥有|带有)${MK}，?则回复(?:自身|自己)(\\d+)%(?:的)?已损失体力值`), (m) => void (e.healLostIf = { f: num(m[2]) / 100, chance: 100, cond: { foeMark: m[1] } }));
+  // 30%概率清空对方提升的属性能力等级，若对方带有业火标记则必定清空 (吞日).
+  r.take(new RegExp(`(\\d+)%概率(?:清空|清除)对方提升的(?:属性)?(?:能力)?等级，若对方(?:身上)?(?:带有|有)${MK}，?则必定清空`), (m) => void (e.clearFoeUps = { chance: num(m[1]), sureIf: { foeMark: m[2] } }));
+  // 使对方特防数值降低30% (界灵业火: with its 业火标记), for the battle.
+  r.take(new RegExp(`[，；]?使对方(${STAT_LIST})数值降低(\\d+)%`), (m) => void e.timed.push({ who: "foe", kind: "statmult", turns: 99, stats: statsOf(m[1]), mult: 1 - num(m[2]) / 100 }));
+  // 使用后给对方1个致伤标记，4回合内每次攻击此目标额外造成200点伤害 (致命标记).
+  r.take(new RegExp(`使用后给对方1个${MK}，?(\\d+)回合内每次攻击此目标额外造成(\\d+)点伤害`), (m) => {
+    (e.stacks ??= []).push({ who: "foe", name: m[1], n: 1 });
+    e.timed.push({ who: "self", kind: "extra", turns: num(m[2]), n: num(m[3]), ifFoeMark: m[1] });
+  });
+  // 超火系技能对标记目标威力提升30%-60% (精灵王之怒): on the one with the mark this skill gives.
+  r.take(/[，；]?(超?[^，。、；\s＿系]{1,2})系技能对标记目标威力提升(\d+)%[-~](\d+)%/, (m) => {
+    const attr = ATTRS[m[1]];
+    const mk = r.d.match(new RegExp(`令对方获得1层${MK}`));
+    if (attr === undefined || !mk) return false;
+    e.timed.push({ who: "self", kind: "power", turns: 99, attr, mult: 1 + (num(m[2]) + num(m[3])) / 200, ifFoeMark: mk[1] });
+  });
+  // 攻击带有誓月标记的亚比有20%概率提升自身特攻1级 (誓约之月).
+  r.take(new RegExp(`[，；]?攻击带有${MK}的?亚比有(\\d+)%概率提升(?:自身|自己)(${STAT_LIST})(\\d+)级`), (m) =>
+    void e.timed.push({ who: "self", kind: "onhit", turns: 99, chance: num(m[2]), ifFoeMark: m[1], stats: statsOf(m[3]), delta: num(m[4]), selfStage: true }));
+  // 对具有暮年标记的目标概率吸取对方特攻和速度1级 (暮年壮志): the era's 30%.
+  r.take(new RegExp(`[，；]?对具有${MK}的目标(?:一定)?概率吸取对方(${STAT_LIST})(\\d+)级`), (m) => void (e.stealStages = { stats: statsOf(m[2]), delta: num(m[3]), chance: 30, cond: { foeMark: m[1] } }));
+  // 3回合内受到攻击则令对方附加冰凤之印并提升自身速度1级 (寒霜之舞).
+  r.take(new RegExp(`(\\d+)回合内受到攻击则令对方(?:附加|获得)(?:1层)?${MK}并提升(?:自身|自己)(${STAT_LIST})(\\d+)级`), (m) =>
+    void e.timed.push({ who: "self", kind: "onhurt", turns: num(m[1]), chance: 100, then: { stages: [{ self: true, stats: statsOf(m[3]), delta: num(m[4]), chance: 100 }], statuses: [], timed: [], stacks: [{ who: "foe", name: m[2], n: 1 }] } }));
+  // (命中后)3回合内每回合提升伤害抗性10% (龙卷旋锋, 王者躯体): more each round.
+  r.take(/(?:命中后)?(\d+)回合内?每回合提升伤害抵抗能力(\d+)%(?:并回复(?:自身|自己)(\d+)%最大体力值)?/, (m) => {
+    const turns = num(m[1]), g = num(m[2]) / 100;
+    e.timed.push({ who: "self", kind: "screen", turns, phys: 1 - g, spec: 1 - g, grow: g });
+    if (m[3]) e.timed.push({ who: "self", kind: "regen", turns, f: num(m[3]) / 100 });
+  });
+  r.take(new RegExp(`[且并]每次受到攻击储存(\\d+)个${MK}`), (m) => void e.timed.push({ who: "self", kind: "onhurt", turns: turnsOf(r.d, 3), chance: 100, selfStack: m[2], n: num(m[1]) }));
+  // 命中则冰冻对方或为自身叠加1层翡翠之印 (冰封雪原): one or the other.
+  r.take(new RegExp(`命中则(${ST})对方或为(?:自身|自己)叠加(\\d+)层${MK}`), (m) => {
+    e.statuses.push({ name: statusOf(m[1]), chance: 50 });
+    (e.stacks ??= []).push({ who: "self", name: m[3], n: num(m[2]), chance: 50 });
+  });
 
   // ---- 若/每次 <a condition>，则 <words>: the words read on their own, each part under it.
   if (conds)
@@ -2957,7 +3288,7 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
   r.take(new RegExp(`(?:使用后(\\d+)回合内?，?)?(?:每回合(?:结束时|末)?|回合末)(?:(\\d+)%概率)?提升(?:自己|自身)?(${STAT_LIST})(?:等级)?各?(\\d+)级`), (m) => void e.timed.push({ who: "self", kind: "stagesEachTurn", turns: turnsIn(m[1], 3), chance: pct(m[2]), stats: statsOf(m[3]), delta: num(m[4]) }));
   r.take(new RegExp(`(?:使用后(\\d+)回合内?，?)?(?:每回合(?:结束时|末)?|回合末)(?:(\\d+)%概率)?(?:降低|削弱)对方(?:全体)?(${STAT_LIST})(?:等级)?各?(\\d+)(?:~(\\d+))?级`), (m) => void e.timed.push({ who: "foe", kind: "stagesEachTurn", turns: turnsIn(m[1], 3), chance: pct(m[2]), stats: statsOf(m[3]), delta: -num(m[4]), ...(m[5] ? { deltaMax: -num(m[5]) } : {}) }));
   // The later words of the same two (保护自己属性 / 免疫异常状态, with or without 持续N回合).
-  const lastFor = (...xs: (string | undefined)[]) => { const x = xs.find((v) => v); if (x) return num(x); const m = r.d.match(/持续(\d+)回合/) ?? r.d.match(/^使用后(\d+)回合内，/); return m ? num(m[1]) : 3; };
+  const lastFor = (...xs: (string | undefined)[]) => { const x = xs.find((v) => v); if (x) return num(x); const m = r.d.match(/持续(\d+)回合/) ?? r.d.match(/^使用后(\d+)回合内，/) ?? r.d.match(/^自己属性能力等级不能被削弱并锁定对方属性(\d+)回合$/); return m ? num(m[1]) : 3; };
   r.take(/(?:使用后(\d+)回合内，?)?(?:自己|自身)?属性能力等级不能被削弱(?:(\d+)回合)?(?:，持续(\d+)回合)?/, (m) => void e.timed.push({ who: "self", kind: "guard", turns: lastFor(m[1], m[2], m[3]) }));
   r.take(/(?:使用后(\d+)回合内，?|(\d+)回合内)?(?:自己|自身)?不会陷入异常状态(?:(\d+)回合)?(?:，持续(\d+)回合)?/, (m) => void e.timed.push({ who: "self", kind: "nostatus", turns: lastFor(m[1], m[2], m[3], m[4]) }));
 
@@ -3640,12 +3971,20 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
   if (statusDouble) for (const x of e.statuses) if (x.name === statusDouble.name && x.chance < 100) x.doubleIf = statusDouble.cond;
   // X圣域中削弱效果翻倍: the other's lowerings double in it.
   if (lowerDoubleField) for (const x of e.stages) if (!x.self && x.delta < 0 && !x.doubleIf) x.doubleIf = { field: lowerDoubleField };
+  // 每层X提高N%概率: the other's status.
+  if (statusPerMark) {
+    const x = e.statuses.find((y) => !y.self && !y.cond);
+    if (x) x.perMark = { ...statusPerMark, from: "foe" };
+  }
+  // X圣域中提升特攻概率上升为100% / 害怕概率上升至60%: those chances in the field.
+  if (raiseInField) for (const x of e.stages) if (x.self && !x.cond && x.stats.join() === raiseInField.stats.join()) x.condChance = { cond: { field: raiseInField.field }, chance: raiseInField.chance };
+  if (statusInField) for (const x of e.statuses) if (!x.self && !x.cond && x.name === statusInField.name) x.condChance = { cond: { field: statusInField.field }, chance: statusInField.chance };
   // 最多叠加N次: the value cut stays up to that many times.
   if (stackMax !== undefined) for (const x of e.timed) if (x.kind === "statmult" && x.who === "foe") x.stack = stackMax;
   // 回合末和下回合末额外触发1次: the user's raise again at those round ends.
   if (againEnds) {
     const up = e.stages.find((x) => x.self && x.delta > 0 && !x.cond);
-    if (up) e.timed.push({ who: "self", kind: "stagesEachTurn", turns: againEnds, chance: 100, stats: up.stats, delta: up.delta, ...(up.pick ? { pick: up.pick[0] } : {}) });
+    if (up) e.timed.push({ who: "self", kind: "stagesEachTurn", turns: againEnds.turns, chance: againEnds.chance, stats: up.stats, delta: up.delta, ...(up.pick ? { pick: up.pick[0] } : {}) });
   }
   e.status = e.statuses.find((s) => !s.self && !s.cond);
   return { fx: e, unread: r.unread() };

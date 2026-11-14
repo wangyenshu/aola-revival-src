@@ -651,3 +651,108 @@ test("batch C: tiers of a lowering, chances sure when first, ticks that heal the
   fire.e.endOfTurn(fire.b);
   assert.equal(fire.b.mine.pet.hp, 1 + Math.floor(fire.b.mine.stats[0] / 8));
 });
+
+test("batch D: conditions within conditions, chances in a 圣域, heals barred, the lasting effects' own changes each round", () => {
+  // A field, and in it a round not hurt in (六幻刃); a field and a status (幻灵绝杀); 神圣考验 keeps its two parts.
+  assert.deepEqual(read(tables.pm.skills["16338"].d).stages[0].cond, { all: [{ field: "战王" }, { hurt: false }] });
+  assert.deepEqual(read(tables.pm.skills["16336"].d).ohkoIf, { chance: 100, cond: { all: [{ field: "幻灵" }, { foeStatus: "混乱" }] } });
+  assert.deepEqual(read(tables.pm.skills["14348"].d).stages.map((x) => x.cond), [{ hurt: false }, { hurt: true }]);
+  assert.deepEqual(read(tables.pm.skills["34124"].d).ppRange, { a: 7, b: 7, steal: true, chance: 100, cond: { hurt: false } });
+  assert.deepEqual(read(tables.pm.skills["28082"].d).stages[0].cond, { foeStageSumMore: true });
+  assert.deepEqual(read(tables.pm.skills["9302"].d).statuses[0].condChance, { cond: { field: "月华" }, chance: 60 });
+  assert.deepEqual(read(tables.pm.skills["9302"].d).healChanceIf, { cond: { field: "月华" }, chance: 15 });
+  assert.deepEqual(read(tables.pm.skills["27011"].d).timed.map((x) => [x.kind, x.turns, x.placeIf]), [["lockStages", 4, { hurt: false }], ["guard", 4, { hurt: false }]]);
+  assert.deepEqual(read(tables.pm.skills["9304"].d).rollout, { turns: 5, add: 0 });
+  const e0 = new BattleEngine(tables, () => 0);
+  const h = (c: object, ctx: object, att = { stages: { atk: 0 } }, def = { stages: { atk: 0 } }) => (e0 as unknown as { holds: (...a: unknown[]) => boolean }).holds(c, {}, att, def, ctx);
+  assert.equal(h({ hasDigit: 7 }, { dmg: 1478 }), true);
+  assert.equal(h({ hasDigit: 7 }, { dmg: 1488 }), false);
+  // 噬灵破: the other's heals give nothing for its rounds.
+  const bar = fight("噬灵破");
+  bar.e.act(bar.b, bar.b.mine, bar.b.wild, skillNamed("噬灵破"));
+  bar.b.wild.pet.hp = 100;
+  assert.equal((bar.e as unknown as { heal: (f: unknown, n: number) => number }).heal(bar.b.wild, 500), 0);
+  // 神谕烈阳: the guard by its chance (0: placed; 0.6: not).
+  for (const [rng, placed] of [[0, true], [0.6, false]] as const) {
+    const sun = fight("神谕烈阳", () => rng);
+    sun.e.act(sun.b, sun.b.mine, sun.b.wild, skillNamed("神谕烈阳"));
+    assert.equal(sun.b.mine.timed.some((x) => x.kind === "guard"), placed);
+  }
+  // ★不朽: its lowered levels turned over at the round's end; ★净世: the other's raises cleared again.
+  const undying = fight("★不朽");
+  undying.e.act(undying.b, undying.b.mine, undying.b.wild, skillNamed("★不朽"));
+  undying.b.mine.stages.atk = -2;
+  undying.e.endOfTurn(undying.b);
+  assert.equal(undying.b.mine.stages.atk, 2);
+  const pure = fight("★净世");
+  pure.e.act(pure.b, pure.b.mine, pure.b.wild, skillNamed("★净世"));
+  pure.b.wild.stages.atk = 2;
+  pure.e.endOfTurn(pure.b);
+  assert.equal(pure.b.wild.stages.atk, 0);
+  // 星系神力: the other's raises copied at the round's end.
+  const galaxy = fight("星系神力");
+  galaxy.e.act(galaxy.b, galaxy.b.mine, galaxy.b.wild, skillNamed("星系神力"));
+  galaxy.b.wild.stages.eva = 3;
+  galaxy.e.endOfTurn(galaxy.b);
+  assert.equal(galaxy.b.mine.stages.eva, 3);
+  // 不朽之念: felled this round, it comes back whole and the one who felled it 害怕.
+  const undead = fight("不朽之念");
+  undead.e.act(undead.b, undead.b.mine, undead.b.wild, skillNamed("不朽之念"));
+  undead.b.mine.pet.hp = 1;
+  undead.e.act(undead.b, undead.b.wild, undead.b.mine, 1016);
+  assert.equal(undead.b.mine.pet.hp, undead.b.mine.stats[0]);
+  assert.ok(undead.b.wild.fear > 0, "害怕");
+});
+
+test("batch E: marks with layers spent for levels, values, hits, power and chances; marks given and counted", () => {
+  const sum = (st: Record<string, number>, ks?: string[]) => (ks ?? Object.keys(st)).reduce((n, k) => n + st[k], 0);
+  // 偃月暴雷: 2 layers of 青龙之印, 3 levels each, none of 命中, 闪避, 攻击.
+  const moon = fight("偃月暴雷");
+  moon.b.mine.stacks = { 青龙之印: 2 };
+  moon.e.act(moon.b, moon.b.mine, moon.b.wild, skillNamed("偃月暴雷"));
+  assert.equal(moon.b.mine.stacks.青龙之印, 0);
+  assert.equal(sum(moon.b.mine.stages), 6);
+  assert.deepEqual([moon.b.mine.stages.acc, moon.b.mine.stages.eva, moon.b.mine.stages.atk], [0, 0, 0]);
+  // 雷龙缚印: the other's 3 layers, 2 levels each off it (not 防御), and 麻痹 at 3.
+  const bind = fight("雷龙缚印");
+  bind.b.wild.stacks = { 青龙之印: 3 };
+  bind.e.act(bind.b, bind.b.mine, bind.b.wild, skillNamed("雷龙缚印"));
+  assert.equal(bind.b.wild.stacks.青龙之印, 0);
+  assert.equal(sum(bind.b.wild.stages), -6);
+  assert.equal(bind.b.wild.stages.def, 0);
+  assert.equal(bind.b.wild.status, "麻痹");
+  // 天命轮回: 3 layers, 3 levels apart off the other, 200 体力 each.
+  const wheel = fight("天命轮回");
+  wheel.b.mine.stacks = { 白皇之印: 3 };
+  wheel.b.mine.pet.hp = 1;
+  wheel.e.act(wheel.b, wheel.b.mine, wheel.b.wild, skillNamed("天命轮回"));
+  assert.equal(Object.values(wheel.b.wild.stages).filter((v) => v === -1).length, 3);
+  assert.equal(wheel.b.mine.pet.hp, Math.min(wheel.b.mine.stats[0], 601));
+  // 苍炎: 64%, 6% more for each of the other's 古魂印记 (0.7: only with them).
+  for (const [layers, lands] of [[0, false], [6, true]] as const) {
+    const blue = fight("苍炎", () => 0.7);
+    blue.b.wild.stacks = { 古魂印记: layers };
+    blue.e.act(blue.b, blue.b.mine, blue.b.wild, skillNamed("苍炎"));
+    assert.equal(blue.b.wild.confuse > 0, lands);
+  }
+  // 超上古之心: 1-2 layers a round on the other, 6 at most.
+  const heart = fight("超上古之心", () => 0.99);
+  heart.e.act(heart.b, heart.b.mine, heart.b.wild, skillNamed("超上古之心"));
+  heart.b.wild.stacks = { 古魂印记: 5 };
+  heart.e.endOfTurn(heart.b);
+  assert.equal(heart.b.wild.stacks.古魂印记, 6);
+  // 龙卷旋锋: 10% less taken, then 20%.
+  const wind = fight("龙卷旋锋");
+  wind.e.act(wind.b, wind.b.mine, wind.b.wild, skillNamed("龙卷旋锋"));
+  const sc = wind.b.mine.timed.find((x) => x.kind === "screen")!;
+  assert.equal(sc.phys, 0.9);
+  wind.e.endOfTurn(wind.b);
+  assert.ok(Math.abs(sc.phys! - 0.8) < 1e-9);
+  // 赤炎火海: its 朱雀之印 only on a burned foe.
+  for (const burned of [false, true]) {
+    const sea = fight("赤炎火海");
+    if (burned) sea.b.wild.status = "烧伤";
+    sea.e.act(sea.b, sea.b.mine, sea.b.wild, skillNamed("赤炎火海"));
+    assert.equal(sea.b.mine.stacks?.朱雀之印 ?? 0, burned ? 1 : 0);
+  }
+});

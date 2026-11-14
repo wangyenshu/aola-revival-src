@@ -286,7 +286,19 @@ The 2013 server's rules are lost. The main reconstructions:
   每回合清除自己不良状态 is `cleanse`; 幻灵虚冥印's halving falls on the user by its chance;
   神威冲击's power (威力最高为500) is the most at twice the other's 速度 (RECONSTRUCTED);
   对红莲羽朱雀必定造成4倍伤害 is `foeNamed` (the later bosses some skills name are not of this
-  game). 361 of the 3,117 later skills keep
+  game). A condition inside a clause under another (战王圣域中，若本回合没有受到伤害则…, 幻灵圣域中秒杀
+  已被混乱的目标) holds when both do (`{ all: […] }`), for a clause wholly under its own (神圣考验's
+  two parts stay apart); a 圣域 can change a chance (神圣凝视, 合金巨炮: `condChance`, `healChanceIf`);
+  the effects that come back each round can copy or clear the other's raises, turn over the
+  holder's lowered levels or bring them back (星系神力, ★净世, ★不朽); 对方体力无法提升 is `noHeal`;
+  a lasting effect may be placed by a chance of its own (`placeChance`, 神谕烈阳). The marks of the
+  later families (古魂印记, 青龙之印, 玄武之印, 苍穹印, 朱雀之印, 火凤之印, 冰凤之印, 业火标记, 武者标记,
+  魔龙之印, 白皇之印, 幽兰印记 …) are layers (`stacks`): spent, the user's or the other's (`perLayer`),
+  for levels (N of them each, or N single ones among some), values, a heal, PP, rounds of guard,
+  and before the blow more hits, power or 秒杀 (燃烧殆尽: RECONSTRUCTED 10% a layer); counted, for a
+  chance (苍炎), a drain (暗夜梅兰), 诅咒 (魔·诅咒) or a condition (若对方有火凤之印则…); given each
+  round up to a most (超上古之心: 6). 每回合提升伤害抗性N% grows by N each round (龙卷旋锋). 258 of
+  the 3,117 later skills (read as the battle reads them, the skills they set off by name known) keep
   words with no rule (重生 …), which do nothing. A status in a condition's head (若对方已冰冻,
   当对方烧伤时) is not read as one given. A 先发 skill's changes under 若本回合(未)受到攻击
   (神圣考验) are kept for the round's end (`atEnd`, the fighter's `endStages`), when it is known

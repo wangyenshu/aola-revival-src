@@ -120,6 +120,8 @@ interface TurnFlags {
   /** What its 每回合可以抵抗 shield took this turn. */
   absorbed?: number;
   protect?: boolean;
+  /** 满状态复活并令对方害怕: the status on the one who felled it. */
+  endureStatus?: StatusName;
   shield?: NonNullable<SkillEffects["shield"]>;
   endure?: boolean;
   destiny?: boolean;
@@ -839,6 +841,29 @@ export class BattleEngine {
     }
     if (fx.resetSelf) for (const k of ALL_KEYS) f.stages[k] = 0;
     if (fx.resetFoe && o.pet.hp > 0) for (const k of ALL_KEYS) o.stages[k] = 0;
+    // 每回合末均有N%概率复制对方提升的能力等级 (星系神力), 再清空1次 (★净世): the other's raises.
+    if (fx.copyFoeUps && o.pet.hp > 0 && this.chance(fx.copyFoeUps.chance) && ALL_KEYS.some((k) => o.stages[k] > 0)) {
+      for (const k of ALL_KEYS) if (o.stages[k] > 0) f.stages[k] = clampStage(Math.max(f.stages[k], o.stages[k]));
+      lines.push(`${petName(this.t, f)}复制了${petName(this.t, o)}的能力等级！`);
+    }
+    if (fx.clearFoeUps && o.pet.hp > 0 && this.chance(fx.clearFoeUps.chance) && ALL_KEYS.some((k) => o.stages[k] > 0)) {
+      for (const k of fx.clearFoeUps.stats ?? ALL_KEYS) o.stages[k] = Math.min(0, o.stages[k]);
+      lines.push(`${petName(this.t, o)}提升的能力等级被清除了！`);
+    }
+    // 每回合持续倒置自己负面属性 (★不朽).
+    if (fx.invert) {
+      const turn = (x: Fighter, w: "all" | "up" | "down" | undefined) => {
+        if (!w || !ALL_KEYS.some((k) => (w === "all" ? x.stages[k] !== 0 : w === "up" ? x.stages[k] > 0 : x.stages[k] < 0))) return;
+        for (const k of ALL_KEYS) if (w === "all" || (w === "up" ? x.stages[k] > 0 : x.stages[k] < 0)) x.stages[k] = -x.stages[k];
+        lines.push(`${petName(this.t, x)}的能力等级倒置了！`);
+      };
+      turn(f, fx.invert.self);
+      if (o.pet.hp > 0) turn(o, fx.invert.foe);
+    }
+    if (fx.restoreOwn && this.chance(fx.restoreOwn.chance) && ALL_KEYS.some((k) => f.stages[k] < 0)) {
+      for (const k of ALL_KEYS) f.stages[k] = Math.max(0, f.stages[k]);
+      lines.push(`${petName(this.t, f)}被削弱的能力等级恢复了！`);
+    }
     if (fx.clearFoeTimed && o.pet.hp > 0 && o.timed.length) {
       o.timed = [];
       lines.push(`${petName(this.t, o)}身上的持续效果被清空了！`);
@@ -1085,6 +1110,9 @@ export class BattleEngine {
     if ("noField" in c) return !b.sy || b.sy.id !== fieldByName(this.t.pm.weather, c.noField);
     if ("foeNamed" in c) return nameOf(this.t, def.pet.race) === c.foeNamed;
     if ("foeStageMax" in c) return def.stages[c.foeStageMax.stat] <= c.foeStageMax.n;
+    if ("foeStageSumMore" in c) return ALL_KEYS.reduce((n, k) => n + def.stages[k], 0) > ALL_KEYS.reduce((n, k) => n + att.stages[k], 0);
+    if ("hasDigit" in c) return (ctx.dmg ?? 0) > 0 && String(ctx.dmg).includes(String(c.hasDigit));
+    if ("all" in c) return c.all.every((x) => this.holds(x, b, att, def, ctx));
     return false;
   }
 
@@ -1094,6 +1122,8 @@ export class BattleEngine {
   private heal(f: Fighter, n: number): number {
     // 期间对方增加的体力会被扣除: the heal hurts instead.
     if (n > 0 && live(f, "healHurt").length) return -this.hurt(f, n);
+    // 对方体力无法提升 (噬灵破): no heal comes.
+    if (n > 0 && live(f, "noHeal").length) return 0;
     // 体力回复效果提升N%.
     for (const x of live(f, "healMult")) n *= x.mult ?? 1;
     const want = Math.max(0, Math.floor(n));
@@ -1318,6 +1348,17 @@ export class BattleEngine {
         ...(fx.ignoreDefPart ? { ignoreDefPart: { ...fx.ignoreDefPart, chance: d2(fx.ignoreDefPart.chance) } } : {}),
       };
     }
+    // 每层X…: before the blow, more hits, power and 秒杀 for the layers there are (used up after).
+    for (const pl of fx.perLayer ?? []) {
+      const n = layersOf(pl.from === "foe" ? def : att, pl.name);
+      if (n <= 0 || (pl.from === "foe" && def === att)) continue;
+      if (pl.hits) fx = { ...fx, hits: [(fx.hits?.[0] ?? 1) + pl.hits * n, (fx.hits?.[1] ?? 1) + pl.hits * n] };
+      if (pl.powerPct) fx = { ...fx, powerScale: (fx.powerScale ?? 1) * (1 + (pl.powerPct * n) / 100) };
+      if (pl.ohko) fx = { ...fx, ohko: Math.min(100, (fx.ohko ?? 0) + pl.ohko * n) };
+      if (pl.statusAt && n >= pl.statusAt.n) fx = { ...fx, statuses: [...fx.statuses, { name: pl.statusAt.name, chance: 100 }] };
+    }
+    // 自身每拥有1层X则提升N%的转化率.
+    if (fx.drainPerMark && fx.drain !== undefined) fx = { ...fx, drain: fx.drain + fx.drainPerMark.add * layersOf(att, fx.drainPerMark.name) };
     const foeFirst = !!def.turn.moved;
     att.turn.moved = true;
     att.turn.first = !foeFirst;
@@ -1497,7 +1538,10 @@ export class BattleEngine {
         }
       } else att.turn.shield = sh;
     }
-    if (fx.endure === "revive") att.turn.endure = true;
+    if (fx.endure === "revive") {
+      att.turn.endure = true;
+      if (fx.reviveStatus) att.turn.endureStatus = fx.reviveStatus;
+    }
     if (fx.endure === "reviveOnce") att.revive = true;
     if (fx.destiny) att.turn.destiny = true;
     if (fx.grudge) att.turn.grudge = true;
@@ -1678,6 +1722,8 @@ export class BattleEngine {
       if (s.bySpeed) chance += 15 * Math.max(0, att.stages.spd);
       if (s.doubleIf && this.holds(s.doubleIf, b, att, def, ctx)) chance *= 2;
       if (s.condChance && this.holds(s.condChance.cond, b, att, def, ctx)) chance = Math.max(chance, s.condChance.chance);
+      // 每层X提高N%概率.
+      if (s.perMark) chance += s.perMark.add * layersOf(s.perMark.from === "self" ? att : def, s.perMark.name);
       chance = grow(chance);
       let ok = false;
       for (let r = 0; r < rolls && !ok; r++) ok = this.chance(chance) && this.applyStatus(target, s.name, lines, s.turns);
@@ -1707,12 +1753,16 @@ export class BattleEngine {
     if (fx.healFull) heal += this.heal(att, att.stats[0]);
     // 若对方已X则必定回复: the heal's chance is sure while that holds.
     const sureHeal = !!fx.healSure && this.holds(fx.healSure, b, att, def, ctx);
-    if (fx.healFlat && (sureHeal || this.chance(fx.healChance ?? 100))) heal += this.heal(att, fx.healFlat);
-    if (fx.healLostIf && (sureHeal || this.chance(fx.healLostIf.chance))) heal += this.heal(att, (att.stats[0] - att.pet.hp) * fx.healLostIf.f);
+    // 月华圣域中回复概率上升至15%: the heal's chance while that holds.
+    const healChance = fx.healChanceIf && this.holds(fx.healChanceIf.cond, b, att, def, ctx) ? fx.healChanceIf.chance : (fx.healChance ?? 100);
+    if (fx.healFlat && (sureHeal || this.chance(healChance))) heal += this.heal(att, fx.healFlat);
+    if (fx.healLostIf && this.holds(fx.healLostIf.cond, b, att, def, ctx) && (sureHeal || this.chance(fx.healLostIf.chance))) heal += this.heal(att, (att.stats[0] - att.pet.hp) * fx.healLostIf.f);
     if (fx.healFlatIf && this.holds(fx.healFlatIf.cond, b, att, def, ctx)) heal += this.heal(att, fx.healFlatIf.n);
     if (fx.healLost) heal += this.heal(att, (att.stats[0] - att.pet.hp) * fx.healLost);
     // 获得N层X: marks with layers on the user or the other.
     for (const sx of fx.stacks ?? []) {
+      if (sx.cond && !this.holds(sx.cond, b, att, def, ctx)) continue;
+      if (sx.chance !== undefined && !this.chance(sx.chance)) continue;
       for (const on of sx.who === "both" ? (def === att ? [att] : [att, def]) : [sx.who === "self" ? att : def]) if (on.pet.hp > 0) this.addStack(on, sx.name, sx.n, lines, att);
       landed = true;
     }
@@ -1743,12 +1793,34 @@ export class BattleEngine {
     }
     // 消耗所有X，每层…: points of values and a heal for each layer (电能填充).
     for (const pl of fx.perLayer ?? []) {
-      const n = layersOf(att, pl.name);
+      const holder = pl.from === "foe" ? def : att;
+      if (pl.from === "foe" && def === att) continue;
+      const n = layersOf(holder, pl.name);
       if (n <= 0) continue;
-      att.stacks![this.markKey(att, pl.name)] = 0;
-      lines.push(`${name}消耗了${n}层${pl.name}！`);
+      if (!pl.keep) {
+        holder.stacks![this.markKey(holder, pl.name)] = 0;
+        lines.push(holder === att ? `${name}消耗了${n}层${pl.name}！` : `${petName(t, holder)}的${n}层${pl.name}被消耗了！`);
+      }
       if (pl.stats && pl.n) this.statPoints(att, def, [{ who: "self", stats: pl.stats, n: pl.n * n }], lines);
-      if (pl.healF) heal += this.heal(att, att.stats[0] * pl.healF * n);
+      if (pl.healF || pl.healN) heal += this.heal(att, att.stats[0] * (pl.healF ?? 0) * n + (pl.healN ?? 0) * n);
+      if (pl.pp) for (const s2 of att.pet.skills) s2.pp = Math.min(s2.max, s2.pp + pl.pp * n);
+      // Levels a layer: N of them each (任意3项), N single ones among them (共N级), or as many as layers, apart.
+      const up = pl.ups;
+      const on = up?.foe ? def : att;
+      if (up && on.pet.hp > 0) {
+        const pool = [...up.stats];
+        for (let i = 0; i < n; i++) {
+          if (up.spread) for (let j = 0; j < up.spread; j++) this.stage(on, att, [up.stats[Math.floor(this.rng() * up.stats.length)]], up.delta, lines);
+          else {
+            const from = up.distinct ? pool : [...up.stats];
+            const pick: StatKey[] = [];
+            while (pick.length < (up.pick ?? 1) && from.length) pick.push(from.splice(Math.floor(this.rng() * from.length), 1)[0]);
+            if (pick.length) this.stage(on, att, pick, up.delta, lines);
+          }
+        }
+      }
+      // 每消耗1层印记保护属性1回合.
+      if (pl.guard) att.timed.push({ who: "self", kind: "guard", turns: pl.guard * n, left: pl.guard * n, from: sk.n } as Live);
       landed = true;
     }
     // 击破X: the other's mark goes; the user's 当X被击破时… come.
@@ -1766,7 +1838,7 @@ export class BattleEngine {
       this.statPoints(att, def, fx.statPts, lines);
       landed = true;
     }
-    if (aims && fx.curse && def !== att && this.chance(grow(fx.curse.chance)) && this.curse(def, lines)) landed = true;
+    if (aims && fx.curse && def !== att && this.chance(grow(fx.curse.chance + (fx.curse.perMark ? fx.curse.perMark.add * layersOf(att, fx.curse.perMark.name) : 0))) && this.curse(def, lines, !!fx.curse.healOther)) landed = true;
     if (aims && fx.clearFoeTimed && def !== att && def.timed.length) {
       def.timed = [];
       lines.push(`${petName(t, def)}身上的持续效果被清空了！`);
@@ -2135,6 +2207,7 @@ export class BattleEngine {
       if (def.pet.hp <= 0 && def.turn.endure) {
         def.pet.hp = def.stats[0];
         lines.push(`${dn}满状态复活了！`);
+        if (def.turn.endureStatus && att.pet.hp > 0) this.applyStatus(att, def.turn.endureStatus, lines);
       } else if (def.pet.hp <= 0 && def.revive) {
         def.revive = false;
         def.pet.hp = def.stats[0];
@@ -2348,15 +2421,16 @@ export class BattleEngine {
     if (fx.copyPower && def.last !== undefined) power += Math.max(0, this.skill(def.last).p) / 2;
     // 连续攻击N回合, 威力递增: its later turns.
     const grown = fx.rollout && att.lock && att.lock.id === att.last ? att.lock.boost ?? 0 : 0;
-    if (fx.rollout && grown > 0) power = fx.rollout.add ? power + fx.rollout.add * grown : power * 2 ** grown;
+    if (fx.rollout && grown > 0) power = fx.rollout.add !== undefined ? power + fx.rollout.add * grown : power * 2 ** grown;
     if (fx.perHitPower) power += fx.perHitPower * i;
     if (fx.powerByHp) power = hpPower(fx.powerByHp, sk.p, att, def);
     // 消耗所有X，每层使技能威力提升N: the user's layers of that mark.
     if (fx.stackPower) {
-      const key = this.markKey(att, fx.stackPower.name);
-      const have = att.stacks?.[key] ?? 0;
+      const holder = fx.stackPower.from === "foe" ? def : att;
+      const key = this.markKey(holder, fx.stackPower.name);
+      const have = holder.stacks?.[key] ?? 0;
       power += fx.stackPower.per * have;
-      if (fx.stackPower.consume && have) att.stacks![key] = 0;
+      if (fx.stackPower.consume && have) holder.stacks![key] = 0;
     }
     if (fx.powerBySpeed) {
       const r = stat(att, "spd") / stat(def, "spd");
@@ -2367,12 +2441,14 @@ export class BattleEngine {
     }
     for (const x of live(att, "power")) {
       if (x.attr !== undefined && x.attr !== sk.t) continue;
+      if (x.ifFoeMark && layersOf(def, x.ifFoeMark) <= 0) continue;
       if (x.mult) power *= x.mult;
       if (x.add) power += x.add;
     }
     for (const x of live(att, "ptsEachTurn")) fixed += x.a ?? 0;
     for (const x of live(att, "extra")) {
       if (x.chance === -1) continue;
+      if (x.ifFoeMark && layersOf(def, x.ifFoeMark) <= 0) continue;
       if (x.bySpeed) fixed += Math.max(100, 100 - 60 * att.stages.spd);
       else if (x.f) fixed += Math.floor(def.stats[0] * x.f);
       else fixed += x.n ?? (x.a !== undefined ? this.int(x.a, x.b ?? x.a) : 0);
@@ -2487,7 +2563,8 @@ export class BattleEngine {
     }
     const name = petName(this.t, def);
     if (aims && def !== att) {
-      if (fx.clearFoeUps && this.holds(fx.clearFoeUps.cond, b, att, def, ctx) && this.chance(fx.clearFoeUps.chance)) {
+      const clearChance = fx.clearFoeUps?.sureIf && this.holds(fx.clearFoeUps.sureIf, b, att, def, ctx) ? 100 : (fx.clearFoeUps?.chance ?? 0);
+      if (fx.clearFoeUps && this.holds(fx.clearFoeUps.cond, b, att, def, ctx) && this.chance(clearChance)) {
         if (fx.copyFoeUps && this.chance(fx.copyFoeUps.chance)) for (const k of ALL_KEYS) if (def.stages[k] > 0) att.stages[k] = clampStage(att.stages[k] + def.stages[k]);
         for (const k of fx.clearFoeUps.stats ?? ALL_KEYS) def.stages[k] = Math.min(0, def.stages[k]);
         lines.push(`${name}提升的能力等级被清除了！`);
@@ -2611,6 +2688,8 @@ export class BattleEngine {
     const placed = new Set<Live>();
     for (const x of fx.timed) {
       if (x.placeIf && !this.holds(x.placeIf, b, att, def, ctx)) continue;
+      // 50%概率保护自身属性3回合: placed by its chance.
+      if (x.placeChance !== undefined && !this.chance(x.placeChance)) continue;
       const holders = x.who === "both" ? [att, def] : x.who === "self" ? [toUser ? att : def] : def === att ? [] : [def];
       for (const f of holders) {
         if (f.pet.hp <= 0) continue;
@@ -2686,7 +2765,12 @@ export class BattleEngine {
       for (const x of live(f, "stackEachTurn")) {
         const one = x.eitherSide && o.pet.hp > 0 && this.rng() < 0.5 ? o : f;
         const mark = x.pool ? x.pool[Math.floor(this.rng() * x.pool.length)] : x.mark!;
-        for (const on of x.bothSides && o.pet.hp > 0 ? [f, o] : [one]) this.addStack(on, mark, this.int(x.a ?? 1, x.b ?? x.a ?? 1), lineOf.get(on)!, f);
+        for (const on of x.bothSides && o.pet.hp > 0 ? [f, o] : [one]) {
+          // 同一目标最多叠加N层: no more than that.
+          const add = this.int(x.a ?? 1, x.b ?? x.a ?? 1);
+          const room = x.max !== undefined ? Math.max(0, x.max - layersOf(on, mark)) : add;
+          this.addStack(on, mark, Math.min(add, room), lineOf.get(on)!, f);
+        }
       }
       for (const x of live(f, "hurtStack")) if (f.turn.hurt) this.addStack(f, x.mark!, x.n ?? 1, lines);
       // 神圣考验: what the round brought decides.
@@ -2903,6 +2987,11 @@ export class BattleEngine {
             break;
           case "screen":
             if (x.flip) this.flip(x);
+            // 每回合提升伤害抗性N%: more each round.
+            if (x.grow) {
+              if (x.phys !== undefined) x.phys = Math.max(0.1, x.phys - x.grow);
+              if (x.spec !== undefined) x.spec = Math.max(0.1, x.spec - x.grow);
+            }
             break;
           case "punish":
             if (!f.turn.damaging) lose(f, x.n ?? 0, `${name}受到了伤害！`);

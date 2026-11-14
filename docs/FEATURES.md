@@ -931,7 +931,7 @@ run pays 晶豆, as its end panel says.
   for some rounds, each round's stage changes, heals and statuses, the next turn's sure hit
   and drain, 对方每次受到X伤害则… (each time a status hurts the foe), 提升自己…或削弱对方…,
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
-  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,756 of the 3,117
+  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,859 of the 3,117
   skills of the 亚比 to 2395 are read to the last word, every 超奥义 among them. A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.

@@ -341,9 +341,11 @@ of each file explains its inputs.
 | `gen_petmes.py` | the data of the rebuilt `petskillmesservice` |
 | `gen_pmservice.py` | the tables of the rebuilt `pmservice` (the 2013 PMCustomData) |
 | `config_overlay.py` | the `config.xml` overlay |
+| `node tools/gen_chances.ts` | `docs/CHANCES.md`, from the server's modules and the tables (`--check`: is it up to date; `server/test/chances.test.ts` checks it too) |
 
 These read decompiled modules (made with FFDec) and the files in `game/`;
-their docstrings give the exact commands.
+their docstrings give the exact commands. Rerun `gen_chances.ts` after changing a chance, a
+table or the skill reader.
 
 ### SWF editing (used by the build)
 

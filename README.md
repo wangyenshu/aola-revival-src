@@ -111,6 +111,7 @@ Notes:
 | [docs/GUIDE.md](docs/GUIDE.md) | Playing: controls, saves, the 工具箱 (including the 亚比 marked 无法获得) and the 沙盒 |
 | [docs/FEATURES.md](docs/FEATURES.md) | What is supported: places and NPCs, quests, bosses, the 四大副本, mini games, other systems, known gaps |
 | [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) | How it works: the page, the emulator, the rebuilt client, each subsystem |
+| [docs/CHANCES.md](docs/CHANCES.md) | Every chance the server rolls: battle rules, catching, wild 亚比, drops (守护者服装, 战术卡 …), 圣域, each skill |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Building, testing, the folder structure, the tools |
 | [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) | 联机模式: running a shared server (Node or Cloudflare), accounts, saves and passwords, what works together |
 | [docs/MODDING.md](docs/MODDING.md) | Writing mods for the 沙盒: building with Apache Royale or VS Code, the API, the examples |
