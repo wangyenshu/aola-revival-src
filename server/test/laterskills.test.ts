@@ -563,3 +563,91 @@ test("the remaining later words (batches A and B): sure-if, chance protects, gro
   field.e.act(field.b, field.b.mine, field.b.wild, skillNamed("轰鸣万丈"));
   assert.ok(field.b.mine.timed.some((x) => x.kind === "typeField") && field.b.wild.timed.some((x) => x.kind === "typeField"));
 });
+
+test("a knocking-out blow still gives its 异常状态; the computer's 亚比 uses its 超奥义 and 究极变身 first", () => {
+  // 重锤火花 knocks 兔小子 out: 害怕 comes all the same (said before the fall).
+  const ko = fight("重锤火花");
+  ko.b.wild.pet.hp = 1;
+  const [, body] = ko.e.act(ko.b, ko.b.mine, ko.b.wild, skillNamed("重锤火花"));
+  assert.match(String(body.desc), /兔小子害怕了！\n.*\n兔小子倒下了！/);
+  // A wild 战拳袋鼠 (its 超奥义 极限飓风拳): that, its first turn; then its own skills.
+  const e = new BattleEngine(tables, () => 0.5);
+  const mine = makePet(tables, 323, 100, "d", 1);
+  const wild = makePet(tables, 2638, 60, "d");
+  const b = e.start(1, "x", { id: 1, name: "a" }, mine, wild, true);
+  b.wild.stats[0] = b.wild.pet.hp = 99999;
+  b.mine.stats[0] = b.mine.pet.hp = 99999;
+  assert.deepEqual(e.aiTurn(b), { skill: 28034 });
+  assert.notEqual((e.aiTurn(b) as { skill: number }).skill, 28034, "once a battle");
+  // One with a 究极变身 makes it as soon as it may.
+  const jiuji = Object.keys(tables.pm.jiuji ?? {}).map(Number).find((r) => tables.species[String(r)] && tables.pm.jiuji![String(r)].store === 0);
+  if (jiuji) {
+    const w2 = makePet(tables, jiuji, 100, "d");
+    const b2 = e.start(2, "x", { id: 1, name: "a" }, makePet(tables, 323, 100, "d", 1), w2, true);
+    assert.deepEqual(e.aiTurn(b2), { change: true });
+    const out = e.skillTurn(b2, b2.mine.pet.skills[0].id);
+    assert.ok(out.some(([c]) => c === "2417"), "its change, before the player's skill");
+    // Its form over: it changes again at once.
+    e.unchange(b2.wild);
+    assert.deepEqual(e.aiTurn(b2), { change: true });
+  }
+});
+
+test("batch C: tiers of a lowering, chances sure when first, ticks that heal the giver, a raise or a heal, cuts on either side", () => {
+  // Readings.
+  assert.deepEqual(read(tables.pm.skills["19117"].d).stages[0].condChance, { cond: { first: true }, chance: 100 });
+  assert.deepEqual(read(tables.pm.skills["2367"].d).stages[0].tiers, [{ chance: 50, delta: -1 }, { chance: 25, delta: -2 }, { chance: 15, delta: -3 }, { chance: 5, delta: -4 }]);
+  assert.deepEqual(read(tables.pm.skills["10349"].d).timed.map((x) => [x.kind, x.status, x.chance, x.healF, x.restore]), [["ontick", "烧伤", 100, 0.125, undefined], ["ontick", "烧伤", 25, undefined, true]]);
+  assert.deepEqual(read(tables.pm.skills["16321"].d).timed.map((x) => x.status), ["寄生", "中毒"]);
+  assert.deepEqual(read(tables.pm.skills["22039"].d).timed.map((x) => [x.kind, x.turns]), [["mirror", 5], ["power", 5], ["guard", 5]]);
+  assert.deepEqual(read(tables.pm.skills["31061"].d).statuses[0].cond, { hitsIn: [1, 3] });
+  assert.deepEqual(read(tables.pm.skills["32051"].d).powerIf, [{ cond: { foeStageMax: { stat: "def", n: -2 } }, mult: 2 }]);
+  assert.deepEqual(read(tables.pm.skills["16384"].d).stages.map((x) => x.cond), [{ dmgUnder: 400 }, { dmgOver: 399 }]);
+  assert.deepEqual(read(tables.pm.skills["20097"].d).timed, [{ who: "self", kind: "extra", turns: 2, n: 300, placeIf: { killed: true } }]);
+  assert.deepEqual(read(tables.pm.skills["14381"].d).timed[0].stack, 3);
+  // 千吨斩: one roll; 0.6 of the tiers' 95 is the second tier (2级).
+  const big = fight("千吨斩", () => 0.6);
+  big.e.act(big.b, big.b.mine, big.b.wild, skillNamed("千吨斩"));
+  assert.equal(big.b.wild.stages.def, -2);
+  // 刃爆: the slower one takes the other's 速度等级.
+  const blade = fight("刃爆");
+  blade.b.mine.stages.spd = -2;
+  blade.b.wild.stages.spd = 1;
+  blade.e.act(blade.b, blade.b.mine, blade.b.wild, skillNamed("刃爆"));
+  assert.deepEqual([blade.b.mine.stages.spd, blade.b.wild.stages.spd], [1, -2]);
+  // 幻灵虚冥印: 20% on the user (rng 0), else on the other.
+  for (const [rng, onMine] of [[0, true], [0.5, false]] as const) {
+    const fate = fight("幻灵虚冥印", () => rng);
+    fate.e.act(fate.b, fate.b.mine, fate.b.wild, skillNamed("幻灵虚冥印"));
+    const cut = (f: typeof fate.b.mine) => f.timed.some((x) => x.kind === "statmult" && x.mult === 0.5);
+    assert.deepEqual([cut(fate.b.mine), cut(fate.b.wild)], [onMine, !onMine]);
+  }
+  // 皇家救星: a blow taken clears the attacker's raised levels.
+  const save = fight("皇家救星");
+  save.e.act(save.b, save.b.mine, save.b.wild, skillNamed("皇家救星"));
+  save.b.wild.stages.atk = 2;
+  save.b.mine.stats[0] = save.b.mine.pet.hp = 99999;
+  save.e.act(save.b, save.b.wild, save.b.mine, 1016);
+  assert.equal(save.b.wild.stages.atk, 0);
+  // 战雄之王: half the time the heal instead of the raise (rng 0: the heal).
+  const king = fight("战雄之王");
+  king.e.act(king.b, king.b.mine, king.b.wild, skillNamed("战雄之王"));
+  king.b.mine.pet.hp = 1;
+  king.e.endOfTurn(king.b);
+  assert.ok(king.b.mine.pet.hp > 1);
+  assert.equal(king.b.mine.stages.atk, 0);
+  // 炽天使之力: the user's status goes at the round's end.
+  const angel = fight("炽天使之力");
+  angel.e.act(angel.b, angel.b.mine, angel.b.wild, skillNamed("炽天使之力"));
+  angel.b.mine.status = "中毒";
+  angel.b.mine.statusLeft = 3;
+  angel.e.endOfTurn(angel.b);
+  assert.equal(angel.b.mine.status, undefined);
+  // 真玄炽炎: each burn's hurt heals the giver 1/8.
+  const fire = fight("真玄炽炎");
+  fire.e.act(fire.b, fire.b.mine, fire.b.wild, skillNamed("真玄炽炎"));
+  assert.equal(fire.b.wild.status, "烧伤");
+  fire.b.mine.pet.hp = 1;
+  fire.e.endOfTurn(fire.b);
+  assert.equal(fire.b.mine.pet.hp, 1 + Math.floor(fire.b.mine.stats[0] / 8));
+});

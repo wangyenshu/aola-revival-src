@@ -2185,8 +2185,18 @@ package mmo.petfightnew
       /** 亚比: the bag, to change the 亚比 that fights (or must, after one fell). */
       private function petPage():void
       {
-         var list:Array = me && me.battleView ? (me.battleView.pmList as Array) || [] : [];
+         var list:Array = me && me.battleView ? ((me.battleView.pmList as Array) || []).concat() : [];
          var activeId:int = int(view(me).i);
+         // In the bag's own order (the 亚比 out is not moved to the top), as the 亚比背包 has them.
+         var ord:Array = me && me.battleView && me.battleView.ord ? String(me.battleView.ord).split("#") : null;
+         if (ord != null)
+         {
+            list.sort(function(a:Object, b:Object):int
+            {
+               var ia:int = ord.indexOf(String(a.pmSView.i)), ib:int = ord.indexOf(String(b.pmSView.i));
+               return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+            });
+         }
          for (var i:int = 0; i < list.length && i < 6; i++)
          {
             var s:Object = list[i].pmSView;

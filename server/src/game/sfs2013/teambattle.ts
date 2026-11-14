@@ -441,7 +441,13 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
         acts.push({ att: f, id: 0, foe, bean: true, order: [99, 0, rng()] });
         continue;
       }
-      const id = e.wildChoice(tf.canon);
+      // Its 究极变身 (坐骑召唤) first, before the skills; its 超奥义 the first turn it may.
+      const plan = e.aiTurn(tf.canon, f);
+      if ("change" in plan) {
+        all(tf, e, out, e.change(tf.canon, f));
+        continue;
+      }
+      const id = plan.skill;
       acts.push({ att: f, id, foe, order: [...e.orderOf(f, id), rng()] });
     }
     acts.sort((a, b) => b.order[0] - a.order[0] || b.order[1] - a.order[1] || b.order[2] - a.order[2]);
@@ -603,8 +609,9 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       const pet = (h.owner.pets ?? []).find((p) => p.hp > 0)!;
       return { id: h.owner.id, name: h.name, session: h.session, owner: h.owner, f: fighter(0, pet, h.owner.id, t), tar: 0, must: false, out: false, ...(h.owner.id < 0 ? { bot: true } : {}) };
     });
-    const foes = foeList.map((x) => {
-      const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), today);
+    const foes = foeList.map((x, k) => {
+      // Ids of their own (a 超奥义 is once a battle for each).
+      const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), today, 9900 + k);
       p.hp = statsOf(p, t)[0];
       return fighter(1, p, 0, t);
     });

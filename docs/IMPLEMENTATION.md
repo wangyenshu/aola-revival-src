@@ -278,7 +278,15 @@ The 2013 server's rules are lost. The main reconstructions:
   对方每次受到X伤害则… is an `ontick` effect on the foe while it has X, acting
   each time X hurts it; 冰冻, which does no damage in the 2013 rules, acts at
   each round's end (reconstructed). 提升自己…或削弱对方… lands by its chance and
-  is then one or the other, half and half. 434 of the 3,117 later skills keep
+  is then one or the other, half and half. A lowering by tiers is one roll (千吨斩: 50% 1级,
+  25% 2级 …, `tiers`); a chance can be sure when the user moves first (断锋, `condChance`); a
+  status's hurt can heal the giver or bring back its lowered levels (真玄炽炎: `ontick` with
+  `healF`, `restore`); a raise each round can be a heal instead, half the time (战雄之王,
+  `orHeal`), or come only after a round the holder was not hurt in (幻甲, `unhurt`);
+  每回合清除自己不良状态 is `cleanse`; 幻灵虚冥印's halving falls on the user by its chance;
+  神威冲击's power (威力最高为500) is the most at twice the other's 速度 (RECONSTRUCTED);
+  对红莲羽朱雀必定造成4倍伤害 is `foeNamed` (the later bosses some skills name are not of this
+  game). 361 of the 3,117 later skills keep
   words with no rule (重生 …), which do nothing. A status in a condition's head (若对方已冰冻,
   当对方烧伤时) is not read as one given. A 先发 skill's changes under 若本回合(未)受到攻击
   (神圣考验) are kept for the round's end (`atEnd`, the fighter's `endStages`), when it is known
@@ -320,7 +328,7 @@ The 2013 server's rules are lost. The main reconstructions:
   提升全场X系技能威力 / 伤害抵抗 for some rounds a `typeField` on both sides; a skill that fails unless
   the other attacks (强袭陷阱, `needFoeAttack`); 抵挡伤害并反击 when first, or a fixed counter of
   N~M (斗转星移, 时空突袭: shield `ifFirst`, `flat`); what comes when the skill knocks the other out
-  (原初之一, 源灵镇魂: `onKill`); 令对方X数值减半 (万界必破: `valueCut`); 若自己体力少于一半则效果翻倍
+  (原初之一, 源灵镇魂: `onKill`); a blow that knocks the other out still gives its 异常状态 and its other's 等级 falls (`koBy`, the 2411 telling them before the 倒下); 令对方X数值减半 (万界必破: `valueCut`); 若自己体力少于一半则效果翻倍
   (`effectDoubleIf`, read after the readers that double one stage or status themselves). A learnset is taken by level whatever the table's order (12 later rows are out of order: 天极鲸, 时空巨龙 …), and a 亚比 below its first skill's level (小龙鸟, 暗行罗刹) knows that first skill. 混乱 lasts 2 or 3 of the confused one's
   actions (or a skill's own 回合); the skill is used as ever (its PP, its film), and an
   attacking one hits the user itself instead one time in three (a 40-power blow of its own
@@ -566,6 +574,8 @@ The battle screen (`pet/petfightnew`) and battle entry
 (`pet/loginpetfightnew`, `IPetFight`) are rebuilt after official 2011–12
 screenshots, on the 2013 PetClient protocol: `54_2` starts a fight, `1401`
 to `1405` are the player's actions, `2401` to `2422` the server's replies.
+The 亚比 page of the battle lists the 亚比 in the order of the 亚比背包 (the 2401
+view's `ord`).
 Battle sprites are `fightassets/pet<race>`; a 亚比 without a sprite is shown
 as its large picture, and sprites without a back view are mirrored. A sprite
 stands in frame 1, is hurt in frame 2, attacks in frame 4 and plays a status
@@ -596,7 +606,7 @@ the 亚比 becomes its 究极 form (the pet table's PMJiujiData of its line, at 
 form's skills and the row's points added, for its 究极回合数 after the round it changed
 in; then (or when it falls, is switched out, or the battle ends) the record kept has
 the same share of its 体力. Again once a form is over (the later BigSkillMCHandler_ChangeView
-is 究极变身 again when the form ends: no once a battle); in a 亚比对战 for either player (`duel.ts`: 1407 a choice of the turn, changed before the skills, as against a wild 亚比; 2417 turned round, so the other's screen changes its far 亚比, `changeForm` with the far side's movie<form>_1). The two 战骑 are
+is 究极变身 again when the form ends: no once a battle). A wild 亚比 or a boss (`aiTurn`) changes first, and again as soon as it can once its form is over, and then uses its 超奥义, once, before its other skills; in a 亚比对战 for either player (`duel.ts`: 1407 a choice of the turn, changed before the skills, as against a wild 亚比; 2417 turned round, so the other's screen changes its far 亚比, `changeForm` with the far side's movie<form>_1). The two 战骑 are
 契约 (jiujiType 2): their row has no points and 9999 rounds, and `gen_pmdata.py` adds the
 PMJiujiQiyueData of the same 等级 (`qy`: 回复最大体力值 100%, 伤害抗性 60%, 速度等级 +3, the
 契约技能's name and words); their change is 坐骑召唤 (2417 `qiyue`), the 伤害抗性 is taken off

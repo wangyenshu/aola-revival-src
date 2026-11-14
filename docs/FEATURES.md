@@ -889,7 +889,8 @@ run pays 晶豆, as its end panel says.
 
 - Battles against wild 亚比 in 124 rooms (幽冥大殿's 金银球, 小金小银 and, now and
   then, 金银童子 among them), task 亚比, bosses and NPCs: skills,
-  attributes, statuses, items, switching, escaping, the boss films.
+  attributes, statuses, items, switching (the 亚比 in the order of the 亚比背包), escaping,
+  the boss films.
   Every skill plays its 亚比's move (special and status skills too) and its
   animation (those with none of their own the later generic one for their 属性; status
   skills without one show only the 亚比's move), the blow landing at the animation's att frame; the 135 that fill the
@@ -909,13 +910,15 @@ run pays 晶豆, as its end panel says.
 - 超奥义: the 63 亚比 to 2395 with one (most of them 超系) have the 超奥义 button above the
   skills (its tip: name, kind, 威力, used or not, what it does), a fifth skill used once a
   battle, after its own movie over the screen (pet/aoyitakeeffectmovie; for either side's 亚比,
-  in a 亚比对战 too). All 59 of them work in
+  in a 亚比对战 too). A wild 亚比 or a boss with a 超奥义 uses it first, and one with a 究极变身 or
+  坐骑 changes first, and again as soon as its form is over. All 59 of them work in
   battle, the later mechanics they name included (states such as 风暴 and 狂战, the marks the
   亚比's other skills give, 诅咒, 元素, 电能 …); a 战界奥义 changes the battle background
   while its 亚比 is out (23 backgrounds of the later game).
 - 异常状态 as the later game's icons in a row below each 亚比's name, both sides (睡眠, 中毒,
   害怕, 诅咒, 麻痹, 混乱, 冰冻, 寄生, 烧伤, 束缚, 衰弱), the rounds left on them; the mouse
-  over one shows its name, what it does and 剩余持续回合数.
+  over one shows its name, what it does and 剩余持续回合数. A skill's 异常状态 and its lowering of
+  the other's 等级 still come when the blow knocks the other out.
 - Skills that change the background: 夜之域 (a starry night, for its 3 rounds) and 星神之域
   (a star cloud, 4 rounds) besides the 战界奥义 and the 圣域.
 - 圣域 (2014): a field at a time. 41 亚比 of 2014 bring one by their 特性 when they come out
@@ -928,7 +931,7 @@ run pays 晶豆, as its end panel says.
   for some rounds, each round's stage changes, heals and statuses, the next turn's sure hit
   and drain, 对方每次受到X伤害则… (each time a status hurts the foe), 提升自己…或削弱对方…,
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
-  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,683 of the 3,117
+  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,756 of the 3,117
   skills of the 亚比 to 2395 are read to the last word, every 超奥义 among them. A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.
