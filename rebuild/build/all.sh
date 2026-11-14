@@ -245,20 +245,23 @@ unset GEN
 # points the form gets rising over it (AbilityMovie, character 3373) and the form going back
 # (ChangeViewEndMovie, character 376). And the digits of a 连击's numbers: the red of each hit
 # (HitDigits, character 2374, MultipleDecHp's) and the yellow of the whole (TotalDigits, 2357,
-# StrongDecHp's).
-rm -rf "$OUT/attrlevel" "$OUT/bigskill" "$OUT/cvend" "$OUT/ability" "$OUT/hitnum"
+# StrongDecHp's). And the cursor while a team battle's skill is aimed (TargetCursor: character 2935, the
+# later ChangeMouse; frame 1 a foe, 2 a teammate).
+rm -rf "$OUT/attrlevel" "$OUT/bigskill" "$OUT/cvend" "$OUT/ability" "$OUT/hitnum" "$OUT/tcursor"
 java -jar "$FFDEC" -selectid 2837 -format sprite:swf -export sprite "$OUT/attrlevel" "$(art pet/petfightnew.swf)" > /dev/null
 java -jar "$FFDEC" -selectid 898 -format sprite:swf -export sprite "$OUT/bigskill" "$(art pet/petfightnew.swf)" > /dev/null
 java -jar "$FFDEC" -selectid 376 -format sprite:swf -export sprite "$OUT/cvend" "$(art pet/petfightnew.swf)" > /dev/null
 java -jar "$FFDEC" -selectid 3373 -format sprite:swf -export sprite "$OUT/ability" "$(art pet/petfightnew.swf)" > /dev/null
 java -jar "$FFDEC" -selectid 2374,2357 -format sprite:swf -export sprite "$OUT/hitnum" "$(art pet/petfightnew.swf)" > /dev/null
+java -jar "$FFDEC" -selectid 2935 -format sprite:swf -export sprite "$OUT/tcursor" "$(art pet/petfightnew.swf)" > /dev/null
 python3 "$TOOLS/swf_transplant.py" --art "$(ls "$OUT"/attrlevel/DefineSprite_2837*/1.swf)" --wrap-root 2837 \
   --add-art "$(ls "$OUT"/bigskill/DefineSprite_898*/1.swf)=898" \
   --add-sprite "$(art pet/petfightnew.swf)=376=$(ls -d "$OUT"/cvend/DefineSprite_376*)" --add-sprite "$(art pet/petfightnew.swf)=2374=$(ls -d "$OUT"/hitnum/DefineSprite_2374*)" --add-sprite "$(art pet/petfightnew.swf)=2357=$(ls -d "$OUT"/hitnum/DefineSprite_2357*)" \
+  --add-sprite "$(art pet/petfightnew.swf)=2935=$(ls -d "$OUT"/tcursor/DefineSprite_2935*)" \
   --add-art "$(ls "$OUT"/ability/DefineSprite_3373*/1.swf)=3373" --image-shapes --drop-art-abc \
   --code "$OUT/petfight.swf" --bind 0=mmo.petfightnew.DocLoginPetFight --bind 2837=mmo.petfightnew.AttributeLevelPanel \
-  --bind 898=mmo.petfightnew.BigSkillButton --bind 376=mmo.petfightnew.ChangeViewEndMovie --bind 3373=mmo.petfightnew.AbilityMovie --bind 2374=mmo.petfightnew.HitDigits --bind 2357=mmo.petfightnew.TotalDigits \
-  --note "REBUILT pet/loginpetfightnew (aola-revival); its 属性等级 panel, big-skill button, 究极 movies and 连击 digits are characters 2837, 898, 376, 3373, 2374 and 2357 of the later pet/petfightnew" \
+  --bind 898=mmo.petfightnew.BigSkillButton --bind 376=mmo.petfightnew.ChangeViewEndMovie --bind 3373=mmo.petfightnew.AbilityMovie --bind 2374=mmo.petfightnew.HitDigits --bind 2357=mmo.petfightnew.TotalDigits --bind 2935=mmo.petfightnew.TargetCursor \
+  --note "REBUILT pet/loginpetfightnew (aola-revival); its 属性等级 panel, big-skill button, 究极 movies, 连击 digits and aiming cursor are characters 2837, 898, 376, 3373, 2374, 2357 and 2935 of the later pet/petfightnew" \
   --out "$W/pet/loginpetfightnew.swf%3F1210"
 
 # The HELLO in scenes: rebuilt init/robotmanager (its menu, the wheel of December 2012, drawn,
@@ -314,6 +317,13 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art catalog/egg1.swf)" --code "$OUT/
   --bind 165=mmo.itemcatalog.Egg1_1 --bind 25=mmo.itemcatalog.PetEggPanel --bind 6=mmo.itemcatalog.BuyBtn --bind 107=mmo.itemcatalog.EggPageBar \
   --note "REBUILT catalog/egg1 (aola-revival) on the art of its 2016 copy" \
   --out "$W/catalog/egg1.swf%3F130117"
+# The 动物园手册 (book201113, the zoo's btnZooBook; catalog/zoohandbook1, its 2018 copy): its
+# page without the later 珍藏 row and 观看教学动画.
+build catalogpages mmo/zoo/DocZooHandBook.as zoohandbook-code.swf ""
+python3 "$TOOLS/swf_transplant.py" --art "$(art catalog/zoohandbook1.swf)" --code "$OUT/zoohandbook-code.swf" --drop-art-abc \
+  --bind 65=mmo.zoo.ZooHandBook1_1 --bind 85=mmo.zoo.ZooHandBookContainer \
+  --note "REBUILT catalog/zoohandbook1 (aola-revival) on the art of its 2018 copy" \
+  --out "$W/catalog/zoohandbook1.swf%3F1210"
 
 # Scene chat: rebuilt baseservice/scenetalk (the chat box is in the rebuilt control bar).
 build scenetalk mmo/scenetalk/DocClass.as scenetalk.swf "baseservice/scenetalk.swf%3F1210"

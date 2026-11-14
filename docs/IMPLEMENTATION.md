@@ -297,9 +297,39 @@ The 2013 server's rules are lost. The main reconstructions:
   for levels (N of them each, or N single ones among some), values, a heal, PP, rounds of guard,
   and before the blow more hits, power or 秒杀 (燃烧殆尽: RECONSTRUCTED 10% a layer); counted, for a
   chance (苍炎), a drain (暗夜梅兰), 诅咒 (魔·诅咒) or a condition (若对方有火凤之印则…); given each
-  round up to a most (超上古之心: 6). 每回合提升伤害抗性N% grows by N each round (龙卷旋锋). 258 of
-  the 3,117 later skills (read as the battle reads them, the skills they set off by name known) keep
-  words with no rule (重生 …), which do nothing. A status in a condition's head (若对方已冰冻,
+  round up to a most (超上古之心: 6). 每回合提升伤害抗性N% grows by N each round (龙卷旋锋). A
+  condition can be turned round (若未触发秒杀效果, 否则, 超暗黑系以外: `{ not }`) or be the other's
+  属性 (`foeAttr`); a lasting effect can be one of two, half and half (破碎空灵球: `alt`), a state one of
+  some (元素召唤: 寒水, 熔火 or 天雷; their 寒水状态时… are conditions); 每回合有N%概率令对方被秒杀 is
+  `reaper`; 对方已中异常状态则吸收…，否则附加一个异常状态 is one or the other (理智崩坏). Skills that only
+  copy the other's raised levels (闪现, 能力召唤) now read them (they had copied nothing). Some
+  effects wait: for the next round (下回合击败对方… / 下回合造成伤害为偶数则…: `nextHit` on the first
+  blow; 下回合若出手时未受到伤害则…: `atAct`; 下回合使用技能X效果中的概率翻倍: `chanceUp`), for a status to
+  go (睡眠解除时 / 对方混乱解除时 / 冰冻效果消失时: `statusEnd`), for their own end (效果结束时 / 感应结束后
+  / N回合后触发技能X: `later`), for the holder's fall (N回合内被击败则…: `onfaint`) or for the next 亚比
+  out (为自己下一只出场的亚比提升…: `Battle.nextUp`). A round's end can ask what the round brought
+  (本回合所受伤害高于450, 若使用时体力值低于400点, 若回合末体力值少于60%: `when` on `stateEachTurn`).
+  在冥想空间中 / 在天启神界中 … (the spaces of the 超奥义) hold while the user's own 超奥义 of that name
+  lasts. RECONSTRUCTED: a skill's 一定概率 as ever 30% (东海神针's 下回合停止对方行动, 碎魂刹's 秒杀 at
+  the round's end, 超岩破碎's own status), 御海巨浪's 额外伤害 half the blow more, 御灵磁电's 一定的伤害值
+  a quarter, 战龙领域's damage 100 − 60 × the other's 速度等级 (at least 100). All 3,117
+  later skills are read to the last word (as the battle reads them, the skills they set off by name
+  known; `gen_pmdata.py` names a skill also when the words say 触发技能X的效果 / 触发X效果). The last of
+  them (batch H): damage put off and taken at the end (神谕盾: `delay`), heals from what either 亚比
+  loses (神照之域: `siphon`), points off each blow (月光圣盾: `cut`), effects lengthened and stacked by
+  blows taken (冥王霸体, 圣洁躯体: `extendAll`, `stackUp`), the other's levels lowered when its own are
+  (剑影无痕: `onlowered`), more 体力 at most for some rounds (王之血统: `maxHp`), a 护盾 that takes half of
+  each blow (超岩壁: `armourPart`) or turns into 体力 at the round's end (圣冕天下: `shieldHeal`), marks
+  spent for more with this use (封尘踏雪's 元素, 奥林匹斯之日's 天神之灵: `spend`), the lasting turns by marks
+  spent (神启白煞: `turnsByMark`), what the other's use of a kind of skill gives (超级力量·魄, 致命龙影:
+  `onuse`), points of values while a status lasts (焰翼之风: `pts`), a skill set off by name after the
+  blow under a condition (神域天炎, 无极炎: `trigger`), the 风暴易伤 of 龙魂佑 as the other's state 风暴
+  (`foeState`), a status whose chance grows with each use until it lands (天·斩: `growBy`). RECONSTRUCTED:
+  风暴易伤 5 rounds; 一定固定体力值 100; 月光圣盾's 秒杀 10%, 孤魂梦嗜's 20%; 星神之域's 免疫 half the blows;
+  杀戮盛宴's 若干次 2 to 5; 汉中双刃剑's damage twice the 体力 spent; 噬月碎星 100 a level; 英雄变身 30%, 50
+  体力 a level cleared; 圣冕天下's 护盾 its 攻击 value; 乐天美梦's heal half the share of 体力 lost; 超启觉醒
+  20% a 梵印; 天芒之刺 15% a round gathered; 泰山玄武拳 10%, 10% more a use; 流光之矛 from 20%;
+  幻幕杀机 20% (doubled in either space, four times in both). A status in a condition's head (若对方已冰冻,
   当对方烧伤时) is not read as one given. A 先发 skill's changes under 若本回合(未)受到攻击
   (神圣考验) are kept for the round's end (`atEnd`, the fighter's `endStages`), when it is known
   whether it was hit. 若本回合不死，则将受到的伤害的N倍返还给对方 (乾坤霸体, 后发) is a counter of
@@ -433,8 +463,8 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `shikarsky` | 猎空's 守护者之战 panel (dailyactivity/bosspanel/shikarskybosspanel, August 2013), on its art |
 | `fbservice`, `fbteam`, `fbchoosepanel` | the 四大副本 (later code on the 2013 interfaces) |
 | `spacetime` | 时空隧道 (later code) |
-| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013) |
-| `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art |
+| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013), the 动物园手册 (book201113) a book that only tells (`TOLD`: its page file counts when it sells nothing) |
+| `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art; the 动物园手册's page (catalog/zoohandbook1, book201113, the zoo's btnZooBook), on its 2018 art without the later 珍藏 row and 观看教学动画 |
 | `house`, `housecommon`, `garden`, `zoo` | the 小屋 (with yz/plantdecorator: the trees made furniture), the 家园, the 动物园 |
 | `zoopanels` | the 动物园's 2012 panels on their art (their later code cannot run on the 2013 files): the 动物仓库 (zoo/zoores_1), 动物园信息 (zoo/zoores), an animal's panel (zoo/petbreedingservice), each a module `zoo/revival/*` |
 | `treemanager`, `treepanelres`, `plantitemview` | the 植树盆's 2012 tree panel and films (yz/treemanager, on the art of its later copy), its 盆栽道具 and 守护亚比 panels (yz/panel_res, April 2012 art), the 盆栽道具's pictures (plantitem/view1 … view7, the era files lost: drawn from the 种植手册 and the tree manager's art) |
@@ -521,7 +551,7 @@ The modules and the emulator read tables generated once from the decompiled
 | `rebuild/gen/petdict/`, `revival/pets.json` | `gen_pets.py` | the 亚比 dictionary and species data: the 图鉴 rows to 2395 and the 超系 forms of those (`--top 2395 --pmdata`) |
 | `rebuild/gen/petdict/`, `revival/pets.json` (after `gen_pmdata.py`) | `dict_forms.py` | the 图鉴 rows of the 97 亚比 that only fight (究极 forms, 图腾, 星石, bosses' forms; not 斗魂星云棒 246, a copy of 245): name, 身高, 体重 from the later pet table, 克制 lists of their 亚比 or of their 属性, 获得方式 由X究极变身而成。 or 无法获得。 |
 | `tools/data/pets-original.json` | (by hand) | 亚比 the later table changed, as they were in 2013–14 (伊乐 1884, 圣·天伊 1896: 种族值, 光明+神秘, learnsets; from the 4399 tables of the time): `gen_pmdata.py --original` and `gen_pets.py` put them in place of the later rows; a saved 亚比 that learnt a skill the tables no longer have gets its learnset's instead |
-| `revival/pmdata.json` | `gen_pmdata.py` | battle data: base stats, skills, learnsets, attribute chart, experience curves; with `--upto 2395` every species of the later table to 2395, the 超系 and 究极 forms of those, the 究极 table at each line's top 等级 and the 圣域 rows (PMWeather: 圣域技能, 圣域, 特性) |
+| `revival/pmdata.json` | `gen_pmdata.py` | battle data: base stats, skills (with whom each is for, `r`, the later SkillRange), learnsets, attribute chart, experience curves; with `--upto 2395` every species of the later table to 2395, the 超系 and 究极 forms of those, the 究极 table at each line's top 等级 and the 圣域 rows (PMWeather: 圣域技能, 圣域, 特性) |
 | `rebuild/gen/petfollow/` | `gen_petclothes.py` | the walking figures (scene clothes) of the 亚比 the 2013 tables lack |
 | `rebuild/gen/wildpet/`, `revival/wildpets.json` | `gen_wildpets.py`, `map_pets.py` | wild 亚比 per room, levels, battle backgrounds |
 | `rebuild/gen/bconfig/` | `gen_bconfig.py` | the catalog books and their pages |
@@ -795,12 +825,26 @@ fighters at, the views (pmmList) every fighter with its place (`battleView.tm`: 
 player's name, the leader, or a foe). A turn waits for every member's choice
 (CHOOSE_MS for a page that does not choose), switches and 道具 first, then every act by
 `orderOf` (priority, then speed; ties at random), each member at his foe (the next
-standing when it fell), each foe at a member's 亚比 at random. All foes down: each
+standing when it fell), each foe at a member's 亚比 at random. Whom a skill is for is its
+range, the later SkillRange (pmdata `r`, column 13 of the later PMSkill rows; the skill list
+of a 亚比 sends it to the page): one foe (3, the one chosen), a random foe (5, 7, 11), the
+other side (6, 10: the act on the one chosen, then `act(…, { extra })` on each other one, the
+same blow with its own chances and no PP, words or effects on the user; `foeSide`), all but
+the user (8) or all (9: the user's teammates too), two foes (4); a teammate (1: chosen by the
+page, `act(…, { ally })`: what the skill does for the user's side goes to that one,
+`shareLines`), or the user's whole side (2: the act, then `shareLines` for each teammate). A
+foe's skill for a teammate goes to one of its side at random. All foes down: each
 member's `reward` (battle.ts `winReward`, the experience of the strongest foe for his
 亚比 standing) and the spec's `onWin` for him. The client's FightPanel keeps one view a
 place (`views`, `pv`; `placeAt`: TEAM_AT, the foes up the left, the team down the right),
-the far 亚比's label for each other one (SideTag), and the foe chosen (`tgt`, sent as
-tarSId). `revival_teamtest` (?dev=1) makes one with computer teammates for the
+the far 亚比's label for each other one (SideTag), and the target chosen after the skill, as
+the later SmallSkillMC asks it: a skill for one foe or one teammate, with more than one
+standing that it can be for, waits for a click on one (`startPick`: the later ChangeMouse
+cursor, character 2935 of pet/petfightnew bound to TargetCursor, a sword over the foes and a
+shield over the team; the 亚比 under it glowing as MCPetContainer's applayGlow), sent as
+tarSId (a foe's place, or 0, 2, 4 for my side); the others go at once. A fallen 亚比 plays the
+later McPetDie (pet/petfightnew_res, loaded with the battle: a burst at its feet, the 亚比
+shrinking away from the 5th frame), and in a team battle its label goes with it. `revival_teamtest` (?dev=1) makes one with computer teammates for the
 walk-throughs.
 
 ### Bosses

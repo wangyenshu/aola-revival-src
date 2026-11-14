@@ -1,12 +1,14 @@
 package mmo.zoo.revival
 {
+   import flash.display.DisplayObject;
    import flash.display.MovieClip;
    import flash.display.SimpleButton;
+   import flash.display.Sprite;
    import flash.events.MouseEvent;
+   import flash.geom.Rectangle;
    import flash.text.TextField;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
-   import mmo.interfaces.ServiceContainer;
-   import mmo.revival.RLog;
+   import mmo.revival.RAvatar;
 
    /**
     * REBUILT 动物园信息: the era ZooInfoPanel (zoo/zoores, 2011–12) on its art: the owner and
@@ -50,7 +52,9 @@ package mmo.zoo.revival
          super();
          stop();
          var lv:int = int(info.lv), exp:int = int(info.exp), next:int = Math.max(int(info.next), exp, 1);
-         btnClose.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void { ModalDialogManager.getInstance().removeModalDialog(InfoPanel(MovieClip(e.currentTarget).parent)); });
+         // ✕: the panel goes (its button is a SimpleButton: the panel is this one, not the button's parent cast).
+         var self:InfoPanel = this;
+         btnClose.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void { ModalDialogManager.getInstance().removeModalDialog(self); });
          txtOwner.text = who;
          txtLevel.text = String(lv);
          var t:int = 0;
@@ -72,12 +76,25 @@ package mmo.zoo.revival
             text(nextExpend, "txtFeedCountNew", "-");
             text(nextLevelMC, "levelNext", String(lv + 1));
          }
+         // The owner's picture: his whole avatar fitted into the frame by its bounds (head: the frame's
+         // mask beside its holder "head"); put at 0,0 at half its size only its shoes showed.
          var holder:MovieClip = head ? head.getChildByName("head") as MovieClip : null;
          if (holder != null)
          {
-            ServiceContainer.instance.tryGetService("UserAvatarService", function(s:Object, o:Object = null):void
+            var frame:Rectangle = null;
+            for (var k:int = 0; k < head.numChildren; k++)
             {
-               try { s.showUserAvatar(String(info.un), holder, 0.5, 0.5, 0, 0); } catch (e:Error) { RLog.error("zoo info avatar", e); }
+               var d:DisplayObject = head.getChildAt(k);
+               if (d != holder) frame = d.getBounds(holder);
+            }
+            if (frame == null || frame.width < 10) frame = new Rectangle(-11, -6, 98, 97);
+            RAvatar.show(String(info.un), holder, function(sp:Sprite, b:Rectangle):Boolean
+            {
+               var f:Number = Math.min((frame.height - 6) / b.height, (frame.width - 6) / b.width);
+               sp.scaleX = sp.scaleY = f;
+               sp.x = frame.x + frame.width / 2 - (b.left + b.width / 2) * f;
+               sp.y = frame.bottom - 3 - b.bottom * f;
+               return false;
             });
          }
       }

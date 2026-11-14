@@ -931,8 +931,9 @@ run pays 晶豆, as its end panel says.
   for some rounds, each round's stage changes, heals and statuses, the next turn's sure hit
   and drain, 对方每次受到X伤害则… (each time a status hurts the foe), 提升自己…或削弱对方…,
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
-  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,859 of the 3,117
-  skills of the 亚比 to 2395 are read to the last word, every 超奥义 among them. A status
+  skills set off by name, states, 诅咒, points of values (提升全数值N点), 元素 and other marks
+  spent for more, damage put off (延缓), 护盾 that take part of a blow; all 3,117 skills of the
+  亚比 to 2395 are read to the last word, and every 超奥义. A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.
 - 伊乐 and 圣·天伊 are as in 2013–14, not as the later game remade them: 光明+神秘, their
@@ -1059,7 +1060,8 @@ run pays 晶豆, as its end panel says.
 - The 小屋 (空间舱 and the other house types): furniture from the catalog,
   decorating, storage; the trees made furniture (收为家具) put down there.
 - The 动物园: forty animals that grow, can be fed and harvested, and may turn
-  into 亚比; the 手册, selling grown animals; its 2012 panels on their art: the
+  into 亚比; the 动物园手册 (the original book201113 on its art, without its 珍藏 row),
+  selling grown animals; its 2012 panels on their art: the
   动物仓库 strip (幼仔, 成熟动物, 道具), an animal's panel (收获, 道具, 玩耍, 放生),
   动物园信息, and the 饲料机 with the era's rules (it holds 800 points of 饲料, each
   growing animal eats 6 an hour, an empty machine leaves them hungry and not

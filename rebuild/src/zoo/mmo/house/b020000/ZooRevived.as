@@ -9,12 +9,15 @@ package mmo.house.b020000
    import flash.events.MouseEvent;
    import flash.geom.Point;
    import flash.text.TextField;
+   import mmo.common.ProgressFullSprite;
    import mmo.common.dialog.NewDialog;
    import mmo.common.utils.tips.TipsManager;
    import mmo.framework.comm.SocketClient;
    import mmo.framework.comm.SocketClientEvent;
    import mmo.housecommon.HouseBase;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.ServiceNames;
+   import mmo.interfaces.catalog.IBookClubService;
    import mmo.interfaces.team.ITeamService;
    import mmo.loader.layer.LayerManager;
    import mmo.play.scene.SceneManager;
@@ -30,7 +33,7 @@ package mmo.house.b020000
     * of the later copy (January 2021) with code written for the 2013 engine:
     * the planes 动物保卫战 and 动物捕捉 (the 生态园 games, as the era
     * ZooEntrancePanel opens them, coming back to the 生态园), the signs to
-    * the 生态园 and back to 我的家园, the 手册, the zoo's sign with its name
+    * the 生态园 and back to 我的家园, the 动物园手册 (book201113), the zoo's sign with its name
     * and level, the 饲料机 (the era's: animals eat from it and go hungry when it is empty),
     * and the animals
     * themselves, which walk the lawn, fly over it or swim in the tank. The
@@ -86,7 +89,16 @@ package mmo.house.b020000
          var tips:TipsManager = TipsManager.getInstance();
          clickable(background.getChildByName("feichuan"), "动物保卫战", function():void { game("gamePvZ"); });
          clickable(background.getChildByName("btnGuard"), "动物捕捉", function():void { game("gameCatchAnimal"); });
-         clickable(background.getChildByName("btnZooBook"), "动物手册", ZooBook.show);
+         // The 动物园手册 (book201113, catalog/zoohandbook), as the later BookHelper opens it.
+         clickable(background.getChildByName("btnZooBook"), "动物园手册", function():void
+         {
+            ProgressFullSprite.show();
+            ServiceContainer.instance.tryGetService(ServiceNames.HandBookService, function(svc:IBookClubService, o:Object = null):void
+            {
+               ProgressFullSprite.close();
+               svc.showPage("book201113");
+            });
+         });
          clickable(background.getChildByName("btnZooInfo"), "动物园", function():void
          {
             wantInfo = true;

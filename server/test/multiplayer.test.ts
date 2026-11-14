@@ -956,6 +956,50 @@ test("组队挑战: the leader's wild 亚比 comes once for each player, both fi
   assert.equal(ends[0]!.raceId, 10);
 });
 
+test("组队挑战: a skill for a teammate goes to the one chosen, a skill for the other side hits every foe", async () => {
+  const { a, b, host } = await twoPlayers(true);
+  for (const c of [a, b]) c.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 60 });
+  await a.wait("revival_toolbox");
+  await b.wait("revival_toolbox");
+  // A's 亚比 knows 香甜气息 (削弱对方全体回避等级1级: range 6) and has little 体力 left; B's 圣光祝福 (治愈我方单个亚比: range 1).
+  for (const [who, skill, hp] of [["奥拉A", 1102, 30], ["奥拉B", 19067, 0]] as const) {
+    const key = `user/${encodeURIComponent(who)}`;
+    const rec = (await host.emulator.store.get<{ pets: { hp: number; skills: unknown[] }[] }>(key))!;
+    rec.pets[0].skills = [{ id: skill, name: "", pp: 20, max: 20 }];
+    if (hp) rec.pets[0].hp = hp;
+    await host.emulator.store.set(key, rec);
+  }
+  await team(a, b);
+  a.join("aixiscene2");
+  b.join("aixiscene2");
+  await tick();
+  a.xt("PetExtension", "54_2", { raceId: 10, level: 2 });
+  const ja = (await a.wait("2303"))!;
+  await b.wait("2303");
+  // The page knows whom each skill is for (r: 6 the other side, 1 a teammate).
+  const skillsOf = (m: Record<string, unknown>) => (m.pmmList as { battleView: { slotId: number; pmList: { skills: { id: number; r?: number }[] }[] } }[]).find((v) => v.battleView.slotId === 0)!.battleView.pmList[0].skills;
+  assert.equal(skillsOf(ja)[0].r, 6);
+  a.xts();
+  b.xts();
+  // B aims his skill at A (on B's page A is at place 2); A's goes at the other side.
+  a.xt("PocketMonsterExtension", "1401", { skillId: 1102, tarSId: 1 });
+  b.xt("PocketMonsterExtension", "1401", { skillId: 19067, tarSId: 2 });
+  assert.ok(await a.wait("2402"), "the next turn");
+  const seen = a.xts();
+  const acts = seen.filter((o) => o._cmd === "2411");
+  // On A's page: his own skill at 1 and at 3; B's (from 2) at A (0), a teammate's.
+  assert.deepEqual(acts.filter((o) => o.reqSId === 0).map((o) => o.tarSId).sort(), [1, 3]);
+  const heal = acts.find((o) => o.reqSId === 2)!;
+  assert.equal(heal.tarSId, 0);
+  assert.equal(heal.ally, true);
+  // 圣光祝福's heal each round is A's.
+  const hp = (m: Record<string, unknown>) => (m.pmmList as { battleView: { slotId: number; pmList: { pmSView: { c0: number } }[] } }[]).find((v) => v.battleView.slotId === 0)!.battleView.pmList[0].pmSView.c0;
+  const last = seen.filter((o) => o.pmmList).pop()!;
+  assert.ok(hp(last) > 30, "A was healed");
+  a.xt("PocketMonsterExtension", "1404");
+  assert.equal((await a.wait("2414"))?.isEscape, true);
+});
+
 test("组队挑战: 雷纳瑞 and 魂斗鱼 come together against a team; another 守护者 is refused to a team", async () => {
   const { a, b } = await twoPlayers(true);
   for (const c of [a, b]) c.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 10 });

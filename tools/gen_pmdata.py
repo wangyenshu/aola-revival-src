@@ -23,7 +23,11 @@ they learn, the attribute table and the experience curves, and writes
                           "evo": "lv-id#lv-id", "learn": [[level, skill id], …]}},
      "skills": {"<id>": {"n": name, "old": original name, "p": power, "p1": single power,
                          "acc": accuracy %, "pp": PP, "pri": priority, "t": attribute,
-                         "k": 0 physical / 1 special / 2 status, "d": description}},
+                         "k": 0 physical / 1 special / 2 status, "d": description,
+                         "r": range when not one foe (column 13, the later SkillRange: 0 self,
+                         1 a teammate, 2 the user's side, 3 one foe (left out), 4 two foes, 5 a
+                         random foe, 6 the other side, 7 a random one, 8 all but the user, 9 all,
+                         10 the other side's ground, 11 a random one but the user)}},
      "chart": {"<atk attr>": {"<def attr>": multiplier, … only non-1 entries}},
      "exp": {"<curve>": [total exp at level 1, 2, …]}}
 
@@ -183,6 +187,8 @@ def main(argv=None) -> None:
                 "t": int(num(p[11])),
                 "k": int(num(p[12])),
                 "d": p[6] or p[5] or p[4],
+                # Whom it is for (the later SkillRange; 3, one foe, left out): a team battle's target.
+                **({"r": int(num(p[13], 3))} if int(num(p[13], 3)) != 3 else {}),
                 # 超奥义 type (column 19, PMSkill.aoyiType): 0 强袭, 1 潜能, 2 战界, 3 神化, 4 BOSS克星.
                 **aoyi,
             }
@@ -215,6 +221,8 @@ def main(argv=None) -> None:
             # As the reader writes them (skilltext.ts normalise): 灵兽之域•南 is the table's 灵兽之域·南,
             # 超·磁暴 its 超·磁爆.
             name = name.replace("•", "·").replace("超·磁暴", "超·磁爆")
+            # 触发技能狼尊炽焰的效果 / 触发炽火令效果 / 触发技能万物感召技能效果: the skill's name.
+            name = re.sub(r"(?:的)?(?:技能)?效果$", "", name)
             hit = by_name.get(name)
             if hit and name not in named:
                 named[name] = int(hit)

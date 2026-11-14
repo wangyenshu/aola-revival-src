@@ -16,7 +16,7 @@ import { AMO_BONUS, FISH_CATCH, FISH_PER_DAY } from "../server/src/game/sfs2013/
 import { NATURE_NAMES } from "../server/src/game/sfs2013/pmdata.ts";
 import { SOUL_PACK_ODDS, SOUL_PACKS } from "../server/src/game/sfs2013/sevenstar.ts";
 import { SY_SKILLS } from "../server/src/game/sfs2013/shengyu.ts";
-import { nameSkills, normalise, readSkill, type Cond, type SkillEffects, type StatKey, type StatusRoll, type Timed } from "../server/src/game/sfs2013/skilltext.ts";
+import { ATTRS, nameSkills, normalise, readSkill, type Cond, type SkillEffects, type StatKey, type StatusRoll, type Timed } from "../server/src/game/sfs2013/skilltext.ts";
 import { GENIUS_COMMON, GENIUS_MONEY, VARIATION } from "../server/src/game/sfs2013/yabistudy.ts";
 import { ANIMALS, CATCH_RATE, CATCH_RATES_FIRST, CATCH_SURE_PER_DAY, FODDER } from "../server/src/game/sfs2013/zoo.ts";
 
@@ -47,7 +47,7 @@ const statsText = (ks: StatKey[] | undefined) => (!ks?.length ? "" : ks.length =
 function condText(c: Cond | undefined): string {
   if (!c) return "";
   const share = (f: number) => (Math.abs(f - 1 / 3) < 1e-6 ? "1/3" : pct(f, 0));
-  if ("all" in c) return c.all.map(condText).join("且");
+  if ("all" in c) return c.all.map((x) => condText(x).replace(/时$/, "")).join("且") + "时";
   if ("foeStatus" in c) return `对方${c.foeStatus === "any" ? "处于异常状态" : `已${c.foeStatus}`}时`;
   if ("selfStatus" in c) return `自己${c.selfStatus === "any" ? "处于异常状态" : c.selfStatus.join("或")}时`;
   if ("foeHpBelow" in c) return `对方体力低于${share(c.foeHpBelow)}时`;
@@ -82,6 +82,24 @@ function condText(c: Cond | undefined): string {
   if ("foeStageMax" in c) return `对方${STAT[c.foeStageMax.stat]}等级≤${c.foeStageMax.n}时`;
   if ("foeStageSumMore" in c) return "对方属性等级之和大于自己时";
   if ("hasDigit" in c) return `伤害数字含${c.hasDigit}时`;
+  if ("not" in c) return `非（${condText(c.not).replace(/时$/, "")}）时`;
+  if ("foeAttr" in c) return `对方为${Object.entries(ATTRS).find(([, v]) => v === c.foeAttr)?.[0] ?? c.foeAttr}系时`;
+  if ("selfAttr" in c) return `自己为${Object.entries(ATTRS).find(([, v]) => v === c.selfAttr)?.[0] ?? c.selfAttr}系时`;
+  if ("usedBefore" in c) return `上次使用${c.usedBefore}后`;
+  if ("foeUps" in c) return "对方有属性提升时";
+  if ("boosted" in c) return "触发多倍时";
+  if ("selfStageOver" in c) return `自己${STAT[c.selfStageOver.stat]}等级大于${c.selfStageOver.n}时`;
+  if ("foeStageSumMin" in c) return `对方${statsText(c.foeStageSumMin.stats)}等级之和不小于${c.foeStageSumMin.n}时`;
+  if ("nthHit" in c) return `每第${c.nthHit}次命中时`;
+  if ("nthUse" in c) return `每第${c.nthUse}次使用时`;
+  if ("dmgEven" in c) return "伤害为偶数时";
+  if ("takenOver" in c) return `本回合受到伤害超过${c.takenOver}时`;
+  if ("useHpUnder" in c) return `使用时体力低于${c.useHpUnder}时`;
+  if ("revived" in c) return "本回合复活时";
+  if ("foeState" in c) return `对方处于${c.foeState}状态时`;
+  if ("foePpZero" in c) return "对方有技能PP为0时";
+  if ("markCmp" in c) return `${c.markCmp.a}${c.markCmp.op === ">" ? "多于" : c.markCmp.op === "<" ? "少于" : "等于"}${c.markCmp.b}时`;
+  if ("rolloutFirst" in c) return "第1回合";
   return "";
 }
 
@@ -118,15 +136,36 @@ const TIMED: Partial<Record<Timed["kind"], string>> = {
   painsplit: "回合末平分体力",
   onfatal: "受到致命伤害时挺住",
   onheal: "回复体力时",
+  reaper: "每回合末被秒杀",
 };
 
-const KIND: Partial<Record<Timed["kind"], string>> = { guard: "属性不能被削弱", blind: "难以命中", nostatus: "免疫异常状态", soak: "伤害转化为体力", upsTwice: "提升效果翻倍" };
+/** What a lasting effect's `then` does, in a few words (the holder is 自己 or 对方). */
+function thenText(t: SkillEffects, holder: string, other: string): string {
+  const st = t.statuses[0];
+  if (st) return `${st.self ? holder : other}${(st.pickOf ?? [st.name]).join("或")}`;
+  if (t.badStatuses) return `${other}附加${t.badStatuses.n}种不良状态`;
+  if (t.healAfter) return `${holder}回复最大体力值${pct(t.healAfter.f, 0)}`;
+  if (t.healLost) return `${holder}回复已损失体力值${pct(t.healLost, 0)}`;
+  if (t.healFull) return `${holder}回复全部体力`;
+  if (t.ppRange) return `${other}扣除全PP${t.ppRange.a}${t.ppRange.b !== t.ppRange.a ? `~${t.ppRange.b}` : ""}点`;
+  if (t.stealHp) return `吸取${other}${t.stealHp.n || pct(t.stealHp.f ?? 0, 0)}体力`;
+  if (t.timed.some((y) => y.kind === "reaper")) return `${other}回合末被秒杀`;
+  if (t.clearFoeUps) return `清除${other}提升的能力等级`;
+  if (t.copyFoeUps) return `复制${other}提升的能力等级`;
+  if (t.invert) return "倒置自身负面属性";
+  if (t.timed.some((y) => y.kind === "guard")) return "属性不能被削弱";
+  if (t.timed.some((y) => y.kind === "nostatus")) return "免疫异常状态";
+  if (t.stages.length) return `${t.stages[0].self ? holder : other}${statsText(t.stages[0].stats)}${lvl(t.stages[0].delta, t.stages[0].deltaMax)}`;
+  return "效果再次触发";
+}
+
+const KIND: Partial<Record<Timed["kind"], string>> = { guard: "属性不能被削弱", blind: "难以命中", nostatus: "免疫异常状态", soak: "伤害转化为体力", upsTwice: "提升效果翻倍", noRise: "属性不能提升" };
 
 /** A lasting effect's roll in a few words ("" when it rolls nothing). The holder is 自己 or 对方. */
 export function timedText(x: Omit<Timed, "who" | "turns"> & { who?: Timed["who"]; turns?: number }, c: (n: number) => string): string {
   const label = TIMED[x.kind];
   const ch = x.kind === "dodge" ? (x.phys ?? x.spec) : x.chance;
-  if (!label || ch === undefined || (ch >= 100 && x.kind !== "noact")) return "";
+  if (!label || ch === undefined || (ch >= 100 && x.kind !== "noact" && !x.orThen)) return "";
   const holder = x.who === "foe" ? "对方" : x.who === "both" ? "双方" : "自己";
   const other = x.who === "foe" ? "自己" : "对方";
   const onOther = x.kind === "onhit" || x.kind === "onhurt";
@@ -148,6 +187,7 @@ export function timedText(x: Omit<Timed, "who" | "turns"> & { who?: Timed["who"]
   else if (x.clearOwnUps || x.clear) what = `清除${holder}提升的能力等级`;
   else if (x.ko) what = `${other}被秒杀`;
   else if (x.kind === "onhit" && x.n === 1) what = `${other}害怕`;
+  else if (x.kind === "onhit" && x.n === 2) what = `清除${other}提升的能力等级`;
   else if (x.steal) what = `吸取${other}${x.steal}体力`;
   else if (x.rest) what = `${other}下回合无法行动`;
   else if (x.elements) what = `消耗1个元素令${other}进入其异常状态`;
@@ -156,15 +196,16 @@ export function timedText(x: Omit<Timed, "who" | "turns"> & { who?: Timed["who"]
   else if (x.curse) what = `${other}诅咒`;
   else if (x.heal) what = `${holder}回复${x.heal}体力`;
   else if (x.then) {
-    const t = x.then;
-    what = t.clearFoeUps ? `清除${other}提升的能力等级` : t.copyFoeUps ? `复制${other}提升的能力等级` : t.invert ? "倒置自身负面属性"
-      : t.timed.some((y) => y.kind === "guard") ? "属性不能被削弱" : t.timed.some((y) => y.kind === "nostatus") ? "免疫异常状态" : t.stages.length ? `${statsText(t.stages[0].stats)}${lvl(t.stages[0].delta)}` : "效果再次触发";
+    what = thenText(x.then, holder, other);
+    if (x.orThen) what += `或${thenText(x.orThen, holder, other)}（各半）`;
   }
-  return `${holder}${x.turns === undefined || x.turns >= 99 ? "" : `${x.turns}回合内`}${label}${what ? ` ${what}` : ""} ${c(ch)}`;
+  // 本回合末…: a round's end only (stateEachTurn of 1 round), under its condition.
+  if (x.kind === "stateEachTurn" && x.turns === 1) return `${condText(x.when)}本回合末${what ? ` ${what}` : ""} ${c(ch)}`;
+  return `${condText(x.when)}${holder}${x.turns === undefined || x.turns >= 99 ? "" : `${x.turns}回合内`}${label}${what ? ` ${what}` : ""} ${c(ch)}`;
 }
 
 function statusText(s: StatusRoll, d: string, perHit: boolean): string {
-  let t = `${perHit ? "每次命中" : ""}${s.self ? "自己" : "对方"}${s.name} ${chanceText(s.chance, d)}`;
+  let t = `${perHit ? "每次命中" : ""}${s.self ? "自己" : "对方"}${s.pickOf ? `${s.pickOf.join("、")}之一（均等）` : s.name}${s.pickOf && s.chance >= 100 ? "" : ` ${chanceText(s.chance, d)}`}`;
   const more: string[] = [];
   if (s.cond) t = `${condText(s.cond)}${t}`;
   if (s.condChance) more.push(`${condText(s.condChance.cond)}${chanceText(s.condChance.chance, d)}`);
@@ -172,6 +213,7 @@ function statusText(s: StatusRoll, d: string, perHit: boolean): string {
   if (s.perMark) more.push(`每层${s.perMark.name}+${s.perMark.add}%`);
   if (s.byLowHp) more.push("自己体力越低越高");
   if (s.bySpeed) more.push("每级速度+15%");
+  if (s.growBy) more.push(`每使用1次+${s.growBy}%${s.growIf ? `（${condText(s.growIf.cond).replace(/中$|时$/, "")}中+${s.growIf.n}%）` : ""}，生效后重置`);
   return more.length ? `${t}（${more.join("，")}）` : t;
 }
 
@@ -184,26 +226,41 @@ export function skillChances(desc: string): string[] {
   const perHit = !!fx.perHit && !!fx.hits;
   if (fx.hits && fx.hits[0] !== fx.hits[1]) out.push(`攻击${fx.hits[0]}~${fx.hits[1]}次（均等）`);
   if (fx.powerRange) out.push(`威力${fx.powerRange[0]}~${fx.powerRange[1]}（均等）`);
-  for (const s of fx.statuses) if (s.chance < 100 || s.condChance || s.perMark || s.doubleIf || s.byLowHp || s.bySpeed) out.push(statusText(s, d, perHit));
+  if (fx.chargeTurnsMax !== undefined) out.push(`蓄力${fx.chargeTurns ?? 1}~${fx.chargeTurnsMax}回合（均等）`);
+  for (const s of fx.statuses) if (s.chance < 100 || s.condChance || s.perMark || s.doubleIf || s.byLowHp || s.bySpeed || s.pickOf || s.growBy) out.push(statusText(s, d, perHit && !(s.cond && "hitsIn" in s.cond)));
   for (const x of fx.stages) {
-    if (x.chance >= 100 && !x.condChance && !x.tiers && !x.or && !x.pick && x.deltaMax === undefined) continue;
+    if (x.chance >= 100 && !x.condChance && !x.tiers && !x.or && !x.pick && x.deltaMax === undefined && !x.orTimed && !x.orClear && !x.chanceByMark && !x.spread) continue;
     const who = x.self ? "自己" : "对方";
     const each = perHit && !(x.cond && "hitsIn" in x.cond);
     let t = `${each ? "每次命中" : ""}${x.cond ? condText(x.cond) : ""}${who}${statsText(x.stats)}`;
     if (x.pick) t += `中任意${x.pick[0] === x.pick[1] ? x.pick[0] : `${x.pick[0]}~${x.pick[1]}`}项（随机）`;
     if (x.tiers) t += ` ${x.tiers.map((y) => `${lvl(y.delta)} ${c(y.chance)}`).join("、")}`;
     else t += `${lvl(x.delta, x.deltaMax)}${x.deltaMax !== undefined ? "（均等）" : ""}${x.chance < 100 ? ` ${c(x.chance)}` : ""}`;
+    if (x.spread) t = t.replace(lvl(x.delta, x.deltaMax), `共${x.spread}级（每级随机）`);
     if (x.or) t += `（其中一半为${x.or.self ? "自己" : "对方"}${statsText(x.or.stats)}${lvl(x.or.delta)}）`;
+    if (x.orTimed) t += "（其中一半为锁定对方属性等级）";
+    if (x.orClear) t += "（其中一半为清除对方提升的能力等级）";
+    if (x.chanceByMark) t += `（每层${x.chanceByMark.name}${x.chanceByMark.per}%*）`;
     if (x.condChance) t += `（${condText(x.condChance.cond)}${c(x.condChance.chance)}）`;
     out.push(t);
   }
   if (fx.ohko) out.push(`${perHit ? "每次命中" : ""}秒杀 ${c(fx.ohko)}${fx.ohkoGrow ? `，每使用1次+${fx.ohkoGrow}%` : ""}${fx.ohkoDoubleIf ? `，${condText(fx.ohkoDoubleIf)}翻倍` : ""}`);
-  if (fx.ohkoIf) out.push(`${condText(fx.ohkoIf.cond)}秒杀 ${fx.ohkoIf.byBase ? `${STAT[fx.ohkoIf.byBase]}基础数值/10%（至多60%）*` : c(fx.ohkoIf.chance)}`);
+  if (fx.ohkoIf) out.push(`${condText(fx.ohkoIf.cond)}秒杀 ${fx.ohkoIf.byBase ? `${STAT[fx.ohkoIf.byBase]}基础数值/10%（至多60%）*` : c(fx.ohkoIf.chance)}${fx.ohkoGrow && !fx.ohko ? `，每使用1次+${fx.ohkoGrow}%*，秒杀后重置` : ""}`);
+  if (fx.ohkoPerCharge) out.push(`秒杀 每蓄力1回合${fx.ohkoPerCharge}%*`);
+  for (const p of fx.powerIf ?? []) if (p.chance !== undefined) out.push(`${condText(p.cond)}附加${p.add ?? 0}点伤害 ${c(p.chance)}`);
+  if (fx.hitsIf?.chance !== undefined) out.push(`${condText(fx.hitsIf.cond)}多攻击${fx.hitsIf.add ?? 0}次 ${c(fx.hitsIf.chance)}`);
+  for (const tr of fx.trigger ?? []) if (tr.chance < 100) out.push(`${condText(tr.cond)}触发技能效果 ${c(tr.chance)}`);
+  if (fx.clearOr) out.push(`清除对方${statsText(fx.clearOr.stats)}提升的等级 ${c(fx.clearOr.chance)}，否则自己获得${fx.clearOr.n}层${fx.clearOr.name}`);
+  if (fx.ppBoth) out.push(`扣除全场PP${fx.ppBoth.a}~${fx.ppBoth.b}点（均等）${fx.ppBoth.again ? `，${fx.ppBoth.again[0]}~${fx.ppBoth.again[1]}点时再提升` : ""}`);
   for (const x of fx.boost ?? []) out.push(`${x.cond ? condText(x.cond) : ""}伤害×${x.mult} ${c(x.chance)}`);
   for (const x of fx.extraHits ?? []) out.push(`攻击${x.n}次 ${c(x.chance)}`);
   if (fx.critChance) out.push(`暴击 ${c(fx.critChance)}`);
   if (fx.highCrit) out.push("容易暴击（暴击等级+1）");
-  if (fx.protectChance !== undefined) out.push(`无视攻击 ${c(fx.protectChance)}`);
+  if (fx.protectChance !== undefined) out.push(`无视攻击 ${c(fx.protectChance)}${fx.protectChanceIf ? `（${condText(fx.protectChanceIf.cond)}+${fx.protectChanceIf.add}%）` : ""}`);
+  if (fx.reviveChance !== undefined) out.push(`本回合被击败时复活 ${c(fx.reviveChance)}`);
+  if (fx.foeRestNext !== undefined) out.push(`对方下回合停止行动 ${c(fx.foeRestNext)}`);
+  if (fx.selfBad) out.push(`自己附加1种不良状态${fx.selfBad.heal ? `并回复${fx.selfBad.heal}体力` : ""} ${c(fx.selfBad.chance)}`);
+  if (fx.gambleHp) out.push(`扣除对方${fx.gambleHp.n}体力 ${c(fx.gambleHp.chance)}，否则回复对方${fx.gambleHp.n}体力`);
   if (fx.fade) out.push("一场战斗使用次数越多成功率越低（每次减半）");
   if (fx.fixed !== undefined && fx.fixedChance !== undefined) out.push(`附加${fx.fixed}${fx.fixedMax ? `~${fx.fixedMax}` : ""}点伤害 ${c(fx.fixedChance)}`);
   if (fx.dmgChance !== undefined) out.push(`造成伤害 ${c(fx.dmgChance)}`);
@@ -212,7 +269,7 @@ export function skillChances(desc: string): string[] {
   if (fx.healLostIf && fx.healLostIf.chance < 100) out.push(`回复已损失体力值${pct(fx.healLostIf.f, 0)} ${c(fx.healLostIf.chance)}`);
   if (fx.recharge && fx.rechargeChance !== undefined) out.push(`下回合停止行动 ${c(fx.rechargeChance)}`);
   if (fx.summon) out.push(`召唤${fx.summon.name}圣域 ${c(fx.summon.chance)}`);
-  if (fx.invert && fx.invertChance !== undefined) out.push(`倒置能力等级 ${c(fx.invertChance)}`);
+  if (fx.invert && fx.invertChance !== undefined) out.push(`${condText(fx.invertCond)}倒置能力等级 ${c(fx.invertChance)}`);
   if (fx.resetFoe && fx.resetFoeChance !== undefined) out.push(`重置对方能力等级 ${c(fx.resetFoeChance)}`);
   if (fx.swapStages && fx.swapChance !== undefined) out.push(`交换双方能力等级 ${c(fx.swapChance)}`);
   if (fx.forceSwitch && fx.forceSwitchChance !== undefined) out.push(`逼退对方 ${c(fx.forceSwitchChance)}`);
@@ -223,7 +280,13 @@ export function skillChances(desc: string): string[] {
   if (fx.passAll && fx.passAll.chance < 100) out.push(`转移异常状态 ${c(fx.passAll.chance)}`);
   if (fx.swapHpRatio !== undefined) out.push(`调换双方体力比例 ${c(fx.swapHpRatio)}`);
   if (fx.painSplit && fx.painSplitChance !== undefined) out.push(`平分体力 ${c(fx.painSplitChance)}`);
-  if (fx.stageDouble !== undefined) out.push(`能力等级变化翻倍 ${c(fx.stageDouble)}`);
+  if (fx.stageDouble !== undefined) out.push(`${condText(fx.stageDoubleIf)}能力等级变化翻倍 ${c(fx.stageDouble)}`);
+  if (fx.copyDouble !== undefined) out.push(`复制的能力等级翻倍 ${c(fx.copyDouble)}`);
+  if (fx.healRange) out.push(`回复${fx.healRange[0]}~${fx.healRange[1]}体力（均等）`);
+  if (fx.healPerHit) out.push(`每次命中回复${fx.healPerHit[0]}~${fx.healPerHit[1]}体力（均等）`);
+  if (fx.drainRange) out.push(`伤害的${pct(fx.drainRange[0], 0)}~${pct(fx.drainRange[1], 0)}回复自己（均等）`);
+  if (fx.selfCostDmg) out.push(`扣除自己${fx.selfCostDmg[0]}~${fx.selfCostDmg[1]}体力并附加同样的伤害（均等）`);
+  if (fx.statusOrSteal) out.push("对方无异常状态时附加1种不良状态（随机）");
   if (fx.doubleOwnUps !== undefined) out.push(`自己增益翻倍 ${c(fx.doubleOwnUps)}`);
   if (fx.doubleFoeDowns !== undefined) out.push(`对方减益翻倍 ${c(fx.doubleFoeDowns)}`);
   if (fx.ignoreUps !== undefined) out.push(`无视对方提升的防御等级 ${c(fx.ignoreUps)}`);
@@ -231,7 +294,10 @@ export function skillChances(desc: string): string[] {
   if (fx.eitherStops !== undefined) out.push(`自己或对方（各半）下回合停止行动 ${c(fx.eitherStops)}`);
   if (fx.fate !== undefined) out.push(`效果作用于自己 ${c(fx.fate)}，否则对方`);
   if (fx.ppFoe && fx.ppFoe.chance < 100) out.push(`${condText(fx.ppFoe.cond)}扣除对方PP ${c(fx.ppFoe.chance)}`);
-  if (fx.ppRange && (fx.ppRange.chance < 100 || fx.ppRange.a !== fx.ppRange.b)) out.push(`${condText(fx.ppRange.cond)}${fx.ppRange.steal ? "吸取" : "扣除"}PP${fx.ppRange.a}${fx.ppRange.b !== fx.ppRange.a ? `~${fx.ppRange.b}（均等）` : ""}点${fx.ppRange.chance < 100 ? ` ${c(fx.ppRange.chance)}` : ""}`);
+  if (fx.ppRange && (fx.ppRange.chance < 100 || fx.ppRange.a !== fx.ppRange.b)) {
+    const pp = fx.ppRange.a >= 999 ? "清空对方所有PP" : `${fx.ppRange.steal ? "吸取" : "扣除"}PP${fx.ppRange.a}${fx.ppRange.b !== fx.ppRange.a ? `~${fx.ppRange.b}（均等）` : ""}点`;
+    out.push(`${condText(fx.ppRange.cond)}${pp}${fx.ppRange.chance < 100 ? ` ${c(fx.ppRange.chance)}` : ""}`);
+  }
   if (fx.ppSelf && fx.ppSelfChance !== undefined) out.push(`自己PP回满 ${c(fx.ppSelfChance)}`);
   if (fx.badStatuses && fx.badStatuses.chance < 100) out.push(`${fx.badStatuses.n}种不良状态（随机） ${c(fx.badStatuses.chance)}`);
   else if (fx.badStatuses) out.push(`${fx.badStatuses.n}种不良状态（随机）`);
@@ -244,15 +310,22 @@ export function skillChances(desc: string): string[] {
   if (fx.stealHp?.chance !== undefined) out.push(`${condText(fx.stealHp.cond)}吸取${fx.stealHp.n || pct(fx.stealHp.f ?? 0, 0)}体力 ${c(fx.stealHp.chance)}`);
   if (fx.extraMaxFrac?.chance !== undefined) out.push(`额外扣除对方最大体力值${pct(fx.extraMaxFrac.f, 0)} ${c(fx.extraMaxFrac.chance)}`);
   for (const x of fx.stacks ?? []) if (x.chance !== undefined) out.push(`${x.who === "self" ? "自己" : "对方"}获得${x.n}层${x.name} ${c(x.chance)}`);
+  for (const x of fx.stacks ?? []) if (x.nMax !== undefined) out.push(`${x.who === "self" ? "自己" : "对方"}获得${x.n}~${x.nMax}层${x.name}（均等）`);
   if (fx.selfCost?.chance !== undefined) out.push(`扣除自己${fx.selfCost.n ?? ""}体力 ${c(fx.selfCost.chance)}`);
   for (const pl of fx.perLayer ?? []) if (pl.ohko) out.push(`每层${pl.name}秒杀+${pl.ohko}%*`);
   for (const x of fx.timed) {
     if (x.placeChance !== undefined) out.push(`${x.who === "foe" ? "对方" : "自己"}${x.turns}回合的持续效果（${KIND[x.kind] ?? x.kind}） ${c(x.placeChance)}`);
+    if (x.alt) out.push(`${x.who === "foe" ? "对方" : "自己"}${KIND[x.kind] ?? x.kind}或${x.alt.who === "foe" ? "对方" : "自己"}${KIND[x.alt.kind] ?? x.alt.kind}（各半）`);
+    if (x.kind === "state" && x.pool) out.push(`进入${x.pool.join("、")}之一的状态（均等）`);
     const t = timedText(x, c);
     if (t) out.push(t);
+    // 效果结束时… / X解除时… / 下回合…: the random levels of what then comes.
+    const when = x.kind === "later" ? "效果结束时" : x.kind === "statusEnd" ? `${x.status}解除时` : x.kind === "nextHit" ? "下回合命中时" : x.kind === "atAct" ? "下回合出手时" : "";
+    if (when && x.then) for (const y of x.then.stages) if (y.deltaMax !== undefined) out.push(`${when}${y.self ? "自己" : "对方"}${statsText(y.stats)}${lvl(y.delta, y.deltaMax)}（均等）`);
   }
   for (const x of fx.timed) if (x.kind === "screen" && x.flip) out.push("每回合随机抵御普通攻击或特殊攻击（各半）");
-  if (fx.delayed?.chance !== undefined && fx.delayed.chance < 100) out.push(`${fx.delayed.turns}回合后${fx.delayed.who === "foe" ? "对方" : "自己"}${fx.delayed.kind === "badStatus" ? "附加不良状态" : fx.delayed.kind === "hpTo1" ? "体力变为1" : "效果"} ${c(fx.delayed.chance)}`);
+  for (const x of fx.timed) if (x.kind === "regen" && x.byLowHp) out.push(`${x.turns}回合内每回合末回复最大体力值${pct(x.f ?? 0, 0)}（失去体力的一半为概率*）`);
+  if (fx.delayed?.chance !== undefined && fx.delayed.chance < 100) out.push(`${fx.delayed.turns ? `${fx.delayed.turns}回合后` : "本回合末"}${fx.delayed.who === "foe" ? "对方" : "自己"}${fx.delayed.kind === "badStatus" ? "附加不良状态" : fx.delayed.kind === "hpTo1" ? "体力变为1" : "效果"} ${c(fx.delayed.chance)}`);
   for (const sc of fx.scale ?? []) if (sc.on === "chance") out.push("概率随条件增减（越…越…）*");
   if (fx.grow) out.push("每使用1次概率提升");
   return out;

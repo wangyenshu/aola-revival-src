@@ -267,7 +267,8 @@ function sView(p: PetRecord, owner: Pick<PetOwner, "id">, t: PetTables) {
 export function skillList(p: PetRecord, t: PetTables) {
   return p.skills.map((s) => {
     const d = t.pm.skills[String(s.id)];
-    return { id: s.id, name: s.name, pp: `${s.pp}/${s.max}`, ssi: 0, used: true, t: d?.t ?? 0, k: d?.k ?? 0, pw: d?.p ?? 0, d: d?.d ?? "" };
+    // r: whom it is for (PmSkill.r), when not one foe: a team battle's page asks for a teammate or none.
+    return { id: s.id, name: s.name, pp: `${s.pp}/${s.max}`, ssi: 0, used: true, t: d?.t ?? 0, k: d?.k ?? 0, pw: d?.p ?? 0, d: d?.d ?? "", ...(d?.r !== undefined ? { r: d.r } : {}) };
   });
 }
 

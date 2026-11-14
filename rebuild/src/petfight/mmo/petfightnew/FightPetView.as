@@ -275,10 +275,39 @@ package mmo.petfightnew
          mc.gotoAndStop(2);
       }
 
+      /** It fell (its 倒下 played or playing). */
+      public var fallen:Boolean;
+
+      /**
+       * 倒下: the later battle screen's McPetDie (pet/petfightnew_res, loaded with the battle): its
+       * movie at the 亚比's feet, the 亚比 shrinking to a fifth over 6 frames from its 5th and gone;
+       * onDone at the movie's end. Without the movie (not loaded), the 亚比 fades away.
+       */
       public function faint(onDone:Function = null):void
       {
+         if (fallen) return;
+         fallen = true;
          normal();
-         TweenLite.to(this, 0.6, {alpha: 0, y: y + 10, onComplete: onDone});
+         var fx:MovieClip = RDef.make("mmo.petfightnew.McPetDie") as MovieClip;
+         var body:DisplayObject = mc != null ? mc : still;
+         if (fx == null || body == null)
+         {
+            TweenLite.to(this, 0.6, {alpha: 0, y: y + 10, onComplete: onDone});
+            return;
+         }
+         addChildAt(fx, 0);
+         fx.addFrameScript(4, function():void
+         {
+            fx.addFrameScript(4, null);
+            TweenLite.to(body, 6, {scaleX: body.scaleX * 0.2, scaleY: body.scaleY * 0.2, useFrames: true, onComplete: function():void { body.visible = false; }});
+         }, fx.totalFrames - 1, function():void
+         {
+            fx.stop();
+            if (fx.parent) fx.parent.removeChild(fx);
+            body.visible = false;
+            if (onDone != null) onDone();
+         });
+         fx.gotoAndPlay(1);
       }
 
       private function startGuard(ms:int, fn:Function):void

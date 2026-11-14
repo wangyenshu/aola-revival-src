@@ -756,3 +756,465 @@ test("batch E: marks with layers spent for levels, values, hits, power and chanc
     assert.equal(sea.b.mine.stacks?.朱雀之印 ?? 0, burned ? 1 : 0);
   }
 });
+
+test("batch F: one of two lasting effects, states by chance, a status or a steal, 秒杀 each round, conditions turned round", () => {
+  // Readings.
+  assert.deepEqual(read(tables.pm.skills["13327"].d).rechargeIf, { not: { killed: true } });
+  assert.deepEqual(read(tables.pm.skills["31014"].d).statuses[0].condChance, { cond: { not: { foeAttr: 30 } }, chance: 65 });
+  assert.deepEqual(read(tables.pm.skills["16366"].d).invertCond, { state: "寒水" });
+  assert.deepEqual(read(tables.pm.skills["21053"].d).stages[0].or?.stats, ["atk", "crit", "acc", "spd"]);
+  // 破碎空灵球: the user's guard, or (half the time) the other's raises barred.
+  for (const [rng, foeBarred] of [[0, true], [0.6, false]] as const) {
+    const ball = fight("破碎空灵球", () => rng);
+    ball.e.act(ball.b, ball.b.mine, ball.b.wild, skillNamed("破碎空灵球"));
+    assert.equal(ball.b.wild.timed.some((x) => x.kind === "noRise"), foeBarred);
+    assert.equal(ball.b.mine.timed.some((x) => x.kind === "guard"), !foeBarred);
+  }
+  // 君临天下: at the round's end, by its 30%, all +1 more and the user 混乱.
+  const king = fight("君临天下");
+  king.e.act(king.b, king.b.mine, king.b.wild, skillNamed("君临天下"));
+  king.e.endOfTurn(king.b);
+  assert.equal(king.b.mine.stages.atk, 2);
+  assert.ok(king.b.mine.confuse > 0);
+  // 元素召唤: one of the three states.
+  const call = fight("元素召唤");
+  call.e.act(call.b, call.b.mine, call.b.wild, skillNamed("元素召唤"));
+  assert.equal(call.b.mine.timed.find((x) => x.kind === "state")?.mark, "寒水");
+  // 理智崩坏: a status on one without, 200 体力 off one with.
+  const mind = fight("理智崩坏");
+  mind.e.act(mind.b, mind.b.mine, mind.b.wild, skillNamed("理智崩坏"));
+  assert.ok(mind.b.wild.status || mind.b.wild.confuse || mind.b.wild.fear);
+  // 绝望之焰: by its 30% a round, the other falls.
+  const doom = fight("绝望之焰");
+  doom.e.act(doom.b, doom.b.mine, doom.b.wild, skillNamed("绝望之焰"));
+  doom.e.endOfTurn(doom.b);
+  assert.equal(doom.b.wild.pet.hp, 0);
+  // 舍身诀: the other standing, the user rests.
+  const all = fight("舍身诀");
+  all.e.act(all.b, all.b.mine, all.b.wild, skillNamed("舍身诀"));
+  assert.ok(all.b.mine.rest > 0);
+  // 将军破: four levels off one without a status, four taken from one with.
+  const gen = fight("将军破");
+  gen.e.act(gen.b, gen.b.mine, gen.b.wild, skillNamed("将军破"));
+  assert.equal(Object.values(gen.b.wild.stages).reduce((a, v) => a + v, 0), -4);
+  assert.equal(Object.values(gen.b.mine.stages).reduce((a, v) => a + v, 0), 0);
+  const gen2 = fight("将军破");
+  gen2.b.wild.status = "中毒";
+  gen2.e.act(gen2.b, gen2.b.mine, gen2.b.wild, skillNamed("将军破"));
+  assert.equal(Object.values(gen2.b.mine.stages).reduce((a, v) => a + v, 0), 4);
+  // 超·冥焰: the PP of the other's last skill only, 100 体力 for each.
+  const soul = fight("超·冥焰");
+  soul.b.wild.pet.skills = [{ id: 1016, name: "噼啪乱击", pp: 30, max: 30 }, { id: 1026, name: "踏破大地", pp: 30, max: 30 }];
+  soul.b.wild.last = 1026;
+  soul.e.act(soul.b, soul.b.mine, soul.b.wild, skillNamed("超·冥焰"));
+  assert.deepEqual(soul.b.wild.pet.skills.map((s) => s.pp), [30, 27]);
+});
+
+/** batch G: the next round, the round's end, a status gone, the next 亚比 out. */
+const use = (f: ReturnType<typeof fight>, name: string) => f.e.act(f.b, f.b.mine, f.b.wild, skillNamed(name));
+const nextRound = (f: ReturnType<typeof fight>) => {
+  f.e.endOfTurn(f.b);
+  f.b.turn++;
+  f.e.startTurn(f.b);
+};
+const ups = (s: Record<string, number>) => Object.values(s).reduce((a, v) => a + v, 0);
+
+test("batch G: readings", () => {
+  assert.deepEqual(read(tables.pm.skills["1307"].d).stages[0].condChance, { cond: { usedBefore: "飞索追魂" }, chance: 100 });
+  assert.deepEqual(read(tables.pm.skills["5251"].d).nextOut, { stats: ["atk", "def", "satk", "sdef", "spd", "acc", "eva", "crit"], delta: 1 });
+  assert.deepEqual(read(tables.pm.skills["32072"].d).statuses[0].cond, { not: { boosted: true } });
+  assert.deepEqual(read(tables.pm.skills["30131"].d).powerIf, [{ cond: { mark: "白皇幻境" }, mult: 2 }]);
+  assert.deepEqual(read(tables.pm.skills["34060"].d).stages[1].cond, { mark: "天启神界" });
+  assert.deepEqual(read(tables.pm.skills["33046"].d).ohkoIf?.cond, { all: [{ state: "虐杀死神模式" }, { foeStatus: "混乱" }, { not: { foeAttr: 23 } }] });
+  assert.deepEqual(read(tables.pm.skills["2362"].d).timed.find((x) => x.kind === "dot"), { who: "foe", kind: "dot", turns: 4, n: 100, bySpeed: true });
+  assert.equal(read(tables.pm.skills["29064"].d).drain, 0.25);
+});
+
+test("batch G: after a skill, conditions of the blow, heals by levels", () => {
+  // 星云锁: sure after 飞索追魂 (no chance comes).
+  const lock = fight("星云锁", () => 0.99);
+  lock.b.mine.last = 1306;
+  use(lock, "星云锁");
+  assert.equal(lock.b.wild.stages.eva, -3);
+  // 六道轮回 (rng 0: one level off), 100 back; 铠之刃: one level taken, 80 back.
+  for (const [name, back] of [["六道轮回", 100], ["铠之刃", 80]] as const) {
+    const f = fight(name);
+    f.b.mine.pet.hp = 100;
+    use(f, name);
+    assert.equal(f.b.mine.pet.hp, 100 + back, name);
+  }
+  // 神羽斩: under half its 体力, 70% of what it lost.
+  const wing = fight("神羽斩");
+  wing.b.mine.pet.hp = 100;
+  use(wing, "神羽斩");
+  assert.equal(wing.b.mine.pet.hp, 100 + Math.floor((wing.b.mine.stats[0] - 100) * 0.7));
+  // 亘古怒嚎: a heal only when the other has no raised levels.
+  for (const [atk, healed] of [[0, true], [2, false]] as const) {
+    const roar = fight("亘古怒嚎");
+    roar.b.wild.stages.atk = atk;
+    roar.b.mine.pet.hp = 100;
+    use(roar, "亘古怒嚎");
+    assert.equal(roar.b.mine.pet.hp > 100, healed);
+  }
+  // 源龙神光咒: the boost came (rng 0), no bind; none came, the bind and 特攻 +1.
+  const boosted = fight("源龙神光咒");
+  use(boosted, "源龙神光咒");
+  assert.equal(boosted.b.wild.bind, 0);
+  const plain = fight("源龙神光咒", () => 0.99);
+  use(plain, "源龙神光咒");
+  assert.ok(plain.b.wild.bind > 0);
+  assert.equal(plain.b.mine.stages.satk, 1);
+  // 旋风龙卷腿: 6 hits at 速度等级 4.
+  const legs = fight("旋风龙卷腿", () => 0.99);
+  legs.b.mine.stages.spd = 4;
+  const m = use(legs, "旋风龙卷腿");
+  assert.equal(m[1].hits, 6);
+  // 真寒之噬: all the damage back on a frozen foe.
+  const cold = fight("真寒之噬", () => 0.99);
+  cold.b.wild.status = "冰冻";
+  cold.b.wild.statusLeft = 5;
+  cold.b.mine.pet.hp = 1;
+  const c = use(cold, "真寒之噬");
+  assert.equal(c[1].selfHpInc, Math.floor(Math.max(1, -(c[1].hpInc as number))));
+  // 天冕涤尘: 4 levels taken, a guard of 2 rounds; 乾坤逆转: 3 levels lost, 攻击 +1.
+  const crown = fight("天冕涤尘");
+  crown.b.wild.stages.atk = 4;
+  use(crown, "天冕涤尘");
+  assert.equal(crown.b.mine.timed.find((x) => x.kind === "guard")?.left, 2);
+  const turn = fight("乾坤逆转", () => 0.99);
+  turn.b.wild.stages.atk = 3;
+  use(turn, "乾坤逆转");
+  assert.equal(turn.b.mine.stages.atk, 1);
+  // 天下归心: the other's raises copied and cleared.
+  const heart = fight("天下归心");
+  heart.b.wild.stages.spd = 2;
+  use(heart, "天下归心");
+  assert.equal(heart.b.mine.stages.spd, 2);
+  assert.equal(heart.b.wild.stages.spd, 0);
+  // 月满晴空 in 皓月 (皓月当空 first): 攻击 to 双防, a 400 护盾.
+  const moon = fight("皓月当空");
+  use(moon, "皓月当空");
+  moon.b.mine.pet.skills.push({ id: skillNamed("月满晴空"), name: "月满晴空", pp: 10, max: 10 });
+  use(moon, "月满晴空");
+  assert.deepEqual([moon.b.mine.stages.atk, moon.b.mine.stages.def, moon.b.mine.armour], [0, 2, 400]);
+  // 无极乱舞 in 虐杀死神模式: a confused foe falls.
+  const mode = fight("虐杀死神");
+  use(mode, "虐杀死神");
+  mode.b.wild.confuse = 3;
+  use(mode, "无极乱舞");
+  assert.equal(mode.b.wild.pet.hp, 0);
+  // 怒涛涤尘: one hit (rng 0), every PP of the other gone.
+  const tide = fight("怒涛涤尘");
+  use(tide, "怒涛涤尘");
+  assert.equal(tide.b.wild.pet.skills[0].pp, 0);
+  // 虚冥捉弄: 500 off; 命运之力: 双攻 halved on both.
+  const joke = fight("虚冥捉弄");
+  use(joke, "虚冥捉弄");
+  assert.equal(joke.b.wild.pet.hp, 99999 - 500);
+  const fate = fight("命运之力");
+  use(fate, "命运之力");
+  assert.ok(fate.b.mine.timed.some((x) => x.kind === "statmult") && fate.b.wild.timed.some((x) => x.kind === "statmult"));
+  // 耀光重生: the lasting effects of both go.
+  const light = fight("耀光重生");
+  light.b.wild.timed.push({ who: "self", kind: "guard", turns: 3, left: 3 });
+  use(light, "耀光重生");
+  assert.equal(light.b.wild.timed.length, 0);
+  // 东海神针: the other rests the round after.
+  const pin = fight("东海神针");
+  use(pin, "东海神针");
+  assert.deepEqual([pin.b.wild.rest, pin.b.wild.restFrom], [1, pin.b.turn + 1]);
+});
+
+test("batch G: the round's end, a status gone, effects at their end, the next round", () => {
+  // 战龙领域: 速度 -1 at the round's end, then 160 off (100 + 60 at -1).
+  const dragon = fight("战龙领域");
+  use(dragon, "战龙领域");
+  nextRound(dragon);
+  assert.equal(dragon.b.wild.stages.spd, -1);
+  assert.equal(dragon.b.wild.pet.hp, 99999 - 160);
+  // 雷电神境: the other (not 超电) 麻痹 at the round's end.
+  const thunder = fight("雷电神境");
+  use(thunder, "雷电神境");
+  thunder.e.endOfTurn(thunder.b);
+  assert.equal(thunder.b.wild.status, "麻痹");
+  // 杀意无双: faster in levels, the other's raises and lasting effects go.
+  const kill = fight("杀意无双");
+  use(kill, "杀意无双");
+  kill.b.mine.stages.spd = 1;
+  kill.b.wild.stages.atk = 2;
+  kill.e.endOfTurn(kill.b);
+  assert.equal(kill.b.wild.stages.atk, 0);
+  // 转乾坤: 15% more each round.
+  const power = fight("转乾坤");
+  use(power, "转乾坤");
+  power.e.endOfTurn(power.b);
+  assert.equal(Math.round(power.b.mine.timed.find((x) => x.kind === "power")!.mult! * 100), 130);
+  // 冥想: asleep; awake again, all its 体力 and +1.
+  const sleep = fight("冥想");
+  use(sleep, "冥想");
+  assert.equal(sleep.b.mine.status, "睡眠");
+  sleep.b.mine.status = undefined;
+  sleep.b.mine.pet.hp = 10;
+  sleep.e.endOfTurn(sleep.b);
+  assert.equal(sleep.b.mine.pet.hp, sleep.b.mine.stats[0]);
+  assert.equal(sleep.b.mine.stages.atk, 1);
+  // 胜利微笑: the other's 混乱 over, 30% back.
+  const smile = fight("胜利微笑");
+  use(smile, "胜利微笑");
+  smile.b.wild.confuse = 0;
+  smile.b.mine.pet.hp = 10;
+  smile.e.endOfTurn(smile.b);
+  assert.equal(smile.b.mine.pet.hp, 10 + Math.floor(smile.b.mine.stats[0] * 0.3));
+  // ★霜刃: the freeze over, every PP gone.
+  const frost = fight("★霜刃");
+  use(frost, "★霜刃");
+  frost.b.wild.status = undefined;
+  frost.e.endOfTurn(frost.b);
+  assert.equal(frost.b.wild.pet.skills[0].pp, 0);
+  // 灵光感应: after its 2 rounds, a guard and 暴击 +2.
+  const sense = fight("灵光感应");
+  use(sense, "灵光感应");
+  nextRound(sense);
+  nextRound(sense);
+  assert.equal(sense.b.mine.stages.crit, 2);
+  assert.ok(sense.b.mine.timed.some((x) => x.kind === "guard"));
+  // 逸仙剑·轩辕: unhurt as it acts the round after, 40% back.
+  const sword = fight("逸仙剑·轩辕", () => 0.99);
+  use(sword, "逸仙剑·轩辕");
+  nextRound(sword);
+  sword.b.mine.pet.hp = 10;
+  use(sword, "逸仙剑·轩辕");
+  assert.equal(sword.b.mine.pet.hp, 10 + Math.floor(sword.b.mine.stats[0] * 0.4));
+  // 战神烈阳: the round after, the blow that fells the other gives all +1.
+  const sun = fight("战神烈阳", () => 0.99);
+  use(sun, "战神烈阳");
+  nextRound(sun);
+  sun.b.wild.pet.hp = 1;
+  use(sun, "战神烈阳");
+  assert.equal(sun.b.mine.stages.atk, 1);
+  // 夜庭思: half the next round's damage as a 护盾.
+  const night = fight("夜庭思");
+  use(night, "夜庭思");
+  night.b.mine.pet.skills.push({ id: 1016, name: "噼啪乱击", pp: 30, max: 30 });
+  nextRound(night);
+  const blow = night.e.act(night.b, night.b.mine, night.b.wild, 1016);
+  assert.equal(night.b.mine.armour, Math.floor(-(blow[1].hpInc as number) * 0.5));
+  // 神罗爆发 then 超神罗鬼斧: its 20% doubled (rng 0.3: not at 20%, at 40%).
+  const axe = fight("神罗爆发", () => 0.3);
+  use(axe, "神罗爆发");
+  nextRound(axe);
+  use(axe, "超神罗鬼斧");
+  const axe2 = fight("超神罗鬼斧", () => 0.3);
+  const d1 = -(axe.e.act(axe.b, axe.b.mine, axe.b.wild, skillNamed("超神罗鬼斧"))[1].hpInc as number);
+  const d2 = -(use(axe2, "超神罗鬼斧")[1].hpInc as number);
+  assert.ok(d1 >= d2);
+  // 万寿无疆: hurt by more than 450 in the round, 99% less the round after.
+  const life = fight("万寿无疆");
+  use(life, "万寿无疆");
+  life.b.mine.turn.taken = 500;
+  nextRound(life);
+  assert.ok(life.b.mine.timed.some((x) => x.kind === "screen" && x.phys! < 0.02));
+  // 惊神诀: fallen within its rounds, the other's 双防 and 双攻 -2.
+  const fall = fight("惊神诀");
+  use(fall, "惊神诀");
+  fall.b.mine.pet.hp = 0;
+  fall.e.endOfTurn(fall.b);
+  assert.equal(fall.b.wild.stages.atk, -2);
+  // 凌魄天玄: the second hit, 50 more power for the battle.
+  const grow = fight("凌魄天玄");
+  use(grow, "凌魄天玄");
+  use(grow, "凌魄天玄");
+  assert.equal(grow.b.mine.grown?.[skillNamed("凌魄天玄")], 50);
+  // 圣诞礼物: the next 亚比 out with all +1.
+  const gift = fight("圣诞礼物");
+  use(gift, "圣诞礼物");
+  assert.equal(gift.b.mine.pet.hp, 0);
+  gift.b.mine.pet.hp = 100;
+  gift.b.mine.stages = { atk: 0, def: 0, satk: 0, sdef: 0, spd: 0, acc: 0, eva: 0, crit: 0 };
+  (gift.e as unknown as { arrive(b: unknown, f: unknown, l: string[]): number }).arrive(gift.b, gift.b.mine, []);
+  assert.equal(ups(gift.b.mine.stages), 8);
+  // 灵魂祭品: felled this round, back with half its 体力.
+  const soul = fight("灵魂祭品");
+  use(soul, "灵魂祭品");
+  soul.b.mine.pet.hp = 1;
+  soul.e.act(soul.b, soul.b.wild, soul.b.mine, 1016);
+  assert.ok(soul.b.mine.pet.hp > 0 && soul.b.mine.turn.revived);
+  // 百战不殆: a blow over 10% of its 体力 halved beyond that (against the same blow without).
+  const taken = (soft: boolean) => {
+    const f = fight("百战不殆", () => 0.99);
+    if (soft) use(f, "百战不殆");
+    f.b.wild.stats[1] = 5000;
+    const before = f.b.mine.pet.hp;
+    f.e.act(f.b, f.b.wild, f.b.mine, 1016);
+    return before - f.b.mine.pet.hp;
+  };
+  assert.ok(taken(true) < taken(false));
+});
+
+test("team battles' ways: the same blow on one more (no PP, nothing on the user), a skill for a teammate on that one", () => {
+  const f = fight("箭破诸邪", () => 0);
+  f.b.mine.stages.atk = 0;
+  f.e.act(f.b, f.b.mine, f.b.wild, skillNamed("箭破诸邪"));
+  assert.equal(f.b.mine.pet.skills[0].pp, 9);
+  const hp1 = f.b.wild.pet.hp;
+  const m = f.e.act(f.b, f.b.mine, f.b.wild, skillNamed("箭破诸邪"), { extra: true });
+  assert.equal(f.b.mine.pet.skills[0].pp, 9, "no PP for the one more");
+  assert.ok(f.b.wild.pet.hp < hp1, "hit again");
+  assert.ok(!String(m[1].desc).includes("使用了"));
+  // 拐杖糖之舞 for a teammate: its 双防 +1 and 100 体力, not the user's.
+  const g = fight("拐杖糖之舞");
+  const mate = { ...g.b.mine, pet: { ...g.b.mine.pet, hp: 100 }, stages: { atk: 0, def: 0, satk: 0, sdef: 0, spd: 0, acc: 0, eva: 0, crit: 0 }, timed: [], turn: {} } as typeof g.b.mine;
+  g.e.act(g.b, g.b.mine, g.b.wild, skillNamed("拐杖糖之舞"), { ally: mate });
+  assert.deepEqual([mate.stages.def, mate.pet.hp, g.b.mine.stages.def], [1, 200, 0]);
+});
+
+test("batch H: readings", () => {
+  const fx = (id: number) => read(tables.pm.skills[String(id)].d);
+  assert.deepEqual(fx(21034).timed, [{ who: "self", kind: "delay", turns: 4 }]);
+  assert.deepEqual(fx(17306).stages[0].turns, 3);
+  assert.deepEqual(fx(19144).statuses[0], { name: "害怕", chance: 20, turns: [2, 2], growBy: 10, growIf: { cond: { field: "君芒" }, n: 15 } });
+  assert.deepEqual(fx(5258).scale![0].by, { kind: "stage", who: "foe", stats: ["def", "sdef"] });
+  assert.deepEqual(fx(29072).stages.map((x) => x.cond), ([">", "<", "="] as const).map((op) => ({ markCmp: { a: "正电能", b: "负电能", op } })));
+  assert.deepEqual(fx(33070).spend!.map((x) => x.name), ["水元素", "火元素", "雷元素"]);
+  assert.equal(fx(33070).ppRange, undefined, "the 雷元素's PP only with the 元素");
+  assert.deepEqual(fx(30128).timed.filter((x) => x.kind === "screen").map((x) => x.phys), [0.8, 0.6, 0.6, 0.2]);
+  assert.deepEqual(fx(28020).ohkoIf, { chance: 10, cond: { not: { takenOver: 499 } } });
+  assert.equal(fx(34042).trigger?.[0].cond && "first" in fx(34042).trigger![0].cond!, true);
+  assert.deepEqual(fx(33106).timed.map((x) => x.useKinds), [[1], [2]]);
+});
+
+test("batch H: in battle", () => {
+  // 神谕盾: the blows take nothing for 4 rounds, then all of it at once.
+  const oracle = fight("神谕盾", () => 0.99);
+  use(oracle, "神谕盾");
+  const hp0 = oracle.b.mine.pet.hp;
+  oracle.e.act(oracle.b, oracle.b.wild, oracle.b.mine, 1016);
+  assert.equal(oracle.b.mine.pet.hp, hp0);
+  const held = oracle.b.mine.timed.find((x) => x.kind === "delay")!.n!;
+  assert.ok(held > 0);
+  for (let i = 0; i < 3; i++) nextRound(oracle);
+  const hp3 = oracle.b.mine.pet.hp;
+  nextRound(oracle);
+  // (its own 束缚 hurts it each round too)
+  assert.ok(hp3 - oracle.b.mine.pet.hp >= Math.min(hp3, held));
+  // 暗尘弥散: the other's last PP gone, its 体力 too.
+  const dust = fight("★暗尘弥散");
+  use(dust, "★暗尘弥散");
+  dust.b.wild.pet.skills[0].pp = 1;
+  dust.e.endOfTurn(dust.b);
+  assert.equal(dust.b.wild.pet.hp, 0);
+  // 月光圣盾: 100 off each blow.
+  const moonlit = fight("月光圣盾", () => 0.99);
+  moonlit.b.wild.stats[1] = 3000;
+  const hit = () => {
+    moonlit.b.mine.pet.hp = moonlit.b.mine.stats[0];
+    moonlit.e.act(moonlit.b, moonlit.b.wild, moonlit.b.mine, 1016);
+    return moonlit.b.mine.stats[0] - moonlit.b.mine.pet.hp;
+  };
+  const plainHit = hit();
+  use(moonlit, "月光圣盾");
+  const cut = hit();
+  assert.ok(plainHit - cut >= 100 && (plainHit - cut) % 100 === 0, `${plainHit} ${cut}`);
+  // 冥王霸体: hit, its effects one round longer and stronger.
+  const plate = fight("★冥王霸体", () => 0.99);
+  use(plate, "★冥王霸体");
+  plate.e.act(plate.b, plate.b.wild, plate.b.mine, 1016);
+  const sc = plate.b.mine.timed.find((x) => x.kind === "screen")!;
+  assert.deepEqual([Math.round(sc.phys! * 100), sc.left, plate.b.mine.timed.find((x) => x.kind === "regen")!.n], [64, 4, 200]);
+  // 风暴: 龙魂佑 makes the other one, 蚀魂之风 fells it under 400.
+  const storm = fight("龙魂佑");
+  storm.b.mine.pet.skills.push({ id: skillNamed("蚀魂之风"), name: "蚀魂之风", pp: 10, max: 10 });
+  use(storm, "龙魂佑");
+  use(storm, "蚀魂之风");
+  storm.b.wild.pet.hp = 350;
+  storm.e.endOfTurn(storm.b);
+  assert.equal(storm.b.wild.pet.hp, 0);
+  // 剑影无痕: its levels lowered by the other, all of the other's -1.
+  const blade = fight("剑影无痕", () => 0.99);
+  use(blade, "剑影无痕");
+  (blade.e as unknown as { stage(f: unknown, by: unknown, s: string[], d: number, l: string[]): boolean }).stage(blade.b.mine, blade.b.wild, ["def"], -1, []);
+  assert.equal(blade.b.wild.stages.spd, -1);
+  // 超岩壁: half of each blow on the wall, half on the 体力.
+  const wall = fight("超岩壁", () => 0.99);
+  use(wall, "超岩壁");
+  wall.b.wild.stats[1] = 3000;
+  const hpW = wall.b.mine.pet.hp;
+  wall.e.act(wall.b, wall.b.wild, wall.b.mine, 1016);
+  assert.ok(wall.b.mine.armour! < 500 && hpW - wall.b.mine.pet.hp > 0 && Math.abs(500 - wall.b.mine.armour! - (hpW - wall.b.mine.pet.hp)) <= 1);
+  // 王之血统: 300 more at most for 3 rounds.
+  const king = fight("王之血统");
+  const max0 = king.b.mine.stats[0];
+  use(king, "王之血统");
+  assert.equal(king.b.mine.stats[0], max0 + 300);
+  for (let i = 0; i < 3; i++) nextRound(king);
+  assert.equal(king.b.mine.stats[0], max0);
+  assert.ok(king.b.mine.pet.hp <= max0);
+  // 圣冕天下: a 护盾 of its 攻击, what is left of it heals at the round's end.
+  const crown = fight("圣冕天下");
+  use(crown, "圣冕天下");
+  assert.equal(crown.b.mine.armour, crown.b.mine.stats[1]);
+  crown.b.mine.pet.hp = 10;
+  crown.e.endOfTurn(crown.b);
+  assert.equal(crown.b.mine.armour, 0);
+  assert.ok(crown.b.mine.pet.hp > 10);
+  // 天神归宗: a 天神之灵 spent on a blow taken; the last one spent, all +1 again.
+  const gods = fight("天神归宗");
+  use(gods, "天神归宗");
+  assert.equal(gods.b.mine.stacks?.["天神之灵"], 1);
+  gods.e.act(gods.b, gods.b.wild, gods.b.mine, 1016);
+  assert.equal(gods.b.mine.stages.atk, 2);
+  // 奥林匹斯之日: 3 layers of 日光, half the other's 体力.
+  const sun = fight("奥林匹斯之日");
+  sun.b.mine.stacks = { 天神之灵: 3 };
+  for (let i = 0; i < 2; i++) use(sun, "奥林匹斯之日");
+  const before = sun.b.wild.pet.hp;
+  use(sun, "奥林匹斯之日");
+  assert.ok(sun.b.wild.pet.hp < before / 2 + 1);
+  assert.equal(sun.b.mine.stacks["天神之灵"], 0);
+  // 封尘踏雪: 2 火元素 bring 350 more.
+  const snow = fight("封尘踏雪", () => 0.5);
+  const noFire = -(use(snow, "封尘踏雪")[1].hpInc as number);
+  snow.b.mine.stacks = { 火元素: 2 };
+  assert.equal(-(use(snow, "封尘踏雪")[1].hpInc as number) - noFire, 350);
+  // 雷霆加农炮: more 正电能 than 负电能, the other's 特攻 down.
+  const cannon = fight("雷霆加农炮");
+  cannon.b.mine.stacks = { 正电能: 2, 负电能: 1 };
+  use(cannon, "雷霆加农炮");
+  assert.ok(cannon.b.wild.stages.satk < 0 && cannon.b.wild.stages.atk === 0);
+  // 云仙圣体 twice: 20% less taken.
+  const cloud = fight("云仙圣体");
+  use(cloud, "云仙圣体");
+  use(cloud, "云仙圣体");
+  assert.deepEqual(cloud.b.mine.timed.filter((x) => x.kind === "screen").map((x) => Math.round(x.phys! * 100)), [80]);
+  // 睡意不散: half the time (rng 0) the other falls asleep at the round's end.
+  const dream = fight("睡意不散");
+  use(dream, "睡意不散");
+  dream.e.endOfTurn(dream.b);
+  assert.equal(dream.b.wild.status, "睡眠");
+  // 灵魂升华: 1 PP off every skill of both; so low, the raise again.
+  const soul = fight("灵魂升华");
+  use(soul, "灵魂升华");
+  assert.equal(soul.b.wild.pet.skills[0].pp, 29);
+  assert.equal(soul.b.mine.stages.atk, 2);
+  // 神峰震慑: its levels on the first turn only.
+  const peak = fight("神峰震慑");
+  use(peak, "神峰震慑");
+  use(peak, "神峰震慑");
+  assert.equal(peak.b.mine.stages.atk, 1);
+  // 天·斩: 20% first, then 30% (rng 0.25: not, then yes).
+  const slash = fight("天·斩", () => 0.25);
+  use(slash, "天·斩");
+  assert.equal(slash.b.wild.fear, 0);
+  use(slash, "天·斩");
+  assert.ok(slash.b.wild.fear > 0);
+  // 神域天炎 first: 狼尊炽焰's lowering of the other.
+  const wolf = fight("神域天炎");
+  use(wolf, "神域天炎");
+  assert.ok(wolf.b.wild.stages.eva < 0 && (wolf.b.mine.stacks?.["狼尊之印"] ?? 0) === 1);
+  // 噬月碎星: 100 more for each level of the other's 命中 under 0.
+  const moon = fight("噬月碎星", () => 0.5);
+  moon.b.wild.stages.acc = 0;
+  const m0 = -(use(moon, "噬月碎星")[1].hpInc as number);
+  moon.b.wild.stages.acc = -3;
+  assert.equal(-(use(moon, "噬月碎星")[1].hpInc as number) - m0, 300);
+});

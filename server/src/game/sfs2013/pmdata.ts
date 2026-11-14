@@ -82,6 +82,12 @@ export interface PmSkill {
   ao?: number;
   /** The later client's generic animation (fightassets/effect<ge>) where the skill has none of its own. */
   ge?: number;
+  /**
+   * Whom it is for (the later SkillRange; left out: 3, one foe): 0 the user, 1 a teammate, 2 the
+   * user's side, 4 two foes, 5 a random foe, 6 the other side, 7 a random one, 8 all but the user,
+   * 9 all, 10 the other side's ground, 11 a random one but the user. A team battle's target.
+   */
+  r?: number;
 }
 
 export interface PmData {

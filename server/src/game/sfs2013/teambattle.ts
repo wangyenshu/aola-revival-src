@@ -36,7 +36,7 @@ import { sceneOfRoom, type World, type XtContext } from "./server.ts";
 export const CHOOSE_MS = 45_000;
 
 type Choice =
-  | { kind: "skill"; id: number; tar: number }
+  | { kind: "skill"; id: number; tar: number; ally?: number }
   | { kind: "switch"; pid: number }
   | { kind: "wait" }
   | { kind: "jiuji" }
@@ -203,6 +203,16 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
   };
   /** Every page sees it, at this moment. */
   const all = (tf: TeamFight, e: BattleEngine, out: Msg[][], m: Msg) => tf.members.forEach((_, i) => out[i].push(asPage(tf, i, e, m)));
+  /** A skill's report (2411) on every page: the one using it and the one it is for at their places (a teammate too). */
+  const allAct = (tf: TeamFight, e: BattleEngine, out: Msg[][], m: Msg, att: Fighter, tar: Fighter) =>
+    tf.members.forEach((_, i) => {
+      const msg = asPage(tf, i, e, m);
+      if (msg[0] === "2411") {
+        msg[1].reqSId = placeOf(tf, i, att);
+        msg[1].tarSId = placeOf(tf, i, msg[1].confHit ? att : tar);
+      }
+      out[i].push(msg);
+    });
   const notice = (tf: TeamFight, i: number, e: BattleEngine, desc: string): Msg => ["2421", { slotId: 0, hpInc: 0, desc, pmmList: viewsFor(tf, i, e) }];
 
   const sendTo = (tf: TeamFight, i: number, msgs: Msg[]) => {
@@ -401,7 +411,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       if (e.canChange(tf.canon, m.f)) all(tf, e, out, e.change(tf.canon, m.f));
     }
     // The acts of the turn: the players' skills, and each foe's against one of them.
-    type Act = { att: Fighter; id: number; foe?: Fighter; m?: Member; bean?: boolean; order: [number, number, number] };
+    type Act = { att: Fighter; id: number; foe?: Fighter; m?: Member; ally?: Fighter; bean?: boolean; order: [number, number, number] };
     const acts: Act[] = [];
     const skillOf = (m: Member, c: Choice): number => {
       const f = m.f;
@@ -429,7 +439,8 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
         all(tf, e, out, ["2421", { slotId: 0, hpInc: 0, desc: pet.skills.every((k) => k.pp <= 0) ? `${name}的技能次数用完了，什么也没有做。` : `${name}什么也没有做。`, pmmList: [] }]);
         continue;
       }
-      acts.push({ att: m.f, id, m, order: [...e.orderOf(m.f, id), rng()] });
+      const ally = c.kind === "skill" && c.ally !== undefined ? tf.members[c.ally]?.f : undefined;
+      acts.push({ att: m.f, id, m, ...(ally ? { ally } : {}), order: [...e.orderOf(m.f, id), rng()] });
     }
     for (const f of tf.foes) {
       if (!alive(tf, f)) continue;
@@ -456,6 +467,14 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       const sk = e.skill(e.choice(a.att, a.id));
       a.att.turn.damaging = !a.bean && (sk.k !== 2 || !!parseEffects(sk.d).dmg);
     }
+    // Whom a skill is for (its range, the later SkillRange: pmdata r): the other side's one chosen,
+    // a random one, all of them, all but the user; a teammate chosen, or the user's whole side.
+    const sides = (f: Fighter): { opp: Fighter[]; mates: Fighter[] } => {
+      const players = tf.members.filter((m) => !m.out && !m.gone && alive(tf, m.f)).map((m) => m.f);
+      const foes = tf.foes.filter((x) => alive(tf, x));
+      return f.slot === 0 ? { opp: foes, mates: players } : { opp: players, mates: foes };
+    };
+    const pick = <T,>(xs: T[]): T | undefined => xs[Math.floor(rng() * xs.length)];
     for (const a of acts) {
       if (!alive(tf, a.att)) continue;
       let def: Fighter | undefined;
@@ -467,9 +486,50 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
         def = a.foe && alive(tf, a.foe) ? a.foe : targets[Math.floor(rng() * targets.length)];
       }
       if (!def) break;
+      if (a.bean) {
+        pair(tf, a.att, def);
+        all(tf, e, out, e.useBean(tf.canon, a.att));
+        continue;
+      }
+      const id = e.choice(a.att, a.id);
+      const r = e.skill(id).r ?? 3;
+      const { opp, mates } = sides(a.att);
+      // A random one of the other side (5, 7, 11): not the one chosen.
+      if ((r === 5 || r === 7 || r === 11) && opp.length) def = pick(opp)!;
+      // A teammate (1): the one chosen (a foe: one of its side at random); the user itself as ever.
+      const ally = r === 1 ? (a.m ? (a.ally && alive(tf, a.ally) ? a.ally : a.att) : pick(mates)) : undefined;
       pair(tf, a.att, def);
       tf.facing.set(a.att, def);
-      all(tf, e, out, a.bean ? e.useBean(tf.canon, a.att) : e.act(tf.canon, a.att, def, a.id));
+      if (ally && ally !== a.att) {
+        allAct(tf, e, out, e.act(tf.canon, a.att, def, a.id, { ally }), a.att, ally);
+        continue;
+      }
+      allAct(tf, e, out, e.act(tf.canon, a.att, def, a.id), a.att, def);
+      if (e.acted) {
+        const fx = parseEffects(e.skill(id).d);
+        // 我方全体 (2): what it did for the user, for each teammate standing too.
+        if (r === 2) {
+          for (const mate of mates) {
+            if (mate === a.att || !alive(tf, mate)) continue;
+            const lines = e.shareLines(tf.canon, a.att, mate, fx);
+            if (!lines.length) continue;
+            tf.members.forEach((_, i) => out[i].push(["2421", { slotId: placeOf(tf, i, mate), hpInc: 0, desc: lines.join("\n"), pmmList: viewsFor(tf, i, e) }]));
+          }
+        }
+        // The others it hits (4: one more; 6, 10: the other side; 8: all but the user; 9: all): the
+        // same blow on each, its own chances, nothing more on the user.
+        const more = r === 4 ? [pick(opp.filter((x) => x !== def))].filter((x): x is Fighter => !!x)
+          : r === 6 || r === 10 ? opp.filter((x) => x !== def)
+          : r === 8 || r === 9 ? [...opp.filter((x) => x !== def), ...mates.filter((x) => x !== a.att)]
+          : [];
+        for (const x of more) {
+          if (!alive(tf, x) || !alive(tf, a.att)) continue;
+          tf.canon.mine = a.att;
+          tf.canon.wild = x;
+          allAct(tf, e, out, e.act(tf.canon, a.att, x, a.id, { extra: true }), a.att, x);
+        }
+        pair(tf, a.att, def);
+      }
       // 威吓: the player's 亚比 it hit goes back and another one comes out, at random.
       const forced = tf.canon.forceOut;
       tf.canon.forceOut = undefined;
@@ -700,10 +760,13 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       }
       m.choice = { kind: "jiuji" };
     } else if (name === "1401") {
-      // tarSId: the place of the foe on this page (1, 3, 5).
+      // tarSId: the place on this page of the foe (1, 3, 5) or of the teammate (0 the player's own,
+      // 2, 4: his teammates) the skill is for, as his page chose it (a skill first, then whom).
       const at = Number(ctx.params.tarSId);
       const tar = at % 2 === 1 && tf.foes[(at - 1) / 2] ? (at - 1) / 2 : m.tar;
-      m.choice = { kind: "skill", id: Number(ctx.params.skillId), tar };
+      const others = tf.members.map((_, k) => k).filter((k) => k !== i);
+      const ally = at === 0 ? i : at % 2 === 0 && at > 0 ? others[at / 2 - 1] : undefined;
+      m.choice = { kind: "skill", id: Number(ctx.params.skillId), tar, ...(ally !== undefined ? { ally } : {}) };
     } else if (name === "1406") {
       m.choice = { kind: "wait" };
     } else return;

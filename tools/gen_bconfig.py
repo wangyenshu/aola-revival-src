@@ -25,6 +25,8 @@ newer than January 2013 is a later page and stays out. The guide books
 (GUIDES, the 超进化手册) sell nothing: their pages from game/ count when every
 道具 and 亚比 their tips name (tipsItem_<id>, tipsPet_<race>) is in the 2013
 material data and, with --pets, in the 2013 亚比 list.
+The books that only tell (TOLD, the 动物园手册) name nothing: their pages from
+game/ count when they sell nothing.
 (tools/data/live-bconfig.xml is the live list: ConfigEmbed_bconfigClass.bin.)
 """
 from __future__ import annotations
@@ -47,6 +49,9 @@ FEATURED = {"catalog201003": [(30, 1)]}
 
 # Books that only tell (no 购买): the 超进化手册 (超进化方程式, its 亚比 and 道具 as tips).
 GUIDES = {"book201103"}
+# Books that only tell and name nothing: the 动物园手册 (book201113, the zoo's guide; its page
+# is rebuilt, rebuild/build/all.sh). Their pages from game/ count when they sell nothing.
+TOLD = {"book201113"}
 
 
 def swf_body(b: bytes) -> bytes:
@@ -101,6 +106,11 @@ def names_2013(materials: dict, pets: dict | None):
     return accept
 
 
+def told(n: int, body: bytes) -> bool:
+    """accept() for the pages of books that only tell (TOLD): they sell nothing."""
+    return b"btnBuy_" not in body
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bconfig", required=True)
@@ -129,7 +139,9 @@ def main(argv=None) -> None:
             from_mirror = bool(era)
             if later is not None and t:
                 have = {n for n, _ in era}
-                era += [p for p in era_pages(a.game, f, t, guide if el.get("no") in GUIDES else later) if p[0] not in have]
+                no = el.get("no")
+                take = guide if no in GUIDES else told if no in TOLD else later
+                era += [p for p in era_pages(a.game, f, t, take) if p[0] not in have]
             era_files = {n for n, _ in era}
             # The cover (file 1) from the live list, when game/ has its file at all.
             have_cover = not a.game or glob.glob(glob.escape(os.path.join(a.game, HOST, *f.split("/"))) + "1.swf*")

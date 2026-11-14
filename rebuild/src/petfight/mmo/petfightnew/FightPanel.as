@@ -30,6 +30,7 @@ package mmo.petfightnew
    import flash.text.TextFieldType;
    import flash.text.TextFormatAlign;
    import flash.ui.Keyboard;
+   import flash.ui.Mouse;
    import flash.utils.Timer;
    import flash.utils.getDefinitionByName;
    import flash.utils.getTimer;
@@ -48,6 +49,7 @@ package mmo.petfightnew
    import mmo.loader.scheduler.ResScheduler;
    import mmo.play.scene.SceneInfo;
    import mmo.play.scene.SceneManager;
+   import mmo.revival.RDef;
    import mmo.revival.RLog;
 
    /**
@@ -113,10 +115,20 @@ package mmo.petfightnew
       private var team:Object;
       private var views:Object = {};
       private var pv:Object = {};
-      /** The foe my skills go for (its place); in a team battle a click on a foe chooses it. */
+      /** The foe my skills go for (its place); in a team battle the one last clicked after a skill. */
       private var tgt:int = 1;
       private var tags:Object = {};
-      private var tgtMark:Sprite;
+      /**
+       * 组队挑战: the skill chosen whose target is still to be clicked (0: none), as the later battle
+       * screen asks it (SmallSkillMC.onClick, addClickListener: a skill for one foe or for one teammate,
+       * when there are more than one it can be for); a teammate's (pickAlly) or a foe's. The cursor
+       * meanwhile is the later ChangeMouse (character 2935 of pet/petfightnew: frame 1 a foe, 2 a
+       * teammate), the 亚比 under it glowing (MCPetContainer.applayGlow).
+       */
+      private var pickId:int = 0;
+      private var pickAlly:Boolean;
+      private var pickCursor:MovieClip;
+      private var pickGlow:FightPetView;
       /** The places of a team battle (the later battle screen's 3v3 put them so: the foes up the left, the team down the right). */
       private static const TEAM_AT:Object = {0: [626, 368], 2: [738, 290], 4: [498, 466], 1: [238, 242], 3: [412, 196], 5: [96, 330]};
       /** The 属性等级 of the 亚比 under the mouse (AttributeLevelPanel), and its slot (-1 none). */
@@ -223,10 +235,12 @@ package mmo.petfightnew
          for each (var at0:int in places) pv[at0] = makePetViewAt(at0, ready);
          if (team != null)
          {
-            // A click on a foe makes it the one my skills go for.
+            // A skill aimed (pickId): a click on a 亚比 it may be for.
             addEventListener(MouseEvent.CLICK, onPick);
             setTarget(tgt);
          }
+         // 倒下's movie (the later McPetDie), loaded with the battle.
+         if (!RDef.has("mmo.petfightnew.McPetDie")) ResScheduler.getResource("pet/petfightnew_res", function(... a):void {}, "mmo.petfightnew.McPetDie", function(e:* = null):void { RLog.log("fight: no pet/petfightnew_res"); });
          refresh(false);
          showPage("fight");
          setCommands(false);
@@ -302,59 +316,95 @@ package mmo.petfightnew
          return holder(slot % 2 == 0);
       }
 
-      /** A click in a team battle: on a foe standing, it becomes the one my skills go for. */
+      /** A click while a skill is aimed (组队挑战): on a 亚比 it may be for, the skill goes to it. */
       private function onPick(e:MouseEvent):void
       {
-         for each (var k:int in [1, 3, 5])
-         {
-            var v:FightPetView = petViewOf(k);
-            var tag:SideTag = tags[k] as SideTag;
-            var hit:Boolean = (v != null && v.hitTestPoint(e.stageX, e.stageY, true)) || (k == 1 && vsTag.hitTestPoint(e.stageX, e.stageY, true)) || (tag != null && tag.hitTestPoint(e.stageX, e.stageY, true));
-            if (hit && views[k] != null && hpOf(views[k]) > 0)
-            {
-               setTarget(k);
-               return;
-            }
-         }
+         if (pickId == 0) return;
+         var k:int = pickAt(e.stageX, e.stageY);
+         if (k < 0) return;
+         var id:int = pickId;
+         if (!pickAlly) setTarget(k);
+         hideTooltip();
+         setCommands(false);
+         PetClient.instance.useSkill(id, k);
       }
 
-      /** The foe my skills go for, marked by an arrow over it. */
+      /** The place under the mouse the skill aimed may be for (a foe standing, or one of my side); -1 none. */
+      private function pickAt(sx:Number, sy:Number):int
+      {
+         for each (var k:int in (pickAlly ? [0, 2, 4] : [1, 3, 5]))
+         {
+            if (views[k] == null || hpOf(views[k]) <= 0) continue;
+            var v:FightPetView = petViewOf(k);
+            var tag:DisplayObject = k == 1 ? vsTag : k == 0 ? null : tags[k] as DisplayObject;
+            if ((v != null && !v.fallen && v.hitTestPoint(sx, sy, true)) || (tag != null && tag.visible && tag.hitTestPoint(sx, sy, true))) return k;
+         }
+         return -1;
+      }
+
+      /** The places of these with a 亚比 standing. */
+      private function standingAt(places:Array):Array
+      {
+         var out:Array = [];
+         for each (var k:int in places) if (views[k] != null && hpOf(views[k]) > 0) out.push(k);
+         return out;
+      }
+
+      /** A skill aimed: the cursor, the glow, until a 亚比 is clicked (or another command comes). */
+      private function startPick(id:int, ally:Boolean):void
+      {
+         endPick();
+         pickId = id;
+         pickAlly = ally;
+         pickCursor = RDef.make("mmo.petfightnew.TargetCursor") as MovieClip;
+         if (pickCursor != null)
+         {
+            pickCursor.gotoAndStop(ally ? 2 : 1);
+            pickCursor.mouseEnabled = pickCursor.mouseChildren = false;
+            floatLayer.addChild(pickCursor);
+            Mouse.hide();
+         }
+         if (stage) stage.addEventListener(MouseEvent.MOUSE_MOVE, onPickMove);
+         if (stage) onPickMove(new MouseEvent(MouseEvent.MOUSE_MOVE, false, false, stage.mouseX, stage.mouseY));
+      }
+
+      private function onPickMove(e:MouseEvent):void
+      {
+         if (pickId == 0 || closed) return;
+         var sx:Number = stage ? stage.mouseX : e.stageX, sy:Number = stage ? stage.mouseY : e.stageY;
+         if (pickCursor != null)
+         {
+            var at:Point = floatLayer.globalToLocal(new Point(sx, sy));
+            pickCursor.x = at.x;
+            pickCursor.y = at.y;
+         }
+         var k:int = pickAt(sx, sy);
+         var v:FightPetView = k >= 0 ? petViewOf(k) : null;
+         if (v == pickGlow) return;
+         if (pickGlow != null) pickGlow.filters = null;
+         pickGlow = v;
+         if (v != null) v.filters = [new GlowFilter(0xFFFF00, 1, 8, 8, 2, 1)];
+      }
+
+      /** No skill aimed any more (one went, another command, the battle over). */
+      private function endPick():void
+      {
+         pickId = 0;
+         if (pickCursor != null)
+         {
+            if (pickCursor.parent) pickCursor.parent.removeChild(pickCursor);
+            pickCursor = null;
+            Mouse.show();
+         }
+         if (pickGlow != null) pickGlow.filters = null;
+         pickGlow = null;
+         if (stage) stage.removeEventListener(MouseEvent.MOUSE_MOVE, onPickMove);
+      }
+
+      /** The foe my skills go for when none is clicked (the one last clicked; one that fell: the next). */
       private function setTarget(k:int):void
       {
          tgt = k;
-         if (team == null) return;
-         if (tgtMark == null)
-         {
-            tgtMark = new Sprite();
-            tgtMark.mouseEnabled = tgtMark.mouseChildren = false;
-            var g:Graphics = tgtMark.graphics;
-            g.lineStyle(2, 0x7A1E00);
-            g.beginFill(0xFFD23A);
-            g.moveTo(-11, -14);
-            g.lineTo(11, -14);
-            g.lineTo(0, 0);
-            g.lineTo(-11, -14);
-            g.endFill();
-            tgtMark.filters = [new GlowFilter(0xFFFFFF, 0.9, 4, 4, 3)];
-            floatLayer.addChild(tgtMark);
-            var panel:DisplayObject = this;
-            tgtMark.addEventListener(Event.ENTER_FRAME, function(ev:Event):void
-            {
-               // Over the 亚比's head.
-               var a:Array = placeAt(tgt);
-               var x:Number = a[0] - 20, top:Number = a[1] - 120;
-               var fv:FightPetView = petViewOf(tgt);
-               var r:Rectangle = fv != null ? fv.getBounds(panel) : null;
-               if (r != null && r.height > 10)
-               {
-                  x = r.x + r.width / 2;
-                  top = r.top - 4;
-               }
-               tgtMark.x = x;
-               tgtMark.y = Math.max(18, top) + Math.sin(getTimer() / 160) * 4;
-               tgtMark.visible = views[tgt] != null && hpOf(views[tgt]) > 0 && !closed;
-            });
-         }
       }
 
       private static function brief(v:Object):Object
@@ -1600,6 +1650,7 @@ package mmo.petfightnew
             vsStatus.x = vsName.x + 2;
             FightSkin.attributeIcon(vsIcon, attrOf(v), 16);
          }
+         if (team != null && hp > 0 && labelOf(slot) != null) labelOf(slot).visible = true;
          var shown:Object = hpShown[slot];
          TweenLite.killTweensOf(shown);
          if (animate && shown.v != hp)
@@ -1840,6 +1891,7 @@ package mmo.petfightnew
 
       private function setCommands(on:Boolean):void
       {
+         if (!on) endPick();
          commandsOn = on;
          if (on) switchSent = false;
          applyCommandState();
@@ -1961,6 +2013,7 @@ package mmo.petfightnew
 
       private function showPage(n:String):void
       {
+         if (n != "fight") endPick();
          current = n;
          for each (var key:String in ["fight", "item", "catch", "pet"]) WheelButton(wheel[key]).selected = key == n;
          while (page.numChildren) page.removeChildAt(0);
@@ -2230,6 +2283,27 @@ package mmo.petfightnew
          var row:SkillRow = e.currentTarget as SkillRow;
          if (!commandsOn || row.data == null || row.pp <= 0) return;
          hideTooltip();
+         if (team != null)
+         {
+            // 组队挑战 (the later SmallSkillMC.onClick): a skill for one foe (range 3) or one teammate (1)
+            // is aimed with a click on it, unless only one stands that it can be for; the others (the
+            // user, its whole side, the other side, all …) go at once.
+            e.stopPropagation();
+            var r:int = row.data.r != undefined ? int(row.data.r) : 3;
+            var can:Array = r == 1 ? standingAt([0, 2, 4]) : r == 3 ? standingAt([1, 3, 5]) : [];
+            if (can.length > 1)
+            {
+               startPick(int(row.data.id), r == 1);
+               return;
+            }
+            if (can.length == 1)
+            {
+               if (r == 3) setTarget(can[0]);
+               setCommands(false);
+               PetClient.instance.useSkill(int(row.data.id), can[0]);
+               return;
+            }
+         }
          setCommands(false);
          PetClient.instance.useSkill(int(row.data.id), tgt);
       }
@@ -2455,14 +2529,28 @@ package mmo.petfightnew
 
       private function faintIfDown(slot:int):void
       {
-         if (hpOf(sideView(slot)) <= 0) petViewOf(slot).faint();
+         var v:FightPetView = petViewOf(slot);
+         if (v == null || v.fallen || hpOf(sideView(slot)) > 0) return;
+         // A team battle: the fallen one's label goes with it (my own HUD stays).
+         v.faint(function():void
+         {
+            var lab:DisplayObject = labelOf(slot);
+            if (team != null && lab != null && hpOf(sideView(slot)) <= 0) lab.visible = false;
+         });
+      }
+
+      /** The label of a place's 亚比 (the other side's at 1, a team battle's others at 2 to 5); null for mine. */
+      private function labelOf(slot:int):DisplayObject
+      {
+         return slot == 1 ? vsTag : slot >= 2 ? tags[slot] as DisplayObject : null;
       }
 
       private function useSkill(p:Object):void
       {
          var att:int = int(p.reqSId);
          // The one it hits (a team battle: any place; one against one, the other side).
-         var tar:int = p.tarSId != undefined && int(p.tarSId) % 2 != att % 2 ? int(p.tarSId) : (att % 2 == 0 ? 1 : 0);
+         // A team battle: as it says (a teammate too, SkillRange 1).
+         var tar:int = p.tarSId != undefined && (team != null || int(p.tarSId) % 2 != att % 2) ? int(p.tarSId) : (att % 2 == 0 ? 1 : 0);
          // 混乱: the skill played as ever, but at the user itself (混乱中攻击了自己).
          var confHit:Boolean = p.confHit == true;
          if (confHit) tar = att;
@@ -2504,6 +2592,7 @@ package mmo.petfightnew
                playHits(tar, hitList, p.hitCri as Array, eff, int(p.hpInc), step);
             }
             else if (int(p.hpInc) < 0) float(tar, (p.cri ? "暴击" : (eff > 1 ? "克制" : (eff < 1 ? "微弱" : ""))) + int(p.hpInc), p.cri ? 0xFFB01E : 0xE8301E, p.cri || eff > 1);
+            else if (int(p.hpInc) > 0 && tar != att) float(tar, "+" + int(p.hpInc), 0x3CC21E);
             if (int(p.selfHpInc) > 0) float(att, "+" + int(p.selfHpInc), 0x3CC21E);
             else if (int(p.selfHpInc) < 0) float(att, String(int(p.selfHpInc)), 0xE8301E);
             refresh(true);
@@ -3011,6 +3100,7 @@ package mmo.petfightnew
       public function close(result:Object = null):void
       {
          if (closed) return;
+         endPick();
          closed = true;
          if (clockTimer != null) clockTimer.stop();
          removeEventListener(MouseEvent.MOUSE_MOVE, onPointer);
