@@ -285,8 +285,9 @@ package mmo.play.scene
          var info:SceneInfo;
          if (_nextFB != null)
          {
-            // REVIVAL: a 副本's (时空隧道's) room is one's own, "<room>@<name>": played alone, also in a team.
-            room += "@" + SocketClient.instance.myUserName;
+            // REVIVAL: a 副本's (时空隧道's) room is "<room>@<key>": the team's (its TeamInfo.key, the teamKey
+            // the 2013 modules pass), or one's own alone.
+            room += "@" + (_nextFB.teamKey ? String(_nextFB.teamKey) : SocketClient.instance.myUserName);
             var fb:FBSceneInfo = new FBSceneInfo(sceneName, room, swf);
             fb.fbName = _nextFB.fbName;
             fb.teamKey = _nextFB.teamKey;

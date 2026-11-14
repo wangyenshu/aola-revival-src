@@ -105,12 +105,24 @@ package mmo.petfightnew
 
       private var me:Object;
       private var vs:Object;
-      private var myView:FightPetView;
-      private var vsView:FightPetView;
+      /**
+       * 组队挑战 (the revival server's teambattle.ts): {n, foes, lead}; null in a battle of one against
+       * one. Every fighter's view (PlayerBattleInfo) and figure by its place: mine 0, my teammates' 2
+       * and 4, the foes 1, 3 and 5 (one against one: 0 and 1).
+       */
+      private var team:Object;
+      private var views:Object = {};
+      private var pv:Object = {};
+      /** The foe my skills go for (its place); in a team battle a click on a foe chooses it. */
+      private var tgt:int = 1;
+      private var tags:Object = {};
+      private var tgtMark:Sprite;
+      /** The places of a team battle (the later battle screen's 3v3 put them so: the foes up the left, the team down the right). */
+      private static const TEAM_AT:Object = {0: [626, 368], 2: [738, 290], 4: [498, 466], 1: [238, 242], 3: [412, 196], 5: [96, 330]};
       /** The 属性等级 of the 亚比 under the mouse (AttributeLevelPanel), and its slot (-1 none). */
       private var levels:AttributeLevelPanel;
       private var levelSlot:int = -1;
-      private var hpShown:Array = [{v: 0}, {v: 0}];
+      private var hpShown:Array = [{v: 0}, {v: 0}, {v: 0}, {v: 0}, {v: 0}, {v: 0}];
 
       // my HUD (top right) and the wild one's label
       private var myBar:Shape = new Shape();
@@ -191,6 +203,7 @@ package mmo.petfightnew
          canCatch = join.ch == true;
          catchStars = Math.max(1, Math.min(5, int(join.cd) || 1));
          if (join.chp != null && Number(join.chp) > 0) catchHp = Number(join.chp);
+         team = join.team ? join.team : null;
          takeViews(join.pmmList as Array);
          build();
          // The panels open when the battle starts are put away, as the era fight's enterFight did
@@ -201,13 +214,19 @@ package mmo.petfightnew
          LayerManager.getFightingScene().addChild(this);
          loadBackground();
          loadSounds();
-         var waiting:int = 2;
+         var places:Array = placesNow();
+         var waiting:int = places.length;
          var ready:Function = function():void
          {
             if (--waiting == 0) onReady();
          };
-         myView = makePetView(true, ready);
-         vsView = makePetView(false, ready);
+         for each (var at0:int in places) pv[at0] = makePetViewAt(at0, ready);
+         if (team != null)
+         {
+            // A click on a foe makes it the one my skills go for.
+            addEventListener(MouseEvent.CLICK, onPick);
+            setTarget(tgt);
+         }
          refresh(false);
          showPage("fight");
          setCommands(false);
@@ -228,10 +247,114 @@ package mmo.petfightnew
          for each (var o:Object in list || [])
          {
             if (o == null || o.battleView == null) continue;
-            if (int(o.battleView.slotId) == 0) me = o;
-            else vs = o;
+            var k:int = int(o.battleView.slotId);
+            views[k] = o;
+            if (k == 0) me = o;
+            else if (k == 1) vs = o;
+         }
+         // The foe chosen fell: the next one standing.
+         if (team != null && (views[tgt] == null || hpOf(views[tgt]) <= 0))
+         {
+            for each (var f:int in [1, 3, 5])
+            {
+               if (views[f] != null && hpOf(views[f]) > 0)
+               {
+                  setTarget(f);
+                  break;
+               }
+            }
          }
          if (levelSlot >= 0) showLevels(levelSlot);
+      }
+
+      /** The places with a 亚比 (0, 1; in a team battle up to 0 to 5). */
+      private function placesNow():Array
+      {
+         var out:Array = [];
+         for (var k:int = 0; k < 6; k++) if (views[k] != null || k < 2) out.push(k);
+         return out;
+      }
+
+      private function get myView():FightPetView
+      {
+         return pv[0] as FightPetView;
+      }
+
+      private function set myView(v:FightPetView):void
+      {
+         pv[0] = v;
+      }
+
+      private function get vsView():FightPetView
+      {
+         return pv[1] as FightPetView;
+      }
+
+      private function set vsView(v:FightPetView):void
+      {
+         pv[1] = v;
+      }
+
+      /** Where a place's 亚比 stands. */
+      private function placeAt(slot:int):Array
+      {
+         if (team != null && TEAM_AT[slot] != null) return TEAM_AT[slot];
+         return holder(slot % 2 == 0);
+      }
+
+      /** A click in a team battle: on a foe standing, it becomes the one my skills go for. */
+      private function onPick(e:MouseEvent):void
+      {
+         for each (var k:int in [1, 3, 5])
+         {
+            var v:FightPetView = petViewOf(k);
+            var tag:SideTag = tags[k] as SideTag;
+            var hit:Boolean = (v != null && v.hitTestPoint(e.stageX, e.stageY, true)) || (k == 1 && vsTag.hitTestPoint(e.stageX, e.stageY, true)) || (tag != null && tag.hitTestPoint(e.stageX, e.stageY, true));
+            if (hit && views[k] != null && hpOf(views[k]) > 0)
+            {
+               setTarget(k);
+               return;
+            }
+         }
+      }
+
+      /** The foe my skills go for, marked by an arrow over it. */
+      private function setTarget(k:int):void
+      {
+         tgt = k;
+         if (team == null) return;
+         if (tgtMark == null)
+         {
+            tgtMark = new Sprite();
+            tgtMark.mouseEnabled = tgtMark.mouseChildren = false;
+            var g:Graphics = tgtMark.graphics;
+            g.lineStyle(2, 0x7A1E00);
+            g.beginFill(0xFFD23A);
+            g.moveTo(-11, -14);
+            g.lineTo(11, -14);
+            g.lineTo(0, 0);
+            g.lineTo(-11, -14);
+            g.endFill();
+            tgtMark.filters = [new GlowFilter(0xFFFFFF, 0.9, 4, 4, 3)];
+            floatLayer.addChild(tgtMark);
+            var panel:DisplayObject = this;
+            tgtMark.addEventListener(Event.ENTER_FRAME, function(ev:Event):void
+            {
+               // Over the 亚比's head.
+               var a:Array = placeAt(tgt);
+               var x:Number = a[0] - 20, top:Number = a[1] - 120;
+               var fv:FightPetView = petViewOf(tgt);
+               var r:Rectangle = fv != null ? fv.getBounds(panel) : null;
+               if (r != null && r.height > 10)
+               {
+                  x = r.x + r.width / 2;
+                  top = r.top - 4;
+               }
+               tgtMark.x = x;
+               tgtMark.y = Math.max(18, top) + Math.sin(getTimer() / 160) * 4;
+               tgtMark.visible = views[tgt] != null && hpOf(views[tgt]) > 0 && !closed;
+            });
+         }
       }
 
       private static function brief(v:Object):Object
@@ -265,12 +388,14 @@ package mmo.petfightnew
 
       private function sideView(slot:int):Object
       {
-         return slot == 0 ? me : vs;
+         if (slot == 0) return me;
+         if (slot == 1) return vs;
+         return views[slot];
       }
 
       private function petViewOf(slot:int):FightPetView
       {
-         return slot == 0 ? myView : vsView;
+         return pv[slot] as FightPetView;
       }
 
       private static function holder(mine:Boolean):Array
@@ -375,7 +500,7 @@ package mmo.petfightnew
          }
          addLog("<font color='#FF9A3C'>时间到了！</font>");
          setCommands(false);
-         if (id > 0) PetClient.instance.useSkill(id, 1, true);
+         if (id > 0) PetClient.instance.useSkill(id, tgt, true);
          else PetClient.instance.standby(true);
       }
 
@@ -670,6 +795,17 @@ package mmo.petfightnew
          vsStatus.y = 30;
          vsTag.addChild(vsStatus);
          ui.addChild(vsTag);
+         // A team battle: a label under each other 亚比 (my teammates', the other foes).
+         for each (var k:int in [2, 3, 4, 5])
+         {
+            if (team == null || views[k] == null) continue;
+            var tag:SideTag = new SideTag(statusTip, hideTooltip);
+            var a:Array = placeAt(k);
+            tag.x = a[0];
+            tag.y = a[1] + 12;
+            tags[k] = tag;
+            ui.addChild(tag);
+         }
       }
 
       /** The mouse over a 亚比 (what it draws): its 属性等级 by it, as the later battle screen shows them. */
@@ -678,8 +814,15 @@ package mmo.petfightnew
          var slot:int = -1;
          if (e.type == MouseEvent.MOUSE_MOVE && !closed)
          {
-            if (vsView && vsView.hitTestPoint(e.stageX, e.stageY, true)) slot = 1;
-            else if (myView && myView.hitTestPoint(e.stageX, e.stageY, true)) slot = 0;
+            for each (var k:int in [1, 3, 5, 0, 2, 4])
+            {
+               var pk:FightPetView = petViewOf(k);
+               if (pk && pk.hitTestPoint(e.stageX, e.stageY, true))
+               {
+                  slot = k;
+                  break;
+               }
+            }
          }
          if (slot != levelSlot) showLevels(slot);
       }
@@ -702,13 +845,20 @@ package mmo.petfightnew
 
       private function makePetView(mine:Boolean, ready:Function):FightPetView
       {
-         var v:FightPetView = new FightPetView(int(view(mine ? me : vs).r), !mine);
-         var at:Array = holder(mine);
+         return makePetViewAt(mine ? 0 : 1, ready);
+      }
+
+      private function makePetViewAt(slot:int, ready:Function):FightPetView
+      {
+         var mine:Boolean = slot % 2 == 0;
+         var v:FightPetView = new FightPetView(int(view(sideView(slot)).r), !mine);
+         var at:Array = placeAt(slot);
          v.x = at[0];
          v.y = at[1];
-         // The far 亚比 stands behind the near one.
-         if (mine) petLayer.addChild(v);
-         else petLayer.addChildAt(v, 0);
+         // The far 亚比 stands behind the near one (the one lower on the screen in front).
+         var depth:int = 0;
+         while (depth < petLayer.numChildren && (!(petLayer.getChildAt(depth) is FightPetView) || petLayer.getChildAt(depth).y <= v.y)) depth++;
+         petLayer.addChildAt(v, depth);
          // A sprite already in the domain calls back at once, before the caller holds the view: its
          // callback (a refresh looks at the side's view) waits a frame. Called at once, it found the
          // old view still the side's, and made a second one that nothing took away (a switched-out
@@ -766,10 +916,9 @@ package mmo.petfightnew
 
       private function refresh(animate:Boolean):void
       {
-         followForm(0);
-         followForm(1);
-         refreshSide(0, animate);
-         refreshSide(1, animate);
+         var places:Array = placesNow();
+         for each (var k:int in places) followForm(k);
+         for each (k in places) refreshSide(k, animate);
          if (current == "fight") showPage("fight");
          showBig();
          showField();
@@ -906,7 +1055,7 @@ package mmo.petfightnew
          if (closed || a == null || !bigUsable()) return;
          hideTooltip();
          setCommands(false);
-         PetClient.instance.useSkill(int(a.id), 1);
+         PetClient.instance.useSkill(int(a.id), tgt);
       }
 
       /**
@@ -980,18 +1129,19 @@ package mmo.petfightnew
        */
       private function changeForm(p:Object):void
       {
-         var mine:Boolean = int(p.reqSId) != 1;
+         var slot:int = int(p.reqSId);
+         var mine:Boolean = slot % 2 == 0;
          addLines(p.desc);
          if (p.refused)
          {
-            if (mine) setCommands(true);
+            if (slot == 0) setCommands(true);
             later(0);
             return;
          }
          takeViews(p.pmmList as Array);
          formSwapping = true;
-         var at:Array = holder(mine);
-         var old:FightPetView = petViewOf(mine ? 0 : 1);
+         var at:Array = placeAt(slot);
+         var old:FightPetView = petViewOf(slot);
          var ups:Array = (p.up as Array) || [];
          var qiyue:Boolean = p.qiyue == true;
          var nv:FightPetView;
@@ -1038,7 +1188,7 @@ package mmo.petfightnew
             petLayer.addChild(up);
             dim();
             up.addFrameScript(13, function():void { swap(12); });
-            up.addFrameScript(15, function():void { abilityMovie(ups, mine); });
+            up.addFrameScript(15, function():void { abilityMovie(ups, slot); });
             up.addFrameScript(up.totalFrames - 1, function():void
             {
                up.stop();
@@ -1077,18 +1227,17 @@ package mmo.petfightnew
             if (ApplicationDomain.currentDomain.hasDefinition(cls)) then();
             else ResScheduler.getResource(file, then, cls, function(e:* = null):void { done(); });
          };
-         nv = makePetView(mine, function():void
+         nv = makePetViewAt(slot, function():void
          {
             if (closed || finished) return;
             if (qiyue) load("petfightres/bargainres", "mmo.petfightnew.common.MCBargain", bargain);
-            else playChangeMovie(int(p.raceId) || int(view(mine ? me : vs).r), function():void
+            else playChangeMovie(int(p.raceId) || int(view(sideView(slot)).r), function():void
             {
                load("petfightres/changeviewres", "mmo.petfightnew.common.ChangeViewEffectUp", effects);
             }, !mine);
          });
          nv.visible = false;
-         if (mine) myView = nv;
-         else vsView = nv;
+         pv[slot] = nv;
       }
 
       /** The background dimmed under a form's change (the later DisplayUtil.setBrightHalf). */
@@ -1133,13 +1282,13 @@ package mmo.petfightnew
        * form, its mc<k> for the k-th of the points it gets, at the frame of that number (in the later
        * order 攻击, 特攻, 防御, 特防, 体力, 速度); gone when the first has played.
        */
-      private function abilityMovie(ups:Array, mine:Boolean = true):void
+      private function abilityMovie(ups:Array, slot:int = 0):void
       {
          if (closed || ups == null) return;
          // The 2417's up: 体力, 攻击, 防御, 特攻, 特防, 速度.
          var effect:Array = [int(ups[1]), int(ups[3]), int(ups[2]), int(ups[4]), int(ups[0]), int(ups[5])];
          var mv:AbilityMovie = new AbilityMovie();
-         var at:Array = holder(mine);
+         var at:Array = placeAt(slot);
          mv.x = at[0];
          mv.y = at[1];
          mv.mouseEnabled = mv.mouseChildren = false;
@@ -1179,7 +1328,6 @@ package mmo.petfightnew
       private function formBack(slot:int, then:Function):void
       {
          formSwapping = true;
-         var mine:Boolean = slot == 0;
          var old:FightPetView = petViewOf(slot);
          var finished:Boolean = false;
          var nv:FightPetView;
@@ -1202,13 +1350,13 @@ package mmo.petfightnew
             then();
          };
          TweenLite.delayedCall(6, function():void { if (!closed) done(); });
-         nv = makePetView(mine, function():void
+         nv = makePetViewAt(slot, function():void
          {
             if (closed || finished) return;
             var mc:ChangeViewEndMovie = new ChangeViewEndMovie();
             if (mc.totalFrames < 12) { done(); return; }
-            mc.x = old ? old.x : holder(mine)[0];
-            mc.y = old ? old.y : holder(mine)[1];
+            mc.x = old ? old.x : placeAt(slot)[0];
+            mc.y = old ? old.y : placeAt(slot)[1];
             mc.mouseEnabled = mc.mouseChildren = false;
             petLayer.addChild(mc);
             mc.addFrameScript(11, swap);
@@ -1221,15 +1369,14 @@ package mmo.petfightnew
             mc.gotoAndPlay(1);
          });
          nv.visible = false;
-         if (mine) myView = nv;
-         else vsView = nv;
+         pv[slot] = nv;
       }
 
       /** A side whose 亚比 is standing in another form than its view shows (a 究极 form over): its slot, or -1. */
       private function formOver():int
       {
          if (formSwapping) return -1;
-         for (var slot:int = 0; slot < 2; slot++)
+         for each (var slot:int in placesNow())
          {
             var v:FightPetView = petViewOf(slot);
             var r:int = int(view(sideView(slot)).r);
@@ -1288,10 +1435,8 @@ package mmo.petfightnew
          if (formSwapping || v == null || int(view(sideView(slot)).r) == v.race || int(view(sideView(slot)).r) <= 0) return;
          // A fallen 究极 form stays fallen (its 亚比 is not shown standing again).
          if (hpOf(sideView(slot)) <= 0) return;
-         var mine:Boolean = slot == 0;
-         var nv:FightPetView = makePetView(mine, function():void { v.dispose(); });
-         if (mine) myView = nv;
-         else vsView = nv;
+         var nv:FightPetView = makePetViewAt(slot, function():void { v.dispose(); });
+         pv[slot] = nv;
          nv.alpha = 0;
          TweenLite.to(nv, 0.4, {alpha: 1});
       }
@@ -1426,9 +1571,15 @@ package mmo.petfightnew
          for each (var w:String in (s.st ? String(s.st).split(",") : [])) if (!StatusIcons.hasIcon(w)) words.push(w);
          var st:String = words.length ? " [" + words.join("][") + "]" : "";
          var icons:StatusIcons = slot == 0 ? myStatus : vsStatus;
-         icons.show(s.sts is Array ? s.sts as Array : null);
+         if (slot < 2) icons.show(s.sts is Array ? s.sts as Array : null);
          var iconW:Number = icons.count ? icons.count * (StatusIcons.W + 2) - 2 : 0;
-         if (slot == 0)
+         if (slot >= 2)
+         {
+            // A team battle's other 亚比: its label.
+            var tag:SideTag = tags[slot] as SideTag;
+            if (tag != null) tag.show("Lv" + int(s.lv) + petName(v) + st, attrOf(v), s.sts is Array ? s.sts as Array : null);
+         }
+         else if (slot == 0)
          {
             myName.text = petName(v) + st;
             myName.x = 673 - myName.width / 2;
@@ -1465,7 +1616,8 @@ package mmo.petfightnew
       private function drawBar(slot:int, hp:Number, max:int):void
       {
          if (slot == 0) FightSkin.hpBar(myBar.graphics, 195, 15, hp / max, true);
-         else FightSkin.hpBar(vsBar.graphics, 84, 9, hp / max, false);
+         else if (slot == 1) FightSkin.hpBar(vsBar.graphics, 84, 9, hp / max, false);
+         else if (tags[slot] != null) SideTag(tags[slot]).drawBar(hp / max);
       }
 
       /** The 亚比's first attribute (pmSView.t, which the revival server adds to PetBriefInfo's fields). */
@@ -1511,8 +1663,8 @@ package mmo.petfightnew
          t.selectable = false;
          t.text = value;
          t.filters = [new GlowFilter(0xFFFFFF, 1, 3, 3, 10), new GlowFilter(0x5A0A00, 1, 2, 2, 6)];
-         var at:Array = holder(slot == 0);
-         t.x = at[0] - t.width / 2 - (slot == 0 ? 0 : 20) + dx;
+         var at:Array = placeAt(slot);
+         t.x = at[0] - t.width / 2 - (slot % 2 == 0 ? 0 : 20) + dx;
          t.y = at[1] - 150 + dy;
          floatLayer.addChild(t);
          TweenLite.to(t, 1.3, {y: t.y - 40, alpha: 0, delay: 0.3, onComplete: function():void { if (t.parent) t.parent.removeChild(t); }});
@@ -1529,10 +1681,11 @@ package mmo.petfightnew
       {
          var n:int = list.length;
          var gap:Number = n > 8 ? 50 / 24 / n : 8 / 24;
-         var at:Array = holder(slot == 0);
+         var at:Array = placeAt(slot);
          const ROWS:int = 6, ROW_H:int = 19, COL_W:int = 54;
          var cols:int = Math.ceil(n / ROWS);
-         var left:Number = at[0] - (slot == 0 ? 0 : 20) - cols * COL_W / 2;
+         // On the screen, however many hits (极限飓风拳's up to 59: ten columns), left of the panel.
+         var left:Number = Math.max(36, Math.min(800 - cols * COL_W, at[0] - (slot % 2 == 0 ? 0 : 20) - cols * COL_W / 2));
          var top:Number = at[1] - 165;
          var shown:Array = [];
          var hit:Function = function(i:int):void
@@ -1561,7 +1714,7 @@ package mmo.petfightnew
             {
                var sum:Sprite = totalNumber(-total);
                var w:Number = Number(sum.name) > 0 ? Number(sum.name) : sum.width;
-               sum.x = at[0] - (slot == 0 ? 0 : 20) - w / 2;
+               sum.x = Math.max(6, Math.min(800 - w, at[0] - (slot % 2 == 0 ? 0 : 20) - w / 2));
                sum.y = top + Math.min(n, ROWS) * ROW_H - 6;
                floatLayer.addChild(sum);
                shown.push(sum);
@@ -1676,9 +1829,9 @@ package mmo.petfightnew
       private function callout(slot:int, text:String):void
       {
          var t:TextField = FightSkin.label(text + "!!", 16, 0xFFFFFF, 0x173F7A, true);
-         var at:Array = holder(slot == 0);
-         t.x = slot == 0 ? at[0] - 140 : at[0] + 30;
-         t.y = at[1] - (slot == 0 ? 190 : 170);
+         var at:Array = placeAt(slot);
+         t.x = slot % 2 == 0 ? at[0] - 140 : at[0] + 30;
+         t.y = at[1] - (slot % 2 == 0 ? 190 : 170);
          floatLayer.addChild(t);
          TweenLite.to(t, 0.4, {alpha: 0, delay: 1.1, onComplete: function():void { if (t.parent) t.parent.removeChild(t); }});
       }
@@ -1708,7 +1861,7 @@ package mmo.petfightnew
          if (closed || !commandsOn || forcedSwitch || id <= 0) return;
          hideTooltip();
          setCommands(false);
-         PetClient.instance.useSkill(id, 1, true);
+         PetClient.instance.useSkill(id, tgt, true);
       }
 
       /**
@@ -1720,7 +1873,7 @@ package mmo.petfightnew
          if (closed || !commandsOn || !auto || forcedSwitch) return;
          hideTooltip();
          setCommands(false);
-         PetClient.instance.useSkill(-1, 1, true);
+         PetClient.instance.useSkill(-1, tgt, true);
       }
 
       /** Top left: 停止自动战斗 (the player chooses from now on) or 开启自动战斗 (server revival_auto). */
@@ -2068,7 +2221,7 @@ package mmo.petfightnew
          if (!commandsOn || row.data == null || row.pp <= 0) return;
          hideTooltip();
          setCommands(false);
-         PetClient.instance.useSkill(int(row.data.id), 1);
+         PetClient.instance.useSkill(int(row.data.id), tgt);
       }
 
       // ---------------------------------------------------------------- messages
@@ -2120,6 +2273,7 @@ package mmo.petfightnew
                playFilm(opening, function():void
                {
                   sound("x7011");
+                  if (team != null && p.desc) addServerLine(String(p.desc));
                   addLog("<font color='#B7DCFF'>第1回合</font>");
                   if (auto) addLog("<font color='#7FE0FF'>自动战斗仪开启中（还可以使用" + int(p.autoLeft) + "次）</font>");
                   newTurnClock();
@@ -2297,7 +2451,11 @@ package mmo.petfightnew
       private function useSkill(p:Object):void
       {
          var att:int = int(p.reqSId);
-         var tar:int = att == 0 ? 1 : 0;
+         // The one it hits (a team battle: any place; one against one, the other side).
+         var tar:int = p.tarSId != undefined && int(p.tarSId) % 2 != att % 2 ? int(p.tarSId) : (att % 2 == 0 ? 1 : 0);
+         // 混乱: the skill played as ever, but at the user itself (混乱中攻击了自己).
+         var confHit:Boolean = p.confHit == true;
+         if (confHit) tar = att;
          var attView:FightPetView = petViewOf(att);
          var tarView:FightPetView = petViewOf(tar);
          var lines:Array = String(p.desc || "").split("\n");
@@ -2319,8 +2477,7 @@ package mmo.petfightnew
          var step:Function = function():void
          {
             if (--pending > 0) return;
-            faintIfDown(0);
-            faintIfDown(1);
+            for each (var k:int in placesNow()) faintIfDown(k);
             later(0.5);
          };
          var impact:Function = function():void
@@ -2341,6 +2498,7 @@ package mmo.petfightnew
             else if (int(p.selfHpInc) < 0) float(att, String(int(p.selfHpInc)), 0xE8301E);
             refresh(true);
             if (srt != 2 && int(p.hpInc) < 0) tarView.hurt(step);
+            else if (confHit && attView) attView.hurt(step);
             else step();
          };
          var blow:Function = function():void
@@ -2349,7 +2507,7 @@ package mmo.petfightnew
             {
                // The hurt at the animation's "att" frame; the turn goes on when it is over.
                pending++;
-               playEffect(int(p.id), att == 0, p.self == true, impact, int(p.ge), step);
+               playEffect(int(p.id), att % 2 == 0, p.self == true, impact, int(p.ge), step, att, tar);
             }, step, SHAKE_SKILLS.indexOf(int(p.id)) >= 0 && p.cri != true ? shake : null);
          };
          // A 超奥义 (ao; mine as my view has it): its movie first, for either side's 亚比 (the later
@@ -2375,7 +2533,7 @@ package mmo.petfightnew
          var pp:Boolean = PP_ITEMS.indexOf(itemId) >= 0;
          var main:uint = pp ? 0x2FA8FF : 0x3FD82C;
          var light:uint = pp ? 0xCFF0FF : 0xEEFFB8;
-         var at:Array = holder(slot == 0);
+         var at:Array = placeAt(slot);
          var mv:Sprite = new Sprite();
          mv.x = at[0];
          mv.y = at[1];
@@ -2485,7 +2643,7 @@ package mmo.petfightnew
        * A skill's animation: `hit` at its "att" frame (the blow lands, as the later UseSkill's
        * onStartAttEff shows the hurt then), `after` when it is over (the turn goes on).
        */
-      private function playEffect(skillId:int, mine:Boolean, selfTarget:Boolean, hit:Function, generic:int = 0, after:Function = null):void
+      private function playEffect(skillId:int, mine:Boolean, selfTarget:Boolean, hit:Function, generic:int = 0, after:Function = null, attSlot:int = -1, tarSlot:int = -1):void
       {
          var cls:String = "mmo.petfight.effect" + skillId;
          var finished:Boolean = false;
@@ -2528,7 +2686,7 @@ package mmo.petfightnew
             // in the order of the later battle module's UseSkill.setEffectMovie: on the user (its own
             // skills, "move"), the whole screen unmirrored ("all_notflip": the 刷屏 big skills of the
             // 究极 and 超系 亚比, 月影无踪 …), the whole screen mirrored for the far side ("all"), the target.
-            var A:Array = holder(mine), T:Array = holder(!mine);
+            var A:Array = attSlot >= 0 ? placeAt(attSlot) : holder(mine), T:Array = tarSlot >= 0 ? placeAt(tarSlot) : holder(!mine);
             var labels:Array = fx.currentLabels;
             var isMove:Boolean = labelFrame("move", labels) > 0;
             var isAll:Boolean = labelFrame("all", labels) > 0;
@@ -2605,26 +2763,31 @@ package mmo.petfightnew
             later(0);
             return;
          }
-         // The other player's 亚比 (a 亚比对战): his next one comes out behind.
-         if (ext.foe == true || (p.playerInfo && p.playerInfo.battleView && int(p.playerInfo.battleView.slotId) == 1))
+         // The other player's 亚比 (a 亚比对战): his next one comes out behind; a teammate's beside mine.
+         var place:int = p.playerInfo && p.playerInfo.battleView ? int(p.playerInfo.battleView.slotId) : 0;
+         if (ext.foe == true || place != 0)
          {
-            vs = p.playerInfo;
-            var gone:FightPetView = vsView;
-            vsView = makePetView(false, function():void
+            if (place == 0) place = 1;
+            views[place] = p.playerInfo;
+            if (place == 1) vs = p.playerInfo;
+            var gone:FightPetView = petViewOf(place);
+            var nv:FightPetView = makePetViewAt(place, function():void
             {
-               gone.dispose();
+               if (gone) gone.dispose();
                refresh(false);
                sound("x7005");
                later(0.4);
             });
-            vsView.alpha = 0;
-            TweenLite.to(vsView, 0.4, {alpha: 1});
+            pv[place] = nv;
+            nv.alpha = 0;
+            TweenLite.to(nv, 0.4, {alpha: 1});
             return;
          }
          var wasForced:Boolean = forcedSwitch || ext.forced == true;
          forcedSwitch = false;
          switchSent = false;
          me = p.playerInfo;
+         views[0] = me;
          var old:FightPetView = myView;
          myView = makePetView(true, function():void
          {
@@ -2845,8 +3008,7 @@ package mmo.petfightnew
          SocketClient.instance.removeEventListener(SocketClientEvent.onPublicMessage, onChatHeard);
          SocketClient.instance.removeEventListener("revival_auto", onAutoReply);
          TweenLite.killDelayedCallsTo(next);
-         if (myView) myView.dispose();
-         if (vsView) vsView.dispose();
+         for each (var v:FightPetView in pv) if (v) v.dispose();
          if (parent) parent.removeChild(this);
          LayerManager.switchLayer(LayerManager.BASE_LAYER, HangUpLevel.REMOVE);
          svc.onPanelClosed(result || {isEscape: true});

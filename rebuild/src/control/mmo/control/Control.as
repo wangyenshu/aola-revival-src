@@ -40,6 +40,7 @@ package mmo.control
    import mmo.interfaces.IService;
    import mmo.interfaces.IShowPanel;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.team.ITeamService;
    import mmo.interfaces.control.IControlService;
    import mmo.loader.LoadingSpriteType;
    import mmo.loader.SimpleCustomLoader;
@@ -260,7 +261,9 @@ package mmo.control
                FriendPanel.show();
                break;
             case "team":
-               TeamPanel.show();
+               // The menu of team/team (创建队伍, 加入队伍 … the 2010 art) over the bar's 组队.
+               var teams:Object = ServiceContainer.getService(ITeamService);
+               if (teams != null && teams.hasOwnProperty("showMenu")) teams.showMenu(bar.getChildByName("btn_team"));
                break;
             case "squad":
                showPanel("SquadService");
@@ -647,6 +650,18 @@ package mmo.control
                         xo[kv.substr(0, eq)] = isNaN(Number(xv)) ? xv : Number(xv);
                      }
                      SocketClient.instance.sendXtMessage(xh[0], xh[1], xo);
+                     return "ok";
+                  case "event":
+                     // A server message as if it came ("cmd k=v k=v": a team's invitation, revival_team_ask leader=…).
+                     var evp:Array = String(arg).split(" ");
+                     var evc:String = String(evp.shift());
+                     var evo:Object = {};
+                     for each (var ekv:String in evp)
+                     {
+                        var eeq:int = ekv.indexOf("=");
+                        if (eeq > 0) evo[ekv.substr(0, eeq)] = ekv.substr(eeq + 1);
+                     }
+                     SocketClient.instance.dispatchEvent(new SocketClientEvent(evc, evo));
                      return "ok";
                   case "give":
                      // Only answered by a server started with dev commands (web/?dev=1).

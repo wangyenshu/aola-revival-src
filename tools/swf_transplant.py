@@ -342,7 +342,13 @@ def transplant(art: Path, code: Path, binds: dict[int, str], note: str, drop_art
         else:
             out.append((c, d))
     if not placed:
-        raise SystemExit(f"{art}: no SymbolClass tag to rebind")
+        # An art SWF with no classes of its own (team/team's copy: its symbols placed nowhere, its code
+        # taken out): the rebuilt code and the binds go before the end of its first frame.
+        at = next((i for i, (c, _) in enumerate(out) if c == T_SHOWFRAME), None)
+        if at is None:
+            raise SystemExit(f"{art}: no SymbolClass tag to rebind, and no frame to put one in")
+        out[at:at] = [*abc, (T_SYMBOLCLASS, symbol_class(dict(binds)))]
+        placed = True
     body = header + b"".join(write_tag(c, d) for c, d in out)
     length = 8 + len(body)
     return b"CWS" + bytes([version]) + struct.pack("<I", length) + zlib.compress(body, 9)

@@ -556,6 +556,22 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art pet/petridepanel.swf)" --code "$
 # with its 扫荡 hidden, on its own art.
 build fbservice mmo/fbservice/DocClass.as fbservice.swf "fbservice/fbservice.swf%3F121220"
 build fbteam mmo/fbteam/DocClass.as fbteam.swf "fbteam/fbteamservice.swf%3F121220"
+
+# 组队 (team/team): its 2013 code is lost; the art (drawn in 2010, a copy of 2016 under the 2013
+# name: the bar's menu, the window of an invitation, the 30 seconds' bar, the leader's "L") with the
+# rebuilt TeamService (its symbols placed nowhere: the transplant binds them). 队伍管理 / 队伍信息:
+# the later team/teampanel's 奥拉小队 (2017) on its art with rebuilt code.
+build team mmo/team/DocTeam.as team-code.swf ""
+python3 "$TOOLS/swf_transplant.py" --art "$(art team/team.swf)" --code "$OUT/team-code.swf" --drop-art-abc --only-binds \
+  --bind 0=mmo.team.DocTeam --bind 93=mmo.team.TeamButtonArt --bind 27=mmo.team.ApplyDialogArt --bind 37=mmo.team.InviteBarArt \
+  --bind 97=mmo.team.LeaderMarkArt --bind 100=mmo.team.PickArrowArt \
+  --note "REBUILT team/team on its art (drawn in 2010; the copy of 2016 served under the 2013 name) (aola-revival)" \
+  --out "$W/team/team.swf%3F130124"
+build teampanel mmo/team/teampanel/DocTeamPanel.as teampanel-code.swf ""
+python3 "$TOOLS/swf_transplant.py" --art "$(art team/teampanel.swf)" --code "$OUT/teampanel-code.swf" --drop-art-abc --only-binds \
+  --bind 0=mmo.team.teampanel.DocTeamPanel --bind 270=mmo.team.teampanel.TeamPanel \
+  --note "LATER team/teampanel (2017) with REBUILT code on the 2013 libraries: the 奥拉小队 (aola-revival)" \
+  --out "$W/team/teampanel.swf%3F1210"
 build fbchoosepanel mmo/fbpanels/fbchoose/DocFbChoose.as fbchoosepanel-code.swf ""
 python3 "$TOOLS/swf_transplant.py" --art "$(art fbservice/fbchoosepanel.swf)" --code "$OUT/fbchoosepanel-code.swf" --drop-art-abc --bind 274=mmo.fbpanels.fbchoose.NoTimesLeft \
   --note "LATER fbservice/fbchoosepanel (2016) on the 2013 libraries (aola-revival): 扫荡 hidden, daily entries RECONSTRUCTED" \

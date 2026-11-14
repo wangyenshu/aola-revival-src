@@ -73,3 +73,4 @@ pet/petridepanel
 pet/petUIservice
 yz/treemanager
 robot/robotdecorator
+team/team

@@ -924,7 +924,27 @@ package mmo.dailyactivity
          if (ipf == null) return;
          fighting = true;
          active.asked = int(f.race);
-         ipf.fightWithBoss(String(f.race), int(f.index));
+         // 组队挑战 (the later TeamBossInteraction's fightWithTeamBoss): a team fights the 守护者 that
+         // come together all at once (雷纳瑞 and 魂斗鱼, the two 浮云尊者, 伊泽 and 迦娜, 终极麦斗王 and his
+         // pigs): the battle's end is the last form's.
+         teamFight = inTeam() && TEAM_BOSSES.indexOf("," + f.race + ",") >= 0;
+         if (teamFight) ipf.fightWithTeamBoss(String(f.race), int(f.index));
+         else ipf.fightWithBoss(String(f.race), int(f.index));
+      }
+
+      /** The 守护者 a team fights together (the server's battle.ts TEAM_BOSSES). */
+      private static const TEAM_BOSSES:String = ",10469,10472,10475,20475,11320,11322,14523,11514,11516,";
+      private var teamFight:Boolean;
+
+      private static function inTeam():Boolean
+      {
+         try
+         {
+            var t:Object = ServiceContainer.getService("TeamService");
+            return t != null && t.getMyTeam() != null && t.getMyTeam().teamLength > 1;
+         }
+         catch (e:Error) {}
+         return false;
       }
 
       private function onFightEnd(e:PetFightEvent):void
@@ -933,7 +953,7 @@ package mmo.dailyactivity
          fighting = false;
          if (e.raceId != 0 && e.raceId != int(active.asked)) return;
          var b:Object = active;
-         var last:Boolean = b.form >= b.forms.length - 1;
+         var last:Boolean = b.form >= b.forms.length - 1 || teamFight;
          var key:String;
          if (e.isWin && !last && b.talks == "pig")
          {

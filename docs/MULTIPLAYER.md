@@ -278,15 +278,48 @@ invite.
   message on one of six 便签 (20 a day), the owner reads them all, takes them off and writes his
   寄语; anyone may 举报 a message. The 家园's strip shows the owner's 徽章分数, 人气 (visits) and
   friends, and a card for the player and each of his friends: a click goes to that 家园.
-- **组队** (the bar's 组队, or 邀请组队 on a 信息卡): up to 3. The leader
-  invites (an invitation holds 5 minutes; nobody joins uninvited). As in
-  the 2013 game, a member walks after the leader on his own (a click does not
-  move him) and goes only where the leader takes the team, from room to room
-  (scenes, homes, 模组 rooms): another map, 回家 or 找他 says
-  只有队长才能决定去哪里哦！ While the leader is in a place the team does not
-  follow him to (a 副本 or 时空隧道), the members wait where they are. 队伍聊天
-  speaks to the team only; a leader who leaves passes the team on; one who
-  leaves the team goes his own way again. Teams last while their members are on.
+- **组队** (the bar's 组队, or 邀请组队 on a 信息卡): up to 3, in the game's own
+  menu and windows (team/team, drawn in 2010, as the 4399 guide of November 2010
+  shows them). Out of a team the menu has 创建队伍, 加入队伍, 拒绝组队 (no invitations
+  reach you; then 开启组队) and 组队教学; a member's 队伍信息 and 离开队伍; the
+  leader's 邀请队员, 队伍管理 and 离开队伍. 邀请队员 and 加入队伍 ask for a click on a
+  小奥拉 in the scene (a green arrow by the mouse meanwhile; a click elsewhere
+  leaves it): the one invited, or the leader of the team you ask to join, answers
+  in the window "…邀请你加入队伍" / "…申请加入队伍，您接受吗？" with the asker's head
+  (接受 / 拒绝; unanswered in 30 seconds, 拒绝), while you see "你正在邀请 … 进行组队"
+  and its 30 seconds. "X加入队伍" says who came; the leader has an "L" over his head
+  for everyone in the room. 队伍管理 / 队伍信息 is the 奥拉小队 panel (the later
+  team/teampanel's art): each member with his avatar, 查看信息, and for the leader
+  任命队长, 踢出队伍 and 邀请队员. As in the 2013 game, a member walks after the
+  leader on his own (a click does not move him) and goes only where the leader
+  takes the team, from room to room (scenes, homes, 模组 rooms, and the team's
+  副本 and 时空隧道): another map, 回家 or 找他 says 只有队长才能决定去哪里哦！ A
+  leader who leaves passes the team on; one who leaves the team goes his own way
+  again. Teams last while their members are on.
+- **组队挑战**: the leader's fight is the team's. Every member in his room comes
+  into the one battle with his first 亚比 that can fight, on his own battle screen:
+  his 亚比 in front, his teammates' beside it, the foes facing them, each with its
+  name, level and HP. A wild 亚比 comes once for each player (two or three of it), and
+  so do a 副本's 小怪 and a 时空隧道 floor's 亚比 (a 副本's boss and a BOSS厅's come
+  alone). The 守护者 a team fights together come all at once: 雷纳瑞 and 魂斗鱼 (雷鸣悬崖),
+  the two 浮云尊者 (艺术广场), the 海洋守护者 伊泽 and 迦娜, and 终极麦斗王 with 猪阿饼 and
+  猪阿酱 (the later TeamBossInteraction's); alone, each is fought as before, and the
+  other 守护者 refuse a team (组队状态不能与boss对战！, the later client's words). A
+  click on a foe chooses whom your skills go for (an arrow over it; one that falls:
+  the next). Each turn waits for every player (30 seconds on each screen, then it
+  chooses itself); then all act by priority and speed, each foe at one of the team's
+  亚比. A fallen 亚比 is replaced by its player; one with none left watches. Only the
+  leader can run away, for the team; a member cannot start a fight. All foes down:
+  each player wins for himself (his 亚比 out gets the experience, and each gets what the
+  win brings: a 守护者's 亚比蛋, the 副本's progress, the tunnel's coins). Nothing is
+  caught in a team (组队战斗中不能捕捉亚比哦！).
+- **副本 and 时空隧道 in a team**: the leader's 开始挑战 takes the team in (each
+  member with an entry of his own left: "玩家#…#已经没有进入次数了！不能一起进入哦！"
+  otherwise); its rooms are the team's (`<room>@<key>`), the members follow the leader
+  through them, and the 副本's steps (doors, its talks) are shared as the era modules
+  send them (sendCustomCommand: the room's others get it). The leader's end of the run
+  is everyone's, each with his rating and pay. The 时空隧道 of a team (the era's
+  TeamTowerExtension) is the team's own: its floors are the leader's, whoever asks.
 - **亚比对战** (亚比对战 on another 奥拉's 信息卡, both in the same place):
   the other agrees within a minute, and both fight on their own battle screens, each with his
   own 亚比 in front. Each turn waits for both: 30 seconds on each screen, then
@@ -305,14 +338,7 @@ invite.
   can share what happens with `sendTeam` / `onTeam` (docs/MODDING.md, 组队).
   Its fights are each player's own. On a shared server a mod's 亚比 species,
   once loaded by one player, are known to the whole server until it restarts.
-- **Battles are one player's**: bosses, 副本 and 时空隧道 are played alone,
-  also in a team (a team does not follow its leader into a 副本 or 时空隧道,
-  whose rooms are each player's own). The 2013 team battles (the 3v3 screen,
-  every player and the boss on one screen) are lost with the 2013 battle
-  screen, so there are none; 亚比对战 is the one battle between players.
-
-Not there: team battles (组队BOSS, a team in a 副本 or 时空隧道, team fights in
-mods), 战队 and 兵团, trading.
+Not there: team fights in mods, 战队 and 兵团, trading.
 
 ## How it is made
 
@@ -331,14 +357,21 @@ mods), 战队 and 兵团, trading.
 - `social.ts`: 好友 (kept by player id, so a new name keeps its friends) and
   组队 (in memory), under the extensions the 2013 client numbers
   (`BuddyManagerExtension`, `TeamExtension`, `revival_*` commands).
+- `teambattle.ts`: 组队挑战, the team's battles on the 1v1 engine of battle.ts
+  (its two pointed at the two of each act, a round's start and end worked a fighter
+  at a time); each player's page has the battle turned to his places (0 his own, 2
+  and 4 his teammates', 1, 3, 5 the foes). `server.ts` relays sendObject (asObj, the
+  era's sendCustomCommand) to the room.
 - `house.ts`: the homes' rooms (`<owner>_<house>_Home`) and the 足迹; `garden.ts`: the 家园's
   strip and the 留言板 (kept apart from the owner's record, `board/<owner id>`).
 - The players' records are kept live (`LiveRecordStore`): two players
   changing one record at once (a visitor picking fruit while the owner
   fights) both count.
 - The client: `rebuild/src/control/mmo/control/Social.as` (what arrives
-  without being asked, going where someone is), `FriendPanel.as`,
-  `TeamPanel.as`; `ModRun.as` / `ModGame.as` for mods in a team.
+  without being asked, going where someone is, following the leader),
+  `FriendPanel.as`; `rebuild/src/team` (team/team: TeamService on its art) and
+  `rebuild/src/teampanel` (the 奥拉小队); the battle screen's places for a team
+  (`petfight` FightPanel, SideTag); `ModRun.as` / `ModGame.as` for mods in a team.
 - Tests: `server/test/multiplayer.test.ts` (two players over the real
   protocol), `register.test.ts` (注册, 记住密码, the places), `claims.test.ts`
   (what a client says and the server checks), `hardening.test.ts`,

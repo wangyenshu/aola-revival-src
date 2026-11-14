@@ -694,6 +694,10 @@ estimates.
 | 多古拉伯爵 | 奥拉之树 `aolatree` | 11267 多古拉伯爵 Lv80，21267 多古拉伯爵 Lv100 |
 | 猎空 | 挑战平台 `spacetimechallenge3` | 31697 猎空 Lv60，21697 猎空 Lv80，11697 猎空 Lv100 |
 
+In a team (联机模式, docs/MULTIPLAYER.md) the leader fights 雷纳瑞 and 魂斗鱼, the two
+浮云尊者, 伊泽 and 迦娜, and 终极麦斗王 with his two pigs all at once with the whole team
+(each player gets what each brings); the other 守护者 refuse a team.
+
 The event bosses of 2011–12 (主题公园's eight, 年兽, 时间之神, 影刃 and 鬼王,
 友人契约书, 多古拉伯爵 the 万圣节守护者 of October 2012 at 奥拉之树) stand where their
 events placed them. 蓝羽灵者 of 迷境花园 is of 11 January 2013. 猎空 came later
@@ -924,7 +928,7 @@ run pays 晶豆, as its end panel says.
   for some rounds, each round's stage changes, heals and statuses, the next turn's sure hit
   and drain, 对方每次受到X伤害则… (each time a status hurts the foe), 提升自己…或削弱对方…,
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
-  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,633 of the 3,117
+  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,683 of the 3,117
   skills of the 亚比 to 2395 are read to the last word, every 超奥义 among them. A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.
@@ -932,8 +936,8 @@ run pays 晶豆, as its end panel says.
   种族值 (伊乐 50/92/48/30/46/79, 圣·天伊 90/137/88/70/86/127) and skills (神圣考验,
   无限龙魂, and 圣·天伊's 魂耀 and 传说之星), from the 4399 tables of the time.
 - A 连击 shows as in 2013–14: each hit's number small and red, one under another in
-  columns over the 亚比, then the whole damage big and yellow ("连击-4294"), with the
-  later battle module's digits. 君焰狼王's 弦月之斩 (and 嗨皮水雷) shake the screen
+  columns over the 亚比 (kept on the screen however many: 极限飓风拳's up to 59), then the
+  whole damage big and yellow ("连击-4294"), with the later battle module's digits. 君焰狼王's 弦月之斩 (and 嗨皮水雷) shake the screen
   when they hit (震屏, not on a 暴击), as the later client's ShakeSkillConfig lists them.
   A turn has 30 seconds (counted at the top of the battle screen); when they
   run out the screen uses the first skill with uses left, or waits if none
@@ -1099,10 +1103,9 @@ run pays 晶豆, as its end panel says.
 ## Known gaps
 
 
-- With other players (联机模式, docs/MULTIPLAYER.md): 好友, 组队, visiting
-  homes, chat, 射击, 亚比对战 and mods together work; team battles (several
-  players against one boss, a team in a 副本 or 时空隧道: the 2013 screen for
-  them is lost), 战队, 兵团 and trading do not.
+- With other players (联机模式, docs/MULTIPLAYER.md): 好友, 组队 (its 2010 menu and
+  windows), 组队挑战 (a team's battles, 副本 and 时空隧道), visiting homes, chat, 射击,
+  亚比对战 and mods together work; 战队, 兵团 and trading do not.
 - Daily tasks, the NPC guide.
 - Most time-limited activities of 2012–13 (their panels show
   这个功能还在修复中). Not recovered, their files lost: 星际寻宝, the 四灵兽挑战 and the

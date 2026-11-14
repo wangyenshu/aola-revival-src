@@ -173,7 +173,7 @@ test("组队: the leader invites, the member joins and follows the leader's room
   b.xt("TeamExtension", "revival_team_join", { leader: "奥拉A" });
   await tick();
   const team = a.xts().find((o) => o._cmd === "revival_team")?.team as Record<string, unknown>;
-  assert.deepEqual(team, { leader: "奥拉A", members: ["奥拉A", "奥拉B"] });
+  assert.deepEqual(team, { key: "奥拉A", leader: "奥拉A", members: ["奥拉A", "奥拉B"] });
   b.xts();
   // The leader into his 小屋: the member is told to go there too (the room the leader is in, not
   // any he names: a stranger's home named is not sent on).
@@ -554,36 +554,34 @@ async function team(a: Client, b: Client) {
   await b.wait("revival_team");
 }
 
-test("副本 and 时空隧道 in a team: each player's own, nobody follows, nothing relayed", async () => {
-  const { a, b } = await twoPlayers(true);
+test("副本 and 时空隧道 in a team: the team's rooms, the leader takes it in, its steps reach the others", async () => {
+  const { a, b, host } = await twoPlayers(true);
   await team(a, b);
   await tick();
   b.xts();
-  // The leader into his 副本 room: the member is not sent after him.
-  a.join("fbaixi1@奥拉A");
-  a.xt("TeamExtension", "revival_team_go", { room: "fbaixi1@奥拉A" });
-  await tick();
-  assert.equal(b.xts().some((o) => o._cmd === "revival_team_go"), false);
-  // B goes in as well, into his own room: the era's step sync (sendCustomCommand) reaches nobody.
-  b.join("fbaixi1@奥拉B");
-  await tick();
+  // The steps of the team's 副本 (TeamSynchronizedClient's sendObject) reach the others in the room.
   a.frames();
   b.frames();
   a.send(clientPayload(0, Up.AsObj, 1).utf("<dataObj><var n='what' t='s'>fb_team_service</var></dataObj>").body());
   await tick();
-  assert.equal(b.frames().filter((f) => f.handler === 0 && f.action === Down.dataObj).length, 0);
-  // A's run is his: B (no fb_1 of his own) has none, and A's end is answered to A only (not
-  // finished: no boss beaten yet).
+  assert.equal(b.frames().filter((f) => f.handler === 0 && f.action === Down.dataObj).length, 1);
+  // The leader takes the team in: both have the run.
   a.xt("FBExtension", "fb_1", { id: 0, name: "fbaixi", lv: 0 });
   assert.equal((await a.wait("fb_1"))?.succ, true);
-  a.xt("FBExtension", "fb_4");
-  assert.equal((await a.wait("fb_4"))?.fin, false);
-  assert.equal(await b.wait("fb_4", 300), undefined);
-  // The team tunnel: each chooses his own floor, nobody is told another's.
-  b.xt("TeamTowerExtension", "56_2_t", { fl: 1 });
-  const theirs = (await b.wait("56_2_t"))!;
-  assert.equal(theirs.refused, undefined);
-  assert.equal(await a.wait("56_2_t", 300), undefined);
+  const run = async (name: string) => (await host.emulator.store.get<{ fb?: { cur?: { name: string } } }>(`user/${encodeURIComponent(name)}`))?.fb?.cur?.name;
+  assert.deepEqual([await run("奥拉A"), await run("奥拉B")], ["fbaixi", "fbaixi"]);
+  // Into the team's room ("<room>@<key>"): the member is sent after him; a room of one's own is not followed.
+  a.join("fbaixi1@奥拉A");
+  a.xt("TeamExtension", "revival_team_go", { room: "fbaixi1@奥拉A", fb: "fbaixi" });
+  assert.deepEqual(await b.wait("revival_team_go"), { _cmd: "revival_team_go", room: "fbaixi1@奥拉A", leader: "奥拉A", fb: "fbaixi" });
+  a.join("fbaixi1@someone");
+  a.xt("TeamExtension", "revival_team_go", { room: "fbaixi1@someone" });
+  assert.equal(await b.wait("revival_team_go", 300), undefined);
+  // The team tunnel is the leader's: what the member asks is the leader's floor.
+  a.xt("TeamTowerExtension", "56_2_t", { fl: 1 });
+  const floor = (await a.wait("56_2_t"))!;
+  b.xt("TeamTowerExtension", "56_6_t");
+  assert.deepEqual((await b.wait("56_6_t"))!.en, floor.en);
 });
 
 test("存档 on a shared server: export one 奥拉, import a page's file of several into another", async () => {
@@ -911,4 +909,112 @@ test("hardening: a client cannot set the variables the server keeps; floods are 
   const sessions = [...host.emulator.sessions].map((s) => host.world.player(s)?.name);
   assert.ok(!sessions.includes("奥拉A"), "the flooding client is closed");
   assert.ok(sessions.includes("奥拉B"), "the other plays on");
+});
+
+/** The views of a team battle's message: place -> [race, the player's name or foe]. */
+const placesOf = (m: Record<string, unknown>) =>
+  Object.fromEntries((m.pmmList as { battleView: { slotId: number; tm: { name?: string; foe?: boolean }; pmList: { pmSView: { r?: number; raceId?: number } }[] } }[]).map((v) => [v.battleView.slotId, v.battleView.tm.foe ? "foe" : v.battleView.tm.name]));
+
+test("组队挑战: the leader's wild 亚比 comes once for each player, both fight in one battle and both win", async () => {
+  const { a, b } = await twoPlayers(true);
+  for (const c of [a, b]) c.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 60 });
+  await a.wait("revival_toolbox");
+  await b.wait("revival_toolbox");
+  await team(a, b);
+  a.join("aixiscene2");
+  b.join("aixiscene2");
+  await tick();
+  a.xts();
+  b.xts();
+  // Only the leader leads the team into a fight.
+  b.xt("PetExtension", "54_2", { raceId: 10, level: 2 });
+  assert.match(String((await b.wait("2303"))?.msg), /只有队长/);
+  a.xt("PetExtension", "54_2", { raceId: 10, level: 2 });
+  const [ja, jb] = [(await a.wait("2303"))!, (await b.wait("2303"))!];
+  assert.deepEqual(ja.team, { n: 2, foes: 2, lead: "奥拉A" });
+  // Each page has its own 亚比 at 0, the teammate's at 2, the two wild ones at 1 and 3.
+  assert.deepEqual(placesOf(ja), { 0: "奥拉A", 2: "奥拉B", 1: "foe", 3: "foe" });
+  assert.deepEqual(placesOf(jb), { 0: "奥拉B", 2: "奥拉A", 1: "foe", 3: "foe" });
+  assert.equal(ja.esc, true);
+  assert.equal(jb.esc, false, "only the leader's page runs away");
+  // A member asking to run away: only the leader can.
+  b.xt("PocketMonsterExtension", "1404");
+  assert.match(String((await b.wait("2421"))?.desc), /只有队长/);
+  let ends: (Record<string, unknown> | undefined)[] = [];
+  for (let turn = 0; turn < 40 && !ends.length; turn++) {
+    a.xt("PocketMonsterExtension", "1401", { skillId: 0, tarSId: 1 });
+    b.xt("PocketMonsterExtension", "1401", { skillId: 0, tarSId: 3 });
+    const [ea, eb] = [await a.wait("2403", 400), await b.wait("2403", 400)];
+    if (ea || eb) ends = [ea ?? (await a.wait("2403")), eb ?? (await b.wait("2403"))];
+    // A's skill on his page acts from place 0; on B's page from place 2.
+    const mine = a.xts().filter((o) => o._cmd === "2411").map((o) => o.reqSId);
+    const theirs = b.xts().filter((o) => o._cmd === "2411").map((o) => o.reqSId);
+    if (mine.length) assert.ok(mine.every((s) => [0, 2, 1, 3].includes(s as number)) && theirs.every((s) => [0, 2, 1, 3].includes(s as number)));
+  }
+  assert.equal(ends.length, 2, "the battle ended");
+  assert.deepEqual(ends.map((e) => e!.isWin), [true, true]);
+  assert.equal(ends[0]!.raceId, 10);
+});
+
+test("组队挑战: 雷纳瑞 and 魂斗鱼 come together against a team; another 守护者 is refused to a team", async () => {
+  const { a, b } = await twoPlayers(true);
+  for (const c of [a, b]) c.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 10 });
+  await a.wait("revival_toolbox");
+  await b.wait("revival_toolbox");
+  await team(a, b);
+  a.join("leiming4");
+  b.join("leiming4");
+  await tick();
+  a.xts();
+  b.xts();
+  a.xt("PetExtension", "54_16", { raceId: "10090", index: 0 });
+  assert.match(String((await a.wait("2303"))?.msg), /组队状态不能与boss对战/);
+  a.xt("PetExtension", "54_16", { raceId: "10469", index: 0 });
+  const [ja, jb] = [(await a.wait("2303"))!, (await b.wait("2303"))!];
+  assert.deepEqual(ja.team, { n: 2, foes: 2, lead: "奥拉A" });
+  const races = (m: Record<string, unknown>) =>
+    (m.pmmList as { battleView: { slotId: number; pmList: { pmSView: Record<string, unknown> }[] } }[]).filter((v) => v.battleView.slotId % 2 === 1).map((v) => v.battleView.pmList[0].pmSView.r ?? v.battleView.pmList[0].pmSView.raceId);
+  assert.deepEqual(races(ja), [469, 472]);
+  assert.deepEqual(races(jb), [469, 472]);
+  // The leader runs away for the team.
+  a.xt("PocketMonsterExtension", "1404");
+  assert.equal((await a.wait("2414"))?.isEscape, true);
+  assert.match(String((await b.wait("2414"))?.desc), /奥拉A带领队伍逃跑了/);
+});
+
+test("组队: 加入队伍 asks the leader, 拒绝组队 keeps invitations away, the leader passes the team on and puts out", async () => {
+  const { a, b } = await twoPlayers();
+  // 创建队伍, then B asks to join (the player clicked: A).
+  a.xt("TeamExtension", "revival_team_make");
+  await a.wait("revival_team");
+  b.xt("TeamExtension", "revival_team_request", { name: "奥拉A" });
+  assert.equal((await b.wait("revival_team_request"))?.res, 1);
+  assert.equal((await a.wait("revival_team_req"))?.name, "奥拉B");
+  a.xt("TeamExtension", "revival_team_accept", { name: "奥拉B", ok: true });
+  const t = (await b.wait("revival_team"))!.team as Record<string, unknown>;
+  assert.deepEqual(t.members, ["奥拉A", "奥拉B"]);
+  // The leader is marked (tl) for the room.
+  await tick();
+  // The leader makes B the leader; then B puts A out.
+  a.xts();
+  a.xt("TeamExtension", "revival_team_lead", { name: "奥拉B" });
+  assert.equal(((await a.wait("revival_team"))!.team as Record<string, unknown>).leader, "奥拉B");
+  b.xts();
+  a.xts();
+  b.xt("TeamExtension", "revival_team_kick", { name: "奥拉A" });
+  assert.match(String((await a.wait("revival_team"))?.msg), /请出了队伍/);
+  // 拒绝组队: no invitation reaches A.
+  a.xt("TeamExtension", "revival_team_refuse", { on: true });
+  assert.equal((await a.wait("revival_team_refuse"))?.on, true);
+  b.xt("TeamExtension", "revival_team_invite", { name: "奥拉A" });
+  assert.match(String((await b.wait("revival_team_invite"))?.msg), /不接受组队邀请/);
+  // An invitation refused: the leader is told.
+  a.xt("TeamExtension", "revival_team_refuse", { on: false });
+  await a.wait("revival_team_refuse");
+  await tick(10_100);
+  b.xt("TeamExtension", "revival_team_invite", { name: "奥拉A" });
+  assert.equal((await b.wait("revival_team_invite"))?.res, 1);
+  await a.wait("revival_team_ask");
+  a.xt("TeamExtension", "revival_team_deny", { leader: "奥拉B" });
+  assert.equal((await b.wait("revival_team_denied"))?.name, "奥拉A");
 });

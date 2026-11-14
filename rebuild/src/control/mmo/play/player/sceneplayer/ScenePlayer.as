@@ -30,10 +30,23 @@ package mmo.play.player.sceneplayer
          return new Dressily(_forbidden, null);
       }
 
+      /**
+       * A 小奥拉 to be chosen (team/team's 邀请队员 and 加入队伍): the next click on one is given to this
+       * (its name), instead of his card. REVIVAL hook.
+       */
+      public static var pick:Function;
+
       protected function onClickPlayer(e:MouseEvent):void
       {
          e.stopPropagation();
          var name:String = getName();
+         if (pick != null)
+         {
+            var chosen:Function = pick;
+            pick = null;
+            chosen(name);
+            return;
+         }
          try
          {
             ServiceContainer.instance.tryGetService("UserCardService", function(svc:IService, o:Object):void

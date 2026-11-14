@@ -323,9 +323,14 @@ test("狂暴诅咒: 混乱 for 2 or 3 of the foe's actions, each a 1/3 chance of
     for (let k = 0; k < 4 && b.wild.confuse > 0; k++) {
       const before = b.wild.pet.hp;
       const was = b.wild.confuse;
-      e.act(b, b.wild, b.mine, 1016);
+      const [, body] = e.act(b, b.wild, b.mine, 1016);
       if (was > 1) confusedActions++;
-      if (b.wild.pet.hp < before) selfHits++;
+      if (b.wild.pet.hp < before) {
+        selfHits++;
+        // The skill is used as ever (its film plays), at the user itself.
+        assert.deepEqual([body.srt, body.confHit, body.tarSId, body.id], [0, true, 1, 1016]);
+        assert.match(String(body.desc), /使用了.*\n.*混乱中攻击了自己/);
+      }
       b.wild.pet.hp = before;
     }
     assert.equal(b.wild.confuse, 0);

@@ -361,6 +361,10 @@ export const S = {
   pubMsg(roomId: number, userId: number, message: string): Uint8Array {
     return sys(Down.pubMsg, roomId).i32(userId).utf(message).frame();
   },
+  /** An object a member of the room sent it (SocketServerClient.sendObject: the era's sendCustomCommand). */
+  dataObj(roomId: number, userId: number, xml: string): Uint8Array {
+    return sys(Down.dataObj, roomId).i32(userId).utf(xml).frame();
+  },
   adminMsg(roomId: number, userId: number, message: string): Uint8Array {
     return sys(Down.dmnMsg, roomId).i32(userId).utf(message).frame();
   },

@@ -13,13 +13,24 @@
 //                                   friend in the game: he gets onPrivateMsg {from, msg}; not delivered:
 //                                   privateMsg {res: 0, to, msg} (why) to the sender
 // TeamExtension (组队: up to TEAM_MAX, in memory: a team ends with its last member's game)
-//   revival_team {}                 -> {team}                  team: {leader, members: [name]} or null
-//   revival_team_make {}            -> {team}
-//   revival_team_invite {name}      -> {res, msg}; the other: revival_team_ask {leader}
+//   revival_team {}                 -> {team}                  team: {key, leader, members: [name]} or null
+//   revival_team_make {}            -> {team}                  创建队伍
+//   revival_team_invite {name}      -> {res, msg}; the other: revival_team_ask {leader} (邀请队员; one who
+//                                   refuses teams, 拒绝组队, is not asked)
 //   revival_team_join {leader}      -> {team} to every member (revival_team); only with that leader's invitation
+//   revival_team_deny {leader}      the invitation refused: the leader gets revival_team_denied {name}
+//   revival_team_request {name}     -> {res, msg}; 加入队伍: the leader of that player's team gets
+//                                   revival_team_req {name}
+//   revival_team_accept {name, ok}  the leader's answer: in the team (revival_team to all), or the asker
+//                                   gets revival_team_denied {name: leader, req: true}
+//   revival_team_refuse {on}        -> {on}: 拒绝组队 / 开启组队 (no invitations while on)
+//   revival_team_kick {name}        the leader puts a member out (he gets revival_team {team: null, msg})
+//   revival_team_lead {name}        the leader makes a member the leader
 //   revival_team_leave {}           -> {team: null}; the others: revival_team; a leader's going passes it on
-//   revival_team_go {room}          the leader went to a room: the members get revival_team_go {room, leader}
-//                                   (not into a 副本's or 时空隧道's room, "<room>@<name>": those are played alone)
+//   revival_team_go {room, fb}      the leader went to a room: the members get revival_team_go {room, leader, fb}
+//                                   (into a 副本's or 时空隧道's room only when it is the team's, "<room>@<key>")
+// The leader of a team of two or more has the user variable tl (the "L" over his head, team/team).
+// key: the team's name for its rooms (the 2013 TeamInfo.key; its first leader's name, kept).
 //   revival_team_say {text}         -> every member: revival_team_said {name, text}
 //   revival_team_mod {mod, ver, event, data}  a mod's event (IModGame.sendTeam): the other members
 //                                   get revival_team_mod {from, mod, ver, event, data}
@@ -60,6 +71,8 @@ export interface SocialDeps {
 }
 
 export interface Team {
+  /** The team's name for its rooms (副本, 时空隧道: "<room>@<key>"): its first leader's, kept. */
+  key: string;
   leader: string;
   members: string[];
 }
@@ -183,9 +196,18 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
 
   const teams = new Map<string, Team>();
   const teamOf = (name: string) => teams.get(name);
-  const newTeam = (leader: string): Team => ({ leader, members: [leader] });
-  /** A 副本's or 时空隧道's room (one player's, "<room>@<name>"): the team does not follow there. */
-  const alone = (room: string) => room.includes("@");
+  const newTeam = (leader: string): Team => ({ key: leader, leader, members: [leader] });
+  /** A 副本's or 时空隧道's room ("<room>@<name>"): one player's, or the team's ("<room>@<key>"). */
+  const alone = (room: string, t?: Team) => room.includes("@") && (!t || room.slice(room.indexOf("@") + 1) !== t.key);
+  /** 拒绝组队: the players who take no invitations now. */
+  const refusing = new Set<string>();
+  /** 加入队伍 asked and not answered: the leader asked -> the askers (and when). */
+  const requests = new Map<string, Map<string, number>>();
+  /** The leader of a team of two or more is shown so (tl), the others not. */
+  const mark = (name: string, on: boolean) => {
+    const s = world.online(name);
+    if (s) world.setUserVarOnce(s, "tl", on ? 1 : null);
+  };
   /** Invitations not answered yet: the one invited -> the leaders who asked (and when). */
   const invites = new Map<string, Map<string, number>>();
   const invited = (name: string, leader: string) => {
@@ -193,20 +215,25 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     return at != null && Date.now() - at < INVITE_MS;
   };
   const tell = (t: Team) => {
-    for (const m of t.members) pushTo(m, "revival_team", { team: t });
+    for (const m of t.members) {
+      pushTo(m, "revival_team", { team: t });
+      mark(m, m === t.leader && t.members.length > 1);
+    }
   };
-  const leave = (name: string) => {
+  const leave = (name: string, msg = "") => {
     const t = teams.get(name);
     if (!t) return;
     teams.delete(name);
     t.members = t.members.filter((m) => m !== name);
-    pushTo(name, "revival_team", { team: null });
+    pushTo(name, "revival_team", { team: null, ...(msg ? { msg } : {}) });
+    mark(name, false);
     if (t.members.length === 0) return;
     if (t.leader === name) t.leader = t.members[0];
     // One left alone is no team.
     if (t.members.length === 1) {
       teams.delete(t.members[0]);
       pushTo(t.members[0], "revival_team", { team: null });
+      mark(t.members[0], false);
       return;
     }
     tell(t);
@@ -217,6 +244,8 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     if (!p) return;
     leave(p.name);
     invites.delete(p.name);
+    requests.delete(p.name);
+    refusing.delete(p.name);
   });
 
   world.xt("TeamExtension.revival_team", (ctx) => ctx.reply({ team: teamOf(ctx.player.name) ?? null }, "revival_team"));
@@ -236,6 +265,7 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     if (!name || name === me) return reply(0, "不能邀请自己哦。");
     if (!world.online(name)) return reply(0, `${name}现在不在奥拉星上。`);
     if (teamOf(name)) return reply(0, `${name}已经在一个队伍里了。`);
+    if (refusing.has(name)) return reply(0, `${name}现在不接受组队邀请。`);
     let t = teamOf(me);
     if (!t) {
       t = newTeam(me);
@@ -270,7 +300,74 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     tell(t);
     // To the leader's room.
     const room = world.online(leader) ? world.player(world.online(leader)!)?.room?.name : "";
-    if (room && !alone(room)) world.push(ctx.session, "revival_team_go", { room, leader });
+    if (room && !alone(room, t)) world.push(ctx.session, "revival_team_go", { room, leader });
+  });
+  world.xt("TeamExtension.revival_team_deny", (ctx) => {
+    const me = ctx.player.name;
+    const leader = String(ctx.params.leader ?? "");
+    if (!invited(me, leader)) return;
+    invites.get(me)?.delete(leader);
+    pushTo(leader, "revival_team_denied", { name: me });
+  });
+  // 加入队伍: asking to join the team of the player clicked; its leader answers.
+  world.xt("TeamExtension.revival_team_request", (ctx) => {
+    const reply = (res: number, msg: string) => ctx.reply({ res, msg }, "revival_team_request");
+    const me = ctx.player.name;
+    const name = String(ctx.params.name ?? "").trim();
+    if (!name || name === me) return reply(0, "不能加入自己的队伍哦。");
+    if ((teamOf(me)?.members.length ?? 0) > 1) return reply(0, "你已经在一个队伍里了。");
+    if (!world.online(name)) return reply(0, `${name}现在不在奥拉星上。`);
+    const t = teamOf(name);
+    if (!t) return reply(0, `${name}还没有队伍哦。`);
+    if (t.members.length >= TEAM_MAX) return reply(0, "这个队伍已经满了。");
+    if (!mayAsk(me, t.leader, "join")) return reply(0, "刚刚已经申请过了，等队长回答吧。");
+    let asks = requests.get(t.leader);
+    if (!asks) requests.set(t.leader, (asks = new Map()));
+    asks.set(me, Date.now());
+    pushTo(t.leader, "revival_team_req", { name: me });
+    reply(1, `已经向${t.leader}的队伍申请加入了。`);
+  });
+  world.xt("TeamExtension.revival_team_accept", (ctx) => {
+    const me = ctx.player.name;
+    const name = String(ctx.params.name ?? "");
+    const at = requests.get(me)?.get(name);
+    requests.get(me)?.delete(name);
+    if (at == null || Date.now() - at > INVITE_MS) return;
+    const ok = ctx.params.ok === true || ctx.params.ok === 1 || ctx.params.ok === "1" || ctx.params.ok === "true";
+    const t = teamOf(me);
+    const no = (msg: string) => pushTo(name, "revival_team_denied", { name: me, req: true, msg });
+    if (!ok) return no("");
+    if (!t || t.leader !== me) return no("这个队伍已经解散了。");
+    if (t.members.length >= TEAM_MAX) return no("这个队伍已经满了。");
+    if (!world.online(name) || (teamOf(name)?.members.length ?? 0) > 1) return;
+    if (teamOf(name)) leave(name);
+    t.members.push(name);
+    teams.set(name, t);
+    tell(t);
+    const room = world.player(ctx.session)?.room?.name ?? "";
+    const s = world.online(name);
+    if (s && room && !alone(room, t)) world.push(s, "revival_team_go", { room, leader: me });
+  });
+  world.xt("TeamExtension.revival_team_refuse", (ctx) => {
+    const on = ctx.params.on === true || ctx.params.on === 1 || ctx.params.on === "1" || ctx.params.on === "true";
+    if (on) refusing.add(ctx.player.name);
+    else refusing.delete(ctx.player.name);
+    ctx.reply({ on }, "revival_team_refuse");
+  });
+  world.xt("TeamExtension.revival_team_kick", (ctx) => {
+    const me = ctx.player.name;
+    const name = String(ctx.params.name ?? "");
+    const t = teamOf(me);
+    if (!t || t.leader !== me || name === me || !t.members.includes(name)) return;
+    leave(name, "你被队长请出了队伍。");
+  });
+  world.xt("TeamExtension.revival_team_lead", (ctx) => {
+    const me = ctx.player.name;
+    const name = String(ctx.params.name ?? "");
+    const t = teamOf(me);
+    if (!t || t.leader !== me || name === me || !t.members.includes(name) || !world.online(name)) return;
+    t.leader = name;
+    tell(t);
   });
   world.xt("TeamExtension.revival_team_leave", (ctx) => leave(ctx.player.name));
   world.xt("TeamExtension.revival_team_go", (ctx) => {
@@ -280,8 +377,10 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     // The room the leader is in (not any he names: a member could be sent into a stranger's
     // home, or a mod room of a mod he does not run).
     const room = ctx.player.room?.name ?? "";
-    if (!room || alone(room) || String(ctx.params.room ?? "") !== room) return;
-    for (const m of t.members) if (m !== me) pushTo(m, "revival_team_go", { room, leader: me });
+    if (!room || alone(room, t) || String(ctx.params.room ?? "") !== room) return;
+    // fb: the 副本's (时空隧道's) name, for the members' scene of the team's room.
+    const fb = room.includes("@") ? String(ctx.params.fb ?? "").slice(0, 32) : "";
+    for (const m of t.members) if (m !== me) pushTo(m, "revival_team_go", { room, leader: me, ...(fb ? { fb } : {}) });
   });
   // A mod's team event (IModGame.sendTeam): to the other members; their page hands it to the
   // same mod (id and version), if it runs there.

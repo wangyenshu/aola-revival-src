@@ -459,7 +459,10 @@ test("more later words: raises again by chance, a counter by chance, steals, PP 
   assert.deepEqual(readSkill(tables.pm.skills["8304"].d).fx.restoreOwn, { chance: 100, cond: { first: true } });
   // 龙流破碎: 120 more for each 不良状态 of the other (as fixed damage, through the same factors).
   const dealt = (n: number) => {
+    const real = Math.random;
+    Math.random = () => 0.5; // the same two pets each time
     const f = fight("龙流破碎", () => 0.99);
+    Math.random = real;
     if (n > 0) f.b.wild.status = "烧伤";
     if (n > 1) f.b.wild.confuse = 2;
     const before = f.b.wild.pet.hp;
@@ -532,4 +535,31 @@ test("more later words: chances doubled, power 2-4 times first, conditions on �
   dragon.b.mine.stages.atk = 2;
   dragon.e.act(dragon.b, dragon.b.mine, dragon.b.wild, skillNamed("龙威燕颔"));
   assert.equal(dragon.b.mine.stages.atk, 4);
+});
+
+test("the remaining later words (batches A and B): sure-if, chance protects, growing 秒杀, 属性 fields, traps, on-kill", () => {
+  assert.deepEqual(read(tables.pm.skills["1300"].d).sureIf, { second: true });
+  assert.deepEqual([read(tables.pm.skills["9284"].d).protect, read(tables.pm.skills["9284"].d).protectChance], [true, 20]);
+  const zw = read(tables.pm.skills["16302"].d);
+  assert.deepEqual([zw.ohko, zw.ohkoGrow], [10, 10]);
+  assert.deepEqual(read(tables.pm.skills["14336"].d).delayed, { who: "foe", turns: 1, kind: "flat", n: 200, max: 350 });
+  const roar = read(tables.pm.skills["11323"].d).timed;
+  assert.deepEqual(roar.map((x) => [x.who, x.kind, x.attrs, x.mult, x.res, x.turns]), [["self", "typeField", [10, 12], 1.3, 0.7, 4], ["foe", "typeField", [10, 12], 1.3, 0.7, 4]]);
+  assert.equal(read(tables.pm.skills["17011"].d).needFoeAttack, true);
+  assert.deepEqual(read(tables.pm.skills["1055"].d).shield, { take: 1, reflect: 2, ifFirst: true });
+  assert.deepEqual(read(tables.pm.skills["9291"].d).shield, { take: 0, reflect: 0, flat: [200, 300] });
+  assert.deepEqual(read(tables.pm.skills["21045"].d).onKill, { heal: 1, pp: true, cure: true, reset: true });
+  assert.deepEqual(read(tables.pm.skills["20061"].d).effectDoubleIf, { selfHpBelow: 0.5 });
+  assert.deepEqual(read(tables.pm.skills["2360"].d).stages[0].doubleIf, { selfHpBelow: 0.5 }, "the older reading kept");
+  assert.deepEqual(read(tables.pm.skills["2245"].d).powerRange, [1, 500]);
+  // 强袭陷阱 fails when the other uses no attack.
+  const trap = fight("强袭陷阱");
+  trap.b.wild.turn.damaging = false;
+  const before = trap.b.wild.pet.hp;
+  trap.e.act(trap.b, trap.b.mine, trap.b.wild, skillNamed("强袭陷阱"));
+  assert.equal(trap.b.wild.pet.hp, before);
+  // 轰鸣万丈: a 水系 亚比 takes 30% less while it lasts.
+  const field = fight("轰鸣万丈");
+  field.e.act(field.b, field.b.mine, field.b.wild, skillNamed("轰鸣万丈"));
+  assert.ok(field.b.mine.timed.some((x) => x.kind === "typeField") && field.b.wild.timed.some((x) => x.kind === "typeField"));
 });

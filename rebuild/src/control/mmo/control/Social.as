@@ -48,6 +48,17 @@ package mmo.control
       /** A friend ask or a team invite sent and not yet answered (getTimer() then; one at a time). */
       private static var asking:Object = {};
 
+      /** The 副本 (时空隧道) the leader's room is of (revival_team_go's fb). */
+      private static var teamFb:String;
+
+      /** A team's 副本 or 时空隧道 room ("<room>@<key>", the key the team's). */
+      private static function teamsRoom(room:String):Boolean
+      {
+         if (team == null || !team.key || room == null) return false;
+         var at:int = room.indexOf("@");
+         return at > 0 && room.substr(at + 1) == String(team.key);
+      }
+
       /** In a team and not its leader. */
       public static function get follower():Boolean
       {
@@ -64,12 +75,10 @@ package mmo.control
          {
             NewDialog.showSucceedMessage(String(e.params.name) + "和你成为好友了！");
          });
-         sc.addEventListener("revival_team_ask", onTeamAsk);
          sc.addEventListener("revival_team", function(e:SocketClientEvent):void
          {
             team = e.params.team;
             if (e.params.msg) NewDialog.showMessage(String(e.params.msg));
-            if (TeamPanel.current != null) TeamPanel.current.refresh();
             follow();
          });
          // The same 奥拉 logged in elsewhere: this game's connection is closed (server.ts).
@@ -81,6 +90,7 @@ package mmo.control
          {
             var room:String = String(e.params.room || "");
             teamRoom = room;
+            teamFb = e.params.fb ? String(e.params.fb) : null;
             if (room && room != currentRoom()) goTo(room);
          });
          // My player, or the leader's, comes into the room or leaves it.
@@ -93,7 +103,7 @@ package mmo.control
             if (!follower) return;
             var to:SceneInfo = e.params.SceneInfo as SceneInfo;
             var at:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
-            if (to == null || at == null || to.roomName == at.roomName || to.roomName == teamRoom) return;
+            if (to == null || at == null || to.roomName == at.roomName || to.roomName == teamRoom || teamsRoom(to.roomName)) return;
             e.params.cancel = true;
             NewDialog.showMessage("只有队长才能决定去哪里哦！");
          });
@@ -136,16 +146,17 @@ package mmo.control
             }
             // A member who came where the team is not (the leader moved on while this room
             // loaded: a call to go then was not taken): after him.
-            if (follower && teamRoom && teamRoom != currentRoom())
+            if (follower && teamRoom && teamRoom != currentRoom() && !(teamsRoom(teamRoom) && teamsRoom(currentRoom())))
             {
                var go:String = teamRoom;
                setTimeout(function():void { if (follower && teamRoom == go && go != currentRoom()) goTo(go); }, 300);
             }
             if (team != null && team.leader == SocketClient.instance.myUserName && team.members && team.members.length > 1)
             {
-               // A 副本 and 时空隧道 are played alone: the team does not follow there.
+               // A 副本's and 时空隧道's room: only the team's ("<room>@<key>") is followed into.
                var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
                if (info == null || !info.isFB) SocketClient.instance.sendXtMessage("TeamExtension", "revival_team_go", {room: currentRoom()});
+               else if (teamsRoom(currentRoom())) SocketClient.instance.sendXtMessage("TeamExtension", "revival_team_go", {room: currentRoom(), fb: Object(info).fbName});
             }
          });
       }
@@ -235,19 +246,6 @@ package mmo.control
          });
       }
 
-      private static function onTeamAsk(e:SocketClientEvent):void
-      {
-         var leader:String = String(e.params.leader);
-         NewDialog.getCofirmDialog(leader + "邀请你加入队伍，一起去冒险吗？", function(d:ModalDialog):void
-         {
-            d.addEventListener(ModalDialogEvent.OK, function(ev:ModalDialogEvent):void
-            {
-               SocketClient.instance.sendXtMessage("TeamExtension", "revival_team_join", {leader: leader});
-            });
-            d.show();
-         });
-      }
-
       /** Where an 奥拉 is: a scene, or a home ("<owner>_<house>_Home": the owner's home). */
       public static function goTo(room:String):void
       {
@@ -274,6 +272,13 @@ package mmo.control
             if (room.indexOf("sandboxroom_") == 0)
             {
                NewDialog.showMessage("他正在沙盒里玩自己的关卡，组队以后才能一起玩哦。");
+               return;
+            }
+            // The team's 副本 or 时空隧道 room: as the leader went in (loadFB with the team's key).
+            if (teamsRoom(room))
+            {
+               var scene:String = room.substr(0, room.indexOf("@"));
+               SceneManager.getInstance().loadFB(scene, teamFb ? teamFb : scene.replace(/\d+$/, ""), "", String(team.key));
                return;
             }
             // A player's 副本 or 时空隧道 room ("fbaixi1@奥拉A"): his alone.
@@ -345,6 +350,13 @@ package mmo.control
 
       public static function invite(name:String):void
       {
+         // team/team's: its bar of 30 seconds while the other answers.
+         var teams:Object = ServiceContainer.getService("TeamService");
+         if (teams != null && teams.hasOwnProperty("pickToInvite"))
+         {
+            teams.invite(name);
+            return;
+         }
          var sc:SocketClient = SocketClient.instance;
          if (!oneAsk("invite")) return;
          var onInvite:Function = function(e:SocketClientEvent):void

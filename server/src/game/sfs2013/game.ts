@@ -1234,6 +1234,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     },
     nameOf: async (pet) => pet.nick || nameOf(await tables(), pet.race),
   });
+  // 组队 (social.ts), which the battles ask for a team's battle (teambattle.ts).
+  let social: ReturnType<typeof installSocial> | undefined;
   installBattles(world, {
     load: me,
     fair: !toolbox,
@@ -1244,8 +1246,9 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     today,
     now: () => emu.clock.now().getTime(),
     find: (name) => userRecord(emu, name),
+    teamOf: (name) => social?.teamOf(name),
   });
-  installSocial(world, {
+  social = installSocial(world, {
     load: me,
     save: (o) => save(o as UserRecord),
     byName: (name) => userRecord(emu, name),

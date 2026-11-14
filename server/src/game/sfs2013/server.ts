@@ -113,6 +113,8 @@ export const ROOM_NAME_MAX = 500;
 export const ROOMS_MAX = 5000;
 /** A chat line (pubMsg), at most. */
 export const CHAT_MAX = 300;
+/** An object sent to a room (sendObject: the team's 副本 steps), at most this long as XML. */
+export const OBJ_MAX = 4096;
 /** A chat line from one session at most this often (ms). */
 export const CHAT_EVERY_MS = 300;
 /** A room variable's name and value, at most. */
@@ -126,18 +128,19 @@ export const UVAR_BYTES = 8192;
  * joins told to a whole room) does not. A connection dropped DROPS_TO_CLOSE times within a minute
  * is closed.
  */
-export const RATES: Record<"any" | "xt" | "setUvars" | "joinRoom", [burst: number, perSecond: number]> = {
+export const RATES: Record<"any" | "xt" | "setUvars" | "joinRoom" | "asObj", [burst: number, perSecond: number]> = {
   any: [120, 60],
   xt: [60, 30],
   setUvars: [20, 8],
   joinRoom: [8, 1],
+  asObj: [10, 4],
 };
 export const DROPS_TO_CLOSE = 300;
 /**
  * User variables only the server sets (clothes, name, VIP badge, the following 亚比, robot, home
  * state, shoot effect, way of moving): a client's own would show others what it does not have.
  */
-export const SERVER_VARS = new Set(["avatar", "c", "nn", "mtype", "p", "r", "hs", "shoot_effect", "ms"]);
+export const SERVER_VARS = new Set(["avatar", "c", "nn", "mtype", "p", "r", "hs", "shoot_effect", "ms", "tl"]);
 const RATE = "sfs2013.rate";
 interface Bucket {
   t: number;
@@ -395,6 +398,13 @@ export class World {
           else if (p.room.vars.size < 50 || p.room.vars.has(v.name)) p.room.vars.set(v.name, v);
         }
         if (vars.length) this.sendRoom(p.room, S.roomVarsUpdate(p.room.id, vars));
+        return;
+      }
+      case "asObj": {
+        // An object to the others in the room (sendObject; the era's sendCustomCommand: the team's
+        // 副本 steps, TeamSynchronizedClient). Bounded in size and in number, as a chat line.
+        if (!p?.room || msg.xml.length > OBJ_MAX || !this.allow(s, "asObj", RATES.asObj)) return;
+        this.sendRoom(p.room, S.dataObj(p.room.id, p.id, msg.xml), s);
         return;
       }
       case "xt": {

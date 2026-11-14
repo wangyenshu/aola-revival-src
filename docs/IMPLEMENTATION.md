@@ -278,7 +278,7 @@ The 2013 server's rules are lost. The main reconstructions:
   对方每次受到X伤害则… is an `ontick` effect on the foe while it has X, acting
   each time X hurts it; 冰冻, which does no damage in the 2013 rules, acts at
   each round's end (reconstructed). 提升自己…或削弱对方… lands by its chance and
-  is then one or the other, half and half. 484 of the 3,117 later skills keep
+  is then one or the other, half and half. 434 of the 3,117 later skills keep
   words with no rule (重生 …), which do nothing. A status in a condition's head (若对方已冰冻,
   当对方烧伤时) is not read as one given. A 先发 skill's changes under 若本回合(未)受到攻击
   (神圣考验) are kept for the round's end (`atEnd`, the fighter's `endStages`), when it is known
@@ -315,10 +315,17 @@ The 2013 server's rules are lost. The main reconstructions:
   numbers) on what grows (the power, the chances, the heals, the 伤害抵抗能力, the hits, the levels
   changed), worked out as the skill is used. 随机提升X、Y或Z任意N种, A、B或C (one of them), 若暴击则…
   (the steal or lowering doubled, a drain, a heal), lasting immunities and guards in words of
-  their own, N%概率威力提升至X倍 are read too. A learnset is taken by level whatever the table's order (12 later rows are out of order: 天极鲸, 时空巨龙 …), and a 亚比 below its first skill's level (小龙鸟, 暗行罗刹) knows that first skill. 混乱 lasts 2 or 3 of the confused one's
-  actions (or a skill's own 回合), each with a 1/3 chance that it hits itself
-  instead (a 40-power blow of its own 攻击, its 攻击等级 counted) — the rule
-  the later 奥拉星 states (the 2013 one is lost). A skill that attacks 全场
+  their own, N%概率威力提升至X倍 are read too. 若后手则必中 (王者之怒) is `sureIf`; N%概率免疫对方
+  攻击 a `protectChance`; 秒杀 by a chance that grows each use until it lands (真武绝灭, `ohkoGrow`);
+  提升全场X系技能威力 / 伤害抵抗 for some rounds a `typeField` on both sides; a skill that fails unless
+  the other attacks (强袭陷阱, `needFoeAttack`); 抵挡伤害并反击 when first, or a fixed counter of
+  N~M (斗转星移, 时空突袭: shield `ifFirst`, `flat`); what comes when the skill knocks the other out
+  (原初之一, 源灵镇魂: `onKill`); 令对方X数值减半 (万界必破: `valueCut`); 若自己体力少于一半则效果翻倍
+  (`effectDoubleIf`, read after the readers that double one stage or status themselves). A learnset is taken by level whatever the table's order (12 later rows are out of order: 天极鲸, 时空巨龙 …), and a 亚比 below its first skill's level (小龙鸟, 暗行罗刹) knows that first skill. 混乱 lasts 2 or 3 of the confused one's
+  actions (or a skill's own 回合); the skill is used as ever (its PP, its film), and an
+  attacking one hits the user itself instead one time in three (a 40-power blow of its own
+  攻击, its 攻击等级 counted; the 2411's confHit, the battle screen playing the skill at the
+  user) — the rule the later 奥拉星 states (the 2013 one is lost). A skill that attacks 全场
 (千杀水翔, 爆炎龙卷, 躁动冲撞: the descriptions tell it from 自己以外的全场 and
 对方全场) hits the user too, the same blow against its own 属性. A 回复 is shown whole, though the 体力
   stops at its maximum; 嗜血之矛's heal past it becomes 护盾 points, which take
@@ -709,7 +716,7 @@ for its own skills and those labelled `move`, over the whole screen unmirrored f
 A 连击's numbers come as the later SkillResultHandler times them (a hit every 8 frames, more
 than 8 within 50 frames) but laid out as the battle screen of 2013–14 showed them (players'
 recordings): each hit's number small and red, one under another in columns of six over the 亚比
-(a 暴击 hit's yellow), then the whole damage big and yellow after the words 连击, all fading
+(a 暴击 hit's yellow; the columns moved to stay on the screen, left of the panel), then the whole damage big and yellow after the words 连击, all fading
 together. The digits are the later module's: the red "-00000000" of its MultipleDecHp
 (character 2374, `HitDigits`) and the yellow of its StrongDecHp (2357, `TotalDigits`); their
 digit clips place their pictures directly, which `--image-shapes` turns into shapes (JPEG
@@ -750,6 +757,29 @@ The ride clothes of the 37 坐骑 the later client added up to 2395 and the 超�
 added to the 2013 clothes service when `pet/petride` starts, on every client. Of the
 亚比 with two looks the first is kept (the second came with a ride card), and the later
 "V2" 坐骑 for two riders (光焰疾蝠) is left out.
+
+### 组队挑战 (team battles)
+
+The 2013 server's team battles are lost; their client asks are kept (PetClient's
+tarSId and the slots of a battle, IPetFight.fightWithTeamBoss, SpacetimeTClient, the
+FBTeamService's team key). `teambattle.ts` runs them on the 1v1 engine: a TeamFight holds
+the members (each with his fighter, his choice, his foe) and the foes, and one Battle
+whose mine and wild are pointed at the two of each act (`Battle.all` every fighter; a
+round's start and end are worked a fighter at a time against the foe it faces,
+`Battle.only`, and the battle's own part once, `Battle.globals`; a later-turn effect goes
+to its fighter, `delayed.who`). Each act's message is turned for every page as it
+happens: the side fields (reqSId, tarSId, slotId) become the places that page has the
+fighters at, the views (pmmList) every fighter with its place (`battleView.tm`: the
+player's name, the leader, or a foe). A turn waits for every member's choice
+(CHOOSE_MS for a page that does not choose), switches and 道具 first, then every act by
+`orderOf` (priority, then speed; ties at random), each member at his foe (the next
+standing when it fell), each foe at a member's 亚比 at random. All foes down: each
+member's `reward` (battle.ts `winReward`, the experience of the strongest foe for his
+亚比 standing) and the spec's `onWin` for him. The client's FightPanel keeps one view a
+place (`views`, `pv`; `placeAt`: TEAM_AT, the foes up the left, the team down the right),
+the far 亚比's label for each other one (SideTag), and the foe chosen (`tgt`, sent as
+tarSId). `revival_teamtest` (?dev=1) makes one with computer teammates for the
+walk-throughs.
 
 ### Bosses
 
