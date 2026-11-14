@@ -336,6 +336,8 @@ export function fighter(slot: 0 | 1, pet: PetRecord, owner: number, t: PetTables
     stats[buff.i] += buff.add;
     delete pet.buff;
   }
+  // A player's 亚比 that left a battle with more 体力 than its most (提升自身最大体力值): no more than it.
+  if (owner !== 0 && pet.hp > stats[0]) pet.hp = stats[0];
   return {
     slot,
     pet,
@@ -484,11 +486,10 @@ function foeSide(fx: SkillEffects): SkillEffects {
     "absorbHit", "field", "summon", "nextOut", "nextFullHeal", "reviveNext", "makeShield", "resetSelf", "restoreOwn", "cure", "unstatus", "sleepAfter", "baseUp", "trait", "ppSelf", "ppSelfAll",
     "ppSelfChance", "selfBad", "lock", "rollout", "charge", "chargeTurns", "chargeFirst", "wholeField", "copyFoeUps", "clearBothUps", "resetStats", "swapStages", "swapOwnStages", "passDowns",
     "passAll", "passStatus", "painSplit", "swapHp", "swapHpRatio", "healBoth", "bothFaint", "fade", "failHeal", "atkToDef", "perLowered", "guardByCleared", "valueCutAll", "clearAllTimed",
-    "onKill", "healOnKO"] as const) delete (out as unknown as Record<string, unknown>)[k];
+    "onKill", "healOnKO", "fuseElements", "ppBoth", "trigger", "spend", "selfBadIf"] as const) delete (out as unknown as Record<string, unknown>)[k];
   return out;
 }
 
-/** A status skill that only changes its user (heals, raises its own stages): its effect plays on the user. */
 /** fx with more of a skill's effects (消耗2个火元素附加350点固定伤害: what the 元素 bring this use). */
 function mergeFx(fx: SkillEffects, more: SkillEffects): SkillEffects {
   const out: SkillEffects = { ...fx, stages: [...fx.stages, ...more.stages], statuses: [...fx.statuses, ...more.statuses], timed: [...fx.timed, ...more.timed] };
@@ -503,6 +504,7 @@ function mergeFx(fx: SkillEffects, more: SkillEffects): SkillEffects {
   return out;
 }
 
+/** A status skill that only changes its user (heals, raises its own stages): its effect plays on the user. */
 function selfOnly(sk: PmSkill): boolean {
   return sk.k === 2 && !aimsAtFoe(sk, parseEffects(sk.d));
 }
@@ -1044,9 +1046,22 @@ export class BattleEngine {
     for (const x of fx.timed) {
       const on = x.who === "foe" ? o : f;
       if (!holdsNow(x.placeIf)) continue;
+      // 云仙圣体 set off by 浮云心法: the screen there grows, as when it is used again.
+      if (on.pet.hp > 0 && x.kind === "screen" && x.stackAdd && this.stackScreen(on, x)) continue;
       if (on.pet.hp > 0) on.timed.push({ ...x, left: x.turns, at: b.turn, from: x.kind === "state" ? x.mark : "印记" } as Live);
       if (x.kind === "state" && on.pet.hp > 0) lines.push(`${petName(this.t, on)}进入了${x.mark}状态！`);
     }
+  }
+
+  /** 再次使用则抗性效果叠加: f's screen of that kind (however it came) grows and starts over; undefined when it has none. */
+  private stackScreen(f: Fighter, x: Timed): Live | undefined {
+    const old = f.timed.find((z) => z.kind === "screen" && z.left > 0 && !!z.stackAdd);
+    const add = x.stackAdd;
+    if (!old || !add) return undefined;
+    if (old.phys !== undefined) old.phys = Math.max(1 - add.max, old.phys - add.f);
+    if (old.spec !== undefined) old.spec = Math.max(1 - add.max, old.spec - add.f);
+    old.left = x.turns;
+    return old;
   }
 
   /** A 提升自身最大体力值N点 that ends: the most 体力 back, the 体力 no more than it. */
@@ -2811,7 +2826,7 @@ export class BattleEngine {
           if (x.extendAll) {
             for (const F of def === att ? [def] : [def, att]) {
               for (const y of F.timed) {
-                if (y.from !== x.from || y.left <= 0) continue;
+                if (y.from !== x.from || y.left <= 0 || (F !== def && y.who !== "both")) continue;
                 y.left += x.extendAll;
                 if (x.stackUp && F === def && y.kind === "regen" && y.add) y.n = (y.n ?? 0) + y.add;
                 if (x.stackUp && F === def && y.kind === "screen" && y.mult) {
@@ -3368,17 +3383,15 @@ export class BattleEngine {
         if (x.kind === "maxHp") for (const z of f.timed) if (z.kind === "maxHp" && z.from === from && z.left > 0) this.unMaxHp(f, z);
         // 再次使用则抗性效果叠加且持续回合延长至N回合，抗性最多可叠加至M% (云仙圣体): the one there grows.
         if (x.stackAdd && x.kind === "screen") {
-          const old = f.timed.find((z) => z.kind === "screen" && z.from === from && z.left > 0 && !!z.stackAdd);
+          const old = this.stackScreen(f, x);
           if (old) {
-            const add = x.stackAdd;
-            if (old.phys !== undefined) old.phys = Math.max(1 - add.max, old.phys - add.f);
-            if (old.spec !== undefined) old.spec = Math.max(1 - add.max, old.spec - add.f);
-            old.left = x.turns;
             placed.add(old);
             any = true;
             continue;
           }
         }
+        // 延缓 used again while it lasts (不可叠加使用): the one there stays, with what it holds.
+        if (x.kind === "delay" && f.timed.some((z) => z.kind === "delay" && z.left > 0)) continue;
         // The same effect again from the same skill: its turns start over (不可叠加); one that
         // stacks (可以叠加使用，最多叠加N次) adds another, the oldest going past the most.
         const same = (y: Live) => !placed.has(y) && y.from === from && y.kind === x.kind && y.attr === x.attr && y.left > 0 && y.n === x.n && y.f === x.f && y.mult === x.mult && y.status === x.status;

@@ -1218,3 +1218,22 @@ test("batch H: in battle", () => {
   moon.b.wild.stages.acc = -3;
   assert.equal(-(use(moon, "噬月碎星")[1].hpInc as number) - m0, 300);
 });
+
+test("batch H, reviewed: 神谕盾 used again keeps what it holds; 浮云心法's 云仙圣体 grows the screen there; 体力 over the most does not leave the battle", () => {
+  const oracle = fight("神谕盾", () => 0.99);
+  use(oracle, "神谕盾");
+  oracle.e.act(oracle.b, oracle.b.wild, oracle.b.mine, 1016);
+  const held = oracle.b.mine.timed.find((x) => x.kind === "delay")!.n!;
+  use(oracle, "神谕盾");
+  assert.deepEqual(oracle.b.mine.timed.filter((x) => x.kind === "delay").map((x) => x.n), [held]);
+  const cloud = fight("云仙圣体");
+  cloud.b.mine.pet.skills.push({ id: skillNamed("浮云心法"), name: "浮云心法", pp: 10, max: 10 });
+  use(cloud, "云仙圣体");
+  cloud.b.mine.pet.hp = 100;
+  use(cloud, "浮云心法");
+  assert.deepEqual(cloud.b.mine.timed.filter((x) => x.kind === "screen").map((x) => Math.round(x.phys! * 100)), [80]);
+  const king = fight("王之血统");
+  use(king, "王之血统");
+  const again = new BattleEngine(tables, () => 0).start(2, "x", { id: 1, name: "a" }, king.mine, makePet(tables, 1, 5, "d"), true);
+  assert.equal(again.mine.pet.hp, again.mine.stats[0]);
+});
