@@ -969,27 +969,29 @@ package mmo.petfightnew
       }
 
       /**
-       * 2417: my 亚比 changes into its 究极 form, as the later ChangePetView: the form loaded first,
+       * 2417: a 亚比 changes into its 究极 form, as the later ChangePetView: the form loaded first,
        * its cut-in over the screen (showTalkMovie), then ChangeViewEffectUp over the 亚比 and
        * ChangeViewEffectDown under it together, the background dimmed (DisplayUtil.setBrightHalf);
        * at Up's 14th frame the 亚比 goes and the form grows in its place (12 frames), at its 16th the
        * points it gets rise over it (AbilityMovie). A 契约 (零夜战骑, 辉月战骑: 坐骑召唤) has no
        * cut-in: petfightres/bargainres' MCBargain over it, the screen shaking at its 10th frame as
-       * the form comes (showBargainMovie). Then the round goes on.
+       * the form comes (showBargainMovie). Then the round goes on. Mine (reqSId 0), or in a 亚比对战
+       * the other player's (reqSId 1): the same films at the far 亚比, its cut-in the far side's.
        */
       private function changeForm(p:Object):void
       {
+         var mine:Boolean = int(p.reqSId) != 1;
          addLines(p.desc);
          if (p.refused)
          {
-            setCommands(true);
+            if (mine) setCommands(true);
             later(0);
             return;
          }
          takeViews(p.pmmList as Array);
          formSwapping = true;
-         var at:Array = holder(true);
-         var old:FightPetView = myView;
+         var at:Array = holder(mine);
+         var old:FightPetView = petViewOf(mine ? 0 : 1);
          var ups:Array = (p.up as Array) || [];
          var qiyue:Boolean = p.qiyue == true;
          var nv:FightPetView;
@@ -1036,7 +1038,7 @@ package mmo.petfightnew
             petLayer.addChild(up);
             dim();
             up.addFrameScript(13, function():void { swap(12); });
-            up.addFrameScript(15, function():void { abilityMovie(ups); });
+            up.addFrameScript(15, function():void { abilityMovie(ups, mine); });
             up.addFrameScript(up.totalFrames - 1, function():void
             {
                up.stop();
@@ -1075,17 +1077,18 @@ package mmo.petfightnew
             if (ApplicationDomain.currentDomain.hasDefinition(cls)) then();
             else ResScheduler.getResource(file, then, cls, function(e:* = null):void { done(); });
          };
-         nv = makePetView(true, function():void
+         nv = makePetView(mine, function():void
          {
             if (closed || finished) return;
             if (qiyue) load("petfightres/bargainres", "mmo.petfightnew.common.MCBargain", bargain);
-            else playChangeMovie(int(p.raceId) || int(view(me).r), function():void
+            else playChangeMovie(int(p.raceId) || int(view(mine ? me : vs).r), function():void
             {
                load("petfightres/changeviewres", "mmo.petfightnew.common.ChangeViewEffectUp", effects);
-            });
+            }, !mine);
          });
          nv.visible = false;
-         myView = nv;
+         if (mine) myView = nv;
+         else vsView = nv;
       }
 
       /** The background dimmed under a form's change (the later DisplayUtil.setBrightHalf). */
@@ -1130,13 +1133,13 @@ package mmo.petfightnew
        * form, its mc<k> for the k-th of the points it gets, at the frame of that number (in the later
        * order 攻击, 特攻, 防御, 特防, 体力, 速度); gone when the first has played.
        */
-      private function abilityMovie(ups:Array):void
+      private function abilityMovie(ups:Array, mine:Boolean = true):void
       {
          if (closed || ups == null) return;
          // The 2417's up: 体力, 攻击, 防御, 特攻, 特防, 速度.
          var effect:Array = [int(ups[1]), int(ups[3]), int(ups[2]), int(ups[4]), int(ups[0]), int(ups[5])];
          var mv:AbilityMovie = new AbilityMovie();
-         var at:Array = holder(true);
+         var at:Array = holder(mine);
          mv.x = at[0];
          mv.y = at[1];
          mv.mouseEnabled = mv.mouseChildren = false;
@@ -1238,12 +1241,12 @@ package mmo.petfightnew
       /**
        * The 究极 form's cut-in before it changes (the later ChangePetView.showTalkMovie): its
        * picture and name sweeping over the screen, pet/petfightchangeviewmovie/movie<form>_0
-       * (_1 for the far side), the movie at 0,0 over the battle. A form without one goes straight on,
-       * as there.
+       * (_1 for the far side: isFace, the other player's 亚比 in a 亚比对战), the movie at 0,0 over
+       * the battle. A form without one goes straight on, as there.
        */
-      private function playChangeMovie(race:int, then:Function):void
+      private function playChangeMovie(race:int, then:Function, far:Boolean = false):void
       {
-         var key:String = (race % 10000) + "_0";
+         var key:String = (race % 10000) + (far ? "_1" : "_0");
          var cls:String = "mmo.petfightnew.common.fightcontroller.ChangeViewMovie" + key;
          var done:Boolean = false;
          var mc:MovieClip;
@@ -2349,8 +2352,11 @@ package mmo.petfightnew
                playEffect(int(p.id), att == 0, p.self == true, impact, int(p.ge), step);
             }, step, SHAKE_SKILLS.indexOf(int(p.id)) >= 0 && p.cri != true ? shake : null);
          };
+         // A 超奥义 (ao; mine as my view has it): its movie first, for either side's 亚比 (the later
+         // UseSkill: AoYiConfig.getAoYiSkillId of the 亚比 using it, AoYiMovieHelper).
          var a:Object = aoyi();
-         if (att == 0 && a != null && int(a.id) == int(p.id) && attView) playAoyiMovie(attView.race, blow);
+         var isAoyi:Boolean = p.ao == true || (att == 0 && a != null && int(a.id) == int(p.id));
+         if (isAoyi && attView) playAoyiMovie(attView.race, blow);
          else blow();
       }
 

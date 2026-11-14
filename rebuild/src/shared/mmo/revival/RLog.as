@@ -50,8 +50,11 @@ package mmo.revival
          lastNotice = now;
          try
          {
-            var LM:Class = getDefinitionByName("mmo.loader.layer.LayerManager") as Class;
-            RNotice.show(LM.getBaseTop(), "这个功能还在修复中哦！");
+            // The game's own dialog (NewDialog, of the common library) once it is loaded.
+            var ND:Class = null;
+            try { ND = getDefinitionByName("mmo.common.dialog.NewDialog") as Class; } catch (e2:Error) {}
+            if (ND != null) ND.showMessage("这个功能还在修复中哦！");
+            else RNotice.show((getDefinitionByName("mmo.loader.layer.LayerManager") as Class).getBaseTop(), "这个功能还在修复中哦！");
             log("dead click: " + name);
          }
          catch (e:Error)

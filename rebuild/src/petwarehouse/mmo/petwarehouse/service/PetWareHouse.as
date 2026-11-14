@@ -36,7 +36,9 @@ package mmo.petwarehouse.service
    import mmo.revival.RArt;
    import mmo.revival.RLog;
    import mmo.revival.RTraining;
-   import mmo.revival.RNotice;
+   import mmo.common.dialog.NewDialog;
+   import mmo.common.ModalDialog;
+   import mmo.common.ModalDialogEvent;
    import mmo.revival.RTimeline;
    import mmo.revival.RUI;
 
@@ -122,7 +124,7 @@ package mmo.petwarehouse.service
          // Without a class name: a missing one would leave the 2013 ResScheduler's loader taken.
          else ResScheduler.getResource(ART, function(d:* = null):void { open(); }, "", function(e:* = null):void
          {
-            RNotice.show(LayerManager.getBaseTop(), "亚比仓库打不开了。");
+            NewDialog.showFailMessage("亚比仓库打不开了。");
          });
       }
 
@@ -133,7 +135,7 @@ package mmo.petwarehouse.service
          if (root != null && root.parent != null || opening) return;
          if (!ApplicationDomain.currentDomain.hasDefinition(ART_CLASS))
          {
-            RNotice.show(LayerManager.getBaseTop(), "亚比仓库打不开了。");
+            NewDialog.showFailMessage("亚比仓库打不开了。");
             return;
          }
          opening = true;
@@ -142,7 +144,7 @@ package mmo.petwarehouse.service
             opening = false;
             if (mc == null)
             {
-               RNotice.show(LayerManager.getBaseTop(), "亚比仓库打不开了。");
+               NewDialog.showFailMessage("亚比仓库打不开了。");
                return;
             }
             try { build(picture(mc)); }
@@ -724,9 +726,38 @@ package mmo.petwarehouse.service
          return p ? String(p.nick || p.nm || "亚比") : "亚比";
       }
 
+      /** The name as the game's 亚比仓库 writes it in its words: 昵称(种族) or the 种族. */
+      private function petLabel(p:Object):String
+      {
+         if (p == null) return "亚比";
+         return p.nick ? String(p.nick) + "(" + String(p.nm || "") + ")" : String(p.nm || "亚比");
+      }
+
+      /**
+       * 放入背包, asked first as the game's 亚比仓库 asks (its ButtonsClickHandler.back2Ware: "你是否要将X
+       * 放回到亚比背包?", in NewDialog's confirm with the success icon); from the 放生仓库, at once.
+       */
       private function toBag():void
       {
          var p:Object = current();
+         if (p == null || busy) return;
+         if (loc == 3)
+         {
+            putIntoBag(p);
+            return;
+         }
+         NewDialog.getCofirmDialog("你是否要将" + String(p.nm || nameOf(p)) + "放回到亚比背包?", function(d:ModalDialog):void
+         {
+            d.addEventListener(ModalDialogEvent.OK, function(ev:ModalDialogEvent):void
+            {
+               if (root != null && current() == p) putIntoBag(p);
+            });
+            d.show();
+         }, null, NewDialog.getSucceedIcon());
+      }
+
+      private function putIntoBag(p:Object):void
+      {
          if (p == null || busy) return;
          // A full bag (6): 亚比替换, as the game's 亚比仓库 did it (its ExchangePMFuns): the bag's
          // 亚比 in PetUIService's chooser (the 2012 modules' panel), the one chosen goes to the
@@ -791,7 +822,7 @@ package mmo.petwarehouse.service
          if (r == -2 && loc == 3 && p != null && int(e.params.loc) == 0)
          {
             // The bag is full: the one taken back from the 放生仓库 goes to the 仓库.
-            RNotice.show(root, "背包已经满了，" + nameOf(p) + "回到了亚比仓库。");
+            NewDialog.showSucceedMessage("背包已经满了，" + petLabel(p) + "回到了亚比仓库。");
             busy = true;
             SocketClient.instance.sendXtMessage("PocketMonsterExtension", "1224", {id: int(p.i), loc: 1});
             return;
@@ -809,11 +840,12 @@ package mmo.petwarehouse.service
             }
          }
          if (r == -2 && loc != 3 && int(e.params.loc) == 0 && p != null) { exchange(p); return; }
-         if (r == -2) RNotice.show(root, "背包里已经有6只亚比了，先把一只放回仓库吧！");
-         else if (r == -3) RNotice.show(root, "背包里至少要留一只亚比哦！");
-         else if (r == -4 && e.params.msg) RNotice.show(root, String(e.params.msg));
+         if (r == -2) NewDialog.showFailMessage("背包里已经有6只亚比了，先把一只放回仓库吧！");
+         else if (r == -3) NewDialog.showFailMessage("星际探险是很危险的，背包里还是留一只亚比更安全哦！");
+         else if (r == -4 && e.params.msg) NewDialog.showFailMessage(String(e.params.msg));
          if (r != 1) return;
-         if (int(e.params.loc) == 0) RNotice.show(root, nameOf(p) + "放进背包了！");
+         // "X已放入背包": the game's words (its ExchangePMFuns), in the 2013 message dialog.
+         if (int(e.params.loc) == 0) NewDialog.showSucceedMessage(petLabel(p) + "已放入背包");
          ask();
          // The bag (PetDataService) reads the list again, so the 亚比背包 and battles see the change.
          try { PetClient.instance.viewAllPM(); } catch (err:Error) { RLog.error("warehouse refresh", err); }
@@ -837,7 +869,8 @@ package mmo.petwarehouse.service
          var p:Object = current();
          if (p != null && int(p.i) == int(e.params.id)) p.el = on ? 1 : 0;
          if (detail != null && int(detail.i) == int(e.params.id)) detail.el = on ? 1 : 0;
-         RNotice.show(root, nameOf(p) + (on ? "成为了精英亚比，在精英仓库里也能找到它。" : "不再是精英亚比了。"));
+         // The game's words (its ExcellentPMFuns).
+         NewDialog.showSucceedMessage(petLabel(p) + (on ? "已设为精英亚比了，可以在精英仓库找到它哦！" : "已取消精英设置"));
          ask();
       }
 
@@ -856,7 +889,7 @@ package mmo.petwarehouse.service
          if (int(e.params.result) != 1) return;
          var p:Object = current();
          var id:int = int(e.params.id);
-         RNotice.show(root, id > 0 ? nameOf(p) + "正在你的家园里展示，大家都能看到它！" : nameOf(p) + "不再展示了。");
+         NewDialog.showSucceedMessage(id > 0 ? petLabel(p) + "正在你的家园里展示，大家都能看到它！" : petLabel(p) + "不再展示了。");
          if (detail != null) detail.sh = detail.i == id ? 1 : 0;
          ask();
       }
@@ -907,11 +940,11 @@ package mmo.petwarehouse.service
          if (root == null) return;
          busy = false;
          var r:int = int(e.params.result);
-         if (r == -3) RNotice.show(root, "背包里至少要留一只亚比哦！");
+         if (r == -3) NewDialog.showFailMessage("星际探险是很危险的，背包里还是留一只亚比更安全哦！");
          // -4: a mod's 亚比 that must stay in the bag (server mods.ts party), its words.
-         if (r == -4 && e.params.msg) RNotice.show(root, String(e.params.msg));
+         if (r == -4 && e.params.msg) NewDialog.showFailMessage(String(e.params.msg));
          if (r != 1) return;
-         RNotice.show(root, nameOf(current()) + "被放生了，在放生仓库里还能找回它。");
+         NewDialog.showSucceedMessage(petLabel(current()) + "被放生了，在放生仓库里还能找回它。");
          ask();
          try { PetClient.instance.viewAllPM(); } catch (err:Error) { RLog.error("warehouse refresh", err); }
       }
@@ -955,7 +988,7 @@ package mmo.petwarehouse.service
          if (root == null) return;
          busy = false;
          var r:int = int(e.params.result);
-         if (r == -2) RNotice.show(root, "昵称最多6个字，也不能有特殊符号哦。");
+         if (r == -2) NewDialog.showFailMessage("昵称最多6个字，也不能有特殊符号哦。");
          if (r != 1) return;
          ask();
          try { PetClient.instance.viewAllPM(); } catch (err:Error) { RLog.error("warehouse refresh", err); }

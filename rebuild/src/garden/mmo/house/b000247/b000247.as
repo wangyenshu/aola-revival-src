@@ -1,5 +1,6 @@
 package mmo.house.b000247
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.Bitmap;
    import flash.display.BitmapData;
    import flash.display.DisplayObject;
@@ -36,7 +37,6 @@ package mmo.house.b000247
    import mmo.revival.RArt;
    import mmo.revival.RExpPanel;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
    import mmo.revival.RTraining;
    import mmo.revival.RUI;
 
@@ -459,7 +459,7 @@ package mmo.house.b000247
       private function gym():void
       {
          if (isMine()) RTraining.open();
-         else RNotice.show(LayerManager.getBaseTop(), "这是" + owner() + "的健身房，只有主人可以使用哦。");
+         else NewDialog.showMessage("这是" + owner() + "的健身房，只有主人可以使用哦。");
       }
 
       /** 最近访问: who came into this home lately (the home menu's 足迹, mmo.housemenu.VisitorPanel). */
@@ -478,7 +478,7 @@ package mmo.house.b000247
 
       private static function notYet():void
       {
-         RNotice.show(LayerManager.getBaseTop(), NOT_YET);
+         NewDialog.showMessage(NOT_YET);
       }
 
       private function isMine():Boolean
@@ -499,7 +499,7 @@ package mmo.house.b000247
       {
          if (tree != null) treePanel("show");
          else if (isMine()) SaplingPicker.show(saplings, plantSapling, plantBook);
-         else RNotice.show(LayerManager.getBaseTop(), "植树盆里还没有种树。");
+         else NewDialog.showMessage("植树盆里还没有种树。");
       }
 
       private static function plantBook():void
@@ -574,7 +574,7 @@ package mmo.house.b000247
       {
          if (e.params.saplings is Array) saplings = e.params.saplings as Array;
          if (String(e.params.op) == "plant" && int(e.params.result) != 0)
-            RNotice.show(LayerManager.getBaseTop(), int(e.params.result) == -21 ? "植树盆里已经有树了。" : "没有这种树苗了。");
+            NewDialog.showFailMessage(int(e.params.result) == -21 ? "植树盆里已经有树了。" : "没有这种树苗了。");
          showTree(e.params.plant);
          showPet(e.params.show);
       }
@@ -627,7 +627,7 @@ package mmo.house.b000247
          s.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
          {
             e.stopPropagation();
-            RNotice.show(LayerManager.getBaseTop(), isMine() ? "你正在展示" + String(p.nm || "亚比") + "！"
+            NewDialog.showMessage(isMine() ? "你正在展示" + String(p.nm || "亚比") + "！"
                : who + "正在展示" + String(p.nm || "亚比") + "（Lv." + int(p.lv) + "）！");
          });
          Sprite(getChildByName("foreground")).addChild(s);

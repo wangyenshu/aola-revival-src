@@ -7,7 +7,6 @@ package mmo.revival.book
    import mmo.reader.BConfigReader;
    import mmo.reader.config.BookInfo;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
    import mmo.loader.layer.LayerManager;
    import mmo.common.dialog.NewDialog;
 
@@ -41,7 +40,7 @@ package mmo.revival.book
          if (book == null || book.pageCount == 0)
          {
             RLog.log("book: " + no + " has no era pages");
-            RNotice.show(LayerManager.getBaseTop(), "这本册子的内容已经找不到了。");
+            NewDialog.showFailMessage("这本册子的内容已经找不到了。");
             return null;
          }
          var view:BookView = BookView.open(book, pageIndex);

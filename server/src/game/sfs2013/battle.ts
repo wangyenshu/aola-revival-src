@@ -244,8 +244,8 @@ export interface Battle {
   field?: { up: number; upPct: number; down?: number; downPct?: number; left: number };
   /** 圣域 (shengyu.ts): the field out (PMWeather id), the side that made it, the round. */
   sy?: { id: string; slot: 0 | 1; at: number };
-  /** The 亚比 (record ids) that used their 超奥义 this battle. */
-  aoyiUsed?: number[];
+  /** The 亚比 that used their 超奥义 this battle ("owner:record id": in a 亚比对战 both players' ids). */
+  aoyiUsed?: string[];
   /** A skill's background (SKILL_BACKGROUNDS): its key, the 亚比 that made it (record id, side), the rounds left. */
   bg?: { key: string; slot: 0 | 1; pet: number; left: number };
   /** Effects that come at the end of a later turn (下回合结束时…, N回合后…). */
@@ -271,6 +271,11 @@ export const NOTE = "revival_note";
 
 export interface Rng {
   (): number;
+}
+
+/** A 亚比 out, as Battle.aoyiUsed keeps it: its player and record (in its 究极 form, the record kept). */
+function aoyiKey(f: Fighter): string {
+  return `${f.owner}:${(f.form ? f.form.from : f.pet).id}`;
 }
 
 export function fighter(slot: 0 | 1, pet: PetRecord, owner: number, t: PetTables): Fighter {
@@ -325,6 +330,12 @@ function hasStatus(f: Fighter, s: StatusName | "any"): boolean {
   if (s === "衰弱") return f.weak > 0;
   if (s === "寄生") return f.seeded;
   return f.status === s;
+}
+
+/** How many 不良状态 f has (对方身上每个不良状态…): its status, 混乱, 束缚, 害怕, 衰弱, 寄生, 诅咒. */
+function badCount(f: Fighter): number {
+  const curse = f.timed.some((x) => x.from === "诅咒" && x.left > 0);
+  return [!!f.status, f.confuse > 0, f.bind > 0, f.fear > 0, f.weak > 0, f.seeded, curse].filter(Boolean).length;
 }
 
 /** Two names of one mark (古魂 and 古魂印记, 雷印 and 龙鳞雷印). */
@@ -383,6 +394,7 @@ function aimsAtFoe(sk: PmSkill, fx: SkillEffects): boolean {
     fx.statPts?.some((p) => p.who === "foe") ||
     fx.stages.some((s) => s.or && !s.or.self) ||
     fx.passDowns ||
+    !!fx.passAll ||
     fx.passStatus ||
     fx.painSplit ||
     fx.swapHp ||
@@ -587,11 +599,11 @@ export class BattleEngine {
   /**
    * Can the player's 亚比 change now: a 究极 亚比 standing in its own form, out for its 聚能回合数 (0 for
    * every line: at once). Again after a form ends: the later button (BigSkillMCHandler_ChangeView)
-   * is 究极变身 again once the form is over, there is no once a battle. Not in a duel (the later
-   * client's PK had its own rules).
+   * is 究极变身 again once the form is over, there is no once a battle. In a 亚比对战 either
+   * player's (the later PK's ChangePetView plays it for either side).
    */
   canChange(b: Battle, f: Fighter): boolean {
-    return f.slot === 0 && !b.duel && !f.form && f.pet.hp > 0 && !!this.jiujiOf(f) && b.turn >= (f.cameRound ?? 0) + (this.jiujiOf(f)?.store ?? 0);
+    return (f.slot === 0 || !!b.duel) && !f.form && f.pet.hp > 0 && !!this.jiujiOf(f) && b.turn >= (f.cameRound ?? 0) + (this.jiujiOf(f)?.store ?? 0);
   }
 
   /**
@@ -829,16 +841,16 @@ export class BattleEngine {
   /**
    * Can the player's 亚比 use its 超奥义 now: standing, not used by this 亚比 this battle (每场战斗超奥义
    * 仅可使用一次). Every 亚比 of the line has it (the 工具箱's are whole; the later isGetAoYiSkill came
-   * from an activity). Not in a duel.
+   * from an activity). In a 亚比对战 either player's (the later UseSkill plays its movie for the
+   * 亚比 of either side).
    */
   canAoyi(b: Battle, f: Fighter): boolean {
-    const rec = f.form ? f.form.from : f.pet;
-    return f.slot === 0 && !b.duel && f.pet.hp > 0 && !!this.aoyiOf(f) && !(b.aoyiUsed ?? []).includes(rec.id);
+    return (f.slot === 0 || !!b.duel) && f.pet.hp > 0 && !!this.aoyiOf(f) && !(b.aoyiUsed ?? []).includes(aoyiKey(f));
   }
 
   /** It uses its 超奥义 this turn (no PP: once a battle). */
   useAoyi(b: Battle, f: Fighter): void {
-    (b.aoyiUsed ??= []).push((f.form ? f.form.from : f.pet).id);
+    (b.aoyiUsed ??= []).push(aoyiKey(f));
   }
 
   /** The record kept: the form's share of its 体力, of its own (at least 1 while standing). RECONSTRUCTED. */
@@ -1011,6 +1023,8 @@ export class BattleEngine {
     if ("selfHpAbove" in c) return hp(att) > c.selfHpAbove;
     if ("foeHpMore" in c) return def.pet.hp > att.pet.hp;
     if ("foeHpLess" in c) return def.pet.hp < att.pet.hp;
+    if ("foeHpOver" in c) return def.pet.hp > c.foeHpOver;
+    if ("hpRatioHigher" in c) return hp(att) > hp(def);
     if ("second" in c) return !att.turn.first;
     if ("faster" in c) return stat(att, "spd") > stat(def, "spd");
     if ("slower" in c) return stat(att, "spd") < stat(def, "spd");
@@ -1238,6 +1252,17 @@ export class BattleEngine {
     }
     // 越…越…: the amounts as things stand now.
     if (fx.scale?.length) fx = this.scaled(att, def, fx, (att.uses[skillId] ?? 0) + 1);
+    // 若对方X则概率翻倍: the chances of this use doubled.
+    if (fx.chanceDoubleIf && this.holds(fx.chanceDoubleIf, b, att, def)) {
+      const d2 = (c: number) => (c >= 100 ? c : Math.min(100, c * 2));
+      fx = {
+        ...fx,
+        statuses: fx.statuses.map((x) => ({ ...x, chance: d2(x.chance) })),
+        ...(fx.boost ? { boost: fx.boost.map((x) => ({ ...x, chance: d2(x.chance) })) } : {}),
+        ...(fx.extraHits ? { extraHits: fx.extraHits.map((x) => ({ ...x, chance: d2(x.chance) })) } : {}),
+        ...(fx.ignoreDefPart ? { ignoreDefPart: { ...fx.ignoreDefPart, chance: d2(fx.ignoreDefPart.chance) } } : {}),
+      };
+    }
     const foeFirst = !!def.turn.moved;
     att.turn.moved = true;
     att.turn.first = !foeFirst;
@@ -1255,7 +1280,8 @@ export class BattleEngine {
       if (def !== att) whole("hpInc", def);
       return [
         "2411",
-        { reqSId: att.slot, tarSId: def.slot, id: skillId, name: sk.n, k: sk.k, t: sk.t, ...(sk.ge ? { ge: sk.ge } : {}), self: selfOnly(sk), srt, cri: false, hits: 0, hpInc: 0, selfHpInc: 0, eff: 1, ...shown, desc: lines.join("\n"), pmmList: this.views(b) },
+        // Not a 2013 field: ao, its 亚比's 超奥义 (the battle screen plays its movie first, for either side).
+        { reqSId: att.slot, tarSId: def.slot, id: skillId, name: sk.n, k: sk.k, t: sk.t, ...(sk.ge ? { ge: sk.ge } : {}), ...(skillId > 0 && skillId === this.aoyiOf(att) ? { ao: true } : {}), self: selfOnly(sk), srt, cri: false, hits: 0, hpInc: 0, selfHpInc: 0, eff: 1, ...shown, desc: lines.join("\n"), pmmList: this.views(b) },
       ];
     };
 
@@ -1399,7 +1425,7 @@ export class BattleEngine {
 
     // This turn's own guards come first (先发 protects): they do not need to hit.
     if (fx.protect && (!fx.protectIfFirst || att.turn.first)) att.turn.protect = true;
-    if (fx.shield && !releasing) {
+    if (fx.shield && !releasing && this.chance(fx.shield.chance ?? 100)) {
       const sh = fx.shield;
       // A counter (反击) used after the other's blow this turn (后发) strikes back at once.
       const taken = sh.kind === "phys" ? (att.turn.takenPhys ?? 0) : sh.kind === "spec" ? (att.turn.takenSpec ?? 0) : (att.turn.takenPhys ?? 0) + (att.turn.takenSpec ?? 0);
@@ -1458,6 +1484,11 @@ export class BattleEngine {
       selfHp += hit.selfHp;
       if (hits > 1) lines.splice(lines.length - hit.after, 0, `连续攻击了${hits}次！`);
     }
+    // 清除对方不良状态 (after a blow counted by them: 炎烬归一).
+    if (fx.cureFoe && def !== att && def.pet.hp > 0 && badCount(def) > 0) {
+      this.cureAll(def);
+      lines.push(`${petName(t, def)}的不良状态被清除了！`);
+    }
     const ctx = { crit: cri, crits, dmg: shown, hits, landed: false };
 
     // What the damage brings the user: 吸取, 反作用, a crit's heal.
@@ -1465,7 +1496,13 @@ export class BattleEngine {
     if (dmg > 0) {
       let drain = live(att, "drain").reduce((s, x) => s + (x.f ?? 0), 0);
       for (const x of live(att, "drain")) if (x.once) x.left = 0;
-      if (fx.drain && !drainOnStatus && this.holds(fx.drainCond, b, att, def, ctx)) drain += fx.drain;
+      if (fx.drain && !drainOnStatus && this.holds(fx.drainCond, b, att, def, ctx)) {
+        // 体力值越低回复比例越高: from drain at full 体力 to drainMax at none.
+        const lost = 1 - att.pet.hp / Math.max(1, att.stats[0]);
+        drain += fx.drainMax !== undefined ? fx.drain + (fx.drainMax - fx.drain) * Math.max(0, Math.min(1, lost)) : fx.drain;
+        // 对方身上每个不良状态会使转化效果提升N%.
+        if (fx.perFoeStatus?.drain) drain += fx.perFoeStatus.drain * badCount(def);
+      }
       for (const p of fx.powerIf ?? []) if (p.drain !== undefined && this.holds(p.cond, b, att, def, ctx)) drain = Math.max(drain, p.drain);
       if (fx.dmgHeals !== undefined) selfHp += this.heal(att, fx.dmgHeals === "all" ? dmg : fx.dmgHeals);
       if (drain > 0) {
@@ -1516,6 +1553,8 @@ export class BattleEngine {
       }
       if (taken) lines.push(`${petName(t, def)}的技能次数减少了！`);
       if (fx.ppRange.steal && taken) for (const s of att.pet.skills) s.pp = Math.min(s.max, s.pp + n);
+      // 回复自己对方被扣除的PP数×N点体力值.
+      if (fx.ppRange.healPer && taken) selfHp += this.heal(att, taken * fx.ppRange.healPer);
     }
     if (fx.ppSelfAll) for (const s of att.pet.skills) s.pp = 0;
     if (fx.ppSelf && this.chance(fx.ppSelfChance ?? 100)) {
@@ -1719,7 +1758,7 @@ export class BattleEngine {
     const whole = sk.ao !== undefined && sk.ao > 0 && !/\d+回合|回合内/.test(sk.d);
     if (!releasing && this.lasting(b, att, def, fx, lines, plain(sk.n), ctx, whole)) landed = true;
     if (aims && fx.trap) def.trapped = Math.max(def.trapped, this.int(fx.trap[0], fx.trap[1]));
-    if (aims && fx.forceSwitch && def.pet.hp > 0 && this.chance(fx.forceSwitchChance ?? 100)) {
+    if (aims && fx.forceSwitch && def.pet.hp > 0 && this.holds(fx.forceSwitchIf, b, att, def, ctx) && this.chance(fx.forceSwitchChance ?? 100)) {
       // A wild 亚比 has no team to switch to; a player's 亚比 goes back (the turn sends the next one).
       if (def.slot === 1 && !b.duel) lines.push("好像没有效果……");
       else {
@@ -1815,6 +1854,21 @@ export class BattleEngine {
     }
     if (def.pet.hp <= 0 && def !== att) lines.push(`${petName(t, def)}倒下了！`);
     if (att.pet.hp <= 0) lines.push(`${name}倒下了！`);
+    // 清除对方X状态: after all else of the act (its condition was the status itself).
+    if (fx.clearFoeStatus && def !== att && def.pet.hp > 0 && this.holds(fx.clearFoeStatus.cond, b, att, def, ctx) && this.has(def, fx.clearFoeStatus.name)) {
+      const st = fx.clearFoeStatus.name;
+      if (st === "混乱") def.confuse = 0;
+      else if (st === "束缚") def.bind = 0;
+      else if (st === "害怕") def.fear = 0;
+      else if (st === "衰弱") def.weak = 0;
+      else if (st === "寄生") def.seeded = false;
+      else {
+        def.status = undefined;
+        def.statusLeft = 0;
+        def.sleep = 0;
+      }
+      lines.push(`${petName(t, def)}的${st}状态被清除了！`);
+    }
     const any = landed || sk.k !== 2 || selfHp !== 0 || fx.timed.length > 0 || !!fx.field || fx.protect || !!fx.shield || !!fx.summon || fx.stages.some((x) => x.atEnd);
     return report(any || this.countered > 0 ? 0 : 1, { cri, hits, hpInc: -(shown + this.countered) + foeHeal, selfHpInc: selfHp, eff: mult, ...perHit });
   }
@@ -1831,7 +1885,7 @@ export class BattleEngine {
     // 连击: how many hits. Each hit meets def's guards on its own (玄灵甲: 每次受到伤害…).
     let n = fx.hits ? this.int(fx.hits[0], fx.hits[1]) : 1;
     for (const x of fx.extraHits ?? []) if (this.chance(x.chance)) n = Math.max(n, x.n);
-    if (fx.hitsIf && this.holds(fx.hitsIf.cond, b, att, def)) n = fx.hitsIf.set ?? n + (fx.hitsIf.add ?? 0);
+    if (fx.hitsIf && this.holds(fx.hitsIf.cond, b, att, def)) n = fx.hitsIf.range ? this.int(fx.hitsIf.range[0], fx.hitsIf.range[1]) : fx.hitsIf.set ?? n + (fx.hitsIf.add ?? 0);
     // Damage not by the formula (points, levels, a share of the HP): one hit.
     let fixedDmg = -1;
     if (fx.dmg) {
@@ -1843,6 +1897,8 @@ export class BattleEngine {
           : d.kind === "foeLevel" ? def.pet.level * d.mult
           : d.kind === "hpFrac" ? def.pet.hp * d.f
           : d.kind === "maxFrac" ? def.stats[0] * d.f
+          : d.kind === "selfHp" ? att.pet.hp * d.f
+          : d.kind === "perBad" ? d.n * badCount(def)
           : this.int(d.a, d.b);
         if (fx.dmgByType) raw *= mult > 1 ? 1.5 : mult < 1 ? 0.5 : 1;
         fixedDmg = Math.max(1, Math.floor(raw));
@@ -1866,6 +1922,10 @@ export class BattleEngine {
     const shieldOn = !!sh && (!sh.kind || (sh.kind === "phys" ? phys : spec)) && (!sh.ifFirst || !!def.turn.first);
     let reflect = 0;
     let dodged = 0;
+    // 抵御对方N次攻击 (气流护甲): this whole attack stopped, one of its N used.
+    const blockOne = fx.pierce || def === att || (sk.k === 2 && !fx.dmg) ? undefined : live(def, "blockHits").find((x) => (x.n ?? 0) > 0);
+    if (blockOne) blockOne.n = (blockOne.n ?? 1) - 1;
+    let blockedAll = 0;
     let blocked = 0;
     let soaked = 0;
     let shielded = 0;
@@ -1896,6 +1956,10 @@ export class BattleEngine {
       if (fx.endeavor) dmg = Math.max(0, def.pet.hp - att.pet.hp);
       if (fx.falseSwipe) dmg = Math.min(dmg, def.pet.hp - 1);
       // def's guards, for this hit (免疫拥有X的亚比的…攻击, 免疫双防数值之和低于我方的亚比技能).
+      if (blockOne) {
+        blockedAll++;
+        continue;
+      }
       const dodgeOn = (x: Live) => (!x.ifFoeMark || layersOf(att, x.ifFoeMark) > 0) && (!x.ifWeaker || att.stats[2] + att.stats[4] < def.stats[2] + def.stats[4]);
       if (!fx.pierce && live(def, "dodge").some((x) => kindOk(x) !== undefined && dodgeOn(x) && this.chance(kindOk(x)!))) {
         dodged++;
@@ -2104,6 +2168,7 @@ export class BattleEngine {
       lines.push(`${petName(t, att)}倒下了……`);
     }
     if (dodged) lines.push(dodged === out.hits ? `${dn}闪避了攻击！` : `${dn}闪避了${dodged}次攻击！`);
+    if (blockedAll) lines.push(`${dn}抵御了攻击！`);
     if (blocked) lines.push(`${dn}挡住了伤害！`);
     if (shielded) lines.push(`${dn}抵挡了${shielded}点伤害！`);
     if (armoured) lines.push(`${dn}的护盾抵挡了${armoured}点伤害！${def.armour ? "" : `${dn}的护盾消失了！`}`);
@@ -2155,12 +2220,18 @@ export class BattleEngine {
     // 每次使用增加N点固定伤害，最多叠加M点.
     if (fx.fixedGrow) fixed += Math.min(fx.fixedGrow.max, fx.fixedGrow.n * (att.uses[att.last ?? 0] ?? 1));
     if (fx.fixedRange) fixed += this.int(fx.fixedRange[0], fx.fixedRange[1]);
+    // 额外扣除对方当前体力值的N% / 附加对方等级的a到b倍固定伤害值.
+    if (fx.extraCurFrac) fixed += Math.floor(def.pet.hp * fx.extraCurFrac);
+    if (fx.extraMaxFrac && this.holds(fx.extraMaxFrac.cond, b, att, def, ctx0)) fixed += Math.floor(def.stats[0] * fx.extraMaxFrac.f);
+    if (fx.fixedFoeLevel) fixed += Math.floor(def.pet.level * (fx.fixedFoeLevel[0] + this.rng() * (fx.fixedFoeLevel[1] - fx.fixedFoeLevel[0])));
+    // 对方身上每个不良状态会使伤害增加N点.
+    if (fx.perFoeStatus?.fixed) fixed += fx.perFoeStatus.fixed * badCount(def);
     for (const p of fx.powerIf ?? []) {
       if (p.drain !== undefined || p.heal !== undefined || !this.holds(p.cond, b, att, def, ctx0)) continue;
       if (p.set !== undefined) power = p.set;
-      if (p.mult !== undefined) power *= p.mult;
+      if (p.mult !== undefined) power *= p.multMax !== undefined ? p.mult + this.rng() * (p.multMax - p.mult) : p.mult;
       if (p.power !== undefined) power += p.power;
-      if (p.add !== undefined) fixed += p.add;
+      if (p.add !== undefined) fixed += p.addMax !== undefined ? this.int(p.add, p.addMax) : p.add;
     }
     if (fx.copyPower && def.last !== undefined) power += Math.max(0, this.skill(def.last).p) / 2;
     // 连续攻击N回合, 威力递增: its later turns.
@@ -2202,7 +2273,9 @@ export class BattleEngine {
     const special = sk.k === 1;
     const a = stat(att, special ? "satk" : "atk");
     const noUps = !!fx.ignoreDef || (fx.ignoreUps !== undefined && this.chance(fx.ignoreUps));
-    const d = stat(def, special ? "sdef" : "def", noUps) * (fx.ignoreDef ? 0.5 : 1);
+    let d = stat(def, special ? "sdef" : "def", noUps) * (fx.ignoreDef ? 0.5 : 1);
+    // N%概率忽视对方防御数值M%.
+    if (fx.ignoreDefPart && this.chance(fx.ignoreDefPart.chance)) d = Math.max(1, d * (1 - fx.ignoreDefPart.f));
     const base = Math.floor(Math.floor((Math.floor((2 * att.pet.level) / 5 + 2) * power * a) / d) / 50) + 2;
     if (cri) for (const x of live(att, "extra")) if (x.chance === -1) fixed += x.n ?? 0;
     const stab = sk.t >= 0 && (att.types[0] === sk.t || att.types[1] === sk.t) ? 1.5 : 1;
@@ -2308,7 +2381,41 @@ export class BattleEngine {
         lines.push("双方交换了能力等级！");
         any = true;
       }
-      if (fx.passDowns) {
+      if (fx.passAll && this.chance(fx.passAll.chance) && (hasStatus(att, "any") || (fx.passAll.downs && ALL_KEYS.some((k) => att.stages[k] < 0)))) {
+        // 将自己的(负面或)异常状态转移给对方: what it has the other gets, and it is free of it.
+        if (att.status && !def.status) {
+          def.status = att.status;
+          def.statusLeft = att.statusLeft;
+          def.sleep = att.sleep;
+        }
+        def.confuse = Math.max(def.confuse, att.confuse);
+        def.bind = Math.max(def.bind, att.bind);
+        def.fear = Math.max(def.fear, att.fear);
+        if (att.weak > 0) {
+          def.weak = Math.max(def.weak, att.weak);
+          def.weakLeft = Math.max(def.weakLeft ?? 0, att.weakLeft ?? 0);
+        }
+        def.seeded ||= att.seeded;
+        this.cureAll(att);
+        if (fx.passAll.downs) for (const k of ALL_KEYS) if (att.stages[k] < 0) {
+          def.stages[k] = clampStage(def.stages[k] + att.stages[k]);
+          att.stages[k] = 0;
+        }
+        lines.push(`${petName(this.t, att)}把异常状态转移给了${name}！`);
+        any = true;
+      }
+      // N%概率令自己增益属性翻倍 / 使对方的减益属性等级翻倍.
+      if (fx.doubleOwnUps && this.chance(fx.doubleOwnUps) && ALL_KEYS.some((k) => att.stages[k] > 0)) {
+        for (const k of ALL_KEYS) if (att.stages[k] > 0) att.stages[k] = clampStage(att.stages[k] * 2);
+        lines.push(`${petName(this.t, att)}的增益属性翻倍了！`);
+        any = true;
+      }
+      if (fx.doubleFoeDowns && this.chance(fx.doubleFoeDowns) && ALL_KEYS.some((k) => def.stages[k] < 0)) {
+        for (const k of ALL_KEYS) if (def.stages[k] < 0) def.stages[k] = clampStage(def.stages[k] * 2);
+        lines.push(`${name}的减益属性翻倍了！`);
+        any = true;
+      }
+      if (fx.passDowns && this.chance(fx.passDownsChance ?? 100)) {
         for (const k of ALL_KEYS) {
           if (att.stages[k] < 0) {
             def.stages[k] = clampStage(def.stages[k] + att.stages[k]);
@@ -2344,7 +2451,7 @@ export class BattleEngine {
     if (fx.clearBothUps) for (const f of [att, def]) for (const k of ALL_KEYS) f.stages[k] = Math.min(0, f.stages[k]);
     if (fx.resetStats) for (const f of [att, def]) for (const k of fx.resetStats) f.stages[k] = 0;
     // 倒置: the stages turned over (all, or the raised / lowered ones).
-    if (fx.invert) {
+    if (fx.invert && this.chance(fx.invertChance ?? 100)) {
       const turn = (f: Fighter, w: "all" | "up" | "down" | undefined) => {
         if (!w) return;
         for (const k of ALL_KEYS) if (w === "all" || (w === "up" ? f.stages[k] > 0 : f.stages[k] < 0)) f.stages[k] = -f.stages[k];
@@ -2354,7 +2461,7 @@ export class BattleEngine {
       if (def !== att) turn(def, fx.invert.foe);
       any = true;
     }
-    if (fx.restoreOwn && this.chance(fx.restoreOwn.chance) && ALL_KEYS.some((k) => att.stages[k] < 0)) {
+    if (fx.restoreOwn && this.holds(fx.restoreOwn.cond, b, att, def, ctx) && this.chance(fx.restoreOwn.chance) && ALL_KEYS.some((k) => att.stages[k] < 0)) {
       for (const k of ALL_KEYS) att.stages[k] = Math.max(0, att.stages[k]);
       lines.push(`${petName(this.t, att)}被削弱的能力等级恢复了！`);
       any = true;
@@ -2615,12 +2722,17 @@ export class BattleEngine {
               lines.push(`${name}吸取了${petName(this.t, o)}的伤害抵抗能力！`);
             }
             if (x.stats && o.pet.hp > 0 && this.chance(x.chance ?? 30)) {
-              for (const k of x.stats) {
+              const pool = [...x.stats];
+              const ks = x.pick ? Array.from({ length: Math.min(x.pick, pool.length) }, () => pool.splice(Math.floor(this.rng() * pool.length), 1)[0]) : x.stats;
+              for (const k of ks) {
                 o.stages[k] = clampStage(o.stages[k] - (x.delta ?? 1));
                 f.stages[k] = clampStage(f.stages[k] + (x.delta ?? 1));
               }
               lines.push(`${name}吸取了${petName(this.t, o)}的能力等级！`);
             }
+            break;
+          case "ppregen":
+            for (const s of f.pet.skills) s.pp = Math.min(s.max, s.pp + (x.n ?? 1));
             break;
           case "pphp": {
             const with_ = f.pet.skills.filter((s) => s.pp > 0);
@@ -2876,7 +2988,7 @@ export class BattleEngine {
         ...(ao ? { ao: { id: ao, n: this.skill(ao).n, t: this.skill(ao).ao ?? 0, p: this.skill(ao).p, d: this.skill(ao).d, used: !this.canAoyi(b, f) } } : {}),
         ...(b.sy ? { sy: { id: b.sy.id, n: w?.n ?? "", d: w?.d ?? "" } } : {}),
         // Not a 2013 field: the background a skill of this side's 亚比 brought (夜之域, 战界奥义).
-        ...(b.bg && b.bg.slot === slot && f.pet.id === b.bg.pet && f.pet.hp > 0 ? { bg: b.bg.key } : {}),
+        ...(b.bg && b.bg.slot === f.slot && f.pet.id === b.bg.pet && f.pet.hp > 0 ? { bg: b.bg.key } : {}),
         pmList: list.map((p) => briefOf(p, own, this.t, p === f.pet ? { st, sts, bal: balOf(f.stages), hpAdd: f.form?.up[0] } : undefined)),
       },
     };

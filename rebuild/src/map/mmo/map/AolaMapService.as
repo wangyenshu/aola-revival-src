@@ -1,5 +1,6 @@
 package mmo.map
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
    import flash.display.Loader;
@@ -27,7 +28,6 @@ package mmo.map
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.play.scene.SceneManager;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT map/map (mmo.map.AolaMapService, opened by scenes and the control
@@ -156,7 +156,7 @@ package mmo.map
          }
          if (room == null)
          {
-            RNotice.show(LayerManager.getBaseTop(), "这个地方还没有开放哦！");
+            NewDialog.showMessage("这个地方还没有开放哦！");
             return;
          }
          close();
@@ -171,7 +171,7 @@ package mmo.map
             var house:IHouseService = svc as IHouseService;
             if (house == null || house.houseLoader == null)
             {
-               RNotice.show(LayerManager.getBaseTop(), "小屋还在修复中，敬请期待！");
+               NewDialog.showMessage("小屋还在修复中，敬请期待！");
                return;
             }
             house.houseLoader.loadHouse(SocketClient.instance.myUserName);

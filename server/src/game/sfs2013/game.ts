@@ -156,8 +156,8 @@ export interface UserRecord {
   limitBomb?: LimitBombRec;
   /** 黑星堡垒: the highest floor reached and whether it was passed (VipTowerExtension). */
   vipTower?: { fl: number; ps: boolean };
-  /** 欢乐岛 today: seconds used, seconds bought (增加时长 bought n times), 双倍经验. */
-  hotSpring?: { day: string; used: number; extra: number; adds: number; double: boolean };
+  /** 欢乐岛 today: seconds used, seconds bought (增加时长 bought n times), 双倍经验; the 亚比 that followed into the spring. */
+  hotSpring?: { day: string; used: number; extra: number; adds: number; double: boolean; pet?: number };
   /** 财富小管家's boxes: 晶豆 put away (sc) on sd (ms) for d days (jd; boxes without it kept 晶币). */
   fortune?: ({ sc: number; sd: number; d: number; jd?: boolean } | null)[];
   /** 欢乐弹珠机: the day its top prize was last given (once a day). */
@@ -1649,8 +1649,12 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
 
   // 欢乐岛 (scene summerhotspring, rebuilt; HotSpringExtension, ExtMap 67, the commands of the later
   // HotSpringClient): after the 更衣室 one 冲浪s for 15 minutes a day (HotSpringConfig.DefaultLeftTime
-  // 900), gathering experience every 3 seconds, which goes to the HELLO's 经验分配器 on leaving.
-  //   100_10 {id} -> {res, lt, db}   100_5 -> {lt, db}   100_12 {exp, sec} -> {res, exp, robotExp, lt}
+  // 900), gathering experience every 3 seconds, which goes on leaving to the 亚比 following him (the
+  // 2012 奥拉周刊's answers: "只要打开背包，把亚比设置成跟随状态，就可以泡温泉，增加经验值哦！"; the
+  // later module put it into the HELLO's 经验分配器). Without one following, the spring refuses.
+  //   100_10 {id} -> {res (1; 0 no time left; -2 none following), lt, db, msg}   100_5 -> {lt, db}
+  //   100_12 {exp, sec} -> {res, exp, pi, nm, lv, up (levels it rose), ev (what it became), lt}; and
+  //   the 亚比's 2242 / 2234 as after a battle
   //   100_20 {id} (the revival's purchase: 1 增加时长 +5 min, 3 a day, 2 星币; 2 双倍经验, once, 11 星币,
   //   HotSpringPropConfig's 星币 prices) -> {res (1, -1 used up, -5 星币), id, lt, db}
   // The experience per 3 seconds is RECONSTRUCTED (HOT_SPRING_EXP; the 2020 module gives 1000).
@@ -1665,6 +1669,9 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   world.xt("HotSpringExtension.100_10", async (ctx) => {
     const rec = await me(ctx);
     const h = hotSpring(rec);
+    const follow = rec.pets?.find((p) => p.id === rec.followPet);
+    if (!follow) return ctx.reply({ res: -2, lt: left(h), db: h.double ? 1 : 0, msg: "只要打开背包，把亚比设置成跟随状态，就可以泡温泉，增加经验值哦！" });
+    h.pet = follow.id;
     await save(rec);
     // In the spring: the 更衣室's costume (1–5) for the others in the room to see (user variable hs).
     if (left(h) > 0) world.setUserVars(ctx.session, { hs: Math.min(5, Math.max(1, Number(ctx.params.id) | 0)) });
@@ -1680,12 +1687,24 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     const h = hotSpring(rec);
     const sec = Math.max(0, Math.min(left(h), Number(ctx.params.sec) | 0));
     const cap = Math.floor(sec / 3) * HOT_SPRING_EXP * (h.double ? 2 : 1);
-    const exp = Math.max(0, Math.min(cap, Number(ctx.params.exp) | 0));
+    let exp = Math.max(0, Math.min(cap, Number(ctx.params.exp) | 0));
     h.used += sec;
-    if (exp > 0) (rec.robot ??= { name: "HELLO", exp: 0, follow: true, born: today() }).exp += exp;
+    // The 亚比 that followed into the spring (else the one following now).
+    const pet = rec.pets?.find((p) => p.id === h.pet) ?? rec.pets?.find((p) => p.id === rec.followPet);
+    h.pet = undefined;
+    const out: Record<string, unknown> = { res: 1, exp: 0, lt: left(h) };
+    if (pet && exp > 0) {
+      const t = await tables();
+      const lv = pet.level;
+      const was = pet.nick || nameOf(t, pet.race);
+      const r = gainExp(t, pet, exp);
+      for (const [cmd, body] of r.msgs) ctx.reply(body, cmd);
+      if (rec.followPet === pet.id) world.setUserVarOnce(ctx.session, "p", followVar(pet));
+      Object.assign(out, { exp, pi: pet.id, nm: was, lv: pet.level, up: pet.level - lv, ...(r.evolvedTo ? { ev: nameOf(t, r.evolvedTo) } : {}) });
+    } else exp = 0;
     await save(rec);
     world.setUserVars(ctx.session, { hs: null });
-    ctx.reply({ res: 1, exp, robotExp: rec.robot?.exp ?? 0, lt: left(h) });
+    ctx.reply(out);
   });
   world.xt("HotSpringExtension.100_20", async (ctx) => {
     const rec = await me(ctx);

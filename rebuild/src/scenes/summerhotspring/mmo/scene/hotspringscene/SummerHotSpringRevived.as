@@ -1,5 +1,6 @@
 package mmo.scene.hotspringscene
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.DisplayObject;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
@@ -23,7 +24,6 @@ package mmo.scene.hotspringscene
    import mmo.play.player.sceneplayer.Player;
    import mmo.play.scene.SceneBase;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
    import mmo.revival.RUI;
    import mmo.socketserver.data.User;
 
@@ -42,7 +42,9 @@ package mmo.scene.hotspringscene
     * one, the player sits in the spring (HotSpringConfig's spring join point)
     * for the time left today (15 minutes, HotSpringConfig.DefaultLeftTime,
     * 100_10), gathering experience every 3 seconds; 离开温泉, or the time
-    * running out, hands it to the HELLO's 经验分配器 (100_12) and steps out.
+    * running out, steps out, and the experience goes to the 亚比 following the player (100_12;
+    * the 2012 奥拉周刊: "只要打开背包，把亚比设置成跟随状态，就可以泡温泉，增加经验值哦！"; the
+    * later service put it into the HELLO's 经验分配器). With none following, the spring refuses.
     * 增效道具 sells the two HotSpringPropConfig goods for 星币 (甜甜牛奶 +5
     * minutes, 3 a day; 章鱼烧 double experience for the day). The experience
     * per 3 seconds is the server's (RECONSTRUCTED).
@@ -138,7 +140,7 @@ package mmo.scene.hotspringscene
       {
          if (soaking)
          {
-            RNotice.show(LayerManager.getBaseTop(), "已经在泡温泉啦！点上面的「离开温泉」就可以出来。");
+            NewDialog.showMessage("已经在泡温泉啦！点上面的「离开温泉」就可以出来。");
             return;
          }
          var W:int = 520, H:int = 270;
@@ -146,7 +148,7 @@ package mmo.scene.hotspringscene
          var said:TextField = RUI.text(13, RUI.BLUE, false, W - 40);
          said.x = 20;
          said.y = 54;
-         said.text = "换上一套泳装，就能下水泡温泉了！泡温泉得到的经验会放进亚比经验分配器。";
+         said.text = "换上一套泳装，就能下水泡温泉了！只要打开背包，把亚比设置成跟随状态，就可以泡温泉，增加经验值哦！";
          box.addChild(said);
          for (var n:int = 1; n <= 5; n++)
          {
@@ -207,9 +209,15 @@ package mmo.scene.hotspringscene
       private function onIn(e:SocketClientEvent):void
       {
          var lt:int = int(e.params.lt);
+         // No 亚比 following: it cannot soak with the player.
+         if (int(e.params.res) == -2)
+         {
+            NewDialog.showMessage(String(e.params.msg || "只要打开背包，把亚比设置成跟随状态，就可以泡温泉，增加经验值哦！"));
+            return;
+         }
          if (int(e.params.res) != 1 || lt <= 0)
          {
-            RNotice.show(LayerManager.getBaseTop(), "今天泡温泉的时间用完了，明天再来吧！也可以去增效道具买甜甜牛奶加时间。");
+            NewDialog.showFailMessage("今天泡温泉的时间用完了，明天再来吧！也可以去增效道具买甜甜牛奶加时间。");
             return;
          }
          var me:Player = PlayerManager.getInstance().myPlayer as Player;
@@ -269,7 +277,7 @@ package mmo.scene.hotspringscene
             : Point.distance(at, new Point(JOIN_X, JOIN_Y)) < 160;
          if (!inside)
          {
-            RNotice.show(LayerManager.getBaseTop(), "泡温泉的时候只能在温泉里走动哦，点上面的「离开温泉」就可以出来。");
+            NewDialog.showMessage("泡温泉的时候只能在温泉里走动哦，点上面的「离开温泉」就可以出来。");
             return;
          }
          me.moveTo(int(at.x), int(at.y));
@@ -355,7 +363,7 @@ package mmo.scene.hotspringscene
          });
       }
 
-      /** Out of the water: the experience to the 经验分配器 (unless the scene is being left), the player as before. */
+      /** Out of the water: the experience to the 亚比 following (the server's), the player as before. */
       private function leave(tell:Boolean):void
       {
          if (!soaking) return;
@@ -390,8 +398,16 @@ package mmo.scene.hotspringscene
 
       private function onOut(e:SocketClientEvent):void
       {
-         var got:int = int(e.params.exp);
-         RNotice.show(LayerManager.getBaseTop(), got > 0 ? "此次泡温泉共获得" + got + "经验，已经将经验放入亚比经验分配器。" : "泡了一会儿温泉，真舒服！", 5);
+         var p:Object = e.params;
+         var got:int = int(p.exp);
+         if (got <= 0)
+         {
+            NewDialog.showMessage("泡了一会儿温泉，真舒服！");
+            return;
+         }
+         var msg:String = "此次泡温泉，" + p.nm + "共获得" + got + "经验！";
+         if (int(p.up) > 0) msg += "\n" + p.nm + "升到了" + int(p.lv) + "级" + (p.ev ? "，进化成了" + p.ev : "") + "！";
+         NewDialog.showSucceedMessage(msg);
       }
 
       // ---------------------------------------------------------------- the others in the spring
@@ -517,7 +533,8 @@ package mmo.scene.hotspringscene
          }
          var said:TextField = panel != null ? findSaid(panel) : null;
          if (said != null) said.text = msg;
-         else RNotice.show(LayerManager.getBaseTop(), msg);
+         else if (r == 1) NewDialog.showSucceedMessage(msg);
+         else NewDialog.showFailMessage(msg);
       }
 
       private static function findSaid(p:Sprite):TextField

@@ -1,5 +1,6 @@
 package mmo.scene.library
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.DisplayObject;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
@@ -10,7 +11,6 @@ package mmo.scene.library
    import mmo.interfaces.ServiceContainer;
    import mmo.play.scene.SceneBase;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
    import mmo.loader.layer.LayerManager;
 
    /**
@@ -71,7 +71,7 @@ package mmo.scene.library
       {
          try { if (ExternalInterface.available) { ExternalInterface.call(fn); return; } }
          catch (e:Error) { RLog.error("library " + fn, e); }
-         RNotice.show(LayerManager.getBaseTop(), "这个页面放不了视频。");
+         NewDialog.showFailMessage("这个页面放不了视频。");
       }
 
       private static function feedback():void

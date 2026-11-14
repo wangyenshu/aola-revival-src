@@ -1,5 +1,6 @@
 package mmo.play.scene
 {
+   import mmo.common.dialog.NewDialog;
    import flash.utils.setTimeout;
    import flash.display.DisplayObject;
    import flash.display.MovieClip;
@@ -17,7 +18,6 @@ package mmo.play.scene
    import mmo.play.player.PlayerManager;
    import mmo.socketserver.data.Room;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT. Loads a scene SWF named in config.xml's room map, joins its room
@@ -101,7 +101,7 @@ package mmo.play.scene
          if (swf == null || swf == "")
          {
             RLog.log("scene: no game named " + name);
-            RNotice.show(LayerManager.getBaseScene().stage, "这个小游戏还没有修复好哦！");
+            NewDialog.showMessage("这个小游戏还没有修复好哦！");
             return;
          }
          var e:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, {sceneName: name, game: true});
@@ -142,7 +142,7 @@ package mmo.play.scene
                loadedGameInfo = null;
                if (gameLayer && gameLayer.parent) gameLayer.parent.removeChild(gameLayer);
                gameLayer = null;
-               RNotice.show(LayerManager.getBaseScene().stage, "这个小游戏打不开了。");
+               NewDialog.showFailMessage("这个小游戏打不开了。");
             }
          }, this, function():void
          {
@@ -151,7 +151,7 @@ package mmo.play.scene
                if (!arrived && busy)
                {
                   busy = false;
-                  RNotice.show(LayerManager.getBaseScene().stage, "这个小游戏的文件找不到了。");
+                  NewDialog.showFailMessage("这个小游戏的文件找不到了。");
                }
             }, 0);
          });
@@ -537,7 +537,7 @@ package mmo.play.scene
             if (next) loadScene(next);
             return;
          }
-         RNotice.show(LayerManager.getBaseScene().stage, "这里还没有修复好，暂时不能进入哦！");
+         NewDialog.showMessage("这里还没有修复好，暂时不能进入哦！");
       }
 
       /** The room left, still on screen until the next one is shown. */
@@ -562,7 +562,7 @@ package mmo.play.scene
          // (as when a scene cannot be built), not an empty screen.
          if (loadedSceneInfo == null)
          {
-            RNotice.show(LayerManager.getBaseScene().stage, "进不去这个地方，先回到星际广场吧。");
+            NewDialog.showFailMessage("进不去这个地方，先回到星际广场吧。");
             var i:int = FALLBACK_SCENES.indexOf(name);
             var next:String = FALLBACK_SCENES[i + 1];
             if (next) loadScene(next);

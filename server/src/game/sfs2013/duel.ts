@@ -16,11 +16,15 @@
 //   revival_duel_invite {name}       -> {res, msg}; the other: revival_duel_ask {from}
 //   revival_duel_answer {from, ok}   -> both: the battle (2303, 2401 {pvp: true}); refused: the
 //                                       inviter gets revival_duel_said {msg}
-//   the battle commands as for wild 亚比: 1401 (skill), 1403 (switch), 1404 (give up), 1406 (wait);
-//   1402 and 1405 refused.
+//   the battle commands as for wild 亚比: 1401 (skill; its 超奥义 too), 1403 (switch), 1404 (give up),
+//   1406 (wait), 1407 (究极变身, 坐骑召唤); 1402 and 1405 refused.
+//
+// Each side's 究极变身 and 超奥义 (the later PK's) work as against a wild 亚比; the other side sees
+// them too: a 2417 or a 2411 {ao} of the other's 亚比 (reqSId 1 on his screen) plays the far
+// side's films (ChangePetView's movie<form>_1, the 超奥义's movie, the blow mirrored).
 
 import type { Session } from "../../core/emulator.ts";
-import { BattleEngine, fighter, type Battle, type Fighter, type Msg, type Rng } from "./battle.ts";
+import { BattleEngine, fighter, parseEffects, type Battle, type Fighter, type Msg, type Rng } from "./battle.ts";
 import { nameOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
 import { sceneOfRoom, type World, type XtContext } from "./server.ts";
 
@@ -29,7 +33,7 @@ export const CHOOSE_MS = 45_000;
 /** An invitation holds this long. */
 export const DUEL_INVITE_MS = 60_000;
 
-type Choice = { kind: "skill"; id: number } | { kind: "switch"; pid: number } | { kind: "wait" };
+type Choice = { kind: "skill"; id: number } | { kind: "switch"; pid: number } | { kind: "wait" } | { kind: "jiuji" };
 
 interface Side {
   id: number;
@@ -75,6 +79,11 @@ export function installDuels(world: World, deps: DuelDeps) {
 
   const sideOf = (d: Duel, id: number) => (d.sides[0].id === id ? 0 : 1);
   const fighterOf = (d: Duel, i: number): Fighter => (i === 0 ? d.canon.mine : d.canon.wild);
+  /** The bag's 亚比 out (in its 究极 form, the record the form came from). */
+  const outOf = (d: Duel, i: number): PetRecord => {
+    const f = fighterOf(d, i);
+    return f.form ? f.form.from : f.pet;
+  };
   const engine = (t: PetTables) => new BattleEngine(t, deps.rng);
 
   /** Side i's PlayerBattleInfo pair: its own 亚比 as slot 0. */
@@ -113,7 +122,7 @@ export function installDuels(world: World, deps: DuelDeps) {
     for (const i of [0, 1]) {
       const won = winner === i;
       const desc = why || (winner === null ? "平局！" : won ? "战斗胜利！" : "战斗失败！");
-      out[i].push(["2403", { isWin: won, pvp: true, raceId: 0, id: 0, myFinalRaceId: fighterOf(d, i).pet.race, desc, pmmList: viewsFor(d, i, e) }]);
+      out[i].push(["2403", { isWin: won, pvp: true, raceId: 0, id: 0, myFinalRaceId: outOf(d, i).race, desc, pmmList: viewsFor(d, i, e) }]);
       if (deps.battles.get(d.sides[i].id) === d.canon) deps.battles.delete(d.sides[i].id);
     }
   };
@@ -124,7 +133,9 @@ export function installDuels(world: World, deps: DuelDeps) {
   const doSwitch = (d: Duel, i: number, pid: number, t: PetTables, e: BattleEngine, out: [Msg[], Msg[]], forced: boolean, why = ""): boolean => {
     const s = d.sides[i];
     const next = s.pets.find((p) => p.id === pid);
-    if (!next || next.hp <= 0 || next === fighterOf(d, i).pet) return false;
+    if (!next || next.hp <= 0 || next === outOf(d, i)) return false;
+    // A 究极 form going back: the record kept has its share of the form's 体力.
+    e.unchange(fighterOf(d, i));
     const f = fighter(i as 0 | 1, next, s.id, t);
     if (i === 0) d.canon.mine = f;
     else d.canon.wild = f;
@@ -208,11 +219,23 @@ export function installDuels(world: World, deps: DuelDeps) {
     if (c0.kind === "switch") doSwitch(d, 0, c0.pid, t, e, out, false);
     if (c1.kind === "switch") doSwitch(d, 1, c1.pid, t, e, out, false);
     e.startTurn(d.canon);
+    // The round's start (圣域技能, 自动循环激活, 圣武霸体), as against a wild 亚比.
+    for (const m of e.roundStart(d.canon)) both(d, e, out, m);
+    // 究极变身 (坐骑召唤): the side's act this round, before the skills (as 1407 against a wild 亚比).
+    for (const [i, c] of [[0, c0], [1, c1]] as const) {
+      const f = fighterOf(d, i);
+      if (c.kind === "jiuji" && f.pet.hp > 0 && e.canChange(d.canon, f)) both(d, e, out, e.change(d.canon, f));
+    }
     const skillOf = (i: number, c: Choice) => {
       const f = fighterOf(d, i);
       // 蓄力, 连续攻击N回合: the skill goes on by itself, PP or not.
       if (c.kind === "wait" && e.forcedOf(f) !== undefined) return e.forcedOf(f)!;
       if (c.kind !== "skill") return -1;
+      // 超奥义: its own skill beside the four, once a battle.
+      if (e.forcedOf(f) === undefined && c.id > 0 && c.id === e.aoyiOf(f) && e.canAoyi(d.canon, f)) {
+        e.useAoyi(d.canon, f);
+        return c.id;
+      }
       const usable = f.pet.skills.filter((k) => k.pp > 0);
       // No PP left: the turn is skipped (no 挣扎), as when its time runs out.
       if (!usable.length && e.forcedOf(f) === undefined) return -1;
@@ -221,7 +244,7 @@ export function installDuels(world: World, deps: DuelDeps) {
     const s0 = skillOf(0, c0), s1 = skillOf(1, c1);
     // A side that does nothing this turn is told so, on both pages.
     for (const [i, si, c] of [[0, s0, c0], [1, s1, c1]] as const) {
-      if (si >= 0 || c.kind === "switch") continue;
+      if (si >= 0 || c.kind === "switch" || c.kind === "jiuji") continue;
       const pet = fighterOf(d, i).pet;
       const name = pet.nick || nameOf(t, pet.race);
       const out_ = pet.skills.every((k) => k.pp <= 0) ? `${name}的技能次数用完了，什么也没有做。` : `${name}什么也没有做。`;
@@ -231,6 +254,9 @@ export function installDuels(world: World, deps: DuelDeps) {
     if (s0 >= 0 && s1 >= 0) {
       const first = e.firstMover(d.canon, s0, s1);
       const second = first === d.canon.mine ? d.canon.wild : d.canon.mine;
+      // The one moving second: does it use a damaging skill (冷月寒霜)? As skillTurn has it.
+      const later = e.skill(second === d.canon.mine ? s0 : s1);
+      second.turn.damaging = later.k !== 2 || !!parseEffects(later.d).dmg;
       acts.push([first, second, first === d.canon.mine ? s0 : s1], [second, first, second === d.canon.mine ? s0 : s1]);
     } else if (s0 >= 0) acts.push([d.canon.mine, d.canon.wild, s0]);
     else if (s1 >= 0) acts.push([d.canon.wild, d.canon.mine, s1]);
@@ -242,7 +268,7 @@ export function installDuels(world: World, deps: DuelDeps) {
     const forced = d.canon.forceOut;
     d.canon.forceOut = undefined;
     if (forced !== undefined && fighterOf(d, forced).pet.hp > 0) {
-      const gone = fighterOf(d, forced).pet;
+      const gone = outOf(d, forced);
       const others = healthy(d.sides[forced], gone);
       if (others.length) {
         const next = others[Math.floor((deps.rng ?? Math.random)() * others.length)];
@@ -250,6 +276,12 @@ export function installDuels(world: World, deps: DuelDeps) {
       }
     }
     if (d.canon.mine.pet.hp > 0 && d.canon.wild.pet.hp > 0) for (const m of e.endOfTurn(d.canon)) both(d, e, out, m);
+    // A 究极 form: the bag's record has its share of the form's 体力; a fallen form is its 亚比 again, fallen.
+    for (const f of [d.canon.mine, d.canon.wild]) {
+      if (!f.form) continue;
+      if (f.pet.hp <= 0) e.unchange(f);
+      else e.syncForm(f);
+    }
     // Who fell, and who has none left.
     const down = [0, 1].filter((i) => fighterOf(d, i).pet.hp <= 0);
     const out0 = down.filter((i) => healthy(d.sides[i]).length === 0);
@@ -396,12 +428,11 @@ export function installDuels(world: World, deps: DuelDeps) {
     if (name === "1404") return giveUp(d, i);
     if (name === "1402") return me([["2412", { reqSId: 0, itemId: Number(ctx.params.itemId), res: -1, refused: true, desc: "对战中不能使用道具。", pmmList: viewsFor(d, i, e) }]]);
     if (name === "1405") return me([["2415", { reqId: s.id, tarSId: 1, itemId: Number(ctx.params.itemId), pmId: 0, lv: 0, lc: 0, refused: true, desc: "不能捕捉别人的亚比！" }]]);
-    if (name === "1407") return me([["2417", { reqSId: 0, res: 0, refused: true, desc: "对战中不能究极进化。", pmmList: viewsFor(d, i, e) }]]);
     if (name === "1403") {
       const pid = Number(ctx.params.pmId);
       const next = s.pets.find((p) => p.id === pid);
       const mustOther = d.sides[1 - i].must;
-      if (!next || next.hp <= 0 || next === fighterOf(d, i).pet || s.choice || (mustOther && !s.must)) {
+      if (!next || next.hp <= 0 || next === outOf(d, i) || s.choice || (mustOther && !s.must)) {
         return me([["2413", { playerInfo: viewsFor(d, i, e)[0], extInfo: { desc: "这只亚比现在不能出战。", res: -1, refused: true } }]]);
       }
       // 束缚 or 无法替换亚比 (a skill of the other player's 亚比) keeps the 亚比 in, unless it fell.
@@ -410,6 +441,15 @@ export function installDuels(world: World, deps: DuelDeps) {
         return me([["2413", { playerInfo: viewsFor(d, i, e)[0], extInfo: { desc: `${cur.pet.nick || nameOf(t, cur.pet.race)}无法替换！`, res: -1, refused: true } }]]);
       }
       s.choice = { kind: "switch", pid };
+    } else if (name === "1407") {
+      if (s.must) return me([["2422", { slotId: 0, desc: "请选择下一只出战的亚比。", pmmList: viewsFor(d, i, e) }]]);
+      if (s.choice || d.sides[1 - i].must) return;
+      const f = fighterOf(d, i);
+      if (!e.canChange(d.canon, f)) {
+        const why = !e.jiujiOf(f) ? "这只亚比不能究极进化。" : f.form ? "已经是究极形态了！" : "现在还不能究极进化。";
+        return me([["2417", { reqSId: 0, res: 0, refused: true, desc: why, pmmList: viewsFor(d, i, e) }]]);
+      }
+      s.choice = { kind: "jiuji" };
     } else if (name === "1401" || name === "1406") {
       if (s.must) return me([["2422", { slotId: 0, desc: "请选择下一只出战的亚比。", pmmList: viewsFor(d, i, e) }]]);
       if (s.choice || d.sides[1 - i].must) return;

@@ -10,6 +10,7 @@ package mmo.pet.petpackage
    import flash.text.TextField;
    import flash.text.TextFieldAutoSize;
    import flash.text.TextFormat;
+   import mmo.common.dialog.NewDialog;
    import mmo.common.utils.tips.TipsManager;
    import mmo.common.viewloader.ViewLoader;
    import mmo.framework.comm.SocketClient;
@@ -22,9 +23,7 @@ package mmo.pet.petpackage
    import mmo.interfaces.pet.data.PetBriefInfo;
    import mmo.interfaces.pet.data.PetClothesMap;
    import mmo.interfaces.pet.data.PetDressInfosMap;
-   import mmo.loader.layer.LayerManager;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REVIVAL 亚比装扮 (the bag's 装扮 tab; the 2011 dressing panel, pet/petdress's
@@ -181,7 +180,7 @@ package mmo.pet.petpackage
          draw();
          if (int(r.res) != 1)
          {
-            if (r.msg) RNotice.show(LayerManager.getBaseTop(), String(r.msg));
+            if (r.msg) NewDialog.showFailMessage(String(r.msg));
             return;
          }
          SocketClient.instance.sendXtMessage("MaterialExtension", "61_5", {});

@@ -13,6 +13,9 @@ package mmo.pet.petpackage
    import flash.text.TextFieldAutoSize;
    import flash.text.TextFormat;
    import flash.utils.getDefinitionByName;
+   import mmo.common.ModalDialog;
+   import mmo.common.ModalDialogEvent;
+   import mmo.common.dialog.NewDialog;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.common.utils.tips.TipsManager;
    import mmo.framework.comm.PetClient;
@@ -34,7 +37,6 @@ package mmo.pet.petpackage
    import mmo.revival.RDef;
    import mmo.revival.RLog;
    import mmo.revival.RPetIcon;
-   import mmo.revival.RNotice;
    import mmo.revival.RUI;
 
    /**
@@ -445,14 +447,19 @@ package mmo.pet.petpackage
          selected = 0;
       }
 
-      /** 放回仓库: PetClient.sendPmToFromStorage (1224 {id, loc 1} -> 2224 {result}); the last 亚比 stays. */
+      /**
+       * 放回仓库: PetClient.sendPmToFromStorage (1224 {id, loc 1} -> 2224 {result}); the last 亚比 stays.
+       * Its words are the game's: the later bag's SetPetBackStoreHelper ("星际探险是很危险的，背包里还是
+       * 留一只亚比更安全哦！") and the 亚比仓库's question (its ButtonsClickHandler: "你是否要将X放回…"), in
+       * the 2013 dialogs (NewDialog); done, the bag shows it gone, as there.
+       */
       private function backToWarehouse():void
       {
          var p:PetBriefInfo = pets[selected] as PetBriefInfo;
          if (p == null) return;
          if (pets.length <= 1)
          {
-            RNotice.show(LayerManager.getBaseTop(), "背包里至少要留一只亚比哦！");
+            NewDialog.showFailMessage("星际探险是很危险的，背包里还是留一只亚比更安全哦！");
             return;
          }
          var who:String = p.nickname || p.name;
@@ -460,15 +467,21 @@ package mmo.pet.petpackage
          {
             SocketClient.instance.removeEventListener("2224", done);
             var r:int = int(e.params.result);
-            if (r == -3) RNotice.show(LayerManager.getBaseTop(), "背包里至少要留一只亚比哦！");
-            if (r == -4 && e.params.msg) RNotice.show(LayerManager.getBaseTop(), String(e.params.msg));
+            if (r == -3) NewDialog.showFailMessage("星际探险是很危险的，背包里还是留一只亚比更安全哦！");
+            if (r == -4 && e.params.msg) NewDialog.showFailMessage(String(e.params.msg));
             if (r != 1) return;
-            RNotice.show(LayerManager.getBaseTop(), who + "放回亚比仓库了。");
             selected = 0;
             PetClient.instance.viewAllPM();
          };
-         SocketClient.instance.addEventListener("2224", done);
-         PetClient.instance.sendPmToFromStorage(p.id, 1);
+         NewDialog.getCofirmDialog("你是否要将" + who + "放回到亚比仓库?", function(d:ModalDialog):void
+         {
+            d.addEventListener(ModalDialogEvent.OK, function(ev:ModalDialogEvent):void
+            {
+               SocketClient.instance.addEventListener("2224", done);
+               PetClient.instance.sendPmToFromStorage(p.id, 1);
+            });
+            d.show();
+         }, null, NewDialog.getSucceedIcon());
       }
 
       /** mcFollow: through pet/petfollow (PetClient2 54_8 to follow, 54_9 back into the bag). */
@@ -514,11 +527,34 @@ package mmo.pet.petpackage
          if (f) f.filters = on ? [new GlowFilter(0xFFCC00, 1, 8, 8, 3)] : [];
       }
 
+      /**
+       * 恢复: every 亚比 of the bag back to full 体力 and PP, its words in the game's own dialog
+       * (NewDialog, as the 2013 modules have them: 单属性竞技场's ArenaHandler, "你的亚比已经充满活力了，
+       * 不需要治疗！" and "…已经充满活力！"; the later PetFunctionShortcut's "你的亚比背包里没有亚比哦！").
+       */
       private function healAll():void
       {
-         if (data) data.recureAllPet(function():void
+         if (data == null) return;
+         var list:Array = pets;
+         if (list.length == 0)
          {
-            RNotice.show(LayerManager.getBaseTop(), "你的亚比都恢复健康了！");
+            NewDialog.showMessage("你的亚比背包里没有亚比哦！");
+            return;
+         }
+         var full:Boolean = true;
+         for each (var p:PetBriefInfo in list)
+         {
+            if (p.curHp < p.maxHp) full = false;
+            for each (var sk:SkillInfo in p.skills || []) if (sk.canUseTimes < sk.maxUseTimes) full = false;
+         }
+         if (full)
+         {
+            NewDialog.showSucceedMessage("你的亚比已经充满活力了，不需要治疗！");
+            return;
+         }
+         data.recureAllPet(function(... ok):void
+         {
+            NewDialog.showSucceedMessage("你宠物背包里的亚比已经充满活力！");
             refresh();
          });
       }

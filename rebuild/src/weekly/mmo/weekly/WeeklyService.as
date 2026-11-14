@@ -1,5 +1,6 @@
 package mmo.weekly
 {
+   import mmo.common.dialog.NewDialog;
    import flash.events.EventDispatcher;
    import mmo.config.ConfigReader;
    import mmo.interfaces.IService;
@@ -9,7 +10,6 @@ package mmo.weekly
    import mmo.interfaces.task.ITaskService;
    import mmo.interfaces.weekly.IWeeklyService;
    import mmo.loader.layer.LayerManager;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT baseservice/weekly (ServiceConfig "WeeklyService"): the 奥拉周刊.
@@ -51,7 +51,7 @@ package mmo.weekly
          for each (var i:int in WeeklyIssues.ISSUES) if (i <= n || n == 0) have = Math.max(have, i);
          if (have == 0)
          {
-            RNotice.show(LayerManager.getBaseTop(), "奥拉周刊没有保存下来。");
+            NewDialog.showFailMessage("奥拉周刊没有保存下来。");
             return;
          }
          var no:String = "weekly" + have;
@@ -60,7 +60,7 @@ package mmo.weekly
             if (pageNum < 0) svc.showCatalog(no);
             else svc.showCatalogAt(no, pageNum);
             if (have != n && n > 0)
-               RNotice.show(LayerManager.getBaseTop(), "第" + n + "期奥拉周刊没有保存下来，这是第" + have + "期留下的几页。", 4);
+               NewDialog.showFailMessage("第" + n + "期奥拉周刊没有保存下来，这是第" + have + "期留下的几页。");
          });
       }
    }

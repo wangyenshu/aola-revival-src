@@ -278,7 +278,7 @@ The 2013 server's rules are lost. The main reconstructions:
   对方每次受到X伤害则… is an `ontick` effect on the foe while it has X, acting
   each time X hurts it; 冰冻, which does no damage in the 2013 rules, acts at
   each round's end (reconstructed). 提升自己…或削弱对方… lands by its chance and
-  is then one or the other, half and half. 588 of the 3,117 later skills keep
+  is then one or the other, half and half. 484 of the 3,117 later skills keep
   words with no rule (重生 …), which do nothing. A status in a condition's head (若对方已冰冻,
   当对方烧伤时) is not read as one given. A 先发 skill's changes under 若本回合(未)受到攻击
   (神圣考验) are kept for the round's end (`atEnd`, the fighter's `endStages`), when it is known
@@ -295,7 +295,20 @@ The 2013 server's rules are lost. The main reconstructions:
   field instead of its chance (`sureInField`, the chance outside it: `noField`); 使用后N回合末均有
   一定概率回复X点体力值 (古阳之力) is a heal at those rounds' ends (30%); BOSS绝杀 (龙态炎王 …,
   BOSS专有技能，100%秒杀对方全体，无视任何无效效果…) fells the other and the rest of its side at
-  once, past 无敌, immunities, 护盾, 闪避 and 伤害抗性. X越高，Y越高 (雷之终曲: 自己攻击等级越高，
+  once, past 无敌, immunities, 护盾, 闪避 and 伤害抗性. Later blows by other things than the
+  formula: a fixed number from a skill that does not attack (天神涤尘, 龙云: 若未击杀对方则对方回复 at the
+  round's end), the user's own 体力 (舍身诀), the other's 不良状态 (炎烬归一: N each, then cleared;
+  轮回, 龙流破碎: `perFoeStatus` N added for each; 乾坤炮: more drain), the other's 体力 now (惩戒) or
+  level (乾坤武斗击: 1 to 2 times); N%概率忽视对方防御数值M% (`ignoreDefPart`); drains that grow as
+  the user's 体力 falls (究极噬灵击: `drainMax`); a counter by chance (圣念破暗: shield `chance`);
+  `ppregen` (每回合回复全PP N点); 使用后N回合末有M%概率再触发提升效果 (攻守兼备) its raise again by that
+  chance; 抵御对方N次攻击 (气流护甲, 光影神盾) `blockHits`, each stopping a whole attack; 清除对方X状态
+  under 若对方X (死之噩梦) is done at the end of the act, after what the status gave; 将自己的(负面或)异常
+  状态转移给对方 (`passAll`) moves every status (and lowered levels); 提升自己X数值N% is a `statmult`
+  on the values, not the levels. 若对方X则(…)概率翻倍 doubles the skill's chances when it holds
+  (`chanceDoubleIf`, read after the readers that put it on a status or a level themselves); 若先手则伤害
+  提升至2-4倍 is a power between (`multMax`); 目标体力大于N and 体力比例比对方高 are conditions of their
+  own (`foeHpOver`, `hpRatioHigher`); 若后手则逼退对方 (`forceSwitchIf`). X越高，Y越高 (雷之终曲: 自己攻击等级越高，
   成功率越高 — 70 later skills, and the 2013 ones that said so and did nothing) is a `Scale`: what
   it goes by (a 属性等级 15% a level, a value against the other's 1/2–2 times, the 体力 up to twice,
   the uses half more each, the other's 不良状态 half more each; RECONSTRUCTED, the words give no
@@ -393,7 +406,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `shikarsky` | 猎空's 守护者之战 panel (dailyactivity/bosspanel/shikarskybosspanel, August 2013), on its art |
 | `fbservice`, `fbteam`, `fbchoosepanel` | the 四大副本 (later code on the 2013 interfaces) |
 | `spacetime` | 时空隧道 (later code) |
-| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器, the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013) |
+| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013) |
 | `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art |
 | `house`, `housecommon`, `garden`, `zoo` | the 小屋 (with yz/plantdecorator: the trees made furniture), the 家园, the 动物园 |
 | `zoopanels` | the 动物园's 2012 panels on their art (their later code cannot run on the 2013 files): the 动物仓库 (zoo/zoores_1), 动物园信息 (zoo/zoores), an animal's panel (zoo/petbreedingservice), each a module `zoo/revival/*` |
@@ -409,6 +422,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `petitem` | the bag's 道具 page (pet/petitem on its later art), with that art's 我要使用 (QuantitySelectePanel) |
 | `tipsres` | library_res/common_res_tips: the views of every tip (TipsView, TipsViewBig …) on the art of its later copy, whose code called what the 2013 libraries lack |
 | `helloskillicons` | the HELLO menu's skill icons, from the HELLO's own panels of 2012 (`robot/revival/helloskillicons`) |
+| `robotdecorator` | the HELLO at home: one of the home's decorators (robot/robotdecorator, lost; the later copy does the same): in one's own house or garden, a HELLO that does not follow is asked for and put there (`RobotEvent.ADDHOUSEROBOT`, which `robotmanager` answers with a HELLO walking about, whose menu's HELLO跟随 calls it back; `REMOVEHOUSEROBOT` when it follows) |
 | `abyssevil` | 魔龙之战's panel (activity121220/abyssevilmainpanel, 2015) on the 2013 libraries, without the later buff bar |
 
 ### Stand-ins
@@ -575,7 +589,7 @@ the 亚比 becomes its 究极 form (the pet table's PMJiujiData of its line, at 
 form's skills and the row's points added, for its 究极回合数 after the round it changed
 in; then (or when it falls, is switched out, or the battle ends) the record kept has
 the same share of its 体力. Again once a form is over (the later BigSkillMCHandler_ChangeView
-is 究极变身 again when the form ends: no once a battle); not in a 亚比对战. The two 战骑 are
+is 究极变身 again when the form ends: no once a battle); in a 亚比对战 for either player (`duel.ts`: 1407 a choice of the turn, changed before the skills, as against a wild 亚比; 2417 turned round, so the other's screen changes its far 亚比, `changeForm` with the far side's movie<form>_1). The two 战骑 are
 契约 (jiujiType 2): their row has no points and 9999 rounds, and `gen_pmdata.py` adds the
 PMJiujiQiyueData of the same 等级 (`qy`: 回复最大体力值 100%, 伤害抗性 60%, 速度等级 +3, the
 契约技能's name and words); their change is 坐骑召唤 (2417 `qiyue`), the 伤害抗性 is taken off
@@ -624,7 +638,8 @@ names the skill and the skill table's column 19 its kind (强袭, 潜能, 战界
 It is used as a skill of the four (`1401` with its id, the later UseBigSkillHandler's
 SkillType.AOYI_BIG), costs no PP, and once per 亚比 per battle (每场战斗超奥义仅可使用一次);
 every 亚比 of the line has it (the later isGetAoYiSkill came from an activity; RECONSTRUCTED).
-Before its blow the screen plays the later AoYiMovieHelper's movie:
+The 2411 of a 超奥义 says so (`ao`), and before its blow the screen plays, for either side's
+亚比 (the later UseSkill asks AoYiConfig of the 亚比 using it), the later AoYiMovieHelper's movie:
 `pet/aoyitakeeffectmovie/aoyitakeeffectmoviebase` (TakeEffectMovieBase) with
 `aoyitakeeffectmovie<race>` in its `mc`, over the whole screen. Its words are read like any
 skill's, with the later rules they need: 护盾 (`makeShield`: of the most 体力, the damage, the

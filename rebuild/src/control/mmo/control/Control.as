@@ -50,7 +50,6 @@ package mmo.control
    import mmo.interfaces.task.TaskEventDispatcher;
    import mmo.revival.RJson;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT. The "Control" service of ServiceConfig (mmo.control.Control in
@@ -305,7 +304,7 @@ package mmo.control
                ItemsPanel.toggle();
                break;
             default:
-               RNotice.show(LayerManager.getBaseTop(), "这个功能还在修复中哦！");
+               NewDialog.showMessage("这个功能还在修复中哦！");
          }
       }
 
@@ -406,7 +405,7 @@ package mmo.control
                   if (shootWrap == null || mine == null || theirs == null || !shootWrap.hasOwnProperty("toggle"))
                   {
                      shootWrap = null;
-                     RNotice.show(LayerManager.getBaseTop(), "射击还在修复中哦！");
+                     NewDialog.showMessage("射击还在修复中哦！");
                      return;
                   }
                   theirs.alpha = 0;
@@ -441,7 +440,7 @@ package mmo.control
                }
                catch (e:Error) { RLog.error("control " + service, e); }
             }
-            RNotice.show(LayerManager.getBaseTop(), "这个功能还在修复中哦！");
+            NewDialog.showMessage("这个功能还在修复中哦！");
          });
       }
 

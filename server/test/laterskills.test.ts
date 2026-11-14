@@ -408,3 +408,128 @@ test("more later words: 怒火焚夜's own 束缚, 月之暗影 on blows taken, 
   assert.deepEqual(read(tables.pm.skills["17277"].d).statuses.map((x) => x.name), ["混乱", "束缚"]);
   for (const id of ["10357", "19084", "20069", "16388", "17277", "17346", "28013"]) assert.equal(readSkill(tables.pm.skills[id].d).unread, "", id);
 });
+
+test("more hits by chance: 雷劫界离 (15%: 2, 5%: 4), 狂灵 (10%: one more)", () => {
+  assert.deepEqual(read(tables.pm.skills["13297"].d).extraHits, [{ chance: 15, n: 2 }, { chance: 5, n: 4 }]);
+  assert.deepEqual(read(tables.pm.skills["34006"].d).extraHits, [{ chance: 10, n: 2 }]);
+});
+
+test("fixed blows, part of the defence, 体力 costs, drains by the 体力 left, random levels each round", () => {
+  // 天神涤尘 (no attack): 200 off, fixed; 龙云: 400, then 600 back at the round's end if it stands.
+  assert.deepEqual(read(tables.pm.skills["21071"].d).dmg, { kind: "flat", n: 200 });
+  const cloud = read(tables.pm.skills["32014"].d);
+  assert.deepEqual([cloud.dmg, cloud.healFoeEnd], [{ kind: "flat", n: 400 }, 600]);
+  assert.deepEqual(read(tables.pm.skills["22038"].d).ignoreDefPart, { chance: 25, f: 0.3 });
+  assert.deepEqual(read(tables.pm.skills["23044"].d).selfCost, { f: 0.25, current: true });
+  assert.deepEqual(read(tables.pm.skills["28004"].d).fixedRange, [50, 150]);
+  assert.deepEqual(read(tables.pm.skills["27058"].d).powerIf, [{ cond: { foeStatus: "烧伤" }, add: 80, addMax: 100 }]);
+  assert.deepEqual(read(tables.pm.skills["11339"].d).timed, [{ who: "self", kind: "screen", turns: 4, phys: 0.7, spec: 0.7 }]);
+  assert.deepEqual(read(tables.pm.skills["26009"].d).timed[0].pick, 1);
+  const drink = read(tables.pm.skills["21037"].d);
+  assert.deepEqual([drink.healFlat, drink.ppSelf], [80, 2]);
+  // 究极噬灵击: 30% of the blow back at full 体力, up to 80% at none (half: 55%, a tenth: 75%).
+  const full = fight("究极噬灵击");
+  const low = fight("究极噬灵击");
+  for (const f of [full, low]) f.b.mine.pet.hp = Math.floor(f.b.mine.stats[0] / (f === low ? 10 : 2));
+  const healed = (f: ReturnType<typeof fight>) => {
+    const before = f.b.mine.pet.hp, foe = f.b.wild.pet.hp;
+    f.e.act(f.b, f.b.mine, f.b.wild, skillNamed("究极噬灵击"));
+    return (f.b.mine.pet.hp - before) / Math.max(1, foe - f.b.wild.pet.hp);
+  };
+  const a = healed(full), z = healed(low);
+  assert.ok(Math.abs(a - 0.55) < 0.04, `55% at half: ${a}`);
+  assert.ok(Math.abs(z - 0.75) < 0.04, `75% at a tenth: ${z}`);
+});
+
+test("more later words: raises again by chance, a counter by chance, steals, PP each round, blows by statuses and HP", () => {
+  // 攻守兼备: its raise again at the end of 2 rounds, 30% each; 噬空之灵: 20% more 速度 each round.
+  assert.deepEqual(read(tables.pm.skills["2356"].d).timed, [{ who: "self", kind: "stagesEachTurn", turns: 2, chance: 30, stats: ["atk", "def", "sdef"], delta: 1 }]);
+  assert.ok(read(tables.pm.skills["19130"].d).timed.some((x) => x.chance === 20 && x.stats?.join() === "spd"));
+  assert.deepEqual(read(tables.pm.skills["2359"].d).timed[0].pick, 3, "八门遁甲: 3 of all on each attack");
+  assert.deepEqual(read(tables.pm.skills["21057"].d).shield, { take: 0.7, reflect: 0.3, chance: 70 });
+  assert.deepEqual(read(tables.pm.skills["17297"].d).ignoreDefPart, { chance: 50, f: 0.6 });
+  assert.deepEqual(read(tables.pm.skills["14371"].d).stealStages, { stats: ["spd", "acc"], delta: 1 });
+  assert.deepEqual(read(tables.pm.skills["20074"].d).perFoeStatus, { fixed: 120 });
+  assert.deepEqual(read(tables.pm.skills["12296"].d).perFoeStatus, { drain: 0.2 });
+  assert.deepEqual(read(tables.pm.skills["10371"].d).dmg, { kind: "perBad", n: 350 });
+  assert.deepEqual(read(tables.pm.skills["9318"].d).timed.find((x) => x.kind === "ppregen"), { who: "self", kind: "ppregen", turns: 4, n: 2 });
+  assert.deepEqual(read(tables.pm.skills["23057"].d).timed, [{ who: "self", kind: "guard", turns: 2 }], "不被削弱1-2回合: 2");
+  assert.deepEqual(read(tables.pm.skills["23056"].d).powerIf, [{ cond: { selfHpAbove: 0.5 }, mult: 2 }]);
+  assert.deepEqual(read(tables.pm.skills["16382"].d).powerIf, [{ cond: { selfHpBelow: 0.3 }, mult: 2 }]);
+  assert.deepEqual(readSkill(tables.pm.skills["8304"].d).fx.restoreOwn, { chance: 100, cond: { first: true } });
+  // 龙流破碎: 120 more for each 不良状态 of the other (as fixed damage, through the same factors).
+  const dealt = (n: number) => {
+    const f = fight("龙流破碎", () => 0.99);
+    if (n > 0) f.b.wild.status = "烧伤";
+    if (n > 1) f.b.wild.confuse = 2;
+    const before = f.b.wild.pet.hp;
+    f.e.act(f.b, f.b.mine, f.b.wild, skillNamed("龙流破碎"));
+    return before - f.b.wild.pet.hp;
+  };
+  const [d0, d1, d2] = [dealt(0), dealt(1), dealt(2)];
+  assert.ok(d0 < d1 && d1 < d2, `${d0} ${d1} ${d2}`);
+  // 千里单骑: a PP back to every skill each round.
+  const ride = fight("千里单骑");
+  ride.e.act(ride.b, ride.b.mine, ride.b.wild, skillNamed("千里单骑"));
+  const pp = ride.b.mine.pet.skills[0].pp;
+  ride.e.endOfTurn(ride.b);
+  assert.equal(ride.b.mine.pet.skills[0].pp, pp + 1);
+});
+
+test("more later words: raises at random among some, values, statuses passed or cleared, attacks stopped", () => {
+  assert.deepEqual(read(tables.pm.skills["10311"].d).stages[1].pick, [2, 2], "愿望烛光: 攻击 and 2 more");
+  assert.deepEqual(read(tables.pm.skills["21039"].d).stages, [{ self: true, stats: ["atk", "acc", "crit", "spd"], delta: 1, chance: 100, pick: [2, 2] }]);
+  assert.deepEqual(read(tables.pm.skills["23024"].d).timed[0], { who: "self", kind: "stagesEachTurn", turns: 2, chance: 100, stats: ["spd", "acc", "eva"], pick: 2, delta: 1 });
+  assert.deepEqual(read(tables.pm.skills["23010"].d).timed, [{ who: "self", kind: "statmult", turns: 3, stats: ["def", "sdef"], mult: 1.4 }]);
+  assert.deepEqual(read(tables.pm.skills["10327"].d).stealStages, { stats: ["def", "sdef"], delta: 1, cond: { foeStatus: "烧伤" } });
+  assert.deepEqual(read(tables.pm.skills["19089"].d).stealStages, { stats: ["def", "sdef"], delta: 1, chance: 5 });
+  assert.deepEqual(read(tables.pm.skills["13302"].d).extraMaxFrac, { f: 0.5, cond: { foeStatus: "烧伤" } });
+  assert.deepEqual(read(tables.pm.skills["14362"].d).ppRange, { a: 1, b: 3, chance: 100, healPer: 100 });
+  assert.deepEqual(read(tables.pm.skills["10284"].d).hitsIf, { cond: { foeStatus: "烧伤" }, range: [8, 18] });
+  assert.deepEqual(read(tables.pm.skills["19105"].d).passAll, { chance: 50, downs: true });
+  assert.deepEqual(read(tables.pm.skills["8279"].d).passDownsChance, 25);
+  assert.deepEqual(read(tables.pm.skills["21049"].d).timed, [{ who: "self", kind: "sure", turns: 3 }, { who: "self", kind: "drain", turns: 3, f: 0.5 }]);
+  // 死之噩梦: the 束缚 cleared after its levels came down.
+  const dream = fight("死之噩梦");
+  dream.b.wild.bind = 3;
+  dream.e.act(dream.b, dream.b.mine, dream.b.wild, skillNamed("死之噩梦"));
+  assert.deepEqual([dream.b.wild.bind, dream.b.wild.stages.sdef, dream.b.wild.stages.spd], [0, -2, -2]);
+  // 气流护甲: two attacks stopped, then the third lands.
+  const armour = fight("气流护甲");
+  armour.e.act(armour.b, armour.b.mine, armour.b.wild, skillNamed("气流护甲"));
+  const hp = armour.b.mine.pet.hp;
+  for (let i = 0; i < 2; i++) armour.e.act(armour.b, armour.b.wild, armour.b.mine, 1016);
+  assert.equal(armour.b.mine.pet.hp, hp, "two stopped");
+  armour.e.act(armour.b, armour.b.wild, armour.b.mine, 1016);
+  assert.ok(armour.b.mine.pet.hp < hp, "the third hurts");
+});
+
+test("more later words: chances doubled, power 2-4 times first, conditions on 体力, levels doubled, a force-out second", () => {
+  assert.deepEqual(read(tables.pm.skills["22040"].d).chanceDoubleIf, { foeStatus: "冰冻" });
+  assert.deepEqual(read(tables.pm.skills["10335"].d).statuses, [{ name: "烧伤", chance: 30, doubleIf: { foeStatus: "束缚" } }]);
+  assert.deepEqual(read(tables.pm.skills["23086"].d).powerIf, [{ cond: { first: true }, mult: 2, multMax: 4 }]);
+  assert.deepEqual(read(tables.pm.skills["33003"].d).powerIf, [{ cond: { foeHpOver: 800 }, add: 600 }]);
+  const jade = read(tables.pm.skills["21108"].d);
+  assert.deepEqual([jade.drain, jade.powerIf], [0.4, [{ cond: { hpRatioHigher: true }, mult: 1.5 }]]);
+  assert.deepEqual(read(tables.pm.skills["19205"].d).stages.find((x) => x.self), { self: true, stats: ["eva"], delta: 2, chance: 100, cond: { first: true } });
+  assert.deepEqual([read(tables.pm.skills["21050"].d).doubleOwnUps, read(tables.pm.skills["21050"].d).doubleFoeDowns], [20, 20]);
+  assert.deepEqual(read(tables.pm.skills["8307"].d).forceSwitchIf, { second: true });
+  assert.deepEqual(read(tables.pm.skills["24004"].d).invertChance, 5);
+  assert.deepEqual(read(tables.pm.skills["9317"].d).ppFoe, { n: "all", chance: 100, cond: { foeStatus: "烧伤" } });
+  assert.deepEqual(read(tables.pm.skills["20127"].d).stages, [{ self: true, stats: ["satk"], delta: 1, chance: 100, deltaMax: 2 }]);
+  assert.deepEqual(read(tables.pm.skills["23084"].d).stealStages, { stats: ["acc", "eva"], delta: 1, deltaMax: 2 });
+  // 神锋裂刃 on a burned 亚比: its 30% to leave out half the defence becomes 60% (a roll of 45 lands).
+  const blade = (burned: boolean) => {
+    const f = fight("神锋裂刃", () => 0.45);
+    if (burned) f.b.wild.status = "烧伤";
+    const before = f.b.wild.pet.hp;
+    f.e.act(f.b, f.b.mine, f.b.wild, skillNamed("神锋裂刃"));
+    return before - f.b.wild.pet.hp;
+  };
+  assert.ok(blade(true) > blade(false));
+  // 龙威燕颔: the user's raised levels doubled.
+  const dragon = fight("龙威燕颔");
+  dragon.b.mine.stages.atk = 2;
+  dragon.e.act(dragon.b, dragon.b.mine, dragon.b.wild, skillNamed("龙威燕颔"));
+  assert.equal(dragon.b.mine.stages.atk, 4);
+});

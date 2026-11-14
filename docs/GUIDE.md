@@ -87,7 +87,7 @@ either:
 | 好友, 组队, 战队 | 好友 and 组队 in 联机模式 (docs/MULTIPLAYER.md); 战队 is not available. |
 | 亚比 | The 亚比 bag: details, 恢复 (heal), 更换技能, 坐骑, 跟随, and 放回仓库 (the box button): the 亚比 chosen goes into the 亚比仓库. The last 亚比 of the bag stays. Its tabs: 信息, 道具, 装扮 (亚比装扮: the pieces you have, in squares as on 道具; click one to put it on the 亚比 chosen, or to take it off when it shows 穿着; what it wears shows on it when it follows you) and 战术卡. |
 | 物品 | Everything collected: 道具, 亚比蛋, 种植, 射击卡. |
-| 回家 | Your 家园 (garden); 我的家 there leads into the 小屋. In the 家园: the 亚比仓库, the 经验分配器 (below), 我的荣誉 (your 徽章), the bar's 勋章, the 植树盆 (choose one of your 树苗, bought in the 种植园's 树苗售卖), the 留言板, 健身房 (亚比训练) and 最近访问; the strip at the bottom shows your 徽章分数, 人气 and friends, and a card for you and each friend: click one to go to that 家园. |
+| 回家 | Your 家园 (garden); 我的家 there leads into the 小屋. A HELLO sent home (HELLO回家 in its menu) waits there: click it and choose HELLO跟随 to have it follow you again. In the 家园: the 亚比仓库, the 经验分配器 (below), 我的荣誉 (your 徽章), the bar's 勋章, the 植树盆 (choose one of your 树苗, bought in the 种植园's 树苗售卖), the 留言板, 健身房 (亚比训练) and 最近访问; the strip at the bottom shows your 徽章分数, 人气 and friends, and a card for you and each friend: click one to go to that 家园. |
 | 商城 (cart) | The 收费 catalogs (服装, 道具, 家具, 亚比蛋), bought with 星币. |
 | ♪ | Music on or off. |
 | 任务 (top right) | The task panel. |
@@ -130,8 +130,8 @@ animations and walking figures. Numbers the tables never used (116, 117, 330 …
 walking figures, or their large picture where the game gave them none), evolve and learn skills as the others do.
 The 属性 of 2014 (王, and the 超系: 超数码, 超木, 超水 …) show their own icons.
 Their skills do what the battle engine reads in their words. Of the skills of
-the 亚比 up to 2395, 2,529 of 3,117 are read to the last word (all those of the 亚比 up to 1651,
-and every 超奥义); in the other 588 a part the engine has no rule for (重生, 君芒圣域's
+the 亚比 up to 2395, 2,633 of 3,117 are read to the last word (all those of the 亚比 up to 1651,
+and every 超奥义); in the other 484 a part the engine has no rule for (重生, 君芒圣域's
 growing chance …) does nothing. The big skills that fill the screen (刷屏: 神照修罗王's
 修罗战神诀, 暗煞魔龙王's 魔·碎神, 噬月武神's 月影无踪 … 135 of them) play over the whole
 battle screen, as they were drawn to.

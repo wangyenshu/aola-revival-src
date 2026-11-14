@@ -1,5 +1,6 @@
 package mmo.revival
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
@@ -75,7 +76,7 @@ package mmo.revival
          // Without a class name: a missing one would leave the 2013 ResScheduler's loader taken.
          else ResScheduler.getResource(ART, function(d:* = null):void { open(); }, "", function(e:* = null):void
          {
-            RNotice.show(LayerManager.getBaseTop(), "经验分配器打不开了。");
+            NewDialog.showFailMessage("经验分配器打不开了。");
          });
       }
 
@@ -83,7 +84,7 @@ package mmo.revival
       {
          if (!ApplicationDomain.currentDomain.hasDefinition(ART_CLASS))
          {
-            RNotice.show(LayerManager.getBaseTop(), "经验分配器打不开了。");
+            NewDialog.showFailMessage("经验分配器打不开了。");
             return;
          }
          if (current != null) current.close();
@@ -100,7 +101,7 @@ package mmo.revival
             if (parent == null) return;
             if (mc == null)
             {
-               RNotice.show(LayerManager.getBaseTop(), "经验分配器打不开了。");
+               NewDialog.showFailMessage("经验分配器打不开了。");
                return;
             }
             done(mc);
@@ -381,7 +382,7 @@ package mmo.revival
             : detail != null && int(detail.lv) >= 100 ? (p.nickname || p.name) + "已经满级了。" : null;
          if (no != null)
          {
-            RNotice.show(this, no);
+            NewDialog.showMessage(no);
             return;
          }
          frame(95, "nameText", function(mc:MovieClip):void { confirm(mc, p, n); });
@@ -456,7 +457,7 @@ package mmo.revival
          var who:String = p ? (p.nickname || p.name) : "亚比";
          if (r != 1)
          {
-            RNotice.show(this, r == -2 ? "HELLO 没有那么多经验。" : "背包里没有这只亚比。");
+            NewDialog.showFailMessage(r == -2 ? "HELLO 没有那么多经验。" : "背包里没有这只亚比。");
             showInfo();
             return;
          }
@@ -465,7 +466,7 @@ package mmo.revival
          if (ups.length > 0) levelUp(p, int(e.params.e));
          else
          {
-            RNotice.show(this, who + "获得了" + int(e.params.e) + "点经验！");
+            NewDialog.showSucceedMessage(who + "获得了" + int(e.params.e) + "点经验！");
             tellLearnt();
          }
          // The bag's list comes again (viewAllPM); its pictures and the 亚比's page after it.
@@ -478,7 +479,7 @@ package mmo.revival
       {
          var p:PetBriefInfo = pets[chosen] as PetBriefInfo;
          var names:Array = learnt.filter(function(s:String, i:int, a:Array):Boolean { return s != ""; });
-         if (names.length > 0) RNotice.show(this, (p ? (p.nickname || p.name) : "亚比") + "学会了新技能：" + names.join("、") + "！");
+         if (names.length > 0) NewDialog.showSucceedMessage((p ? (p.nickname || p.name) : "亚比") + "学会了新技能：" + names.join("、") + "！");
          learnt = [];
       }
 

@@ -117,8 +117,17 @@ build pet mmo/pet/petdictionarydata/DocPetDict.as petdict.swf "pet/petdictionary
 unset GEN
 # The notice strip: an empty Sprite (later homes hide and show it as a DisplayObject).
 build notifyview mmo/notifyview/DocNotifyView.as notifyview.swf "baseservice/notifyview.swf%3F130124"
-# The 兜兜回收器 of 道具店, 服装店, 家具店: rebuilt buyback/stuffbuyback (service StuffBuyBack).
-build buyback mmo/buyback/stuff/DocStuffBuyBack.as stuffbuyback.swf "buyback/stuffbuyback.swf%3F1210"
+# The 兜兜回收器 of 道具店, 服装店, 家具店, 种植园: the LATER buyback/stuffbuyback (2021, its panel
+# the 2010 one) on the 2013 libraries, on its own art (its 特性 tab taken off).
+build buyback mmo/buyback/stuff/DocStuffBuyBack.as stuffbuyback-code.swf ""
+BB=mmo.buyback.stuff
+python3 "$TOOLS/swf_transplant.py" --art "$(art buyback/stuffbuyback.swf)" --code "$OUT/stuffbuyback-code.swf" --drop-art-abc --only-binds \
+  --bind 0=$BB.DocStuffBuyBack --bind 135=$BB.StuffBuyBackPanel --bind 134=$BB.SelectItemView --bind 78=$BB.ItemView \
+  --bind 92=$BB.pagemanager.PageManager --bind 74=$BB.tabbar.TabBar --bind 73=$BB.tabbar.Stuff --bind 67=$BB.tabbar.Clothes \
+  --bind 61=$BB.tabbar.Furniture --bind 40=$BB.dropdownlist.BackGround --bind 38=$BB.dropdownlist.DropDownListUI \
+  --bind 35=$BB.dropdownlist.item.SpeciesItemUI --bind 30=$BB.dropdownlist.item.DropDownListSplitItem \
+  --note "LATER buyback/stuffbuyback (2021) on the 2013 libraries (aola-revival): its 特性 tab taken off" \
+  --out "$W/buyback/stuffbuyback.swf%3F1210"
 # The 守护者 (the areas' bosses of BossTimeHelper): rebuilt dailyactivity/dailyactivityservice.
 build dailyactivity mmo/dailyactivity/DocDailyActivity.as dailyactivity.swf "dailyactivity/dailyactivityservice.swf%3F130117"
 # 猎空's panel (守护者之战 猎空, August 2013): its decompiled code on the 2013 libraries, on its art.
@@ -255,6 +264,8 @@ python3 "$TOOLS/swf_transplant.py" --art "$(ls "$OUT"/attrlevel/DefineSprite_283
 # The HELLO in scenes: rebuilt init/robotmanager (its menu, the wheel of December 2012, drawn,
 # with the skills' icons of 2012 from robot/revival/helloskillicons: HelloWheel).
 build robotmanager mmo/robot/robotmanager/DocClass.as robotmanager.swf "init/robotmanager.swf%3F130103"
+# The HELLO at home (robot/robotdecorator: one of the home's decorators, its HELLO when it does not follow).
+build robotdecorator mmo/robot/DocRobotDecorator.as robotdecorator.swf "robot/robotdecorator.swf%3F1210"
 # The HELLO's own panels: rebuilt robot/robotmes (基本资料) and robot/robotitem (HELLO物品)
 # on the art of their copies of 2015 and 2016.
 mkdir -p "$W/robot"

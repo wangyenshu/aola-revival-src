@@ -1,5 +1,6 @@
 package mmo.house.b000247
 {
+   import mmo.common.dialog.NewDialog;
    import flash.display.Bitmap;
    import flash.display.BitmapData;
    import flash.display.DisplayObject;
@@ -23,7 +24,6 @@ package mmo.house.b000247
    import mmo.loader.layer.LayerManager;
    import mmo.revival.RAvatar;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT: the 家园's bar, the strip under the garden of the January 2012 tutorial picture
@@ -337,7 +337,7 @@ package mmo.house.b000247
          s.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
          {
             e.stopPropagation();
-            if (un == owner()) RNotice.show(LayerManager.getBaseTop(), "这里就是" + (un == SocketClient.instance.myUserName ? "你" : un) + "的家园哦！");
+            if (un == owner()) NewDialog.showMessage("这里就是" + (un == SocketClient.instance.myUserName ? "你" : un) + "的家园哦！");
             else visit(un);
          });
          return s;

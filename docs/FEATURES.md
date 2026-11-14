@@ -900,10 +900,12 @@ run pays 晶豆, as its end panel says.
   辉月战骑) are 契约 亚比: 坐骑召唤 (the button's own frame) brings their mount for the whole
   battle, with all their 体力 back, 60% 伤害抗性 and 速度 +3, and their 契约技能 (满月血脉,
   新月血脉: the mount's 350 after each attack, …) shown on the button, after the later 契约
-  movie.
+  movie. In a 亚比对战 either player can change; the other sees the change at his far 亚比 (the
+  far side's own cut-in, movie<form>_1).
 - 超奥义: the 63 亚比 to 2395 with one (most of them 超系) have the 超奥义 button above the
   skills (its tip: name, kind, 威力, used or not, what it does), a fifth skill used once a
-  battle, after its own movie over the screen (pet/aoyitakeeffectmovie). All 59 of them work in
+  battle, after its own movie over the screen (pet/aoyitakeeffectmovie; for either side's 亚比,
+  in a 亚比对战 too). All 59 of them work in
   battle, the later mechanics they name included (states such as 风暴 and 狂战, the marks the
   亚比's other skills give, 诅咒, 元素, 电能 …); a 战界奥义 changes the battle background
   while its 亚比 is out (23 backgrounds of the later game).
@@ -922,7 +924,7 @@ run pays 晶豆, as its end panel says.
   for some rounds, each round's stage changes, heals and statuses, the next turn's sure hit
   and drain, 对方每次受到X伤害则… (each time a status hurts the foe), 提升自己…或削弱对方…,
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
-  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,529 of the 3,117
+  skills set off by name, states, 诅咒, points of values (提升全数值N点); 2,633 of the 3,117
   skills of the 亚比 to 2395 are read to the last word, every 超奥义 among them. A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.
@@ -954,7 +956,13 @@ run pays 晶豆, as its end panel says.
   仓库 and one of four lessons, 一天 to 七天; the HELLO's 亚比训练), 设为精英 /
   取消精英, 放入背包 (with six in the bag, 亚比替换: one of the bag chosen goes to the 仓库 in
   its place), 放生 (kept seven days in the 放生仓库, RECONSTRUCTED), and its
-  昵称 (the pen by its name). The bag's box button puts a 亚比 back (放回仓库).
+  昵称 (the pen by its name). The bag's box button puts a 亚比 back (放回仓库). Their questions
+  and words are the game's own dialog window (the 2013 NewDialog, with the 亚比仓库's words:
+  "你是否要将X放回到亚比背包?", "X已放入背包", "星际探险是很危险的，背包里还是留一只亚比更安全哦！"),
+  and so are the bag's 恢复 ("你的亚比已经充满活力了，不需要治疗！"), and the words of the 经验分配器, the
+  家园's 植树盆 and 健身房, the 动物园, 欢乐岛's hot spring, 骑乘 and the places not yet back.
+- The HELLO sent home (HELLO回家) stays at home: in your 家园 and 小屋 it walks about, and
+  clicking it opens its menu, whose HELLO跟随 calls it back to follow you.
 - Following: the 亚比 walks behind its owner (as its walking figure, or its
   picture where none exists).
 - Riding (坐骑): one of the 34 亚比 of the 2013 ride list, or of the 9 the later client
@@ -1017,7 +1025,9 @@ run pays 晶豆, as its end panel says.
 - The 收费亚比蛋商品册 (its January 2013 first page is lost): one page with
   every 2013 亚比蛋 that has a price, six at a time over 13 pages of its own,
   on the art of its 2016 copy.
-- The 兜兜回收器 (buy-back) in 道具店, 服装店, 家具店 and 种植园.
+- The 兜兜回收器 (buy-back) in 道具店, 服装店, 家具店 and 种植园, on its own panel (as in
+  2010: 材料, 服装 with its 全部 / 头部 … list, 家具; the picture in the 回收器, 数量, 晶币,
+  回收 asks 你确定要回收吗？): things bought with 晶币 and gathered ones, for their buyback price.
 - The shops' lift (点我前往其他楼层) between 种植园, 家具店 and 服装店.
 - The 财富小管家 in 奥拉广场 (and 流星购物街, the same room): 晶豆 savings with interest,
   奥币 and 流星碎片 made into 星币; it answers only on the machine itself.
@@ -1077,8 +1087,8 @@ run pays 晶豆, as its end panel says.
   turned with its arrows, the page shown lit, a line clicked turning to its page.
 - The 百田大剧场 with the films that survive: 奥拉星2周年 (July 2012) and the
   战队 film, played in the game (their FLVs).
-- 欢乐岛's hot spring with its costumes (seen by the others in the room) and
-  experience.
+- 欢乐岛's hot spring with its costumes (seen by the others in the room); its experience goes
+  to the 亚比 following you (none following, it says so).
 - The 生态园 games 动物保卫战, 天空保卫战 and 海底保卫战, with their progress.
 - 战斗星域's rooms (试炼平台, 挑战平台, 亚比精英赛场, 时空隧道, 堡垒外沿).
 

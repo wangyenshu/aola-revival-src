@@ -1,5 +1,6 @@
 package mmo.pet.petride
 {
+   import mmo.common.dialog.NewDialog;
    import flash.events.EventDispatcher;
    import mmo.common.member.MemberManager;
    import mmo.framework.comm.SocketClient;
@@ -24,7 +25,6 @@ package mmo.pet.petride
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT pet/petride (RideService; the January 2013 module is lost, the copy under
@@ -273,7 +273,7 @@ package mmo.pet.petride
 
       private static function say(msg:String):void
       {
-         RNotice.show(LayerManager.getBaseTop(), msg);
+         NewDialog.showMessage(msg);
       }
    }
 }

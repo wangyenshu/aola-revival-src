@@ -9,6 +9,9 @@ package mmo.robot.robotmanager
    import mmo.interfaces.InitServiceEvent;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.robot.IRobotService;
+   import mmo.interfaces.robot.RobotEvent;
+   import flash.geom.Point;
+   import mmo.play.player.movable.strategy.RoundPointStrategy;
    import mmo.play.player.PlayerManager;
    import mmo.play.player.PlayerManagerEvent;
    import mmo.play.player.movable.IMovable;
@@ -31,9 +34,14 @@ package mmo.robot.robotmanager
     * until there is one) and, when it follows, told to follow
     * (RobotClient.follow), which sets the variable for this visit.
     *
+    * The HELLO that does not follow stays at home: in one's own house or
+    * garden robot/robotdecorator asks for it (RobotEvent.ADDHOUSEROBOT) and it
+    * stands there, walking about; clicking it opens its menu, whose HELLO跟随
+    * calls it back (RobotClient.follow); then it goes (REMOVEHOUSEROBOT), as in
+    * the later copy (its zaiRobot).
+    *
     * Not rebuilt: the HELLO's free talk and task hints of the later copy
-    * (RobotTalkHelper, RobotRecommendMgr), its stay in the home
-    * (robot/robotdecorator), the HELLO baby.
+    * (RobotTalkHelper, RobotRecommendMgr), the HELLO baby.
     */
    public class RobotManager extends Sprite implements IInitService
    {
@@ -45,6 +53,8 @@ package mmo.robot.robotmanager
 
       private var started:Boolean;
       private var known:Boolean;
+      /** The HELLO at home (robot/robotdecorator), or null. */
+      private var atHome:RobotAvatar;
 
       public static function get instance():RobotManager
       {
@@ -65,6 +75,11 @@ package mmo.robot.robotmanager
          SocketClient.instance.addEventListener(RobotClient.cmdGetRobot, onGetRobot);
          SocketClient.instance.addEventListener(RobotClient.cmdAddRobot, onGetRobot);
          SceneManager.getInstance().addEventListener(SceneManagerEvent.SCENE_INITED, onSceneInited);
+         if (robotService() != null)
+         {
+            robotService().addEventListener(RobotEvent.ADDHOUSEROBOT, onAddHouseRobot);
+            robotService().addEventListener(RobotEvent.REMOVEHOUSEROBOT, onRemoveHouseRobot);
+         }
          if (SceneManager.getInstance().loadedSceneInfo != null) onSceneInited(null);
          for (var name:String in pm.playerList) fromVariable(name);
          dispatchEvent(new InitServiceEvent(InitServiceEvent.onInited, {}));
@@ -90,6 +105,35 @@ package mmo.robot.robotmanager
          }
       }
 
+      /** robot/robotdecorator: the HELLO stays in one's own house or garden, walking about there. */
+      private function onAddHouseRobot(e:RobotEvent):void
+      {
+         var o:Object = e.params;
+         if (o == null || o.n == null) return;
+         removeHome();
+         var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
+         if (info == null || info.scene == null) return;
+         var me:String = SocketClient.instance.myUserName;
+         atHome = new RobotAvatar(me);
+         atHome.setView(String(o.a || ""), RobotAvatar.isMember(me));
+         info.scene.playerLayer.addChild(atHome);
+         atHome.jumpTo(600, 300);
+         try { atHome.setStrategy(new RoundPointStrategy(new Point(600, 300), 60, 3000, 6000)); } catch (err:Error) { RLog.error("hello at home", err); }
+         try { Object(robotService()).setRobotAthome(atHome); } catch (err2:Error) {}
+         RLog.log("hello: at home");
+      }
+
+      private function onRemoveHouseRobot(e:RobotEvent):void
+      {
+         removeHome();
+      }
+
+      private function removeHome():void
+      {
+         if (atHome != null) atHome.dispose();
+         atHome = null;
+      }
+
       private static function robotService():IRobotService
       {
          return ServiceContainer.getService("RobotDataService") as IRobotService;
@@ -99,7 +143,8 @@ package mmo.robot.robotmanager
       {
          if (e.userName == SocketClient.instance.myUserName)
          {
-            // A new scene: the HELLOs of the last one went with it.
+            // A new scene: the HELLOs of the last one went with it (the one at home too).
+            removeHome();
             var old:Array = [];
             for (var n:String in robots) old.push(n);
             for each (n in old) remove(n);
@@ -122,7 +167,14 @@ package mmo.robot.robotmanager
          if (v == undefined || v == null || v == "")
          {
             remove(name);
+            if (name == SocketClient.instance.myUserName && robotService() != null) robotService().setIsFollow(false);
             return;
+         }
+         // Mine follows (again: HELLO跟随 from its menu, at home): its menu says so, and the one at home goes.
+         if (name == SocketClient.instance.myUserName)
+         {
+            if (robotService() != null) robotService().setIsFollow(true);
+            removeHome();
          }
          var a:Array = String(v).split(",");
          var leader:IMovable = PlayerManager.getInstance().playerList[name] as IMovable;

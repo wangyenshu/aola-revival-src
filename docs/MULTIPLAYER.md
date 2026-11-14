@@ -294,6 +294,9 @@ invite.
   a fallen 亚比 is replaced by its player (in 30 seconds the next one); the
   side with none left loses, and 逃跑 gives up. Nothing is won or lost: both
   fight with copies of their bag, 体力 and PP full, for no experience or items.
+  Each may use his 亚比's 究极变身 (or 坐骑召唤) and 超奥义 as against a wild 亚比; the
+  other's screen plays them at the far 亚比 (the far side's cut-in, the 超奥义's movie), and
+  every skill's animation, 刷屏 and 震屏 included, plays for either side.
   The battle screen's chat line (bottom right, its 聊天 page) speaks to the
   room, so the two read each other while they fight; it works in any battle.
 - **模组 together**: a team whose members have loaded the same mod (the same

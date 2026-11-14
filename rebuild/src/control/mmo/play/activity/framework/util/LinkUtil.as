@@ -1,10 +1,10 @@
 package mmo.play.activity.framework.util
 {
+   import mmo.common.dialog.NewDialog;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.loader.layer.LayerManager;
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
-   import mmo.revival.RNotice;
 
    /**
     * REBUILT shim (not in the January 2013 engine): links later modules use
@@ -32,7 +32,7 @@ package mmo.play.activity.framework.util
       /** 开通蓝宝石: the VIP sign-up page of the real-money shop, which the revival does not have. */
       public static function goToBlueDiamond():void
       {
-         RNotice.show(LayerManager.getBaseTop(), "蓝宝石骑士还在修复中哦！");
+         NewDialog.showMessage("蓝宝石骑士还在修复中哦！");
       }
    }
 }

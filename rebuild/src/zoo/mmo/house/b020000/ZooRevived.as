@@ -22,7 +22,6 @@ package mmo.house.b020000
    import flash.system.ApplicationDomain;
    import mmo.loader.scheduler.ResScheduler;
    import mmo.revival.RLog;
-   import mmo.revival.RNotice;
    import mmo.revival.RUI;
 
    /**
@@ -349,11 +348,11 @@ package mmo.house.b020000
          {
             var a:ZooAnimal = animals[int(p.id)];
             if (a != null) a.update(p);
-            RNotice.show(LayerManager.getBaseTop(), "它玩得很开心，长得更快了！");
+            NewDialog.showSucceedMessage("它玩得很开心，长得更快了！");
          }
-         else if (r == -3) RNotice.show(LayerManager.getBaseTop(), "它刚玩过了，过一会儿再来陪它玩吧。");
-         else if (r == -5) RNotice.show(LayerManager.getBaseTop(), "它饿了，没力气玩，快给饲料机添加饲料吧！");
-         else RNotice.show(LayerManager.getBaseTop(), "现在不能和它玩了。");
+         else if (r == -3) NewDialog.showMessage("它刚玩过了，过一会儿再来陪它玩吧。");
+         else if (r == -5) NewDialog.showFailMessage("它饿了，没力气玩，快给饲料机添加饲料吧！");
+         else NewDialog.showFailMessage("现在不能和它玩了。");
       }
 
       private function onChanged(p:Object):void
@@ -373,7 +372,7 @@ package mmo.house.b020000
          var msg:String = int(p.petRace) > 0
             ? ZooData.nameOf(int(p.raceId)) + "变异了！得到亚比 " + p.petName + "，已经放进亚比仓库。"
             : "收获了" + ZooData.nameOf(int(p.raceId), true) + "，放进了动物仓库。";
-         RNotice.show(LayerManager.getBaseTop(), msg + "\n动物园经验 +" + int(p.gain), 5);
+         NewDialog.showSucceedMessage(msg + "\n动物园经验 +" + int(p.gain));
       }
 
       private var feeder:MovieClip;

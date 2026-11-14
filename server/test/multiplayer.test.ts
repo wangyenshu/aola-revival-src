@@ -17,7 +17,7 @@ import { Down, EXT_NAMES, Reader, Up, clientPayload, encodeClientFrame, nextPack
 const EXT_NUMBER = (name: string) => Number(Object.entries(EXT_NAMES).find(([, n]) => n === name)![0]);
 import { SFS2013_FRAMING } from "../src/game/sfs2013/server.ts";
 
-const EXT = { UserExtension: 1, TeamExtension: 2, BuddyManagerExtension: 3, PocketMonsterExtension: 13, PetExtension: 15, HouseExtension: 26, SundriesExtension: 34, FBExtension: 35, TeamTowerExtension: EXT_NUMBER("TeamTowerExtension"), AchievementExtension: EXT_NUMBER("AchievementExtension"), MentalHallExtension: EXT_NUMBER("MentalHallExtension"), PetEggExtension: EXT_NUMBER("PetEggExtension") } as const;
+const EXT = { UserExtension: 1, TeamExtension: 2, BuddyManagerExtension: 3, PocketMonsterExtension: 13, PetExtension: 15, HouseExtension: 26, SundriesExtension: 34, FBExtension: 35, TeamTowerExtension: EXT_NUMBER("TeamTowerExtension"), AchievementExtension: EXT_NUMBER("AchievementExtension"), MentalHallExtension: EXT_NUMBER("MentalHallExtension"), PetEggExtension: EXT_NUMBER("PetEggExtension"), HotSpringExtension: EXT_NUMBER("HotSpringExtension") } as const;
 const TABLES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../rebuild/static/www.9aola.com");
 /** The game's tables (pets, skills) for the battles. */
 const tables = async (p: string) => {
@@ -813,6 +813,76 @@ test("亚比对战: a 亚比 with no PP left does nothing that turn (no 挣扎);
   b.xt("PocketMonsterExtension", "1404");
   assert.ok(await a.wait("2403"), "over");
   assert.equal(told.length, 2);
+});
+
+test("亚比对战: 究极变身 and 超奥义 for either player, each screen told whose (its films on the far side too)", async () => {
+  const { a, b } = await twoPlayers(true);
+  // A: 乾坤修罗神 (超奥义 修罗奥魂诀); B: 神照修罗王 (究极, 三阶: at once).
+  a.xt("SundriesExtension", "revival_toolbox", { raceId: 2590, level: 100 });
+  b.xt("SundriesExtension", "revival_toolbox", { raceId: 2160, level: 100 });
+  assert.ok(await a.wait("revival_toolbox"));
+  assert.ok(await b.wait("revival_toolbox"));
+  a.xt("PocketMonsterExtension", "revival_duel_invite", { name: "奥拉B" });
+  await a.wait("revival_duel_invite");
+  await b.wait("revival_duel_ask");
+  b.xt("PocketMonsterExtension", "revival_duel_answer", { from: "奥拉A", ok: true });
+  type View = { battleView: { slotId: number; jj?: { can: boolean; left: number }; ao?: { id: number; used: boolean } } };
+  const own = (j: Record<string, unknown> | undefined) => (j!.pmmList as View[]).find((v) => v.battleView.slotId === 0)!.battleView;
+  const [ja, jb] = [await a.wait("2303"), await b.wait("2303")];
+  assert.deepEqual([own(ja).ao?.id, own(ja).ao?.used], [30071, false], "A's 超奥义 button");
+  assert.equal(own(jb).jj?.can, true, "B's 究极变身 button");
+  await a.wait("2401");
+  await b.wait("2401");
+  a.xts();
+  b.xts();
+  a.xt("PocketMonsterExtension", "1401", { skillId: 30071 });
+  b.xt("PocketMonsterExtension", "1407", { reqPSId: 0, turn: 1 });
+  const na = await a.wait("2402");
+  const nb = await b.wait("2402");
+  assert.ok(na && nb, "the next turn");
+  const [as, bs] = [a.xts(), b.xts()];
+  const change = (seen: Record<string, unknown>[]) => seen.find((o) => o._cmd === "2417");
+  const blow = (seen: Record<string, unknown>[]) => seen.find((o) => o._cmd === "2411" && o.id === 30071);
+  assert.deepEqual([change(bs)?.reqSId, change(bs)?.raceId], [0, 2161], "B changed: his own 亚比 on his screen");
+  assert.deepEqual([change(as)?.reqSId, change(as)?.raceId], [1, 2161], "and the far one on A's");
+  assert.ok((change(as)!.up as number[]).some((n) => n > 0), "the points, for its movie");
+  assert.deepEqual([blow(as)?.reqSId, blow(as)?.ao], [0, true], "A's 超奥义 on A's screen");
+  assert.deepEqual([blow(bs)?.reqSId, blow(bs)?.ao], [1, true], "and the far one's on B's");
+  assert.equal(own(na).ao?.used, true, "once a battle");
+  assert.deepEqual([own(nb).jj?.can, own(nb).jj?.left], [false, 6], "in its form, its rounds");
+  // Again: the 超奥义 is used, the skill asked is one of the four.
+  a.xt("PocketMonsterExtension", "1401", { skillId: 30071 });
+  b.xt("PocketMonsterExtension", "1407", { reqPSId: 0, turn: 2 });
+  const refused = await b.wait("2417");
+  assert.equal(refused?.refused, true, "already changed");
+  b.xt("PocketMonsterExtension", "1404");
+  assert.ok(await a.wait("2403"), "over");
+});
+
+test("欢乐岛: the experience of the spring goes to the 亚比 following; none following, the spring says so", async () => {
+  const { a, host } = await twoPlayers(true);
+  a.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 5 });
+  assert.ok(await a.wait("revival_toolbox"));
+  a.xt("HotSpringExtension", "100_10", { id: 1 });
+  const refused = (await a.wait("100_10"))!;
+  assert.equal(refused.res, -2);
+  assert.match(String(refused.msg), /跟随状态/);
+  const key = `user/${encodeURIComponent("奥拉A")}`;
+  const pet = { ...(await host.emulator.store.get<{ pets: { id: number; level: number; race: number }[] }>(key))!.pets[0] };
+  a.xt("PetExtension", "54_8", { pi: pet.id });
+  await tick(50);
+  a.xts();
+  a.xt("HotSpringExtension", "100_10", { id: 2 });
+  assert.equal((await a.wait("100_10"))?.res, 1);
+  // Ten minutes in the water (20 a 3 seconds: 4000).
+  a.xt("HotSpringExtension", "100_12", { exp: 4000, sec: 600 });
+  const out = (await a.wait("100_12"))!;
+  assert.deepEqual([out.res, out.exp, out.pi], [1, 4000, pet.id]);
+  assert.ok(Number(out.up) > 0, "it rose");
+  const now = (await host.emulator.store.get<{ pets: { level: number }[]; robot?: { exp: number } }>(key))!;
+  assert.equal(now.pets[0].level, out.lv);
+  assert.ok(now.pets[0].level > pet.level);
+  assert.equal(now.robot?.exp ?? 0, 0, "nothing into the 经验分配器");
 });
 
 test("hardening: a client cannot set the variables the server keeps; floods are dropped, then closed", async () => {
