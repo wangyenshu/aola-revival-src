@@ -21,7 +21,3 @@ wrangler.toml
 .wrangler/
 .dev.vars
 .dev.vars.*
-
-# The 百田大剧场's videos of 奥拉星's site (about 10 GB, too big for git): tools/theatre.py --download
-/game/img2.a0bi.com/**/*.flv
-/game/img3.a0bi.com/**/*.flv
