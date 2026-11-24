@@ -215,6 +215,8 @@ try {
   const bare = /<script>if \(\/\[\?&\]bare=1\(&\|\$\)\/\.test\(location\.search\)\) document\.documentElement\.classList\.add\("bare"\);<\/script>/;
   if (!bare.test(html)) throw new Error("web/index.html: no bare switch to replace");
   html = html.replace(bare, '<script>document.documentElement.classList.add("bare", "solo");</script>');
+  // No 屏幕翻译: the export has no ocr/.
+  html = html.replace('<script src="translate.js"></script>\n', "");
   writeFileSync(path.join(out, "index.html"), html);
   let cover = "";
   if (ex.cover && existsSync(path.join(modDir, ex.cover))) {

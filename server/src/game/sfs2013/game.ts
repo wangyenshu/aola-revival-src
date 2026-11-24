@@ -58,6 +58,9 @@ import { installSevenStar, type SevenStarRec } from "./sevenstar.ts";
 import { installKingBosses, type KingRec } from "./kingbosses.ts";
 import { installFightKing, type WushenRec } from "./fightking.ts";
 import { installGodBosses, SOUL_STONE_PRICE, ABYSS, type GodRec } from "./godbosses.ts";
+import { installFinalTemple } from "./finaltemple.ts";
+import { installExchanges } from "./exchanges.ts";
+import { installFateDoll } from "./fatedoll.ts";
 import { installQuestFights } from "./questfights.ts";
 import { installWnKing, WNK_ITEM_ROWS, type WnkRec } from "./wnking.ts";
 import { isGiftBag, openGiftBag, openHeldGiftBags } from "./giftbags.ts";
@@ -137,6 +140,8 @@ export interface UserRecord {
   gameLevels?: Record<string, number>;
   /** 大战TT兔's 积分 (game/chocolaterabbit) and whether 糖糖 was taken for them. */
   ttRabbit?: { jifen: number; got?: boolean };
+  /** 列卡捕鸟's 积分 (game/eatbird): all, those won on day, the day 列卡 was last taken. */
+  eatBird?: { jifen: number; day?: string; today?: number; taken?: string };
   /** Wins left of the 经验器, 学习器, 寻宝雷达 and 自动战斗仪 used (petitems.ts). */
   boosts?: Boosts;
   /** The trees of the 家园 (plants.ts). */
@@ -168,12 +173,23 @@ export interface UserRecord {
 }
 
 /**
- * Starting outfit for a new player. The server-side default is not in any
- * surviving file; this is the 酷蓝 set (clothes 126–132 in the 2013
- * materialdata: hair, cape, suit, trousers, boots, eyes), one of the free
- * outfits the client data marks as not for sale, over the bare head and body
+ * The 形象 a new 奥拉 is made in (新建奥拉: 我的形象, after the 2013 game's user/selectavatar,
+ * the 我的形象 of 百田's 奥拉星注册账号, 2013), in free outfits the client data marks as not for
+ * sale: the 酷蓝 boy (clothes 126–132 of the 2013 materialdata: hair, cape, suit, trousers,
+ * boots, eyes) and the 粉雪 girl (92–96, with the pink short skirt of 粉樱, 1599, also free: the
+ * later copies of her 钻石短裙套装 have lost its skirt). 2013's third, the 炫金 boy (71–76), is
+ * left out: its files are later copies drawn as 酷蓝's. Over the bare head and body
  * (BASE_CLOTHES).
  */
+export const LOOKS: string[][] = [
+  ["126", "127", "129", "130", "131", "132"],
+  ["92", "93", "94", "95", "96", "1599"],
+];
+
+/** The clothes of 形象 look (LOOKS; another number: the first). */
+export const lookAvatar = (look = 0) => ["6", "7", ...(LOOKS[look] ?? LOOKS[0])].join(";");
+
+/** The outfit of an 奥拉 that has none (made before 我的形象): the 酷蓝 boy. */
 export const DEFAULT_AVATAR = "6;7;126;127;129;130;131;132";
 
 /**
@@ -202,6 +218,19 @@ export const START_ITEMS: Record<string, number> = { "30": 3 };
 export const TT_RABBIT_GAME = "gameChocolateRabbit";
 export const TT_RABBIT_COST = 20;
 export const TT_RABBIT_PET = 848;
+
+/**
+ * 列卡捕鸟 (game/eatbird, a later copy of the September 2012 game): its start panel's 积分 and 列卡
+ * (1201, Lv1) for 30 of them, once a day (its own words). How a game's points became 积分 is lost:
+ * RECONSTRUCTED as one 积分 per EAT_BIRD_POINTS points, at most EAT_BIRD_PER_GAME a game and
+ * EAT_BIRD_PER_DAY a day (its end panel's “每日积分获得上限”).
+ */
+export const EAT_BIRD_GAME = "gameEatBird";
+export const EAT_BIRD_COST = 30;
+export const EAT_BIRD_PET = 1201;
+export const EAT_BIRD_POINTS = 50;
+export const EAT_BIRD_PER_GAME = 10;
+export const EAT_BIRD_PER_DAY = 30;
 
 /** Price table written by tools/gen_materials.py: type -> id -> [price, buyback, rmb, maxQ, vip, name]. */
 export type MaterialTable = Record<string, Record<string, [number, number, number, number, number, string]>>;
@@ -324,15 +353,15 @@ export function updateShared<T>(emu: Emulator, key: string, f: (v: T | undefined
   });
 }
 
-/** A new 奥拉 (注册, a new local 奥拉): the next id, the defaults; not saved yet. */
-async function newUser(emu: Emulator, name: string): Promise<UserRecord> {
+/** A new 奥拉 (注册, a new local 奥拉) in 形象 look (LOOKS): the next id, the defaults; not saved yet. */
+async function newUser(emu: Emulator, name: string, look = 0): Promise<UserRecord> {
   // The ids one at a time, whatever names are being worked on.
   const next = await locked(emu, ["#id"], async () => {
     const n = ((await emu.store.get<number>("meta/nextUserId")) ?? 10000) + 1;
     await emu.store.set("meta/nextUserId", n);
     return n;
   });
-  return normalise({ id: next, name, avatar: DEFAULT_AVATAR, createdAt: emu.clock.now().toISOString(), ...(emu.clock.real ? { realClock: true } : {}) });
+  return normalise({ id: next, name, avatar: lookAvatar(Number.isInteger(look) ? look : 0), createdAt: emu.clock.now().toISOString(), ...(emu.clock.real ? { realClock: true } : {}) });
 }
 
 /** A rename being written (rename): its id's, till the old record is gone. */
@@ -891,6 +920,17 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     rec.score = (rec.score ?? 0) + coins;
     return { coins, state };
   };
+  /** 列卡捕鸟's 积分 for a game's points, within the day's cap. */
+  const eatBirdJifen = (rec: UserRecord, points: number) => {
+    const b = (rec.eatBird ??= { jifen: 0 });
+    const day = emu.clock.today();
+    if (b.day !== day) Object.assign(b, { day, today: 0 });
+    const won = Math.min(EAT_BIRD_PER_GAME, Math.floor(points / EAT_BIRD_POINTS));
+    const got = Math.min(won, EAT_BIRD_PER_DAY - (b.today ?? 0));
+    b.today = (b.today ?? 0) + got;
+    b.jifen += got;
+    return { jifen: got, outoflimit: got < won };
+  };
   world.xt("ScoreManager.increaseScore", async (ctx) => {
     const rec = await me(ctx);
     const points = Math.max(0, decryptScore(Number(ctx.params.score) || 0));
@@ -906,9 +946,14 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     // 大战TT兔: 积分 for the 关 passed, as its end panel counts them (1 + 2 + … + the last 关 passed).
     const jifen = game === TT_RABBIT_GAME && lv > 0 ? (lv * (lv + 1)) / 2 : 0;
     if (jifen) (rec.ttRabbit ??= { jifen: 0 }).jifen += jifen;
+    // 列卡捕鸟: its 积分, shown on its end panel (jifen; outoflimit at the day's cap).
+    const bird = game === EAT_BIRD_GAME ? eatBirdJifen(rec, points) : undefined;
     await save(rec);
     if (coins > 0) ctx.reply({ score: rec.score }, "onScoreUpdated");
-    ctx.reply({ scoreAdded: coins, state, got: false, score: rec.score, points, gameName: String(ctx.params.gameName ?? ""), addScore: jifen > 0 }, "increaseScore");
+    ctx.reply(
+      { scoreAdded: coins, state, got: false, score: rec.score, points, gameName: String(ctx.params.gameName ?? ""), addScore: jifen > 0, ...(bird ?? {}) },
+      "increaseScore",
+    );
   });
 
   // 我的伙伴我做主 (game/yabihit, a copy of the 2012-11-23 activity's game, PeriodicActiveExtension):
@@ -1308,6 +1353,21 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     for (const [c, b] of msgs) ctx.reply(b, c);
     ctx.reply({ suc: true }, "89_7");
   });
+  // 列卡捕鸟 (game/eatbird; HolidayExtension, its start panel):
+  //   20120907_Y1 {} -> {item}   the 积分
+  //   20120907_Y2 {} -> {res}    列卡 for EAT_BIRD_COST 积分, once a day (false: 已经达到每日兑换上限)
+  world.xt("HolidayExtension.20120907_Y1", async (ctx) => ctx.reply({ item: (await me(ctx)).eatBird?.jifen ?? 0 }, "20120907_Y1"));
+  world.xt("HolidayExtension.20120907_Y2", async (ctx) => {
+    const rec = await me(ctx);
+    const b = (rec.eatBird ??= { jifen: 0 });
+    if (b.taken === today() || b.jifen < EAT_BIRD_COST) return ctx.reply({ res: false }, "20120907_Y2");
+    const msgs = await givePetTo(rec, EAT_BIRD_PET, 1);
+    b.jifen -= EAT_BIRD_COST;
+    b.taken = today();
+    await save(rec);
+    for (const [c, m] of msgs) ctx.reply(m, c);
+    ctx.reply({ res: true }, "20120907_Y2");
+  });
   installTasks(world, {
     load: me,
     byName: (name) => userRecord(emu, name),
@@ -1470,6 +1530,25 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     today,
   });
 
+  // 终极神殿: 幻极's 召唤 and 挑战, 签到得小幻 (finaltemple.ts).
+  installFinalTemple(world, {
+    me,
+    save: (o) => save(o as UserRecord),
+    today,
+    tables,
+    petNow: (o, t, race, level) => {
+      const rec = o as UserRecord;
+      if (!speciesOf(t, race)) return [];
+      const pet = newPet(rec, t, race, level, today());
+      if ((rec.pets ??= []).length < 6) {
+        rec.pets.push(pet);
+        return [["2201", { pm: detailOf(pet, rec, t) }]];
+      }
+      (rec.storage ??= []).push(pet);
+      return [];
+    },
+  });
+
   // 狼王 and 夜王 (白灵圣殿's 魂塔顶端): wnking.ts.
   installWnKing(world, {
     me,
@@ -1613,6 +1692,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   });
   // 亚比超进化 (the 超进化机, pet/superevolution): the same 54e_1, for the 亚比 that have a fourth form.
   installSuperEvo(world, { load: me, save: (o) => save(o as UserRecord), tables });
+  // The reward exchanges of 黑星堡垒 and the 四大副本 (57_8), and 尤亚's evolution (54e_1): exchanges.ts.
+  installExchanges(world, { load: me, save: (o) => save(o as UserRecord), tables, givePet: (o, race, level) => givePetTo(o as UserRecord, race, level) });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
   installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables });
 
@@ -1877,10 +1958,22 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     ctx.reply({ res: 1, e: 100 });
   });
 
+  // 命运玩偶 of the 命运道馆 (its panel's turns, the 命运 and their 好运奖励): fatedoll.ts.
+  const fate = installFateDoll(world, {
+    load: me,
+    byName: (name) => userRecord(emu, name),
+    save: (o) => save(o as UserRecord),
+    tables,
+    now: () => emu.clock.now().getTime(),
+    rng: Math.random,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+    gainExp: (t, pet, n) => gainExp(t, pet, n).msgs as [string, Record<string, unknown>][],
+  });
   installShoot(world, {
     me,
     save: (o) => save(o as UserRecord),
     cards: async () => ((await table())["4"] ?? {}) as unknown as Record<string, CardRow>,
+    onShot: (ctx, o) => fate.shot(ctx, o as UserRecord),
   });
 
   // ---------------------------------------------------------------- test commands
@@ -2079,7 +2172,7 @@ export async function registerUser(
   emu: Emulator,
   name: string,
   pass: string,
-  opts: { addr?: string; accounts?: AccountOptions },
+  opts: { addr?: string; accounts?: AccountOptions; look?: number },
 ): Promise<string | null> {
   const acc = opts.accounts;
   if (!acc?.required) return "单机模式不用注册，在选择奥拉里新建一个就好。";
@@ -2095,7 +2188,7 @@ export async function registerUser(
   const hash = await hashPass(pass);
   return locked(emu, [n, foldLock(n)], async () => {
     if (await nameTaken(emu, n)) return "这个名字已经有奥拉用了，换一个吧。";
-    const rec = await newUser(emu, n);
+    const rec = await newUser(emu, n, opts.look);
     rec.pass = hash;
     await emu.store.set(userKey(n), rec);
     await indexName(emu, n);
@@ -2304,15 +2397,18 @@ export async function listUsers(emu: Emulator): Promise<LocalRole[]> {
   return out.sort((a, b) => a.id - b.id);
 }
 
-/** A new 奥拉 of this page: a fit name nobody here has, while there are fewer than max. null if done. */
-export async function createUser(emu: Emulator, name: string, max = LOCAL_ROLES_MAX): Promise<string | null> {
+/**
+ * A new 奥拉 of this page in 形象 look (LOOKS): a fit name nobody here has, while there are fewer
+ * than max. null if done.
+ */
+export async function createUser(emu: Emulator, name: string, look = 0, max = LOCAL_ROLES_MAX): Promise<string | null> {
   const n = normName(name);
   const bad = nameProblem(n);
   if (bad) return bad;
   return locked(emu, [n, "#roles"], async () => {
     if (await userRecord(emu, n)) return `已经有一个叫${n}的奥拉了。`;
     if ((await emu.store.keys("user/")).length >= max) return `最多${max}个奥拉，先删除一个吧。`;
-    const rec = await newUser(emu, n);
+    const rec = await newUser(emu, n, look);
     await emu.store.set(userKey(n), rec);
     await emu.store.set(`uid/${rec.id}`, n);
     return null;

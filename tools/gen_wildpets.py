@@ -40,6 +40,7 @@ Written (百田's data, so into the rebuilt root and rebuild/gen, not git):
   --extra (tools/data/wildpets-extra.json) gives the 亚比 of rooms no surviving table covers
   (风暴星系; researched, see its _doc): applied last, an entry replaces the generated one, a room
   may bring its own walking points, and a room of scripted fights only is kept for their levels.
+  Its not_wild are never met wild (白京京: 白京京之心), whatever the map names.
 """
 from __future__ import annotations
 
@@ -206,6 +207,10 @@ def main(argv=None) -> None:
                 points[room] = [(int(x), int(y)) for x, y in d["points"]]
             keep.add(room)
         print(f"extra: {sum(len(d.get('pets', [])) for d in extra.values())} 亚比 in {len(extra)} rooms")
+        # 亚比 that are never met wild (an activity gives them), whatever the map says.
+        for race in json.load(open(a.extra, encoding="utf-8")).get("not_wild", {}):
+            for room in wild.values():
+                room.pop(str(race), None)
 
     out = {s: sorted(v.values(), key=lambda x: (x["common"] == 0, x["raceId"])) for s, v in sorted(wild.items())}
     # A scene of rares only would show nothing (the generator fills slots with common ones);

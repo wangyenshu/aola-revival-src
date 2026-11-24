@@ -221,8 +221,8 @@ def main(argv=None) -> None:
             # As the reader writes them (skilltext.ts normalise): 灵兽之域•南 is the table's 灵兽之域·南,
             # 超·磁暴 its 超·磁爆.
             name = name.replace("•", "·").replace("超·磁暴", "超·磁爆")
-            # 触发技能狼尊炽焰的效果 / 触发炽火令效果 / 触发技能万物感召技能效果: the skill's name.
-            name = re.sub(r"(?:的)?(?:技能)?效果$", "", name)
+            # 触发技能狼尊炽焰的效果 / 触发炽火令效果 / 触发技能万物感召技能效果 / 触发神机明火技能: the skill's name.
+            name = re.sub(r"(?:的)?(?:技能)?(?:效果)?$", "", name)
             hit = by_name.get(name)
             if hit and name not in named:
                 named[name] = int(hit)

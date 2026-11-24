@@ -23,7 +23,7 @@ were reconstructed; [IMPLEMENTATION.md](IMPLEMENTATION.md) explains how.
 | Bosses | 42 entries of 守护者 and event bosses, 11 NPC challenges, the 道馆 masters, 黑星堡垒, 时空隧道, the 四大副本 bosses |
 | 四大副本 | 幻影冰宫, 倒立金字塔, 蚁族王朝, 恐龙博物馆, three modes each |
 | Mini games | 85 of the 87 game rooms of the 2013 config |
-| 亚比 | 2,436 species in the 图鉴 (1–2395, the 73 超系 forms of those and the 97 that only fight: 究极 forms, 图腾, 星石, bosses' forms); battles, catching, skills, evolution, eggs, following, riding |
+| 亚比 | 2,447 species in the 图鉴 (1–2395, the 73 超系 forms of those, 11 of the 超系 era after them: 圣·帝伊, 星魔 and 亚诺, 弑神者兰斯洛 and 勇者兰斯洛, 神·幻尊星瞬, 蓝宝神将, 卧龙诸葛, 鬼才司马, 神威吕布, 龙胆赵云; and the 97 that only fight: 究极 forms, 图腾, 星石, bosses' forms); battles, catching, skills, evolution, eggs, following, riding |
 | Added by the revival | the 工具箱 and the 沙盒 with its mods ([GUIDE.md](GUIDE.md)); a mod played or exported as a game of its own ([MODDING.md](MODDING.md)) |
 
 ## Places and NPCs
@@ -346,13 +346,15 @@ The 功能 the 2012 world map lists for each place:
 | 星光游乐场 | 欢乐券兑换 | 可用 |
 | 欢乐岛 | 亚比成长计划、百田卡通大剧院 | 可用 |
 | 欢乐岛 | 魔法秋游 | 不可用 (the room is of December 2012, after the 秋游, and has no button for it) |
-| 百田大剧场 | 观看卡通片 | 可用 (the two 奥拉星 films that survive) |
+| 百田大剧场 | 观看卡通片 | 可用 (the two 奥拉星 films that survive, the site's videos of 2012 and the 三周年 films) |
 | 亚比协会 | 亚比协会 | 不可用 |
 | 上古神殿 | 龙族力量、小雪球成长记、赤羽修行者修炼台 | 不可用 (their panels are lost) |
+| 上古神殿 | 赤羽神功秘籍 (赤羽道场) | 部分 (its panel of May 2012 opens; the 卷轴 忍术修炼 gave and the 赤羽 skills they teach are not) |
 | 大地迷城 | 挑战友人契约书 | 可用 |
 | 糖果星 | 小白吐获得、守护者超T兔 | 可用 |
 | 时钟之域 | 泽时进化 (时钟大殿) | 可用 (each of the three 钟 calls a 通灵巫师, Lv30, 45, 60; once all are mended a 泽秒 first in the bag becomes 泽时 at Lv1, and the 钟 can be mended again) |
 | 糖果星 | 糖糖获得 | 可用 (大战TT兔: each game gives 1 + 2 + … 积分 for the 关 passed; 20 积分 for 糖糖, once) |
+| 云端王国 | 列卡获得 | 可用 (列卡捕鸟 in 星芒小镇: a game's points bring 积分, one for 50 points, at most 10 a game and 30 a day; 30 积分 for 列卡, once a day) |
 | 骑士王国 | 骑士王座 | 可用 |
 | M7星云 | 传说斗士、万龙之王 | 不可用 (唤醒传说斗士 of December 2012 was a button of 古代遗迹, whose surviving file is of August 2013; 万龙之王 was a 2012 充值活动) |
 | 惊雷道馆 | 踢馆！挑战幻雷！、雷霆之塔 | 可用 |
@@ -363,10 +365,22 @@ The 功能 the 2012 world map lists for each place:
 | 御水道馆 | 踢馆！挑战幻流！ | 可用 |
 | 御水道馆 | 幻流特训营 | 可用 |
 | 御水道馆 | 最强防御pk战 | 可用 (30 局 standing a number of rounds with the first 亚比; the day's rewards at 5, 10, 15, 20 局) |
-| 命运道馆 | 踢馆！挑战幻冥！、命运玩偶 | 可用 |
+| 命运道馆 | 踢馆！挑战幻冥！ | 可用 |
+| 命运道馆 | 命运玩偶 | 可用 (a turn of the doll brings a 命运 for three minutes, 1 星币 a minute to end it sooner: in the 好运 the room's 命运玩偶 drop 99 晶币 or 9 流星碎片 a fight, walking and shots at others bring 经验, 表情 晶币; in the 厄运 the player's look changes; every three turns a prize, 幻冥 on the 18th, once) |
 | 命运道馆 | 玩偶迷阵 | 可用 (命运玩偶 one after another, 幻冥's 战斗祝福 on both sides; the run's 战斗力评价 and its rewards) |
 | 光明道馆 | 踢馆！挑战幻光、友情的试炼 | 不可用 (need a team of two and a friend's 亚比) |
 | 光明道馆 | 我的伙伴我做主 | 部分 (its panel opens empty; its mini game plays and pays 晶币; the 积分 and the 幻光 bought for 10000 of them are not kept) |
+| 终极神殿 | 幻极挑战 | 可用 (召唤 with one of each of the five masters' lines in the bag, then 幻极 at Lv100; its first win, or 200 星币 once, brings 灵极. The 2012 summon and win films are lost: a short stand-in says what happened) |
+| 终极神殿 | 签到得小幻 | 可用 (one sign a day, seven in all; the 2nd, 5th and 7th bring a 小幻 亚比蛋) |
+| 终极神殿 | 终极试炼塔 | 不可用 (its panel is lost) |
+| 黑星堡垒 | 驯服暗黑系亚比 | 可用 (蓝宝卫兵 on each floor; the floor's bosses drop the materials) |
+| 幻影冰宫、倒立金字塔、蚁族王朝、恐龙博物馆 | 奥拉战记奖励兑换 | 可用 (the door's guard, or 馆长阿提斯特 in 博物馆大厅; see [四大副本](#四大副本)) |
+
+The 道馆 rooms of 幻灵之域 are copies of their 2015 return: by each 踢馆 stands the 2012 master
+(幻雷, 幻炎, 幻流, 幻光, 幻冥) with the sign 踢馆！挑战 and its name, where the copies show its 超系
+form (幻·绝雷 …), and a click on it opens the 踢馆; the panels of 命运玩偶, 玩偶迷阵, 我的伙伴我做主
+and the 踢馆 of 幻冥 and 幻光 lose the 最后一周 badge of their later last week, and the two 踢馆 show
+and name the 2012 master instead of its 超系 form.
 
 ### Activities of the planets
 
@@ -696,16 +710,41 @@ estimates.
 
 In a team (联机模式, docs/MULTIPLAYER.md) the leader fights 雷纳瑞 and 魂斗鱼, the two
 浮云尊者, 伊泽 and 迦娜, and 终极麦斗王 with his two pigs all at once with the whole team
-(each player gets what each brings); the other 守护者 refuse a team.
+(each player gets what each brings: the 亚比蛋 of every 守护者 of the group, 牧雷 and 小魂鱼,
+two 浮云娃娃, 小伊 and 小迦; of 终极麦斗王's, the 麦斗猪蛋 only); the other 守护者 refuse a team.
 
 The event bosses of 2011–12 (主题公园's eight, 年兽, 时间之神, 影刃 and 鬼王,
 友人契约书, 多古拉伯爵 the 万圣节守护者 of October 2012 at 奥拉之树) stand where their
-events placed them. 蓝羽灵者 of 迷境花园 is of 11 January 2013. 猎空 came later
+events placed them; those whose picture is lost (鬼王, 多古拉伯爵, 猪猪超人, 翡冷翠) stand dressed
+as their 亚比, larger than a player, as the pictures beside them. 蓝羽灵者 of 迷境花园 is of 11 January 2013. 猎空 came later
 (August 2013, 银河冠军擂台, whose 2013 room is lost): it stands in 挑战平台. As in
 August 2013 a click wakes it and the next opens its 守护者之战 panel (开始挑战, 挑战秘籍,
 背包, 治疗, 远程仓库, 购买亚比; 已战胜 once beaten); after each of its first two forms 猎空
 speaks (就凭这点实力想进入星战空间？…) and its answer leads to the next. Its 亚比蛋
 hatches 猎小空.
+
+星际寻宝 (18 November 2011, its scenes' pictures and panels lost): 伊莎女王 (Lv20) in 艾夕区,
+蓝鹰斗士 (Lv30) at 生命之树 and 歌拉迪 (Lv40) at 回音海岸, dressed as their 亚比 and named
+plainly (not as 守护者), are fought one
+after another; each win brings 晶币 (200, 300, 400) and the clue to the next.
+
+### 黑星堡垒's exchange
+
+蓝宝卫兵 in the first room of each floor offers the floor's words, 我想驯服暗黑系亚比！ and the way
+on. The exchange is the panel of May 2012; only a 蓝宝石 may use it, and a floor's 亚比 need a
+蓝宝石 of that floor's level (the 工具箱's 蓝宝石 is of level 3). The bosses drop the materials
+(the counts a win are estimates):
+
+| 亚比 | 需要 | 掉落 |
+| --- | --- | --- |
+| 震天石魔 | 20 暗黑石块 | 震天石魔: 2 a win |
+| 扭扭暗黑王 | 20 暗黑藤蔓 | 扭扭暗黑王: 2 a win |
+| SR勇士 | 50 SR零件 | SR战士 and 强袭SR: 5 a win |
+| 先锋SR | 60 SR零件, 3 强袭装甲 | 强袭SR: 1 强袭装甲 a win |
+| 机械八爪鱼 | 8 八爪鱼墨水 | 电击八爪鱼: 1 a win |
+| 黑暗守卫 | 15 黑暗之刃 | 黑暗守卫: 1 a win |
+
+The 亚比 come at Lv1.
 
 ### Other boss fights
 
@@ -714,7 +753,8 @@ hatches 猎小空.
 | 道馆 踢馆 | 幻雷, 幻炎, 幻流 and 幻冥 at Lv100, each with its skill stone after a win |
 | 念之塔 (黑暗念之塔, 幽冥大殿) | 水之封印, 火之封印, 冰之封印 and 雷之封印 with their puzzles, monsters and guardians (a chest each, once a day); with the four keys, 念之大厅: 念 Lv80, then 邪念 Lv90, and 小念's egg |
 | 雷霆之塔 (惊雷道馆) | ten floors of electric 亚比 against the clock, 雷纳瑞 on the fourth, 幻雷 at the top |
-| 黑星堡垒 | 震天石魔, 扭扭暗黑王, SR战士, 强袭SR, 电击八爪鱼, 黑暗守卫 on three floors (Lv50, 65, 80) |
+| 黑星堡垒 | 震天石魔, 扭扭暗黑王, SR战士, 强袭SR, 电击八爪鱼, 黑暗守卫 on three floors (Lv50, 65, 80); each win drops its material (see below) |
+| 终极神殿 | 幻极 at Lv100, once called by the five masters |
 | 时空隧道 | 100 floors of up to four 亚比 each, a BOSS厅 every tenth floor |
 | 四大副本 | see below |
 | Quests | task 亚比 and the characters' teams of each quest's script (RECONSTRUCTED teams; see [Quests](#quests)) |
@@ -727,6 +767,21 @@ Each has three modes (简单, 困难, 传奇) and five entries a day. A run is r
 by time (SSS to C); chests give 晶币 and 体力糖. The rooms' own scripts run
 as they did: 幻影冰宫's gate and doors, 倒立金字塔's mummies, scales and
 法老王, 蚁族王朝's games and 蚁将军, 恐龙博物馆's dinosaurs.
+
+A finished run also brings the 副本's 奥拉战记奖章: 2 初级 on 简单, 2 初级 and 1 高级 on 困难, 2 初级
+and 2 高级 on 传奇 (estimates). They are exchanged at the 副本's door: 冰宫守卫 in 奇迹冰殿,
+倒立金字塔守卫 by the pyramid, 蚁兵守卫 in 生命之树, and 馆长阿提斯特 in 博物馆大厅 for the
+恐龙奖章. The panels are their 2015 copies without the 传说 战术卡 of that year:
+
+| 副本 | 服装 (once each) | 亚比 |
+| --- | --- | --- |
+| 幻影冰宫 | 幻影贝尔风, 幻影冰长袍, 幻影深黑裤, 幻影冰靴 (1–3 初级, or 2 高级) | 变异库斯特 (30 高级), 尤亚 (20 初级) |
+| 倒立金字塔 | 王族宝石头巾, 王族短马甲, 王族宝石战裤, 王族尖头靴 (1–3 初级, or 2 高级) | 阿努比斯 (30 高级) |
+| 蚁族王朝 | 蚁族斗士战盔, 蚁族斗士战甲, 蚁族斗士战靴 (1–3 初级) | 蚁族圣斗士, 蚁族魔斗士, 小刀蚁 (30 高级 each) |
+| 恐龙博物馆 | 恐龙迷你肩翼, 摆尾草绿绒裤, 尖爪草绿绒靴, 绿眼红冠恐龙头, 背带草绿绒衣 (初级 and 高级) | 粉嘟嘟 (30 高级) |
+
+The 亚比 come at Lv1. 尤亚, first in the bag at Lv40 or more, becomes 尤莱亚 at Lv1 for 40
+高级冰宫奖章 (幻影冰宫's panel, with its film of March 2012).
 
 ### 幻影冰宫（`fbaixi`，简单 / 困难 / 传奇：约 Lv30 / 55 / 75）
 
@@ -816,7 +871,7 @@ upload or a later copy. Not every game was played to its end in testing.
 | 宇宙神射手 | `gameShootGame` | `game/shootgame` | 后期文件 |
 | 卖蛋糕小达人 | `gameMakeCake` | `game/makecake` | 后期文件 |
 | 灌篮高手 | `gameSlamDunk` | `game/slamdunk` | 后期文件 |
-| 跳伞 | `gameYiNiJump` | `game/yinijump` | 后期文件 |
+| 跳伞（伊尼跳伞：开场动画结束时开始游戏，control/GameFixes） | `gameYiNiJump` | `game/yinijump` | 后期文件 |
 | 月饼小当家 | `gameMakeMooncake` | `game/makemooncake` | 2013 年或更早 |
 | 欢乐满天飞 | `gameBlowBubble` | `game/blowbubble` | 2013 年或更早 |
 | 天空保卫战 | `gameGuardNut` | `game/guardnut` | 后期文件 |
@@ -933,7 +988,10 @@ run pays 晶豆, as its end panel says.
   吸取对方N点体力值 or 属性等级, 技能威力N%, 概率免疫伤害, 回合末 heals, 护盾, 斩杀, marks with layers,
   skills set off by name, states, 诅咒, points of values (提升全数值N点), 元素 and other marks
   spent for more, damage put off (延缓), 护盾 that take part of a blow; all 3,117 skills of the
-  亚比 to 2395 are read to the last word, and every 超奥义. A status
+  亚比 to 2395 are read to the last word, and every 超奥义; so are the skills and 超奥义 of the 11
+  later 亚比 above, with their own states and marks (毒伤 that stacks and ends when its giver leaves,
+  卧龙状态, 业火之印, 幻尊之境 and 幻尊之印, 神将护印, 不败状态 …; the amounts their words leave
+  open are RECONSTRUCTED). A status
   named only as a condition (若对方已冰冻则…) is not given. A 先发 skill whose words depend
   on whether it is hit in the round (神圣考验) makes its changes at the round's end.
 - 伊乐 and 圣·天伊 are as in 2013–14, not as the later game remade them: 光明+神秘, their
@@ -1077,7 +1135,8 @@ run pays 晶豆, as its end panel says.
 - The 人物信息卡 laid out as in 2012 (百田's 游戏帮助 of January 2012): the 奥拉形象, name
   plate, 晶币 and 星币 (named in words); 人物信息 (改名字, 改密码), 服装 (put on and take off), 道具
   (everything one has: 道具, 亚比蛋, 种植, 射击卡), VIP物品, the 勋章 tab; on another
-  奥拉's card 加为好友, 亚比对战, 组队, his HELLO and 参观空间舱. The revival's 物品 panel
+  奥拉's card 加为好友, 亚比对战, 组队, his HELLO (the 2012 card: its picture, 昵称, 主人 and
+  星座, the HELLO at home too) and 参观空间舱. The revival's 物品 panel
   remains in 副本 and for mods played alone.
 - The tips of the whole game (the big ones with a title, e.g. an item's name and
   description) on their own art.
@@ -1095,15 +1154,28 @@ run pays 晶豆, as its end panel says.
   图书馆. The 奥拉新闻 of January 2013 (第128期) with its contents: one list at a time,
   turned with its arrows, the page shown lit, a line clicked turning to its page.
 - The 百田大剧场 with the films that survive: 奥拉星2周年 (July 2012) and the
-  战队 film, played in the game (their FLVs).
+  战队 film, played in the game (their FLVs), and the videos of 奥拉星's site of 2012 with
+  the 三周年 films of July 2013 (229: 百田's 奥拉视频 with the 2nd and 3rd 周年庆 films, 副本攻略,
+  BOSS打法, 亚比对战, 玩家投稿), in their categories (◀ ▶ above the list), six a page; kept
+  in game/ (about 3.3 GB, `tools/theatre.py --download`), never played from 百田's servers;
+  and the 周年海报 of the 1st to 4th 周年 (zixun/245890.html) as pictures on the screen. The
+  1st and 4th 周年 films of that page are on Youku only and are not there.
+- 翻译画面 under the game (not in the 2013 page): the Chinese on the screen read with
+  tesseract.js on the page and shown translated over the game, into the language chosen
+  beside it (English, 日本語, 한국어 …) by the browser's own translator (its Translator API,
+  Chrome); in a browser without one (Firefox) the words read are laid over the game in
+  Chinese for its own page translation to translate. Nothing is sent anywhere. A box
+  clicked goes; Esc or 关闭翻译 takes them all away.
 - 欢乐岛's hot spring with its costumes (seen by the others in the room); its experience goes
   to the 亚比 following you (none following, it says so).
 - The 生态园 games 动物保卫战, 天空保卫战 and 海底保卫战, with their progress.
 - 战斗星域's rooms (试炼平台, 挑战平台, 亚比精英赛场, 时空隧道, 堡垒外沿).
 
-- 联机模式's 进入奥拉星 screen with 注册 beside 进入: its own screen (服务器地址, 名字,
-  密码 twice, 返回) makes a new 奥拉; 进入 with a name the server does not have is
-  refused; 记住密码 keeps a token of the server's, not the password.
+- 新建奥拉, before the game, in either mode: 我的形象, the 酷蓝 boy or the 粉雪 girl (as 2013's
+  user/selectavatar; their big pictures drawn from the skinview files), and the name; in
+  联机模式 (新建奥拉 beside 进入) also the 服务器地址 and the 密码 twice. 进入 with a name
+  the server does not have is refused; 记住密码 keeps a token of the server's, not the
+  password.
 
 ## Known gaps
 
@@ -1113,9 +1185,8 @@ run pays 晶豆, as its end panel says.
   亚比对战 and mods together work; 战队, 兵团 and trading do not.
 - Daily tasks, the NPC guide.
 - Most time-limited activities of 2012–13 (their panels show
-  这个功能还在修复中). Not recovered, their files lost: 星际寻宝, the 四灵兽挑战 and the
-  终极道馆 (only later re-runs of 2013–15 survive: the 四灵兽挑战 file is the
-  September 2013 one); 黑炎龙 (January 2013: only a 2015 panel
+  这个功能还在修复中). Not recovered, their files lost: the 四灵兽挑战 (only later re-runs
+  of 2013–15 survive: its file is the September 2013 one) and 终极神殿's 终极试炼塔; 黑炎龙 (January 2013: only a 2015 panel
   much changed survives, and 夜影之渊's button for it is lost); 永夜三巨头 (红魔, 绿焰, 紫渊:
   a team of two or more, its team panel lost). The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
@@ -1125,10 +1196,12 @@ run pays 晶豆, as its end panel says.
 - The 亚比背包 of 2013 (pet/newpetpackage of December 2012, lost): its 强化 page with the
   特性 (特性晶石, PetCard2: 斗志, 破釜沉舟, 上古之印 …; 奥拉周刊 101 of July 2012) is not
   there; the bag is the earlier 2012 one (信息, 道具, 装扮, 战术卡).
-- Some later copies of mini games ask the server at their end for the bonus of a later
-  activity, which is not answered, and then wait (忍术修炼, 斗魂小星猴, 粽子大作战, 列卡捕鸟,
-  灵兽保卫战, 欢乐萌果果, 抢龙鳞, the 生态园 保卫战 games' 地狱模式); 开心餐厅 and 奥拉大战达斯特
-  are lost.
+- Some later copies of mini games ask at their end for the bonus of a later activity, or load
+  its panel or film (忍术修炼, 粽子大作战, 飞天独角兽, 灵兽保卫战, 对决无双, 飞天奇奇, 欢乐萌果果, the
+  生态园 保卫战 games' 排行榜): the bonus is none, and its panels and films are stand-ins that show
+  nothing. 斗魂小星猴's surviving copy is the March 2013 activity's (it reads that activity's
+  小星猴 and asks its server), and 皇牌空战 needs its lost multiplayer server. 开心餐厅 and
+  奥拉大战达斯特 are lost.
 - 风暴星系's two mini games, 天降神饼 (斗魂平原) and 斗魂小星猴 (虚无长廊): the
   games and their start panels are there, but the surviving (later) files of
   the two rooms no longer have their entrances.

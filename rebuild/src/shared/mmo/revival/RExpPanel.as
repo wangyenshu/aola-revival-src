@@ -24,6 +24,8 @@ package mmo.revival
    import mmo.framework.comm.SocketClient;
    import mmo.framework.comm.SocketClientEvent;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.newbie.NewbieEvent;
+   import mmo.interfaces.newbie.NewbieEventDispatcher;
    import mmo.interfaces.pet.data.IPetDataService;
    import mmo.interfaces.pet.data.PetBriefInfo;
    import mmo.loader.layer.LayerManager;
@@ -76,15 +78,21 @@ package mmo.revival
          // Without a class name: a missing one would leave the 2013 ResScheduler's loader taken.
          else ResScheduler.getResource(ART, function(d:* = null):void { open(); }, "", function(e:* = null):void
          {
-            NewDialog.showFailMessage("经验分配器打不开了。");
+            failed();
          });
+      }
+
+      private static function failed():void
+      {
+         NewDialog.showFailMessage("经验分配器打不开了。");
+         closedNotice();
       }
 
       private static function open():void
       {
          if (!ApplicationDomain.currentDomain.hasDefinition(ART_CLASS))
          {
-            NewDialog.showFailMessage("经验分配器打不开了。");
+            failed();
             return;
          }
          if (current != null) current.close();
@@ -101,7 +109,7 @@ package mmo.revival
             if (parent == null) return;
             if (mc == null)
             {
-               NewDialog.showFailMessage("经验分配器打不开了。");
+               failed();
                return;
             }
             done(mc);
@@ -572,8 +580,16 @@ package mmo.revival
          t.autoSize = align == TextFormatAlign.CENTER ? TextFieldAutoSize.CENTER : align == TextFormatAlign.RIGHT ? TextFieldAutoSize.RIGHT : TextFieldAutoSize.LEFT;
       }
 
+      /** Closed (or not opened): said as the 2013 panel said it (NewbieEvent.ON_CLOSE_SHARE_EXP_PANEL; quest 21 waits for it). */
+      private static function closedNotice():void
+      {
+         try { NewbieEventDispatcher.getInstance().dispatchEvent(new NewbieEvent(NewbieEvent.ON_CLOSE_SHARE_EXP_PANEL)); }
+         catch (err:Error) { RLog.error("exp panel closed", err); }
+      }
+
       public function close():void
       {
+         var was:Boolean = parent != null;
          stopRepeat();
          SocketClient.instance.removeEventListener("2-12", onExp);
          SocketClient.instance.removeEventListener("2-13", onGiven);
@@ -582,6 +598,7 @@ package mmo.revival
          SocketClient.instance.removeEventListener("2234", onLearnt);
          if (parent) parent.removeChild(this);
          if (current == this) current = null;
+         if (was) closedNotice();
       }
    }
 }

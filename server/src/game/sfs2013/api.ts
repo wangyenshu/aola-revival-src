@@ -1,7 +1,8 @@
 // The small JSON API of a shared server (Node: src/node/multi.ts, Cloudflare:
 // src/cloudflare/worker.ts), for the page's start screen:
 //   GET  /__api/status                       -> {ok, online, name, imports, register}
-//   POST /__api/register {name, pass}        -> {ok} or {ok: false, error}   (注册)
+//   POST /__api/register {name, pass, look}  -> {ok} or {ok: false, error}   (注册: 新建奥拉; look,
+//                                              its 形象: game.ts LOOKS)
 //   POST /__api/remember {name, pass}        -> {ok, token} or {ok: false, error}   (记住密码: the
 //                                              page keeps the token, not the password)
 //   POST /__api/forget {name, token}         -> {ok}                         (记住密码 taken off)
@@ -36,6 +37,9 @@ const wrongPass = (error: string | undefined) => error === WRONG;
 const ROUTES = ["/__api/register", "/__api/remember", "/__api/forget", "/__api/rename", "/__api/password", "/__api/save/export", "/__api/save/import"];
 const later = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
+/** A 形象 asked (game.ts LOOKS): a small whole number, else the first. */
+const lookOf = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 16 ? v : 0);
+
 /** addr: the client's address, as its game connection gives it ("ws <ip>": the password lock's). */
 export async function handleApi(host: GameHost, pathname: string, method: string, body: string, addr = ""): Promise<ApiResult> {
   if (method === "OPTIONS") return { status: 204, body: {} };
@@ -43,7 +47,7 @@ export async function handleApi(host: GameHost, pathname: string, method: string
   if (method !== "POST" || !ROUTES.includes(pathname)) {
     return { status: 404, body: { ok: false, error: "not found" } };
   }
-  let p: { name?: unknown; pass?: unknown; to?: unknown; save?: unknown; from?: unknown; now?: unknown };
+  let p: { name?: unknown; pass?: unknown; to?: unknown; save?: unknown; from?: unknown; now?: unknown; look?: unknown };
   try {
     p = JSON.parse(body || "{}");
   } catch {
@@ -56,7 +60,7 @@ export async function handleApi(host: GameHost, pathname: string, method: string
     return { status: 400, body: { ok: false, error, ...extra } };
   };
   if (pathname === "/__api/register") {
-    const error = await host.register(name, pass, addr);
+    const error = await host.register(name, pass, addr, lookOf(p.look));
     return error ? refused(error) : { status: 200, body: { ok: true } };
   }
   if (pathname === "/__api/remember") {

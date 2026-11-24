@@ -96,6 +96,8 @@ export function applyFate(stats: number[], fate: number[] | undefined): number[]
 export interface GymFightRec {
   /** The last won 踢馆 not yet paid, by type, with the 亚比 that ended it. */
   won?: Record<string, number>;
+  /** The 踢馆 ever won, by type. */
+  beaten?: number[];
   /** Day a stone was last given, by type ("每天只能获得一个"). */
   stoneDay?: Record<string, string>;
   /** Types whose first stone (the one a win with the gym's own 亚比 always brings) was given. */
@@ -183,7 +185,15 @@ export interface GymDeps {
 
 /** A won 踢馆 (the battle's onWin): remembered for its panel's bonus command. */
 export function gymWon(o: object, type: number, finalRace: number): void {
-  (gymOf(o).won ??= {})[String(type)] = finalRace;
+  const g = gymOf(o);
+  (g.won ??= {})[String(type)] = finalRace;
+  if (!(g.beaten ??= []).includes(type)) g.beaten.push(type);
+}
+
+/** Whether a 踢馆 has ever been won (saves from before `beaten`: its stone given, or its win not yet paid). */
+export function gymBeaten(o: object, type: number): boolean {
+  const g = gymOf(o);
+  return !!g.beaten?.includes(type) || !!g.firstStone?.includes(type) || g.won?.[String(type)] !== undefined;
 }
 
 /**

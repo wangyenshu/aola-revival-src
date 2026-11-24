@@ -54,6 +54,11 @@ package mmo.play
    import mmo.common.datastructure.ConfuseNumber;
    import mmo.loader.SimpleCLParam;
    import mmo.loader.SimpleCLLoader;
+   import mmo.common.act_operation.PetFunctionShortcut;
+   import mmo.common.movieplayer.KMPlayer;
+   import mmo.interfaces.callback.FunCallInfo;
+   import mmo.play.activity.helper.SceneLoad_Helper;
+   import mmo.play.player.movable.Movable;
    import mmo.play.player.sceneplayer.ScenePetAvatar;
    import mmo.play.task.ITaskInitiallerConfig;
    import mmo.play.task.NewBaseTaskInitialler;
@@ -87,6 +92,8 @@ package mmo.play
          var q21d:ConfuseNumber, q21e:SimpleCLParam, q21f:SimpleCLLoader;
          var q22:ITaskInitiallerConfig, q23:NewBaseTaskInitialler, q24:TaskHelper, q25:TaskInitiallerConfig;
          var q26:ActClientSender, q27:Tracer;
+         // Main-domain classes of the lost 2013 play.swf that era and later modules name.
+         var r1:PetFunctionShortcut, r2:KMPlayer, r3:FunCallInfo, r4:SceneLoad_Helper, r5:Movable;
       }
    }
 }

@@ -32,8 +32,8 @@
 import { MONEY_MAX } from "./money.ts";
 import { recordWin } from "./wins.ts";
 import { settleTasks, stepsByPetWin, type TaskOwner } from "./tasks.ts";
-import { wildDrop, type ActsOwner } from "./planetacts.ts";
-import { FB_TIMES, betterGrade, ensureFbSpecies, fbBossBeaten, fbByName, fbGrade, fbOfRoom, fbPay, fbRoomPets, fbSpecies, FBS, type FbRec } from "./fb.ts";
+import { addItem, wildDrop, type ActsOwner } from "./planetacts.ts";
+import { FB_TIMES, betterGrade, ensureFbSpecies, fbBossBeaten, fbByName, fbGrade, fbMedals, fbOfRoom, fbPay, fbRoomPets, fbSpecies, FBS, type FbRec } from "./fb.ts";
 import {
   catchLevel,
   evolutionAt,
@@ -62,6 +62,7 @@ import { PET_CARD, PET_CARDS, cardDrop } from "./petcards.ts";
 import { costumeDrop, GUARDIAN_SUITS, WUSHEN_RACES, WUSHEN_SUIT } from "./costumes.ts";
 import { installSandbox } from "./sandbox.ts";
 import { applyFate, dollLevel, DARK_DOLLS, gymOf, gymWon, installGyms, mazeDoll, rollFate, towerFloorWon, waterAttacker, waterRunEnd, GYM_DARK, WATER_BLESS, WATER_ROUNDS, GYM_LIGHT, GYM_MASTERS, GYM_THUNDER, GYM_TOWER, TOWER_FLOORS as THUNDER_FLOORS } from "./gyms.ts";
+import { fateFightPay } from "./fatedoll.ts";
 import { sceneOfRoom, type World, type XtContext } from "./server.ts";
 import { registerFights } from "./fighting.ts";
 import { markDic, MET, NEW_RECORD, OWNED } from "./petdic.ts";
@@ -71,6 +72,9 @@ import { installTeamBattles, type Team, type TeamFight } from "./teambattle.ts";
 import type { Session } from "../../core/emulator.ts";
 import { AUTO_EVERY, FIELDS, fieldByName, fieldsOfTrait, syOf, type FieldAct, type FieldRule } from "./shengyu.ts";
 import type { Boosts, PetItemOwner } from "./petitems.ts";
+
+/** The first 属性 of the 超系 (超数码, 23): a 亚比 of 23 or more has 超系力量. */
+const CHAO_FIRST = ATTRS.超数码;
 
 // ---------------------------------------------------------------- skill effects
 
@@ -126,6 +130,12 @@ interface TurnFlags {
   protect?: boolean;
   /** 满状态复活并令对方害怕: the status on the one who felled it. */
   endureStatus?: StatusName;
+  /** 恢复满状态并秒杀对方 (batch I): the one who felled it falls. */
+  endureKo?: boolean;
+  /** 吸收本回合受到的伤害作为护盾 (batch I): this round's blows become 护盾. */
+  absorbShield?: boolean;
+  /** The other's share of its 体力 as this one acted (出手时对方体力值不小于一半). */
+  foeHpAtUse?: number;
   shield?: NonNullable<SkillEffects["shield"]>;
   endure?: boolean;
   /** endure: once a battle (只能复活1次). */
@@ -486,7 +496,7 @@ function foeSide(fx: SkillEffects): SkillEffects {
     "absorbHit", "field", "summon", "nextOut", "nextFullHeal", "reviveNext", "makeShield", "resetSelf", "restoreOwn", "cure", "unstatus", "sleepAfter", "baseUp", "trait", "ppSelf", "ppSelfAll",
     "ppSelfChance", "selfBad", "lock", "rollout", "charge", "chargeTurns", "chargeFirst", "wholeField", "copyFoeUps", "clearBothUps", "resetStats", "swapStages", "swapOwnStages", "passDowns",
     "passAll", "passStatus", "painSplit", "swapHp", "swapHpRatio", "healBoth", "bothFaint", "fade", "failHeal", "atkToDef", "perLowered", "guardByCleared", "valueCutAll", "clearAllTimed",
-    "onKill", "healOnKO", "fuseElements", "ppBoth", "trigger", "spend", "selfBadIf"] as const) delete (out as unknown as Record<string, unknown>)[k];
+    "onKill", "healOnKO", "fuseElements", "ppBoth", "trigger", "spend", "selfBadIf", "reviveKo", "absorbShieldIf", "repeatIf", "oneOf"] as const) delete (out as unknown as Record<string, unknown>)[k];
   return out;
 }
 
@@ -1082,8 +1092,20 @@ export class BattleEngine {
     for (const x of live(f, "onbreak")) {
       if (x.stats && x.delta) this.stage(f, f, x.stats, x.delta, lines);
       if (x.status && by.pet.hp > 0) this.applyStatus(by, x.status, lines);
+      if (x.poison && by.pet.hp > 0) this.poison(b, f, by, x.poison, lines);
       if (x.then) this.applyThen(b, f, x.then, lines);
     }
+  }
+
+  /**
+   * 毒伤 (batch I: 星魔, 亚诺): layers on target, each 1/16 of its most 体力 at a round's end (RECONSTRUCTED),
+   * for as long as the giver stays out (自身退场时毒伤消失: arrive).
+   */
+  private poison(b: Battle, giver: Fighter, target: Fighter, n: number, lines: string[]): void {
+    if (target.pet.hp <= 0 || target === giver) return;
+    this.addStack(target, "毒伤", n, lines, giver);
+    if (!target.timed.some((y) => y.kind === "dot" && y.from === "毒伤" && y.left > 0))
+      target.timed.push({ who: "foe", kind: "dot", turns: 99, left: 99, f: 1 / 16, from: "毒伤", perMarkOf: "毒伤", giverLeaves: true, giverSlot: giver.slot, at: b.turn } as Live);
   }
 
   // ---------------------------------------------------------------- 超奥义 (pmdata species ao)
@@ -1174,6 +1196,15 @@ export class BattleEngine {
   /** A 亚比 out on the field: its 特性's field comes (else it meets the field's 上场 act). */
   private arrive(b: Battle, f: Fighter, lines: string[]): number {
     f.cameRound = b.turn;
+    // 自身退场时毒伤消失: the one who gave it has left its side's place.
+    for (const o of b.all ?? [b.mine, b.wild]) {
+      if (o === f || o.slot === f.slot) continue;
+      const gone = o.timed.filter((y) => y.giverLeaves && y.giverSlot === f.slot && y.left > 0);
+      for (const y of gone) {
+        y.left = 0;
+        if (y.perMarkOf && o.stacks) o.stacks[this.markKey(o, y.perMarkOf)] = 0;
+      }
+    }
     // 为自己下一只出场的亚比提升全属性1级: the levels left for it.
     const up = b.nextUp?.[f.slot];
     if (up?.length && f.pet.hp > 0) {
@@ -1340,6 +1371,8 @@ export class BattleEngine {
       return c.markCmp.op === ">" ? a > d : c.markCmp.op === "<" ? a < d : a === d;
     }
     if ("rolloutFirst" in c) return !(att.lock && att.lock.id === att.last);
+    if ("charged" in c) return (att.chargeTotal ?? 0) === c.charged;
+    if ("foeHalfAtUse" in c) return (att.turn.foeHpAtUse ?? hp(def)) >= 0.5;
     return false;
   }
 
@@ -1615,6 +1648,11 @@ export class BattleEngine {
         ...(fx.restoreOwn ? { restoreOwn: { ...fx.restoreOwn, chance: d2(fx.restoreOwn.chance) } } : {}),
       };
     }
+    // …或… (batch I): one of them with this use (and with each repeat, repeatIf).
+    const oneOf = fx.oneOf;
+    if (oneOf?.length) fx = mergeFx({ ...fx, oneOf: undefined }, oneOf[Math.floor(this.rng() * oneOf.length)]);
+    // 对方每层毒伤额外增加吸取比例5% (batch I).
+    if (fx.dmgPerFoeMark && fx.dmg?.kind === "maxFrac" && def !== att) fx = { ...fx, dmg: { kind: "maxFrac", f: fx.dmg.f + fx.dmgPerFoeMark.add * layersOf(def, fx.dmgPerFoeMark.name) } };
     // 每层X…: before the blow, more hits, power and 秒杀 for the layers there are (used up after).
     for (const pl of fx.perLayer ?? []) {
       const n = layersOf(pl.from === "foe" ? def : att, pl.name);
@@ -1705,9 +1743,15 @@ export class BattleEngine {
     if (!extra) {
       lines.push(`${name}使用了${sk.n}！`);
       att.turn.hpAtUse = att.pet.hp;
+      att.turn.foeHpAtUse = def.pet.hp / Math.max(1, def.stats[0]);
       // 当拥有X的亚比使用特殊攻击时提升自身特防1级 (超级力量·魄): what its use gives the one who marked it.
       const giver = this.other(b, att);
       for (const x of live(att, "onuse")) {
+        // 使用后3回合内自己使用超光技能有概率提升自己全属性1级: the holder's own, by its 属性.
+        if (x.useAttr !== undefined) {
+          if (sk.t === x.useAttr && x.stats?.length && this.chance(x.chance ?? 100)) this.stage(att, att, x.stats, x.delta ?? 1, lines);
+          continue;
+        }
         if (!x.useKinds?.includes(sk.k) || giver.pet.hp <= 0) continue;
         if (x.stats?.length) this.stage(giver, giver, x.stats, x.delta ?? 1, lines);
         if (x.then) this.applyThen(b, giver, x.then, lines);
@@ -1875,6 +1919,7 @@ export class BattleEngine {
     if (fx.endure === "revive" && !(fx.reviveOnce && att.reviveUsed) && this.chance(fx.reviveChance ?? 100)) {
       att.turn.endure = true;
       if (fx.reviveStatus) att.turn.endureStatus = fx.reviveStatus;
+      if (fx.reviveKo) att.turn.endureKo = true;
       if (fx.reviveF !== undefined) att.turn.endureF = fx.reviveF;
       if (fx.reviveOnce) att.turn.endureOnce = true;
     }
@@ -1883,6 +1928,7 @@ export class BattleEngine {
     if (fx.grudge) att.turn.grudge = true;
     if (fx.hold) att.turn.hold = true;
     if (fx.absorbHit) att.turn.absorb = true;
+    if (fx.absorbShieldIf && this.holds(fx.absorbShieldIf, b, att, def)) att.turn.absorbShield = true;
 
     const aims = aimsAtFoe(sk, fx) && def !== att;
     // 若对方不出手攻击，则技能使用失败 (强袭陷阱).
@@ -2216,6 +2262,11 @@ export class BattleEngine {
       this.applyStatus(att, BAD_STATUSES[Math.floor(this.rng() * BAD_STATUSES.length)], lines);
       if (fx.selfBad.heal) heal += this.heal(att, fx.selfBad.heal);
     }
+    // 令对方附带毒伤，毒伤可叠加 (batch I).
+    if (aims && fx.poison && def !== att && def.pet.hp > 0) {
+      this.poison(b, att, def, fx.poison, lines);
+      landed = true;
+    }
     // 获得N层X: marks with layers on the user or the other.
     for (const sx of fx.stacks ?? []) {
       if (sx.cond && !this.holds(sx.cond, b, att, def, ctx)) continue;
@@ -2257,6 +2308,7 @@ export class BattleEngine {
     for (const pl of fx.perLayer ?? []) {
       const holder = pl.from === "foe" ? def : att;
       if (pl.from === "foe" && def === att) continue;
+      if (pl.cond && !this.holds(pl.cond, b, att, def, ctx)) continue;
       const n = layersOf(holder, pl.name);
       if (n <= 0) continue;
       if (!pl.keep) {
@@ -2280,6 +2332,11 @@ export class BattleEngine {
             if (pick.length) this.stage(on, att, pick, up.delta, lines);
           }
         }
+      }
+      // 消耗的印越多持续回合中免疫伤害概率越高 (batch I): a dodge, its chance a layer (at most 90%).
+      if (pl.dodge) {
+        const c = Math.min(90, pl.dodge * n);
+        att.timed.push({ who: "self", kind: "dodge", phys: c, spec: c, turns: pl.dodgeTurns ?? 3, left: pl.dodgeTurns ?? 3, from: sk.n } as Live);
       }
       // 每消耗1层印记保护属性1回合.
       if (pl.guard) att.timed.push({ who: "self", kind: "guard", turns: pl.guard * n, left: pl.guard * n, from: sk.n } as Live);
@@ -2306,6 +2363,11 @@ export class BattleEngine {
     if (aims && fx.clearFoeTimed && def !== att && def.timed.length && this.holds(fx.clearFoeTimedIf, b, att, def, ctx)) {
       this.dropTimed(def);
       lines.push(`${petName(t, def)}身上的持续效果被清空了！`);
+      landed = true;
+    }
+    // 清空超土系以外亚比身上的持续技能效果 (batch I): of each 亚比 not of that 属性.
+    if (fx.clearTimedNotAttr !== undefined) {
+      for (const F of def === att ? [att] : [att, def]) if (!F.types.includes(fx.clearTimedNotAttr)) this.dropTimed(F);
       landed = true;
     }
     // 清空全场…所有持续技能效果 (耀光重生, 无间混沌): both.
@@ -2420,6 +2482,13 @@ export class BattleEngine {
     // What lasts. A 潜能 or 战界奥义 that gives no turns: the whole battle.
     const whole = sk.ao !== undefined && sk.ao > 0 && !/\d+回合|回合内/.test(sk.d);
     if (!releasing && this.lasting(b, att, def, fx, lines, plain(sk.n), ctx, whole)) landed = true;
+    // 每箭造成1回合的100点流血效果 (batch I): the bleeding of the hits that landed.
+    if (aims && fx.bleed && def !== att && def.pet.hp > 0 && (ctx.hits ?? 0) > 0) {
+      const n = fx.bleed.n * (ctx.hits ?? 0) * (fx.bleed.doubleIf && this.holds(fx.bleed.doubleIf, b, att, def, ctx) ? 2 : 1);
+      def.timed.push({ who: "foe", kind: "dot", turns: fx.bleed.turns, left: fx.bleed.turns, n, from: "流血", at: b.turn } as Live);
+      lines.push(`${petName(t, def)}开始流血了！`);
+      landed = true;
+    }
     // 若先手则触发技能X的效果: what that skill does (not its blow).
     for (const tr of fx.trigger ?? []) {
       if (att.pet.hp <= 0 || !this.holds(tr.cond, b, att, def, ctx) || !this.chance(tr.chance)) continue;
@@ -2427,6 +2496,16 @@ export class BattleEngine {
       this.applyThen(b, att, tr.then, lines);
       if (att.pet.hp > hp0) selfHp += att.pet.hp - hp0;
       landed = true;
+    }
+    // 使用后体力值低于最大体力值80%则可重复触发技能X (batch I): what it does, again, while that holds.
+    if (fx.repeatIf && !extra) {
+      for (let i = 0; i < fx.repeatIf.max && att.pet.hp > 0 && this.holds(fx.repeatIf.cond, b, att, def, ctx); i++) {
+        const again = oneOf?.length ? oneOf[Math.floor(this.rng() * oneOf.length)] : { ...fx, repeatIf: undefined };
+        const hp0 = att.pet.hp;
+        lines.push(`${name}再次触发了${sk.n}！`);
+        this.applyThen(b, att, again, lines);
+        if (att.pet.hp > hp0) selfHp += att.pet.hp - hp0;
+      }
     }
     if (aims && fx.trap) def.trapped = Math.max(def.trapped, this.int(fx.trap[0], fx.trap[1]));
     if (aims && fx.forceSwitch && def.pet.hp > 0 && this.holds(fx.forceSwitchIf, b, att, def, ctx) && this.chance(fx.forceSwitchChance ?? 100)) {
@@ -2647,7 +2726,7 @@ export class BattleEngine {
         continue;
       }
       // 免疫超火技能伤害: only that 属性; 闪避非必中技能: not a blow sure to hit.
-      const dodgeOn = (x: Live) => (!x.ifFoeMark || layersOf(att, x.ifFoeMark) > 0) && (!x.ifWeaker || att.stats[2] + att.stats[4] < def.stats[2] + def.stats[4]) && (x.dodgeAttr === undefined || x.dodgeAttr === sk.t) && (x.dodgeNotAttr === undefined || x.dodgeNotAttr !== sk.t) && (!x.notSure || !sureHit);
+      const dodgeOn = (x: Live) => (!x.ifFoeMark || layersOf(att, x.ifFoeMark) > 0) && (!x.ifWeaker || att.stats[2] + att.stats[4] < def.stats[2] + def.stats[4]) && (x.dodgeAttr === undefined || x.dodgeAttr === sk.t) && (x.dodgeNotAttr === undefined || x.dodgeNotAttr !== sk.t) && (!x.notSure || !sureHit) && (!x.noMark || layersOf(def, x.noMark) <= 0);
       if (!fx.pierce && live(def, "dodge").some((x) => kindOk(x) !== undefined && dodgeOn(x) && this.chance(kindOk(x)!))) {
         dodged++;
         continue;
@@ -2709,6 +2788,13 @@ export class BattleEngine {
         blocked++;
         continue;
       }
+      // 卧龙状态下吸收本回合受到的伤害作为护盾 (batch I): the blow becomes 护盾.
+      if (def.turn.absorbShield && dmg > 0) {
+        def.armour = (def.armour ?? 0) + dmg;
+        lines.push(`${petName(t, def)}将${dmg}点伤害化为了护盾！`);
+        soaked++;
+        continue;
+      }
       if ((def.turn.absorb || live(def, "soak").some((x) => this.chance(x.chance ?? 100))) && dmg > 0) {
         out.foeHeal += this.heal(def, dmg);
         soaked++;
@@ -2753,6 +2839,11 @@ export class BattleEngine {
         if (def.turn.endureOnce) def.reviveUsed = true;
         lines.push(f < 1 ? `${dn}复活了！` : `${dn}满状态复活了！`);
         if (def.turn.endureStatus && att.pet.hp > 0) this.applyStatus(att, def.turn.endureStatus, lines);
+        // 恢复满状态并秒杀对方.
+        if (def.turn.endureKo && att.pet.hp > 0 && att !== def) {
+          att.pet.hp = 0;
+          lines.push("秒杀！", `${petName(this.t, att)}倒下了！`);
+        }
       } else if (def.pet.hp <= 0 && def.revive) {
         def.revive = false;
         def.pet.hp = def.stats[0];
@@ -3045,6 +3136,8 @@ export class BattleEngine {
     if (fx.rollout && grown > 0) power = fx.rollout.add !== undefined ? power + fx.rollout.add * grown : power * 2 ** grown;
     if (fx.perHitPower) power += fx.perHitPower * i;
     if (fx.powerByHp) power = hpPower(fx.powerByHp, sk.p, att, def);
+    // 自身最大体力值越高威力越大 (batch I): RECONSTRUCTED, a fifth of the most 体力, from 60 to 400.
+    if (fx.powerByMaxHp) power = Math.max(60, Math.min(400, Math.floor(att.stats[0] / 5)));
     // 消耗所有X，每层使技能威力提升N: the user's layers of that mark.
     if (fx.stackPower) {
       const holder = fx.stackPower.from === "foe" ? def : att;
@@ -3127,7 +3220,7 @@ export class BattleEngine {
     const toUser = fx.fate === undefined || this.chance(fx.fate);
     let failed = false;
     // 重置…, then the changes (焚羽新生: 重置全场状态，提升全场亚比双防2级): the reset comes first.
-    if (fx.resetFoe && aims && def !== att && this.chance(fx.resetFoeChance ?? 100)) for (const k of ALL_KEYS) def.stages[k] = 0;
+    if (fx.resetFoe && aims && def !== att && this.holds(fx.resetFoeIf, b, att, def, ctx) && this.chance(fx.resetFoeChance ?? 100)) for (const k of ALL_KEYS) def.stages[k] = 0;
     if (fx.resetSelf) for (const k of ALL_KEYS) att.stages[k] = 0;
     for (const ch of fx.stages) {
       if (fx.stagesIfCrit && !ctx.crit) continue;
@@ -3622,6 +3715,14 @@ export class BattleEngine {
         // Waiting on a state, a status or a mark: it does nothing this round, but lasts.
         if (!active(f, x)) continue;
         switch (x.kind) {
+          case "maxHp":
+            // 每在场1回合提升值增加100点 (歃血为神, batch I): more each round it stays out.
+            if (x.grow && f.pet.hp > 0) {
+              f.stats[0] += x.grow;
+              f.pet.hp += x.grow;
+              x.n = (x.n ?? 0) + x.grow;
+            }
+            break;
           case "regen":
             // 森罗圣域中自己每回合回复…: only while the field is out; 当对方拥有X的亚比在场时: while the other carries it.
             if (x.whileField && !(b.sy && b.sy.id === fieldByName(this.t.pm.weather, x.whileField))) break;
@@ -3638,10 +3739,14 @@ export class BattleEngine {
           case "dot":
             // 对冰系亚比无效.
             if (x.attr !== undefined && f.types.includes(x.attr)) break;
+            // 对对方全场没有超系力量的亚比 (batch I): none on a 亚比 of a 超系.
+            if (x.exceptChao && f.types.some((a) => a >= CHAO_FIRST)) break;
+            if (x.perMarkOf && layersOf(f, x.perMarkOf) <= 0) break;
             if (this.chance(x.chance ?? 100)) {
               // 对方速度等级越低扣除越多 (战龙领域): as the 速度 of the extra damage (100 - 60 × 等级, at least 100).
               const n = x.bySpeed ? Math.max(x.n ?? 100, (x.n ?? 100) - 60 * f.stages.spd) : x.n;
-              const l = lose(f, n ?? (x.a !== undefined ? this.int(x.a, x.b ?? x.a) : max * (x.f ?? 0)), x.from === "诅咒" ? `${name}受到了诅咒的伤害！` : `${name}受到了伤害！`);
+              const k = x.perMarkOf ? layersOf(f, x.perMarkOf) : 1;
+              const l = lose(f, k * (n ?? (x.a !== undefined ? this.int(x.a, x.b ?? x.a) : max * (x.f ?? 0))), x.from === "诅咒" ? `${name}受到了诅咒的伤害！` : x.from === "毒伤" ? `${name}受到了毒伤的伤害！` : `${name}受到了伤害！`);
               if (l > 0 && o.pet.hp > 0) {
                 // 将诅咒造成的伤害值用于回复自身 / 将炽火令燃烧伤害的2倍转化为自身体力值.
                 if (x.healOther) gain(o, l, `${petName(this.t, o)}回复了体力！`);
@@ -4280,6 +4385,20 @@ export const GUARDIANS: [string, string][] = [
   ["31697,21697,11697", "60,80,100"],
   // 蓝羽灵者 (迷境花园, January 2013): three forms fought from its panel (RECONSTRUCTED levels).
   ["31394,21394,11394", "60,80,100"],
+  // 星际寻宝 (18 November 2011, STAR_HUNT): 伊莎女王 (Lv20), 蓝鹰斗士 (Lv30), 歌拉迪 (RECONSTRUCTED Lv40).
+  ["10039", "20"], ["10084", "30"], ["10075", "40"],
+];
+
+/**
+ * 星际寻宝 (the 守护BOSS of 18 November 2011; its panels and scenes' files are lost): 伊莎女王 in 艾夕区,
+ * then 蓝鹰斗士 at 思伍德区's 生命之树, then 歌拉迪 at 沃尔特区's 回音海岸, one after another, each win
+ * telling where the next waits; each brings experience, 晶币 (RECONSTRUCTED amounts) and its 亚比蛋.
+ * [boss, 晶币, the clue its win gives].
+ */
+export const STAR_HUNT: [number, number, string][] = [
+  [10039, 200, "蓝鹰斗士在思伍德区的生命之树等着你！"],
+  [10084, 300, "歌拉迪在沃尔特区的回音海岸等着你！"],
+  [10075, 400, ""],
 ];
 
 /** The 亚比 whose skill film the game has (petlearning/petlearning<race>: 艾尔利克 192 and 230). */
@@ -4408,9 +4527,9 @@ export function guardianSpecies(t: PetTables, asked: number): number {
  * The 亚比蛋 a win over this 守护者 form brings, else 0: the last form's, of its line or BOSS_EGGS;
  * none for 终极麦斗王's first two (麦斗王 and 战魂猛犸: the 麦斗猪蛋 comes with the last).
  */
-export function guardianEgg(t: PetTables, asked: number, index: number): number {
+export function guardianEgg(t: PetTables, asked: number, index: number, anyForm = false): number {
   if (asked in BOSS_EGGS) return BOSS_EGGS[asked];
-  if (asked === 14523 || asked === 11514 || !lastGuardianForm(asked, index)) return 0;
+  if (asked === 14523 || asked === 11514 || (!anyForm && !lastGuardianForm(asked, index))) return 0;
   return eggOfLine(t, guardianSpecies(t, asked));
 }
 
@@ -4434,6 +4553,45 @@ export const MEMBER_ARENA_BOSSES: Record<string, number[]> = {
 };
 /** The bosses whose win passes a floor (the scenes that then regPassLevel): 84_4 (game.ts). */
 export const MEMBER_ARENA_PASS: Record<number, number[]> = { 1: [70536, 70560], 2: [70329], 3: [70311] };
+/**
+ * What a won fight with a floor's boss brings: the materials of the 堡垒's exchanges (exchanges.ts;
+ * materialdata: 暗黑石块 “震天石魔掉落物品”, 暗黑藤蔓 the 扭扭暗黑王's, SR零件 “SR战士系列掉落物品”, 强袭装甲
+ * “强袭SR所需的零件”, 八爪鱼墨水 the 电击八爪鱼's, 黑暗之刃 the 黑暗守卫's). The counts a win are RECONSTRUCTED.
+ */
+export const FORTRESS_DROPS: Record<number, [item: number, count: number][]> = {
+  70536: [[351, 2]],
+  70560: [[352, 2]],
+  70328: [[268, 5]],
+  70329: [[268, 5], [269, 1]],
+  70311: [[353, 1]],
+  70436: [[394, 1]],
+};
+const FORTRESS_ITEM_NAMES: Record<number, string> = { 351: "暗黑石块", 352: "暗黑藤蔓", 268: "SR零件", 269: "强袭装甲", 353: "八爪鱼墨水", 394: "黑暗之刃" };
+
+/** A 命运玩偶 beaten in 好运 0 or 1: 99 晶币 or 9 流星碎片, and the words of the battle's end. */
+export function fateDollWon(o: PetOwner, now: number): Msg[] {
+  const pay = fateFightPay(o, now);
+  if (pay?.coins) {
+    const rec = o as PetOwner & { score?: number };
+    rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + pay.coins);
+    return [["onScoreUpdated", { score: rec.score }], [NOTE, { text: `获得了${pay.coins}晶币！`, bn: { type: 100, id: -1, num: pay.coins } }]];
+  }
+  if (pay?.item) {
+    const [id, n] = pay.item;
+    return [...addItem(o as ActsOwner, id, n), [NOTE, { text: `获得了${n}个流星碎片！`, bn: { type: 2, id, num: n } }]];
+  }
+  return [];
+}
+
+/** A 黑星堡垒 boss beaten: its drops into the bag, and the words and MaterialGetPanel of the battle's end. */
+export function fortressDrop(o: PetOwner, boss: number): Msg[] {
+  const out: Msg[] = [];
+  for (const [id, n] of FORTRESS_DROPS[boss] ?? []) {
+    out.push(...addItem(o as ActsOwner, id, n));
+    out.push([NOTE, { text: `获得了${n}个${FORTRESS_ITEM_NAMES[id] ?? "材料"}！`, bn: { type: 2, id, num: n } }]);
+  }
+  return out;
+}
 /** The NPC's 亚比 per mode (新手训练, 小试身手, 勇士挑战). RECONSTRUCTED. */
 const NPC_LEVELS = [8, 18, 30];
 /**
@@ -4773,11 +4931,11 @@ export function installBattles(world: World, deps: BattleDeps): void {
       return void (await begin(ctx, floor.race, floor.level, false, (o) => towerFloorWon(o, layer, deps.now?.() ?? Date.now())));
     }
     if (type === GYM_DARK && Number(ctx.params.raceId) > 0) {
-      // 命运玩偶 only (their four numbers), at their own levels.
+      // 命运玩偶 only (their four numbers), at their own levels; won in 好运 0 or 1, its 好运奖励 (fatedoll.ts).
       const raceId = Number(ctx.params.raceId) | 0;
       if (!DARK_DOLLS.includes(raceId)) return refuse("这个挑战现在还不能进行哦！");
       ctx.reply({ res: true });
-      return void (await begin(ctx, raceId % 10000, dollLevel(raceId), false, undefined, raceId));
+      return void (await begin(ctx, raceId % 10000, dollLevel(raceId), false, (o) => fateDollWon(o, deps.now?.() ?? Date.now()), raceId));
     }
     // 玩偶迷阵 (gyms.ts): 54_22 {type: 88, id: 2}, the run's next 命运玩偶, 幻冥's 战斗祝福 on both.
     if (type === GYM_DARK && (Number(ctx.params.id) | 0) === 2) {
@@ -4871,7 +5029,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
         return ctx.reply({ msg: "这个挑战现在还不能进行哦！" }, "2303");
       }
       const level = MEMBER_ARENA_LEVELS[rm] ?? 60;
-      return void (await begin(ctx, mi % 10000, level, false, undefined, mi));
+      return void (await begin(ctx, mi % 10000, level, false, (o) => fortressDrop(o, mi), mi));
     }
     const type = Number(ctx.params.type);
     if (type >= GYM_THUNDER && type <= GYM_LIGHT) return gymFight(ctx, type);
@@ -5245,11 +5403,15 @@ export function installBattles(world: World, deps: BattleDeps): void {
       best[wc.lv] = betterGrade(best[wc.lv], gr);
       const coins = fbPay(wc.lv, gr);
       (who.o as { score?: number }).score = ((who.o as { score?: number }).score ?? 0) + coins;
+      // The 副本's 奖章 (exchanged at its door: exchanges.ts).
+      const medals = fbMedals(wc.id, wc.lv);
+      const amounts = medals.flatMap(([id, n]) => addItem(who.o as ActsOwner, id, n));
       wr.cur = null;
       await deps.save(who.o);
       const tell = (cmd: string, body: Record<string, unknown>) => (who.o === o ? ctx.reply(body, cmd) : world.push(who.s, cmd, body));
       tell("onScoreUpdated", { score: (who.o as { score?: number }).score });
-      tell("fb_4", { fin: true, bn: [{ type: 100, id: -1, num: coins }], gr, tm });
+      for (const [cmd, body] of amounts) tell(cmd, body);
+      tell("fb_4", { fin: true, bn: [{ type: 100, id: -1, num: coins }, ...medals.map(([id, num]) => ({ type: 2, id, num }))], gr, tm });
     }
   });
   world.xt("PetExtension.54_17", async (ctx) => {
@@ -5315,9 +5477,11 @@ export function installBattles(world: World, deps: BattleDeps): void {
   });
 
   /** What beating a 守护者's form brings (its 亚比蛋 after the last form, a 战术卡 or a part of its suit now and then). */
-  const bossWin = (t: PetTables, asked: number, index: number): NonNullable<Battle["onWin"]> => {
+  // anyForm: a team beat the whole group at once (组队挑战): each 守护者's egg, the first of a line of
+  // forms (海洋守护者 伊泽 before 迦娜) as well as its last.
+  const bossWin = (t: PetTables, asked: number, index: number, anyForm = false): NonNullable<Battle["onWin"]> => {
     const species = guardianSpecies(t, asked);
-    const egg = guardianEgg(t, asked, index);
+    const egg = guardianEgg(t, asked, index, anyForm);
     const mark = BOSS_MARKS[asked];
     const bossName = nameOf(t, species);
     return (o) => {
@@ -5341,6 +5505,13 @@ export function installBattles(world: World, deps: BattleDeps): void {
         again = marks.includes(mark);
         if (!again) marks.push(mark);
       }
+      // 星际寻宝: its 晶币 and the clue to the next.
+      const hunt = STAR_HUNT.find(([id]) => id === asked);
+      if (hunt) {
+        const rec = o as { score?: number };
+        rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + hunt[1]);
+        out.push(["onScoreUpdated", { score: rec.score }], [NOTE, { text: `获得了${hunt[1]}晶币！${hunt[2]}` }]);
+      }
       if (!egg || (again && FIRST_WIN_ONLY.has(asked))) return out;
       const eggs = (items["5"] ??= {});
       eggs[String(egg)] = (eggs[String(egg)] ?? 0) + 1;
@@ -5355,6 +5526,13 @@ export function installBattles(world: World, deps: BattleDeps): void {
     const index = Math.max(0, Number(ctx.params.index) | 0);
     if (!isGuardian(asked)) return ctx.reply({ msg: "这里没有可以挑战的守护者。" }, "2303");
     const t = await deps.tables();
+    // 星际寻宝: one after another (按顺序依次挑战).
+    const at = STAR_HUNT.findIndex(([id]) => id === asked);
+    if (at > 0) {
+      const wins = ((await deps.load(ctx)) as { bossWins?: Record<string, number> }).bossWins ?? {};
+      const before = nameOf(t, guardianSpecies(t, STAR_HUNT[at - 1][0]));
+      if (!wins[before]) return ctx.reply({ msg: `星际寻宝要按顺序挑战哦，先去战胜${before}吧！` }, "2303");
+    }
     // 组队挑战 (teambattle.ts): the 守护者 a team fights together, all of them at once.
     const group = TEAM_BOSSES.find((g) => g.includes(asked));
     if (await teams.inTeam(ctx)) {
@@ -5364,7 +5542,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
         foes: group.map((id) => ({ race: guardianSpecies(t2, id), level: guardianLevel(id, guardianIndex(id)), asked: id })),
         asked,
         boss: asked,
-        onWin: (o) => group.flatMap((id) => bossWin(t2, id, guardianIndex(id))(o)),
+        onWin: (o) => group.flatMap((id) => bossWin(t2, id, guardianIndex(id), true)(o)),
       }));
     }
     await begin(ctx, guardianSpecies(t, asked), guardianLevel(asked, index), false, bossWin(t, asked, index), asked);

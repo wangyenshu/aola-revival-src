@@ -8,6 +8,9 @@
   "Levels: only 星云宝地's 18 and 26 come from a 2012 source; the others are RECONSTRUCTED around them",
   "(first forms 16-20, second forms 24-28, rares 22-26). Forms only the later dictionary names are left out."
  ],
+ "not_wild": {
+  "712": "白京京: raised from a 小京京 at 白京京之心 (海枯之海), not met wild, though the November 2012 map names it among 海枯之星's rares"
+ },
  "rooms": {
   "giantcordillera1": {
    "pets": [

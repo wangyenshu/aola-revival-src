@@ -42,6 +42,35 @@ package mmo.revival
          return out;
       }
 
+      /** The base64 text of the bytes (with "=" at its end). */
+      public static function encode(b:ByteArray):String
+      {
+         var codes:Array = [];
+         for (var c:int = 0; c < 64; c++) codes[c] = CHARS.charCodeAt(c);
+         var parts:Array = [];
+         var run:Array = [];
+         var n:int = b.length;
+         var i:int = 0;
+         var v:int;
+         for (; i + 2 < n; i += 3)
+         {
+            v = (b[i] << 16) | (b[i + 1] << 8) | b[i + 2];
+            run.push(codes[v >> 18], codes[(v >> 12) & 63], codes[(v >> 6) & 63], codes[v & 63]);
+            if (run.length >= 8192)
+            {
+               parts.push(String.fromCharCode.apply(null, run));
+               run.length = 0;
+            }
+         }
+         if (i < n)
+         {
+            v = b[i] << 16 | (i + 1 < n ? b[i + 1] << 8 : 0);
+            run.push(codes[v >> 18], codes[(v >> 12) & 63], i + 1 < n ? codes[(v >> 6) & 63] : 61, 61);
+         }
+         if (run.length > 0) parts.push(String.fromCharCode.apply(null, run));
+         return parts.join("");
+      }
+
       /** The bytes of a data: URL ("data:image/png;base64,…"); null when it is not one in base64. */
       public static function fromDataUrl(url:String):ByteArray
       {

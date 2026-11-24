@@ -5,6 +5,7 @@ import {
   LB_BEANS_PER_WEEK,
   LB_POINTS_PER_BEAN,
   LB_REWARDS,
+  LATER_BONUS,
   installMiniGames,
   lbLevel,
   type LimitBombRow,
@@ -91,4 +92,17 @@ test("极限轰炸: 军衔奖励 once each, from the 军衔 of its row", async (
   assert.ok((await last("89_22", { index: 0 })).bn);
   assert.deepEqual(await last("89_23"), { flag: 3, score: 8000 });
   assert.equal(rec.score, LB_REWARDS[0][1] + LB_REWARDS[1][1]);
+});
+
+test("the later copies of the config's games get their activities' “no” at their end", async () => {
+  const handlers = new Map<string, XtHandler>();
+  const world = { xt: (k: string, h: XtHandler) => (handlers.set(k, h), world) } as unknown as World;
+  installMiniGames(world, { load: async () => ({}), save: async () => {} });
+  for (const [key, reply] of Object.entries(LATER_BONUS)) {
+    const out: [string | undefined, Record<string, unknown>][] = [];
+    const ctx = { params: {}, player: { name: "小奥拉" }, reply: (o: Record<string, unknown>, c?: string) => out.push([c, o]) } as unknown as XtContext;
+    await handlers.get(key)!(ctx, key);
+    assert.deepEqual(out, [[key.split(".")[1], reply]], key);
+  }
+  assert.deepEqual(LATER_BONUS["PeriodicActiveExtension.ZhuQ_1"], { bns: [] });
 });

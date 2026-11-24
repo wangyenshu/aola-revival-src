@@ -4,7 +4,11 @@ package mmo.play.scene
    import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
+   import flash.display.SimpleButton;
    import flash.display.Sprite;
+   import flash.events.Event;
+   import flash.filters.DropShadowFilter;
+   import flash.filters.GlowFilter;
    import flash.events.MouseEvent;
    import flash.geom.Point;
    import flash.geom.Rectangle;
@@ -12,15 +16,23 @@ package mmo.play.scene
    import flash.text.TextFormat;
    import flash.system.ApplicationDomain;
    import mmo.common.ProgressFullSprite;
+   import mmo.common.eventdispatcher.CommonEventDispatcher;
+   import mmo.framework.comm.SocketClient;
+   import mmo.framework.comm.SocketClientEvent;
    import mmo.common.utils.movie.MovieManager;
    import mmo.common.utils.tips.TipsManager;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.gather.IGatherService;
+   import mmo.interfaces.pet.peticon.PetIconContainer;
+   import mmo.interfaces.pet.peticon.PetIconEvent;
+   import mmo.interfaces.pet.peticon.PetIconType;
+   import mmo.interfaces.resource.ResourceServiceEvent;
    import mmo.interfaces.task.TaskEvent;
    import mmo.interfaces.task.TaskEventDispatcher;
    import mmo.loader.layer.LayerManager;
    import mmo.loader.scheduler.ResScheduler;
    import mmo.play.activity.helper.Panel_Helper;
+   import mmo.revival.RIcon;
    import mmo.revival.RLog;
    import mmo.revival.RUI;
 
@@ -63,6 +75,9 @@ package mmo.play.scene
       private static const P121122:String = "revival_panel:activityres/activity121122/";
       private static const P130117:String = "revival_panel:activityres/activity130117/";
       private static const WNK:String = "activityres/activity130221/wolfandnightking/wolfandnightking|mmo.activity130221.wolfandnightking.WNKingManager";
+
+      private static const FORTRESS_GUARD:Array = [[221, "我想了解堡垒这一层的情况！", "arena_know_level"],
+         [221, "我想驯服暗黑系亚比！", "arena_get_bonus"], [221, "我要怎么进入堡垒的下一层？", "arena_come_next"]];
 
       /** room -> [npcId, choice text, action] (texts and actions of the later NpcMenu unless marked). */
       private static const MENUS:Object = {
@@ -132,6 +147,17 @@ package mmo.play.scene
          // 恶人山顶 (武神大陆): 关羽 (599) offers his challenge, as the later NpcMenu has it; the scene
          // answers the choice (599_showchallengepanel: fightkingwar/guangyu).
          "fightkingwar3": [[599, "挑战关羽", "599_showchallengepanel"]],
+         // 黑星堡垒: 蓝宝卫兵 (221) in each floor's first room, as the later NpcMenu has him; the floors'
+         // res (viparena/flooroneres …) answer the choices: the floor's words, the exchange
+         // (viparena/exchangepanel: 暗黑系亚比 for the bosses' materials), the way on.
+         "viparena1": FORTRESS_GUARD, "viparena4": FORTRESS_GUARD, "viparena7": FORTRESS_GUARD,
+         // The 奥拉战记 reward exchange (fbservice/fbexchange): the 奖章 “可向卫兵兑换奖励” at the 副本's
+         // door: 冰宫守卫 (81), 倒立金字塔守卫 (131), 蚁兵守卫 (181); the 恐龙奖章 “在恐龙副本入口兑换”, where
+         // 馆长阿提斯特 (185) stands (RECONSTRUCTED: the 2012 choice is lost).
+         "aixiscene4": [[81, "我要兑换奖励！", "revival_fbexchange:1"]],
+         "suolide2": [[131, "我要兑换奖励！", "revival_fbexchange:2"]],
+         "siwude4": [[181, "我要兑换奖励！", "revival_fbexchange:3"]],
+         "yishuzhidu6": [[185, "我要兑换奖励！", "revival_fbexchange:4"]],
          "teambattlefort": [[340, "我要创建战队", "createSquad"], [340, "我要加入战队", "joinSquad"],
             [340, "我要招收队员", "inviteSquad"], [340, "战队最新公告", "noticeSquad"]]
       };
@@ -232,6 +258,28 @@ package mmo.play.scene
                   gather(info, [[39, "crystal"], [90, "water"], [91, "star"]]);
                   takeOver(info, "gameDidi", function():void { showGame(59); });
                   break;
+               case "huanlei":
+               case "huanyan":
+               case "huanliu":
+               case "huanguang":
+               case "huanming":
+                  master(info, MASTERS[info.sceneName]);
+                  // 签到得小幻 (activity121115/xiaohuan, November 2012): 小幻 by the 惊雷道馆's door.
+                  if (info.sceneName == "huanlei") takeOver(info, "btnXiaoHuan", showXiaoHuan);
+                  if (info.sceneName == "huanming") fateDoll();
+                  break;
+               case "huanfinal":
+                  finalTemple(info);
+                  break;
+               case "spacetimechallenge2":
+               case "zodiac2":
+                  hide(info, LATER_PROMOS[info.sceneName]);
+                  break;
+               case "spacetimechallenge3":
+                  // 挑战平台 (2014): its 魔方迷宫 (btncube) opens the later activity's panel (newmazecube); in
+                  // 2012 it led to the room 魔方迷宫 (cubemansion, whose way out comes back here).
+                  takeOver(info, "btncube", function():void { SceneManager.getInstance().loadScene("cubemansion"); });
+                  break;
                case "aolatree":
                   for each (var hn:String in ["threeHerosBtn", "btnHistoryComic"]) takeOver(info, hn, showHistoryComic);
                   for each (var wn:String in ["btnBallWish", "btnWish"]) takeOver(info, wn, showBallWish);
@@ -295,6 +343,16 @@ package mmo.play.scene
             if (action.indexOf("revival_stub:") == 0)
             {
                RLog.stub(action.substr(13));
+               return;
+            }
+            if (action.indexOf("revival_fbexchange:") == 0)
+            {
+               // "revival_fbexchange:<FbExchangeTypes>": a 副本's reward exchange.
+               var fbType:int = int(action.substr(19));
+               ServiceContainer.instance.tryGetService("FbExchangeService", function(fx:*, o1:Object = null):void
+               {
+                  try { if (fx != null) fx.showExchangePanel(fbType); } catch (e4:Error) { RLog.error("scene patch " + action, e4); }
+               });
                return;
             }
             if (action.indexOf("revival_service:") == 0)
@@ -429,6 +487,168 @@ package mmo.play.scene
       }
 
       /**
+       * 幻灵之域 (the scenes of its 2015 return): the statue by each 道馆's 踢馆 is the master's 超系
+       * form of 2015, its sign naming it (踢馆！挑战 幻·绝雷, 幻·破炎, 幻·御流, 幻·耀光, 幻·夜冥).
+       * The 2012 masters were 幻雷, 幻炎, 幻流, 幻光 and 幻冥, whom the 踢馆 fights (server gyms.ts):
+       * their own big pictures (peticon …_L) stand there, with the sign 踢馆！挑战 and their name.
+       * [button, 亚比, name].
+       */
+      private static const MASTERS:Object = {
+         huanlei: ["btnThunder", 1300, "幻雷"],
+         huanyan: ["btnfinal", 1296, "幻炎"],
+         huanliu: ["btnfinal", 1298, "幻流"],
+         huanguang: ["btnTiguanhuanguan", 1307, "幻光"],
+         huanming: ["btnChaohuanming", 1309, "幻冥"]
+      };
+
+      /**
+       * 命运玩偶 in the 命运道馆 (activity121122/fate/fatedoll of November 2012, an IResourceService of
+       * the room: the scene's list of them is lost): started as the room is shown (it asks its 命运,
+       * Dark_4), told the scene is up once it has its answer, disposed as the room is left. Its
+       * dolls, its walk and its looks follow the 命运 the doll's panel (fatedollpanel) turns up.
+       */
+      private static function fateDoll():void
+      {
+         var asked:* = SceneManager.getInstance().loadedSceneInfo;
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveFateDoll);
+         ResScheduler.getResource("activityres/activity121122/fate/fatedoll", function(svc:*):void
+         {
+            if (svc == null) return;
+            if (SceneManager.getInstance().loadedSceneInfo != asked || fate != null)
+            {
+               if (svc != fate) try { svc.dispose(); } catch (e0:Error) {}
+               return;
+            }
+            fate = svc;
+            svc.addEventListener(ResourceServiceEvent.onInited, function(e:Event):void
+            {
+               if (fate == svc) try { svc.onSceneInited(); } catch (e1:Error) { RLog.error("fatedoll: scene", e1); }
+            });
+            try { svc.init(); } catch (e2:Error) { RLog.error("fatedoll: init", e2); }
+         }, "mmo.activity121122.fate.fatedoll.FateDoll");
+      }
+
+      private static var fate:*;
+
+      private static function leaveFateDoll(e:Event):void
+      {
+         SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveFateDoll);
+         var svc:* = fate;
+         fate = null;
+         if (svc != null) try { svc.dispose(); } catch (e0:Error) { RLog.error("fatedoll: dispose", e0); }
+      }
+
+      private static function master(info:SceneInfo, m:Array):void
+      {
+         var btn:SimpleButton = m ? find(info.scene, String(m[0]), 4) as SimpleButton : null;
+         if (btn == null || btn.upState == null) return;
+         // The place the statue and its sign took.
+         var b:Rectangle = btn.upState.getBounds(btn.upState);
+         var look:Sprite = new Sprite();
+         var icon:PetIconContainer = RIcon.container(int(m[1]), PetIconType.LARGE, false);
+         look.addChild(icon);
+         var sign:Sprite = masterSign(String(m[2]));
+         look.addChild(sign);
+         sign.x = b.x + (b.width - sign.width) / 2;
+         sign.y = b.bottom - sign.height;
+         icon.addEventListener(PetIconEvent.ON_ICON_LOADED, function(e:Event):void
+         {
+            var ib:Rectangle = icon.getBounds(icon);
+            if (ib.width < 1 || ib.height < 1) return;
+            var k:Number = Math.min((b.height - sign.height * 0.5) / ib.height, b.width / ib.width);
+            icon.scaleX = icon.scaleY = k;
+            icon.x = b.x + b.width / 2 - (ib.x + ib.width / 2) * k;
+            icon.y = b.bottom - sign.height * 0.5 - ib.bottom * k;
+         });
+         icon.startLoad();
+         btn.upState = look;
+         btn.overState = look;
+         btn.downState = look;
+         btn.addEventListener(MouseEvent.ROLL_OVER, function(e:MouseEvent):void { look.filters = [new GlowFilter(0xFFFFFF, 1, 10, 10, 2)]; });
+         btn.addEventListener(MouseEvent.ROLL_OUT, function(e:MouseEvent):void { look.filters = []; });
+         // A click opens the 踢馆, as its master's menu does (MENUS).
+         var tiguan:String = null;
+         for each (var item:Array in MENUS[info.sceneName] as Array) if (String(item[1]).indexOf("踢馆") == 0) tiguan = String(item[2]);
+         if (tiguan != null)
+         {
+            btn.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               e.stopPropagation();
+               TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_TASK_ACTION, {action: tiguan}));
+            });
+            TipsManager.getInstance().addTips(btn, "踢馆！挑战" + m[2] + "！");
+         }
+      }
+
+      /**
+       * 终极神殿 (a copy of 2017, without the 2012 room's activities): 幻极挑战, the entrance of the
+       * 幻极 panels of December 2012 (activity121129/finalboss: its scene button btnfianlboss and its
+       * entrance's code, an IResourceService of the 2012 scene, are lost; this does what the entrance
+       * did: 召唤 before 幻极 is called, else 挑战), and 签到得小幻 (“进入场景【终极神殿】，点击活动面板”).
+       */
+      private static function finalTemple(info:SceneInfo):void
+      {
+         sign(info, "幻极挑战", 24, 96, showFinalBoss, "btnFinalBoss");
+         sign(info, "签到得小幻", 24, 136, showXiaoHuan, "btnXiaoHuanSign");
+         if (!finalListening)
+         {
+            finalListening = true;
+            // The panels ask for the entrance again (the summon's end, the 挑战 won): it opens what comes next.
+            CommonEventDispatcher.instance.addEventListener("mmo.activity121129.finalboss.entrance.DocClass", function(e:*):void { showFinalBoss(); });
+         }
+      }
+
+      private static var finalListening:Boolean;
+
+      private static function showFinalBoss():void
+      {
+         var on:Function = function(e:SocketClientEvent):void
+         {
+            SocketClient.instance.removeEventListener("20121130final_call1", on);
+            if (int(e.params.result) == 0) Panel_Helper.loadResAndShow("activityres/activity121129/finalboss/summon", "mmo.activity121129.huanfinalsummon.SummonMainPanel");
+            else Panel_Helper.loadResAndShow("activityres/activity121129/finalboss/huanfinalchallenge", "mmo.activity121129.huanfinalchallenge.HFChallengeMainPanel");
+         };
+         SocketClient.instance.addEventListener("20121130final_call1", on);
+         SocketClient.instance.sendXtMessage("PeriodicActiveExtension", "20121130final_call1", {});
+      }
+
+      private static function showXiaoHuan():void
+      {
+         Panel_Helper.loadResAndShow("activityres/activity121115/xiaohuan/xiaohuan", "mmo.activity121115.xiaohuan.XiaoHuanPanel");
+      }
+
+      /** A sign of the revival in a scene: a button that opens something (growSign's kind). */
+      private static function sign(info:SceneInfo, words:String, x:int, y:int, f:Function, name:String):void
+      {
+         var b:Sprite = RUI.button(words, function():void { f(); }, 110, 30, 0xFFD56A, 0xF08A12, name);
+         b.x = x;
+         b.y = y;
+         b.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void { e.stopPropagation(); });
+         info.scene.addChild(b);
+      }
+
+      /** 踢馆！挑战 and the master's name, in the orange letters of the scenes' signs. */
+      private static function masterSign(name:String):Sprite
+      {
+         var s:Sprite = new Sprite();
+         var lines:Array = [["踢馆！挑战", 18, 0], [name, 22, 18]];
+         for each (var l:Array in lines)
+         {
+            var t:TextField = new TextField();
+            t.defaultTextFormat = new TextFormat("黑体", int(l[1]), 0xFFD24A, true);
+            t.autoSize = "left";
+            t.selectable = false;
+            t.mouseEnabled = false;
+            t.text = String(l[0]);
+            t.x = int(l[2]);
+            t.y = s.height > 0 ? s.height - 4 : 0;
+            t.filters = [new GlowFilter(0x7A1E00, 1, 4, 4, 10), new DropShadowFilter(2, 90, 0x3A0A00, 0.8, 2, 2, 2)];
+            s.addChild(t);
+         }
+         return s;
+      }
+
+      /**
        * Advertisements of later years in later copies of rooms, by room: the buttons and stands
        * of their sales and rankings (none answers anything in the 2013 game).
        */
@@ -441,6 +661,10 @@ package mmo.play.scene
          hexagrampalace3: ["mcHonortop"],
          // 六芒内殿 (2025): 光启召唤法阵.
          hexagrampalace4: ["btnGQSC"],
+         // 试炼平台 (2014): 勇者之路 (activity140313).
+         spacetimechallenge2: ["btnWarrior"],
+         // 炫光森林 (2014): 炫光武器折上折 (activity140213).
+         zodiac2: ["btnWeapon"],
          // 龙族圣殿 (2020): the three 帝皇龙 sales and the 最强荣耀 stand.
          msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"]
       };

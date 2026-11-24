@@ -279,6 +279,12 @@ package mmo.play.scene
          return playerLayer.globalToLocal(stagePoint);
       }
 
+      /** Player layer (scene) point -> stage coordinates (命运玩偶's dolls: whether the player has reached one). */
+      public function scenePointToStage(scenePoint:Point):Point
+      {
+         return playerLayer.localToGlobal(scenePoint);
+      }
+
       /** Last point on the straight line from (x0, y0) to (x1, y1) before the obstruction layer. */
       public function lastFreePoint(x0:Number, y0:Number, x1:Number, y1:Number):Point
       {
@@ -415,11 +421,14 @@ package mmo.play.scene
          {
             width = Math.floor(backGround.getBounds(this).right);
          }
-         else if (width > 960 && backGround != null)
+         else if (width > 960)
          {
-            // config.xml's width can exceed the art (服装店: 1475 vs its background): never scroll past the art.
-            var artRight:int = Math.floor(backGround.getBounds(this).right);
-            if (artRight > 960 && artRight < width) width = artRight;
+            // config.xml's width can exceed the art (服装店: 1475, its art 960 wide): never scroll
+            // past the art, whatever its width (the scene then stands still).
+            var artRight:int = 0;
+            for each (var art:DisplayObject in [backGround, foreGround, topGround])
+               if (art != null && art.parent == this) artRight = Math.max(artRight, Math.floor(art.getBounds(this).right));
+            if (artRight > 0 && artRight < width) width = artRight;
          }
          _sceneWidth = Math.max(width, 960);
          _sceneHeight = Math.max(height, 560);

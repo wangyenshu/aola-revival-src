@@ -17,8 +17,9 @@ window.AOLA_CONFIG = {
   width: 960,
   height: 560,
 
-  // Hosts the service worker answers from the mirror.
-  hosts: ["www.9aola.com", "web.9aola.com", "login.9aola.com", "service.9aola.com", "aola.100bt.com", "www.100bt.com", "service-aola.100bt.com"],
+  // Hosts the service worker answers from the mirror (img2/img3.a0bi.com: the 百田大剧场's videos of
+  // 奥拉星's site, kept in game/, tools/theatre.py).
+  hosts: ["www.9aola.com", "web.9aola.com", "login.9aola.com", "service.9aola.com", "aola.100bt.com", "www.100bt.com", "service-aola.100bt.com", "img2.a0bi.com", "img3.a0bi.com"],
   // Where the game files are, relative to this page: the static build puts
   // them under files/ and lists them in files/index.json (scripts/build-static.mjs).
   mirror: "files/",

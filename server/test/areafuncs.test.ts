@@ -229,8 +229,9 @@ test("道馆: 幻雷的试炼 fills 试炼值 for a 幻雷进化石; the trainin
   assert.equal(answer(await call(PA + "Fire_6", { id: 1 }))!.suc, false);
   assert.equal(answer(await call(PA + "Fire_6", { id: 4 }))!.suc, true);
   assert.equal(answer(await call(PA + "Fire_8"))!.score, 20);
-  // The other panels open on these answers (雷霆之塔's getmyrank is gyms.ts's: gyms.test.ts).
-  for (const c of ["20121113_htop", "Fire_10", "20121116water_c1", "Dark_4", "20121123light_E1"]) assert.ok(handlers.has(PA + c), c);
+  // The other panels open on these answers (雷霆之塔's getmyrank is gyms.ts's: gyms.test.ts; 命运玩偶's
+  // Dark_4 fatedoll.ts's: fatedoll.test.ts).
+  for (const c of ["20121113_htop", "Fire_10", "20121116water_c1", "Dark_6", "20121123light_E1"]) assert.ok(handlers.has(PA + c), c);
   assert.equal(answer(await call(PA + "20121123light_E1"))!.enter, true);
 });
 

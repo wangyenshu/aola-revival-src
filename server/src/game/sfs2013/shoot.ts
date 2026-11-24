@@ -10,6 +10,10 @@
 //   64_3 {targetType, hit, key}                 the target's own check of a hit (the
 //        original server asked the hit player's client first); the revival counts every
 //        shot as a hit and does not wait for it.
+//   64_6 {id} -> {id}                           a card's effect worn by oneself, as if hit
+//        (IShootService.setReplaceEffectById: 命运玩偶's 厄运, fatedoll.ts); a card without an
+//        effect (5, 还原射击卡) takes every effect off
+//   64_7 {id}                                   that card's effect taken off
 //
 // The 2013 server is lost (RECONSTRUCTED). Cards come from materials.json type 4
 // (tools/gen_materials.py --shoot): [price, sale, rmb, maxQuantity, vip, name, effect, seconds].
@@ -44,6 +48,8 @@ export interface ShootDeps {
   cards(): Promise<Record<string, CardRow>>;
   /** Timers, so tests can run them. */
   later?(ms: number, fn: () => void): void;
+  /** A shot fired (64_1), after it was sent: what else it does (命运玩偶's 好运 3). */
+  onShot?(ctx: XtContext, o: ShootOwner): Promise<unknown>;
 }
 
 export function cardsOf(o: ShootOwner): Record<string, number> {
@@ -99,19 +105,44 @@ export function installShoot(world: World, deps: ShootDeps): void {
       mine: p.mine == null ? null : (plainCopy(p.mine, 200, 3) ?? true),
     };
     ctx.broadcast({ info, hit: true }, "64_2");
+    if (deps.onShot) await deps.onShot(ctx, o);
     if (targetType !== TARGET_PLAYER || effect <= 0 || seconds <= 0) return;
     const s = sessionOf(world, target);
-    if (!s) return;
-    const mine = worn.get(target) ?? new Map<number, number>();
-    worn.set(target, mine);
+    if (s) wear(s, target, effect, seconds);
+  });
+
+  /** An effect on a player for so many seconds, in his shoot_effect. */
+  const wear = (s: Session, name: string, effect: number, seconds: number) => {
+    const mine = worn.get(name) ?? new Map<number, number>();
+    worn.set(name, mine);
     const until = Date.now() + seconds * 1000;
     mine.set(effect, until);
-    world.setUserVars(s, { shoot_effect: `${target};${[...mine.keys()].join(",")};${effect};` });
+    world.setUserVars(s, { shoot_effect: `${name};${[...mine.keys()].join(",")};${effect};` });
     later(seconds * 1000, () => {
       if (mine.get(effect) !== until) return; // hit again since: that one takes it off
-      mine.delete(effect);
-      world.setUserVars(s, { shoot_effect: `${target};${[...mine.keys()].join(",")};0;${effect}` });
+      takeOff(s, name, [effect]);
     });
+  };
+  const takeOff = (s: Session, name: string, effects: number[]) => {
+    const mine = worn.get(name);
+    const off = effects.filter((e) => mine?.delete(e));
+    if (!off.length) return;
+    world.setUserVars(s, { shoot_effect: `${name};${[...mine!.keys()].join(",")};0;${off.join(",")}` });
+  };
+
+  world.xt(`${SHOOT_EXT}.64_6`, async (ctx) => {
+    const id = Number(ctx.params.id) | 0;
+    const row = (await deps.cards())[String(id)];
+    if (!row) return;
+    const [, , , , , , effect = 0, seconds = 0] = row;
+    const name = ctx.player.name;
+    if (effect > 0 && seconds > 0) wear(ctx.session, name, effect, seconds);
+    else takeOff(ctx.session, name, [...(worn.get(name)?.keys() ?? [])]);
+    ctx.reply({ id }, "64_6");
+  });
+  world.xt(`${SHOOT_EXT}.64_7`, async (ctx) => {
+    const row = (await deps.cards())[String(Number(ctx.params.id) | 0)];
+    if (row?.[6]) takeOff(ctx.session, ctx.player.name, [row[6]]);
   });
 }
 

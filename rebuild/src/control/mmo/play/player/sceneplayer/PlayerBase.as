@@ -4,6 +4,7 @@ package mmo.play.player.sceneplayer
    import flash.events.Event;
    import flash.geom.Point;
    import mmo.play.player.movable.IMovable;
+   import mmo.play.player.movable.Movable;
    import mmo.play.player.movable.MovableEvent;
    import mmo.play.player.movable.strategy.IMovingStrategy;
    import mmo.play.player.sceneplayer.observer.IPlayerObserver;
@@ -18,7 +19,7 @@ package mmo.play.player.sceneplayer
     * (straight), jumpTo, stop, with MovableEvent notifications; observers
     * (IPlayerObserver) and a moving strategy (IMovingStrategy) attach here.
     */
-   public class PlayerBase extends Sprite
+   public class PlayerBase extends Movable
    {
       public static const WALK_SPEED:int = 5;
       /** 8 directions, clockwise from up; the codes are the avatar sheet's. */

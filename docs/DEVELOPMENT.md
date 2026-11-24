@@ -103,6 +103,7 @@ web/
   start.js                    what the game's start screens remember and do (单机 / 联机, 选择奥拉)
   saves.js                    what the game's 存档 and 改名字 / 改密码 panels do
   theatre.js                  the page's video functions, which open the game's 百田大剧场
+  translate.js                翻译画面: the screen read (tesseract.js, dist/ocr/) and translated over it
   robots.txt                  asks all crawlers to stay out
 
 scripts/
@@ -173,7 +174,9 @@ compile against `play.swc`.
 1. Copies the front end (`web/`).
 2. Bundles the emulator (`server/src/browser/entry.ts` → `emulator.js`)
    and the service worker (`sw.ts` → `sw.js`) with esbuild.
-3. Copies Ruffle from `node_modules/@ruffle-rs/ruffle` to `dist/ruffle/`.
+3. Copies Ruffle from `node_modules/@ruffle-rs/ruffle` to `dist/ruffle/`, and
+   tesseract.js (its worker, the LSTM cores and the chi_sim words of
+   `@tesseract.js-data/chi_sim`) to `dist/ocr/` for 翻译画面.
 4. Hard-links (or copies) the game files into `dist/files/`: `build/rebuilt`
    first, then `game/`, a file of the first root hiding the same path in the
    second; `%` in names becomes `~`. Writes `files/index.json`.
@@ -307,7 +310,7 @@ of each file explains its inputs.
 | `add_later.py` | add live CDN copies of files the 2013 client asks for (from the CDN, or `--archive` from a copy of the archive) |
 | `story_files.py` | find and add the files the 2012 story quests need |
 | `weeklies.py` | add the 奥拉周刊 back issues |
-| `theatre.py` | add the theatre films (FLV) and write their list, `revival/theatre.xml` |
+| `theatre.py` | add the theatre films (FLV) and write their list, `revival/theatre.xml`; `--crawl` the site's videos of 2012 and the 三周年 ones (`tools/data/theatre-shipin.json`), `--download` their FLVs into game/ (about 3.3 GB, not in git); a video no longer listed is taken out of game/ |
 | `fetch_refs.sh` | fetch the November 2012 world map from 百田's guide page |
 | `wayback.py` | capture 2012-era files from the Wayback Machine |
 | `manifest.py` | turn the client's version manifests and code into a list of wanted URLs |

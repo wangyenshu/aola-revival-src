@@ -9,9 +9,10 @@ game contains is listed in [FEATURES.md](FEATURES.md).
 Open the site. The page starts a service worker and the game shows the
 original start page; click 开始游戏, then choose 单机模式 or 联机模式 and 进入
 (the revival's 进入奥拉星 screen) and, in 单机模式, make an 奥拉 on the
-选择奥拉 screen (新建奥拉); in 联机模式 a new 奥拉 is made on 注册 (beside 进入:
+选择奥拉 screen (新建奥拉); in 联机模式 a new 奥拉 is made on 新建奥拉 (beside 进入:
 the server's address, a name and a password of 6 to 32 characters twice; 返回
-goes back), then 进入 with that name and password. You arrive in 奥拉广场, where the newbie quest begins: the HELLO sends
+goes back), then 进入 with that name and password. 新建奥拉 shows 我的形象 in both
+modes: click the 酷蓝 boy or the 粉雪 girl. You arrive in 奥拉广场, where the newbie quest begins: the HELLO sends
 you to 司令官麦哲伦 in the 指挥中心, you choose your first 亚比 (滴滴, 吉拉 or
 兔小子), fight, buy 亚比球, catch a 朵朵兔 and receive the HELLO. After the
 quest the task panel (任务, top right) lists the story quests under 可接, and
@@ -42,7 +43,7 @@ the same).
 | 改名 | a new name, written in the card; refused if another 奥拉 here has it |
 | 导出 | a file of this 奥拉 |
 | 删除 | asked in the card (删除 / 取消, with 先导出一份); it cannot be undone |
-| 新建奥拉 (an empty place) | a new 奥拉: write its name |
+| 新建奥拉 (an empty place) | a new 奥拉: choose its 形象 (我的形象) and write its name |
 
 返回 (top left) goes back to the 进入奥拉星 screen, to choose 联机模式 instead.
 
@@ -110,7 +111,7 @@ the screen.
 | --- | --- |
 | 晶币, 星币, 晶豆, 奥币 | Enter an amount and click 增加. Each total is capped at 9,999,999. 晶豆 (a later currency) can be put in the 财富小管家's 晶豆储蓄 in 奥拉广场; 奥币 (the real-money coins of 2012) become 星币 at the same machine's 奥币铸造星币, 1 奥币 for 10 星币. |
 | 亚比经验 | Enter an amount and click 增加. The experience goes to the first 亚比 of the bag, which levels up, learns skills and evolves as after a battle. |
-| 成为蓝宝石 / 取消蓝宝石 | Switch the 蓝宝石 membership on or off. |
+| 成为蓝宝石 / 取消蓝宝石 | Switch the 蓝宝石 membership on or off (a 3级蓝宝石: what 黑星堡垒's exchange asks). |
 | 领取亚比 | Enter the 亚比's number (编号, 1 to 2395, or a 超系 form's: 2401, 2577 …) and a level from 1 to 100, then click 领取. The name appears next to the number. The 亚比 goes into the bag, or into the 亚比仓库 when the bag already holds six. It knows every skill its line learns up to that level. |
 | 领取亚比装扮 | Click it to get one of each of the 11 pieces of 亚比装扮 (99 of each at most). Each is for one 亚比: 朵朵兔 (糖果蝴蝶眼镜), 活力企鹅 (绅士披风, 绅士礼帽), 白古丁 (飞行员头盔), 沙克 (索里德头巾), 焚天大圣 (焰魔棒), 犄角麋鹿 (麋鹿小帽), 斯多王 (印第安羽毛帽), 扭扭 (可爱雪白头花), 雷鸣女王 (水晶糖果花), 半沙之子 (七彩披肩). Put them on in the bag's 装扮 tab. |
 | 传送 | Type a place's Chinese name (for example 艺术馆) or its room id and click 传送, or click 选地图 to pick from the places of the world map. 选地图 → 其他场景 lists every other room of the game, including the rooms of the story quests that were no longer on the map in 2013. |

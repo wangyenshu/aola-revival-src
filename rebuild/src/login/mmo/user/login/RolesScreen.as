@@ -12,7 +12,8 @@ package mmo.user.login
    import mmo.revival.RUI;
 
    /**
-    * REVIVAL. 选择奥拉: 单机模式's own 奥拉, up to three a browser, one a name: 进入, 新建, 改名,
+    * REVIVAL. 选择奥拉: 单机模式's own 奥拉, up to three a browser, one a name: 进入, 新建 (its
+    * 形象 and name, before the game: NewAolaScreen; the first opens at once on a page with none), 改名,
     * 导出, 删除, and 导入 (a 存档 file of either mode: a file of several asks which; a name this
     * page already has asks whether to replace that 奥拉 or to take the file's under another name).
     * The game in the page does the work (web/start.js: game.ts listUsers, createUser, deleteUser,
@@ -31,8 +32,10 @@ package mmo.user.login
       private var back:Function;
       private var roles:Array = [];
       private var last:String = "";
-      /** The card being worked on: {i, kind: "new" | "rename" | "delete"} (one at a time). */
+      /** The card being worked on: {i, kind: "rename" | "delete"} (one at a time). */
       private var editing:Object;
+      /** 新建奥拉 over this screen, while it is open. */
+      private var newScreen:NewAolaScreen;
       private var cards:Sprite;
       private var bar:Sprite;
       private var msg:TextField;
@@ -95,8 +98,8 @@ package mmo.user.login
          {
             if (r.error) { roles = []; say("读不了这个浏览器里的存档：" + r.error, true); }
             else { roles = r.list as Array || []; last = String(r.last || ""); }
-            if (firstTime && roles.length == 0) editing = { i: 0, kind: "new" };
             draw();
+            if (firstTime && roles.length == 0) openNew();
          });
       }
 
@@ -274,33 +277,34 @@ package mmo.user.login
       {
          var c:Sprite = card(true, false, "empty" + i);
          face(c, "+", true);
-         if (editing && editing.i == i && editing.kind == "new")
-         {
-            var f:TextField = input(c, "", 124, "rolesName");
-            line(c, "奥拉的名字", 150, 12, 0x5A7FA3);
-            var go:Function = function():void
-            {
-               StartPage.ask("create", { name: trim(f.text) }, function(r:Object):void
-               {
-                  if (r.error) { say(r.error, true); return; }
-                  editing = null;
-                  say("");
-                  refresh();
-               });
-            };
-            var list:Array = [["确定", go, 0, 0, "rolesOk"]];
-            if (roles.length) list.push(["取消", cancel, 0x8FE3FF, 0x1E8FE0, "rolesCancel"]);
-            buttonsAt(c, 238, list);
-            onEnter = go;
-            if (roles.length) onEsc = cancel;
-            return c;
-         }
          line(c, "空位", 116, 19, 0x7FA8C8, true);
-         var b:Sprite = RUI.button("新建奥拉", function():void { edit(i, "new"); }, 180, 34, 0x8FE3FF, 0x1E8FE0, "rolesNew" + i);
+         var b:Sprite = RUI.button("新建奥拉", openNew, 180, 34, 0x8FE3FF, 0x1E8FE0, "rolesNew" + i);
          b.x = (CW - 180) / 2;
          b.y = 232;
          c.addChild(b);
          return c;
+      }
+
+      /** 新建奥拉: its own screen over this one; made, this one again with the new 奥拉 among the cards. */
+      private function openNew():void
+      {
+         if (newScreen != null) return;
+         editing = null;
+         say("");
+         newScreen = new NewAolaScreen(null, function(made:Object):void
+         {
+            closeNew();
+            refresh();
+         }, closeNew);
+         addChild(newScreen);
+         newScreen.focus();
+      }
+
+      private function closeNew():void
+      {
+         if (newScreen != null && newScreen.parent != null) newScreen.parent.removeChild(newScreen);
+         newScreen = null;
+         draw();
       }
 
       private function edit(i:int, kind:String):void

@@ -221,10 +221,11 @@ package mmo.tasknpc
        * 奇灵神树: the room's January 2013 scene, with the buttons of 修罗's and 凯撒's challenges, is
        * lost; he stands there and offers them (control ScenePatches MENUS; RECONSTRUCTED).
        * 狼王迪洛斯 (744) and 夜王狄米特 (750) on the 魂塔顶端: the opener of their activity of February
-       * 2013 is lost (the room's 2014 file has none); they stand there and offer it.
+       * 2013 is lost (the room's 2014 file has none); they stand there and offer it. 冰宫守卫 (81)
+       * by the 幻影冰宫's door, whose 奖章 he exchanges (fbservice/fbexchange).
        */
       private static const RESIDENTS:Object = {"yabistudy": [11], "yabistudycopy": [11], "hexagrampalace3": [517],
-         "bailingstar4": [744, 750]};
+         "bailingstar4": [744, 750], "aixiscene4": [81]};
 
       /**
        * NPCs the later scene table does not place, standing where a room's lost button was and
@@ -234,10 +235,14 @@ package mmo.tasknpc
        * msevenstar5_sb_20121220_abyssevil) show where they were: 施瓦辛格 (817) in 零时迷城, 波塞冬
        * (853) in 海洋神域, 赤翼魔龙王 (862) in 深渊魔域; 拉诺斯 (795) in 天神圣殿, whose 2012 room has
        * no opener for the 天空之神's challenge. 狼王迪洛斯 (744) on the 魂塔顶端 stands aside from
-       * 洛洛, whose place the later table gives him too. [id, view, x, y]
+       * 洛洛, whose place the later table gives him too. The guards of the 副本's doors, whose 奖章
+       * exchange (fbservice/fbexchange) the later table no longer places: 倒立金字塔守卫 (131) by the
+       * pyramid, 蚁兵守卫 (181) below the 蚁族王朝's throne, and 馆长阿提斯特 (185) by the 恐龙博物馆's
+       * machine (冰宫守卫, 81, is the later table's, kept in aixiscene4: RESIDENTS). [id, view, x, y]
        */
       private static const HOSTS:Object = {"cloudstar6": [[795, 1, 650, 330]], "mysticearth4": [[817, 1, 705, 300]],
-         "mysticocean5": [[853, 1, 410, 230]], "msevenstar5": [[862, 1, 300, 240]], "bailingstar4": [[744, 2, 600, 450]]};
+         "mysticocean5": [[853, 1, 410, 230]], "msevenstar5": [[862, 1, 300, 240]], "bailingstar4": [[744, 2, 600, 450]],
+         "suolide2": [[131, 1, 330, 250]], "siwude4": [[181, 1, 590, 330]], "yishuzhidu6": [[185, 1, 240, 300]]};
 
       private static function isResident(npcId:int, scene:String):Boolean
       {
@@ -505,6 +510,27 @@ package mmo.tasknpc
                   }
                }
                if (named != null) break;
+            }
+         }
+         if (named == null && taskId > 0)
+         {
+            // REBUILT fallback: a talk the later tables lost under its 2012 name ("1115talk1",
+            // "firstTalk", "afterMovie2782") when the task has only one talk left: that one (the
+            // step's own conversation, whose choice carries the task on).
+            var only:Array = [];
+            for each (var conf2:Object in [taskTalkConfig, starterTalkConfig])
+            {
+               for (var k2:String in conf2)
+               {
+                  var p2:Array = k2.split("_");
+                  if (p2.length >= 3 && int(p2[1]) == taskId && only.indexOf(k2) < 0) only.push(k2);
+               }
+            }
+            if (only.length == 1)
+            {
+               named = (taskTalkConfig[only[0]] || starterTalkConfig[only[0]]) as XML;
+               npcId = int(String(only[0]).split("_")[0]);
+               RLog.log("tasknpc: " + key + " is lost, its task's one talk " + only[0] + " instead");
             }
          }
          if (named != null)

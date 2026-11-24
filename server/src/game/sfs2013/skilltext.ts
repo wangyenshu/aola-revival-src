@@ -213,7 +213,11 @@ export type Cond =
   /** The user's layers of mark a against those of b (若正电能数量大于负电能). */
   | { markCmp: { a: string; b: string; op: ">" | "<" | "=" } }
   /** The first turn of a skill used several turns in a row (第1回合命中…). */
-  | { rolloutFirst: true };
+  | { rolloutFirst: true }
+  /** (batch I) The gathering before the blow took this many turns (蓄力1回合攻击则…, 蓄力2回合攻击则…). */
+  | { charged: number }
+  /** (batch I) As it acted, the other had at least half its 体力 (出手时对方体力值不小于一半则…). */
+  | { foeHalfAtUse: true };
 
 export interface Timed {
   who: "self" | "foe" | "both";
@@ -529,6 +533,20 @@ export interface Timed {
   screenUp?: { f: number; max: number };
   /** onuse: the kinds of skill (0 普通, 1 特殊, 2 属性). */
   useKinds?: number[];
+  // ---- batch I (the 超系 亚比 of 2015–16: tools/data/pets-later.json)
+  /** onuse: the holder's skills of this 属性 (自己使用超光技能): stats raised on the holder, by the chance. */
+  useAttr?: number;
+  /** dot: times the holder's layers of this mark (毒伤可叠加); none without a layer. */
+  perMarkOf?: string;
+  /** dot: it ends when the 亚比 that gave it leaves the field (自身退场时毒伤消失); its giver's side. */
+  giverLeaves?: boolean;
+  giverSlot?: 0 | 1;
+  /** dot: not on a 亚比 of a 超系 (没有超系力量的亚比). */
+  exceptChao?: boolean;
+  /** dodge: only while the holder carries none of this mark (不拥有业火之印的亚比). */
+  noMark?: string;
+  /** onbreak: layers of 毒伤 on the one who broke it (当盾被击破时则为对方叠加2层毒伤). */
+  poison?: number;
 }
 
 export interface SkillEffects {
@@ -691,6 +709,11 @@ export interface SkillEffects {
     /** 每层印至少保留自身10%体力值1回合: the 体力 kept, f a layer, for holdTurns rounds. */
     holdF?: number;
     holdTurns?: number;
+    /** (batch I) 消耗的印越多持续回合中免疫伤害概率越高: a dodge of this chance a layer, for dodgeTurns. */
+    dodge?: number;
+    dodgeTurns?: number;
+    /** (batch I) Only when this holds (若伤害超过600则…，削弱的数量与消耗的X一致). */
+    cond?: Cond;
   }[];
   /** 击破X: the other's layers of the mark go (its holder's 当X被击破时… on the user's side). */
   breakMark?: string;
@@ -974,6 +997,27 @@ export interface SkillEffects {
   ohkoPerCharge?: number;
   /** 若先手则触发技能X的效果: after the blow, by the chance, what the skill named does (its words read), when cond holds. */
   trigger?: { cond?: Cond; chance: number; then: SkillEffects }[];
+  // ---- batch I (the 超系 亚比 of 2015–16: tools/data/pets-later.json)
+  /** With the revive (endure): the one who felled it falls (若本回合被击杀，则恢复满状态并秒杀对方). */
+  reviveKo?: boolean;
+  /** 令对方附带毒伤…，毒伤可叠加: layers of 毒伤 on the other, each a share of its 体力 a round (Battle.poison). */
+  poison?: number;
+  /** 对方每层毒伤额外增加吸取比例5%: the damage's share of the most 体力 more for each layer of the other's mark. */
+  dmgPerFoeMark?: { name: string; add: number };
+  /** 卧龙状态下吸收本回合受到的伤害作为护盾: while this holds, this round's blows become 护盾 instead. */
+  absorbShieldIf?: Cond;
+  /** 每箭造成1回合的100点流血效果: n points of bleeding for each hit, for these turns; twice when doubleIf holds. */
+  bleed?: { n: number; turns: number; doubleIf?: Cond };
+  /** …或…: one of these at random with each use (回复自身一定体力值或提升…). */
+  oneOf?: SkillEffects[];
+  /** 使用后体力值低于最大体力值80%则可重复触发技能X: what the skill does comes again while cond holds, at most max times. */
+  repeatIf?: { cond: Cond; max: number };
+  /** 清空超土系以外亚比身上的持续技能效果: the lasting effects of every 亚比 not of this 属性 go. */
+  clearTimedNotAttr?: number;
+  /** 自身最大体力值越高威力越大: the power by the user's most 体力 (RECONSTRUCTED: a fifth of it, 400 at most). */
+  powerByMaxHp?: boolean;
+  /** resetFoe only when this holds. */
+  resetFoeIf?: Cond;
 }
 
 export interface StatusRoll {
@@ -1536,6 +1580,202 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
     const sub = readWith(words.replace(/^提升(?!自身|自己)/, "提升自己"), true);
     if (sub.unread) return false;
     (e.spend ??= []).push({ name: m[2], n: num(m[1]), then: sub.fx });
+  });
+  // ---- batch I: the 超系 亚比 of 2015–16 kept besides those to 2395 (tools/data/pets-later.json): 圣·帝伊, 星魔,
+  // 弑神者兰斯洛, 神·幻尊星瞬, 蓝宝神将, 卧龙诸葛, 鬼才司马, 神威吕布, 龙胆赵云. Read before the general readers,
+  // which take parts of these words for something else (烧伤 given, a heal at once). Amounts the words leave
+  // open (一定概率, 大量, 一定体力值) are RECONSTRUCTED as the era's: 30%, a quarter of the most 体力.
+  const named0 = (n: string): SkillEffects | undefined => {
+    const w = NAMED[n];
+    if (!w || triggerDepth > 2) return undefined;
+    triggerDepth++;
+    try {
+      return readWith(w, true).fx;
+    } finally {
+      triggerDepth--;
+    }
+  };
+  const none0 = (): SkillEffects => ({ stages: [], statuses: [], timed: [] });
+  // 若本回合被击杀，则恢复满状态并秒杀对方 (生死逆转).
+  r.take(/[，；]?若本回合被击杀，?则恢复满状态并秒杀对方/, () => {
+    e.endure = "revive";
+    e.reviveKo = true;
+  });
+  // 拉弓蓄力，蓄力1回合攻击则令对方害怕，蓄力2回合攻击则爆发4倍伤害 (弑神惊弓): it gathers 1 or 2 turns.
+  r.take(/拉弓蓄力，蓄力(\d+)回合攻击则令对方(害怕|麻痹|冰冻|睡眠)，蓄力(\d+)回合攻击则爆发(\d+)倍伤害/, (m) => {
+    e.charge = true;
+    e.chargeTurns = num(m[1]);
+    e.chargeTurnsMax = num(m[3]);
+    e.statuses.push({ name: statusOf(m[2]), chance: 100, cond: { charged: num(m[1]) } });
+    (e.powerIf ??= []).push({ cond: { charged: num(m[3]) }, mult: num(m[4]) });
+  });
+  // N回合内每回合末对对方全场没有超系力量的亚比造成大量伤害 (逆·星神之域): a quarter of the most 体力.
+  r.take(/[，；]?(\d+)回合内每回合末对对方全场没有超系力量的亚比造成大量伤害/, (m) => void e.timed.push({ who: "foe", kind: "dot", turns: num(m[1]), f: 1 / 4, exceptChao: true }));
+  // 令对方附带毒伤无限回合，毒伤可叠加，自身退场时毒伤消失 (淬毒魔刃): a layer of 毒伤 (Battle.poison).
+  r.take(/[并，]?令对方附带毒伤无限回合，毒伤可叠加，自身退场时毒伤消失/, () => void (e.poison = (e.poison ?? 0) + 1));
+  // 当盾被击破时则为对方叠加2层毒伤 (亚诺之魂).
+  r.take(/[，；]?当盾被击破时则为对方叠加(\d+)层毒伤/, (m) => void e.timed.push({ who: "self", kind: "onbreak", turns: 99, poison: num(m[1]) }));
+  // 制造1个与当前一半体力等量的护盾吸收伤害.
+  r.take(/制造1个与当前一半体力等量的护盾吸收伤害/, () => void (e.makeShield = { kind: "hp", f: 0.5 }));
+  // 出手时未受伤害则触发技能X (影魂击).
+  r.take(/[，；]?出手时未受伤害则触发技能([^，。；、\s]+?)(?:的?效果)?(?=[，。；]|$)/, (m) => {
+    const then = named0(m[1]);
+    if (!then) return false;
+    (e.trigger ??= []).push({ cond: { hurt: false }, chance: 100, then });
+  });
+  // 对方每层毒伤额外增加吸取比例5% (致命毒杀).
+  r.take(/[，；]?对方每层(毒伤|[^，。；、\s]{1,6}?(?:之印|印记|标记))额外增加吸取比例(\d+)%/, (m) => void (e.dmgPerFoeMark = { name: m[1], add: num(m[2]) / 100 }));
+  // 回复后体力少于自身最大值60%时，提升全属性1级 (圣光复苏): after the heal.
+  r.take(new RegExp(`[，；]?回复后体力少于自身最大值(\\d+)%时，?提升(?:自身|自己)?(${STAT_LIST})(\\d+)级`), (m) =>
+    void e.stages.push({ self: true, stats: statsOf(m[2]), delta: num(m[3]), chance: 100, cond: { selfHpBelow: num(m[1]) / 100 } }));
+  // 使用后3回合内自己使用超光技能有一定概率提升自己全属性1级 (极限龙光).
+  r.take(new RegExp(`[，；]?使用后(\\d+)回合内自己使用(超[^，。；、\\s]{1,3}?)技能有(?:一定|(\\d+)%)概率提升(?:自己|自身)(${STAT_LIST})(\\d+)级`), (m) => {
+    const attr = ATTRS[m[2]];
+    if (attr === undefined) return false;
+    e.timed.push({ who: "self", kind: "onuse", turns: num(m[1]), useAttr: attr, chance: m[3] ? num(m[3]) : 30, stats: statsOf(m[4]), delta: num(m[5]) });
+  });
+  // 本回合提升60%抗性 (超魂耀): the blows of this round take 60% less.
+  r.take(/[，；]?本回合提升(\d+)%抗性/, (m) => void e.timed.push({ who: "self", kind: "screen", turns: 1, phys: 1 - num(m[1]) / 100, spec: 1 - num(m[1]) / 100 }));
+  // 若暴击则触发技能X效果 (精灵王之光) / 暴击则触发技能X！ (鬼泣天下).
+  r.take(/[，；！]?若?暴击则触发技能([^，。；、！\s]+?)(?:的?效果)?(?=[，。；！]|$)！?/, (m) => {
+    const then = named0(m[1]);
+    if (!then) return false;
+    (e.trigger ??= []).push({ cond: { crit: true }, chance: 100, then });
+  });
+  r.take(/^爆发惊天鬼泣的威力，/, () => {});
+  // 60%概率免疫特殊攻击技能造成的伤害，持续4回合 (龙胆觉醒).
+  r.take(/[，；]?(\d+)%概率免疫(普通|特殊)攻击技能造成的伤害，持续(\d+)回合/, (m) =>
+    void e.timed.push({ who: "self", kind: "dodge", turns: num(m[3]), ...(m[2] === "普通" ? { phys: num(m[1]) } : { spec: num(m[1]) }) }));
+  // 一定概率令对方停止行动1~2回合 (千军破): the era's 30%.
+  r.take(/[，；]?一定概率令对方停止行动(\d+)~(\d+)回合/, (m) => void e.statuses.push({ name: "害怕", chance: 30, turns: [num(m[1]), num(m[2])] }));
+  // 概率秒杀对方 (倾国龙魂闪): RECONSTRUCTED 10%.
+  r.take(/[，；]概率秒杀对方$/, () => void (e.ohko = 10));
+  // 自身进入卧龙状态 (白帝卧龙): while it stays out.
+  r.take(/[，；]?(?:自身|自己)进入(卧龙)状态/, (m) => void e.timed.push({ who: "self", kind: "state", turns: 99, mark: m[1], endsOnSwitch: true }));
+  // 卧龙状态下吸收本回合受到的伤害作为护盾抵挡攻击 (七星孔明灯).
+  r.take(/[，；]?([^，。；、\s]{2,4})状态下吸收本回合受到的伤害作为护盾抵挡攻击/, (m) => void (e.absorbShieldIf = { state: m[1] }));
+  // 先发，恢复自身被削弱属性 (七星孔明灯): not the era's 30%概率恢复… (theirs the general reader's).
+  r.take(/(?<![%率])恢复自身被削弱属性(?=[，；＿\s]|$)/, () => void (e.restoreOwn = { chance: 100 }));
+  // 每箭造成1回合的100点流血效果，卧龙状态下流血效果翻倍 (万箭穿心).
+  r.take(/[，；]?每箭造成(\d+)回合的(\d+)点流血效果(?:，([^，。；、\s]{2,4})状态下流血效果翻倍)?/, (m) =>
+    void (e.bleed = { n: num(m[2]), turns: num(m[1]), ...(m[3] ? { doubleIf: { state: m[3] } } : {}) }));
+  // 卧龙状态下令对方获得1层明火标记 (神机明火).
+  r.take(/[；，]?([^，。；、\s]{2,4})状态下令对方获得(\d+)层([^，。；、\s]{1,6}?(?:之印|印记|标记))/, (m) =>
+    void (e.stacks ??= []).push({ who: "foe", name: m[3], n: num(m[2]), cond: { state: m[1] } }));
+  // 若对方有明火标记则引爆标记触发神机明火技能 (卧龙翔空刃): the mark goes, and what that skill does.
+  r.take(/[，；]?若对方有([^，。；、\s]{1,6}?(?:之印|印记|标记))则引爆标记触发([^，。；、\s]+?)(?:技能)?(?:的?效果)?$/, (m) => {
+    const then = named0(m[2]);
+    if (!then) return false;
+    (e.trigger ??= []).push({ cond: { foeMark: m[1] }, chance: 100, then: { ...then, breakMark: m[1] } });
+  });
+  // 提升自身特攻、暴击、命中、速度中三项属性1级和一项属性2级 (业火燃烧): all four, one of them twice.
+  r.take(new RegExp(`提升(?:自身|自己)(${STAT_LIST})中三项属性1级和一项属性2级`), (m) => {
+    const st = statsOf(m[1]);
+    e.stages.push({ self: true, stats: st, delta: 1, chance: 100 });
+    e.stages.push({ self: true, stats: st, delta: 1, chance: 100, pick: [1, 1] });
+  });
+  // 给对方添加业火之印令对方每回合有一定概率烧伤 (业火燃烧).
+  r.take(new RegExp(`[并，]?给对方添加([^，。；、\\s]{1,6}?(?:之印|印记|标记))令对方每回合有(?:一定|(\\d+)%)概率(${ST})`), (m) => {
+    (e.stacks ??= []).push({ who: "foe", name: m[1], n: 1 });
+    e.timed.push({ who: "foe", kind: "plague", turns: 99, status: statusOf(m[3]), chance: m[2] ? num(m[2]) : 30, whileMark: m[1] });
+  });
+  // 使白天变得昏暗4回合，全场不拥有X的亚比闪避非必定命中攻击，拥有的亚比则必定被击中 (吞天噬日).
+  r.take(/[，；]?使白天变得昏暗(\d+)回合，全场不拥有([^，。；、\s]{1,6}?(?:之印|印记|标记))的亚比闪避非必定命中攻击，拥有的亚比则必定被击中/, (m) => {
+    const n = num(m[1]);
+    e.timed.push({ who: "both", kind: "dodge", turns: n, phys: 100, spec: 100, notSure: true, noMark: m[2] });
+    e.timed.push({ who: "both", kind: "exposed", turns: n, whileMark: m[2] });
+  });
+  // 削弱对方特防数值20%并使对方每次受到烧伤伤害时一定概率清空属性等级，持续3回合 (叠耀皆空).
+  r.take(new RegExp(`削弱对方(${STAT_LIST})数值(\\d+)%并使对方每次受到(${ST})伤害时(?:一定|(\\d+)%)概率清空属性等级，持续(\\d+)回合`), (m) => {
+    const turns = num(m[5]);
+    e.timed.push({ who: "foe", kind: "statmult", turns, stats: statsOf(m[1]), mult: 1 - num(m[2]) / 100 });
+    e.timed.push({ who: "foe", kind: "ontick", turns, status: statusOf(m[3]), clear: true, chance: m[4] ? num(m[4]) : 30 });
+  });
+  // 若击败带有X的目标，则下回合攻击触发技能Y (元灵爆裂).
+  r.take(/[，；]?若击败带有([^，。；、\s]{1,6}?(?:之印|印记|标记))的目标，?则下回合攻击触发技能([^，。；、\s]+?)(?:的?效果)?$/, (m) => {
+    const then = named0(m[2]);
+    if (!then) return false;
+    e.timed.push({ who: "self", kind: "nextHit", turns: 2, placeIf: { all: [{ killed: true }, { foeMark: m[1] }] }, then });
+  });
+  // 回复自身一定体力值或提升特攻外任意属性共3级，使用后体力值低于最大体力值80%则可重复触发技能X (无双战神).
+  r.take(/回复(?:自身|自己)一定体力值或提升(?:自身|自己)?([^，。；、\s＿]{1,2})外任意属性共(\d+)级(?:，使用后体力值低于最大体力值(\d+)%则可重复触发技能[^，。；、\s]+)?/, (m) => {
+    const ex = STAT_WORDS[m[1]] ?? [];
+    const stats = ALL_STATS.filter((k) => !ex.includes(k));
+    const spread: StageChange[] = Array.from({ length: num(m[2]) }, () => ({ self: true, stats, delta: 1, chance: 100, pick: [1, 1] as [number, number] }));
+    e.oneOf = [{ ...none0(), healAfter: { f: 1 / 4, chance: 100 }, heal: 1 / 4 }, { ...none0(), stages: spread }];
+    if (m[3]) e.repeatIf = { cond: { selfHpBelow: num(m[3]) / 100 }, max: 2 };
+  });
+  // 清空超土系以外亚比身上的持续技能效果，自身最大体力值越高威力越大 (鬼神豪血).
+  r.take(/[，；]?清空(超[^，。；、\s]{1,3}?)系以外亚比身上的持续技能效果/, (m) => {
+    const attr = ATTRS[m[1]];
+    if (attr === undefined) return false;
+    e.clearTimedNotAttr = attr;
+  });
+  r.take(/[，；]?(?:自身|自己)最大体力值越高威力越大/, () => void (e.powerByMaxHp = true));
+  // 出手时对方体力值不小于一半则清空对方属性，否则锁定对方属性1回合 (斗魂斩魄).
+  r.take(/[，；]?出手时对方体力值不小于一半则清空对方属性，否则锁定对方属性(\d+)回合/, (m) => {
+    e.resetFoe = true;
+    e.resetFoeIf = { foeHalfAtUse: true };
+    e.timed.push({ who: "foe", kind: "lockStages", turns: num(m[1]), placeIf: { not: { foeHalfAtUse: true } } });
+  });
+  // N回合内受到攻击则回合末获得一层X；当获得N层印后，消耗护印回复自身70%最大体力值 (蓝宝神之力).
+  r.take(/[，；]?(\d+)回合内受到攻击则回合末获得一层([^，。；、\s]{1,6}?(?:之印|印记|标记|护印))；当获得(\d+)层印后，消耗护印回复(?:自身|自己)(\d+)%最大体力值/, (m) => {
+    const turns = num(m[1]);
+    e.timed.push({ who: "self", kind: "hurtStack", turns, mark: m[2], n: 1 });
+    e.timed.push({ who: "self", kind: "stackAt", turns: 99, mark: m[2], n: num(m[3]), consume: num(m[3]), then: { ...none0(), healAfter: { f: num(m[4]) / 100, chance: 100 }, heal: num(m[4]) / 100 } });
+  });
+  // 每第3次使用次技能则爆发2~4倍威力 (蓝宝神之剑; 次: 此).
+  r.take(/[，；]?每第(\d+)次使用[次此]技能则爆发(\d+)~(\d+)倍威力/, (m) => void (e.powerIf ??= []).push({ cond: { nthUse: num(m[1]) }, mult: num(m[2]), multMax: num(m[3]) }));
+  // 提升自身对超数码技能攻击抗性50%，每次受到超数码系技能攻击时回复一定体力值 (古魂抗今).
+  r.take(/提升(?:自身|自己)对(超[^，。；、\s]{1,3}?)技能攻击抗性(\d+)%，每次受到\1系技能攻击时回复一定体力值/, (m) => {
+    const attr = ATTRS[m[1]];
+    if (attr === undefined) return false;
+    e.timed.push({ who: "self", kind: "screen", turns: 99, attr, phys: 1 - num(m[2]) / 100, spec: 1 - num(m[2]) / 100 });
+    e.timed.push({ who: "self", kind: "onhurt", turns: 99, attr, selfStage: true, heal: 1 / 8, chance: 100 });
+  });
+  // 每回合提升自身闪避1级，当闪避为6级时则每回合一定概率使自身进入不败状态 (不败龙枪): 不败 as 免疫所有伤害 that round.
+  r.take(new RegExp(`每回合提升(?:自身|自己)(${STAT_LIST})(\\d+)级，当\\1为6级时则每回合(?:一定|(\\d+)%)概率使(?:自身|自己)进入([^，。；、\\s]{2,4})状态`), (m) => {
+    const st = statsOf(m[1]);
+    e.timed.push({ who: "self", kind: "stagesEachTurn", turns: 99, stats: st, delta: num(m[2]), chance: 100 });
+    e.timed.push({ who: "self", kind: "stateEachTurn", turns: 99, chance: m[3] ? num(m[3]) : 30, when: { selfStageOver: { stat: st[0], n: 5 } },
+      then: { ...none0(), timed: [{ who: "self", kind: "untouchable", turns: 1 }, { who: "self", kind: "state", turns: 1, mark: m[4] }] } });
+  });
+  // 4回合内提升自身技能威力并不会陷入异常状态，在白皇幻境或幻尊之境中提升的威力翻倍，双境同时存在时翻倍叠加 (六界混沌):
+  // RECONSTRUCTED 30% more, twice that in either 境, four times in both.
+  r.take(/[，；]?(\d+)回合内提升(?:自身|自己)技能威力并不会陷入异常状态，在(白皇幻境)或(幻尊之境)中提升的威力翻倍，双境同时存在时翻倍叠加/, (m) => {
+    const turns = num(m[1]);
+    e.timed.push({ who: "self", kind: "nostatus", turns });
+    e.timed.push({ who: "self", kind: "power", turns, mult: 1.3 });
+    e.timed.push({ who: "self", kind: "power", turns, mult: 1.3, placeIf: { state: m[2] } });
+    e.timed.push({ who: "self", kind: "power", turns, mult: 1.3, placeIf: { state: m[3] } });
+  });
+  // 消耗自身所有X，消耗的印越多持续回合中免疫伤害概率越高 (神尊领主): 10% a layer, its 3 rounds.
+  r.take(/[并，]?消耗(?:自身|自己)所有([^，。；、\s]{1,6}?(?:之印|印记|标记))，消耗的印越多持续回合中免疫伤害概率越高/, (m) => {
+    const t = r.d.match(/不能被削弱(\d+)回合/);
+    (e.perLayer ??= []).push({ name: m[1], dodge: 10, dodgeTurns: t ? num(t[1]) : 3 });
+  });
+  // 若伤害超过600则削弱对方防御外任意属性等级，削弱的数量与消耗的X一致 (天罚万劫).
+  r.take(/[，；]?若伤害超过(\d+)则削弱对方([^，。；、\s＿]{1,2})外任意属性等级，削弱的数量与消耗的([^，。；、\s]{1,6}?(?:之印|印记|标记))一致/, (m) => {
+    const ex = STAT_WORDS[m[2]] ?? [];
+    (e.perLayer ??= []).push({ name: m[3], cond: { dmgOver: num(m[1]) }, ups: { stats: ALL_STATS.filter((k) => !ex.includes(k)), delta: -1, spread: 1, foe: true } });
+  });
+  // 在幻尊之境中每次命中提升自身特攻、双防中任意属性1级 (邪·剑封).
+  r.take(new RegExp(`[，；]?在([^，。；、\\s]{2,4}?之境)中每次命中提升(?:自身|自己)(${STAT_LIST})中任意属性(\\d+)级`), (m) => {
+    e.stages.push({ self: true, stats: statsOf(m[2]), delta: num(m[3]), chance: 100, pick: [1, 1], cond: { state: m[1] } });
+    e.perHit = true;
+  });
+  // 制造幻尊之境，对方全场每次攻击我方全场任一目标时，有概率将伤害全额反弹给对方 (幻尊之境): the state, and 30% of a blow back.
+  r.take(/制造([^，。；、\s]{2,4}?之境)，对方全场每次攻击我方全场任一目标时，有概率将伤害全额反弹给对方/, (m) => {
+    e.timed.push({ who: "self", kind: "state", turns: 99, mark: m[1], endsOnSwitch: true });
+    e.timed.push({ who: "self", kind: "reflect", turns: 99, phys: 1, spec: 1, chance: 30, whileState: m[1] });
+  });
+  // 使用后提升自身最大体力值200点，每在场1回合提升值增加100点，返回背包将重置回合数 (歃血为神): while it stays out.
+  r.take(/使用后提升(?:自身|自己)最大体力值(\d+)点，每在场1回合提升值增加(\d+)点，返回背包将重置回合数/, (m) =>
+    void e.timed.push({ who: "self", kind: "maxHp", turns: 99, n: num(m[1]), grow: num(m[2]), endsOnSwitch: true }));
+  // 提升自身特攻外任意3项属性各1级 (天罪之箭).
+  r.take(/(?:命中)?提升(?:自身|自己)([^，。；、\s＿]{1,2})外任意(\d+)项属性各(\d+)级/, (m) => {
+    const ex = STAT_WORDS[m[1]] ?? [];
+    e.stages.push({ self: true, stats: ALL_STATS.filter((k) => !ex.includes(k)), delta: num(m[3]), chance: 100, pick: [num(m[2]), num(m[2])] });
   });
   // 若后手则概率逼退对方 (圣麟裁决, batch H): 30%.
   r.take(/[，；]?若后手，?则(?:一定)?概率逼退对方/, () => {

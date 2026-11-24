@@ -4,6 +4,8 @@ package mmo.control
    import mmo.loader.scheduler.ResScheduler;
    import flash.display.DisplayObject;
    import mmo.common.ProgressFullSprite;
+   import mmo.common.eventdispatcher.CommonEventDispatcher;
+   import mmo.common.eventdispatcher.CommonEvent;
    import flash.events.TimerEvent;
    import flash.utils.Timer;
    import flash.net.URLLoader;
@@ -93,6 +95,12 @@ package mmo.control
          LaterItems.install();
          LaterEggs.install();
          TheatrePanel.install();
+         // The page's 屏幕翻译 (web/translate.js): the screen as it shows.
+         ScreenSnapshot.install();
+         // Mini games of later files that stop in Ruffle (伊尼跳伞).
+         GameFixes.install();
+         // 幻灵之域's panels of later files as in 2012 (their 最后一周 badges, the 踢馆's 超系 masters).
+         PanelPatches.install();
          // The 图鉴: a grey 亚比's page opens too.
          PetDicPeek.install(LayerManager.stage);
          // 好友 and 组队 of a shared server: invitations and the team following its leader.
@@ -338,6 +346,8 @@ package mmo.control
                ServiceContainer.instance.tryGetService("SceneTalkService", function(talk:IService, o2:Object):void
                {
                   Object(talk).smile(id);
+                  // As the era 表情 panel told it (命运玩偶's 好运 4 counts them).
+                  CommonEventDispatcher.instance.dispatchEvent(new CommonEvent("onEmotePanelClickFace", {id: id}));
                });
             };
             bar.togglePopup(p, 232 - p.width / 2, 512, bar.button("face"));

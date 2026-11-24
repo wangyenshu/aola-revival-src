@@ -7,10 +7,11 @@
 //
 // dist/
 //   index.html, config.js, boot.js,   the front end (web/)
-//   theatre.js
+//   theatre.js, translate.js
 //   emulator.js                         the in-page server emulator (server/src/browser/entry.ts)
 //   sw.js                               the service worker that answers the original URLs
 //   ruffle/                             Ruffle 0.7.1 (npm @ruffle-rs/ruffle)
+//   ocr/                                tesseract.js 7 and its chi_sim words, for translate.js
 //   files/<host>/<path>                 game files, "%" in names turned into "~"
 //   files/index.json                    the list of game files the service worker answers from
 //
@@ -51,7 +52,7 @@ mkdirSync(out, { recursive: true });
 
 // Front end.
 // robots.txt at the site's root: every crawler and AI robot is asked to stay out.
-for (const f of ["index.html", "config.js", "boot.js", "start.js", "theatre.js", "saves.js", "robots.txt", "_headers"]) copyFileSync(path.join(root, "web", f), path.join(out, f));
+for (const f of ["index.html", "config.js", "boot.js", "start.js", "theatre.js", "translate.js", "saves.js", "robots.txt", "_headers"]) copyFileSync(path.join(root, "web", f), path.join(out, f));
 await build({
   entryPoints: [path.join(root, "server/src/browser/entry.ts")],
   outfile: path.join(out, "emulator.js"),
@@ -75,6 +76,25 @@ if (!existsSync(ruffle)) {
   process.exit(1);
 }
 cpSync(ruffle, path.join(out, "ruffle"), { recursive: true, filter: (src) => !src.endsWith(".map") && !src.endsWith("package.json") });
+// 屏幕翻译 (translate.js): tesseract.js, its worker, its LSTM cores (it picks the one the browser
+// runs fastest) and the chi_sim words it reads the game's Chinese with.
+const ocr = [
+  ["tesseract.js/dist/tesseract.min.js", "tesseract.min.js"],
+  ["tesseract.js/dist/worker.min.js", "worker.min.js"],
+  ["tesseract.js/LICENSE.md", "LICENSE-tesseract.js.md"],
+  ["tesseract.js-core/LICENSE", "LICENSE-tesseract.js-core"],
+  ...["", "simd-", "relaxedsimd-"].map((v) => [`tesseract.js-core/tesseract-core-${v}lstm.wasm.js`, `core/tesseract-core-${v}lstm.wasm.js`]),
+  ["@tesseract.js-data/chi_sim/4.0.0_best_int/chi_sim.traineddata.gz", "lang/chi_sim.traineddata.gz"],
+];
+for (const [from, to] of ocr) {
+  const src = path.join(root, "node_modules", from);
+  if (!existsSync(src)) {
+    console.error(`node_modules/${from} is missing: run \`npm ci\` first`);
+    process.exit(1);
+  }
+  mkdirSync(path.dirname(path.join(out, "ocr", to)), { recursive: true });
+  copyFileSync(src, path.join(out, "ocr", to));
+}
 // GitHub Pages: serve every file as it is (no Jekyll; names may start with "_").
 writeFileSync(path.join(out, ".nojekyll"), "");
 

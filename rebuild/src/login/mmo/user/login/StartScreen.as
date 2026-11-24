@@ -13,7 +13,7 @@ package mmo.user.login
    /**
     * REVIVAL. 进入奥拉星: 单机模式 (the game in this page, the saves in this browser; its 奥拉 are
     * chosen next, RolesScreen) or 联机模式 (a shared server: its address, the 奥拉's name and its
-    * password; a new 奥拉 is made on 注册, RegisterScreen, not by logging in). The page remembers
+    * password; a new 奥拉 is made on 新建奥拉, NewAolaScreen, not by logging in). The page remembers
     * what was written (web/start.js: with 记住密码 a token of the server's, not the password) and
     * starts the game chosen; done(mode, name, pass) then.
     */
@@ -38,11 +38,11 @@ package mmo.user.login
       private var renameLink:Sprite;
       private var renamePart:Sprite;
       private var msg:TextField;
-      /** 进入: the wide one of 单机模式, and 联机模式's beside 注册. */
+      /** 进入: the wide one of 单机模式, and 联机模式's beside 新建奥拉. */
       private var goWide:Sprite;
       private var goServer:Sprite;
       private var regBtn:Sprite;
-      private var register:RegisterScreen;
+      private var register:NewAolaScreen;
       private var busy:Boolean;
 
       public function StartScreen(done:Function)
@@ -111,7 +111,7 @@ package mmo.user.login
          goWide = RUI.button("进  入", enter, W - 120, 38, 0xFFD56A, 0xF08A12, "startGo");
          goWide.x = 60;
          panel.addChild(goWide);
-         regBtn = RUI.button("注  册", openRegister, 120, 38, 0x8FE3FF, 0x1E8FE0, "startRegister");
+         regBtn = RUI.button("新建奥拉", openRegister, 120, 38, 0x8FE3FF, 0x1E8FE0, "startRegister");
          regBtn.x = 60;
          panel.addChild(regBtn);
          goServer = RUI.button("进  入", enter, 180, 38, 0xFFD56A, 0xF08A12, "startGo");
@@ -187,7 +187,7 @@ package mmo.user.login
          serverPart.visible = mode == "server";
          nameIn.text = String(names.server || "");
          hint.text = mode == "server"
-            ? "和别的奥拉一起玩：存档在服务器上。新的奥拉请先注册。"
+            ? "和别的奥拉一起玩：存档在服务器上。新的奥拉请先新建。"
             : "一个人玩：游戏在这个页面里运行，存档留在这个浏览器里。";
          say("");
          layout();
@@ -234,19 +234,19 @@ package mmo.user.login
          say(why);
       }
 
-      /** 注册: its own screen over this one; made, this one again with the new 奥拉 written in. */
+      /** 新建奥拉: its own screen over this one; made, this one again with the new 奥拉 written in. */
       private function openRegister():void
       {
          if (busy || register != null) return;
          say("");
          panel.visible = false;
-         register = new RegisterScreen(trim(serverIn.text), function(made:Object):void
+         register = new NewAolaScreen(trim(serverIn.text), function(made:Object):void
          {
             closeRegister();
             serverIn.text = String(made.server);
             nameIn.text = names.server = String(made.name);
             passIn.text = String(made.pass);
-            say("注册好了！现在可以进入了。", true);
+            say("新建好了！现在可以进入了。", true);
          }, closeRegister);
          addChild(register);
          register.focus();

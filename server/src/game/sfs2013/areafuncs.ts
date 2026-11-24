@@ -72,6 +72,7 @@ import { serial } from "../../core/locks.ts";
 import type { World, XtContext } from "./server.ts";
 import { detailOf, followVar, newPet, type PetRecord, type PetTables } from "./pets.ts";
 import { gainExp } from "./battle.ts";
+import { gymBeaten, GYM_WATER } from "./gyms.ts";
 
 export const TREE_FRUIT = 6;
 export const TREE_ITEM = 419;
@@ -586,6 +587,8 @@ export function installAreaFuncs(world: World, deps: AreaDeps): void {
     await deps.save(rec);
     ctx.reply({ res: true });
   });
+  // 幻流's 初次拜访 (activity121115/huanliu/firstvisit, from 幻流's 踢馆): {win} its mark, 幻流 beaten.
+  world.xt(`${PA}.20121116water_c3`, async (ctx) => ctx.reply({ win: gymBeaten(await deps.load(ctx), GYM_WATER) }));
   world.xt(`${PA}.20121116water_score1`, async (ctx) => ctx.reply({ score: gym(await deps.load(ctx)).water }));
   world.xt(`${PA}.20121116water_score2`, async (ctx) => {
     const rec = await deps.load(ctx);
@@ -625,7 +628,7 @@ export function installAreaFuncs(world: World, deps: AreaDeps): void {
     await deps.save(rec);
     ctx.reply({ suc: true, bn });
   });
-  // Opening the others. (雷霆之塔's run and rank, the 踢馆's stones and 幻冥's 命运 are gyms.ts's.)
+  // Opening the others. (雷霆之塔's run and rank, the 踢馆's stones and 幻冥's 命运 are gyms.ts's, 命运玩偶 fatedoll.ts's.)
   const empty: Record<string, Record<string, unknown>> = {
     "20121112_lookbonus": { c: 0, p: "0,0,0,0" },
     "2012113_tbo": { bn: [] },
@@ -633,8 +636,6 @@ export function installAreaFuncs(world: World, deps: AreaDeps): void {
     Fire_10: { res: false, recent: "" },
     "20121116water_c1": { res: false, top10: "" },
     "20121116water_e1": {},
-    Dark_3: { turn: 0, pet: false },
-    Dark_4: { status: -1, cd: 0 },
     Dark_6: { recent: "" },
     "20121123light_E1": { enter: true },
     "20121123light_C1": { top: "" },

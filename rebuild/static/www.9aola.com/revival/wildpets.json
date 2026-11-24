@@ -820,13 +820,6 @@
 "max": 18,
 "common": 0,
 "rate": 5
-},
-{
-"raceId": 712,
-"min": 38,
-"max": 42,
-"common": 0,
-"rate": 5
 }
 ],
 "haikustar2": [
@@ -836,13 +829,6 @@
 "max": 8,
 "common": 1,
 "rate": 0
-},
-{
-"raceId": 712,
-"min": 38,
-"max": 42,
-"common": 0,
-"rate": 5
 }
 ],
 "haikustar3": [
@@ -852,13 +838,6 @@
 "max": 38,
 "common": 1,
 "rate": 0
-},
-{
-"raceId": 712,
-"min": 38,
-"max": 42,
-"common": 0,
-"rate": 5
 }
 ],
 "haikustar4": [
@@ -880,13 +859,6 @@
 "raceId": 335,
 "min": 30,
 "max": 34,
-"common": 0,
-"rate": 5
-},
-{
-"raceId": 712,
-"min": 38,
-"max": 42,
 "common": 0,
 "rate": 5
 }

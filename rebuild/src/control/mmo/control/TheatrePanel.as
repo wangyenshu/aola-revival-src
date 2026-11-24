@@ -1,5 +1,7 @@
 package mmo.control
 {
+   import flash.display.Bitmap;
+   import flash.display.Loader;
    import flash.display.Shape;
    import flash.display.Sprite;
    import flash.events.AsyncErrorEvent;
@@ -33,7 +35,10 @@ package mmo.control
     * REVIVAL. The 百田大剧场: in 2013 the page script (js/aola.js) put 百田's video site over the
     * game (showVideoPlayer: the theatre scene's list of cartoons; showAnniversaryVideo and
     * showWarTeamVideo: two films). The site is gone; 奥拉星's own films survive on the game's CDN
-    * as Flash video (FLV), which play here (revival/theatre.xml lists them). The page's functions
+    * as Flash video (FLV), which play here (revival/theatre.xml lists them), with the videos of
+    * 奥拉星's site to the end of 2013 (奥拉视频, 副本攻略, BOSS打法, 亚比对战, 玩家投稿; kept in game/,
+    * tools/theatre.py) and the posters of the 1st to 4th 周年 (周年海报: pictures, shown on the
+    * screen): one category at a time, a page of them at a time. The page's functions
     * call revivalTheatre(film) (web/theatre.js): "" the list, a film's id that film, "close".
     */
    public class TheatrePanel extends Sprite
@@ -44,14 +49,26 @@ package mmo.control
       private static const SW:int = 576;
       private static const SH:int = 336;
       private static const TRACK:int = 400;
+      private static const PER_PAGE:int = 6;
+      /** The categories in their order (a film's kind; the game's own films first). */
+      private static const KINDS:Array = ["大剧场", "周年海报", "奥拉视频", "副本攻略", "BOSS打法", "亚比对战", "玩家投稿"];
       private static var current:TheatrePanel;
       private static var films:Array;
 
       private var box:Sprite;
       private var video:Video;
+      /** A poster shown on the screen (a film of pic="1"). */
+      private var picture:Loader;
       private var idle:TextField;
       private var listBox:Sprite;
+      private var pageBox:Sprite;
       private var items:Array = [];
+      /** [{name, films}] of the kinds that have films. */
+      private var cats:Array;
+      private var cat:int;
+      private var pageNo:int;
+      private var catText:TextField;
+      private var pageText:TextField;
       private var playBtn:Sprite;
       private var playIcon:Shape;
       private var track:Sprite;
@@ -205,7 +222,7 @@ package mmo.control
             try
             {
                for each (var x:XML in new XML(l.data).film)
-                  films.push({ id: String(x.@id), title: String(x.@title), url: String(x.@url), uploaded: String(x.@uploaded) });
+                  films.push({ id: String(x.@id), title: String(x.@title), url: String(x.@url), uploaded: String(x.@uploaded), kind: String(x.@kind) || "大剧场", pic: String(x.@pic) == "1" });
             }
             catch (err:Error) { RLog.error("theatre list", err); }
             if (parent != null) show(id);
@@ -224,28 +241,131 @@ package mmo.control
       private function show(id:String):void
       {
          if (films.length == 0) { say("放映厅里还没有动画片。"); return; }
-         if (items.length == 0) buildList();
-         for each (var f:Object in films) if (f.id == id) { play(f); return; }
+         if (cats == null) buildList();
+         for each (var f:Object in films)
+         {
+            if (f.id != id) continue;
+            // Its category and page shown, then the film.
+            for (var c:int = 0; c < cats.length; c++)
+            {
+               var i:int = cats[c].films.indexOf(f);
+               if (i < 0) continue;
+               cat = c;
+               pageNo = int(i / PER_PAGE);
+            }
+            renderList();
+            play(f);
+            return;
+         }
          if (film == null) say("选一部动画片看看吧！");
       }
 
       private function buildList():void
       {
-         var y:int = 8;
-         for each (var f:Object in films)
+         cats = [];
+         for each (var k:String in KINDS)
          {
-            var it:Sprite = item(f);
+            var some:Array = [];
+            for each (var f:Object in films) if (f.kind == k) some.push(f);
+            if (some.length) cats.push({ name: k, films: some });
+         }
+         // Kinds a later list may add, after the others.
+         for each (f in films)
+         {
+            if (KINDS.indexOf(f.kind) >= 0) continue;
+            var other:Object = null;
+            for each (var o:Object in cats) if (o.name == f.kind) other = o;
+            if (other == null) cats.push(other = { name: f.kind, films: [] });
+            other.films.push(f);
+         }
+         // ◀ category ▶ above the films, ◀ page ▶ under them.
+         var prevCat:Sprite = RUI.smallButton("◀", function():void { turnCat(-1); }, 26, 22, "theatreCatPrev");
+         prevCat.x = 8;
+         prevCat.y = 8;
+         listBox.addChild(prevCat);
+         var nextCat:Sprite = RUI.smallButton("▶", function():void { turnCat(1); }, 26, 22, "theatreCatNext");
+         nextCat.x = 194 - 8 - 26;
+         nextCat.y = 8;
+         listBox.addChild(nextCat);
+         catText = centred(15, RUI.BLUE, 120);
+         catText.name = "theatreCat";
+         catText.x = 37;
+         catText.y = 9;
+         listBox.addChild(catText);
+         pageBox = new Sprite();
+         pageBox.y = 40;
+         listBox.addChild(pageBox);
+         var prevPage:Sprite = RUI.smallButton("◀", function():void { turnPage(-1); }, 26, 22, "theatrePagePrev");
+         prevPage.x = 8;
+         prevPage.y = H - 74 - 30;
+         listBox.addChild(prevPage);
+         var nextPage:Sprite = RUI.smallButton("▶", function():void { turnPage(1); }, 26, 22, "theatrePageNext");
+         nextPage.x = 194 - 8 - 26;
+         nextPage.y = H - 74 - 30;
+         listBox.addChild(nextPage);
+         pageText = centred(13, 0x7A8EA8, 120);
+         pageText.name = "theatrePage";
+         pageText.x = 37;
+         pageText.y = H - 74 - 27;
+         listBox.addChild(pageText);
+         renderList();
+      }
+
+      private static function centred(size:int, color:uint, w:int):TextField
+      {
+         var t:TextField = RUI.text(size, color, true);
+         var fm:TextFormat = t.defaultTextFormat;
+         fm.align = TextFormatAlign.CENTER;
+         t.defaultTextFormat = fm;
+         t.autoSize = "none";
+         t.width = w;
+         t.height = 22;
+         return t;
+      }
+
+      private function turnCat(d:int):void
+      {
+         if (cats.length < 2) return;
+         cat = (cat + d + cats.length) % cats.length;
+         pageNo = 0;
+         renderList();
+      }
+
+      private function turnPage(d:int):void
+      {
+         var pages:int = Math.max(1, Math.ceil(cats[cat].films.length / PER_PAGE));
+         pageNo = (pageNo + d + pages) % pages;
+         renderList();
+      }
+
+      /** The films of this category's page. */
+      private function renderList():void
+      {
+         while (pageBox.numChildren) pageBox.removeChildAt(0);
+         items = [];
+         var list:Array = cats[cat].films;
+         var pages:int = Math.max(1, Math.ceil(list.length / PER_PAGE));
+         catText.text = cats[cat].name + "（" + list.length + "）";
+         pageText.text = (pageNo + 1) + " / " + pages;
+         var y:int = 0;
+         for (var i:int = pageNo * PER_PAGE; i < Math.min(list.length, (pageNo + 1) * PER_PAGE); i++)
+         {
+            var it:Sprite = item(list[i]);
             it.x = 10;
             it.y = y;
-            listBox.addChild(it);
+            pageBox.addChild(it);
             items.push(it);
-            y += it.height + 8;
+            if (film != null) drawItem(it, it.name == "film_" + film.id);
+            y += 50;
          }
-         var note:TextField = RUI.text(12, 0x8A6A3A, false, 174);
-         note.text = "2013 年的大剧场还放过其他动画公司的卡通，那些片子没有保存在这里。";
-         note.x = 10;
-         note.y = y + 4;
-         listBox.addChild(note);
+         if (cats[cat].name == "大剧场")
+         {
+            var note:TextField = RUI.text(12, 0x8A6A3A, false, 174);
+            note.text = "2013 年的大剧场还放过其他动画公司的卡通，那些片子没有保存在这里。";
+            note.x = 10;
+            note.y = y + 4;
+            pageBox.addChild(note);
+         }
       }
 
       private function item(f:Object):Sprite
@@ -265,22 +385,36 @@ package mmo.control
          g.beginFill(0xFFC45A);
          g.moveTo(13, 8); g.lineTo(23, 13); g.lineTo(13, 18); g.lineTo(13, 8);
          g.endFill();
-         icon.x = 10;
-         icon.y = 12;
+         icon.x = 8;
+         icon.y = 9;
          s.addChild(icon);
-         var t:TextField = RUI.text(14, RUI.BLUE, true);
-         t.text = String(f.title || f.id);
-         t.x = 52;
-         t.y = 8;
+         var t:TextField = RUI.text(13, RUI.BLUE, true);
+         t.text = fit(t, String(f.title || f.id), 120);
+         t.x = 48;
+         t.y = 5;
          s.addChild(t);
          var d:TextField = RUI.text(12, 0x7A8EA8, false);
          d.text = String(f.uploaded || "").replace(/-/g, ".");
-         d.x = 52;
-         d.y = 28;
+         d.x = 48;
+         d.y = 23;
          s.addChild(d);
          drawItem(s, false);
          s.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void { e.stopPropagation(); play(f); });
          return s;
+      }
+
+      /** The title, cut with … to fit w (the long names of the site's videos). */
+      private static function fit(t:TextField, s:String, w:int):String
+      {
+         t.text = s;
+         if (t.textWidth <= w) return s;
+         var n:int = s.length;
+         while (n > 1)
+         {
+            t.text = s.substr(0, --n) + "…";
+            if (t.textWidth <= w) break;
+         }
+         return t.text;
       }
 
       private static function drawItem(s:Sprite, on:Boolean):void
@@ -288,7 +422,7 @@ package mmo.control
          s.graphics.clear();
          s.graphics.lineStyle(2, on ? 0xF07812 : 0xF2C27A);
          s.graphics.beginFill(on ? 0xFFF1C9 : 0xFFFFFF);
-         s.graphics.drawRoundRect(0, 0, 174, 50, 14, 14);
+         s.graphics.drawRoundRect(0, 0, 174, 44, 12, 12);
          s.graphics.endFill();
       }
 
@@ -301,6 +435,11 @@ package mmo.control
          paused = false;
          ended = false;
          say("正在打开……");
+         if (f.pic)
+         {
+            showPicture(f);
+            return;
+         }
          nc = new NetConnection();
          nc.connect(null);
          ns = new NetStream(nc);
@@ -316,6 +455,28 @@ package mmo.control
          video.attachNetStream(ns);
          ns.play(String(f.url));
          drawPlayIcon();
+      }
+
+      /** A poster, fitted into the screen. */
+      private function showPicture(f:Object):void
+      {
+         picture = new Loader();
+         var ld:Loader = picture;
+         ld.contentLoaderInfo.addEventListener(Event.COMPLETE, function(e:Event):void
+         {
+            if (picture != ld) return;
+            var b:Bitmap = ld.content as Bitmap;
+            if (b != null) b.smoothing = true;
+            var k:Number = Math.min(SW / Math.max(1, ld.content.width), SH / Math.max(1, ld.content.height));
+            ld.scaleX = ld.scaleY = k;
+            ld.x = 18 + (SW - ld.content.width * k) / 2;
+            ld.y = 56 + (SH - ld.content.height * k) / 2;
+            idle.visible = false;
+         });
+         ld.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR, function(e:IOErrorEvent):void { if (picture == ld) missing(); });
+         ld.contentLoaderInfo.addEventListener(SecurityErrorEvent.SECURITY_ERROR, function(e:SecurityErrorEvent):void { if (picture == ld) missing(); });
+         box.addChildAt(ld, box.getChildIndex(video) + 1);
+         ld.load(new URLRequest(String(f.url)));
       }
 
       private function onStatus(e:NetStatusEvent):void
@@ -340,6 +501,7 @@ package mmo.control
 
       private function togglePlay():void
       {
+         if (film != null && film.pic) return;
          if (ns == null) { if (film != null) play(film); return; }
          if (ended)
          {
@@ -442,6 +604,13 @@ package mmo.control
 
       private function stopStream():void
       {
+         if (picture != null)
+         {
+            try { picture.close(); } catch (e0:Error) {}
+            try { picture.unload(); } catch (e1:Error) {}
+            if (picture.parent) picture.parent.removeChild(picture);
+            picture = null;
+         }
          if (ns != null)
          {
             ns.removeEventListener(NetStatusEvent.NET_STATUS, onStatus);

@@ -7,6 +7,8 @@ import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts"
 const CARDS: Record<string, CardRow> = {
   "1": [0, 0, 0, 1, 0, "光能射线", 2003, 5],
   "4": [40, 20, 0, 9999, 0, "朵朵射击卡", 3, 15],
+  "5": [60, 30, 0, 9999, 0, "还原射击卡", 0, 0],
+  "85": [0, 0, 0, 1, 0, "猪头", 85, 64800],
 };
 
 function setup() {
@@ -29,6 +31,7 @@ function setup() {
     const broadcasts: [string, Record<string, unknown>][] = [];
     const ctx = {
       params,
+      session: { tag: "me" },
       player: { name: owner.name, room: { id: 3, name: "starland" } },
       reply: (o: Record<string, unknown>, c?: string) => replies.push([c, o]),
       broadcast: (o: Record<string, unknown>, c: string) => broadcasts.push([c, o]),
@@ -71,4 +74,17 @@ test("mini game scores are read back from the 2013 client's Encrypt.encryptCode"
   assert.equal(decryptScore(726418971), 123);
   assert.equal(decryptScore(722290631), 4567);
   assert.equal(decryptScore(838259605), 1234567);
+});
+
+test("a card's effect worn by oneself (命运玩偶's 厄运), and taken off by 还原射击卡", async () => {
+  const { call, vars, timers } = setup();
+  const on = await call("ShootExtension.64_6", { id: 85 });
+  assert.deepEqual(on.replies, [["64_6", { id: 85 }]]);
+  assert.deepEqual(vars, [{ shoot_effect: "小奥拉;85;85;" }]);
+  const off = await call("ShootExtension.64_6", { id: 5 });
+  assert.deepEqual(off.replies, [["64_6", { id: 5 }]]);
+  assert.deepEqual(vars[1], { shoot_effect: "小奥拉;;0;85" });
+  // Its own timer, run later, finds it off already.
+  timers[0]();
+  assert.equal(vars.length, 2);
 });

@@ -110,7 +110,27 @@ export function lbLevel(points: number): number {
 /** The week (from Monday, China time) of a time. */
 const weekOf = (ms: number) => Math.floor(((ms + CHINA_MS) / 86_400_000 - 4) / 7);
 
+/**
+ * Games of the January 2013 config (most of them later copies) that ask at their end for a bonus
+ * and wait for the answer with their loading sign on. The bonus is not given (their own “no”): most
+ * are of later activities, and 忍术修炼's 卷轴 teach the 赤羽 skills of 朱雀神殿's 赤羽神功秘籍,
+ * which are not rebuilt.
+ */
+export const LATER_BONUS: Record<string, Record<string, unknown>> = {
+  // 忍术修炼 (game/hitbrick) {b, level}: no 卷轴 (587, 赤羽卷轴, and the others of its panel).
+  "PeriodicActiveExtension.ZhuQ_1": { bns: [] },
+  // 粽子大作战 (game/jumppet) {lvl, pmId}: no 进化.
+  "HolidayExtension.74_8_6": { res: false },
+  // 飞天独角兽 (game/flyingunicorn) {sc, id}, in its 进化 mode: no 进化, its own end panel.
+  "PeriodicActiveExtension.91_41": { res: false },
+  // 灵兽保卫战 (game/linthrowball) {gain}: [晶币, 经验, 物品] none.
+  "HolidayExtension.131108EDG_2": { res: 1, bn: [], gain: [0, 0, 0], limit: false },
+  // 对决无双 (game/matchthree4activity) {sn}: received (its panel of July 2016 is a stand-in).
+  "HolidayExtension.161111FLBLH_submit": { suc: true },
+};
+
 export function installMiniGames(world: World, deps: MiniGameDeps): void {
+  for (const [key, reply] of Object.entries(LATER_BONUS)) world.xt(key, (ctx) => ctx.reply(structuredClone(reply), key.split(".")[1]));
   // The 排行榜 one change at a time (two games ending at once would lose one).
   const turn = serial();
   const updateBoard = (f: (rows: LimitBombRow[]) => LimitBombRow[]) => {

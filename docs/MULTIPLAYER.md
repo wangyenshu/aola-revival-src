@@ -9,8 +9,9 @@ keeps what it remembers):
   run. Write its address (for example `aola.example.com:8080` or
   `https://aola.example.workers.dev`), the 奥拉's name and a password.
   **检查服务器** asks the server whether it is there and how many are on.
-  A new 奥拉 is made on **注册** (beside 进入): its own screen asks for the
-  address, the name and the password twice, and 返回 goes back. 登录 with a
+  A new 奥拉 is made on **新建奥拉** (beside 进入): its own screen asks for its
+  形象 (the 酷蓝 boy or the 粉雪 girl), the address, the name and the password
+  twice, and 返回 goes back. 登录 with a
   name the server does not have is refused (it does not sign the name up).
   **改名字** changes the name of an 奥拉 (with its password, while it is not
   in the game).
@@ -355,9 +356,10 @@ Not there: team fights in mods, 战队 and 兵团, trading.
   a time, and the records everyone writes (the 排行榜, the 气球's wishes) a
   change at a time (`game.ts updateShared`). `core/addr.ts`: an address as the
   limits count it.
-- The login screen: `rebuild/src/login/mmo/user/login/StartScreen.as` (注册
-  and 进入 side by side in 联机模式) and `RegisterScreen.as`; `web/start.js`'s
-  `register` and the token of 记住密码.
+- The login screen: `rebuild/src/login/mmo/user/login/StartScreen.as` (新建奥拉
+  and 进入 side by side in 联机模式) and `NewAolaScreen.as` (with `LookView.as`, the
+  形象's pictures); `web/start.js`'s `register` (with the 形象: `/__api/register`'s
+  `look`, `game.ts LOOKS`) and the token of 记住密码.
 - `social.ts`: 好友 (kept by player id, so a new name keeps its friends) and
   组队 (in memory), under the extensions the 2013 client numbers
   (`BuddyManagerExtension`, `TeamExtension`, `revival_*` commands).

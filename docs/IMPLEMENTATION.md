@@ -101,7 +101,17 @@ open nothing. `?dev=1` enables test commands in the emulator.
 
 `web/theatre.js` answers the client's video calls (`showVideoPlayer` and
 others) by opening the game's 百田大剧场 (`control/TheatrePanel`, which plays
-the surviving FLVs). The screens before the game and the account panels are drawn in the game (so
+the surviving FLVs, and the videos of 奥拉星's site of 2012 and the 三周年 ones by category:
+`tools/theatre.py`, their list `tools/data/theatre-shipin.json`; their FLVs, of
+img2/img3.a0bi.com, kept in game/ but not in git, are answered by the service worker
+as the game's hosts are). `web/translate.js` is the page's 翻译画面: the game draws its
+screen for it (`control/ScreenSnapshot`, the callback `revivalSnapshot`: the stage at
+twice its size, grey, its thirds packed into the red, green and blue of one picture,
+zlib and base64), tesseract.js reads the Chinese (its worker, LSTM cores and chi_sim
+words copied into `dist/ocr/` by the build), the lines of one passage are put
+together, and each is translated by the browser's Translator API; the boxes are laid
+over the game where the words were. Without the API (Firefox) the boxes hold the Chinese
+(`lang="zh-CN"`), which the browser's page translation translates on the computer. The screens before the game and the account panels are drawn in the game (so
 they show in fullscreen): the login's 进入奥拉星 (单机模式 / 联机模式) and 选择奥拉
 (`login/StartScreen`, `RolesScreen`), and the 工具箱's 存档 and the 信息卡's
 改名字 / 改密码 (`shared/mmo/revival/SavePanels`), with Flash's own dialogs for
@@ -112,9 +122,17 @@ server's `/__api/`). Ruffle's sockets go to one address, which `boot.js` routes
 when the login connects: to the in-page game, or to the chosen server. 单机模式's game (and its
 one-tab lock) starts on 选择奥拉's 进入; before that 选择奥拉 works on the page's saves without it
 (`AolaEmulator.openSaves`, the same game without its sockets), so 返回 leaves the page as it was
-and 联机模式 can be chosen next. In 联机模式 a new 奥拉 is made on 注册 (`login/RegisterScreen`:
-the address, the name, the password twice; `web/start.js` `register`, the server's
-`/__api/register`), never by a login; 记住密码 keeps a token of the server's
+and 联机模式 can be chosen next. A new 奥拉 is made on 新建奥拉 (`login/NewAolaScreen`), in
+单机模式 from 选择奥拉 and in 联机模式 from the start screen (the address, the name, the
+password twice; `web/start.js` `register`, the server's `/__api/register`), never by a login.
+Both ask its 形象 first (我的形象), as 2013's `user/selectavatar` did once the account was made
+(百田's 奥拉星注册账号 shows it): the 酷蓝 boy (clothes 126–132) or the 粉雪 girl (92–96, with
+粉樱's pink skirt, 1599, as the later copies of her 钻石短裙套装 have lost its skirt). 2013's other
+boy wore 炫金 (71–76), whose files are later copies drawn as 酷蓝's: he is left out.
+`login/LookView` draws a 形象 as the avatar service's album avatar does (each piece's parts,
+`<clothesNo>_B` of `skinview/<file>`, by their place in `SkinPosInfo`), before the game's
+services are there; the server makes the 奥拉 in it (`game.ts LOOKS`, `createUser` /
+`registerUser`'s `look`). 记住密码 keeps a token of the server's
 (`/__api/remember`) in place of the password, and `?pass=` is not read.
 
 ### The service worker
@@ -187,13 +205,16 @@ repeat a value counts as the value).
 | `questfights.ts` | the quests' fights with a character's team (54_22 types 17, 48, 21) |
 | `clockstar.ts` | 时钟大殿's three clocks and 泽时进化 |
 | `house.ts`, `plants.ts`, `zoo.ts`, `eggs.ts` | the 小屋, the 植树盆, the 动物园 and 生态园 games, the 亚比孵化器 |
-| `shoot.ts` | 射击 cards and effects |
-| `minigames.ts`, `parkour.ts` | mini game scores, 斑比向前冲, 极限轰炸, 酷跑星世界 |
+| `shoot.ts` | 射击 cards and effects (a card's effect worn by oneself, 64_6: 命运玩偶's 厄运) |
+| `minigames.ts`, `parkour.ts` | mini game scores, 斑比向前冲, 极限轰炸, 酷跑星世界, the bonus later copies of games ask of later activities (none) |
 | `fb.ts` | the 四大副本 |
 | `gyms.ts` | the 道馆 |
+| `fatedoll.ts` | 命运玩偶 of the 命运道馆: the doll's turns and prizes, the 命运 and what their 好运 pay (the dolls' fights in `battle.ts`, shots through `shoot.ts`, 表情 through the world's chat hook) |
 | `planetacts.ts`, `areafuncs.ts` | the planets' activities, the functions of the places |
 | `sevenstar.ts`, `kingbosses.ts`, `fightking.ts` | 黑暗三连星 and 魔将挑战; 修罗, 凯撒 and 召唤奇灵王; 武神大陆 (their fights through `54_22` and `addActFight`) |
 | `wnking.ts` | 狼王再现 and 夜王回归 (February 2013): the 分身's fights, the 光之星 / 幽之星, 召唤狼王 / 召唤夜王, the 终极试炼 |
+| `finaltemple.ts` | 终极神殿 (December 2012): 幻极's 召唤 (the five masters' lines), its fight (`addActFight` 90) and 灵极; 签到得小幻 |
+| `exchanges.ts` | the reward exchanges of 黑星堡垒 (its bosses' materials, `battle.ts` `FORTRESS_DROPS`) and of the 四大副本 (their 奥拉战记奖章, `fb.ts` `FB_MEDALS`), both `SynthesizeExtension.57_8`; 尤亚's evolution into 尤莱亚 (`PetExtension2.54e_1`) |
 | `costumes.ts` | the 2012 套装 the 守护者 and 武神大陆's generals leave a part of |
 | `godbosses.ts` | 天空之神 (拉诺斯), 施瓦辛格, 波塞冬 and 魔龙之战 (赤翼魔龙王), with the helpers that come out after the boss (`ActFight.team`) |
 | `yabistudy.ts` | 亚比研究中心's 亚比融合 (and its 孵化器) and 天赋启迪 |
@@ -275,6 +296,13 @@ The 2013 server's rules are lost. The main reconstructions:
   on its own and each of its effects holds only then (`COND_HEADS`, `underCond`;
   a lasting effect is placed only then, `placeIf`). This reading is used only
   where the plain one leaves words, so the 2013 skills keep their own readers.
+  The 超系 亚比 of 2015–16 kept besides (`tools/data/pets-later.json`) have readers of
+  their own, read before the general ones ("batch I"): 毒伤 (`Battle.poison`: layers, a
+  share of the most 体力 each round, gone when the giver leaves), 卧龙状态 and the blows
+  it turns into 护盾, 业火之印 (a burn's chance each round; 吞天噬日's dodge for those
+  without it), 幻尊之境 and its 幻尊之印 spent for a dodge or for levels, 神将护印,
+  不败状态, a skill that repeats while its user's 体力 is low (`repeatIf`), one of two
+  effects (`oneOf`); the amounts their words leave open are reconstructed.
   对方每次受到X伤害则… is an `ontick` effect on the foe while it has X, acting
   each time X hurts it; 冰冻, which does no damage in the 2013 rules, acts at
   each round's end (reconstructed). 提升自己…或削弱对方… lands by its chance and
@@ -436,12 +464,13 @@ rebuilt classes match.
 | Class | Purpose |
 | --- | --- |
 | `SceneManager` | loads scenes and mini games, joins the scene's server room, keeps the scene history, dispatches the scene events; stand-ins for scenes that cannot run (`STAND_INS`, `BattleZoneHub`) |
-| `SceneBase`, `AbstractScene`, `DocSceneBase` | the scene API the 2012–13 scenes use: layers (`background`, `obstruction`, `overlap`, `foreground`, `topground`), entry points, entrances, walk targets, wide scenes that scroll |
+| `SceneBase`, `AbstractScene`, `DocSceneBase` | the scene API the 2012–13 scenes use: layers (`background`, `obstruction`, `overlap`, `foreground`, `topground`), entry points, entrances, walk targets, wide scenes that scroll (never past their art: config.xml's width of a room whose later art is narrower, 服装店's 1475 for its 960, is cut to the art) |
 | `BigSceneBase`, `FBSceneBase`, `FlipSceneBase` | wide scenes, 副本 rooms, upside-down scenes |
 | `PathGrid` | A* on a 10 px grid of the obstruction layer, 8 neighbours, no corner cutting, the path pulled tight |
-| `PlayerBase`, `Player`, `ScenePlayer`, `PlayerManager` | players in the scene: walking, depth sorting, avatars, names, the following 亚比 |
+| `Movable`, `PlayerBase`, `Player`, `ScenePlayer`, `PlayerManager` | players in the scene: walking, depth sorting, avatars, names (a scene's own figure, not a player in the room, shows none), the following 亚比; `Movable` (empty) is there because the 2012 modules that extend the scene's players name it among their classes' ancestors |
 | `MouseControlStrategy`, `ClickAndHitHelper` | click to walk; walk up to a target, then act |
-| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, NPC menus, buttons whose later handler is missing |
+| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, NPC menus, buttons whose later handler is missing, a room's lost list of resource services (命运道馆's 命运玩偶, activity121122/fate/fatedoll: started with the room, disposed as it is left); later copies' buttons for later activities hidden (试炼平台's 勇者之路, 炫光森林's 炫光武器) or sent where they went in 2012 (挑战平台's 魔方迷宫: the room cubemansion) |
+| `PetFunctionShortcut`, `KMPlayer`, `SceneLoad_Helper`, `FunCallInfo` | main-domain classes of the lost 2013 play.swf that era and later modules name: the activities' panels' 背包, 治疗 and 仓库 (the 道馆, 玩偶迷阵, 幻极's summon), 乐乐快跑's 剧情 film, quest 724's way to 崩坏的上古神殿 |
 
 The namespace `mmo.play.scene.revival` holds the members the revival adds
 to engine classes, so that they cannot clash with names the original code
@@ -453,15 +482,19 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 
 | Folder | Module |
 | --- | --- |
-| `control` | the control bar (its icons cut from the 2012 picture of it in the 小屋 tutorial film, `ShotIcons`, at their 2012 places), the engine classes (see above), the 工具箱, the 沙盒, the 物品 panel (in 副本 and for mods played alone; elsewhere the 信息卡's 道具), the place picker, the debug hook |
+| `control` | the control bar (its icons cut from the 2012 picture of it in the 小屋 tutorial film, `ShotIcons`, at their 2012 places), the engine classes (see above), the 工具箱, the 沙盒, the 物品 panel (in 副本 and for mods played alone; elsewhere the 信息卡's 道具), the place picker, the debug hook; `ScreenSnapshot` (翻译画面's picture), `GameFixes` (伊尼跳伞's opening film, whose frame script Ruffle does not run, starts the game), `PanelPatches` (幻灵之域's later panels: their 最后一周 badges go, the 踢馆 of 幻冥 and 幻光 show the 2012 master, by their children's places) |
 | `play`, `login` | the boot modules |
 | `shared` | code compiled into several modules: `mmo.revival.*` (logging, JSON, base64, UI drawing, `RDef`, `RMaterialView`: a material's picture as it loads), the mod API `mmo.revival.mod` |
 | `scenes` | rebuilt scenes: 奥拉广场 and 流星购物街 (`starland`), 主题公园, 亚比研究中心, 奥拉之树, 生态园, 十字大道, 图书馆, 欢乐岛, 烈焰洞穴 (`feier4`), 崩坏的上古神殿 (`temple1`), 道具店, 奇草树林, the 沙盒 room |
 | `tasknpc`, `taskservice`, `taskdefines`, `taskextmanager`, `taskpanelnew`, `tasktransport`, `taskext` | NPCs, conversations and the quest engine; the newbie quest's scripts |
 | `pet`, `petpackage`, `newpetpackage`, `petwarehouse`, `petfollow`, `petride`, `peteggservice`, `pethatchegg`, `petskillmes`, `pmservice`, `petfight`, `wildpet`, `peticonservice`, `peticonfill` | 亚比 data, the 亚比 tables (PMService), the bag (and the "PetPackage" service that opens it), the 仓库, following, riding, eggs, the battle screen and battle entry, wild 亚比, 亚比 pictures |
-| `dailyactivity` | the 守护者 and event bosses, the planets' activities |
+| `dailyactivity` | the 守护者 and event bosses, the planets' activities (a boss whose picture is lost stands as its 亚比's scene clothes, 1.8 times a player: `BossAvatar`) |
 | `shikarsky` | 猎空's 守护者之战 panel (dailyactivity/bosspanel/shikarskybosspanel, August 2013), on its art |
 | `fbservice`, `fbteam`, `fbchoosepanel` | the 四大副本 (later code on the 2013 interfaces) |
+| `fbexchange` | the 四大副本's 奥拉战记 reward exchange (fbservice/fbexchange, `FbExchangeService`; the 2013 file is lost): its 2015 copy's code on the 2013 libraries and that copy's art, the 传说 战术卡 boxes of 2015 hidden (`PanalManager`: the box holding the card's button and what lies within it); 尤亚's evolution film watched to its last frame |
+| `finalbossmovies` | stand-ins for the lost films of 幻极's summon and win (activity121129/finalboss summonmovie, huanfinalmovie): a few words, then they close |
+| `petshareexp` | pet/petshareexp (lost), the HELLO's 经验分配 as quest 21 opens it: the 经验分配器 (`RExpPanel`) |
+| `gamestandins` | what later copies of mini games load from later activities (lost): 欢乐萌果果's opening film, the panels 飞天奇奇, 对决无双 and 灵兽保卫战 open at their end, the 生态园 defence games' 排行榜; they show nothing and let the game go on |
 | `spacetime` | 时空隧道 (later code) |
 | `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013), the 动物园手册 (book201113) a book that only tells (`TOLD`: its page file counts when it sells nothing) |
 | `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art; the 动物园手册's page (catalog/zoohandbook1, book201113, the zoo's btnZooBook), on its 2018 art without the later 珍藏 row and 观看教学动画 |
@@ -470,7 +503,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `treemanager`, `treepanelres`, `plantitemview` | the 植树盆's 2012 tree panel and films (yz/treemanager, on the art of its later copy), its 盆栽道具 and 守护亚比 panels (yz/panel_res, April 2012 art), the 盆栽道具's pictures (plantitem/view1 … view7, the era files lost: drawn from the 种植手册 and the tree manager's art) |
 | `gamemanager`, `parkour`, `catchanimalpanel` | mini games; 酷跑星世界; 动物捕捉's panel (its later art, the lost 动物乐园购买册 drawn) |
 | `shoot`, `shooteffect` | 射击 (later code on the 2013 interfaces) |
-| `usercard`, `face`, `scenetalk`, `helloicon`, `robotmanager`, `map`, `weekly`, `notifyview`, `scenearrow`, `sceneinit`, `antiaddiction`, `yakestarpanel` | the 人物信息卡 (drawn after the January 2012 游戏帮助's picture: 人物信息, 服装, 道具, VIP物品, 勋章), faces, chat, the HELLO, the world map, the 奥拉周刊, notices, scene arrows, scene music, the play-time limit (never reached), 巨锁石灵's panel |
+| `usercard`, `usernamemanager`, `face`, `scenetalk`, `helloicon`, `robotmanager`, `map`, `weekly`, `notifyview`, `scenearrow`, `sceneinit`, `antiaddiction`, `yakestarpanel` | the 人物信息卡 (drawn after the January 2012 游戏帮助's picture: 人物信息, 服装, 道具, VIP物品, 勋章; another 奥拉's HELLO on the era card robot/robotanothermes, which draws it from his user variable "r": one at home is asked for and lent the card), the players' 昵称 (their user variable nn: the HELLO card's 主人), faces, chat, the HELLO, the world map, the 奥拉周刊, notices, scene arrows, scene music, the play-time limit (never reached), 巨锁石灵's panel |
 | `starcoin` | fortunemanager/starcoin (the later copy): the 星币 machine's exchange panel (奥币铸造星币, 碎片铸造星币, the 财富小管家's 晶豆储蓄), its code on the 2013 libraries without the real-money 购买星币 panel; fortunemanager/fortunemanager (later) is served as it is |
 | `wnking` | 狼王再现 and 夜王回归 (activity130221/wolfandnightking, 2016) on the 2013 libraries |
 | `petridepanel` | 亚比骑乘训练 (pet/petridepanel, its 2021 copy) on the 2013 libraries |
@@ -548,9 +581,9 @@ The modules and the emulator read tables generated once from the decompiled
 | --- | --- | --- |
 | `rebuild/gen/tasknpc/` | `gen_npc_data.py` | NPC placement per scene, named conversations |
 | `rebuild/gen/taskdata/`, `tasknpc/TaskTalkData.as`, `rebuild/static/…/revival/tasks.json` | `gen_tasks.py` | quest definitions, starters, steps, conversations, the scene table of quest scripts |
-| `rebuild/gen/petdict/`, `revival/pets.json` | `gen_pets.py` | the 亚比 dictionary and species data: the 图鉴 rows to 2395 and the 超系 forms of those (`--top 2395 --pmdata`) |
+| `rebuild/gen/petdict/`, `revival/pets.json` | `gen_pets.py` | the 亚比 dictionary and species data: the 图鉴 rows to 2395 and the 超系 forms of those (`--top 2395 --pmdata`), and the later 亚比 of `tools/data/pets-later.json` (圣·帝伊, 星魔 …: their rows and skills from the later table, their files later copies in game/) |
 | `rebuild/gen/petdict/`, `revival/pets.json` (after `gen_pmdata.py`) | `dict_forms.py` | the 图鉴 rows of the 97 亚比 that only fight (究极 forms, 图腾, 星石, bosses' forms; not 斗魂星云棒 246, a copy of 245): name, 身高, 体重 from the later pet table, 克制 lists of their 亚比 or of their 属性, 获得方式 由X究极变身而成。 or 无法获得。 |
-| `tools/data/pets-original.json` | (by hand) | 亚比 the later table changed, as they were in 2013–14 (伊乐 1884, 圣·天伊 1896: 种族值, 光明+神秘, learnsets; from the 4399 tables of the time): `gen_pmdata.py --original` and `gen_pets.py` put them in place of the later rows; a saved 亚比 that learnt a skill the tables no longer have gets its learnset's instead |
+| `tools/data/pets-original.json` | (by hand) | 亚比 the later table changed, as they were in 2013–14 (伊乐 1884, 圣·天伊 1896: 种族值, 光明+神秘, learnsets, the 图鉴's 克制 and 被克制 lists; from the 4399 tables of the time; 雷帝神 320: 电系, its one skill 雷霆万钧, 麦斗司令's): `gen_pmdata.py --original` and `gen_pets.py` put them in place of the later rows; a saved 亚比 that learnt a skill the tables no longer have gets its learnset's instead |
 | `revival/pmdata.json` | `gen_pmdata.py` | battle data: base stats, skills (with whom each is for, `r`, the later SkillRange), learnsets, attribute chart, experience curves; with `--upto 2395` every species of the later table to 2395, the 超系 and 究极 forms of those, the 究极 table at each line's top 等级 and the 圣域 rows (PMWeather: 圣域技能, 圣域, 特性) |
 | `rebuild/gen/petfollow/` | `gen_petclothes.py` | the walking figures (scene clothes) of the 亚比 the 2013 tables lack |
 | `rebuild/gen/wildpet/`, `revival/wildpets.json` | `gen_wildpets.py`, `map_pets.py` | wild 亚比 per room, levels, battle backgrounds |

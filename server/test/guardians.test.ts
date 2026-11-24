@@ -82,3 +82,16 @@ test("every 守护者's last form brings an egg (猪猪超人, 年兽 … 猎空
   assert.equal(guardianEgg(t, 11697, 2), 1696); // 猎空亚比蛋 (hatches 猎小空)
   assert.equal(guardianEgg(t, 21697, 1), 0); // not its last form
 });
+
+test("a team win over a group gives each 守护者's egg (伊泽 and 迦娜), but 终极麦斗王's only the 麦斗猪蛋", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { TEAM_BOSSES, guardianEgg, guardianIndex } = await import("../src/game/sfs2013/battle.ts");
+  const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
+  const t = {
+    species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),
+    pm: JSON.parse(readFileSync(new URL("pmdata.json", revival), "utf8")),
+  };
+  const eggs = TEAM_BOSSES.map((g) => g.map((id) => guardianEgg(t, id, guardianIndex(id), true)).filter(Boolean));
+  assert.deepEqual(eggs, [[467, 470], [473, 473], [1319, 1321], [520]]);
+  assert.equal(guardianEgg(t, 11320, 0), 0); // alone, 伊泽 is the first form: no egg
+});

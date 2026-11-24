@@ -148,7 +148,7 @@ test("全场 with a trait: 闇月马戏团 for the 七彩小丑 line, 昏暗 for
   const c = e.start(1, "x", { id: 1, name: "a" }, meka, makePet(tables, 43, 50, "d"), true);
   const [, r] = e.act(c, c.mine, c.wild, skillNamed("闇月马戏团"));
   assert.match(String(r.desc), /没有效果/);
-  const dark = makePet(tables, 320, 50, "d", 1); // 雷帝神, 属性 超暗 (30)
+  const dark = makePet(tables, 2412, 50, "d", 1); // 噬心黑龙, 属性 超暗 (30)
   const d = e.start(1, "x", { id: 1, name: "a" }, dark, makePet(tables, 43, 50, "d"), true);
   e.act(d, d.mine, d.wild, skillNamed("昏暗"));
   assert.ok(d.mine.stages.eva >= 1 && d.mine.stages.eva <= 2);

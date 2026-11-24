@@ -14,7 +14,7 @@ format the 2013 classes still read:
 Kept: species up to the highest id whose icon peticon/peticon<id>.swf is an
 era file in mirror/ (uploaded by 25 Jan 2013), i.e. the 亚比 that existed then, or up to
 --top (the revival keeps them to 2395, the later ones for the 工具箱, and with --pmdata
-the 超系 forms of those). Written:
+the 超系 forms of those), and the later ones tools/data/pets-later.json names. Written:
 
   <gen>/mmo/pet/petdictionarydata/PetDictionaryData.as   for the rebuilt module
   <rebuilt>/www.9aola.com/revival/pets.json               for the server:
@@ -51,6 +51,17 @@ def chaoxi_forms(pmdata: str, top: int) -> set[int]:
         if int(m.group(2)) <= top:
             out.add(int(m.group(1)))
     return out
+
+
+def with_lists(line: str, o: dict) -> str:
+    """A dictionary line (new PetDictionaryDataItem("id","name","h","w","克制","被克制",…)) with o's def and att lists."""
+    cells = list(re.finditer(r'"((?:[^"\\]|\\.)*)"', line))
+    for idx, key in ((4, "def"), (5, "att")):
+        if key in o and len(cells) > idx:
+            c = cells[idx]
+            line = line[:c.start(1)] + o[key] + line[c.end(1):]
+            cells = list(re.finditer(r'"((?:[^"\\]|\\.)*)"', line))
+    return line
 
 
 def parse_json_array(s: str):
@@ -93,11 +104,26 @@ def main(argv=None) -> None:
     # (ids of 10000 and up are special forms with their own numbering: ignored for the cut.)
     top = a.top or max((i for i in era if i < 10000), default=0)
     chao = chaoxi_forms(a.pmdata, top)
-    keep = sorted(i for i in dict_lines if i <= top or i in era or i in chao)
+    # Later 亚比 kept by name (tools/data/pets-later.json).
+    later_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-later.json")
+    later = set(json.load(open(later_path, encoding="utf-8")).get("ids", [])) if os.path.exists(later_path) else set()
+    keep = sorted(i for i in dict_lines if i <= top or i in era or i in chao or i in later)
+    # The form each later one evolves from, named in its line ("由##2467_亚诺##进化得来。"): its next.
+    later_from = {}
+    for i in later:
+        m = re.search(r"由##(\d+)_", dict_lines.get(i, ""))
+        if m:
+            later_from[int(m.group(1))] = i
     # The later table writes the 亚比 a species evolves from as ##id_name## ("由##1_兔小子##进化得来。"),
     # which its PetDictionaryDataItem turns into the name; the 2013 one shows the text as it is.
     for i in keep:
         dict_lines[i] = re.sub(r"##\d+_([^#]*)##", r"\1", dict_lines[i])
+    # 亚比 the later tables changed (伊乐, 圣·天伊, 雷帝神): their 2013–14 克制 lists (tools/data/pets-original.json).
+    orig_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-original.json")
+    originals = json.load(open(orig_path, encoding="utf-8")) if os.path.exists(orig_path) else {}
+    for k, o in originals.items():
+        if k.isdigit() and int(k) in dict_lines:
+            dict_lines[int(k)] = with_lists(dict_lines[int(k)], o)
     pkg = os.path.join(a.gen, "mmo", "pet", "petdictionarydata")
     os.makedirs(pkg, exist_ok=True)
     rows = ",\n".join(f'         "{i}":{dict_lines[i]}' for i in keep)
@@ -119,18 +145,18 @@ def main(argv=None) -> None:
         attr = int(s[2]) if len(s) > 2 and str(s[2]).isdigit() else 0
         skills = [str(x).strip() for x in s[6]] if len(s) > 6 and isinstance(s[6], list) else []  # 封魔秘诀 has a space after it
         nxt = 0
-        if m and (i + 1) in names:
+        if i in later_from:
+            nxt = later_from[i]
+        elif m and (i + 1) in names:
             nxt = i + 1  # the dictionary lists each line's next form right after it
         pets[str(i)] = {"n": names[i], "a": attr, "e": int(m.group(1)) if m else 0, "next": nxt, "sk": skills[:12]}
-    # 亚比 the later tables changed (伊乐, 圣·天伊): their 2013–14 属性 and skills (tools/data/pets-original.json).
-    orig_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-original.json")
-    if os.path.exists(orig_path):
-        for k, o in json.load(open(orig_path, encoding="utf-8")).items():
-            if k in pets:
-                if "t" in o:
-                    pets[k]["a"] = o["t"][0]
-                if "sk" in o:
-                    pets[k]["sk"] = o["sk"][:12]
+    # 亚比 the later tables changed (伊乐, 圣·天伊, 雷帝神): their 2013–14 属性 and skills (tools/data/pets-original.json).
+    for k, o in originals.items():
+        if k in pets:
+            if "t" in o:
+                pets[k]["a"] = o["t"][0]
+            if "sk" in o:
+                pets[k]["sk"] = o["sk"][:12]
     os.makedirs(os.path.dirname(a.json), exist_ok=True)
     json.dump(pets, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(keep)} species of {len(dict_lines)} -> {pkg}, {a.json}")

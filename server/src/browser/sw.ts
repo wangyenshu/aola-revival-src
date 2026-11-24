@@ -38,7 +38,7 @@ declare const self: {
 };
 
 const params = new URL(self.location.href).searchParams;
-const HOSTS = new Set((params.get("hosts") ?? "www.9aola.com,web.9aola.com,login.9aola.com,service.9aola.com,aola.100bt.com,www.100bt.com,service-aola.100bt.com").split(","));
+const HOSTS = new Set((params.get("hosts") ?? "www.9aola.com,web.9aola.com,login.9aola.com,service.9aola.com,aola.100bt.com,www.100bt.com,service-aola.100bt.com,img2.a0bi.com,img3.a0bi.com").split(","));
 // Roots searched in order, e.g. "../rebuilt/,../mirror/,../supplement/".
 const ROOTS = (params.get("mirror") ?? "./mirror/").split(",").filter(Boolean).map((r) => new URL(r, self.location.href).href);
 const ORIGINAL = new URL("./__original", self.location.href).href;

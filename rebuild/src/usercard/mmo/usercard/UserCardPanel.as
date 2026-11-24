@@ -620,15 +620,7 @@ package mmo.usercard
             ["加为好友", drawPlus, function():void { ask("BuddyManagerExtension", "revival_friend_add", "revival_friend_add"); }],
             ["邀请TA进行亚比对战", drawSwords, function():void { ask("PocketMonsterExtension", "revival_duel_invite", "revival_duel_invite"); }],
             ["邀请TA组队", drawTeam, function():void { ask("TeamExtension", "revival_team_invite", "revival_team_invite"); }],
-            ["TA的HELLO", drawHello, function():void
-            {
-               close();
-               try { Object(ServiceContainer.getService("RobotDataService")).setSelectRobotId(userName); } catch (e:Error) {}
-               ServiceContainer.instance.tryGetService("RobotAnotherMes", function(svc:*, o:Object = null):void
-               {
-                  try { Object(svc).showPanel(); } catch (e:Error) { RLog.error("usercard hello", e); }
-               });
-            }],
+            ["TA的HELLO", drawHello, otherHello],
             ["参观TA的空间舱", drawHouse, function():void
             {
                close();
@@ -800,6 +792,36 @@ package mmo.usercard
 
       /** Requests sent and not yet answered, by their answer (getTimer() then): one at a time. */
       private static var waiting:Object = {};
+
+      /**
+       * 他的HELLO: the era card robot/robotanothermes, of a player in this room. It draws the HELLO
+       * from his user variable "r" (its clothes), which only a HELLO walking with him has: one at
+       * home is asked for (RobotClient.getOtherRobot) and given the card for its making.
+       */
+      private function otherHello():void
+      {
+         var sc:SocketClient = SocketClient.instance;
+         var u:Object = null;
+         try { u = sc.activeRoom.getUser(userName); } catch (e0:Error) {}
+         if (u == null) { NewDialog.showFailMessage("TA不在这里哦。"); return; }
+         var onRobot:Function = function(e:SocketClientEvent):void
+         {
+            if (e.params == null || String(e.params.un) != userName) return;
+            sc.removeEventListener("2-0", onRobot);
+            if (int(e.params.has) != 1) { NewDialog.showFailMessage("TA还没有HELLO哦。"); return; }
+            close();
+            try { Object(ServiceContainer.getService("RobotDataService")).setSelectRobotId(userName); } catch (e1:Error) {}
+            ServiceContainer.instance.tryGetService("RobotAnotherMes", function(svc:*, o:Object = null):void
+            {
+               var lent:Boolean = !u.getVariable("r");
+               if (lent) u.setVariables({r: "0,1," + String(e.params.a || "") + ","});
+               try { Object(svc).showPanel(); } catch (e2:Error) { RLog.error("usercard hello", e2); }
+               if (lent) u.setVariables({r: null});
+            });
+         };
+         sc.addEventListener("2-0", onRobot);
+         sc.sendXtMessage("RobotExtension", "2-0", {un: userName});
+      }
 
       /** A request to the server whose reply {res, msg} is shown. */
       private function ask(ext:String, cmd:String, answer:String):void

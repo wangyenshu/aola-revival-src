@@ -15,12 +15,13 @@
 // The login calls aolaStartPage(op, args, id), answered in its revivalStart(id, result):
 //   saved                    -> what the start screen fills in, at once
 //   check {server}           -> {online}: the server answers
-//   register {server, name, pass}     注册: a new 联机 奥拉 (RegisterScreen)
+//   register {server, name, pass, look}   注册: a new 联机 奥拉 (NewAolaScreen; look: its 形象)
 //   rename {server, name, pass, to}   a 联机 奥拉's new name, from the start screen
 //   begin {mode, server, name, pass, remember}   联机模式: the game starts (boot.js AolaBoot.begin);
 //                               单机模式: only remembered (its game starts on 选择奥拉's 进入)
 //   users                    -> {list: [{name, score, pets, level, createdAt, id}], last}
-//   create {name}, renameRole {from, to}, delete {name}   单机模式's 奥拉
+//   create {name, look}, renameRole {from, to}, delete {name}   单机模式's 奥拉 (look: the 形象 of
+//                               新建奥拉, NewAolaScreen)
 //   export {name}, exportAll -> {text, file}
 //   import {text, from, as, replace} -> {roles} for a file of several 奥拉 and no from; {name}
 //                               once imported; {conflict} for a name this page already has
@@ -131,7 +132,7 @@
       const base = httpBase(a.server);
       if (!base) return { error: "请先填写服务器地址。" };
       try {
-        const j = await postJson(base + "/__api/register", { name: String(a.name || "").trim(), pass: String(a.pass || "") });
+        const j = await postJson(base + "/__api/register", { name: String(a.name || "").trim(), pass: String(a.pass || ""), look: Number(a.look) || 0 });
         return j.ok ? { ok: true } : { error: j.error || "没有注册成。" };
       } catch (e) {
         return { error: "连不上这个服务器。" };
@@ -191,7 +192,7 @@
     // deleteUser, addUserFromFile, rename, exportSave), so its rules hold whatever the screen shows.
     if (!game() || !game().users) return { error: "单机模式还没有开始。" };
     if (op === "users") return { list: await game().users(), last: load().name || "" };
-    if (op === "create") return { error: (await game().createUser(String(a.name || "").trim())) || "" };
+    if (op === "create") return { error: (await game().createUser(String(a.name || "").trim(), Number(a.look) || 0)) || "" };
     if (op === "renameRole") {
       const err = await game().rename(String(a.from), String(a.to || "").trim());
       if (!err && load().name === a.from) remember({ name: String(a.to).trim() });

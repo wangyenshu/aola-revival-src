@@ -324,3 +324,23 @@ test("names alike: an index, one read; two asked at once, one made; an old full-
   assert.equal(await login("ＸＹＺ", "old-secret"), "ＸＹＺ");
   assert.equal(await login("XYZ", "new-secret"), "XYZ");
 });
+
+test("新建奥拉: the 形象 chosen (game.ts LOOKS) is what the new 奥拉 wears, by 注册 and on this page", async () => {
+  const { LOOKS, lookAvatar, DEFAULT_AVATAR } = await import("../src/game/sfs2013/game.ts");
+  assert.equal(LOOKS.length, 2, "the 酷蓝 boy and the 粉雪 girl");
+  assert.equal(lookAvatar(0), DEFAULT_AVATAR, "the first is the outfit of an 奥拉 made before 我的形象");
+  const { store, host } = shared();
+  assert.equal(await host.register("粉粉", "secret-1", "ws a", 1), null);
+  assert.equal((await store.get<{ avatar: string }>(key("粉粉")))!.avatar, lookAvatar(1));
+  const r = await handleApi(host, "/__api/register", "POST", JSON.stringify({ name: "粉雪", pass: "secret-1", look: 1 }), "ws b");
+  assert.equal(r.body.ok, true);
+  assert.equal((await store.get<{ avatar: string }>(key("粉雪")))!.avatar, lookAvatar(1));
+  const odd = await handleApi(host, "/__api/register", "POST", JSON.stringify({ name: "怪怪", pass: "secret-1", look: "x" }), "ws c");
+  assert.equal(odd.body.ok, true);
+  assert.equal((await store.get<{ avatar: string }>(key("怪怪")))!.avatar, lookAvatar(0), "a look that is not one: the first");
+  const own = new MemoryStore();
+  const page = createGameHost({ store: own, loadJson: async () => undefined });
+  assert.equal(await page.createUser("小粉", 1), null);
+  assert.equal((await own.get<{ avatar: string }>(key("小粉")))!.avatar, lookAvatar(1));
+  assert.ok(lookAvatar(1).split(";").includes("1599"), "the girl's skirt");
+});

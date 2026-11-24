@@ -201,6 +201,21 @@ export function fbPay(mode: number, grade: string): number {
   return Math.round(base * (1 + 0.25 * Math.max(0, GRADE_ORDER.indexOf(grade) - 1)));
 }
 
+/**
+ * The 奥拉战记 奖章 of each 副本 (FbID): [初级, 高级] (materialdata: 初级冰宫奖章 249 … “奥拉战记中获得，可向卫兵
+ * 兑换奖励”; exchanged at the 副本's door: exchanges.ts).
+ */
+export const FB_MEDALS: Record<number, [number, number]> = { 0: [249, 250], 1: [251, 252], 2: [253, 254], 3: [311, 312] };
+
+/** The 奖章 a finished run brings by its mode (简单, 困难, 传奇): [item, count] (RECONSTRUCTED counts). */
+export function fbMedals(id: number, mode: number): [number, number][] {
+  const m = FB_MEDALS[id];
+  if (!m) return [];
+  const [low, high] = m;
+  const n = [[2, 0], [2, 1], [2, 2]][Math.max(0, Math.min(2, mode))];
+  return [[low, n[0]], [high, n[1]]].filter(([, c]) => c > 0) as [number, number][];
+}
+
 /** Whether a run has beaten the boss of its 副本's last room (then it may finish: fb_4). */
 export function fbBossBeaten(cur: NonNullable<FbRec["cur"]>): boolean {
   const def = FBS.find((d) => d.name === cur.name);

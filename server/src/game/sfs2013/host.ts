@@ -67,15 +67,16 @@ export interface GameHost {
   changePassword(name: string, pass: string, to: string, addr?: string): Promise<string | null>;
   /** The page's own 奥拉 (单机模式's 选择奥拉: web/accounts.js). */
   users(): Promise<LocalRole[]>;
-  createUser(name: string): Promise<string | null>;
+  /** 新建奥拉: look, its 形象 (game.ts LOOKS). */
+  createUser(name: string, look?: number): Promise<string | null>;
   deleteUser(name: string): Promise<string | null>;
   addUser(file: unknown, opts?: { from?: string; as?: string; replace?: boolean }): Promise<{ name?: string; error?: string; names?: string[]; conflict?: string }>;
   /** 导出存档: the 奥拉 as a 存档 file (saves.ts). */
   exportSave(name: string, pass?: string, addr?: string): Promise<{ save?: SaveFile; error?: string }>;
   /** 导入存档: an 奥拉 of a 存档 file over this one (its game ended first). */
   importSave(name: string, pass: string | undefined, file: unknown, from?: string, addr?: string): Promise<{ error?: string; names?: string[] }>;
-  /** 注册 (the start screen of 联机模式): a new 奥拉 and its password; null if done. */
-  register(name: string, pass: string, addr?: string): Promise<string | null>;
+  /** 注册 (联机模式's 新建奥拉): a new 奥拉 in 形象 look (game.ts LOOKS) and its password; null if done. */
+  register(name: string, pass: string, addr?: string, look?: number): Promise<string | null>;
   /** 记住密码: a token for the page to keep instead of the password. */
   remember(name: string, pass: string, addr?: string): Promise<{ token?: string; error?: string }>;
   forget(name: string, token: string): Promise<void>;
@@ -133,12 +134,12 @@ export function createGameHost(o: GameHostOptions): GameHost {
     rename: (from, to, pass, addr, now) => renameUser(emulator, from, to, { pass, addr, accounts: o.accounts, online: playing, end: now ? end : undefined }),
     changePassword: (name, pass, to, addr) => changePassword(emulator, name, pass, to, { addr, accounts: o.accounts }),
     users: () => listUsers(emulator),
-    createUser: (name) => createUser(emulator, name),
+    createUser: (name, look) => createUser(emulator, name, look),
     deleteUser: (name) => deleteUser(emulator, name, end),
     addUser: (file, a = {}) => addUserFromFile(emulator, file, { ...a, end }),
     exportSave: (name, pass, addr) => exportSave(emulator, name, { pass, addr, accounts: o.accounts }),
     importSave: (name, pass, file, from, addr) => importSave(emulator, name, file, { pass, addr, from, accounts: o.accounts, imports, end }),
-    register: (name, pass, addr) => registerUser(emulator, name, pass, { addr, accounts: o.accounts }),
+    register: (name, pass, addr, look) => registerUser(emulator, name, pass, { addr, accounts: o.accounts, look }),
     remember: (name, pass, addr) => rememberUser(emulator, name, pass, { addr, accounts: o.accounts }),
     forget: (name, token) => forgetToken(emulator, name, token),
     registers: !!o.accounts?.required && !!o.accounts.register,

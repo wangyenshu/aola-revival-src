@@ -216,6 +216,13 @@ export class World {
     this.joinHooks.push(hook);
   }
 
+  private readonly chatHooks: ((s: Session, p: PlayerState, room: Room, message: string) => void)[] = [];
+
+  /** Called when an 奥拉 has said something in his room (a 表情 too: "[Emote]<id>"), after it was sent. */
+  onChat(hook: (s: Session, p: PlayerState, room: Room, message: string) => void): void {
+    this.chatHooks.push(hook);
+  }
+
   /** Register an extension handler: "SundriesExtension.70_12", or "SundriesExtension.*". */
   xt(key: string, handler: XtHandler): this {
     this.handlers.set(key, handler);
@@ -367,6 +374,13 @@ export class World {
         if (now - (p.lastChat ?? 0) < CHAT_EVERY_MS) return;
         p.lastChat = now;
         this.sendRoom(p.room, S.pubMsg(p.room.id, p.id, msg.message));
+        for (const h of this.chatHooks) {
+          try {
+            h(s, p, p.room, msg.message);
+          } catch (e) {
+            s.note(`sfs2013: chat hook: ${(e as Error).message}`);
+          }
+        }
         return;
       }
       case "setUvars": {

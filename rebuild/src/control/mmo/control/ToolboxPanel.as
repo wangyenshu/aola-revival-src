@@ -53,12 +53,18 @@ package mmo.control
          LayerManager.getBaseTop().addChild(current);
       }
 
+      /** The 蓝宝石's level (RECONSTRUCTED; see watchMoney). */
+      public static const VIP_LEVEL:int = 3;
+
       /**
        * Keeps UserInfo.xingbi and the 蓝宝石 state as the server has them
        * (asked once at start, then from every toolbox reply). The 2013
        * client set up MemberManager from the lost login; here it is
        * MemberManager.init(open, privileges, services, member type 4 or 0,
-       * vip level, vip score, annual, fop, hbm).
+       * vip level, vip score, annual, fop, hbm). The 2012 level grew with
+       * the months one had paid (成长值), which the revival has not: a
+       * 蓝宝石 here is of level VIP_LEVEL, the highest the era panels ask
+       * (黑星堡垒's third floor: "这些亚比需要3级蓝宝石才能驯服").
        */
       public static function watchMoney():void
       {
@@ -72,7 +78,7 @@ package mmo.control
 
       public static function setMember(v:Boolean):void
       {
-         try { MemberManager.instance.init(true, "", [], v ? 4 : 0, v ? 1 : 0, 0, false, false, false); }
+         try { MemberManager.instance.init(true, "", [], v ? 4 : 0, v ? VIP_LEVEL : 0, 0, false, false, false); }
          catch (err:Error) { RLog.error("toolbox member", err); }
       }
 

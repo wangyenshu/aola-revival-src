@@ -24,6 +24,8 @@ package mmo.play.player.sceneplayer
    import mmo.play.player.dressily.DressilyEvent;
    import mmo.play.player.dressily.IDressily;
    import mmo.play.player.movable.IMovable;
+   import mmo.framework.comm.SocketClient;
+   import mmo.socketserver.data.Room;
 
    /**
     * REBUILT. A dressed player: avatar (Dressily over the original avatar
@@ -157,11 +159,27 @@ package mmo.play.player.sceneplayer
       public function setNickName(nn:String):void
       {
          _nickName = nn;
-         _nameField.text = nn ? nn : getName();
+         _nameField.text = nn ? nn : (isUser(getName()) ? getName() : "");
          _nameField.textColor = _member ? 0xFFCC00 : 0xFFFFFF;
          _nameField.x = -_nameField.width / 2;
          _nameField.y = _flipV ? 6 + _nameField.height : 6;
          _nameField.scaleY = _flipV ? -1 : 1;
+      }
+
+      /**
+       * Whether a name is someone's in the room (or mine): a player with no nickname shows it, a
+       * scene's own figure (命运玩偶's follower, "Follower") shows none.
+       */
+      private static function isUser(name:String):Boolean
+      {
+         try
+         {
+            if (name == SocketClient.instance.myUserName) return true;
+            var room:Room = SocketClient.instance.activeRoom;
+            return room == null || room.getUser(name) != null;
+         }
+         catch (e:Error) {}
+         return true;
       }
 
       public function get nickName():String

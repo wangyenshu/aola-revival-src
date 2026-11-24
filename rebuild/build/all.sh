@@ -101,6 +101,8 @@ export EXTRA_SWC="$OUT/swc/play.swc"
 
 # Player card with the wardrobe: rebuilt usercard/usercardservice.
 build usercard mmo/usercard/DocUserCard.as usercard.swf "usercard/usercardservice.swf%3F130117"
+# The players' 昵称 (user/usernamemanager: the HELLO card's 主人).
+build usernamemanager mmo/user/namemanager/DocUserNameManager.as usernamemanager.swf "user/usernamemanager.swf%3F1210"
 # A player's avatar in a holder (UserAvatarService): rebuilt useravatar/useravatarservice.
 build useravatar mmo/useravatar/DocUserAvatar.as useravatar.swf "useravatar/useravatarservice.swf%3F1210"
 
@@ -130,6 +132,10 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art buyback/stuffbuyback.swf)" --cod
   --out "$W/buyback/stuffbuyback.swf%3F1210"
 # The 守护者 (the areas' bosses of BossTimeHelper): rebuilt dailyactivity/dailyactivityservice.
 build dailyactivity mmo/dailyactivity/DocDailyActivity.as dailyactivity.swf "dailyactivity/dailyactivityservice.swf%3F130117"
+# 终极神殿's lost films of December 2012 (finalboss/summonmovie, huanfinalmovie), which the 幻极 panels
+# show before they go on: stand-ins of words (rebuilt finalbossmovies, FilmStandIn).
+build finalbossmovies mmo/activity121129/huanfinalchallenge/HFSummonMovie.as summonmovie.swf "activityres/activity121129/finalboss/summonmovie.swf%3F1210"
+build finalbossmovies mmo/activity121129/huanfinalchallenge/HFWinMovie.as huanfinalmovie.swf "activityres/activity121129/finalboss/huanfinalmovie.swf%3F1210"
 # 猎空's panel (守护者之战 猎空, August 2013): its decompiled code on the 2013 libraries, on its art.
 build shikarsky mmo/revival/shikarsky/DocShikarSky.as shikarsky-code.swf ""
 mkdir -p "$W/dailyactivity/bosspanel"
@@ -393,6 +399,16 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art house/messageboard.swf)" --code 
 java -jar "$FFDEC" -swf2swc "$OUT/swc/housecommon.swc" "$OUT/housecommon.swf" > /dev/null
 export EXTRA_SWC="$OUT/swc/play.swc $OUT/swc/housecommon.swc"
 build garden mmo/house/b000247/b000247_Doc.as garden.swf "furniture/b000247.swf%3F130117"
+# The HELLO's 经验分配 as the service quest 21 opens (pet/petshareexp, lost): the 经验分配器 (RExpPanel).
+build petshareexp mmo/pet/petshareexp/DocPetShareExp.as petshareexp.swf "pet/petshareexp.swf%3F130110"
+# What later copies of mini games load from later activities (lost), which kept their loading sign
+# on: 欢乐萌果果's opening film, the panels 飞天奇奇, 对决无双 and 灵兽保卫战 open at their end, the
+# 生态园 defence games' 排行榜.
+build gamestandins mmo/activity130523/catefight/GameOpenMovie.as catefightgameopenmovie.swf "activityres/activity130523/catefight/catefightgameopenmovie.swf%3F1210"
+build gamestandins mmo/activity130725/sdqlw/pl/SDQLW_Main.as sdqlw_main.swf "activityres/activity130725/sdqlw/sdqlw_main.swf%3F1210"
+build gamestandins mmo/activity160715/levelfivetianyi/panel/LFTYLevelUpPanel.as levelfivetianyi.swf "activityres/activity160715/levelfivetianyi/levelfivetianyi.swf%3F1210"
+build gamestandins mmo/activity131107/actkakaxi/main/ActKaKaXi.as actkakaxi.swf "activityres/activity131107/actkakaxi/actkakaxi.swf%3F1210"
+build gamestandins mmo/zoodefend/ZoodefendRankPanel.as zoodefendrankpanel.swf "zoodefend/zoodefendrankpanel.swf%3F1210"
 # The zoo's 2012 panels (the era code is a later one the 2013 files cannot run): rebuilt code
 # on their art, each a module of its own: the 动物仓库 (zoo/zoores_1), 动物园信息 (zoo/zoores),
 # the 饲料机 (zoo/zoores_5) and an animal's panel (zoo/petbreedingservice).
@@ -586,6 +602,15 @@ build fbchoosepanel mmo/fbpanels/fbchoose/DocFbChoose.as fbchoosepanel-code.swf 
 python3 "$TOOLS/swf_transplant.py" --art "$(art fbservice/fbchoosepanel.swf)" --code "$OUT/fbchoosepanel-code.swf" --drop-art-abc --bind 274=mmo.fbpanels.fbchoose.NoTimesLeft \
   --note "LATER fbservice/fbchoosepanel (2016) on the 2013 libraries (aola-revival): 扫荡 hidden, daily entries RECONSTRUCTED" \
   --out "$W/fbservice/fbchoosepanel.swf%3F1210"
+# The 奥拉战记 reward exchange (fbservice/fbexchange, FbExchangeService: the guards' 奖章 exchange;
+# the 2013 file is lost): its 2015 copy's code on the 2013 libraries and that copy's art, without
+# the 传说 战术卡 of 2015 (the four panels' boxes at their top right).
+build fbexchange mmo/fbexchange/DocFbExchange.as fbexchange-code.swf ""
+FX=mmo.fbexchange
+python3 "$TOOLS/swf_transplant.py" --art "$(art fbservice/fbexchange.swf)" --code "$OUT/fbexchange-code.swf" --drop-art-abc --only-binds \
+  --bind 0=$FX.DocFbExchange --bind 661=$FX.IcePalace --bind 801=$FX.Pyramid --bind 280=$FX.Ant --bind 411=$FX.Dinosaur \
+  --note "LATER fbservice/fbexchange (2015) with its code on the 2013 libraries (aola-revival): the 传说 战术卡 of 2015 taken out" \
+  --out "$W/fbservice/fbexchange.swf%3F1210"
 
 # 酷跑星世界 (game/parkour, a 2015 mini game; 星光游乐场's btnParkour): its code
 # compiled against the 2013 libraries, with small revival copies of the later

@@ -96,6 +96,7 @@ package mmo.robot.robotmanager
          var o:Object = e.params;
          // A HELLO card asks for someone else's (getOtherRobot, {un}): only mine here.
          if (o == null || int(o.has) != 1 || robotService() == null) return;
+         if (o.un != null && String(o.un) != SocketClient.instance.myUserName) return;
          known = true;
          robotService().setMyRobot(o);
          if (int(o.fl) == 1 && !robotService().getIsFollow())

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BattleEngine } from "../src/game/sfs2013/battle.ts";
 import { makePet, type PetTables } from "../src/game/sfs2013/pets.ts";
-import { readSkill } from "../src/game/sfs2013/skilltext.ts";
+import { nameSkills, readSkill } from "../src/game/sfs2013/skilltext.ts";
 
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
 const tables: PetTables = {
@@ -136,9 +136,12 @@ test("marks in battle: 星神古魂's layer heals once its 体力 is under half"
   assert.ok(f.b.mine.pet.hp > before);
 });
 
-test("every 超奥义 is read to the last word", () => {
+test("every 超奥义 of the 亚比 to 2395 and their 超系 forms is read to the last word", () => {
   new BattleEngine(tables, () => 0);
-  const ids = [...new Set(Object.values(tables.pm.species).filter((s) => s.ao).map((s) => s.ao!))];
+  // The later ones kept by name (tools/data/pets-later.json, 圣·帝伊 …) are read in a batch of their own.
+  const laterIds: number[] = JSON.parse(readFileSync(new URL("../../tools/data/pets-later.json", import.meta.url), "utf8")).ids;
+  const later = new Set(laterIds.map(String));
+  const ids = [...new Set(Object.entries(tables.pm.species).filter(([id, s]) => s.ao && !later.has(id)).map(([, s]) => s.ao!))];
   assert.equal(ids.length, 59);
   const left = ids.map((id) => [tables.pm.skills[String(id)].n, readSkill(tables.pm.skills[String(id)].d).unread]).filter(([, u]) => u);
   assert.deepEqual(left, []);
@@ -1236,4 +1239,34 @@ test("batch H, reviewed: 神谕盾 used again keeps what it holds; 浮云心法'
   use(king, "王之血统");
   const again = new BattleEngine(tables, () => 0).start(2, "x", { id: 1, name: "a" }, king.mine, makePet(tables, 1, 5, "d"), true);
   assert.equal(again.mine.pet.hp, again.mine.stats[0]);
+});
+
+test("the 超系 亚比 of 2015–16 (tools/data/pets-later.json): every skill and 超奥义 read to the last word", () => {
+  const later: number[] = JSON.parse(readFileSync(new URL("../../tools/data/pets-later.json", import.meta.url), "utf8")).ids;
+  // The skills set off by name (触发技能X), as the battle names them (BattleEngine).
+  nameSkills(Object.fromEntries(Object.entries(tables.pm.named ?? {}).map(([n, id]) => [n, tables.pm.skills[String(id)]?.d ?? ""])));
+  const ids = new Set<number>();
+  for (const id of later) {
+    const sp = tables.pm.species[String(id)];
+    for (const [, sid] of sp.learn) ids.add(sid);
+    if (sp.ao) ids.add(sp.ao);
+  }
+  const unread = [...ids].filter((sid) => readSkill(tables.pm.skills[String(sid)].d).unread !== "").map((sid) => tables.pm.skills[String(sid)].n);
+  assert.deepEqual(unread, []);
+  assert.ok(ids.size >= 100);
+});
+
+test("毒伤 (淬毒魔刃, 致命毒杀): layers that hurt each round and make the drain larger; 生死逆转 revives and fells the other", () => {
+  const fx = read("清除对方提升的能力等级并令对方附带毒伤无限回合，毒伤可叠加，自身退场时毒伤消失");
+  assert.equal(fx.poison, 1);
+  const { e, b, wild } = fight("淬毒魔刃");
+  e.act(b, b.mine, b.wild, skillNamed("淬毒魔刃"));
+  assert.equal(wild.hp > 0, true);
+  assert.equal(Object.entries(b.wild.stacks ?? {}).find(([k]) => k.includes("毒伤"))?.[1], 1);
+  assert.ok(b.wild.timed.some((x) => x.kind === "dot" && x.from === "毒伤"));
+  const drain = read("吸取对方最大体力值的10%，对方每层毒伤额外增加吸取比例5%");
+  assert.deepEqual(drain.dmgPerFoeMark, { name: "毒伤", add: 0.05 });
+  const rev = read("先发，若本回合被击杀，则恢复满状态并秒杀对方");
+  assert.equal(rev.endure, "revive");
+  assert.equal(rev.reviveKo, true);
 });

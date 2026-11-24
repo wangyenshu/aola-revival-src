@@ -141,6 +141,12 @@ package mmo.dailyactivity
          // 蓝羽灵者, the 守护者 of 迷境花园 from 11 January 2013 (dailyboss31394 of 10 January 2013,
          // with its GardenPanel): the first click wakes it, then a click opens its panel, whose 挑战
          // fights its three forms (the later GardenInteraction); levels RECONSTRUCTED.
+         // 星际寻宝 (18 November 2011: its scene pictures and panels are lost): 伊莎女王 in 艾夕区, 蓝鹰斗士 at
+         // 生命之树, 歌拉迪 at 回音海岸, fought one after another (the server's STAR_HUNT); dressed as their
+         // 亚比 (spots RECONSTRUCTED: in 奇迹冰殿, by the tree, on the shore).
+         ["aixiscene4", "伊莎女王", 10039, "Boss10039", 560, 300, "ask", null, 0, null, "one", "10039:20"],
+         ["siwude4", "蓝鹰斗士", 10084, "Boss10084", 440, 430, "ask", null, 0, null, "one", "10084:30"],
+         ["woerte1", "歌拉迪", 10075, "Boss10075", 520, 330, "ask", null, 0, null, "one", "10075:40"],
          ["whitenight1", "蓝羽灵者", 31394, "Boss31394", 757, 456, "garden", "dailyactivity/dailyboss31394|mmo.dailyactivity.GardenPanel", 882, "boss", "garden", "31394:60,21394:80,11394:100"]
       ];
 
@@ -152,8 +158,11 @@ package mmo.dailyactivity
        */
       private static const SHIFTED:Object = {"10633": [-495, 37], "31697": [110, -30], "10796": [0, -102], "10771": [2, -131], "10819": [-10, -1]};
 
+      /** 星际寻宝's bosses: named by their own names, not as 守护者. */
+      private static const STAR_HUNT:Object = {"10039": true, "10084": true, "10075": true};
+
       /** Bosses whose picture dailyactivity/dailyboss<file> is lost (they stand dressed as their 亚比): not asked for. */
-      private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true};
+      private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true, "10039": true, "10084": true, "10075": true};
 
       private var shown:Array = [];
       /** The boss last clicked: the talks' 挑战 fight it. */
@@ -196,7 +205,7 @@ package mmo.dailyactivity
                forms.push({race: int(f[0]), level: int(f[1]), index: k});
             }
             out.push({scene: r[0], name: r[1], file: r[2], cls: r[3], x: r[4], y: r[5], kind: r[6], film: r[7], npc: r[8], talk: r[9], talks: r[10],
-               forms: forms, form: 0, awake: false, filmed: false, part: out.length});
+               forms: forms, form: 0, awake: false, filmed: false, part: out.length, tip: STAR_HUNT[r[2]] ? r[1] : null});
          }
          return out;
       }

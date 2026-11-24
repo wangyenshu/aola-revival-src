@@ -5,11 +5,13 @@ catalog/bconfigreaderservice
 catalog/bookclubservice
 catalog/catalogservice
 usercard/usercardservice
+user/usernamemanager
 useravatar/useravatarservice
 pet/petdataservice
 pet/petdictionarydata
 pet/petpackage
 pet/petfollow
+pet/petshareexp
 house/housecommon
 house/houseloader
 house/houseservice
@@ -50,6 +52,7 @@ fortunemanager/starcoin
 pet/peteggservice
 spacetime/spacetimeservice
 fbservice/fbservice
+fbservice/fbexchange
 fbteam/fbteamservice
 pet/petride
 # 飞天独角兽 (独角兽密林's light balls, NPC 459): the later copy in game/ runs on the
