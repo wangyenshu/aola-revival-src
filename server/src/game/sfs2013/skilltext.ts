@@ -4449,6 +4449,8 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
     e.ppFoe = { n: 2, chance: 100 };
   });
   r.take(/(?:先发；)?使用后接下来(\d+)回合，自己技能暴击概率提升至(\d+)%/, (m) => void e.timed.push({ who: "self", kind: "crit", turns: num(m[1]), chance: num(m[2]) }));
+  // 使用后接下来2个回合有50%概率发动暴击 (赤影之镖).
+  r.take(/使用后接下来(\d+)回合，?有(\d+)%概率发动暴击/, (m) => void e.timed.push({ who: "self", kind: "crit", turns: num(m[1]), chance: num(m[2]) }));
   r.take(/(\d+)回合内，?(?:自己的)?(?:属性)?(?:能力)?等级不会被削弱|(?:接下来)?(\d+)回合内?，自己的能力等级不会被削弱/, (m) => void e.timed.push({ who: "self", kind: "guard", turns: num(m[1] ?? m[2]) }));
   r.take(/持续(\d+)回合，自己属性能力等级不能被削弱(?:；若对方提升它的属性能力等级，同样也会加给自己)?/, (m) => void e.timed.push({ who: "self", kind: "guard", turns: num(m[1]) }));
   r.take(/(\d+)回合内，对方提升能力等级也会给自己提升/, () => void (e.copyFoeUps = { chance: 100 }));
@@ -5540,7 +5542,7 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
     e.resetFoe = true;
     e.resetFoeChance = num(m[1]);
   });
-  r.take(/(?:本回合)?结束时(?:自己|自身)(?:的)?体力值降为1点?/, () => void (e.delayed = { who: "self", turns: 0, kind: "hpTo1" }));
+  r.take(/(?:本?回合)?结束时(?:自己|自身)(?:的)?体力值降为1点?/, () => void (e.delayed = { who: "self", turns: 0, kind: "hpTo1" }));
   // 回复我方全体体力值N点 (one 亚比 a side here: the user).
   r.take(/回复我方全体(?:体力值)?(\d+)点(?:体力值)?/, (m) => void (e.healFlat = num(m[1])));
   // X越高(，则)Y越高: what grows with what (scaleOf), of the words no other rule took.

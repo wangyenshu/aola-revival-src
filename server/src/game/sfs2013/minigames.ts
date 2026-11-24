@@ -112,13 +112,10 @@ const weekOf = (ms: number) => Math.floor(((ms + CHINA_MS) / 86_400_000 - 4) / 7
 
 /**
  * Games of the January 2013 config (most of them later copies) that ask at their end for a bonus
- * and wait for the answer with their loading sign on. The bonus is not given (their own “no”): most
- * are of later activities, and 忍术修炼's 卷轴 teach the 赤羽 skills of 朱雀神殿's 赤羽神功秘籍,
- * which are not rebuilt.
+ * of a later activity and wait for the answer with their loading sign on. The bonus is not given
+ * (their own “no”). (忍术修炼's 赤羽卷轴: redfeather.ts.)
  */
 export const LATER_BONUS: Record<string, Record<string, unknown>> = {
-  // 忍术修炼 (game/hitbrick) {b, level}: no 卷轴 (587, 赤羽卷轴, and the others of its panel).
-  "PeriodicActiveExtension.ZhuQ_1": { bns: [] },
   // 粽子大作战 (game/jumppet) {lvl, pmId}: no 进化.
   "HolidayExtension.74_8_6": { res: false },
   // 飞天独角兽 (game/flyingunicorn) {sc, id}, in its 进化 mode: no 进化, its own end panel.

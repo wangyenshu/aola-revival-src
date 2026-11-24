@@ -48,7 +48,7 @@ node server/src/node/multi.ts   # the shared server of 联机模式 (docs/MULTIP
 | `--out dir` | output folder (default `dist`) |
 | `--rebuilt dir`, `--game dir` | the two file roots (default `build/rebuilt`, `game`) |
 | `--exclude a,b` | leave out these top folders of the game files |
-| `--copy` | copy the game files instead of hard-linking them (CI uses it) |
+| `--copy` | copy the game files instead of hard-linking them |
 
 `npm run serve` options (`scripts/serve.mjs`): `--dir`, `--port`, `--bind`,
 `--base /aola-revival/` (serve under a sub-path, as GitHub Pages does for a
@@ -310,7 +310,7 @@ of each file explains its inputs.
 | `add_later.py` | add live CDN copies of files the 2013 client asks for (from the CDN, or `--archive` from a copy of the archive) |
 | `story_files.py` | find and add the files the 2012 story quests need |
 | `weeklies.py` | add the 奥拉周刊 back issues |
-| `theatre.py` | add the theatre films (FLV) and write their list, `revival/theatre.xml`; `--crawl` the site's videos of 2012 and the 三周年 ones (`tools/data/theatre-shipin.json`), `--download` their FLVs into game/ (about 3.3 GB, not in git); a video no longer listed is taken out of game/ |
+| `theatre.py` | add the theatre films (FLV) and write their list, `revival/theatre.xml`; `--crawl` the site's videos of 2012 and the 三周年 ones (`tools/data/theatre-shipin.json`), `--download` their FLVs into game/ (about 3.3 GB); a video no longer listed is taken out of game/ |
 | `fetch_refs.sh` | fetch the November 2012 world map from 百田's guide page |
 | `wayback.py` | capture 2012-era files from the Wayback Machine |
 | `manifest.py` | turn the client's version manifests and code into a list of wanted URLs |

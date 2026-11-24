@@ -60,6 +60,7 @@ import { installFightKing, type WushenRec } from "./fightking.ts";
 import { installGodBosses, SOUL_STONE_PRICE, ABYSS, type GodRec } from "./godbosses.ts";
 import { installFinalTemple } from "./finaltemple.ts";
 import { installExchanges } from "./exchanges.ts";
+import { installRedFeather } from "./redfeather.ts";
 import { installFateDoll } from "./fatedoll.ts";
 import { installQuestFights } from "./questfights.ts";
 import { installWnKing, WNK_ITEM_ROWS, type WnkRec } from "./wnking.ts";
@@ -170,6 +171,8 @@ export interface UserRecord {
   /** 礼包 (giftbags.ts): the ones bought at least once, and 经验 waiting for the HELLO. */
   giftBags?: number[];
   helloExp?: number;
+  /** The story quests' 亚比 (variant * 10000 + species) last beaten (battle.ts): 修炼台's 赤羽武士 (redfeather.ts). */
+  taskPetWon?: number;
 }
 
 /**
@@ -1694,6 +1697,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installSuperEvo(world, { load: me, save: (o) => save(o as UserRecord), tables });
   // The reward exchanges of 黑星堡垒 and the 四大副本 (57_8), and 尤亚's evolution (54e_1): exchanges.ts.
   installExchanges(world, { load: me, save: (o) => save(o as UserRecord), tables, givePet: (o, race, level) => givePetTo(o as UserRecord, race, level) });
+  // 朱雀神殿's 修炼台 (54e_1), 赤羽神功秘籍 (54e_5), 忍术修炼's 赤羽卷轴 and its 兑换 (57_8): redfeather.ts.
+  installRedFeather(world, { load: me, save: (o) => save(o as UserRecord), tables });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
   installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables });
 

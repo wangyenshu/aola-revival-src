@@ -94,6 +94,9 @@ def main(argv=None) -> None:
                     help="species whose skills are those of their battle rows (10000/20000/30000 + id)")
     ap.add_argument("--original", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-original.json"),
                     help="亚比 the later table changed, as they were in 2013–14 (\"\" for none)")
+    ap.add_argument("--extra-skills", default="2257,2258,2259,14269,14270,14271,17221,17222,17223,17224,11244",
+                    help="skills taught outside the learnsets, kept too: the ten of 赤羽神功秘籍 (phoenixnew/"
+                         "learnskillpanelnew) and 洛水神掌 of petlearning192's film (PetExtension2 54e_5)")
     ap.add_argument("--upto", type=int, default=0,
                     help="also keep every species of the table up to this id, the 超系 forms of those "
                          "(pmChaoxiMap) and their 究极 forms (pmJiujiMap): the 工具箱's 亚比")
@@ -208,6 +211,7 @@ def main(argv=None) -> None:
         if key in species:
             species[key].update({k: v for k, v in orig.items() if k in ("s", "t", "learn")})
     used = {str(s) for sp in species.values() for _, s in sp["learn"]} | {str(sp["ao"]) for sp in species.values() if "ao" in sp}
+    used |= {x for x in a.extra_skills.split(",") if x}
     # The skills a kept skill sets off by name (触发技能X: 万里雪飘, 不朽圣体 …), and theirs in turn:
     # kept too, with a name index for the battle engine.
     by_name: dict[str, str] = {}

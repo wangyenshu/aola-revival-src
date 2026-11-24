@@ -25,9 +25,8 @@ lists (最新视频 291, 副本攻略 310, BOSS打法 340, 亚比对战 350, 玩
 each video's page (its FLV, img2/img3.a0bi.com, the day in the file's name).
 --download keeps them in game/ (about 3.3 GB; their original URLs, which the
 service worker answers from game/ as it does the game's hosts: web/config.js), with
-FILES.jsonl entries. They are too big for git (.gitignore: the FLVs of game/img2.a0bi.com,
-game/img3.a0bi.com): after a checkout, --download fetches the ones FILES.jsonl lists
-that are not on disk; files already there are not fetched again:
+FILES.jsonl entries, and they are kept in git like the rest of game/. --download fetches
+the ones FILES.jsonl lists that are not on disk; files already there are not fetched again:
 
   tools/theatre.py --game game --crawl        (the list again, from the site)
   tools/theatre.py --game game --download     (the FLVs into game/)
@@ -38,8 +37,7 @@ Youku videos, except the 2nd and 3rd, which the list has as FLVs (周年庆高�
 the 1st and 4th are on Youku only, and not kept. A video of FILES.jsonl that the list no
 longer has (made 百田大剧场) is taken out of FILES.jsonl and game/ when this runs.
 The same page's posters of the 1st to 4th 周年 (1920 × 1080 JPGs of img2/img3.a0bi.com, put
-up in 2016) are shown by the theatre as pictures (category 周年海报); they are small and kept
-in git (.gitignore leaves out only the FLVs).
+up in 2016) are shown by the theatre as pictures (category 周年海报).
 
 Building never runs this (it downloads); the build only copies what it made.
 """
@@ -228,7 +226,7 @@ def main(argv=None) -> None:
             return None
 
         def have(v: dict) -> bool:
-            # The files are not kept in git (.gitignore): a row of FILES.jsonl without its file on disk is fetched.
+            # A row of FILES.jsonl without its file on disk (or of another size) is fetched.
             rel = game_path(v["urls"][0])
             dest = os.path.join(a.game, *rel.split("/"))
             return rel in known and os.path.exists(dest) and os.path.getsize(dest) == known[rel]["size"]

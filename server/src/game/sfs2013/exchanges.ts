@@ -105,7 +105,12 @@ function take(o: ExchangeOwner, need: [number, number][]): Msg[] {
 
 /** 尤亚 into 尤莱亚 at Lv1, with that level's skills, its 学习力 cleared, its 天赋 and 性格 kept. */
 export function evolveYouya(t: PetTables, pet: PetRecord): void {
-  pet.race = YOUYA_EVOLUTION.to;
+  evolveAtLevel1(t, pet, YOUYA_EVOLUTION.to);
+}
+
+/** A 亚比 into another form at Lv1 (“进化后等级将变回1级”): that level's skills, its 学习力 cleared, its 天赋 and 性格 kept. */
+export function evolveAtLevel1(t: PetTables, pet: PetRecord, to: number): void {
+  pet.race = to;
   pet.level = 1;
   pet.exp = 0;
   pet.ev = [0, 0, 0, 0, 0, 0];

@@ -348,8 +348,9 @@ The 功能 the 2012 world map lists for each place:
 | 欢乐岛 | 魔法秋游 | 不可用 (the room is of December 2012, after the 秋游, and has no button for it) |
 | 百田大剧场 | 观看卡通片 | 可用 (the two 奥拉星 films that survive, the site's videos of 2012 and the 三周年 films) |
 | 亚比协会 | 亚比协会 | 不可用 |
-| 上古神殿 | 龙族力量、小雪球成长记、赤羽修行者修炼台 | 不可用 (their panels are lost) |
-| 上古神殿 | 赤羽神功秘籍 (赤羽道场) | 部分 (its panel of May 2012 opens; the 卷轴 忍术修炼 gave and the 赤羽 skills they teach are not) |
+| 上古神殿 | 龙族力量、小雪球成长记 | 不可用 (their panels are lost) |
+| 上古神殿 | 赤羽修行者修炼台 (赤羽道场) | 可用 (a 赤羽修行者 first in the bag becomes 赤羽武士 at Lv30 after beating one, 赤羽阴阳师 at Lv30 after three questions, 赤羽忍者 at Lv40 with a 蓝宝石 or for 20 蓝卷轴; “进化成功后会变回1级”) |
+| 上古神殿 | 赤羽神功秘籍 (赤羽道场) | 可用 (as of September 2012: each of its ten skills for 5 赤羽卷轴 at Lv30, for the 赤羽 it names; 忍术修炼 in the same room gives the 赤羽卷轴 caught, and its 兑换 one for each 黄, 绿 or 蓝卷轴) |
 | 大地迷城 | 挑战友人契约书 | 可用 |
 | 糖果星 | 小白吐获得、守护者超T兔 | 可用 |
 | 时钟之域 | 泽时进化 (时钟大殿) | 可用 (each of the three 钟 calls a 通灵巫师, Lv30, 45, 60; once all are mended a 泽秒 first in the bag becomes 泽时 at Lv1, and the 钟 can be mended again) |
@@ -1191,13 +1192,15 @@ run pays 晶豆, as its end panel says.
   a team of two or more, its team panel lost). The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
 - The job unions (冒险协会, 动物协会, 亚比协会), 星际兑换机, 星际航线,
-  上古神殿's panels, 模拟空间.
+  上古神殿's 龙族力量 and 小雪球成长记, 模拟空间.
+- 赤羽修行者, whom the 修炼台 trains: the ways its 图鉴 names (异次元亚比召唤阵, the 7星军团蛋)
+  are lost; only the 工具箱 gives one.
 - Quests that call services that are still stand-ins may stop partway.
 - The 亚比背包 of 2013 (pet/newpetpackage of December 2012, lost): its 强化 page with the
   特性 (特性晶石, PetCard2: 斗志, 破釜沉舟, 上古之印 …; 奥拉周刊 101 of July 2012) is not
   there; the bag is the earlier 2012 one (信息, 道具, 装扮, 战术卡).
 - Some later copies of mini games ask at their end for the bonus of a later activity, or load
-  its panel or film (忍术修炼, 粽子大作战, 飞天独角兽, 灵兽保卫战, 对决无双, 飞天奇奇, 欢乐萌果果, the
+  its panel or film (粽子大作战, 飞天独角兽, 灵兽保卫战, 对决无双, 飞天奇奇, 欢乐萌果果, the
   生态园 保卫战 games' 排行榜): the bonus is none, and its panels and films are stand-ins that show
   nothing. 斗魂小星猴's surviving copy is the March 2013 activity's (it reads that activity's
   小星猴 and asks its server), and 皇牌空战 needs its lost multiplayer server. 开心餐厅 and

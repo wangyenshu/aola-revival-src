@@ -3,15 +3,19 @@
 # branch", branch gh-pages, folder / (root)). Run by hand only: Actions → this
 # workflow → "Run workflow".
 #
-# The branch gets one commit holding exactly the files of dist/: whatever was
-# on it before is replaced (it is force-pushed), so it never grows with old
-# builds. dist/ is about 1.4 GB, so each run uploads that much.
+# The branch gets exactly the files of dist/: whatever was on it before is
+# replaced (it is force-pushed), so it never grows with old builds. dist/ is
+# about 5 GB (3.3 GB of it the theatre's videos), so each run uploads that much.
+# GitHub takes at most 2 GiB in one push: the files go up in commits of at most
+# 1.5 GB, pushed one by one to the branch gh-pages-upload, and the last one to
+# gh-pages, which so never shows half a site; gh-pages-upload is then deleted.
 #
-# The game files come from game/ when the repository has it. When it does not,
-# tools/fetch_game.py downloads them first (百田's CDN and the Wayback Machine,
-# about 1.4 GB, an hour or more) and they are kept in the Actions cache for the
-# next runs (the same cache as pages.yml's); a file that cannot be had as listed
-# gives a warning, not a failure.
+# The game files come from game/ when the repository has it (nothing is then
+# downloaded). When it does not, tools/fetch_game.py downloads them first
+# (百田's CDN and the Wayback Machine, about 5 GB with the theatre's videos, an
+# hour or more) and they are kept in the Actions cache for the next runs (the
+# same cache as pages.yml's); a file that cannot be had as listed gives a
+# warning, not a failure.
 name: Build and publish to gh-pages
 
 on:
@@ -30,6 +34,12 @@ jobs:
     env:
       REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
     steps:
+      # game/ (about 5 GB with the theatre's videos), its git objects and those of dist/ need
+      # more room than the runner leaves free: take out tools of the runner the build does not use.
+      - name: Make room on the disk
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@v4
 
       - name: Make sure the branch gh-pages exists
@@ -68,8 +78,6 @@ jobs:
         if: steps.game.outputs.fetch == 'true'
         timeout-minutes: 300
         run: |
-          # FFmpeg makes the theatre's films from the downloaded ones.
-          command -v ffmpeg > /dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
           python3 tools/fetch_game.py || echo "::warning::Some game files could not be downloaded as listed: see the summary above (work/fetch-game-report.json)."
       - name: Keep the downloaded game files for the next runs
         if: steps.fetch.outcome == 'success' && steps.game-cache.outputs.cache-hit != 'true'
@@ -97,8 +105,10 @@ jobs:
       - run: npm test
       - name: Build the rebuilt SWF modules
         run: npm run build:swf
+      # The game files are hard-linked into dist/ (no second copy on the disk): the archive of the
+      # site (upload-pages-artifact, tar --hard-dereference) and git take their contents.
       - name: Build the static site
-        run: npm run build -- --copy
+        run: npm run build
 
       - name: Push dist/ to gh-pages
         working-directory: dist
@@ -109,7 +119,33 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config http.postBuffer 1048576000
-          git add -A
-          git commit -q -m "Site built from ${GITHUB_SHA}"
-          git push --force "$REMOTE" gh-pages
+          python3 - <<'EOF'
+          import os, subprocess
+
+          LIMIT = 1_500_000_000  # under GitHub's 2 GiB a push
+          files = []
+          for d, dirs, names in os.walk("."):
+              if d == ".":
+                  dirs[:] = [x for x in dirs if x != ".git"]
+              files += [os.path.join(d, n)[2:] for n in names]
+          parts, size = [[]], 0
+          for f in sorted(files):
+              n = os.path.getsize(f)
+              if parts[-1] and size + n > LIMIT:
+                  parts.append([])
+                  size = 0
+              parts[-1].append(f)
+              size += n
+          remote, sha = os.environ["REMOTE"], os.environ["GITHUB_SHA"]
+          git = lambda *a, **k: subprocess.run(["git", *a], check=True, **k)
+          for i, part in enumerate(parts, 1):
+              git("add", "--pathspec-from-file=-", "--pathspec-file-nul", input="\0".join(part).encode(),
+                  env={**os.environ, "GIT_LITERAL_PATHSPECS": "1"})
+              git("commit", "-q", "-m", f"Site built from {sha}" + (f" ({i}/{len(parts)})" if len(parts) > 1 else ""))
+              last = i == len(parts)
+              git("push", "-q", "--force", remote, "HEAD:refs/heads/" + ("gh-pages" if last else "gh-pages-upload"))
+              print(f"part {i}/{len(parts)}: {len(part)} files pushed" + (" to gh-pages" if last else ""))
+          if len(parts) > 1:
+              git("push", "-q", remote, "--delete", "gh-pages-upload")
+          EOF
           echo "gh-pages now holds $(git ls-files | wc -l) files from ${GITHUB_SHA}"

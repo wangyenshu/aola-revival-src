@@ -2,10 +2,15 @@
 # Pages. Repository settings → Pages → Source: "GitHub Actions". Run by hand
 # only: Actions → this workflow → "Run workflow".
 #
-# The game files come from game/ when the repository has it. When it does not,
-# tools/fetch_game.py downloads them first (百田's CDN and the Wayback Machine,
-# about 1.4 GB, an hour or more) and they are kept in the Actions cache for the
-# next runs; a file that cannot be had as listed gives a warning, not a failure.
+# The game files come from game/ when the repository has it (nothing is then
+# downloaded). When it does not, tools/fetch_game.py downloads them first
+# (百田's CDN and the Wayback Machine, about 5 GB with the theatre's videos, an
+# hour or more) and they are kept in the Actions cache for the next runs; a file
+# that cannot be had as listed gives a warning, not a failure.
+#
+# The site is about 5 GB (3.3 GB of it the theatre's videos). GitHub Pages
+# states 1 GB for a site and 10 minutes for a deployment, and refuses an
+# artifact over 10 GB.
 name: Build and publish
 
 on:
@@ -24,6 +29,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # game/ (about 5 GB with the theatre's videos), its git objects and the site's archive need
+      # more room than the runner leaves free: take out tools of the runner the build does not use.
+      - name: Make room on the disk
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@v4
 
       - name: Is game/ in the repository?
@@ -49,8 +60,6 @@ jobs:
         if: steps.game.outputs.fetch == 'true'
         timeout-minutes: 300
         run: |
-          # FFmpeg makes the theatre's films from the downloaded ones.
-          command -v ffmpeg > /dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
           python3 tools/fetch_game.py || echo "::warning::Some game files could not be downloaded as listed: see the summary above (work/fetch-game-report.json)."
       - name: Keep the downloaded game files for the next runs
         if: steps.fetch.outcome == 'success' && steps.game-cache.outputs.cache-hit != 'true'
@@ -78,8 +87,10 @@ jobs:
       - run: npm test
       - name: Build the rebuilt SWF modules
         run: npm run build:swf
+      # The game files are hard-linked into dist/ (no second copy on the disk): the archive of the
+      # site (upload-pages-artifact, tar --hard-dereference) and git take their contents.
       - name: Build the static site
-        run: npm run build -- --copy
+        run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

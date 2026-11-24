@@ -215,6 +215,7 @@ repeat a value counts as the value).
 | `wnking.ts` | 狼王再现 and 夜王回归 (February 2013): the 分身's fights, the 光之星 / 幽之星, 召唤狼王 / 召唤夜王, the 终极试炼 |
 | `finaltemple.ts` | 终极神殿 (December 2012): 幻极's 召唤 (the five masters' lines), its fight (`addActFight` 90) and 灵极; 签到得小幻 |
 | `exchanges.ts` | the reward exchanges of 黑星堡垒 (its bosses' materials, `battle.ts` `FORTRESS_DROPS`) and of the 四大副本 (their 奥拉战记奖章, `fb.ts` `FB_MEDALS`), both `SynthesizeExtension.57_8`; 尤亚's evolution into 尤莱亚 (`PetExtension2.54e_1`) |
+| `redfeather.ts` | 朱雀神殿's 赤羽: the 修炼台 (`PetExtension2.54e_1`, 赤羽修行者 into its three forms at Lv1; 赤羽武士 when the last task 亚比 beaten, `battle.ts` `taskPetWon`, is the panel's 赤羽武士), 赤羽神功秘籍 of September 2012 (`54e_5`: 5 赤羽卷轴 a skill, then viewAllSkill's answer), 忍术修炼's 赤羽卷轴 (`ZhuQ_1`) and its 兑换 (`57_8` 338–340) |
 | `costumes.ts` | the 2012 套装 the 守护者 and 武神大陆's generals leave a part of |
 | `godbosses.ts` | 天空之神 (拉诺斯), 施瓦辛格, 波塞冬 and 魔龙之战 (赤翼魔龙王), with the helpers that come out after the boss (`ActFight.team`) |
 | `yabistudy.ts` | 亚比研究中心's 亚比融合 (and its 孵化器) and 天赋启迪 |
@@ -495,6 +496,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `finalbossmovies` | stand-ins for the lost films of 幻极's summon and win (activity121129/finalboss summonmovie, huanfinalmovie): a few words, then they close |
 | `petshareexp` | pet/petshareexp (lost), the HELLO's 经验分配 as quest 21 opens it: the 经验分配器 (`RExpPanel`) |
 | `gamestandins` | what later copies of mini games load from later activities (lost): 欢乐萌果果's opening film, the panels 飞天奇奇, 对决无双 and 灵兽保卫战 open at their end, the 生态园 defence games' 排行榜; they show nothing and let the game go on |
+| `phoenixlearn` | phoenix/learnskillpanel, the May 2012 赤羽神功秘籍 that 朱雀神殿's button and the 修炼台's 技能书 ask for: it opens the September 2012 one (phoenixnew/learnskillpanelnew) |
 | `spacetime` | 时空隧道 (later code) |
 | `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013), the 动物园手册 (book201113) a book that only tells (`TOLD`: its page file counts when it sells nothing) |
 | `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art; the 动物园手册's page (catalog/zoohandbook1, book201113, the zoo's btnZooBook), on its 2018 art without the later 珍藏 row and 观看教学动画 |

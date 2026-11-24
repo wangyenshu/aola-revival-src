@@ -69,6 +69,14 @@ package mmo.pet.dataservice
          relay(sc, String(PetClient.RSPN_SEND_PM_FROM_STORAGE), PetDataServiceEvent.RSPN_SEND_PM_FROM_STORAGE);
          relay(sc, String(PetClient.RSPN_SEND_PM_TO_STORAGE), PetDataServiceEvent.RSPN_SEND_PM_TO_STORAGE);
          relay(sc, String(PetClient.RSPN_SET_PM_AS_ELITE_PM), PetDataServiceEvent.RSPN_SET_PM_AS_ELITE_PM);
+         // viewAllSkill's answer (2231 {id, skills}), which era panels wait for here: 赤羽神功秘籍
+         // (phoenixnew/learnskillpanelnew), the films of petlearning<race> and 技能觉醒 (pet/petarousingskills)
+         // read the list as params.pm.skills, with params.id.
+         sc.addEventListener(String(PetClient.RSPN_PM_VIEW_ALL_SKILL), function(e:SocketClientEvent):void
+         {
+            var p:Object = e.params || {};
+            dispatchEvent(new PetDataServiceEvent(PetDataServiceEvent.RSPN_PM_VIEW_ALL_SKILL, {id: p.id, skills: p.skills, pm: {id: p.id, skills: p.skills}}));
+         });
          CommonEventDispatcher.instance.addEventListener(PetFollowEvent.SET_FOLLOW, onSetFollow);
          CommonEventDispatcher.instance.addEventListener(PetFollowEvent.SET_UNFOLLOW, onUnFollow);
          // The following 亚比 at login: user variable "p" = "raceId,viewId,petId,…" ("0#0#0": none).

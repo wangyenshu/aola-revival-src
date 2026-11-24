@@ -409,6 +409,9 @@ build gamestandins mmo/activity130725/sdqlw/pl/SDQLW_Main.as sdqlw_main.swf "act
 build gamestandins mmo/activity160715/levelfivetianyi/panel/LFTYLevelUpPanel.as levelfivetianyi.swf "activityres/activity160715/levelfivetianyi/levelfivetianyi.swf%3F1210"
 build gamestandins mmo/activity131107/actkakaxi/main/ActKaKaXi.as actkakaxi.swf "activityres/activity131107/actkakaxi/actkakaxi.swf%3F1210"
 build gamestandins mmo/zoodefend/ZoodefendRankPanel.as zoodefendrankpanel.swf "zoodefend/zoodefendrankpanel.swf%3F1210"
+# 朱雀神殿's 赤羽神功秘籍 as of September 2012: what asks for its May 2012 panel (phoenix/learnskillpanel:
+# the room's button, the 修炼台's 技能书) gets phoenixnew/learnskillpanelnew.
+build phoenixlearn mmo/phoenix/learnskill/LearnSkillPanel.as phoenixlearnskill.swf "phoenix/learnskillpanel.swf%3F1210"
 # The zoo's 2012 panels (the era code is a later one the 2013 files cannot run): rebuilt code
 # on their art, each a module of its own: the 动物仓库 (zoo/zoores_1), 动物园信息 (zoo/zoores),
 # the 饲料机 (zoo/zoores_5) and an animal's panel (zoo/petbreedingservice).

@@ -104,5 +104,6 @@ test("the later copies of the config's games get their activities' “no” at t
     await handlers.get(key)!(ctx, key);
     assert.deepEqual(out, [[key.split(".")[1], reply]], key);
   }
-  assert.deepEqual(LATER_BONUS["PeriodicActiveExtension.ZhuQ_1"], { bns: [] });
+  // 忍术修炼's 赤羽卷轴 are given (redfeather.ts).
+  assert.equal(LATER_BONUS["PeriodicActiveExtension.ZhuQ_1"], undefined);
 });

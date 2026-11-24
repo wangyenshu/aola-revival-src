@@ -42,7 +42,7 @@ Requirements: Node.js 22.18 or newer, Java 11 or newer, Python 3, `curl` and
 ```bash
 npm ci
 npm run build:swf   # compile the rebuilt modules into build/rebuilt/
-npm run build       # assemble the site in dist/ (about 1.4 GB)
+npm run build       # assemble the site in dist/ (about 5 GB, 3.3 GB of it the theatre's videos)
 npm run serve       # serve dist/ at http://127.0.0.1:8080/
 ```
 
@@ -77,7 +77,8 @@ indexes in `tools/data/archive/`.
 `dist/` can be served by any static web host.
 
 For GitHub Pages, the workflow `.github/workflows/pages.yml` runs the tests,
-builds the modules and the site, and deploys `dist/` on every push to `main`.
+builds the modules and the site, and deploys `dist/` when it is run by hand
+(Actions → "Build and publish" → Run workflow).
 Enable it under Settings → Pages → Build and deployment → Source: GitHub
 Actions. The site is then at `https://<user>.github.io/<repo>/`.
 
@@ -85,9 +86,9 @@ To serve the site from a branch instead, run the workflow
 `.github/workflows/gh-pages-branch.yml` by hand (Actions → "Build and
 publish to gh-pages" → Run workflow). It creates the branch `gh-pages` if
 there is none, builds the site as `pages.yml` does, and force-pushes `dist/`
-there as a single commit, replacing whatever the branch held. Then choose
-Source: Deploy from a branch, `gh-pages`, `/ (root)`. Each run uploads the
-whole site (about 1.4 GB).
+there, replacing whatever the branch held (in commits of at most 1.5 GB, as
+GitHub takes at most 2 GiB in one push). Then choose Source: Deploy from a
+branch, `gh-pages`, `/ (root)`. Each run uploads the whole site (about 5 GB).
 
 To leave folders of game files out of the site, pass them to the build:
 `npm run build -- --exclude activityres,weekly`.

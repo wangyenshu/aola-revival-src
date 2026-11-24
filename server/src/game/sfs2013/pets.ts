@@ -177,6 +177,19 @@ export function learntFor(t: PetTables, race: number, level: number, carried: Pe
   return [...new Set([...all, ...carried.map((s) => s.id)])];
 }
 
+/** viewAllSkill's answer (2231): every skill the 亚比 has learnt, those it carries marked (used). */
+export function allSkillsOf(t: PetTables, p: PetRecord): { id: number; skills: Record<string, unknown>[] } {
+  const carried = new Set(p.skills.map((s) => s.id));
+  const ids = [...new Set([...(p.learned ?? []), ...carried])];
+  return {
+    id: p.id,
+    skills: ids.map((id) => {
+      const d = t.pm.skills[String(id)];
+      return { ...skillOf(t, id), pp: `${p.skills.find((s) => s.id === id)?.pp ?? skillOf(t, id).max}/${skillOf(t, id).max}`, used: carried.has(id), power: d?.p ?? 0, kind: d?.k ?? 0, desc: d?.d ?? "" };
+    }),
+  };
+}
+
 export function makePet(t: PetTables, race: number, level: number, today: string, id = 0, character?: string): PetRecord {
   const skills = skillsFor(t, race, level);
   const p: PetRecord = {
@@ -592,24 +605,13 @@ export function installPets(world: World, deps: PetDeps): void {
     const { o, t } = await loadAll(ctx);
     const p = list(o).find((x) => x.id === Number(ctx.params.id));
     if (!p) return ctx.reply({ id: Number(ctx.params.id), skills: [] }, "2231");
-    const carried = new Set(p.skills.map((s) => s.id));
     // Saves of 亚比 made at a high level before they learnt their whole line get it now.
     const all = learntFor(t, p.race, p.level, p.skills);
     if (all.some((id) => !(p.learned ?? []).includes(id))) {
       p.learned = [...new Set([...(p.learned ?? []), ...all])];
       await deps.save(o);
     }
-    const ids = [...new Set([...(p.learned ?? []), ...carried])];
-    ctx.reply(
-      {
-        id: p.id,
-        skills: ids.map((id) => {
-          const d = t.pm.skills[String(id)];
-          return { ...skillOf(t, id), pp: `${p.skills.find((s) => s.id === id)?.pp ?? skillOf(t, id).max}/${skillOf(t, id).max}`, used: carried.has(id), power: d?.p ?? 0, kind: d?.k ?? 0, desc: d?.d ?? "" };
-        }),
-      },
-      "2231",
-    );
+    ctx.reply(allSkillsOf(t, p), "2231");
   });
 
   // setUsedSkill {id, sks: "a,b,c,d"}: which learnt skills to carry.

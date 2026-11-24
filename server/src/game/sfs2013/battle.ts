@@ -321,6 +321,11 @@ export interface Battle {
 
 export type Msg = [cmd: string, body: Record<string, unknown>];
 
+/** The story quests' 亚比 (fightWithTaskPet: variant * 10000 + species) last beaten. */
+export interface TaskPetOwner {
+  taskPetWon?: number;
+}
+
 /** Rounds a 强化药剂 (petitems.ts) keeps its points: "在20回合内". */
 export const BUFF_ROUNDS = 20;
 
@@ -4406,7 +4411,7 @@ export const STAR_HUNT: [number, number, string][] = [
  * The films of petlearning<race> and the one skill each teaches (Pet192LearnSkillPanel.skillId;
  * 艾尔利克's from the quest that opens its film, Task1417Initialler: learnSkill(230, 10224)).
  */
-const FILM_SKILLS: Record<number, number> = { 192: 11244, 230: 10224 };
+export const FILM_SKILLS: Record<number, number> = { 192: 11244, 230: 10224 };
 
 /** The boss forms of GUARDIANS: what 54_16 fights (any other id is no 守护者). */
 const GUARDIAN_RACES = new Set(GUARDIANS.flatMap(([races]) => races.split(/[#,]/).map(Number)));
@@ -4851,7 +4856,9 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const o = await deps.load(ctx);
       const top = Math.max(5, ...(o.pets ?? []).map((p) => p.level));
       const level = TASK_PET_LEVELS[id] ?? (asked > 0 ? await fairCap(asked) : top + 2 * (Math.floor(id / 10000) - 1));
-      return void (await begin(ctx, id % 10000, Math.max(1, Math.min(100, level)), false, onWin, id));
+      // The last one beaten is kept: 朱雀神殿's 修炼台 asks for its 赤羽武士 (20737) first (redfeather.ts).
+      const taskWin: Battle["onWin"] = (w) => ((w as TaskPetOwner).taskPetWon = id, onWin(w));
+      return void (await begin(ctx, id % 10000, Math.max(1, Math.min(100, level)), false, taskWin, id));
     }
     // A wild 亚比 of this room: at the room's levels (the client's level is not taken), and
     // catchable. Any other species (a scene's or quest's fightWithPetByRaceId, at its level) is
