@@ -8,7 +8,7 @@ package mmo.control
     * PetEggData) lacks, added to it at start as the February and August 2013 tables have them:
     * the eggs a win over 猪猪超人, 年兽, 极速威锋, 赤魔导士, 翡冷翠 and 猎空 brings (the server gives
     * them, battle.ts LATER_EGGS and BOSS_EGGS), named in the 亚比孵化器 and 物品 as the bosses'
-    * eggs. And the eggs of the activities of September 2012 to February 2013 (修罗, 天空之神, 武神大陆
+    * eggs; and three of 星际寻宝's (November 2011), in no table that survives. And the eggs of the activities of September 2012 to February 2013 (修罗, 天空之神, 武神大陆
     * …), in no egg table that survives, named as their panels name them, after the boss each
     * grows into ("战胜即可获得波塞冬亚比蛋", "鲁曼的亚比蛋": RECONSTRUCTED rows). Not sold: the
     * 收费亚比蛋商品册 keeps its own list, the server its materials.
@@ -22,6 +22,10 @@ package mmo.control
          [883, "猪猪超人亚比蛋", 240],
          [994, "翡冷翠亚比蛋", 240],
          [1696, "猎空亚比蛋", 400],
+         // 星际寻宝 (November 2011): 法拉帝's (“扁扁的亚比蛋”, 7k7k's guide of that week), 机甲勇士's, 野绿战魂's.
+         [160, "扁扁亚比蛋", 0],
+         [121, "机甲勇士亚比蛋", 0],
+         [700, "野绿战魂亚比蛋", 0],
          // The activities' (sevenstar.ts, kingbosses.ts, fightking.ts, godbosses.ts, wnking.ts).
          [727, "凯撒亚比蛋", 0],
          [730, "修罗亚比蛋", 0],

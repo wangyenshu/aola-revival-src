@@ -4390,19 +4390,32 @@ export const GUARDIANS: [string, string][] = [
   ["31697,21697,11697", "60,80,100"],
   // 蓝羽灵者 (迷境花园, January 2013): three forms fought from its panel (RECONSTRUCTED levels).
   ["31394,21394,11394", "60,80,100"],
-  // 星际寻宝 (18 November 2011, STAR_HUNT): 伊莎女王 (Lv20), 蓝鹰斗士 (Lv30), 歌拉迪 (RECONSTRUCTED Lv40).
-  ["10039", "20"], ["10084", "30"], ["10075", "40"],
+  // 星际寻宝 (18 November 2011, STAR_HUNT): 伊莎女王 (Lv20), 蓝鹰斗士 (Lv30), 歌拉迪 (RECONSTRUCTED Lv40),
+  // 摩格 (Lv50), 法拉帝 (RECONSTRUCTED Lv60), 夜眼风魔 (Lv65), 机甲勇士 (Lv70), 暗夜卡伦 and 彩羽贝拉
+  // (Lv75, fought one after the other), 野绿战魂 (RECONSTRUCTED Lv80).
+  ["10039", "20"], ["10084", "30"], ["10075", "40"], ["10066", "50"], ["10162", "60"], ["10081", "65"], ["10123", "70"],
+  ["10132,10129", "75,75"], ["10701", "80"],
 ];
 
 /**
- * 星际寻宝 (the 守护BOSS of 18 November 2011; its panels and scenes' files are lost): 伊莎女王 in 艾夕区,
- * then 蓝鹰斗士 at 思伍德区's 生命之树, then 歌拉迪 at 沃尔特区's 回音海岸, one after another; each win
- * brings experience, 晶币 (RECONSTRUCTED amounts) and its 亚比蛋. [boss, 晶币].
+ * 星际寻宝 (the 守护BOSS of 18 November 2011; its panels and scenes' files are lost), one after another,
+ * each win naming the next (7k7k's guide of that week): 伊莎女王 in 艾夕区, 蓝鹰斗士 at 思伍德区's 生命之树,
+ * 歌拉迪 at 沃尔特区's 回音海岸, 摩格 in 费尔区, 法拉帝 in 雷鸣大陆, 夜眼风魔 in 索里德区, 机甲勇士 in 比特区,
+ * 暗夜卡伦 and 彩羽贝拉 in 海文花园 (连战两个), and 野绿战魂 last. Each win brings experience, 晶币
+ * (RECONSTRUCTED amounts) and a 亚比蛋 (ten in all, the guide says): its own, 法拉帝's being 扁扁's
+ * (BOSS_EGGS). [boss, 晶币].
  */
 export const STAR_HUNT: [number, number][] = [
   [10039, 200],
   [10084, 300],
   [10075, 400],
+  [10066, 500],
+  [10162, 600],
+  [10081, 650],
+  [10123, 700],
+  [10132, 750],
+  [10129, 750],
+  [10701, 800],
 ];
 
 /** The 亚比 whose skill film the game has (petlearning/petlearning<race>: 艾尔利克 192 and 230). */
@@ -4427,9 +4440,13 @@ const BOSS_SPECIES: Record<number, number> = { 10112: 114, 20112: 114 };
  * its last 亚比 is beaten (RECONSTRUCTED: 麦斗王 523 himself is 无法获得; the 图鉴 names 斗魂空间 as
  * where the 麦斗 line is got). 0: no egg for that form (蓝羽灵者's first two; its last gives the 小羽灵蛋).
  * 猎空's last form gives the 猎空亚比蛋 (1696, of the August 2013 PetEggData: it hatches 猎小空), its
- * line being later than the species table the eggs are looked up in.
+ * line being later than the species table the eggs are looked up in. 星际寻宝 (STAR_HUNT): 法拉帝 gives
+ * 扁扁's egg (160), 机甲勇士 机甲护卫's (121), 野绿战魂 野绿's (700), eggs no 2013 table has (the
+ * client's LaterEggs names them); 暗夜卡伦 and 彩羽贝拉, fought one after the other, each its own.
  */
-export const BOSS_EGGS: Record<number, number> = { 11516: 520, 31394: 0, 21394: 0, 11394: 1393, 11697: 1696 };
+export const BOSS_EGGS: Record<number, number> = {
+  11516: 520, 31394: 0, 21394: 0, 11394: 1393, 11697: 1696, 10162: 160, 10123: 121, 10701: 700, 10132: 130, 10129: 127,
+};
 
 /**
  * Bosses whose 亚比蛋 comes only with the first win of their last form, as their panels say: 蓝羽灵者

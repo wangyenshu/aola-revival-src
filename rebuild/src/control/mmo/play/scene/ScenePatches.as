@@ -50,7 +50,7 @@ package mmo.play.scene
     * to 博物馆大厅, moved off the room in the later copy. 古代遗迹, 龙族圣殿 and
     * 亚比训练室: doors their later copies lost (spot, ARRIVALS). 蓝宝石要塞, 六芒前殿,
     * 奇灵神树, 六芒内殿 and 龙族圣殿: the later copies' advertisements are hidden
-    * (LATER_PROMOS).
+    * (LATER_PROMOS); 光明道馆's 友情的试炼, of the 2015 return, too.
     *
     * NPC menus (the 功能 the 30 Nov 2012 world map lists for places): the
     * revival's NPC service has no per-NPC menus, while the later scenes still
@@ -264,6 +264,7 @@ package mmo.play.scene
                case "huanguang":
                case "huanming":
                   master(info, MASTERS[info.sceneName]);
+                  if (LATER_PROMOS[info.sceneName]) hide(info, LATER_PROMOS[info.sceneName]);
                   // 签到得小幻 (activity121115/xiaohuan, November 2012): 小幻 by the 惊雷道馆's door.
                   if (info.sceneName == "huanlei") takeOver(info, "btnXiaoHuan", showXiaoHuan);
                   if (info.sceneName == "huanming") fateDoll();
@@ -674,7 +675,9 @@ package mmo.play.scene
          // 炫光森林 (2014): 炫光武器折上折 (activity140213).
          zodiac2: ["btnWeapon"],
          // 龙族圣殿 (2020): the three 帝皇龙 sales and the 最强荣耀 stand.
-         msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"]
+         msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"],
+         // 光明道馆 (2015): 友情的试炼, 幻光's trial of the 2015 return (its fight is not of 2012: 54_22 refuses it).
+         huanguang: ["btnYouqingshilian"]
       };
 
       private static function hide(info:SceneInfo, names:Array):void

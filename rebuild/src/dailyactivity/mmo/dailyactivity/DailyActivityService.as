@@ -142,11 +142,21 @@ package mmo.dailyactivity
          // with its GardenPanel): the first click wakes it, then a click opens its panel, whose 挑战
          // fights its three forms (the later GardenInteraction); levels RECONSTRUCTED.
          // 星际寻宝 (18 November 2011: its scene pictures and panels are lost): 伊莎女王 in 艾夕区, 蓝鹰斗士 at
-         // 生命之树, 歌拉迪 at 回音海岸, fought one after another (the server's STAR_HUNT); dressed as their
-         // 亚比 (spots RECONSTRUCTED: in 奇迹冰殿, by the tree, on the shore).
+         // 生命之树, 歌拉迪 at 回音海岸, 摩格 in 费尔区, 法拉帝 in 雷鸣大陆, 夜眼风魔 in 索里德区, 机甲勇士 in
+         // 比特区, 暗夜卡伦 and 彩羽贝拉 in 海文花园 (连战两个: the second comes on as the first is beaten),
+         // then 野绿战魂 (no place named), fought one after another (the server's STAR_HUNT); dressed as
+         // their 亚比. 夜眼风魔 stood in 风暴之眼, as players remember; the other rooms of each area and the
+         // spots are RECONSTRUCTED (in 奇迹冰殿, by the tree, on the shore, 火山山口, 雷鸣山丘, 机械废墟,
+         // 天空大陆, 暮光禁地).
          ["aixiscene4", "伊莎女王", 10039, "Boss10039", 560, 300, "ask", null, 0, null, "one", "10039:20"],
          ["siwude4", "蓝鹰斗士", 10084, "Boss10084", 440, 430, "ask", null, 0, null, "one", "10084:30"],
          ["woerte1", "歌拉迪", 10075, "Boss10075", 520, 330, "ask", null, 0, null, "one", "10075:40"],
+         ["feier3", "摩格", 10066, "Boss10066", 720, 230, "ask", null, 0, null, "one", "10066:50"],
+         ["leiming3", "法拉帝", 10162, "Boss10162", 560, 380, "ask", null, 0, null, "one", "10162:60"],
+         ["suolide3", "夜眼风魔", 10081, "Boss10081", 540, 290, "ask", null, 0, null, "one", "10081:65"],
+         ["bite1", "机甲勇士", 10123, "Boss10123", 600, 340, "ask", null, 0, null, "one", "10123:70"],
+         ["haiwen1", "暗夜卡伦和彩羽贝拉", 10132, "Boss10132", 540, 420, "ask", null, 0, null, "pair", "10132:75,10129:75"],
+         ["haiwen4", "野绿战魂", 10701, "Boss10701", 640, 470, "ask", null, 0, null, "one", "10701:80"],
          ["whitenight1", "蓝羽灵者", 31394, "Boss31394", 757, 456, "garden", "dailyactivity/dailyboss31394|mmo.dailyactivity.GardenPanel", 882, "boss", "garden", "31394:60,21394:80,11394:100"]
       ];
 
@@ -159,10 +169,12 @@ package mmo.dailyactivity
       private static const SHIFTED:Object = {"10633": [-495, 37], "31697": [110, -30], "10796": [0, -102], "10771": [2, -131], "10819": [-10, -1]};
 
       /** 星际寻宝's bosses: named by their own names, not as 守护者. */
-      private static const STAR_HUNT:Object = {"10039": true, "10084": true, "10075": true};
+      private static const STAR_HUNT:Object = {"10039": true, "10084": true, "10075": true, "10066": true, "10162": true, "10081": true, "10123": true,
+         "10132": true, "10701": true};
 
       /** Bosses whose picture dailyactivity/dailyboss<file> is lost (they stand dressed as their 亚比): not asked for. */
-      private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true, "10039": true, "10084": true, "10075": true};
+      private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true, "10039": true, "10084": true, "10075": true,
+         "10066": true, "10162": true, "10081": true, "10123": true, "10132": true, "10701": true};
 
       private var shown:Array = [];
       /** The boss last clicked: the talks' 挑战 fight it. */
@@ -251,6 +263,23 @@ package mmo.dailyactivity
          }
       }
 
+      /** A pair's figures (its name "A和B", one form each), side by side; b.hits: each. */
+      private static function pairOf(b:Object):Sprite
+      {
+         var both:Sprite = new Sprite();
+         var names:Array = String(b.name).split("和");
+         b.hits = [];
+         for (var k:int = 0; k < b.forms.length; k++)
+         {
+            var one:BossAvatar = new BossAvatar(b, int(b.forms[k].race) % 10000, null, String(names[k] || b.name));
+            one.name = "guardian_" + b.part + "_" + k;
+            one.x = (k - (b.forms.length - 1) / 2) * 130;
+            both.addChild(one);
+            b.hits.push(one);
+         }
+         return both;
+      }
+
       private function place(b:Object, into:Sprite):void
       {
          var cls:String = "mmo.dailyactivity." + b.cls;
@@ -268,8 +297,9 @@ package mmo.dailyactivity
             catch (err:Error) { RLog.error("guardian " + b.name, err); }
             if (view == null)
             {
-               // The picture is lost: the boss dressed as its 亚比.
-               view = new BossAvatar(b, int(b.forms[0].race) % 10000, null);
+               // The picture is lost: the boss dressed as its 亚比; a pair fought one after the other
+               // (星际寻宝's 暗夜卡伦和彩羽贝拉): the two side by side, each named, either asked.
+               view = b.talks == "pair" ? pairOf(b) : new BossAvatar(b, int(b.forms[0].race) % 10000, null);
                view.x = int(b.x) != 0 ? int(b.x) : 480;
                view.y = int(b.y) != 0 ? int(b.y) : 300;
             }
@@ -372,14 +402,17 @@ package mmo.dailyactivity
             view.name = "guardian_" + b.part;
             view.buttonMode = true;
             b.view = view;
-            // What takes the clicks: the picture, or the part of it that calls the boss (神龟's 海螺).
-            var hit:Sprite = (b.hit as Sprite) || view;
-            hit.buttonMode = true;
-            try { TipsManager.getInstance().addTips(hit, b.tip || "守护者 " + b.name); } catch (e2:Error) {}
+            // What takes the clicks: the picture, or the part of it that calls the boss (神龟's 海螺), or
+            // each of a pair.
+            for each (var hit:Sprite in (b.hits as Array) || [(b.hit as Sprite) || view])
+            {
+               hit.buttonMode = true;
+               try { TipsManager.getInstance().addTips(hit, (hit is BossAvatar ? BossAvatar(hit).label : null) || b.tip || "守护者 " + b.name); } catch (e2:Error) {}
+               ClickAndHitHelper.instance.registerTarget(hit, true, 120);
+               hit.addEventListener(ClickAndHitEvent.ON_CLICK_AND_HIT, function(ev:ClickAndHitEvent):void { clicked(b); });
+            }
             into.addChild(view);
             shown.push(b);
-            ClickAndHitHelper.instance.registerTarget(hit, true, 120);
-            hit.addEventListener(ClickAndHitEvent.ON_CLICK_AND_HIT, function(ev:ClickAndHitEvent):void { clicked(b); });
             RLog.log("guardian: " + b.name + " in " + b.scene);
          };
          if (ApplicationDomain.currentDomain.hasDefinition(cls) || NO_PICTURE[b.file]) put();
@@ -477,6 +510,11 @@ package mmo.dailyactivity
                if (b.hit != null) ClickAndHitHelper.instance.remove(b.hit);
                if (v.parent) v.parent.removeChild(v);
                if (v is BossAvatar) BossAvatar(v).dispose();
+               for each (var one:BossAvatar in b.hits as Array)
+               {
+                  ClickAndHitHelper.instance.remove(one);
+                  one.dispose();
+               }
                if (b.item != null) DisplayObject(b.item).y += 2000000;
                if (b.kept != null) ClickAndHitHelper.instance.remove(b.kept);
             }
@@ -659,7 +697,7 @@ package mmo.dailyactivity
          if (b.kind == "ask")
          {
             // A boss whose talks are lost (鬼王): asked plainly.
-            var ask:* = NewDialog.getCofirmDialog("要挑战" + b.name + "吗？它可是很厉害的哦！");
+            var ask:* = NewDialog.getCofirmDialog("要挑战" + b.name + "吗？" + (b.talks == "pair" ? "它们" : "它") + "可是很厉害的哦！");
             ask.addEventListener(ModalDialogEvent.OK, function(ev:*):void { fight(); });
             ask.show();
             return;
@@ -964,10 +1002,10 @@ package mmo.dailyactivity
          var b:Object = active;
          var last:Boolean = b.form >= b.forms.length - 1 || teamFight;
          var key:String;
-         if (e.isWin && !last && b.talks == "pig")
+         if (e.isWin && !last && (b.talks == "pig" || b.talks == "pair"))
          {
             // 终极麦斗王 and his two pigs were one team (BossTimeHelper "14523#11514#11516"):
-            // the next comes on at once, without words in between.
+            // the next comes on at once, without words in between (星际寻宝's pair, 连战两个, too).
             b.form = b.form + 1;
             var t:Timer = new Timer(1200, 1);
             t.addEventListener(TimerEvent.TIMER, function(te:TimerEvent):void { if (active == b) fight(); });
@@ -1026,7 +1064,8 @@ package mmo.dailyactivity
             // loss, courageDoorBossLose (he lost: 感谢你，你让我脱离了念的控制…) after the last win.
             case "pig": return what == "lose" ? "courageDoorBossWin" : "courageDoorBossLose";
             case "feier": return what == "lose" ? "feier4bossfailure" : "feier4bosssuccess";
-            case "one": return null;
+            case "one":
+            case "pair": return null;
             case "start": return what == "final" ? k + "100" : what == "next" ? k + "Two" : k + "win";
          }
          return what == "final" ? k + "100" : what == "next" ? k + "failure" : k + "win";

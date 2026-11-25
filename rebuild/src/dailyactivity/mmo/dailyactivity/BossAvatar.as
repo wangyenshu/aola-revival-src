@@ -18,13 +18,17 @@ package mmo.dailyactivity
       private static const SIZE:Number = 1.8;
 
       public var boss:Object;
+      /** Its own name (one of a pair), or null. */
+      public var label:String;
       private var onPick:Function;
 
-      public function BossAvatar(boss:Object, view:int, onPick:Function)
+      /** label: its name plate, else the boss's tip or 守护者 and its name (one of a pair of bosses: its own name). */
+      public function BossAvatar(boss:Object, view:int, onPick:Function, label:String = null)
       {
-         super("guardian_" + boss.scene + "_" + boss.part);
+         super("guardian_" + boss.scene + "_" + boss.part + (label ? "_" + view : ""));
          name = "guardian_" + boss.part;
          this.boss = boss;
+         this.label = label;
          this.onPick = onPick;
          var clothes:int = PetClothesMap.getClothesId(view);
          if (clothes == 0) clothes = 20060;
@@ -35,7 +39,7 @@ package mmo.dailyactivity
          // its name plate kept at the size of the others.)
          scaleX = scaleY = SIZE;
          // (After the name is set: setNickName puts its plate back to the scale of 1.)
-         try { setNickName(boss.tip || "守护者 " + boss.name); } catch (e:Error) {}
+         try { setNickName(label || boss.tip || "守护者 " + boss.name); } catch (e:Error) {}
          for (var i:int = 0; i < numChildren; i++)
          {
             var t:TextField = getChildAt(i) as TextField;

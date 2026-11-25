@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { FORTRESS_DROPS, installBattles, NOTE, STAR_HUNT, type Msg } from "../src/game/sfs2013/battle.ts";
+import { FORTRESS_DROPS, guardianEgg, guardianLevel, installBattles, NOTE, STAR_HUNT, type Msg } from "../src/game/sfs2013/battle.ts";
 import { FB_EXCHANGES, FORTRESS_EXCHANGES, installExchanges, YOUYA_EVOLUTION, type ExchangeOwner } from "../src/game/sfs2013/exchanges.ts";
 import { FB_MEDALS, fbMedals } from "../src/game/sfs2013/fb.ts";
 import { makePet, newPet, speciesOf, type PetOwner, type PetTables } from "../src/game/sfs2013/pets.ts";
@@ -129,13 +129,22 @@ test("奥拉战记: clothes once each, 亚比 for 30 高级奖章; 尤亚 at Lv4
   assert.equal(h.o.items!["2"]["250"], 33);
 });
 
-test("星际寻宝: 伊莎女王 first, then 蓝鹰斗士, then 歌拉迪", async () => {
+test("星际寻宝: its ten bosses one after another, 伊莎女王 first and 野绿战魂 last", async () => {
   const h = harness("siwude4");
-  assert.deepEqual(STAR_HUNT.map(([id]) => id), [10039, 10084, 10075]);
+  assert.deepEqual(STAR_HUNT.map(([id]) => id), [10039, 10084, 10075, 10066, 10162, 10081, 10123, 10132, 10129, 10701]);
   const refused = h.get(await h.call("PetExtension.54_16", { raceId: "10084", index: 0 }), "2303");
   assert.match(String(refused?.msg), /按顺序/);
   h.o.bossWins = { [tables.species["39"].n]: 1 };
   const started = h.get(await h.call("PetExtension.54_16", { raceId: "10084", index: 0 }), "2303");
   assert.equal(started?.msg, undefined);
   assert.ok(started?.pmmList, "the battle begins");
+  // 彩羽贝拉 comes after 暗夜卡伦; each of the ten gives a 亚比蛋 (法拉帝 扁扁's).
+  const later = harness("haiwen1");
+  later.o.bossWins = { [tables.species["123"].n]: 1 };
+  assert.match(String(later.get(await later.call("PetExtension.54_16", { raceId: "10129", index: 1 }), "2303")?.msg), /先去战胜暗夜卡伦/);
+  assert.deepEqual(
+    STAR_HUNT.map(([id]) => guardianEgg(tables, id, id === 10129 ? 1 : 0)),
+    [37, 82, 73, 64, 160, 79, 121, 130, 127, 700],
+  );
+  assert.deepEqual(STAR_HUNT.map(([id]) => guardianLevel(id, id === 10129 ? 1 : 0)), [20, 30, 40, 50, 60, 65, 70, 75, 75, 80]);
 });

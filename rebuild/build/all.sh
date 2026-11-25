@@ -31,8 +31,9 @@ python3 "$TOOLS/clean_start.py" --ffdec "${FFDEC:?ffdec.jar}" --res "$(art user/
   --out-res "$W/user/yunyingres.swf%3F130124" --out-start "$W/user/yunyingstart.swf%3F121203"
 # Era files fixed where they cannot work as they are (tools/patch_scripts.py): a panel that
 # removes itself from FloatPanelManager went round without end (library/common), the
-# 2010 亚比特训's cards had nowhere for the 亚比's icon (pet/pettraining), and 动物捕捉's
-# 天空乐园 clouds drew black (game/catchanimal).
+# 2010 亚比特训's cards had nowhere for the 亚比's icon (pet/pettraining), 动物捕捉's
+# 天空乐园 clouds drew black (game/catchanimal), and 木面侠's picture (the 2016 copy of
+# dailyactivity/dailyboss10093) shows its 超系 form: 木面侠's own figure is put in.
 python3 "$TOOLS/patch_scripts.py" --ffdec "${FFDEC:?ffdec.jar}" --game "$GAME" --out-root "$DEST"
 # play.swf carries the rebuilt scene engine (mmo.play.*, sources in src/control):
 # it is in the main domain before any module loads. Everything else links

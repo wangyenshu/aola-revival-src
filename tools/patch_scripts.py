@@ -28,12 +28,20 @@ Nothing is downloaded; the files come from game/.
       clouds are put on in hard light, which over nothing Flash showed as
       they are and Ruffle shows black (the whole sky hidden): they are put
       on normally.
+  dailyactivity/dailyboss10093 (the 守护者 木面侠's picture; the copy that
+      survives is of 2016, when the boss was its 超系 form 木面御剑侠): the
+      figure of its sleep, waking and standing (sprite 43) is 木面侠's own,
+      the standing frame of its battle figure (fightassets/pet93, pet93_1,
+      turned to face the other way) at the same height; the purple bud with
+      the sword over it as it sleeps (sprite 46) is left out, its dash (82)
+      is 木面侠 with a trail, and the name under it reads 木面侠.
 
   tools/patch_scripts.py --ffdec ffdec.jar --game <game root> --out-root <site root> [name ...]
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import shutil
 import subprocess
 import sys
@@ -73,6 +81,17 @@ PATCHES: dict[str, tuple[str, dict[str, list[tuple[str, str]]], list[tuple[int, 
     "pettraining": ("pet/pettraining.swf%3F1210", {}, [(3, "iconcontainer", 530, 530, 2)], []),
     "catchanimal": ("game/catchanimal.swf%3F1210", {}, [], [704]),
 }
+
+
+# Figures put in place of another's: name: (file, donor file, donor sprite, the donor sprite's depths left
+# out, sprite replaced, sprite emptied, dash sprite, (old name, new name)). The donor's first frame is
+# copied (its parts and what they use, with new ids) as a still figure.
+FIGURES: dict[str, tuple[str, str, int, list[int], int, int, int, tuple[str, str]]] = {
+    # pet93_1 (sprite 165) stands as sprite 151; its depth 1 is its shadow (the picture has its own).
+    "woodmask": ("dailyactivity/dailyboss10093.swf%3F1210", "fightassets/pet93.swf%3F1210", 151, [1], 43, 46, 82, ("木面御剑侠", "木面侠")),
+}
+
+ID_KEYS = ("spriteId", "shapeId", "characterID", "characterId", "buttonId", "fontId", "fontID", "bitmapId")
 
 
 def ffdec(jar: str, *args: str) -> None:
@@ -157,6 +176,199 @@ def edit_art(jar: str, src: Path, dst: Path, kids: list[tuple[int, str, int, int
         ffdec(jar, "-xml2swf", str(x), str(dst))
 
 
+def _def_id(e: ET.Element) -> int | None:
+    if not e.get("type", "").startswith("Define"):
+        return None
+    for k in ("spriteId", "shapeId", "buttonId", "characterID", "fontId", "fontID", "characterId", "bitmapId"):
+        if e.get(k, "").isdigit():
+            return int(e.get(k))
+    return None
+
+
+def _refs(e: ET.Element) -> set[int]:
+    """The characters a definition uses (its parts; the bitmaps of its bitmap fills)."""
+    out = set()
+    for x in e.iter():
+        if x is e:
+            continue
+        if x.get("characterId", "").isdigit() and x.get("placeFlagHasCharacter", "true") == "true":
+            out.add(int(x.get("characterId")))
+        if x.get("bitmapId", "").isdigit() and x.get("fillStyleType", "").isdigit() and 64 <= int(x.get("fillStyleType")) <= 67:
+            out.add(int(x.get("bitmapId")))
+    out.discard(65535)
+    return out
+
+
+def _mat(place: ET.Element) -> tuple[float, float, float, float, float, float]:
+    """(a, b, c, d, tx, ty): x' = a x + c y + tx, y' = b x + d y + ty."""
+    m = place.find("matrix")
+    if m is None:
+        return (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    sc, ro = m.get("hasScale") == "true", m.get("hasRotate") == "true"
+    return (float(m.get("scaleX")) if sc else 1.0, float(m.get("rotateSkew0")) if ro else 0.0, float(m.get("rotateSkew1")) if ro else 0.0,
+            float(m.get("scaleY")) if sc else 1.0, float(m.get("translateX", 0)), float(m.get("translateY", 0)))
+
+
+def _frame1(sprite: ET.Element) -> dict[int, ET.Element]:
+    """The display list of a sprite's first frame: depth -> its PlaceObject."""
+    dl: dict[int, ET.Element] = {}
+    for e in sprite.find("subTags"):
+        t = e.get("type")
+        if t == "ShowFrameTag":
+            break
+        if t in ("PlaceObject2Tag", "PlaceObject3Tag") and e.get("placeFlagHasCharacter") == "true":
+            dl[int(e.get("depth"))] = e
+        elif t in ("RemoveObject2Tag", "RemoveObjectTag"):
+            dl.pop(int(e.get("depth")), None)
+    return dl
+
+
+def _bounds(defs: dict[int, ET.Element], cid: int, skip: tuple[int, ...] = ()) -> tuple[float, float, float, float]:
+    """The bounds (twips) of a shape, or of a sprite's first frame."""
+    e = defs[cid]
+    r = e.find("shapeBounds")
+    if r is not None:
+        return (float(r.get("Xmin")), float(r.get("Ymin")), float(r.get("Xmax")), float(r.get("Ymax")))
+    box = [float("inf"), float("inf"), float("-inf"), float("-inf")]
+    for depth, p in _frame1(e).items():
+        if depth in skip:
+            continue
+        x0, y0, x1, y1 = _bounds(defs, int(p.get("characterId")))
+        a, b, c, d, tx, ty = _mat(p)
+        for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+            X, Y = a * x + c * y + tx, b * x + d * y + ty
+            box = [min(box[0], X), min(box[1], Y), max(box[2], X), max(box[3], Y)]
+    return tuple(box)  # type: ignore[return-value]
+
+
+def _sbits(*vals: int) -> int:
+    return max([0] + [(v if v >= 0 else ~v).bit_length() + 1 for v in vals if v])
+
+
+def _matrix(a: float, b: float, c: float, d: float, tx: float, ty: float) -> ET.Element:
+    sc, ro = (a, d) != (1.0, 1.0), (b, c) != (0.0, 0.0)
+    tx, ty = round(tx), round(ty)
+    m = ET.Element("matrix", {"type": "MATRIX", "hasRotate": str(ro).lower(), "hasScale": str(sc).lower(),
+                              "nRotateBits": str(_sbits(round(b * 65536), round(c * 65536)) if ro else 0),
+                              "nScaleBits": str(_sbits(round(a * 65536), round(d * 65536)) if sc else 0),
+                              "nTranslateBits": str(_sbits(tx, ty)), "translateX": str(tx), "translateY": str(ty)})
+    if sc:
+        m.set("scaleX", repr(a))
+        m.set("scaleY", repr(d))
+    if ro:
+        m.set("rotateSkew0", repr(b))
+        m.set("rotateSkew1", repr(c))
+    return m
+
+
+def _place(cid: int, depth: int, m: tuple[float, float, float, float, float, float], alpha: int | None = None) -> ET.Element:
+    p = ET.Element("item", {"type": "PlaceObject2Tag", "characterId": str(cid), "depth": str(depth), "forceWriteAsLong": "false",
+                            "placeFlagHasCharacter": "true", "placeFlagHasClipActions": "false", "placeFlagHasClipDepth": "false",
+                            "placeFlagHasColorTransform": "true" if alpha is not None else "false", "placeFlagHasMatrix": "true",
+                            "placeFlagHasName": "false", "placeFlagHasRatio": "false", "placeFlagMove": "false"})
+    p.append(_matrix(*m))
+    if alpha is not None:
+        ET.SubElement(p, "colorTransform", {"type": "CXFORMWITHALPHA", "alphaMultTerm": str(alpha), "redMultTerm": "256", "greenMultTerm": "256",
+                                            "blueMultTerm": "256", "hasAddTerms": "false", "hasMultTerms": "true", "nbits": "10"})
+    return p
+
+
+def _show() -> ET.Element:
+    return ET.Element("item", {"type": "ShowFrameTag", "forceWriteAsLong": "false"})
+
+
+def graft(jar: str, src: Path, donor_src: Path, dst: Path, donor: int, skip: list[int], target: int, emptied: int, dash: int,
+          names: tuple[str, str]) -> None:
+    """Put the first frame of the donor's sprite, still, in place of the target sprite (see FIGURES)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        x, dx = Path(tmp) / "swf.xml", Path(tmp) / "donor.xml"
+        ffdec(jar, "-swf2xml", str(src), str(x))
+        ffdec(jar, "-swf2xml", str(donor_src), str(dx))
+        tree = ET.parse(x)
+        tags = tree.getroot().find("tags")
+        dtags = ET.parse(dx).getroot().find("tags")
+        defs = {i: e for e in tags if (i := _def_id(e)) is not None}
+        ddefs = {i: e for e in dtags if (i := _def_id(e)) is not None}
+        for need, where in ((target, src), (emptied, src), (dash, src)):
+            if need not in defs or defs[need].get("type") != "DefineSpriteTag":
+                sys.exit(f"patch_scripts: no sprite {need} in {where.name}")
+        if donor not in ddefs:
+            sys.exit(f"patch_scripts: no sprite {donor} in {donor_src.name}")
+        # The donor's first frame and everything its parts use, with new ids.
+        parts = [p for depth, p in sorted(_frame1(ddefs[donor]).items()) if depth not in skip]
+        used: set[int] = set()
+        todo = [int(p.get("characterId")) for p in parts]
+        while todo:
+            i = todo.pop()
+            if i not in used:
+                used.add(i)
+                todo.extend(_refs(ddefs[i]))
+        next_id = max(int(e.get(k)) for e in tree.iter("item") for k in ID_KEYS if e.get(k, "").isdigit()) + 1
+        new = {}
+        for e in dtags:
+            i = _def_id(e)
+            if i in used:
+                new[i] = next_id
+                next_id += 1
+
+        def renumber(e: ET.Element) -> ET.Element:
+            e = copy.deepcopy(e)
+            for y in e.iter():
+                for k in ID_KEYS:
+                    if y.get(k, "").isdigit() and int(y.get(k)) in new:
+                        y.set(k, str(new[int(y.get(k))]))
+            return e
+
+        figure = next_id
+        at = list(tags).index(defs[target])
+        made = [renumber(e) for e in dtags if _def_id(e) in used]
+        still = ET.Element("item", {"type": "DefineSpriteTag", "forceWriteAsLong": "true", "frameCount": "1", "hasEndTag": "true", "spriteId": str(figure)})
+        sub = ET.SubElement(still, "subTags")
+        for p in parts:
+            q = renumber(p)
+            q.set("placeFlagMove", "false")
+            sub.append(q)
+        sub.append(_show())
+        for k, e in enumerate(made + [still]):
+            tags.insert(at + k, e)
+        both = {**defs, **{int(_def_id(e)): e for e in made + [still]}}  # type: ignore[arg-type]
+        fx0, fy0, fx1, fy1 = _bounds(both, figure)
+        # The target: the figure turned round, as tall as the one it replaces, standing where it stood.
+        tx0, ty0, tx1, ty1 = _bounds(defs, target)
+        s = (ty1 - ty0) / (fy1 - fy0)
+        host = defs[target].find("subTags")
+        for e in list(host):
+            host.remove(e)
+        host.append(_place(figure, 1, (-s, 0.0, 0.0, s, (tx0 + tx1) / 2 + s * (fx0 + fx1) / 2, ty1 - s * fy1)))
+        host.append(_show())
+        defs[target].set("frameCount", "1")
+        # The sprite left out: empty.
+        host = defs[emptied].find("subTags")
+        for e in [e for e in host if e.get("type") != "ShowFrameTag"]:
+            host.remove(e)
+        # The dash: the figure running ahead of fainter copies of itself (to the right, as the blur it replaces).
+        dx0, dy0, dx1, dy1 = _bounds(defs, dash)
+        s = 0.8 * (dy1 - dy0) / (fy1 - fy0)
+        step = 0.2 * (dx1 - dx0)
+        host = defs[dash].find("subTags")
+        for e in list(host):
+            host.remove(e)
+        for depth, (k, alpha) in enumerate(((3, 40), (2, 80), (1, 140), (0, None)), start=1):
+            host.append(_place(figure, depth, (s, 0.0, 0.0, s, dx1 - s * fx1 - k * step, dy1 - s * fy1), alpha))
+        host.append(_show())
+        # The name under it.
+        old, new_name = names
+        texts = [e for e in tags if e.get("type") == "DefineEditTextTag" and old in (e.get("initialText") or "")]
+        if len(texts) != 1:
+            sys.exit(f"patch_scripts: the name {old} is not in one text of {src.name}")
+        t = texts[0]
+        t.set("initialText", t.get("initialText").replace(old, new_name).replace('align="left"', 'align="center"'))
+        t.set("align", "2")
+        tree.write(x, encoding="utf-8", xml_declaration=True)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        ffdec(jar, "-xml2swf", str(x), str(dst))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ffdec", required=True)
@@ -164,7 +376,13 @@ def main() -> None:
     ap.add_argument("--out-root", required=True, help="site root the patched copies go to (with www.9aola.com/)")
     ap.add_argument("names", nargs="*", help="which (default: all)")
     a = ap.parse_args()
-    for name in a.names or list(PATCHES):
+    for name in a.names or list(PATCHES) + list(FIGURES):
+        if name in FIGURES:
+            rel, donor_rel, donor, skip, target, emptied, dash, names = FIGURES[name]
+            graft(a.ffdec, Path(a.game, "www.9aola.com", rel), Path(a.game, "www.9aola.com", donor_rel), Path(a.out_root, "www.9aola.com", rel),
+                  donor, skip, target, emptied, dash, names)
+            print(f"patched {rel}")
+            continue
         rel, classes, kids, plain = PATCHES[name]
         src = Path(a.game, "www.9aola.com", rel)
         dst = Path(a.out_root, "www.9aola.com", rel)

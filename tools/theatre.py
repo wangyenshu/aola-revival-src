@@ -18,7 +18,7 @@ the list the panel reads (rebuild/static/www.9aola.com/revival/theatre.xml).
 The videos of 奥拉星's site (奥拉视频, aola.100bt.com/shipin/: 百田's own films, the
 奥拉剧, the 周年庆 films, and the walkthroughs of 副本, BOSS and 亚比对战, with the
 players' own) of 2012 are on the theatre's list too, in its categories, and of 2013
-only the 三周年 films (LATER_KEPT).
+only the 三周年 films (LATER_KEPT). The game's own two films (FILMS) come first in 奥拉视频.
 Their list (tools/data/theatre-shipin.json: title, the day the FLV was put up, its
 category, its URLs on 百田's picture CDN) is made with --crawl, from the site's
 lists (最新视频 291, 副本攻略 310, BOSS打法 340, 亚比对战 350, 玩家投稿 12861) and
@@ -182,7 +182,7 @@ def main(argv=None) -> None:
                           "lm": lm, "src": url, "added": "百田大剧场: " + title}
             print(f"  {url}: {len(data)} bytes, uploaded {lm[:10]} ({origin})")
         src = known[rel]
-        films.append({"id": fid, "title": title, "url": url, "uploaded": src.get("lm", "")[:10], "origin": src.get("origin"), "kind": "大剧场", "where": where})
+        films.append({"id": fid, "title": title, "url": url, "uploaded": src.get("lm", "")[:10], "origin": src.get("origin"), "kind": "奥拉视频", "where": where})
     for pid, title, url in POSTERS:
         rel = game_path(url)
         if rel not in known:

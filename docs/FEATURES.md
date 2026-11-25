@@ -724,10 +724,17 @@ August 2013 a click wakes it and the next opens its 守护者之战 panel (开�
 speaks (就凭这点实力想进入星战空间？…) and its answer leads to the next. Its 亚比蛋
 hatches 猎小空.
 
-星际寻宝 (18 November 2011, its scenes' pictures and panels lost): 伊莎女王 (Lv20) in 艾夕区,
-蓝鹰斗士 (Lv30) at 生命之树 and 歌拉迪 (Lv40) at 回音海岸, dressed as their 亚比 and named
-plainly (not as 守护者), are fought one
-after another; each win brings 晶币 (200, 300, 400).
+星际寻宝 (18 November 2011, its scenes' pictures and panels lost; 7k7k's guide of that week):
+伊莎女王 (Lv20) in 艾夕区, 蓝鹰斗士 (Lv30) at 生命之树, 歌拉迪 (Lv40) at 回音海岸, 摩格 (Lv50) at
+火山山口, 法拉帝 (Lv60) at 雷鸣山丘, 夜眼风魔 (Lv65) at 风暴之眼, 机甲勇士 (Lv70) at 机械废墟,
+暗夜卡伦 and 彩羽贝拉 (Lv75, the second coming on as soon as the first is beaten) at 天空大陆, and
+野绿战魂 (Lv80) at 暮光禁地, dressed as their 亚比 and named plainly (not as 守护者), are fought
+one after another; each win brings 晶币 (200 to 800) and a 亚比蛋 (法拉帝 扁扁's). The rooms (but
+夜眼风魔's 风暴之眼, as players remember it), the spots, 歌拉迪's, 法拉帝's and 野绿战魂's levels and the 晶币 are estimates.
+
+木面侠's picture in 原始林地 (asleep among flowers, waking, then standing) is the copy of 2016,
+when the boss was its 超系 form 木面御剑侠: the build puts 木面侠's own figure in it (its battle
+figure, standing) and names it 木面侠.
 
 ### 黑星堡垒's exchange
 
@@ -1155,12 +1162,13 @@ run pays 晶豆, as its end panel says.
   图书馆. The 奥拉新闻 of January 2013 (第128期) with its contents: one list at a time,
   turned with its arrows, the page shown lit, a line clicked turning to its page.
 - The 百田大剧场 with the films that survive: 奥拉星2周年 (July 2012) and the
-  战队 film, played in the game (their FLVs), and the videos of 奥拉星's site of 2012 with
+  战队 film, played in the game (their FLVs), first among 奥拉视频, and the videos of 奥拉星's site of 2012 with
   the 三周年 films of July 2013 (229: 百田's 奥拉视频 with the 2nd and 3rd 周年庆 films, 副本攻略,
   BOSS打法, 亚比对战, 玩家投稿), in their categories (◀ ▶ above the list), six a page; kept
   in game/ (about 3.3 GB, `tools/theatre.py --download`), never played from 百田's servers;
   and the 周年海报 of the 1st to 4th 周年 (zixun/245890.html) as pictures on the screen. The
-  1st and 4th 周年 films of that page are on Youku only and are not there.
+  1st, 3rd and 4th 周年 films of that page (shipin/245799, 245802, 245803, of 2016) are on Youku
+  only and are not there.
 - 翻译画面 under the game (not in the 2013 page): the Chinese on the screen read with
   tesseract.js on the page and shown translated over the game, into the language chosen
   beside it (English, 日本語, 한국어 …) by the browser's own translator (its Translator API,

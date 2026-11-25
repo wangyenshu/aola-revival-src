@@ -562,5 +562,31 @@ class TestOnlyBinds(unittest.TestCase):
                 self.assertEqual([t.parse_symbol_class(x) for c, x in tags if c == 76], [want])
 
 
+class PatchArtTest(unittest.TestCase):
+    """tools/patch_scripts.py's figure graft: the bounds it fits by and the matrices it writes."""
+
+    def test_bounds_and_matrix(self):
+        import xml.etree.ElementTree as ET
+        import patch_scripts as p
+        shape = ET.fromstring('<item type="DefineShapeTag" shapeId="1"><shapeBounds type="RECT" Xmin="-100" Ymin="-200" Xmax="100" Ymax="0"/></item>')
+        sprite = ET.fromstring('<item type="DefineSpriteTag" spriteId="2" frameCount="2"><subTags/></item>')
+        sub = sprite.find("subTags")
+        sub.append(p._place(1, 1, (-2.0, 0.0, 0.0, 2.0, 50, 10)))
+        sub.append(p._place(1, 9, (1.0, 0.0, 0.0, 1.0, 0, 0)))
+        sub.append(ET.fromstring('<item type="RemoveObject2Tag" depth="9"/>'))
+        sub.append(p._show())
+        sub.append(p._place(1, 3, (1.0, 0.0, 0.0, 1.0, 5000, 0)))
+        defs = {1: shape, 2: sprite}
+        # The first frame only, turned round and doubled: -150..250 x -390..10; depth 1 left out: nothing.
+        self.assertEqual(p._bounds(defs, 2), (-150.0, -390.0, 250.0, 10.0))
+        self.assertEqual(p._bounds(defs, 2, (1,)), (float("inf"), float("inf"), float("-inf"), float("-inf")))
+        self.assertEqual(p._mat(sub[0]), (-2.0, 0.0, 0.0, 2.0, 50.0, 10.0))
+        m = sub[0].find("matrix")
+        # -2 and 2 in 16.16 need 19 bits with the sign; 50 and 10 need 7.
+        self.assertEqual((m.get("nScaleBits"), m.get("nTranslateBits"), m.get("hasRotate")), ("19", "7", "false"))
+        self.assertEqual(p._def_id(shape), 1)
+        self.assertEqual(p._refs(sprite), {1})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -35,9 +35,9 @@ package mmo.control
     * REVIVAL. The 百田大剧场: in 2013 the page script (js/aola.js) put 百田's video site over the
     * game (showVideoPlayer: the theatre scene's list of cartoons; showAnniversaryVideo and
     * showWarTeamVideo: two films). The site is gone; 奥拉星's own films survive on the game's CDN
-    * as Flash video (FLV), which play here (revival/theatre.xml lists them), with the videos of
-    * 奥拉星's site to the end of 2013 (奥拉视频, 副本攻略, BOSS打法, 亚比对战, 玩家投稿; kept in game/,
-    * tools/theatre.py) and the posters of the 1st to 4th 周年 (周年海报: pictures, shown on the
+    * as Flash video (FLV), which play here (revival/theatre.xml lists them, under 奥拉视频), with the
+    * videos of 奥拉星's site to the end of 2013 (奥拉视频, 副本攻略, BOSS打法, 亚比对战, 玩家投稿; kept in
+    * game/, tools/theatre.py) and the posters of the 1st to 4th 周年 (周年海报: pictures, shown on the
     * screen): one category at a time, a page of them at a time. The page's functions
     * call revivalTheatre(film) (web/theatre.js): "" the list, a film's id that film, "close".
     */
@@ -50,8 +50,8 @@ package mmo.control
       private static const SH:int = 336;
       private static const TRACK:int = 400;
       private static const PER_PAGE:int = 6;
-      /** The categories in their order (a film's kind; the game's own films first). */
-      private static const KINDS:Array = ["大剧场", "周年海报", "奥拉视频", "副本攻略", "BOSS打法", "亚比对战", "玩家投稿"];
+      /** The categories in their order (a film's kind; 奥拉视频, with the game's own films, first). */
+      private static const KINDS:Array = ["奥拉视频", "周年海报", "副本攻略", "BOSS打法", "亚比对战", "玩家投稿"];
       private static var current:TheatrePanel;
       private static var films:Array;
 
@@ -222,7 +222,7 @@ package mmo.control
             try
             {
                for each (var x:XML in new XML(l.data).film)
-                  films.push({ id: String(x.@id), title: String(x.@title), url: String(x.@url), uploaded: String(x.@uploaded), kind: String(x.@kind) || "大剧场", pic: String(x.@pic) == "1" });
+                  films.push({ id: String(x.@id), title: String(x.@title), url: String(x.@url), uploaded: String(x.@uploaded), kind: String(x.@kind) || "奥拉视频", pic: String(x.@pic) == "1" });
             }
             catch (err:Error) { RLog.error("theatre list", err); }
             if (parent != null) show(id);
@@ -357,14 +357,6 @@ package mmo.control
             items.push(it);
             if (film != null) drawItem(it, it.name == "film_" + film.id);
             y += 50;
-         }
-         if (cats[cat].name == "大剧场")
-         {
-            var note:TextField = RUI.text(12, 0x8A6A3A, false, 174);
-            note.text = "2013 年的大剧场还放过其他动画公司的卡通，那些片子没有保存在这里。";
-            note.x = 10;
-            note.y = y + 4;
-            pageBox.addChild(note);
          }
       }
 
