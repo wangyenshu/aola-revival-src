@@ -6,9 +6,12 @@
 # The branch gets exactly the files of dist/: whatever was on it before is
 # replaced (it is force-pushed), so it never grows with old builds. dist/ is
 # about 5 GB (3.3 GB of it the theatre's videos), so each run uploads that much.
-# GitHub takes at most 2 GiB in one push: the files go up in commits of at most
-# 1.5 GB, pushed one by one to the branch gh-pages-upload, and the last one to
-# gh-pages, which so never shows half a site; gh-pages-upload is then deleted.
+# GitHub takes at most 2 GiB in one push, and answered a push of 1.5 GB with an
+# Internal Server Error: the files go up in commits of at most 400 MB, pushed one
+# by one to the branch gh-pages-upload (each tried again, up to four times, when
+# refused), and the last one to gh-pages, which so never shows half a site;
+# gh-pages-upload is then deleted. The game files are compressed already: git
+# neither compresses them again nor looks for deltas between them.
 #
 # The game files come from game/ when the repository has it (nothing is then
 # downloaded). When it does not, tools/fetch_game.py downloads them first
@@ -118,11 +121,13 @@ jobs:
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git config http.postBuffer 1048576000
+          git config http.postBuffer 524288000
+          git config core.compression 0
+          git config pack.window 0
           python3 - <<'EOF'
-          import os, subprocess
+          import os, subprocess, time
 
-          LIMIT = 1_500_000_000  # under GitHub's 2 GiB a push
+          LIMIT = 400_000_000  # well under GitHub's 2 GiB a push
           files = []
           for d, dirs, names in os.walk("."):
               if d == ".":
@@ -138,14 +143,24 @@ jobs:
               size += n
           remote, sha = os.environ["REMOTE"], os.environ["GITHUB_SHA"]
           git = lambda *a, **k: subprocess.run(["git", *a], check=True, **k)
+
+          def push(*a):
+              # GitHub refuses a push now and then (Internal Server Error): again, after a wait.
+              for attempt in range(4):
+                  if subprocess.run(["git", "push", "-q", *a]).returncode == 0:
+                      return
+                  print(f"push refused (attempt {attempt + 1} of 4)", flush=True)
+                  if attempt < 3:
+                      time.sleep(30 * 2 ** attempt)
+              raise SystemExit("git push failed four times")
           for i, part in enumerate(parts, 1):
               git("add", "--pathspec-from-file=-", "--pathspec-file-nul", input="\0".join(part).encode(),
                   env={**os.environ, "GIT_LITERAL_PATHSPECS": "1"})
               git("commit", "-q", "-m", f"Site built from {sha}" + (f" ({i}/{len(parts)})" if len(parts) > 1 else ""))
               last = i == len(parts)
-              git("push", "-q", "--force", remote, "HEAD:refs/heads/" + ("gh-pages" if last else "gh-pages-upload"))
-              print(f"part {i}/{len(parts)}: {len(part)} files pushed" + (" to gh-pages" if last else ""))
+              push("--force", remote, "HEAD:refs/heads/" + ("gh-pages" if last else "gh-pages-upload"))
+              print(f"part {i}/{len(parts)}: {len(part)} files pushed" + (" to gh-pages" if last else ""), flush=True)
           if len(parts) > 1:
-              git("push", "-q", remote, "--delete", "gh-pages-upload")
+              push(remote, "--delete", "gh-pages-upload")
           EOF
           echo "gh-pages now holds $(git ls-files | wc -l) files from ${GITHUB_SHA}"

@@ -86,8 +86,8 @@ To serve the site from a branch instead, run the workflow
 `.github/workflows/gh-pages-branch.yml` by hand (Actions → "Build and
 publish to gh-pages" → Run workflow). It creates the branch `gh-pages` if
 there is none, builds the site as `pages.yml` does, and force-pushes `dist/`
-there, replacing whatever the branch held (in commits of at most 1.5 GB, as
-GitHub takes at most 2 GiB in one push). Then choose Source: Deploy from a
+there, replacing whatever the branch held (in commits of at most 400 MB, each
+pushed again if GitHub refuses it, as GitHub takes at most 2 GiB in one push). Then choose Source: Deploy from a
 branch, `gh-pages`, `/ (root)`. Each run uploads the whole site (about 5 GB).
 
 To leave folders of game files out of the site, pass them to the build:
