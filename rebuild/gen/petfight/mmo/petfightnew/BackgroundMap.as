@@ -88,6 +88,9 @@ package mmo.petfightnew
          m["giantcordillera3"] = ["mmo.petfight.GiantCordillera", "petfightbackground/giantcordillera"];
          m["giantcordillera4"] = ["mmo.petfight.GiantCordillera", "petfightbackground/giantcordillera"];
          m["giantcordillera5"] = ["mmo.petfight.GiantCordillera", "petfightbackground/giantcordillera"];
+         m["godice0"] = ["mmo.petfight.GodIce0", "petfightbackground/godice0"];
+         m["godice1"] = ["mmo.petfight.GodIce1", "petfightbackground/godice1"];
+         m["godice3"] = ["mmo.petfight.GodIce3", "petfightbackground/godice3"];
          m["haikustar1"] = ["mmo.petfight.HaikuStar", "petfightbackground/haikustar"];
          m["haikustar2"] = ["mmo.petfight.HaikuStar", "petfightbackground/haikustar"];
          m["haikustar3"] = ["mmo.petfight.HaikuStar", "petfightbackground/haikustar"];
@@ -99,6 +102,10 @@ package mmo.petfightnew
          m["haiwen5"] = ["mmo.petfight.HaiwenBack", "petfightbackground/haiwen"];
          m["hexagrampalace1"] = ["mmo.petfight.HexagramPalace", "petfightbackground/hexagrampalace"];
          m["hexagrampalace2"] = ["mmo.petfight.HexagramPalace", "petfightbackground/hexagrampalace"];
+         m["holysword0"] = ["mmo.petfight.HolySword", "petfightbackground/holysword"];
+         m["holysword1"] = ["mmo.petfight.HolySword1", "petfightbackground/holysword1"];
+         m["holysword2"] = ["mmo.petfight.HolySword2", "petfightbackground/holysword2"];
+         m["holysword3"] = ["mmo.petfight.HolySword3", "petfightbackground/holysword3"];
          m["home"] = ["mmo.petfight.Home", "petfightbackground/home"];
          m["huanlei"] = ["mmo.petfight.HuanLei", "petfightbackground/huanlei"];
          m["huanliu"] = ["mmo.petfight.HuanLiu", "petfightbackground/huanliu"];
@@ -117,8 +124,11 @@ package mmo.petfightnew
          m["leiming2"] = ["mmo.petfight.LeiMingBack", "petfightbackground/leiming"];
          m["leiming3"] = ["mmo.petfight.LeiMingBack", "petfightbackground/leiming"];
          m["leiming4"] = ["mmo.petfight.LeiMingBack", "petfightbackground/leiming"];
+         m["magicringforest0"] = ["mmo.petfight.MagicRingForest", "petfightbackground/magicringforest"];
          m["magicstar1"] = ["mmo.petfight.MagicStar1", "petfightbackground/magicstar1"];
          m["magicstar2"] = ["mmo.petfight.MagicStar1", "petfightbackground/magicstar1"];
+         m["majicorsair0"] = ["mmo.petfight.MajiCorsair", "petfightbackground/majicorsair"];
+         m["majicorsair1"] = ["mmo.petfight.MajiCorsair1", "petfightbackground/majicorsair1"];
          m["mantenxiagu1"] = ["mmo.petfight.ManTengXiaGu", "petfightbackground/mantengxiagu"];
          m["mantenxiagu2"] = ["mmo.petfight.ManTengXiaGu", "petfightbackground/mantengxiagu"];
          m["mantenxiagu3"] = ["mmo.petfight.ManTengXiaGu", "petfightbackground/mantengxiagu"];
@@ -135,6 +145,7 @@ package mmo.petfightnew
          m["mysticocean3"] = ["mmo.petfight.MysticOcean1", "petfightbackground/mysticocean1"];
          m["mysticocean4"] = ["mmo.petfight.MysticOcean1", "petfightbackground/mysticocean1"];
          m["mysticocean5"] = ["mmo.petfight.MysticOcean1", "petfightbackground/mysticocean1"];
+         m["newheroking0"] = ["mmo.petfight.NewHeroKing0", "petfightbackground/newheroking0"];
          m["screampark1"] = ["mmo.petfight.ScreamPark", "petfightbackground/screampark"];
          m["screampark2"] = ["mmo.petfight.ScreamPark", "petfightbackground/screampark"];
          m["screampark3"] = ["mmo.petfight.ScreamPark", "petfightbackground/screampark"];
@@ -154,6 +165,7 @@ package mmo.petfightnew
          m["spacetimefb"] = ["mmo.petfight.SpaceTimeBack", "petfightbackground/spacetime"];
          m["starsea1"] = ["mmo.petfight.StarSea", "petfightbackground/starsea"];
          m["starsea2"] = ["mmo.petfight.StarSea", "petfightbackground/starsea"];
+         m["starshinecity0"] = ["mmo.petfight.StarShineCity", "petfightbackground/starshinecity"];
          m["suolide1"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];
          m["suolide2"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];
          m["suolide3"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];

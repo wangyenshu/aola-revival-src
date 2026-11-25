@@ -96,7 +96,7 @@ test("charging, 束缚 keeps the 亚比 in, 恢复性睡眠", () => {
   assert.ok(r.mine.hp > 10);
 });
 
-test("体力越少威力越大 and the like: the Pokémon rules the tables follow", async () => {
+test("体力越少威力越大 and the like: power by the HP left", async () => {
   const { hpPower } = await import("../src/game/sfs2013/battle.ts");
   assert.equal(readSkill("攻击对方单体，自己损失体力越少，威力越大").fx.powerByHp, "high");
   assert.equal(readSkill("自己剩余体力值越少，威力越大").fx.powerByHp, "low");

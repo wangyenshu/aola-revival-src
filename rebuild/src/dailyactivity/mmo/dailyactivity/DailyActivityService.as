@@ -125,6 +125,10 @@ package mmo.dailyactivity
          // 24 October 2012) names 挑战地点 奥拉之树, 10月26日—11月1日. Its picture in the scene is lost: it
          // stands dressed as its 亚比; forms and levels RECONSTRUCTED (its boss rows 11267 and 21267).
          ["aolatree", "多古拉伯爵", 11267, "Boss11267", 700, 350, "ask", null, 0, null, "one", "11267:80,21267:100"],
+         // 奥弗, the 万圣节守护者 of 2013: its card (dailyactivitybossres/boss1786, 23 October 2013) names
+         // 挑战地点 主题公园, 全天. Its picture in the scene is lost: dressed as its 亚比, on the park's
+         // empty platform of pillars; forms and levels RECONSTRUCTED (its boss rows 11786 and 21786).
+         ["themepark", "奥弗", 11786, "Boss11786", 730, 440, "ask", null, 0, null, "one", "11786:80,21786:100"],
          // 猎空, the 守护者 of 银河冠军擂台 from August 2013 (later than this world: asked for by its
          // players). The later BossTimeHelper fights its three forms 31697, 21697, 11697 at 60, 80, 100
          // in spacetimechallenge, whose 2013 scene is lost (the 战斗星域 stand-in, BattleZoneHub): it
@@ -167,10 +171,6 @@ package mmo.dailyactivity
        * 猎空's (drawn for spacetimechallenge) off 挑战平台's middle.
        */
       private static const SHIFTED:Object = {"10633": [-495, 37], "31697": [110, -30], "10796": [0, -102], "10771": [2, -131], "10819": [-10, -1]};
-
-      /** 星际寻宝's bosses: named by their own names, not as 守护者. */
-      private static const STAR_HUNT:Object = {"10039": true, "10084": true, "10075": true, "10066": true, "10162": true, "10081": true, "10123": true,
-         "10132": true, "10701": true};
 
       /** Bosses whose picture dailyactivity/dailyboss<file> is lost (they stand dressed as their 亚比): not asked for. */
       private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true, "10039": true, "10084": true, "10075": true,
@@ -217,7 +217,7 @@ package mmo.dailyactivity
                forms.push({race: int(f[0]), level: int(f[1]), index: k});
             }
             out.push({scene: r[0], name: r[1], file: r[2], cls: r[3], x: r[4], y: r[5], kind: r[6], film: r[7], npc: r[8], talk: r[9], talks: r[10],
-               forms: forms, form: 0, awake: false, filmed: false, part: out.length, tip: STAR_HUNT[r[2]] ? r[1] : null});
+               forms: forms, form: 0, awake: false, filmed: false, part: out.length, tip: null});
          }
          return out;
       }
@@ -407,7 +407,7 @@ package mmo.dailyactivity
             for each (var hit:Sprite in (b.hits as Array) || [(b.hit as Sprite) || view])
             {
                hit.buttonMode = true;
-               try { TipsManager.getInstance().addTips(hit, (hit is BossAvatar ? BossAvatar(hit).label : null) || b.tip || "守护者 " + b.name); } catch (e2:Error) {}
+               try { TipsManager.getInstance().addTips(hit, (hit is BossAvatar ? BossAvatar(hit).label : null) || b.tip || b.name); } catch (e2:Error) {}
                ClickAndHitHelper.instance.registerTarget(hit, true, 120);
                hit.addEventListener(ClickAndHitEvent.ON_CLICK_AND_HIT, function(ev:ClickAndHitEvent):void { clicked(b); });
             }
@@ -697,7 +697,7 @@ package mmo.dailyactivity
          if (b.kind == "ask")
          {
             // A boss whose talks are lost (鬼王): asked plainly.
-            var ask:* = NewDialog.getCofirmDialog("要挑战" + b.name + "吗？" + (b.talks == "pair" ? "它们" : "它") + "可是很厉害的哦！");
+            var ask:* = NewDialog.getCofirmDialog("要挑战" + b.name + "吗？");
             ask.addEventListener(ModalDialogEvent.OK, function(ev:*):void { fight(); });
             ask.show();
             return;
@@ -744,7 +744,7 @@ package mmo.dailyactivity
             if (part is DisplayObjectContainer) DisplayObjectContainer(part).mouseChildren = false;
          }
          robot.buttonMode = true;
-         try { TipsManager.getInstance().addTips(robot, "守护者 " + b.name); } catch (e1:Error) {}
+         try { TipsManager.getInstance().addTips(robot, b.name); } catch (e1:Error) {}
       }
 
       private function openPanel(b:Object):void

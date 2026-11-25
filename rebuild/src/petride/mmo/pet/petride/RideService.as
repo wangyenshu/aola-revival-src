@@ -128,9 +128,10 @@ package mmo.pet.petride
          return null;
       }
 
+      /** The 坐骑's pet id, -1 when walking (the later scenes test != -1: 人鱼国, 幻象海底). */
       public function get getMyRidePetId():int
       {
-         return myRide;
+         return myRide != 0 ? myRide : -1;
       }
 
       public function get getOtherRidePetId():int

@@ -281,6 +281,10 @@ export interface Battle {
   foes?: PetRecord[];
   /** 最强防御PK战: the rounds to stand (won once they are over, the 亚比 standing); no switching. */
   insist?: number;
+  /** 秒杀 (旋风桑吉, majicorsair.ts): after this round, the player's 亚比 out falls at each round's end. */
+  deadline?: number;
+  /** A 亚比 that runs away after this round (桃乐丝, taolesi.ts: "桃乐丝战斗5回合就会逃走哦！"): lost. */
+  flee?: number;
   /** A mod's party (mods.ts): the player's 亚比 whose fall ends the battle as lost, and the words then. */
   keep?: number;
   keepText?: string;
@@ -317,6 +321,14 @@ export interface Battle {
   globals?: boolean;
   /** 组队挑战 (teambattle.ts): the team's battle, its commands are the team's. */
   team?: TeamFight;
+  /** 单亚比对战 (天界十二宫's 试炼, zodiac.ts): no other 亚比 comes out; the one's fall loses (keep). */
+  solo?: boolean;
+  /**
+   * A 伤害挑战 (the later IPetFight.hurtFight: 太白之剑, yaxi.ts): the opponent's 体力 is max, the battle
+   * ends after `rounds` rounds (a win, the player's 亚比 standing) or when the player's 亚比 fall; the
+   * damage done (dealt, set before onWin / onLose run) goes out with the end as 2403's hurt.
+   */
+  hurt?: { rounds: number; max: number; dealt?: number; keep?: (o: PetOwner, dealt: number) => void };
 }
 
 export type Msg = [cmd: string, body: Record<string, unknown>];
@@ -543,8 +555,8 @@ const hasTrait = (f: Fighter, name: string): boolean => {
 const hpShare = (f: Fighter) => Math.max(0, f.pet.hp) / Math.max(1, f.stats[0]);
 
 /**
- * The power (the client's doubled scale) of a skill that grows or shrinks with HP, on the Pokémon
- * rules the tables were modelled on (RECONSTRUCTED: the 2013 numbers are lost):
+ * The power (the client's doubled scale) of a skill that grows or shrinks with HP, on the usual
+ * rules for such skills (RECONSTRUCTED: the 2013 numbers are lost):
  * - "体力越少，威力越大" with no power in the table (威力 —): 抓狂 / 起死回生, by the HP left:
  *   40 from 68.75%, 80, 160, 200, 300, and 400 under 4.17%.
  * - "体力越多/越高，威力越大" or "越少，威力越低": 喷火 / 海潮, the power times the share of HP
@@ -4336,6 +4348,12 @@ export interface ActFight {
   team?: { race: number; level: number }[];
   /** The boss's trait (Battle.boss). */
   boss?: Battle["boss"];
+  /** 单亚比对战: the player's first 亚比 alone (Battle.solo); the words when it falls. */
+  solo?: string;
+  /** 伤害挑战 (Battle.hurt): the rounds, the opponent's 体力, and what keeps the damage when it ends. */
+  hurt?: { rounds: number; hp: number; keep?: (o: PetOwner, dealt: number) => void };
+  /** 秒杀 after this round (Battle.deadline). */
+  deadline?: number;
 }
 export type ActFightSpec = (ctx: XtContext, o: PetOwner, t: PetTables) => Promise<ActFight | string> | ActFight | string;
 const ACT_FIGHTS = new WeakMap<World, Map<number, ActFightSpec>>();
@@ -4345,6 +4363,15 @@ export function addActFight(world: World, type: number, spec: ActFightSpec): voi
   let m = ACT_FIGHTS.get(world);
   if (!m) ACT_FIGHTS.set(world, (m = new Map()));
   m.set(type, spec);
+}
+/** A 亚比 an activity lets the player catch (fightWithPetByRaceId, 54_2): its level, and its rounds before it runs away. */
+export type RobotCatchSpec = (ctx: XtContext, o: PetOwner) => Promise<{ level: number; flee?: number } | undefined> | { level: number; flee?: number } | undefined;
+const ROBOT_CATCHES = new WeakMap<World, Map<number, RobotCatchSpec>>();
+/** An activity's catchable 亚比 of 54_2 (桃乐丝, taolesi.ts): asked for by species, caught only as the activity allows. */
+export function addRobotCatch(world: World, race: number, spec: RobotCatchSpec): void {
+  let m = ROBOT_CATCHES.get(world);
+  if (!m) ROBOT_CATCHES.set(world, (m = new Map()));
+  m.set(race, spec);
 }
 const HANDLER_FIGHTS = new WeakMap<World, Map<string, ActFightSpec>>();
 /**
@@ -4395,6 +4422,12 @@ export const GUARDIANS: [string, string][] = [
   // (Lv75, fought one after the other), 野绿战魂 (RECONSTRUCTED Lv80).
   ["10039", "20"], ["10084", "30"], ["10075", "40"], ["10066", "50"], ["10162", "60"], ["10081", "65"], ["10123", "70"],
   ["10132,10129", "75,75"], ["10701", "80"],
+  // 奥弗, the 万圣节守护者 of October 2013: its card (dailyactivitybossres/boss1786, 23 October 2013)
+  // names 主题公园, all day; forms and levels RECONSTRUCTED (as 多古拉伯爵's of 2012).
+  ["11786,21786", "80,100"],
+  // 赫提, the 联盟守护者 of 光翼联盟 (December 2013): its panel (activityres/activity131212/
+  // alliancewatch) fights 11852 through 54_2 (fightWithTaskPet); one form, Lv100 RECONSTRUCTED.
+  ["11852", "100"],
 ];
 
 /**
@@ -4446,21 +4479,25 @@ const BOSS_SPECIES: Record<number, number> = { 10112: 114, 20112: 114 };
  */
 export const BOSS_EGGS: Record<number, number> = {
   11516: 520, 31394: 0, 21394: 0, 11394: 1393, 11697: 1696, 10162: 160, 10123: 121, 10701: 700, 10132: 130, 10129: 127,
+  // 奥弗's line begins with 奥森 (1785), 赫提's with 小赫 (1851): their eggs, in no 2013 egg table.
+  21786: 1785, 11852: 1851,
 };
 
 /**
  * Bosses whose 亚比蛋 comes only with the first win of their last form, as their panels say: 蓝羽灵者
- * (“首次战胜就可以获得它哦”, the 小羽灵蛋 1393), 友人契约书 (“首次战胜友人契约书就可以获得亚比蛋”) and
- * 岩波斗魂者 (“首次战胜岩波斗魂者就可以获得亚比蛋”); their marks are then in 54_19's list.
+ * (“首次战胜就可以获得它哦”, the 小羽灵蛋 1393), 友人契约书 (“首次战胜友人契约书就可以获得亚比蛋”),
+ * 岩波斗魂者 (“首次战胜岩波斗魂者就可以获得亚比蛋”) and 赫提 (its panel's 获得 film, the first win
+ * only); their marks are then in 54_19's list.
  */
-const FIRST_WIN_ONLY = new Set([11394, 11259, 31213]);
+const FIRST_WIN_ONLY = new Set([11394, 11259, 31213, 11852]);
 
 /**
  * Bosses' marks in 54_19's list once beaten: 友人契约书's panel shows the egg as got when "1257" is in
  * it, 岩波斗魂者's (dailyactivity/stonebosspanel) when "1211" (its egg) is, after its last form, 31213;
- * 猎空's (dailyactivity/bosspanel/shikarskybosspanel) shows 已战胜 when "1695" is.
+ * 猎空's (dailyactivity/bosspanel/shikarskybosspanel) shows 已战胜 when "1695" is; 赫提's
+ * (activity131212/alliancewatch) when "1850" is.
  */
-const BOSS_MARKS: Record<number, number> = { 11259: 1257, 31213: 1211, 11394: 1393, 11697: 1695 };
+const BOSS_MARKS: Record<number, number> = { 11259: 1257, 31213: 1211, 11394: 1393, 11697: 1695, 11852: 1850 };
 
 /**
  * A 守护者 form's level (its race at that index), else that race's level wherever its row has it (the
@@ -4826,7 +4863,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     const came = engine.arrivals(b);
     send(ctx, [
       // chp (not in the 2013 reply): the HP fraction from which balls work, for the 捕捉难度 hint.
-      ["2303", { esc: true, sw: true, ch: canCatch, cd: catchStars(speciesOf(t, race)!.c[0]), chp: catchHpLimit(t, race), pmmList: engine.views(b) }],
+      ["2303", { esc: true, sw: true, ch: b.canCatch, cd: catchStars(speciesOf(t, race)!.c[0]), chp: catchHpLimit(t, race), pmmList: engine.views(b) }],
       // boss: the opponent's id as the fight was asked for (variant * 10000 + species for the
       // bosses), by which the battle screen finds the boss's films (bossfightmovie/boss<id>).
       // autoOff: a 自动战斗仪 with battles left that the player stopped (the screen offers it again).
@@ -4868,6 +4905,18 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const o = await deps.load(ctx);
       return Math.min(level, Math.max(5, ...(o.pets ?? []).map((p) => p.level)) + FAIR_ABOVE);
     };
+    // A 守护者 asked for by its own panel (赫提's 联盟守护者: fightWithTaskPet(11852)): as 54_16 fights it.
+    if (isGuardian(id) && !TASK_PET_RACES.has(id) && TASK_PET_LEVELS[id] === undefined) {
+      const t = await deps.tables();
+      return void (await begin(ctx, guardianSpecies(t, id), guardianLevel(id, 0), false, bossWin(t, id, 0), id));
+    }
+    // An activity's 亚比 to catch (桃乐丝 at the end of 小心！桃乐丝！): as the activity allows, else as any other.
+    const own = ROBOT_CATCHES.get(world)?.get(id);
+    const allowed = own ? await own(ctx, await deps.load(ctx)) : undefined;
+    if (allowed) {
+      const flee = allowed.flee;
+      return void (await begin(ctx, id, Math.max(1, Math.min(100, allowed.level)), true, onWin, id, undefined, undefined, undefined, flee ? (b) => void (b.flee = flee) : undefined));
+    }
     if (id >= 10000 || TASK_PET_RACES.has(id)) {
       const o = await deps.load(ctx);
       const top = Math.max(5, ...(o.pets ?? []).map((p) => p.level));
@@ -5076,6 +5125,20 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const adjust = (b: Battle) => {
         if (team.length) b.foes = team;
         if (f.boss) b.boss = f.boss;
+        if (f.hurt) {
+          b.wild.stats = b.wild.stats.slice();
+          b.wild.stats[0] = f.hurt.hp;
+          b.wild.pet.hp = f.hurt.hp;
+          b.hurt = { rounds: f.hurt.rounds, max: f.hurt.hp, keep: f.hurt.keep };
+          b.noAward = true;
+          b.canCatch = false;
+        }
+        if (f.deadline) b.deadline = f.deadline;
+        if (f.solo !== undefined) {
+          b.solo = true;
+          b.keep = b.mine.pet.id;
+          b.keepText = f.solo;
+        }
         f.adjust?.(b);
       };
       // 武神服装: the generals of 武神大陆 now and then leave a part of the 武神套装 (costumes.ts).
@@ -5695,6 +5758,22 @@ export function installBattles(world: World, deps: BattleDeps): void {
       b.wild.pet.hp = 0;
       stood = true;
     }
+    // 秒杀: the round come, the player's 亚比 out falls.
+    if (b.deadline && b.mine.pet.hp > 0 && b.wild.pet.hp > 0 && b.turn + 1 > b.deadline) b.mine.pet.hp = 0;
+    // Run away: its rounds over, the battle is lost (the player's 亚比 standing).
+    if (b.flee && b.mine.pet.hp > 0 && b.wild.pet.hp > 0 && b.turn + 1 >= b.flee) {
+      b.over = true;
+      e.unchange(b.mine);
+      if (b.onLose) out.push(...b.onLose(o));
+      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myFinalRaceId: b.mine.pet.race, desc: `${nameOf(t, b.wild.pet.race)}逃走了！${autoRestore(b, o, t)}`, pmmList: e.views(b) }]);
+      battles.delete(o.id);
+      return out;
+    }
+    // 伤害挑战: the damage so far; its rounds over, the battle ends with the 亚比 standing.
+    if (b.hurt) b.hurt.dealt = Math.max(0, b.hurt.max - Math.max(0, b.wild.pet.hp));
+    const hurtOver = !!b.hurt && b.mine.pet.hp > 0 && b.wild.pet.hp > 0 && b.turn + 1 >= b.hurt.rounds;
+    if (hurtOver) b.wild.pet.hp = 0;
+    const hurtOut = b.hurt ? { hurt: b.hurt.dealt ?? 0 } : {};
     if (b.wild.pet.hp <= 0) {
       b.over = true;
       const pet = b.mine.pet;
@@ -5702,15 +5781,16 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const { r, radarCoins } = winReward(ctx.session, o, t, pet, b.wild.pet.race, b.wild.pet.level, !!b.noAward, b.asked ?? b.wild.pet.race, sceneOfRoom(ctx.player?.room));
       out.push(...r.msgs);
       // A win's own messages; NOTE ones are words for the end of the battle, not sent.
+      b.hurt?.keep?.(o, b.hurt.dealt ?? 0);
       const won = b.onWin ? b.onWin(o) : [];
       const notes = won.filter(([c]) => c === NOTE).map(([, m]) => String(m.text));
       // What a win brought (a boss's 亚比蛋): the client shows the 2013 MaterialGetPanel for each
       // once the battle is closed ("1 个 …亚比蛋 已经放入你的亚比孵化器").
       const bn = won.filter(([c, m]) => c === NOTE && m.bn).map(([, m]) => m.bn);
       out.push(...won.filter(([c]) => c !== NOTE));
-      const desc = (stood ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
+      const desc = b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : (stood ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
       // myFinalRaceId: the 亚比 that ended it (PetFightEvent.myFinalRaceId; the 道馆 panels give their stone for their own).
-      out.push(["2403", { isWin: true, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: true, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -5722,10 +5802,11 @@ export function installBattles(world: World, deps: BattleDeps): void {
         return out;
       }
       b.over = true;
+      b.hurt?.keep?.(o, b.hurt.dealt ?? 0);
       if (b.onLose) out.push(...b.onLose(o));
       const healed = autoRestore(b, o, t);
       const lostDesc = keepFell ? b.keepText || `${nameOf(t, b.mine.pet.race)}倒下了……` : healed ? `战斗失败了……${healed}` : "你的亚比都倒下了……快带它们去治疗吧！";
-      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myFinalRaceId: b.mine.pet.race, desc: lostDesc, pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myFinalRaceId: b.mine.pet.race, desc: b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : lostDesc, ...hurtOut, pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -5827,6 +5908,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       return { refused: [["2413", { playerInfo: e.view(b, 0), extInfo: { desc: "这只亚比不能出战。", res: -1, refused: true } }]] };
     }
     const forced = b.mustSwitch;
+    if (b.solo) return { refused: [["2413", { playerInfo: e.view(b, 0), extInfo: { desc: "单亚比对战，不能替换亚比哦！", res: -1, refused: true } }]] };
     // 束缚 or 无法替换亚比 (a skill of the wild 亚比) keeps the 亚比 in, unless it fell.
     if (!forced && b.mine.trapped > 0) {
       return { refused: [["2413", { playerInfo: e.view(b, 0), extInfo: { desc: `${b.mine.pet.nick || nameOf(t, b.mine.pet.race)}无法替换！`, res: -1, refused: true } }]] };

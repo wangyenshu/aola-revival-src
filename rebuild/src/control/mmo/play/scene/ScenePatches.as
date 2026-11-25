@@ -12,10 +12,19 @@ package mmo.play.scene
    import flash.events.MouseEvent;
    import flash.geom.Point;
    import flash.geom.Rectangle;
+   import mmo.loader.LoadingSpriteType;
+   import mmo.loader.SimpleCustomLoader;
+   import mmo.common.simplemoviehelper.ShowMovieOrCartoonHelper;
    import flash.text.TextField;
    import flash.text.TextFormat;
    import flash.system.ApplicationDomain;
    import mmo.common.ProgressFullSprite;
+   import mmo.common.shareobject.LocalStore;
+   import mmo.common.dialog.NewDialog;
+   import mmo.common.AlignType;
+   import mmo.common.utils.panel.PanelEffect;
+   import mmo.common.utils.panel.modaldialog.ModalDialogManager;
+   import mmo.interfaces.team.ITeamService;
    import mmo.common.eventdispatcher.CommonEventDispatcher;
    import mmo.framework.comm.SocketClient;
    import mmo.framework.comm.SocketClientEvent;
@@ -180,12 +189,47 @@ package mmo.play.scene
          catch (e0:Error) { RLog.error("scene patch menus " + info.sceneName, e0); }
          try
          {
+            // The later areas' rooms: their tiles of later years.
+            if (LATER_AREA_ROOM.test(String(info.sceneName)) && LATER_PROMOS[info.sceneName]) hide(info, LATER_PROMOS[info.sceneName]);
+            if (ACTIVITY_SOON[info.sceneName]) for each (var sn:String in ACTIVITY_SOON[info.sceneName]) takeOver(info, sn, soon);
             switch (String(info.sceneName))
             {
                case "furnitureshop":
                case "clothesshop":
                case "plantpark":
                   lift(info);
+                  break;
+               case "zodiac0":
+                  // 太阳神殿 (the copy of 2024): its 天界之门 (scene/zodiac/transdoor, the panel of the
+                  // twelve temples) is no longer wired to anything: on the hall's middle, where its
+                  // later tile stood.
+                  panelSpot(info, new Rectangle(410, 180, 150, 150), "天界之门", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("scene/zodiac/transdoor", "mmo.scene.zodiac.transdoor.TransDoorPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanelByData({}); });
+                  });
+                  break;
+               case "starshinecity0":
+                  // 星辉城池 (a copy of 2025) still has the handlers of 燃烧吧！火星诺 and 战斗吧！水星诺
+                  // (March 2013, starshine.ts) but no longer wires them to anything: on the fire bowl
+                  // and the blue lens of the room (RECONSTRUCTED places).
+                  panelSpot(info, new Rectangle(5, 240, 95, 100), "燃烧吧！火星诺", function():void
+                  {
+                     nuoActivity("ACT130301_MARS_CLICKED", "activityres/activity130228/mars/marsstory", "mmo.activity130228.mars.MarsStory",
+                        "activityres/activity130228/mars/marsmainpanel", "mmo.activity130228.mars.MarsMainPanel", true);
+                  }, "Fire");
+                  panelSpot(info, new Rectangle(140, 120, 95, 95), "战斗吧！水星诺", function():void
+                  {
+                     nuoActivity("MERCURY_0227", "activityres/activity130228/mercury/mercury_story", "mmo.activity130228.mercury.MercuryStory",
+                        "activityres/activity130228/mercury/mercury_main", "mmo.activity130228.mercury.MercuryMain", false);
+                  }, "Water");
+                  break;
+               case "starshinecity1":
+                  // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), on the room's pink crystals.
+                  panelSpot(info, new Rectangle(675, 315, 100, 95), "逆袭吧！数码星诺", function():void
+                  {
+                     nuoActivity(null, null, null, "activityres/activity130307/datastar/mainpanel", "mmo.activity130307.datastar.MainPanel", false);
+                  }, "Digital");
                   break;
                case "temple2":
                case "temple3":
@@ -197,7 +241,14 @@ package mmo.play.scene
                   // 骑士团长亚瑟 (btnArthur): the later scene opens a later vip/viparthur; he
                   // talks (his December 2012 picture, tasknpc/npc147) and gives the weekly gift.
                   takeOver(info, "btnArthur", showArthur);
+                  // 骑乘图鉴 (btnRideBook): the 亚比坐骑图鉴 (book201010); 财富小管家 (btnRMBCreator): the
+                  // 晶豆储蓄 of the 星币 machine, as 流星购物街's (the later scene sent it to a later 星币 page).
+                  takeOver(info, "btnRideBook", function():void { showHandBook("book201010"); });
+                  takeOver(info, "btnRMBCreator", showFortuneManager);
                   hide(info, LATER_PROMOS.bluesquare);
+                  // 蓝宝乐园 (万王史诗, April 2014) lay beside the 要塞 (its door leads back here): a way to it
+                  // at the walk off the left (RECONSTRUCTED place).
+                  spot(info, new Rectangle(0, 245, 90, 95), "kingepic1", "frombluesquare", "蓝宝乐园");
                   break;
                case "hexagrampalace1":
                case "hexagrampalace3":
@@ -272,7 +323,73 @@ package mmo.play.scene
                case "huanfinal":
                   finalTemple(info);
                   break;
+               case "holysword0":
+                  // 亚希国 (the copy of 2014) has no way out: its rooms of 2013 lead back to it (人鱼国 by
+                  // its left, 国王的房间 from below its stairs). Doors RECONSTRUCTED: the plaza's left edge
+                  // to 人鱼国, the castle stairs to 国王的房间.
+                  spot(info, new Rectangle(0, 380, 130, 110), "holysword1", "fromHolySword0", "人鱼国");
+                  spot(info, new Rectangle(600, 150, 170, 90), "holysword3", "fromHolySword0", "国王的房间");
+                  // 剑圣太白, 圣剑守护者 of 亚希国 (June 2013; yaxi.ts): its panel (activityres/mutiweek/
+                  // taibai/taibaitab) on the statue of the fountain (RECONSTRUCTED place).
+                  panelSpot(info, new Rectangle(790, 190, 130, 150), "剑圣太白", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/mutiweek/taibai/taibaitab", "mmo.mutiweek.taibai.TBTabMainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "请稍候......", function(panel:*):void { panel.showPanelByData({}); });
+                  }, "Taibai");
+                  break;
+               case "majicorsair0":
+                  // 麻吉海盗船 (the copy of 2014) keeps the handlers of its 航海图 (taskres/majicorsair/
+                  // majicorsairmap, to the four cities) and of 斑比 (activity130502/banbi, its three
+                  // forms) but wires neither: the 航海图 on the ship's wheel, 斑比's panel on 斑比 asleep
+                  // on the deck by the mast (RECONSTRUCTED places).
+                  panelSpot(info, new Rectangle(170, 105, 95, 105), "麻吉号航海图", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("taskres/majicorsair/majicorsairmap", "mmo.taskres.majicorsair.MajiCorsairMap",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanel(); });
+                  }, "Map");
+                  panelSpot(info, new Rectangle(320, 140, 110, 85), "斑比", function():void
+                  {
+                     ResScheduler.getResource("activityres/activity130502/banbi/banbimainpanel", function(panel:*):void { panel.showPanel(); },
+                        "mmo.activity130502.banbi.BanbiManager");
+                  }, "Banbi");
+                  break;
+               case "themepark":
+                  // 光翼联盟 (December 2013) lay beside 主题公园 (its door leads back here): a way to it at
+                  // the park's lower right (RECONSTRUCTED place).
+                  spot(info, new Rectangle(860, 380, 100, 110), "alliance", "fromthemepark", "光翼联盟");
+                  break;
+               case "alliance":
+                  // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
+                  // 天空之城 are not in this world. Its 联盟守护者 (赫提, December 2013) opens as the room
+                  // asks (play.swf's SceneItemClickHandler).
+                  hide(info, ["et2", "et3", "et4"]);
+                  break;
+               case "interstellar":
+                  // 星际圈 (the copy of 2017): its 兵团基地 (corpsscene3, of 2017) is not in this world.
+                  hide(info, ["et1"]);
+                  break;
+               case "newheroking0":
+                  // 新英雄广场 (the copy of 2014) keeps the handler of 新英雄王大赛 (activity130808/
+                  // herokingsignup, August 2013) but wires it to nothing: on 凡凡 with its flag, "快来参加
+                  // 海选吧！" (RECONSTRUCTED place).
+                  panelSpot(info, new Rectangle(500, 225, 170, 200), "新英雄王大赛", heroKingSignUp, "HeroKing");
+                  break;
+               case "newheroking1":
+                  // 新英雄擂台 (the copy of 2014) keeps the handler of 疾风之试炼 (activity130822/
+                  // highwindtrial) but wires it to nothing: on the 擂台's throne (RECONSTRUCTED place).
+                  panelSpot(info, new Rectangle(285, 140, 150, 175), "疾风之试炼", function():void
+                  {
+                     if (inTeam("组队状态下不能参与“疾风之试炼”哦！")) return;
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130822/highwindtrial/mainpanel", "mmo.activity130822.highwindtrial.MainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData({}); });
+                  }, "HighWind");
+                  break;
+               case "newheroking2":
+                  // 疾风擂台, entered from 新英雄擂台's 疾风试炼: its way back (RECONSTRUCTED, the left edge).
+                  spot(info, new Rectangle(0, 380, 110, 120), "newheroking1", "fromnewheroking2", "新英雄擂台");
+                  break;
                case "spacetimechallenge2":
+               case "spacetimechallenge5":
                case "zodiac2":
                   hide(info, LATER_PROMOS[info.sceneName]);
                   break;
@@ -380,6 +497,22 @@ package mmo.play.scene
       }
 
       /** 骑士团长亚瑟's talk (his words are lost: RECONSTRUCTED). */
+      private static function showHandBook(no:String, page:int = 0):void
+      {
+         ServiceContainer.instance.tryGetService("HandBookService", function(svc:*, o:Object = null):void
+         {
+            if (svc != null) svc.showPage(no, page);
+         }, null);
+      }
+
+      private static function showFortuneManager():void
+      {
+         ServiceContainer.instance.tryGetService("FortuneManagerService", function(svc:*, o:Object = null):void
+         {
+            if (svc != null) svc.showPanelByData({zhuZaoTabIndex: 2});
+         }, null);
+      }
+
       private static function showArthur():void
       {
          var npc:Object = npcService();
@@ -661,6 +794,57 @@ package mmo.play.scene
        * Advertisements of later years in later copies of rooms, by room: the buttons and stands
        * of their sales and rankings (none answers anything in the 2013 game).
        */
+      /** The rooms of the later areas (天界十二宫's 太阳神殿 to 天启之心), whose LATER_PROMOS go as they open. */
+      /**
+       * The tiles of the activities of 2013–14 in the later areas' rooms whose server is not rebuilt yet:
+       * their panels would wait for an answer that never comes, so the tile says so instead.
+       */
+      private static const ACTIVITY_SOON:Object = {
+         // 光翼联盟's other tiles are activities of 2014 (光翼的召唤, 神兽兑换, 大联盟, 排行榜, 战斗力号,
+         // 加比家族, 光翼大决战).
+         alliance: ["btncall", "btnAllianceReward", "btnAlliance", "btnRank", "btncombat", "btnFamily", "btngyfinal"],
+         apocalypse1: ["btnMeiZi"],
+         // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记,
+         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡夫's 学院地图;
+         // 卡牌达人馆's four; the 道馆's 副本, 排行榜, 兰丁的试炼 and 兑换).
+         spacetimechallenge4: ["btnaolafb", "btnkingtower", "btnPotential"],
+         blueaolatree: ["btndeploy"],
+         princecollege: ["btnExchange", "btnShooter"],
+         magicclass: ["kafumap"], miyupavilion: ["kafumap"], miyuarena: ["kafumap"], princeroom: ["kafumap"], miyumagichall: ["kafumap"],
+         kapaidaren: ["btnPublicize", "btnExchange", "btnaolakapai", "btnCleanCard"],
+         // 蓝宝乐园's activities of January–March 2014 and 王者名人堂's 全国PK赛 ranking (May 2014).
+         kingepic1: ["btnMonth", "btnSaleEgg", "btnWinterHolidayGiftBag", "btnComicCostume", "btnMagicPrayHouse"],
+         spacetimechallenge11: ["btnRank"],
+         firetower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
+         woodtower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
+         watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
+         apocsevenstar: ["mcbuttonview"],
+         deepsea0: ["btnBJ"], deepsea1: ["btnbbxh"], deepsea2: ["btnNumberMaze"], deepsea3: ["btnxlk"],
+         godice0: ["btnXDEvolve", "btnxiaodun", "btnXqlFightPanel"],
+         holyarea1: ["btnmicheng", "btnPanda", "btnAyn", "btnhaoda"],
+         holyarea2: ["btnAiEn", "btnprecious", "btnwhale"],
+         holyarea3: ["btnprecious", "btnwhale"],
+         holyarea4: ["btnAdventureOfSnowland", "btnHRAE", "btnliepo"],
+         holyarea5: ["btnmelee", "btnShengYuJianDi"],
+         macross1: ["btnShadowBox"],
+         macross2: ["btnMazy", "btnLekuLeku"],
+         macross3: ["btnLKFN"], macross4: ["btnDYQN"],
+         macross6: ["btnShadowBox"],
+         magicringforest8: ["btnBoss"],
+         twinkingdom1: ["btnFlyShip"],
+         xielunyan: ["btnFightKK", "btnFightAct", "btnSkyChallenge"],
+         xielunyan2: ["btnleiting", "btnwanjun"],
+         // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).
+         zodiac10: ["btnTrain"], zodiac11: ["btnTrain"], zodiac12: ["btnTrain"], zodiac13: ["btnTrain"]
+      };
+
+      private static function soon():void
+      {
+         NewDialog.showMessage("这个功能还在修复中哦！");
+      }
+
+      private static const LATER_AREA_ROOM:RegExp = /^(zodiac0|starshinecity\d|xielunyan\d?|apocalypse\d+|apocalypseheart\d)$/;
+
       private static const LATER_PROMOS:Object = {
          // 蓝宝石要塞 (later): 万欲之源众望终响, 星辉币兑换商店, 蓝钻兑换, 季赛, 首充蓝宝送.
          bluesquare: ["btnnianfei2026", "btnXHES", "btnLZS", "btnjifeigain26", "btnLBSC"],
@@ -672,12 +856,32 @@ package mmo.play.scene
          hexagrampalace4: ["btnGQSC"],
          // 试炼平台 (2014): 勇者之路 (activity140313).
          spacetimechallenge2: ["btnWarrior"],
+         // 神宠殿堂 (the copy of 2025): its way to 传奇圣殿 (a later room) and its tiles of 2015–16 (大闹天宫,
+         // 天神宙斯).
+         spacetimechallenge5: ["et3", "mcME"],
          // 炫光森林 (2014): 炫光武器折上折 (activity140213).
          zodiac2: ["btnWeapon"],
          // 龙族圣殿 (2020): the three 帝皇龙 sales and the 最强荣耀 stand.
          msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"],
          // 光明道馆 (2015): 友情的试炼, 幻光's trial of the 2015 return (its fight is not of 2012: 54_22 refuses it).
-         huanguang: ["btnYouqingshilian"]
+         huanguang: ["btnYouqingshilian"],
+         // The later areas' rooms in copies of 2016–2026 (their code answers none of these: the tiles
+         // of the 异次元, 光启 and later years, the 最强荣耀 stands). Those of their own years stay
+         // (星辉之城's 诺, 黑翼社's 试炼 of November 2013, 时空要塞, 云空之国 …).
+         zodiac0: ["btnablequipnine", "btnsungodapollo", "btnUST", "btnQYABL", "mchonor", "mchonor1"],
+         // 星辉城池 (2025): 光启水晶's 水小诺 and its 快速购买亚比球; 星之崖: 繁星纪念.
+         starshinecity0: ["btnreturnwater", "btnBuyBall"],
+         starshinecity1: ["btnSXNF"],
+         xielunyan3: ["btnGASS13"],
+         xielunyan4: ["btnGQTJTHYW", "btnhywgqtz", "mchonor"],
+         xielunyan5: ["btnPTBLYS", "btnBWKF26", "btnrollhelloclothes", "mchonor"],
+         apocalypse5: ["btnbaihuangfight", "mchonor"],
+         apocalypse7: ["btnyuefuben2411"],
+         apocalypse12: ["btnxuanhuangfight", "btnrebuildxuanhuangpalace", "btnXH9XB"],
+         apocalypseheart0: ["mchonor"],
+         apocalypseheart1: ["btnMC25"],
+         apocalypseheart2: ["btnheifentianfight", "btnheifantianshop", "btnyishengyishishineskin", "mchonor"],
+         apocalypseheart3: ["btnbaifantianfight", "btnbaifengzhuanchang", "btnMF24", "mchonor0", "mchonor1"]
       };
 
       private static function hide(info:SceneInfo, names:Array):void
@@ -707,6 +911,7 @@ package mmo.play.scene
        */
       private static const ARRIVALS:Object = {
          msevenstar1: {from3to1: [120, 430], from2to1: [740, 390]},
+         holysword0: {fromHolySword1: [150, 420], fromHolySword3: [640, 270]},
          yabitrain: {fromyabistudy: [480, 380], fromactualcombat: [890, 300]}
       };
 
@@ -747,6 +952,134 @@ package mmo.play.scene
          try { TipsManager.getInstance().addTips(face, tip); } catch (e:Error) {}
       }
 
+      /** A place of the room that opens something (a panel): lit faintly under the pointer, as spot's doors. */
+      /**
+       * A 星诺 activity of 星辉之城 as its room opened it: not in a team; its story the first time (the
+       * room's own LocalStore key), then its main panel.
+       */
+      private static function nuoActivity(key:String, storyUrl:String, storyCls:String, url:String, cls:String, storyTakesNext:Boolean):void
+      {
+         try
+         {
+            var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+            if (team != null && team.getMyTeam() != null)
+            {
+               NewDialog.showFailMessage("组队状态不能参加小星诺的特训或进化小星诺哦！");
+               return;
+            }
+         }
+         catch (e:Error) {}
+         var main:Function = function():void
+         {
+            SimpleCustomLoader.loadSingleResource(url, cls, LoadingSpriteType.DIALOG, "正在加载……", function(panel:*):void { panel.showPanel(); });
+         };
+         var seen:Boolean = true;
+         try { seen = key == null || Boolean(LocalStore.getValue(key + SocketClient.instance.myUserName)); } catch (e2:Error) {}
+         if (seen)
+         {
+            main();
+            return;
+         }
+         try { LocalStore.setValue(key + SocketClient.instance.myUserName, true); } catch (e3:Error) {}
+         SimpleCustomLoader.loadSingleResource(storyUrl, storyCls, LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(story:*):void
+         {
+            if (storyTakesNext)
+            {
+               var c:Class = ApplicationDomain.currentDomain.getDefinition(storyCls) as Class;
+               new c(main).showPanel();
+               return;
+            }
+            story.showPanel();
+            story.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if (e.target.name == "btnClose") main();
+            });
+         });
+      }
+
+      /** In a team: its words shown (the activities that may not be played in one). */
+      private static function inTeam(words:String):Boolean
+      {
+         try
+         {
+            var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+            if (team != null && team.getMyTeam() != null)
+            {
+               NewDialog.showFailMessage(words);
+               return true;
+            }
+         }
+         catch (e:Error) {}
+         return false;
+      }
+
+      /**
+       * 新英雄王大赛 as 新英雄广场 opened it (NewHeroKing0.onClickHeroKing): its story the first time
+       * (the room's LocalStore key), then its panel.
+       */
+      private static function heroKingSignUp():void
+      {
+         var main:Function = function():void
+         {
+            SimpleCustomLoader.loadSingleResource("activityres/activity130808/herokingsignup/hks_main", "mmo.activity130808.herokingsignup.HKSMain",
+               LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "请稍候..........", function(panel:*):void { panel.showPanelByData(null); });
+         };
+         var key:String = "newheroking0_act_20130808_HeroKingSignUp2" + SocketClient.instance.myUserName;
+         var seen:Boolean = true;
+         try { seen = Boolean(LocalStore.getValue(key)); } catch (e:Error) {}
+         if (seen)
+         {
+            main();
+            return;
+         }
+         try { LocalStore.setValue(key, true); } catch (e2:Error) {}
+         SimpleCustomLoader.loadSingleResource("activityres/activity130808/herokingsignup/hks_story", "mmo.activity130808.herokingsignup.HKStory",
+            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "请稍候..........", function(story:MovieClip):void
+         {
+            var done:Boolean = false;
+            var end:Function = function():void
+            {
+               if (done) return;
+               done = true;
+               story.stop();
+               ModalDialogManager.getInstance().removeModalDialog(story);
+               main();
+            };
+            story.addFrameScript(story.totalFrames - 1, end);
+            story.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if (e.target.name == "btnClose") end();
+            });
+            story.gotoAndPlay(1);
+            ModalDialogManager.getInstance().addModalDialogWithChangLayer(story, AlignType.NONE, PanelEffect.NONE, true, 0, 0);
+         });
+      }
+
+      private static function panelSpot(info:SceneInfo, r:Rectangle, tip:String, f:Function, id:String = ""):void
+      {
+         var face:Sprite = new Sprite();
+         face.name = "revivalSpot" + id;
+         var paint:Function = function(alpha:Number):void
+         {
+            face.graphics.clear();
+            face.graphics.beginFill(0xFFFFCC, alpha);
+            face.graphics.drawRoundRect(r.x, r.y, r.width, r.height, 40, 40);
+            face.graphics.endFill();
+         };
+         paint(0.001);
+         face.buttonMode = true;
+         face.addEventListener(MouseEvent.ROLL_OVER, function(e:MouseEvent):void { paint(0.18); });
+         face.addEventListener(MouseEvent.ROLL_OUT, function(e:MouseEvent):void { paint(0.001); });
+         face.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void { e.stopPropagation(); });
+         face.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            e.stopImmediatePropagation();
+            f();
+         });
+         info.scene.addChild(face);
+         try { TipsManager.getInstance().addTips(face, tip); } catch (e2:Error) {}
+      }
+
       /** A door a later copy moved above the room: back down so that its top is at y `top`. */
       private static function bringBack(info:SceneInfo, name:String, top:Number):void
       {
@@ -781,13 +1114,28 @@ package mmo.play.scene
       /** Answer a button before the scene's own listener does (and instead of it). */
       private static function takeOver(info:SceneInfo, name:String, f:Function):void
       {
-         var btn:InteractiveObject = find(info.scene, name, 5) as InteractiveObject;
-         if (btn == null) return;
-         btn.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         // Every object of the name (蓝宝石要塞's later copy has its buttons twice: the scene's own
+         // variable, and the one shown in its overlap).
+         var all:Array = [];
+         findAll(info.scene, name, 5, all);
+         for each (var btn:InteractiveObject in all)
          {
-            e.stopImmediatePropagation();
-            f();
-         }, false, 100);
+            if (btn is Sprite) Sprite(btn).buttonMode = true;
+            btn.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               e.stopImmediatePropagation();
+               f();
+            }, false, 100);
+         }
+      }
+
+      private static function findAll(d:DisplayObject, name:String, depth:int, out:Array):void
+      {
+         if (d == null) return;
+         if (d.name == name && d is InteractiveObject) out.push(d);
+         var c:DisplayObjectContainer = d as DisplayObjectContainer;
+         if (c == null || depth <= 0) return;
+         for (var i:int = 0; i < c.numChildren; i++) findAll(c.getChildAt(i), name, depth - 1, out);
       }
 
       /** Gathering points ([itemId, clip name]) the scene's code could not register. */

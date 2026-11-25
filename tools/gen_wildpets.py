@@ -70,15 +70,21 @@ def locations(path: str) -> dict[str, list[tuple[int, int]]]:
     return out
 
 
+# The battle backgrounds of the later areas' rooms (2013, uploaded after January): their own, as no
+# era file is.
+LATER_AREA_BACKGROUNDS = {"starshinecity", "magicringforest", "majicorsair", "majicorsair1", "holysword", "holysword1",
+                          "holysword2", "holysword3", "godice0", "godice1", "godice3", "newheroking0"}
+
+
 def backgrounds(path: str, mirror: str) -> dict[str, tuple[str, str]]:
     files = os.path.join(mirror, "FILES.jsonl")
     if os.path.exists(files):
-        # game/: era files only (FILES.jsonl origin)
+        # game/: era files only (FILES.jsonl origin), and the later areas' own
         have = set()
         for line in open(files, encoding="utf-8"):
             r = json.loads(line)
             m = re.match(r"www\.9aola\.com/petfightbackground/(\w+)\.swf", r["path"])
-            if m and r["origin"] != "later":
+            if m and (r["origin"] != "later" or m.group(1) in LATER_AREA_BACKGROUNDS):
                 have.add(m.group(1))
     else:
         have = {f.split(".swf")[0] for f in os.listdir(os.path.join(mirror, "www.9aola.com", "petfightbackground"))}

@@ -12,6 +12,12 @@ a Boolean out, nothing sent). Use it only where OLD names nothing else in the
 SWF (no method of the game's own of that name).
 
   tools/abc_rename.py --rename startGame=hasEventListener --note "…" in.swf out.swf
+
+--drop-arg NAME:ARGC=COUNT drops the last argument of COUNT calls of NAME with ARGC arguments,
+where that argument is a constant (true, false, null): the later panels heal with
+IPetDataService.recureAllPet(callback, true), which the 2013 method (one argument) refuses
+(ArgumentError #1063). The constant's push becomes a nop and the call takes one argument fewer
+(same length, no offset moves). The build stops when the calls found are not COUNT.
 """
 from __future__ import annotations
 
@@ -53,25 +59,127 @@ def rename_abc(abc: bytes, names: dict[str, str]) -> tuple[bytes, int]:
     return head + pool + abc[p:], hits
 
 
+def _skip_pools(abc: bytes) -> tuple[int, list[str], int]:
+    """Past the int, uint and double pools: (where the string pool starts, its strings, where it ends)."""
+    p = 4
+    for size in (None, None, 8):
+        n, p = _u30(abc, p)
+        for _ in range(max(0, n - 1)):
+            if size:
+                p += size
+            else:
+                _, p = _u30(abc, p)
+    start = p
+    n, p = _u30(abc, p)
+    strings = [""]
+    for _ in range(max(0, n - 1)):
+        ln, p = _u30(abc, p)
+        strings.append(abc[p:p + ln].decode("utf-8", "surrogatepass"))
+        p += ln
+    return start, strings, p
+
+
+def multinames_named(abc: bytes, name: str) -> tuple[set[int], int]:
+    """The multiname indices whose name is NAME, and where the constant pool ends."""
+    _, strings, p = _skip_pools(abc)
+    n, p = _u30(abc, p)  # namespaces
+    for _ in range(max(0, n - 1)):
+        p += 1
+        _, p = _u30(abc, p)
+    n, p = _u30(abc, p)  # namespace sets
+    for _ in range(max(0, n - 1)):
+        c, p = _u30(abc, p)
+        for _ in range(c):
+            _, p = _u30(abc, p)
+    n, p = _u30(abc, p)
+    hits = set()
+    for i in range(1, max(1, n)):
+        kind = abc[p]
+        p += 1
+        nm = None
+        if kind in (0x07, 0x0D):
+            _, p = _u30(abc, p)
+            nm, p = _u30(abc, p)
+        elif kind in (0x0F, 0x10):
+            nm, p = _u30(abc, p)
+        elif kind in (0x11, 0x12):
+            pass
+        elif kind in (0x09, 0x0E):
+            nm, p = _u30(abc, p)
+            _, p = _u30(abc, p)
+        elif kind in (0x1B, 0x1C):
+            _, p = _u30(abc, p)
+        elif kind == 0x1D:
+            _, p = _u30(abc, p)
+            c, p = _u30(abc, p)
+            for _ in range(c):
+                _, p = _u30(abc, p)
+        else:
+            raise SystemExit(f"multiname kind {kind:#x} not known")
+        if nm is not None and strings[nm] == name:
+            hits.add(i)
+    return hits, p
+
+
+PUSH_CONSTANTS = {0x26, 0x27, 0x20}  # pushtrue, pushfalse, pushnull
+CALLS = {0x4F, 0x46}  # callpropvoid, callproperty
+
+
+def drop_args(abc: bytes, name: str, argc: int) -> tuple[bytes, int]:
+    """Calls of NAME with ARGC arguments whose last is a constant: the push a nop, one argument fewer."""
+    ids, start = multinames_named(abc, name)
+    b = bytearray(abc)
+    hits = 0
+    p = start
+    while p < len(b) - 3:
+        if b[p] in PUSH_CONSTANTS and b[p + 1] in CALLS:
+            idx, q = _u30(b, p + 2)
+            if idx in ids and q < len(b) and b[q] == argc and argc < 0x80:
+                b[p] = 0x02  # nop
+                b[q] = argc - 1
+                hits += 1
+                p = q + 1
+                continue
+        p += 1
+    return bytes(b), hits
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rename", action="append", required=True, help="OLD=NEW")
+    ap.add_argument("--rename", action="append", default=[], help="OLD=NEW")
+    ap.add_argument("--drop-arg", action="append", default=[], help="NAME:ARGC=COUNT")
     ap.add_argument("--note", default="", help="what was changed, put in the SWF's metadata")
     ap.add_argument("src")
     ap.add_argument("out")
     a = ap.parse_args(argv)
     names = dict(r.split("=", 1) for r in a.rename)
+    drops = []
+    for r in a.drop_arg:
+        call, count = r.split("=", 1)
+        nm, argc = call.split(":", 1)
+        drops.append((nm, int(argc), int(count)))
+    if not names and not drops:
+        raise SystemExit("nothing to do: --rename or --drop-arg")
     version, header, tags = parse(Path(a.src))
     total = 0
+    dropped = [0] * len(drops)
     out = []
+
+    def patch(abc: bytes) -> tuple[bytes, int]:
+        # The calls first: their names are the SWF's own, before any rename.
+        for k, (nm, argc, _count) in enumerate(drops):
+            abc, n = drop_args(abc, nm, argc)
+            dropped[k] += n
+        return rename_abc(abc, names) if names else (abc, 0)
+
     for c, d in tags:
         if c == T_DOABC:
             end = d.index(b"\0", 4)
-            abc, hits = rename_abc(d[end + 1:], names)
+            abc, hits = patch(d[end + 1:])
             d = d[:end + 1] + abc
             total += hits
         elif c == T_DOABC1:
-            d, hits = rename_abc(d, names)
+            d, hits = patch(d)
             total += hits
         elif c == T_METADATA and a.note:
             d = (
@@ -80,12 +188,15 @@ def main(argv=None) -> None:
                 f"<dc:description>{a.note}</dc:description></rdf:Description></rdf:RDF></x:xmpmeta>"
             ).encode("utf-8")
         out.append((c, d))
-    if total == 0:
+    if names and total == 0:
         raise SystemExit(f"{a.src}: none of {', '.join(names)} in its bytecode")
+    for (nm, argc, count), n in zip(drops, dropped):
+        if n != count:
+            raise SystemExit(f"{a.src}: {n} calls of {nm} with {argc} arguments and a constant last, not {count}")
     body = header + b"".join(write_tag(c, d) for c, d in out)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_bytes(b"CWS" + bytes([version]) + struct.pack("<I", 8 + len(body)) + zlib.compress(body, 9))
-    print(f"{a.out}: {total} names changed")
+    print(f"{a.out}: {total} names changed" + "".join(f", {n} calls of {d[0]} one argument fewer" for d, n in zip(drops, dropped)))
 
 
 if __name__ == "__main__":

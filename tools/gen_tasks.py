@@ -23,6 +23,10 @@ quests that can be played:
     tools/story_files.py);
   * its pre-tasks are such tasks too, or the newbie quest.
 
+Past the 2013 range only the story quests of the later areas the map has
+(LATER_QUESTS: 星辉之城 and 新英雄战域 of 2013, 天启神界 of 2014), from before the 超系 era of
+2015; the later ones that use those rooms (伊撒尔与时间法则, 奇迹之酒) are not taken.
+
 The 幻龙星系 quests (云端王国, 大地迷城, 海洋幻境, 白夜山, new from August 2012 to
 January 2013) have their steps and panels in the later taskdefines but no
 starters, and their rows of the later scene table are commented out: those
@@ -54,6 +58,14 @@ import xml.etree.ElementTree as ET
 
 WWW = "www.9aola.com"
 NEWBIE = {135, 140, 150}
+# The story quests of the later areas the map has, from before the 超系 era (2015): 星辉之城 (2013:
+# 神秘星域的出现 … 日月星殿的胜利曙光), 新英雄战域 (September to December 2013: 奇特的亚比——伊乐！ …
+# 最终决战，王牌助阵！) and 天启神界 (2014: 伏天之城 … 我是伙伴, 诸神黄昏 … 再见！西泽尔！; their
+# scripts are the uploads of 2017, numbered with the 2014 tasks).
+LATER_QUESTS = {3412, 3421, 3430, 3439, 3448,
+                3744, 3761, 3782, 3802, 3811, 3821, 3840, 3849, 3877, 3885, 3895, 3901, 3915, 3931, 3940, 3953,
+                3966, 3975, 3988, 3997, 4006, 4014, 4022,
+                4289, 4297, 4306, 4314, 4327, 4335, 4343, 4351, 4359, 4366, 4374, 4382, 4392, 4401, 4410}
 # Rooms whose rows the later tconfig keeps commented out (<!--s nm="cloudstar2">…</s-->, a block of
 # rooms at a time): the
 # 幻龙星系 of the January 2013 map.
@@ -103,7 +115,10 @@ def script_talks(body: str, config_body: str = "") -> list[tuple[str, str, str]]
     found = TALK.findall(body)
     if NODE_TALK.search(body):
         m = re.search(r"TASK_NPC_PANEL_DATA:Object\s*=\s*\{(.*?)\};", config_body, re.S)
-        node_keys = {k.strip('"'): v for k, v in re.findall(r'("?\w+"?):"([^"]+)"', m.group(1))} if m else {}
+        # Keys may end in one of the quest's rooms: "1294_4374_" + SCENE_NAME (天启神界's quests).
+        scenes = dict(re.findall(r'(SCENE\d*_NAME):String\s*=\s*"(\w+)"', config_body))
+        node_keys = {k.strip('"'): v + scenes.get(plus, "")
+                     for k, v, plus in re.findall(r'("?\w+"?):"([^"]+)"(?:\s*\+\s*(SCENE\d*_NAME))?', m.group(1))} if m else {}
         found += [(kind, node_keys[k.strip('"')], xml) for kind, k, xml in NODE_TALK.findall(body) if k.strip('"') in node_keys]
     return found
 
@@ -226,7 +241,7 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
         talk_steps.add(int(k.split("_")[1]))
     cand = set()
     for task, d in t["defines"].items():
-        if d[0] != 0 or task not in t["starters"] or task in NEWBIE or task > newest:
+        if d[0] != 0 or task not in t["starters"] or task in NEWBIE or (task > newest and task not in LATER_QUESTS):
             continue
         st = steps_of(t, task)
         talked = sum(1 for s in st if s in talk_steps)

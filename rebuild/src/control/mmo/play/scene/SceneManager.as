@@ -244,7 +244,9 @@ package mmo.play.scene
        * (maintown1copy, maintown2copy, yabistudycopy: 2014-ish art); the era
        * scene they copy stands in for each (REBUILT choice).
        */
-      public static const STAND_INS:Object = {maintown1copy: "maintown1", maintown2copy: "maintown2", yabistudycopy: "yabistudy"};
+      public static const STAND_INS:Object = {maintown1copy: "maintown1", maintown2copy: "maintown2", yabistudycopy: "yabistudy",
+         // 天启七星's way out led to the later 神宠殿堂 (lost): to 伏天之城, 天启神界's first room.
+         spacetimechallenge5: "apocalypse0"};
 
       /**
        * Go to a scene. The 2013 signature (the era scenes and task scripts

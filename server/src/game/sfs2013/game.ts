@@ -45,6 +45,13 @@ import { installZoo, type ZooRec } from "./zoo.ts";
 import { installParkour, type ParkourRankRow, type ParkourRec } from "./parkour.ts";
 import { installMiniGames, type LimitBombRec, type LimitBombRow } from "./minigames.ts";
 import { installPlanetActs } from "./planetacts.ts";
+import { installStarshine, STARSHINE_ITEM_ROWS, type StarshineRec } from "./starshine.ts";
+import { installLaterQuests } from "./laterquests.ts";
+import { installZodiac, type ZodiacRec } from "./zodiac.ts";
+import { installYaxi, YAXI_ITEM_ROWS, type BeethovenRec, type MermaidRec, type OdeRec, type TaibaiRec } from "./yaxi.ts";
+import { installMajiCorsair, MAJI_ITEM_ROWS, type MajiRec } from "./majicorsair.ts";
+import { installNewHeroKing, NEWHERO_ITEM_ROWS, type NewHeroRec } from "./newheroking.ts";
+import { installTaolesi, TAOLESI_ITEM_ROWS, type TaolesiRec } from "./taolesi.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
 import { installClockStar } from "./clockstar.ts";
@@ -127,6 +134,17 @@ export interface UserRecord {
   gods?: GodRec;
   /** 狼王 and 夜王 (wnking.ts). */
   wnk?: WnkRec;
+  /** 星辉之城's 火星诺, 水星诺 and 数码星诺 (starshine.ts). */
+  starshine?: StarshineRec;
+  /** 天启之心's quests: where their 光明 / 黑暗 scale stands (laterquests.ts). */
+  apocScale?: number;
+  /** 天界十二宫 (zodiac.ts): the 天神 taken, the week's 试炼. */
+  zodiac?: ZodiacRec;
+  /** 亚希国 (yaxi.ts): 剑圣太白's challenge, 人鱼国亲卫队. */
+  yaxi?: { taibai?: TaibaiRec; mermaid?: MermaidRec; beethoven?: BeethovenRec; ode?: OdeRec };
+  maji?: MajiRec;
+  newhero?: NewHeroRec;
+  taolesi?: TaolesiRec;
   /** Messages left today on others' 留言板 (garden.ts). */
   boardDay?: { day: string; n: number };
   /** Friends and asks to be friends (social.ts), by player id. */
@@ -671,7 +689,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1682,6 +1700,18 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     today,
     givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
   });
+  // 星辉之城's trials of 2013 (火星诺, 水星诺, 数码星诺): starshine.ts.
+  installStarshine(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 天启之心's quests' 光明 / 黑暗 scale: laterquests.ts.
+  installLaterQuests(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 天界十二宫's 天神 and 试炼: zodiac.ts.
+  installZodiac(world, { load: me, save: (o) => save(o as UserRecord), tables, today, now: () => emu.clock.now().getTime() });
+  // 亚希国's 剑圣太白, 人鱼国亲卫队, 贝克多芬 and 音弗欢乐颂: yaxi.ts.
+  installYaxi(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime(), givePet: (o, race, level) => givePetTo(o as UserRecord, race, level), today });
+  // 麻吉号's 斑比 and bosses (战武罗德, 钢炮奥斯卡, 旋风桑吉): majicorsair.ts.
+  installMajiCorsair(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  installNewHeroKing(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  installTaolesi(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
   // The world map's 功能 of places (神奇摇摇树, 骑士王座, 星愿气球, 爱心协会 …): areafuncs.ts.
   installAreaFuncs(world, {
     load: async (ctx) => (await me(ctx)) as UserRecord & AreaRec,

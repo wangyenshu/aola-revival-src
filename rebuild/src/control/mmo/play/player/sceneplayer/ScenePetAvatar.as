@@ -13,7 +13,7 @@ package mmo.play.player.sceneplayer
     * scene player in the 亚比's scene "clothes" (PetClothesMap; 20068 when
     * unmapped, as the wild 亚比 do), lets it wander a little round the point
     * and calls onClick(event) when it is clicked (上古之境's 龙族大法师,
-    * 倒立金字塔's wood and soil monsters, which then start their battles).
+    * 倒立金字塔's wood and soil 亚比, which then start their battles).
     */
    public class ScenePetAvatar extends ScenePlayer
    {

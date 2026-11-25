@@ -17,12 +17,13 @@ Where the class itself is missing, its bytecode is that of a compiled template
 With --pmdata (and the _L and _F templates) the 亚比 of the revival's tables that have no
 peticon file at all (the 无法获得 ones: 星石, 图腾, 拉贝尔幻影 …; 22 of them) get one made
 from their battle sprite: its standing move (frame 1 of fightassets/pet<id>.swf's
-mmo.petfight.pet<id>_1) scaled into _S, _L and _F. Three have no art anywhere, neither in
-the era files nor on the game's server (鲁阿鲁 119, 源第一态 1929, 天启英灵 2295): the later
-client showed them as 圣渊露龙 (PetAssetsMap's 2011), another 亚比's picture; with the
-"no art" templates (--template-q*, rebuild/src/peticonunknown: a dark figure with a "?")
-their three pictures are those instead, and they have no battle sprite (the battle shows
-the picture).
+mmo.petfight.pet<id>_1) scaled into _S, _L and _F. 鲁阿鲁 (119) is 震天石人 (36) renamed
+(RENAMED): its pictures and battle sprite are 震天石人's. Two have no art anywhere, neither
+in the era files nor on the game's server (源第一态 1929, 天启英灵 2295; the official 图鉴
+page of 天启英灵 keeps only a picture): the later client showed them as 圣渊露龙
+(PetAssetsMap's 2011), another 亚比's picture; with the "no art" templates (--template-q*,
+rebuild/src/peticonunknown: a dark figure with a "?") their three pictures are those
+instead, and they have no battle sprite (the battle shows the picture).
 A game file known to hold another 亚比's picture (WRONG_PICTURE: 影龙 2025) is replaced the
 same way, from the 亚比's own battle sprite.
 Nothing is downloaded; the files in game/ are left as they are.
@@ -298,8 +299,11 @@ def fill(path: Path, race: str, template_abc: bytes | None):
 
 # peticon files of the game that hold another 亚比's picture: their pictures are made from
 # the 亚比's battle sprite instead, as for those without a file. 影龙 2025's (April 2014) is a
-# round 炫光 creature from before the id was the dragon's (its battle sprite, January 2016).
+# round 炫光 亚比 from before the id was the dragon's (its battle sprite, January 2016).
 WRONG_PICTURE = {"2025"}
+
+# 亚比 that are another under a new name: their pictures and battle sprite are that one's.
+RENAMED = {"119": "36"}
 
 # The art the later client fell back on for a 亚比 its PetAssetsMap did not name (圣渊露龙).
 DEFAULT_ART = "2011"
@@ -479,7 +483,8 @@ def make_missing(game: Path, out: Path, pmdata: Path, templates: dict, unknown: 
     for race in races:
         if first_file(icons, f"peticon{race}") and race not in WRONG_PICTURE:
             continue
-        if unknown and not first_file(fights, f"pet{race}"):
+        alias = RENAMED.get(race)
+        if unknown and not alias and not first_file(fights, f"pet{race}"):
             (out / "peticon").mkdir(parents=True, exist_ok=True)
             (out / "peticon" / f"peticon{race}.swf%3F1210").write_bytes(unknown_file(race, unknown))
             stale = out / "fightassets" / f"pet{race}.swf%3F1210"
@@ -487,7 +492,7 @@ def make_missing(game: Path, out: Path, pmdata: Path, templates: dict, unknown: 
                 stale.unlink()
             made.append(race + "(?)")
             continue
-        art = race if first_file(fights, f"pet{race}") else DEFAULT_ART
+        art = alias or (race if first_file(fights, f"pet{race}") else DEFAULT_ART)
         src = first_file(fights, f"pet{art}")
         if src is None:
             continue

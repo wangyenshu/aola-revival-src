@@ -44,11 +44,25 @@ package mmo.petUI.service
          dispatchEvent(new InitServiceEvent(InitServiceEvent.onInited, null));
       }
 
-      /** param1: the title; a TextField gives its words to the panel's own question instead. */
+      /**
+       * param1: the title; a TextField gives its words to the panel's own question instead. The later
+       * panels give the 亚比 that may be chosen as a second argument (斑比's evolution: its 斑比), which
+       * the 2013 interface lacks: read from arguments (so Flash lets it in).
+       */
       public function showPackagePetSelectPanel(param1:DisplayObject = null):Sprite
       {
-         if (param1 is TextField) return choose(null, TextField(param1).text, null);
-         return choose(null, "请先选择一只亚比", param1);
+         // No closure here: with one, arguments is looked up on the activation, which Ruffle lacks.
+         onlyIds = arguments.length > 1 ? arguments[1] as Array : null;
+         var may:Function = onlyIds == null ? null : mayOnly;
+         if (param1 is TextField) return choose(may, TextField(param1).text, null);
+         return choose(may, "请先选择一只亚比", param1);
+      }
+
+      private var onlyIds:Array;
+
+      private function mayOnly(p:PetBriefInfo):Boolean
+      {
+         return onlyIds != null && onlyIds.indexOf(p.id) != -1;
       }
 
       /** races: the races (or PetBriefInfo) that may be chosen. */

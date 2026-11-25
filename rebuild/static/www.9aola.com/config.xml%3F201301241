@@ -734,6 +734,163 @@
       <r nm="thinktowerofice" rm="thinktowerofice" swf="scene/thinktowerofice" desc="冰之封印" mu="music/youanmingzhou.mp3" ms="youanmingzhou"/>
       <r nm="thinktowerofthunder" rm="thinktowerofthunder" swf="scene/thinktowerofthunder" desc="雷之封印" mu="music/youanmingzhou.mp3" ms="youanmingzhou"/>
       <r nm="thinktowerofthink" rm="thinktowerofthink" swf="scene/thinktowerofthink" desc="念之大厅" mu="music/youanmingzhou.mp3" ms="youanmingzhou"/>
+      <!-- aola-revival: 天界十二宫's temples after 火云神殿, one a month through 2013 (炫光森林's 王国 is zodiac2): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="zodiac3" rm="zodiac3" swf="scene/zodiac/zodiac3" desc="火云神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac4" rm="zodiac4" swf="scene/zodiac/zodiac4" desc="激流神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac5" rm="zodiac5" swf="scene/zodiac/zodiac5" desc="怒风神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac6" rm="zodiac6" swf="scene/zodiac/zodiac6" desc="数码神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac7" rm="zodiac7" swf="scene/zodiac/zodiac7" desc="格斗神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac8" rm="zodiac8" swf="scene/zodiac/zodiac8" desc="毁灭神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac9" rm="zodiac9" swf="scene/zodiac/zodiac9" desc="光明神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac10" rm="zodiac10" swf="scene/zodiac/zodiac10" desc="奥秘神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac11" rm="zodiac11" swf="scene/zodiac/zodiac11" desc="极空神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac12" rm="zodiac12" swf="scene/zodiac/zodiac12" desc="冰封神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <r nm="zodiac13" rm="zodiac13" swf="scene/zodiac/zodiac13" desc="圣古神殿" cansearch="true" mu="music/mysticocean.mp3" ms="zodiac"/>
+      <!-- aola-revival: 米洛奇号冒险: 天空之城 and 火山小镇 (August 2012, their files in game/): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="skycity2" rm="skycity2" swf="scene/skycity2" desc="天空之城" cansearch="true" mu="music/twoyearscherry.mp3" ms="bailingstar"/>
+      <r nm="skycity3" rm="skycity3" swf="scene/skycity3" desc="火山小镇" cansearch="true" mu="music/fire.mp3" ms="bailingstar"/>
+      <!-- aola-revival: 星辉之城 (星诺之域, March 2013): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="starshinecity0" rm="starshinecity0" swf="scene/starshinecity/starshinecity0" desc="星辉城池" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <r nm="starshinecity1" rm="starshinecity1" swf="scene/starshinecity/starshinecity1" desc="星之崖" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <r nm="starshinecity2" rm="starshinecity2" swf="scene/starshinecity/starshinecity2" desc="星辉角斗场" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <r nm="starshinecity3" rm="starshinecity3" swf="scene/starshinecity/starshinecity3" desc="星辉圣殿" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <r nm="starshinecity4" rm="starshinecity4" swf="scene/starshinecity/starshinecity4" desc="日月星殿" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <r nm="starshinecity5" rm="starshinecity5" swf="scene/starshinecity/starshinecity5" desc="星神之眼" cansearch="true" mu="music/starshinecity2.mp3" ms="starshinecity"/>
+      <!-- aola-revival: 魔戒迷境 (魔戒邪灵, April 2013): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="magicringforest0" rm="magicringforest0" swf="scene/magicring/magicringforest0" desc="魔戒密林" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest1" rm="magicringforest1" swf="scene/magicring/magicringforest1" desc="双塔之境" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest2" rm="magicringforest2" swf="scene/magicring/magicringforest2" desc="暗塔" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest3" rm="magicringforest3" swf="scene/magicring/magicringforest3" desc="光塔" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest4" rm="magicringforest4" swf="scene/magicring/magicringforest4" desc="仙踪林" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest5" rm="magicringforest5" swf="scene/magicring/magicringforest5" desc="雪山山脚" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest6" rm="magicringforest6" swf="scene/magicring/magicringforest6" desc="迷宫前殿" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest7" rm="magicringforest7" swf="scene/magicring/magicringforest7" desc="魔戒迷宫" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <r nm="magicringforest8" rm="magicringforest8" swf="scene/magicring/magicringforest8" desc="魔戒大殿" cansearch="true" mu="music/starshinecity2.mp3" ms="magicringforest"/>
+      <!-- aola-revival: 神兵浮岛 (July 2013 to January 2014; no longer in the live config: names from the rooms' own exits, 矛盾空间 from 盾之殿's 点我进矛盾空间): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="godice0" rm="godice0" swf="scene/godice/godice0" desc="神兵要塞" cansearch="true" mu="music/godice.mp3" ms="godice"/>
+      <r nm="godice1" rm="godice1" swf="scene/godice/godice1" desc="盾之殿" cansearch="true" mu="music/godice.mp3" ms="godice"/>
+      <r nm="godice2" rm="godice2" swf="scene/godice/godice2" desc="矛盾空间" cansearch="true" mu="music/godice.mp3" ms="godice"/>
+      <r nm="godice3" rm="godice3" swf="scene/godice/godice3" desc="神兵演练场" cansearch="true" mu="music/godice.mp3" ms="godice"/>
+      <r nm="godice4" rm="godice4" swf="scene/godice/godice4" desc="神兵圣域" cansearch="true" mu="music/godice.mp3" ms="godice"/>
+      <!-- aola-revival: 黑翼社: rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="xielunyan" rm="xielunyan" swf="scene/xielunyan/xielunyan" desc="瞳术道馆" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <r nm="xielunyan1" rm="xielunyan1" swf="scene/xielunyan/xielunyan1" desc="纵星道馆" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <r nm="xielunyan2" rm="xielunyan2" swf="scene/xielunyan/xielunyan2" desc="轰鸣道馆" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <r nm="xielunyan3" rm="xielunyan3" swf="scene/xielunyan/xielunyan3" desc="弑神道馆" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <r nm="xielunyan4" rm="xielunyan4" swf="scene/xielunyan/xielunyan4" desc="黑翼社" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <r nm="xielunyan5" rm="xielunyan5" swf="scene/xielunyan/xielunyan5" desc="黑翼殿" cansearch="true" mu="music/hallowmas.mp3" ms="xielunyan0"/>
+      <!-- aola-revival: 双生王国 (February 2014; names from the rooms' exits): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="twinkingdom1" rm="twinkingdom1" swf="scene/twinkingdom/twinkingdom1" desc="双生王城" cansearch="true" mu="music/twinkingdom.mp3" ms="twinkingdom"/>
+      <r nm="twinkingdom2" rm="twinkingdom2" swf="scene/twinkingdom/twinkingdom2" desc="王城城郊" cansearch="true" mu="music/twinkingdom.mp3" ms="twinkingdom"/>
+      <r nm="twinkingdom3" rm="twinkingdom3" swf="scene/twinkingdom/twinkingdom3" desc="考验山脚" cansearch="true" mu="music/twinkingdom.mp3" ms="twinkingdom"/>
+      <r nm="twinkingdom4" rm="twinkingdom4" swf="scene/twinkingdom/twinkingdom4" desc="考验之巅" cansearch="true" mu="music/twinkingdom.mp3" ms="twinkingdom"/>
+      <!-- aola-revival: 未来星系: 时空要塞, 云空之国, 深海秘境 (2014): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="macross1" rm="macross1" swf="scene/macross/macross1" desc="时空钟摆" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross2" rm="macross2" swf="scene/macross/macross2" desc="时空裁决场" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross3" rm="macross3" swf="scene/macross/macross3" desc="时空裂缝" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross4" rm="macross4" swf="scene/macross/macross4" desc="光影时盘" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross5" rm="macross5" swf="scene/macross/macross5" desc="幻影角斗场" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross6" rm="macross6" swf="scene/macross/macross6" desc="暗影时盘" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross7" rm="macross7" swf="scene/macross/macross7" desc="暗影之匣" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="macross8" rm="macross8" swf="scene/macross/macross8" desc="X隐地" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
+      <r nm="holyarea1" rm="holyarea1" swf="scene/holyarea/holyarea1" desc="数码迷城" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
+      <r nm="holyarea2" rm="holyarea2" swf="scene/holyarea/holyarea2" desc="天极之岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
+      <r nm="holyarea3" rm="holyarea3" swf="scene/holyarea/holyarea3" desc="夜之天极岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
+      <r nm="holyarea4" rm="holyarea4" swf="scene/holyarea/holyarea4" desc="荒之雪原" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
+      <r nm="holyarea5" rm="holyarea5" swf="scene/holyarea/holyarea5" desc="云空王都" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
+      <r nm="deepsea0" rm="deepsea0" swf="scene/deepsea/deepsea0" desc="诺亚酷化城" cansearch="true" mu="music/jiabistar.mp3" ms="deepsea"/>
+      <r nm="deepsea1" rm="deepsea1" swf="scene/deepsea/deepsea1" desc="镜像世界" cansearch="true" mu="music/jiabistar.mp3" ms="deepsea"/>
+      <r nm="deepsea2" rm="deepsea2" swf="scene/deepsea/deepsea2" desc="黑客空间" cansearch="true" mu="music/jiabistar.mp3" ms="deepsea"/>
+      <r nm="deepsea3" rm="deepsea3" swf="scene/deepsea/deepsea3" desc="树灵圣域" cansearch="true" mu="music/jiabistar.mp3" ms="deepsea"/>
+      <!-- aola-revival: 契约骑士: 月骑谷 and 满月湾 (November 2014 to January 2015): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="moonrider0" rm="moonrider0" swf="scene/moonrider/moonrider0" desc="落木之涯" cansearch="true" mu="music/themepark5.mp3" ms="moonrider"/>
+      <r nm="moonrider1" rm="moonrider1" swf="scene/moonrider/moonrider1" desc="迷雾森林" cansearch="true" mu="music/themepark5.mp3" ms="moonrider"/>
+      <r nm="moonrider2" rm="moonrider2" swf="scene/moonrider/moonrider2" desc="贝光之湖" cansearch="true" mu="music/themepark5.mp3" ms="moonrider"/>
+      <r nm="moonrider3" rm="moonrider3" swf="scene/moonrider/moonrider3" desc="天心月轮" cansearch="true" mu="music/themepark5.mp3" ms="moonrider"/>
+      <r nm="fullmoonrider0" rm="fullmoonrider0" swf="scene/fullmoonrider/fullmoonrider0" desc="冰雪沉舟" cansearch="true" mu="music/themepark5.mp3" ms="fullmoonrider"/>
+      <r nm="fullmoonrider1" rm="fullmoonrider1" swf="scene/fullmoonrider/fullmoonrider1" desc="笛声之崖" cansearch="true" mu="music/themepark5.mp3" ms="fullmoonrider"/>
+      <r nm="fullmoonrider2" rm="fullmoonrider2" swf="scene/fullmoonrider/fullmoonrider2" desc="山涧之海" cansearch="true" mu="music/themepark5.mp3" ms="fullmoonrider"/>
+      <r nm="fullmoonrider3" rm="fullmoonrider3" swf="scene/fullmoonrider/fullmoonrider3" desc="日蚀山" cansearch="true" mu="music/themepark5.mp3" ms="fullmoonrider"/>
+      <!-- aola-revival: 天启神界 (July 2014 to April 2015): rooms of the live config.xml, the files of the CDN (tools/add_later.py) -->
+      <r nm="apocsevenstar" rm="apocsevenstar" swf="scene/apocsevenstar" desc="天启七星" cansearch="true" mu="music/bailingstar.mp3" ms="apocsevenstar"/>
+      <r nm="apocbattlefield" rm="apocbattlefield" swf="scene/apocbattlefield" desc="天启战场" cansearch="true" mu="music/house.mp3" ms="apocbattlefield"/>
+      <r nm="apocalypse0" rm="apocalypse0" swf="scene/apocalypse/apocalypse0" desc="伏天之城" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse1" rm="apocalypse1" swf="scene/apocalypse/apocalypse1" desc="接天之廊" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse2" rm="apocalypse2" swf="scene/apocalypse/apocalypse2" desc="极天之门" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse3" rm="apocalypse3" swf="scene/apocalypse/apocalypse3" desc="幻之星野" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse4" rm="apocalypse4" swf="scene/apocalypse/apocalypse4" desc="暗之星野" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse5" rm="apocalypse5" swf="scene/apocalypse/apocalypse5" desc="白皇殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse6" rm="apocalypse6" swf="scene/apocalypse/apocalypse6" desc="龙魂斗场" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse7" rm="apocalypse7" swf="scene/apocalypse/apocalypse7" desc="龙皇殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse8" rm="apocalypse8" swf="scene/apocalypse/apocalypse8" desc="苍凉之崖" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse9" rm="apocalypse9" swf="scene/apocalypse/apocalypse9" desc="星云天秤" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse10" rm="apocalypse10" swf="scene/apocalypse/apocalypse10" desc="雀皇殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse11" rm="apocalypse11" swf="scene/apocalypse/apocalypse11" desc="天际尽头" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypse12" rm="apocalypse12" swf="scene/apocalypse/apocalypse12" desc="玄皇殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypse"/>
+      <r nm="apocalypseheart0" rm="apocalypseheart0" swf="scene/apocalypseheart/apocalypseheart0" desc="天启神殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypseheart"/>
+      <r nm="apocalypseheart1" rm="apocalypseheart1" swf="scene/apocalypseheart/apocalypseheart1" desc="里·天启神殿" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypseheart"/>
+      <r nm="apocalypseheart2" rm="apocalypseheart2" swf="scene/apocalypseheart/apocalypseheart2" desc="归墟之海" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypseheart"/>
+      <r nm="apocalypseheart3" rm="apocalypseheart3" swf="scene/apocalypseheart/apocalypseheart3" desc="天启皇都" cansearch="true" mu="music/apocalypse.mp3" ms="apocalypseheart"/>
+      <!-- aola-revival: 麻吉号 (麻吉海盗团, May 2013; 樱之刀剑城, 钢之枪炮城 and 居酒美食城 are no longer in the live config: names from the map of the area, map/galaxy8): the files of the CDN -->
+      <r nm="majicorsair0" rm="majicorsair0" swf="scene/majicorsair/majicorsair0" desc="麻吉海盗船" cansearch="true" mu="music/majicorsair0.mp3" ms="majicorsair"/>
+      <r nm="majicorsair1" rm="majicorsair1" swf="scene/majicorsair/majicorsair1" desc="樱之刀剑城" cansearch="true" mu="music/majicorsair0.mp3" ms="majicorsair"/>
+      <r nm="majicorsair2" rm="majicorsair2" swf="scene/majicorsair/majicorsair2" desc="钢之枪炮城" cansearch="true" mu="music/majicorsair0.mp3" ms="majicorsair"/>
+      <r nm="majicorsair3" rm="majicorsair3" swf="scene/majicorsair/majicorsair3" desc="居酒美食城" cansearch="true" mu="music/majicorsair0.mp3" ms="majicorsair"/>
+      <r nm="majicorsair4" rm="majicorsair4" swf="scene/majicorsair/majicorsair4" desc="龙之宝藏" cansearch="true" mu="music/majicorsair0.mp3" ms="majicorsair"/>
+      <!-- aola-revival: 亚希国 (June to September 2013; 人鱼国, 白塔塔底 and 国王的房间 are no longer in the live config: names from the rooms' own exits): the files of the CDN -->
+      <r nm="holysword0" rm="holysword0" swf="scene/holysword/holysword0" desc="亚希国" cansearch="true" mu="music/holysword.mp3" ms="holysword"/>
+      <r nm="holysword1" rm="holysword1" swf="scene/holysword/holysword1" desc="人鱼国" cansearch="true" mu="music/holysword.mp3" ms="holysword"/>
+      <r nm="holysword2" rm="holysword2" swf="scene/holysword/holysword2" desc="白塔塔底" cansearch="true" mu="music/holysword.mp3" ms="holysword"/>
+      <r nm="holysword3" rm="holysword3" swf="scene/holysword/holysword3" desc="国王的房间" cansearch="true" mu="music/holysword.mp3" ms="holysword"/>
+      <!-- aola-revival: 加比星 (光翼传说, March 2014; no longer in the live config: names from the rooms' own exits and map/galaxy18): the files of the CDN -->
+      <r nm="jiabistar1" rm="jiabistar1" swf="scene/jiabistar/jiabistar1" desc="冰风谷" cansearch="true" mu="music/jiabistar.mp3" ms="jiabistar"/>
+      <r nm="jiabistar2" rm="jiabistar2" swf="scene/jiabistar/jiabistar2" desc="洪荒大陆" cansearch="true" mu="music/jiabistar.mp3" ms="jiabistar"/>
+      <r nm="jiabistar3" rm="jiabistar3" swf="scene/jiabistar/jiabistar3" desc="光翼战场" cansearch="true" mu="music/jiabistar.mp3" ms="jiabistar"/>
+      <r nm="jiabistar4" rm="jiabistar4" swf="scene/jiabistar/jiabistar4" desc="圣古星脉" cansearch="true" mu="music/jiabistar.mp3" ms="jiabistar"/>
+      <!-- aola-revival: 新英雄战域 (新英雄王大赛, 幻象孤岛, 时空竞赛, 光之大陆 and 冰翼禁地, September to December 2013): rooms of the live config.xml, the files of the CDN -->
+      <r nm="newheroking0" rm="newheroking0" swf="scene/newheroking/newheroking0" desc="新英雄广场" cansearch="true" mu="music/newheroking.mp3" ms="yingxiongzhanyu"/>
+      <r nm="newheroking1" rm="newheroking1" swf="scene/newheroking/newheroking1" desc="新英雄擂台" cansearch="true" mu="music/newheroking.mp3" ms="yingxiongzhanyu"/>
+      <r nm="newheroking2" rm="newheroking2" swf="scene/newheroking/newheroking2" desc="疾风擂台" cansearch="true" mu="music/newheroking.mp3" ms="yingxiongzhanyu"/>
+      <r nm="newheroking3" rm="newheroking3" swf="scene/newheroking/newheroking3" desc="幻象海底" cansearch="true" mu="music/lonlyisland.mp3" ms="huanxianggudao"/>
+      <r nm="newheroking4" rm="newheroking4" swf="scene/newheroking/newheroking4" desc="幻象海边" cansearch="true" mu="music/lonlyisland.mp3" ms="huanxianggudao"/>
+      <r nm="newheroking5" rm="newheroking5" swf="scene/newheroking/newheroking5" desc="幻象山洞" cansearch="true" mu="music/lonlyisland.mp3" ms="huanxianggudao"/>
+      <r nm="newheroking6" rm="newheroking6" swf="scene/newheroking/newheroking6" desc="时间乱序之殿" cansearch="true" mu="music/lonlyisland.mp3" ms="shikongjingsai"/>
+      <r nm="newheroking7" rm="newheroking7" swf="scene/newheroking/newheroking7" desc="幻维数码小镇" cansearch="true" mu="music/lonlyisland.mp3" ms="shikongjingsai"/>
+      <r nm="newheroking8" rm="newheroking8" swf="scene/newheroking/newheroking8" desc="无尽空间实验室" cansearch="true" mu="music/lonlyisland.mp3" ms="shikongjingsai"/>
+      <r nm="newheroking9" rm="newheroking9" swf="scene/newheroking/newheroking9" desc="时空胶囊" cansearch="true" mu="music/lonlyisland.mp3" ms="guangzhidalu"/>
+      <r nm="newheroking10" rm="newheroking10" swf="scene/newheroking/newheroking10" desc="银光之湖" cansearch="true" mu="music/lonlyisland.mp3" ms="guangzhidalu"/>
+      <r nm="newheroking11" rm="newheroking11" swf="scene/newheroking/newheroking11" desc="光石之阵" cansearch="true" mu="music/lonlyisland.mp3" ms="guangzhidalu"/>
+      <r nm="newheroking12" rm="newheroking12" swf="scene/newheroking/newheroking12" desc="璇光空间" cansearch="true" mu="music/lonlyisland.mp3" ms="guangzhidalu"/>
+      <r nm="newheroking13" rm="newheroking13" swf="scene/newheroking/newheroking13" desc="迷失森林" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <r nm="newheroking14" rm="newheroking14" swf="scene/newheroking/newheroking14" desc="玄冰大陆" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <r nm="newheroking15" rm="newheroking15" swf="scene/newheroking/newheroking15" desc="黑暗桥梁" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <r nm="newheroking16" rm="newheroking16" swf="scene/newheroking/newheroking16" desc="战舰外殿" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <r nm="newheroking17" rm="newheroking17" swf="scene/newheroking/newheroking17" desc="数码囚室" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <r nm="newheroking18" rm="newheroking18" swf="scene/newheroking/newheroking18" desc="赛克大厅" cansearch="true" mu="music/lonlyisland.mp3" ms="bingyijingdi"/>
+      <!-- aola-revival: 星际圈 (2014, between 传送核心, 战队要塞 and 奥拉广场; the copy of 2017), where 六龙星系's 银光之湖，伊乐现身？！ starts: a room of the live config.xml, the file of the CDN -->
+      <r nm="interstellar" rm="interstellar" swf="scene/interstellar" desc="星际圈" cansearch="true" mu="music/twoyearscherry.mp3" ms="home"/>
+      <!-- aola-revival: 光翼联盟 (December 2013, beside 主题公园: the copy of March 2014), where the 联盟守护者 赫提 stands; not in the live config.xml (its room name is the scene's own doors'), its music RECONSTRUCTED (the later 光翼大乱斗's, beside 主题公园 too). Its 公会 rooms are left out: they ask for the later 职业 services. -->
+      <r nm="alliance" rm="alliance" swf="scene/alliance/alliance" desc="光翼联盟" cansearch="true" mu="music/themeparknew4.mp3" ms="themepark"/>
+      <!-- aola-revival: rooms of 2013 the November 2013 config has (the files of the CDN, some later copies): 战斗星域's 王者之域 and 神宠殿堂, 蓝宝石神宠秘境, 上古神殿's 灵兽圣殿, 卡夫's 王子密语学院 (July–August 2013, from 星光游乐场), 卡牌达人馆 (from 十字大道) and the 道馆 of 2014 (from 主题公园) -->
+      <r desc="王者之域" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge4" rm="spacetimechallenge4" swf="scene/spacetimechallenge4"/>
+      <r desc="神宠殿堂" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge5" rm="spacetimechallenge5" swf="scene/spacetimechallenge5"/>
+      <r desc="蓝宝石神宠秘境" ms="spacetimechallenge" mu="music/forevernight.mp3" nm="blueaolatree" rm="blueaolatree" swf="scene/blueaolatree"/>
+      <r desc="灵兽圣殿" ms="temple" mu="music/temple.mp3" nm="temple18" rm="temple18" swf="scene/temple18"/>
+      <r desc="王子密语学院" ms="kafu" mu="music/themeparknew4.mp3" nm="princecollege" rm="princecollege" swf="scene/kafu/princecollege"/>
+      <r desc="密语魔法教室" ms="kafu" mu="music/themeparknew4.mp3" nm="magicclass" rm="magicclass" swf="scene/kafu/magicclass"/>
+      <r desc="密语珍藏阁" ms="kafu" mu="music/themeparknew4.mp3" nm="miyupavilion" rm="miyupavilion" swf="scene/kafu/miyupavilion"/>
+      <r desc="密语竞技场" ms="kafu" mu="music/themeparknew4.mp3" nm="miyuarena" rm="miyuarena" swf="scene/kafu/miyuarena"/>
+      <r desc="王子的房间" ms="kafu" mu="music/themeparknew4.mp3" nm="princeroom" rm="princeroom" swf="scene/kafu/princeroom"/>
+      <r desc="密语魔法礼堂" ms="kafu" mu="music/themeparknew4.mp3" nm="miyumagichall" rm="miyumagichall" swf="scene/kafu/miyumagichall"/>
+      <r desc="卡牌达人馆" ms="crossroad" mu="music/challenger.mp3" nm="kapaidaren" rm="kapaidaren" swf="scene/kapaidaren"/>
+      <r desc="火之道馆" ms="themepark" mu="music/spacetime.mp3" nm="firetower" rm="firetower" swf="scene/herotower/firetower"/>
+      <r desc="木之道馆" ms="themepark" mu="music/spacetime.mp3" nm="woodtower" rm="woodtower" swf="scene/herotower/woodtower"/>
+      <r desc="水之道馆" ms="themepark" mu="music/spacetime.mp3" nm="watertower" rm="watertower" swf="scene/herotower/watertower"/>
+      <!-- aola-revival: rooms of 2014 before 超系 (the files of the CDN): 万王史诗's 万王之殿 and 蓝宝乐园 (beside 蓝宝石要塞), 战斗星域's 星辉圣战场 and 王者名人堂 (May–June 2014) -->
+      <r desc="万王之殿" ms="bluesquare" mu="music/mysticocean.mp3" nm="kingepic0" rm="kingepic0" swf="scene/kingepic/kingepic0"/>
+      <r desc="蓝宝乐园" ms="bluesquare" mu="music/mysticocean.mp3" nm="kingepic1" rm="kingepic1" swf="scene/kingepic/kingepic1"/>
+      <r desc="星辉圣战场" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge10" rm="spacetimechallenge10" swf="scene/spacetimechallenge10"/>
+      <r desc="王者名人堂" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge11" rm="spacetimechallenge11" swf="scene/spacetimechallenge11"/>
       <!-- aola-revival: the 沙盒's room (docs/SANDBOX.md), a scene of the revival's own; its pictures come from the 关卡 pack. -->
       <r nm="sandboxroom" rm="sandboxroom" swf="scene/sandboxroom" desc="沙盒" ms=""/>
     </roomMap>
@@ -826,6 +983,30 @@
       <!--绝版乐园-->      
       <m desc="绝版乐园" gy="" nm="eden" rm="outprinteden"/>
       <!--绝版乐园-->
+      <!-- aola-revival: the later areas (their rooms above) -->
+      <m desc="卡夫" gy="" nm="kafu" rm="princecollege"/>
+      <m desc="星辉之城" gy="" nm="starshinecity" rm="starshinecity0"/>
+      <m desc="魔戒迷境" gy="" nm="magicringforest" rm="magicringforest0"/>
+      <m desc="神兵浮岛" gy="" nm="godice" rm="godice0"/>
+      <m desc="黑翼社" gy="" nm="xielunyan0" rm="xielunyan4"/>
+      <m desc="双生王国" gy="" nm="twinkingdom" rm="twinkingdom1"/>
+      <m desc="时空要塞" gy="" nm="macross" rm="macross1"/>
+      <m desc="云空之国" gy="" nm="holyarea" rm="holyarea1"/>
+      <m desc="深海秘境" gy="" nm="deepsea" rm="deepsea0"/>
+      <m desc="月骑谷" gy="" nm="moonrider" rm="moonrider0"/>
+      <m desc="满月湾" gy="" nm="fullmoonrider" rm="fullmoonrider0"/>
+      <m desc="伏天之城" gy="" nm="apocalypse" rm="apocalypse0"/>
+      <m desc="天启之心" gy="" nm="apocalypseheart" rm="apocalypseheart0"/>
+      <m desc="天启七星" gy="" nm="apocsevenstar" rm="apocsevenstar"/>
+      <m desc="天启战场" gy="" nm="apocbattlefield" rm="apocbattlefield"/>
+      <m desc="麻吉号" gy="" nm="majicorsair" rm="majicorsair0"/>
+      <m desc="亚希国" gy="" nm="holysword" rm="holysword0"/>
+      <m desc="加比星" gy="" nm="jiabistar" rm="jiabistar1"/>
+      <m desc="新英雄王战域" gy="" nm="yingxiongzhanyu" rm="newheroking0"/>
+      <m desc="幻象孤岛" gy="" nm="huanxianggudao" rm="newheroking3"/>
+      <m desc="时空竞赛" gy="" nm="shikongjingsai" rm="newheroking6"/>
+      <m desc="光之大陆" gy="" nm="guangzhidalu" rm="newheroking10"/>
+      <m desc="冰翼禁地" gy="" nm="bingyijingdi" rm="newheroking13"/>
     </map>
     <galaxy>
       <g d="" desc="异空间" nm="galaxy_other"/>

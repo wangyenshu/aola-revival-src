@@ -1,5 +1,6 @@
 package mmo.petfightnew
 {
+   import flash.display.DisplayObject;
    import flash.events.EventDispatcher;
    import mmo.common.dialog.NewDialog;
    import mmo.common.eventdispatcher.CommonEventDispatcher;
@@ -54,6 +55,7 @@ package mmo.petfightnew
          if (e.params.msg != undefined)
          {
             if (panel == null) NewDialog.showFailMessage(String(e.params.msg));
+            FightPanel.titleView = null;
             CommonEventDispatcher.instance.dispatchEvent(new PetFightEvent(PetFightEvent.ENTER_FIGHT_FAIL));
             return;
          }
@@ -122,7 +124,17 @@ package mmo.petfightnew
 
       public function startFight(type:int, canCatch:Boolean = false, params:Object = null):void
       {
-         PetClient2.instance.startFight(type, params || {});
+         params = params || {};
+         // The later panels' commonTitleView (旋风桑吉's rounds to its 秒杀): shown on the battle
+         // screen, not sent.
+         FightPanel.titleView = params.commonTitleView as DisplayObject;
+         if (params.hasOwnProperty("commonTitleView"))
+         {
+            var sent:Object = {};
+            for (var k:String in params) if (k != "commonTitleView") sent[k] = params[k];
+            params = sent;
+         }
+         PetClient2.instance.startFight(type, params);
       }
 
       public function closeFightPanel():void
@@ -233,8 +245,14 @@ package mmo.petfightnew
          RLog.stub("LoginPetFightService.fightInTrainingTower");
       }
 
+      /**
+       * Nothing of 2013 asks it. 剑圣太白's panel (activity130620/taibai, of 2013–15) asks the later
+       * hurtFight(false, start): its call is renamed to this one (rebuild/build/all.sh), and the battle
+       * its start asks for is the 伤害挑战 (the server's; the end's hurt is the damage).
+       */
       public function switchFightMode(mode:int, o:Object = null):void
       {
+         if (o is Function) (o as Function)();
       }
    }
 }

@@ -114,7 +114,7 @@ the screen.
 | 成为蓝宝石 / 取消蓝宝石 | Switch the 蓝宝石 membership on or off (a 3级蓝宝石: what 黑星堡垒's exchange asks). |
 | 领取亚比 | Enter the 亚比's number (编号, 1 to 2395, or a 超系 form's: 2401, 2577 …) and a level from 1 to 100, then click 领取. The name appears next to the number. The 亚比 goes into the bag, or into the 亚比仓库 when the bag already holds six. It knows every skill its line learns up to that level. |
 | 领取亚比装扮 | Click it to get one of each of the 11 pieces of 亚比装扮 (99 of each at most). Each is for one 亚比: 朵朵兔 (糖果蝴蝶眼镜), 活力企鹅 (绅士披风, 绅士礼帽), 白古丁 (飞行员头盔), 沙克 (索里德头巾), 焚天大圣 (焰魔棒), 犄角麋鹿 (麋鹿小帽), 斯多王 (印第安羽毛帽), 扭扭 (可爱雪白头花), 雷鸣女王 (水晶糖果花), 半沙之子 (七彩披肩). Put them on in the bag's 装扮 tab. |
-| 传送 | Type a place's Chinese name (for example 艺术馆) or its room id and click 传送, or click 选地图 to pick from the places of the world map. 选地图 → 其他场景 lists every other room of the game, including the rooms of the story quests that were no longer on the map in 2013. |
+| 传送 | Type a place's Chinese name (for example 艺术馆) or its room id and click 传送, or click 选地图 to pick a place by 区域 (奥拉星, 异空间, 风暴星系 … 天界十二宫, 星辉之城, 麻吉号, 亚希国, 六龙星系, 加比星, 天启神界, 契约骑士), then its room. The 区域 include the areas of 2013–14 that the 2012 world map does not have; 其他场景 lists every other room of the game, including the rooms of the story quests that were no longer on the map in 2013. |
 | 存档 | 导出存档 and 导入存档, see [Saves](#saves). |
 | 音乐 | Play any piece of the game's music up to the end of 2014 (100 pieces) in place of the room's: enter its number (编号) or file name and click 播放, or click 选音乐 to pick it from the list (numbered by the order the pieces came, named after a place that plays them). It plays until you go to another room, or into a mini game that has its own music; 场景音乐 gives the room's back at once. |
 

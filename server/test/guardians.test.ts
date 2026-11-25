@@ -95,3 +95,12 @@ test("a team win over a group gives each 守护者's egg (伊泽 and 迦娜), bu
   assert.deepEqual(eggs, [[467, 470], [473, 473], [1319, 1321], [520]]);
   assert.equal(guardianEgg(t, 11320, 0), 0); // alone, 伊泽 is the first form: no egg
 });
+
+test("奥弗 (主题公园, October 2013) and 赫提 (光翼联盟, December 2013): their forms and eggs", async () => {
+  const { BOSS_EGGS, isGuardian, lastGuardianForm } = await import("../src/game/sfs2013/battle.ts");
+  assert.deepEqual([guardianLevel(11786, 0), guardianLevel(21786, 1), guardianLevel(11852, 0)], [80, 100, 100]);
+  assert.equal(lastGuardianForm(11786, 0), false);
+  assert.equal(BOSS_EGGS[21786], 1785, "奥森, the first of 奥弗's line");
+  assert.equal(BOSS_EGGS[11852], 1851, "小赫, the first of 赫提's line");
+  assert.ok(isGuardian(11852), "fought from its panel through 54_2 as a 守护者");
+});

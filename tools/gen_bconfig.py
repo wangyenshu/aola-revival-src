@@ -52,6 +52,26 @@ GUIDES = {"book201103"}
 # Books that only tell and name nothing: the 动物园手册 (book201113, the zoo's guide; its page
 # is rebuilt, rebuild/build/all.sh). Their pages from game/ count when they sell nothing.
 TOLD = {"book201113"}
+# Handbooks taken whole from the live list, every page (the later ones too), where game/ has
+# their page files (copies taken from the live server): the 亚比手册 (the 图鉴's 属性克制 opens its
+# 原属性相克, page 4,1; its era files give the pages the live list no longer has) and the
+# 亚比坐骑图鉴 (蓝宝石要塞's 骑乘图鉴).
+WHOLE = {"book201004", "book201010",
+         # 奥拉展馆's 奥拉星图书 (bookshelfpanel/bookshelf2): 亚比秘籍, 亚比图鉴, 奥拉小说, 奥拉总动员 2–4,
+         # 奥拉决胜全书, 时空制霸全书, 亚比究级秘传 (their pages of 2011, from the live server).
+         "book201101", "book201102", "book201104", "book201107", "book201122", "book201123", "book201124", "book201125", "book201126"}
+
+
+def whole_book(live: list, era: list, has_file) -> list:
+    """The live list's pages whose files game/ has, each era page it lacks after its file's page before it."""
+    pages = [p for p in live if has_file(p[0])]
+    for p in era:
+        if p in pages:
+            continue
+        before = [i for i, q in enumerate(pages) if q[0] == p[0] and q[1] < p[1]]
+        after = [i for i, q in enumerate(pages) if q[0] == p[0]]
+        pages.insert(before[-1] + 1 if before else after[0] if after else len(pages), p)
+    return pages
 
 
 def swf_body(b: bytes) -> bytes:
@@ -142,6 +162,13 @@ def main(argv=None) -> None:
                 no = el.get("no")
                 take = guide if no in GUIDES else told if no in TOLD else later
                 era += [p for p in era_pages(a.game, f, t, take) if p[0] not in have]
+            if a.game and el.get("no") in WHOLE:
+                base = os.path.join(a.game, HOST, *f.split("/"))
+                pages = whole_book(live, era, lambda n: bool(glob.glob(glob.escape(base + str(n)) + ".swf*")))
+                if pages:
+                    el.set("p", ";".join(f"{n},{p}" for n, p in pages))
+                    kept += 1
+                    continue
             era_files = {n for n, _ in era}
             # The cover (file 1) from the live list, when game/ has its file at all.
             have_cover = not a.game or glob.glob(glob.escape(os.path.join(a.game, HOST, *f.split("/"))) + "1.swf*")

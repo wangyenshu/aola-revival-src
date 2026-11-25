@@ -35,6 +35,76 @@ python3 "$TOOLS/clean_start.py" --ffdec "${FFDEC:?ffdec.jar}" --res "$(art user/
 # 天空乐园 clouds drew black (game/catchanimal), and 木面侠's picture (the 2016 copy of
 # dailyactivity/dailyboss10093) shows its 超系 form: 木面侠's own figure is put in.
 python3 "$TOOLS/patch_scripts.py" --ffdec "${FFDEC:?ffdec.jar}" --game "$GAME" --out-root "$DEST"
+# 天启之心's quests (uploads of 2017–18; their scripts and choice panels) and 六龙星系's first one
+# (奇特的亚比——伊乐！, task3744) call
+# SimpleCustomLoader.loadSingleResource with two arguments more than the 2013 method takes: their
+# calls go to play.swf's LaterCustomLoader. So do 剑圣太白's 太白挑战 (activity130627/taibaifight), whose
+# button for a 亚比 under Lv100 opens the 我要变强 panel of 2014 (not in this world: LaterCustomLoader
+# says so).
+for f in taskext/task3744 taskext/task4392 taskext/task4401 taskext/task4410 taskres/task4392/task4392_1 taskres/task4401/task4401_3 \
+    activityres/activity130627/taibaifight/taibaifight_main; do
+  mkdir -p "$W/$(dirname $f)"
+  python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=LaterCustomLoader \
+    --note "$f: SimpleCustomLoader -> LaterCustomLoader (aola-revival)" \
+    "$(art $f.swf)" "$W/$f.swf%3F1210"
+done
+# 数码星诺's panel (activity130307, a copy of 2015) asks LocalStore.allowStore, which the 2013 library
+# lacks: compileMe instead (no answer: its first-time tip is not shown). It and 欢乐颂's panel
+# (activity130613/odetojoy) heal before a fight with the later IPetDataService.recureAllPet(callback,
+# true), which the 2013 method (one argument) refuses: the true is dropped (abc_rename --drop-arg).
+# 剑圣太白's panel (activity130620/taibai) starts its 伤害挑战 with the later IPetFight.hurtFight(false,
+# start), one argument more than the 2013 method takes: the call goes to switchFightMode, which the
+# rebuilt petfight answers by calling start (LoginPetFightService). So do 疾风之试炼's panel and game
+# (activity130822/highwindtrial) for 疾风终结者.
+mkdir -p "$W/activityres/activity130620/taibai"
+python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode \
+  --note "activity130620 taibai: IPetFight.hurtFight -> switchFightMode (aola-revival)" \
+  "$(art activityres/activity130620/taibai/tbpanel.swf)" "$W/activityres/activity130620/taibai/tbpanel.swf%3F1210"
+mkdir -p "$W/activityres/activity130822/highwindtrial"
+for f in mainpanel game; do
+  python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode \
+    --note "activity130822 highwindtrial $f: IPetFight.hurtFight -> switchFightMode (aola-revival)" \
+    "$(art activityres/activity130822/highwindtrial/$f.swf)" "$W/activityres/activity130822/highwindtrial/$f.swf%3F1210"
+done
+# 贝克多芬's panel (activity130627/beethoven) asks TipsManager.addMaterialTips, which the 2013 class
+# lacks: its TipsManager is play.swf's LaterTipsMgr (the same, and addMaterialTips adding nothing).
+mkdir -p "$W/activityres/activity130627/beethoven"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity130627 beethoven: TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity130627/beethoven/mainpanel.swf)" "$W/activityres/activity130627/beethoven/mainpanel.swf%3F1210"
+# 人鱼国 and 幻象海底 (copies of 2013) swim with the later IMoveStateService.flyWithSuperClothes and
+# cancalFlyWithSuperClothes, which the 2013 service lacks: fly and walk instead.
+for f in scene/holysword/holysword1 scene/newheroking/newheroking3; do
+  mkdir -p "$W/$(dirname $f)"
+  python3 "$TOOLS/abc_rename.py" --rename flyWithSuperClothes=fly --rename cancalFlyWithSuperClothes=walk \
+    --note "$f: flyWithSuperClothes -> fly, cancalFlyWithSuperClothes -> walk (aola-revival)" \
+    "$(art $f.swf)" "$W/$f.swf%3F1210"
+done
+mkdir -p "$W/activityres/activity130307/datastar"
+python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe --drop-arg recureAllPet:2=2 \
+  --note "activity130307 datastar: LocalStore.allowStore -> compileMe, recureAllPet's second argument dropped (aola-revival)" \
+  "$(art activityres/activity130307/datastar/mainpanel.swf)" "$W/activityres/activity130307/datastar/mainpanel.swf%3F1210"
+# 战武罗德's panel (activity130509/luode) asks LocalStore.allowStore too: compileMe (its first-time
+# film is not shown first).
+mkdir -p "$W/activityres/activity130509/luode"
+python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe \
+  --note "activity130509 luode: LocalStore.allowStore -> compileMe (aola-revival)" \
+  "$(art activityres/activity130509/luode/main.swf)" "$W/activityres/activity130509/luode/main.swf%3F1210"
+# 吃货斑比's panel (activity130502/banbi/eat) holds the screen while a 美食币 drops with the later
+# ProgressFullSprite.lockScreen / unlockScreen, which the 2013 class lacks: show / close.
+mkdir -p "$W/activityres/activity130502/banbi/eat"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity130502 banbi eat: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity130502/banbi/eat/banbieatmain.swf)" "$W/activityres/activity130502/banbi/eat/banbieatmain.swf%3F1210"
+mkdir -p "$W/activityres/activity130613/odetojoy"
+python3 "$TOOLS/abc_rename.py" --drop-arg recureAllPet:2=1 \
+  --note "activity130613 odetojoy: recureAllPet's second argument dropped (aola-revival)" \
+  "$(art activityres/activity130613/odetojoy/otjpanel.swf)" "$W/activityres/activity130613/odetojoy/otjpanel.swf%3F1210"
+# So does 小心！桃乐丝！'s game (activity130418/bewaretaolesi, of the 2014 re-run) before 桃乐丝's fight.
+mkdir -p "$W/activityres/activity130418/bewaretaolesi"
+python3 "$TOOLS/abc_rename.py" --drop-arg recureAllPet:2=1 \
+  --note "activity130418 bewaretaolesi tlsgame: recureAllPet's second argument dropped (aola-revival)" \
+  "$(art activityres/activity130418/bewaretaolesi/tlsgame.swf)" "$W/activityres/activity130418/bewaretaolesi/tlsgame.swf%3F1210"
 # play.swf carries the rebuilt scene engine (mmo.play.*, sources in src/control):
 # it is in the main domain before any module loads. Everything else links
 # against it as an external library.
@@ -132,7 +202,10 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art buyback/stuffbuyback.swf)" --cod
   --note "LATER buyback/stuffbuyback (2021) on the 2013 libraries (aola-revival): its 特性 tab taken off" \
   --out "$W/buyback/stuffbuyback.swf%3F1210"
 # The 守护者 (the areas' bosses of BossTimeHelper): rebuilt dailyactivity/dailyactivityservice.
+# (with rebuild/gen/petfollow: the later 亚比's scene clothes, for the 守护者 dressed as their 亚比)
+export GEN="$HERE/../gen/petfollow"
 build dailyactivity mmo/dailyactivity/DocDailyActivity.as dailyactivity.swf "dailyactivity/dailyactivityservice.swf%3F130117"
+unset GEN
 # 终极神殿's lost films of December 2012 (finalboss/summonmovie, huanfinalmovie), which the 幻极 panels
 # show before they go on: stand-ins of words (rebuilt finalbossmovies, FilmStandIn).
 build finalbossmovies mmo/activity121129/huanfinalchallenge/HFSummonMovie.as summonmovie.swf "activityres/activity121129/finalboss/summonmovie.swf%3F1210"
@@ -619,8 +692,8 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art fbservice/fbexchange.swf)" --cod
 # 酷跑星世界 (game/parkour, a 2015 mini game; 星光游乐场's btnParkour): its code
 # compiled against the 2013 libraries, with small revival copies of the later
 # helpers it imports in its own source tree (BtEventDispatcher, ResourceObject,
-# Parse, BitUtil, MaterialResultDialogHelper, ShowMovieOrCartoonHelper,
-# MyXingBiHandler, TimeText_Helper) and the later loader calls (ResScheduler.getRes,
+# Parse, BitUtil, MyXingBiHandler, TimeText_Helper; ShowMovieOrCartoonHelper and
+# MaterialResultDialogHelper are play.swf's) and the later loader calls (ResScheduler.getRes,
 # SimpleCustomLoader.loadSingleRes) made 2013 ones, on its own art. Its panels,
 # maps and avatars (parkourpanel*, field/*, avatar/*) hold art classes only and
 # load as they are. The server side: server/src/game/sfs2013/parkour.ts.
@@ -705,7 +778,8 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art pet/pethatchegg.swf)" --code "$O
 # 2012 and 2013 lack (missing or an empty sprite): each file's own large picture,
 # scaled; the missing classes from a compiled template (tools/peticon_fill.py). And the
 # 亚比 of the tables with no peticon file at all (星石, 图腾 …): their three pictures made
-# from their battle sprite (the three with no art anywhere: a figure with a "?").
+# from their battle sprite (鲁阿鲁 震天石人's, whose rename it is; the two with no art
+# anywhere: a figure with a "?").
 build peticonfill mmo/pet/peticon777777_S.as peticonfill-template.swf ""
 build peticonfill mmo/pet/peticon777777_L.as peticonfill-template-l.swf ""
 build peticonfill mmo/pet/peticon777777_F.as peticonfill-template-f.swf ""

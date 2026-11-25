@@ -12,6 +12,8 @@
 // friends (ids of that server's players). An imported 奥拉 keeps those of the server's
 // (and its id and name there): only the game in it comes from the file.
 
+import { MAX_IV } from "./pmdata.ts";
+
 export const SAVE_FORMAT = "aola-revival-save";
 export const SAVE_VERSION = 1;
 /** An 奥拉's record in a file, as JSON in UTF-8 bytes, at most (a Durable Object value is at most 2 MB). */
@@ -62,6 +64,12 @@ const KINDS: Record<string, "array" | "object" | "number" | "string" | "boolean"
   wushen: "object",
   gods: "object",
   wnk: "object",
+  starshine: "object",
+  zodiac: "object",
+  yaxi: "object",
+  maji: "object",
+  newhero: "object",
+  taolesi: "object",
   modParty: "object",
   modParties: "object",
   score: "number",
@@ -122,7 +130,7 @@ export function fitPet(v: unknown): Record<string, unknown> | null {
   const nick = str(v.nick, 32);
   if (nick !== undefined) out.nick = nick;
   if (Array.isArray(v.learned)) out.learned = v.learned.flatMap((x) => (int(x, 0, 1e7) === undefined ? [] : [int(x, 0, 1e7)!])).slice(0, 500);
-  const iv = nums(v.iv, 6, 0, 31), ev = nums(v.ev, 6, 0, 1e6), mul = nums(v.mul, 6, 0, 1e4);
+  const iv = nums(v.iv, 6, 0, MAX_IV), ev = nums(v.ev, 6, 0, 1e6), mul = nums(v.mul, 6, 0, 1e4);
   if (iv && ev) {
     out.iv = iv.map(Math.trunc);
     out.ev = ev;

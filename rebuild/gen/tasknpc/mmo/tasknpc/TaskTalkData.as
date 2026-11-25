@@ -196,6 +196,3678 @@ package mmo.tasknpc
 						<choice type="0" str="嗯，我会小心的。" action="finish_2321"/>
 					</context>
 				</config>;
+         talk["0_3745_AfterNewHeroKingCompete"] = <config>
+					<context npcId="1" iconId="1" str="听起来好厉害啊！"/>
+					<context npcId="1047" iconId="1" str="参赛必须要你和你的亚比伙伴一起组队哦！所以你要找到自己的精灵王哦！"/>
+					<context npcId="1047" iconId="1" str="快去寻找精灵王伙伴吧！">
+						<choice str="好，我现在就去！" action="finish_3745">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3746_AfterSanRenChuXian"] = <config>
+					<context npcId="1047" iconId="1" str="怎么了？"/>
+					<context npcId="1048" iconId="3" str="我们的亚比都不见了！">
+						<choice str="怎么会不见了呢？" action="show_3746_ShiZongJingGuo">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3746_AfterShiZongJingGuo"] = <config>
+					<context npcId="1049" iconId="1" str="我们的亚比也突然消失了！"/>
+					<context npcId="1047" iconId="1" str="嗯……最近很多报名参赛的选手都来报告他们的亚比失踪了。 "/>
+					<context npcId="1047" iconId="1" str="还有不少人目击到，有一只来去无踪的神秘亚比在广场出没，进行着秘密活动。"/>
+					<context npcId="1" iconId="1" str="竟然有这样的事！那只亚比的目的是什么呢？">
+						<choice str="我们去调查一下吧！">
+							<context npcId="1047" iconId="1" str="太好了！那就交给你们了。">
+								<choice str="我们先去案发现场调查一下吧。" action="finish_3746">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3747_AfterHeiPaoRenChuXian"] = <config>
+					<context npcId="1049" iconId="1" str="那边好像有什么骚动。"/>
+					<context npcId="1" iconId="1" str="可能跟亚比失踪有关！">
+						<choice str="那我们过去看看吧！" action="play_3747_HeiPaoZhuaYaBi">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3747_AfterHeiPaoZhuaYaBi"] = <config>
+					<context npcId="1051" iconId="1" str="所有的优秀亚比，我们都能抓到。所谓的精灵王，自然是我的啦！"/>
+					<context npcId="1048" iconId="2" str="看来他想要抓住所有可能是精灵王的亚比。"/>
+					<context npcId="1049" iconId="1" str="虽然不择手段，不过他真的很厉害啊！是很强的对手！"/>
+					<context npcId="1" iconId="14" str="主人，这人在利用黑暗力量抓亚比！快点阻止他！"/>
+					<context npcId="1050" iconId="1" str="莫非失踪的亚比都是他抓走的？">
+						<choice str="不能让这样的人当上新英雄王！" action="finish_3747">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3748_AfterDaJiaDeBuMan"] = <config>
+					<context npcId="1" iconId="8" str="大家一起合力对抗他吧！">
+						<choice str="好！大家团结起来肯定能够制止他的！" action="finish_3748">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3749_AfterYiLeChuXian"] = <config>
+					<context npcId="1052" iconId="1" str="让我来净化它吧！">
+						<choice str="净化？" action="play_3749_YiLeDeJingHua">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3749_AfterYiLeDeJingHua"] = <config>
+					<context npcId="1" iconId="1" str="哇，你好厉害啊！">
+						<choice str="不过我怎么觉得有点不太对劲的地方啊！">
+							<context npcId="1052" iconId="1" str="哎呀，净化过头了！把你变成白色了不好意思！"/>
+							<context npcId="1053" iconId="2" str="到底发生什么事了？"/>
+							<context npcId="1052" iconId="1" str="不过白色也很好看哦！跟你很搭！">
+								<choice str="……" action="finish_3749">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3750_AfterHeiHuaTiLiTang"] = <config>
+					<context npcId="1" iconId="27" str="不好啦！那只亚比身上冒出的力量更强大了！"/>
+					<context npcId="1051" iconId="1" str="跟我走，就可以得到这种强大力量。"/>
+					<context npcId="1052" iconId="2" str="才不会跟你走！">
+						<choice str="没错！绝对不可以跟他走！" action="finish_3750">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3751_AfterGongJiYiLe"] = <config>
+					<context npcId="1052" iconId="3" str="我不会让你得逞的！">
+						<choice str="小亚比很厉害啊！" action="finish_3751">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3751_AfterYiLeDeMengXiang"] = <config>
+					<context npcId="1051" iconId="1" str="好！那我就让你知道，什么才是最强！">
+						<choice str="伊乐小心！" action="play_3751_GongJiYiLe">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3752_AfterHeiPaoRenTaoPao"] = <config>
+					<context npcId="1052" iconId="1" str="嘻嘻，不客气！我最喜欢大家都干干净净的了！"/>
+					<context npcId="1048" iconId="2" str="不过你看着很眼熟啊！"/>
+					<context npcId="1049" iconId="1" str="我们亚比消失的时候，好像有见过你！"/>
+					<context npcId="1050" iconId="1" str="我听过目击者的描述，神秘亚比好像就是你这样的小亚比">
+						<choice str="失踪的亚比不是黑袍人抓走的吗？" action="play_3752_JiaoChuYaBi">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3752_AfterJiaoChuYaBi"] = <config>
+					<context npcId="1048" iconId="2" str="我的亚比身上的茄汁都洗干净了！"/>
+					<context npcId="1049" iconId="1" str="小亚比，是我们误会你了！"/>
+					<context npcId="1050" iconId="1" str="小亚比，谢谢你！"/>
+					<context npcId="1052" iconId="1" str="不客气！我爱干净我快乐！">
+						<choice str="太好了，大家都找回自己的亚比！" action="finish_3752">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3762_AfterYaoQingYiLe"] = <config>
+					<context npcId="1052" iconId="4" str="我本来就是精灵王啊！！">
+						<choice str="可是真正的精灵王，应该有一个英雄王主人！">
+							<context npcId="1" iconId="1" str="对啊对啊，主人肯定能成为新英雄王的！"/>
+							<context npcId="1052" iconId="5" str="呃……嗯……">
+								<choice str="我们可以先试试看啊！ " action="finish_3762">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3763_AfterYiLeHePai"] = <config>
+					<context npcId="1" iconId="1" str="太好了！主人和伊乐很合拍呢！"/>
+					<context npcId="1052" iconId="1" str="好吧，我们先试试看，一起参加考验吧！"/>
+					<context npcId="1052" iconId="1" str="如果我们真的不合适，我还是会找更好的主人的！">
+						<choice str="我相信我们会是很好的搭档！" action="finish_3763">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3764_AfterGunLaiDaYuanTong"] = <config>
+					<context npcId="1047" iconId="4" str="司令官好帅啊！"/>
+					<context npcId="1052" iconId="9" str="哪来的大圆桶啊？刚刚很危险呢！"/>
+					<context npcId="1" iconId="1" str="幸好主人身手很敏捷呢！"/>
+					<context npcId="1052" iconId="6" str="#username#，谢谢你刚刚救了我！">
+						<choice str="不客气！我们是伙伴嘛！" action="finish_3764">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3764_AfterMaiZheLunDengChang"] = <config>
+					<context npcId="1047" iconId="2" str="大家准备好了吗？现在有请我们的司令官！麦哲伦大人！"/>
+					<context npcId="9" iconId="1" str="大家要接受的考验有两个，只有全部通过的队伍才可以进入初赛。"/>
+					<context npcId="9" iconId="1" str="现在是第一个考验：测试默契度。由小机器人负责操作。"/>
+					<context npcId="1" iconId="12" str="主人，它们好像是道具店的小机器人啊！"/>
+					<context npcId="1057" iconId="1" str="大家好！我们的能力是测试主人和亚比之间的默契度！">
+						<choice str="想不到它们还有这样的能力呢！ " action="play_3764_GunLaiDaYuanTong">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3765_AfterAFeiChuChang"] = <config>
+					<context npcId="1059" iconId="2" str="大家还在看我吗？哎呀那么敬仰我该怎么办啊…… "/>
+					<context npcId="1" iconId="43" str="HELLO觉得这个人好奇怪啊！"/>
+					<context npcId="1052" iconId="10" str="需要我来净化他吗？">
+						<choice str="……不用了。" action="finish_3765">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3765_AfterShaoNianChuChang"] = <config>
+					<context npcId="1059" iconId="1" str="大家怎么都在看着我啊？哈哈，难道是在迎接你们的新英雄王吗？"/>
+					<context npcId="1052" iconId="8" str="英雄王才不会滚着来呢！一点都不闪亮！"/>
+					<context npcId="1059" iconId="1" str="咳咳……炎·阳！炎·阳！你在哪啊？你们有看到另一个圆桶吗？我搭档在里面！">
+						<choice str="没有……" action="play_3765_AFeiChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3766_AfterShaoNianHeAFeiMoQi"] = <config>
+					<context npcId="1059" iconId="1" str="哇哈哈，我们果然默契十足！">
+						<choice str="真想不到啊！" action="finish_3766">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3767_AfterXiaoAoLaYiLeMoQi"] = <config>
+					<context npcId="1052" iconId="1" str="我们的默契只有60啊……">
+						<choice str="我还是相信我们能够最终胜利！" action="finish_3767">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3767_AfterZhuaKuangLiKai"] = <config>
+					<context npcId="1052" iconId="11" str="到底发生什么事了？">
+						<choice str="……不知道，我们也去测试吧！">
+							<context npcId="1" iconId="1" str="其他队伍的默契度好像都不一样呢！"/>
+							<context npcId="1052" iconId="2" str="不管测出的默契度是多少，我肯定能通过考验的！"/>
+							<context npcId="1052" iconId="4" str="因为我是精灵王啊！">
+								<choice str="我们刚刚那么合拍，默契度肯定很高的！" action="play_3767_XiaoAoLaYiLeMoQi">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3768_AfterYiLeDeJueXin"] = <config>
+					<context npcId="1" iconId="1" str="主人和伊乐肯定会成功的！">
+						<choice str="没错！！" action="finish_3768">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3769_AfterJiFengZheChuChang"] = <config>
+					<context npcId="1" iconId="5" str="这只亚比看起来好厉害啊！ "/>
+					<context npcId="1052" iconId="2" str="为了通过考验，一定要打败它！"/>
+					<context npcId="9" iconId="1" str="谁第一个挑战？"/>
+					<context npcId="1059" iconId="1" str="我！我啊！我要跟炎·阳一起挑战它！"/>
+					<context npcId="1052" iconId="1" str="虽然那人很奇怪，可是很有勇气呢！">
+						<choice str="是啊！他会挑战成功吗？" action="play_3769_YuGao_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3783_AfterDiYiCiTiaoZhan"] = <config>
+					<context npcId="1068" iconId="4" str="看来直接冲上去不行啊！"/>
+					<context npcId="1069" iconId="2" str="本来就不行啊！"/>
+					<context npcId="1" iconId="46" str="其他选手也一样被甩出来了！">
+						<choice str="看来要另想办法！" action="finish_3783">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3784_AfterXiaoWuHeMingWangChuChang"] = <config>
+					<context npcId="1069" iconId="3" str="这亚比看起来力量很强！"/>
+					<context npcId="1" iconId="10" str="它的主人看起来很可爱呢！"/>
+					<context npcId="1068" iconId="4" str="你们没有在意我吗……"/>
+					<context npcId="1067" iconId="4" str="四周不能进去的话，就只能从上方或者下方……">
+						<choice str="伊乐的心思都在突破飓风上呢！" action="play_3784_XiaoWuShuShu">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3784_AfterXiaoWuShuShu"] = <config>
+					<context npcId="1067" iconId="10" str="发生什么事啊？他们是谁？">
+						<choice str="她在数什么呢？" action="finish_3784">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3785_AfterXiaoWuMingWangChengGong"] = <config>
+					<context npcId="1067" iconId="6" str="好帅好厉害啊！我也要进去！">
+						<choice str="看来要突破飓风，必须要有过人之处啊！" action="finish_3785">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3785_AfterYanFeiDeBanFa"] = <config>
+					<context npcId="1068" iconId="5" str="我的办法都不好的话，那你有什么办法？">
+						<choice str="是啊，我们都想知道呢！ " action="play_3785_XiaoWuMingWangChengGong">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3786_AfterYanFeiDeFaXian"] = <config>
+					<context npcId="1069" iconId="5" str="我才不相信你！"/>
+					<context npcId="1067" iconId="7" str="你的办法都不是办法！">
+						<choice str="我也不相信他……" action="play_3786_YanFeiYanYangChengGong">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3786_AfterYanFeiYanYangChengGong"] = <config>
+					<context npcId="1" iconId="44" str="哇！好厉害啊！ "/>
+					<context npcId="1067" iconId="6" str="他们真的很默契啊！配合那么好！">
+						<choice str="是啊！果然是默契度满分的搭档！" action="finish_3786">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3787_AfterAoTianDeGuLi"] = <config>
+					<context npcId="1067" iconId="2" str="嗯！我们继续想办法吧！">
+						<choice str="我留意到，风速达到最强的时候，会突然减弱！">
+							<context npcId="1067" iconId="2" str="所以我们要在风力再次变强之前进去！">
+								<choice str="虽然时间很短，但速度够快就能进去！" action="play_3787_TuPoJuFeng_switch_newheroking2_finish">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3788_AfterTiaoZhanKaoYanZhe"] = <config>
+					<context npcId="1067" iconId="12" str="想不到它个头这么大，速度还能这么快！">
+						<choice str="伊乐你没事吧？" action="finish_3788">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3790_AfterDaSaiJingShen"] = <config>
+					<context npcId="1067" iconId="2" str="嗯！我会成为最强大的精灵王！">
+						<choice str="对，我们的梦想肯定会实现！">
+							<context npcId="1067" iconId="11" str="可是考验的结果呢？"/>
+							<context npcId="1070" iconId="1" str="所有突破飓风的选手，你们都被认可了！到初赛继续努力吧！"/>
+							<context npcId="1" iconId="7" str="太好了！主人跟伊乐进入初赛了！"/>
+							<context npcId="1071" iconId="1" str="看来你们还是挺强的，我们初赛见吧！"/>
+							<context npcId="1068" iconId="1" str="好啊，初赛见！">
+								<choice str="伊乐，我们一起参加初赛吧！">
+									<context npcId="1067" iconId="1" str="可是我的主人……">
+										<choice str="是最强的嘛！我知道啦，我们一起参赛吧！" action="play_3790_yugao_finish">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3790_AfterMaiZheLunChuXian"] = <config>
+					<context npcId="1067" iconId="1" str="是司令官！">
+						<choice str="要公布考验结果吗？" taskId="3789">
+							<context npcId="1067" iconId="13" str="我竟然没有打败疾风终结者！">
+								<choice str="难道就这样被淘汰吗？" action="play_3790_DaSaiJingShen">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3804_AfterDiuShiDeZhengShu"] = <config>
+					<context npcId="1071" iconId="5" str="谁那么大胆！敢偷我和明王的证书？！"/>
+					<context npcId="1068" iconId="3" str="区区小偷，不会阻止我成为英雄王的！">
+						<choice str="我一定要参赛！一起去找回证书吧！！">
+							<context npcId="1067" iconId="16" str="好啊！伊乐出手，不会失手！"/>
+							<context npcId="1074" iconId="4" str="那就交给你们了！">
+								<choice str="没问题！交给我们吧！" action="finish_3804">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3805_AfterJinSeDeYinJi"] = <config>
+					<context npcId="1067" iconId="8" str="看来大家都找到了一样的金色印记！"/>
+					<context npcId="1068" iconId="8" str="我的直觉告诉我，这个印记的背后不简单！">
+						<choice str="怎么不简单呢？" action="finish_3805">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3806_AfterAiDanGaoDeYaBi"] = <config>
+					<context npcId="1075" iconId="3" str="怎，怎么了？"/>
+					<context npcId="1068" iconId="9" str="达斯特出现了！炎•阳，上啊！"/>
+					<context npcId="1071" iconId="6" str="冷静点！让我来问问它吧！"/>
+					<context npcId="1071" iconId="1" str="小亚比，快点说出这些印记是什么意思吧！"/>
+					<context npcId="1071" iconId="4" str="不然我家明王最喜欢你这种肥美的小亚比了！"/>
+					<context npcId="1081" iconId="2" str="哇呜——">
+						<choice str="这样真的能问出来吗……" action="finish_3806">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3807_AfterZhuiShangYouQiu"] = <config>
+					<context npcId="1067" iconId="16" str="伊乐出手，果然不会失手！"/>
+					<context npcId="1067" iconId="4" str="不过它看起来不像达斯特啊！">
+						<choice str="金色……是证书的箱子！">
+							<context npcId="1068" iconId="10" str="金色？箱子？"/>
+							<context npcId="1071" iconId="6" str="甩甩有提过，它把放证书的箱子涂成了金色！"/>
+							<context npcId="1071" iconId="1" str="所以这些金色印记不是达斯特，而是证书小偷留下的！"/>
+							<context npcId="1075" iconId="4" str="我没有拿走初赛证书啊！">
+								<choice str="你怎么知道我们讲的是初赛证书啊？" action="finish_3807">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3808_AfterZhaoDaoZhengShu"] = <config>
+					<context npcId="1068" iconId="11" str="不管是什么，我们肯定能马上破解！ "/>
+					<context npcId="1071" iconId="1" str="虽然你的自信没有道理，不过我相信明王的力量！">
+						<choice str="我们都试试看吧！" action="play_3808_GeZiDeBanFa_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3809_AfterYiLeDeFaXian"] = <config>
+					<context npcId="1068" iconId="11" str="就说嘛！我们肯定能破解的！"/>
+					<context npcId="1071" iconId="6" str="太耗费时间了！根本不是办法嘛！">
+						<choice str="如果我们同时释放能量呢？">
+							<context npcId="1071" iconId="6" str="不行！三只亚比的能量性质不同！"/>
+							<context npcId="1071" iconId="6" str="碰撞在一起可能会引起巨大的能量爆发，连证书都毁掉！"/>
+							<context npcId="1068" iconId="3" str="每只亚比都控制好自己的力量就好啦！"/>
+							<context npcId="1071" iconId="6" str="事情才没这么简单呢！">
+								<choice str="我们试试看吧！试了才有机会成功！" action="play_3809_PoKaiJingShi_finish">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3810_AfterAoTianChuChang"] = <config>
+					<context npcId="1067" iconId="17" str="当然啦！因为我是精灵王啊！">
+						<choice str="想不到这次的事件也是考验呢！？">
+							<context npcId="1071" iconId="3" str="能跟我们一起通过考验，你们果然不弱呢！"/>
+							<context npcId="1071" iconId="1" str="正式跟你们介绍，我叫小舞！这是明王！"/>
+							<context npcId="1068" iconId="11" str="哈哈，很期待以后跟你们交手啊！">
+								<choice str="我跟伊乐不会输的！">
+									<context npcId="1066" iconId="1" str="下周的集训，才是真正的开始！"/>
+									<context npcId="1066" iconId="1" str="更严苛更残酷的比赛内容，正等着你们！"/>
+									<context npcId="1068" iconId="9" str="哇！肯定会遇到很多超厉害的选手和亚比！"/>
+									<context npcId="1071" iconId="1" str="不要随便输掉哦！"/>
+									<context npcId="1067" iconId="3" str="精灵王就是我啦！">
+										<choice str="向初赛前进吧！" action="play_3810_YuGao_finish">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3812_AfterChuSaiGongBu"] = <config>
+					<context npcId="1092" iconId="1" str="地狱式培训？！"/>
+					<context npcId="9" iconId="1" str="我敢担保，你们并不是所有人都能撑过集训！">
+						<choice str="看来不是那么简单耶……" action="play_3812_ChuSaiJiangLi_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3815_AfterHuanXiangGeShaZhe"] = <config>
+					<context npcId="1085" iconId="12" str="幻象孤岛？？原来这是在一个岛周围的海里？"/>
+					<context npcId="1083" iconId="15" str="是你把炎•阳藏起来的吗？！快还给我！"/>
+					<context npcId="1088" iconId="1" str="可笑，你以为初赛的集训是那么容易的事吗？">
+						<choice str="什么? 这是初赛的集训？！">
+							<context npcId="1088" iconId="1" str="没错，你们的初赛集训，将在我的世界进行！">
+								<choice str="没有亚比，我们怎么一起进行集训啊？" action="play_3815_HuanXiangGeShaZheXiaoShi_finish">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3818_AfterNuoDongDeHaiCao"] = <config>
+					<context npcId="1" iconId="1" str="两，两只卡皮特！"/>
+					<context npcId="1089" iconId="4" str="是，是的，电脑显示，海底有，有亚比的复制品！">
+						<choice str="那究竟哪只才是真的？！" action="finish_3818">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3822_AfterYinFengDeTeXie"] = <config>
+					<context npcId="1093" iconId="4" str="有看到我的主人白吗？"/>
+					<context npcId="1093" iconId="5" str="冒牌货，不要再跟着我说话！">
+						<choice str="喂喂，你们怎么又打起来了！" action="play_3822_HuanYueTu_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3824_AfterBaiYaoDeTeXie"] = <config>
+					<context npcId="1098" iconId="3" str="是啊，我刚才听到，你是伊乐的主人.">
+						<choice str="我叫小奧拉，我们赶紧把亚比救出来吧！">
+							<context npcId="1098" iconId="4" str="但是这个球究竟是怎么搞的，竟然能把亚比困得那么严实。">
+								<choice str="好像叫迷幻球，估计有着奇怪的力量。" action="play_3824_PoBuKaiDeQiu">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3824_AfterPoBuKaiDeQiu"] = <config>
+					<context npcId="1096" iconId="2" str="兔子你看，这4只小东西都是我的手下哩！"/>
+					<context npcId="1096" iconId="5" str="我是不是很厉害呀~">
+						<choice str="白……幻月兔真的好喜欢你变出的兔子啊……" action="finish_3824">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3825_AfterBaiYaoDeMoShu"] = <config>
+					<context npcId="1098" iconId="4" str="那不是你的迷幻球吗？怎么失控了啊！"/>
+					<context npcId="1096" iconId="9" str="是那个丑八怪的迷幻球呀~~~平时都乖乖的啊！">
+						<choice str="要赶紧想想办法啊！" action="play_3825_ShiKongDeQiu_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3826_AfterYiLeBaoFa"] = <config>
+					<context npcId="1095" iconId="17" str="伊乐牌“炎•阳绝招”，效果很不错呢！ "/>
+					<context npcId="1096" iconId="6" str="怎，怎么可能！你这小不点竟然能把迷幻球击破！"/>
+					<context npcId="1095" iconId="15" str="我们是不会那么容易被这样一个球打败的！">
+						<choice str="所以，你就是真正的伊乐！太好啦！" action="finish_3826">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3826_AfterYiLeDeSiSuo"] = <config>
+					<context npcId="1096" iconId="8" str="这么快就想到办法？？">
+						<choice str="伊乐，你想做什么？" action="play_3826_YiLeBaoFa">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3827_AfterYinFengDeFenShen"] = <config>
+					<context npcId="1096" iconId="10" str="呼，幸亏大家都没事呀~"/>
+					<context npcId="1088" iconId="3" str="幻月兔，怎么样，幻象海底是不是很好玩？">
+						<choice str="是幻象格杀者！" action="play_3827_HuanYueTuDeZaoYun_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3841_AfterXiaoWuDeZaoYu"] = <config>
+					<context npcId="1085" iconId="11" str="哎，明王，现在我们落后了许多……"/>
+					<context npcId="1072" iconId="6" str="没有啊，明王觉得咱们肯定能赶上的！">
+						<choice str="小舞，别垂头丧气啊，明王都还有信心呢。" action="finish_3841">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3842_AfterBaiYaoDeMoShu"] = <config>
+					<context npcId="1085" iconId="17" str="白，你的魔术真厉害啊！现在我的心情好多了呢！"/>
+					<context npcId="1098" iconId="3" str="嘻嘻，不用谢啦，快振作起来吧！"/>
+					<context npcId="1095" iconId="1" str="对呀，大家都支持你呢~"/>
+					<context npcId="1085" iconId="18" str="嗯！明王，我们一定要在接下来的项目取得高分！"/>
+					<context npcId="1072" iconId="1" str="哇呜！！！"/>
+					<context npcId="1088" iconId="1" str="大家好像休息得不错嘛~">
+						<choice str="是幻象格杀者！" action="play_3842_HuanXiangGeShaZhe_switch_newheroking5_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3843_AfterHuanXiangShanDong"] = <config>
+					<context npcId="1083" iconId="13" str="咦？快看，山洞的洞壁上有奇怪的图案在发光！">
+						<choice str="那是什么？！" action="play_3843_AnYingShou_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3844_AfterYingHeXiaoXingDeTeXie"] = <config>
+					<context npcId="1108" iconId="1" str="多多罗，上！"/>
+					<context npcId="1109" iconId="1" str="OK~！">
+						<choice str="哇，速度好快！" action="play_3844_YingHeXiaoXing_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3845_AfterXingYingBuLiZuHe"] = <config>
+					<context npcId="1085" iconId="19" str="切~论默契，我和明王才是无敌的！"/>
+					<context npcId="1072" iconId="4" str="是呀是呀！"/>
+					<context npcId="1083" iconId="11" str="炎•阳，去证明我们炎之组合的实力吧！">
+						<choice str="伊乐，我们也不能落后哦！" action="finish_3845">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3847_AfterYanFeiBeiBiaoJi"] = <config>
+					<context npcId="1095" iconId="11" str="好多战魂猛犸！"/>
+					<context npcId="1083" iconId="11" str="没事，我们炎之组合从来没有失手过~"/>
+					<context npcId="1083" iconId="11" str="炎•阳，我们要展示出最强的实力！"/>
+					<context npcId="1084" iconId="6" str="阿飞你小心点，它们的目标是你！">
+						<choice str="它们要发动攻击了！" action="play_3847_ZuiZhongDuiShou_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3851_newheroking5"] = <config>
+					<context npcId="1082" iconId="22" str="炎•阳！炎•阳你怎么了？"/>
+					<context npcId="970" iconId="1" str="力量都控制不了，还敢跟我较量？"/>
+					<context npcId="970" iconId="4" str="炎•阳，你的主人，就归我了！">
+						<choice str="不行，你不能带走炎飞！" action="finish_3851"/>
+					</context>
+				</config>;
+         talk["0_3853_newheroking5"] = <config>
+					<context npcId="1088" iconId="1" str="怎么样？炎飞他撑不过去了，要退赛吗？"/>
+					<context npcId="1084" iconId="8" str="我只听到了他说一句话。"/>
+					<context npcId="1084" iconId="9" str="他说，绝对，不退赛！"/>
+					<context npcId="970" iconId="4" str="有志气啊，我喜欢这样的对手！"/>
+					<context npcId="970" iconId="4" str="在倒计时结束前，来打败我吧！">
+						<choice str="炎•阳，你一定要打败魔戒邪灵！！" action="finish_3853"/>
+					</context>
+				</config>;
+         talk["0_3854_newheroking5"] = <config>
+					<context npcId="1111" iconId="2" str="不行啊，时间不多了。"/>
+					<context npcId="1082" iconId="23" str="这样子，炎•阳还是赢不了的！"/>
+					<context npcId="1089" iconId="1" str="卡皮特，快分析魔戒邪灵的致命点。">
+						<choice str="卡皮特还有这样的特长？？" action="play_3854_KaPiTeFenXi_finish"/>
+					</context>
+				</config>;
+         talk["0_3857_newheroking0"] = <config>
+					<context npcId="1087" iconId="1" str="炎•阳和炎飞的默契和友情让所有人都感动！">
+						<choice str="炎之组合真的太棒了！" action="play_3857_TuiHuanZhengShu_play_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_3878_AfteNaoZhong"] = <config>
+					<context npcId="1120" iconId="2" str="你们好啊，新英雄王大赛的参赛者们！"/>
+					<context npcId="1109" iconId="8" str="哇，是甩甩和麦哲伦长官！还有一只小狐狸！"/>
+					<context npcId="1120" iconId="2" str="我是数码小狸~你们现在就在我的家--时间乱序之殿！"/>
+					<context npcId="1087" iconId="6" str="今天将由我们宣布分队竞逐赛的事~">
+						<choice str="果然是要宣布比赛的事呢。" action="finish_3878">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3882_AfteShuMaXiaoLi"] = <config>
+					<context npcId="1094" iconId="6" str="为什么要知道他们在干什么？"/>
+					<context npcId="1120" iconId="6" str="因为~看到对手的进度，就能督促自己加快速度寻找记忆晶体啦！">
+						<choice str="究竟我们回到了谁的回忆里啊？？" action="finish_3882">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3887_AfterKaPiTeAndXingWang"] = <config>
+					<context npcId="1121" iconId="5" str="怎么那么快回来了，都不告诉我啊！"/>
+					<context npcId="1121" iconId="5" str="你是不是不把星望当朋友了啊~"/>
+					<context npcId="1111" iconId="7" str="为什么我都不记得这些了！">
+						<choice str="艾伦，卡皮特很痛苦的样子啊！" action="finish_3887">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3888_AfterSecondJiYiJinTi"] = <config>
+					<context npcId="1098" iconId="10" str="怎么回事？"/>
+					<context npcId="1120" iconId="7" str="另外一队要求跟你们视频！">
+						<choice str="什么？！" action="play_3888_ShiPing_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3892_AfterShiKongCaoZongZhe"] = <config>
+					<context npcId="1095" iconId="29" str="黑达，看你还敢不敢捣乱！">
+						<choice str="达斯特想来破坏比赛吗？也多派一些人过来啊。" action="play_3892_BaWoShiJi_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3893_AfterShenWuYue"] = <config>
+					<context npcId="1111" iconId="4" str="我的缺陷？神武月？师父？神武月是我师父？"/>
+					<context npcId="1121" iconId="6" str="哇！！神武月是你师父！你小子怎么从来不告诉我啊！"/>
+					<context npcId="1098" iconId="11" str="卡皮特以前竟然和神武月有这么一层关系啊……">
+						<choice str="太酷了，卡皮特！幸亏你现在终于找回这段记忆了！" action="finish_3893">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3897_AfterLanSeJingYuan"] = <config>
+					<context npcId="303" iconId="5" str="不寻常的能量？为什么我感应不到？"/>
+					<context npcId="863" iconId="4" str="阿风，我隐隐觉得有一种宿命的安排，这股力量似乎在寻找它的主人。">
+						<choice str="这颗能量球怎么看起来有点眼熟？" action="play_3897_SuMing"/>
+					</context>
+				</config>;
+         talk["0_3897_AfterSuMing"] = <config>
+					<context npcId="1068" iconId="16" str="哇！#username#，那是卡皮特！！">
+						<choice str="是呀！意想不到呢！" action="switch_3897_newheroking8_finish"/>
+					</context>
+				</config>;
+         talk["0_3899_AfterBaoHu"] = <config>
+					<context npcId="1089" iconId="3" str="你，你们是谁？怎，怎么，闯，闯进了我家？">
+						<choice str="看来艾伦还不认识卡皮特和神武月呢。" action="play_3899_TuoFu"/>
+					</context>
+				</config>;
+         talk["0_3899_AfterTuoFu"] = <config>
+					<context npcId="863" iconId="1" str="既然你们俩已经相见，我想是时候把卡皮特交给你照顾了。"/>
+					<context npcId="1089" iconId="3" str="给，给我吗？"/>
+					<context npcId="863" iconId="1" str="没错，卡皮特早就认定你是主人了，今后你要好好培养它。"/>
+					<context npcId="1111" iconId="12" str="嗷~嗷~主伦。">
+						<choice str="原来是神武月将卡皮特交给艾伦的。" action="switch_3899_newheroking9_finish"/>
+					</context>
+				</config>;
+         talk["0_3900_AfterYiHuaJinHua"] = <config>
+					<context npcId="863" iconId="1" str="艾伦！！你们在干什么？！"/>
+					<context npcId="1089" iconId="5" str="卡，卡皮特，想，要保护我，强，强迫自己进化……"/>
+					<context npcId="863" iconId="1" str="胡闹！你们怎么可以这么做！这样下去，卡皮特十分危险！而且，卡皮特现在的进化动向已经出现了异化现象！！"/>
+					<context npcId="1089" iconId="9" str="异化？！"/>
+					<context npcId="863" iconId="4" str="没错，人为强迫亚比进化会让亚比身体内部的力量混乱，很有可能会出现黑化或者异化的进化状态！！最终会给亚比的身体造成严重伤害！！">
+						<choice str="啊，这么严重……" action="play_3900_DuiZhi_finish"/>
+					</context>
+				</config>;
+         talk["0_3904_afterShenMiYaBi"] = <config>
+					<context npcId="1095" iconId="8" str="那只亚比头上有记忆晶体！"/>
+					<context npcId="1085" iconId="6" str="难怪我们也会被吸引来到这里，原来是因为有记忆晶体啊！">
+						<choice str="估计还是最重要的一颗记忆晶体，它的体积非常大！&#9;" action="finish_3904"/>
+					</context>
+				</config>;
+         talk["0_3905_afterYanYangGongJi"] = <config>
+					<context npcId="1111" iconId="16" str="不打败你，我们绝对不走！">
+						<choice str="大家按照计划行事，上！" action="play_3905_QiXinXieLi_finish"/>
+					</context>
+				</config>;
+         talk["0_3908_afterFuYuan"] = <config>
+					<context npcId="1123" iconId="4" str="什么记忆晶体，我是无敌的！">
+						<choice str="快想办法攻击它的致命点啊！" action="play_3908_WeiGui_finish"/>
+					</context>
+				</config>;
+         talk["0_3917_AfteTongKuDeKaPiTe"] = <config>
+					<context npcId="1134" iconId="2" str="卡皮特，不要，不要激动，我，我们一定能熬过去的！">
+						<choice str="卡皮特的数码能量就要攻击到艾伦了！！" action="play_3917_AiLunZhiSi_finish"/>
+					</context>
+				</config>;
+         talk["0_3919_AfteShenWuYue"] = <config>
+					<context npcId="1133" iconId="1" str="艾伦！！艾伦！！"/>
+					<context npcId="1133" iconId="1" str="太好了！！！谢谢师父！！艾伦活过来了！！">
+						<choice str="呼，松了一口气啊。" action="finish_3919"/>
+					</context>
+				</config>;
+         talk["0_3923_AfteShangDang"] = <config>
+					<context npcId="1098" iconId="4" str="炎飞、炎•阳、艾伦、卡皮特都被一只拿鞭，一只拿杖的亚比抓走了！"/>
+					<context npcId="1087" iconId="8" str="什么？！我们的第一第二名被抓走了？！"/>
+					<context npcId="9" iconId="7" str="鞭和杖……难道是它们？">
+						<choice str="麦哲伦长官，你知道它们是谁吗？" action="play_3924_MaiZheLunDeJueDing_finish"/>
+					</context>
+				</config>;
+         talk["0_3923_AfteZhuaZou"] = <config>
+					<context npcId="1109" iconId="9" str="为什么炎•阳和卡皮特先被挑走啊，多多罗和主人明明很厉害啊！"/>
+					<context npcId="1109" iconId="10" str="嗯嗯，肯定是因为强大的圣师都在后面才出现！"/>
+					<context npcId="1095" iconId="35" str="伊乐不会被挑中了吧……">
+						<choice str="伊乐你怎么突然这么消沉了？" action="finish_3923"/>
+					</context>
+				</config>;
+         talk["0_3933_AfterMenKaiLe"] = <config>
+					<context npcId="1085" iconId="29" str="看来，刚刚那只伊乐是湖水倒映出了你心中所想，还好你意志坚定。"/>
+					<context npcId="1086" iconId="9" str="那明王可不可以要它变出好多好多的鸡腿？"/>
+					<context npcId="1108" iconId="1" str="门开了，继续走吧！"/>
+					<context npcId="1109" iconId="2" str="太好啦！多多罗又要和主人继续冒险咯！">
+						<choice str="伊乐，你到底在哪里？" action="play_3939_GenSuiZhe_play_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_3933_AfterYiLeDeXiaLuo"] = <config>
+					<context npcId="1085" iconId="26" str="这封邮件上，写着伊乐的下落？！"/>
+					<context npcId="1086" iconId="5" str="可是明王不认识这个写邮件的人呢。">
+						<choice str="不管怎么样，我一定要去看看，这是找到伊乐的希望！" action="play_3933_YingHeXiaoWuDeZhiChi"/>
+					</context>
+				</config>;
+         talk["0_3933_AfterYingHeXiaoWuDeZhiChi"] = <config>
+					<context npcId="1085" iconId="3" str="#username#，可别落下我。没有无所不能的小舞，你会被水怪吃掉的！"/>
+					<context npcId="1086" iconId="7" str="啊呜~~~~">
+						<choice str="可是那儿很危险啊！" action="play_3933_ChuFa_switch_newheroking10_finish"/>
+					</context>
+				</config>;
+         talk["0_3934_AfterYiLeChuXianLe"] = <config>
+					<context npcId="1109" iconId="2" str="主人！湖中间的那个是伊乐，伊乐！！"/>
+					<context npcId="1086" iconId="8" str="伊乐，快和我回去吃鸡腿！"/>
+					<context npcId="1108" iconId="4" str="……">
+						<choice str="伊乐，我终于找到你了！" action="finish_3934"/>
+					</context>
+				</config>;
+         talk["0_3935_AfterYiLeDeGongJi"] = <config>
+					<context npcId="1085" iconId="24" str="怎，怎么回事？！明王，进入警戒状态！">
+						<choice str="呃……啊……" action="play_3935_XiaoAoLaDeMengYan_finish"/>
+					</context>
+				</config>;
+         talk["0_3936_AfterMengYan"] = <config>
+					<context npcId="1108" iconId="1" str="#username#陷入了噩梦。"/>
+					<context npcId="1085" iconId="5" str="敢伤害我朋友，看小舞怎么收拾你，明王，咱们上！">
+						<choice str="伊乐，对不起……" action="finish_3936"/>
+					</context>
+				</config>;
+         talk["0_3937_AfterJuDaHua"] = <config>
+					<context npcId="1085" iconId="5" str="这些小东西真烦人，没完没了，就算是巨大化的明王也撑不了多久！"/>
+					<context npcId="1108" iconId="3" str="多多罗！"/>
+					<context npcId="1109" iconId="1" str="有！">
+						<choice str="……" action="finish_3937"/>
+					</context>
+				</config>;
+         talk["0_3937_AfterMingWangVSJiaYiLe"] = <config>
+					<context npcId="1085" iconId="1" str="别以为这样就能打败我和明王~明王，巨大化！"/>
+					<context npcId="1072" iconId="8" str="嗷！！！！！！">
+						<choice str="呃……" action="play_3937_JuDaHua"/>
+					</context>
+				</config>;
+         talk["0_3938_AfterDongJieHuMian"] = <config>
+					<context npcId="1085" iconId="3" str="赢啦！呼~虽然是一场苦战，但小舞和明王从不打败仗！"/>
+					<context npcId="1086" iconId="1" str="小舞和明王最厉害！"/>
+					<context npcId="1108" iconId="3" str="#username#还没醒。">
+						<choice str="伊乐，不要走……" action="play_3938_TuPoMengYan_finish"/>
+					</context>
+				</config>;
+         talk["0_3942_AfterLongZhiZheng"] = <config>
+					<context npcId="1085" iconId="30" str="哈~最后一定是叫光的那条龙赢了，不然这里怎么会布满银光？">
+						<choice str="那另一条龙呢？">
+							<context npcId="1108" iconId="1" str="并没记载。"/>
+							<context npcId="1085" iconId="3" str="哈哈，我想可能它打不过光龙，去找别的地盘了吧~"/>
+							<context npcId="1086" iconId="5" str="可明王刚刚看到它动了！"/>
+							<context npcId="1109" iconId="2" str="明王，你是不是没吃饱眼花啦？画怎么会动呢？">
+								<choice str="对啊，我们还是赶紧找伊乐吧！" action="finish_3942"></choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3943_AfterPoSuiDeShiTou"] = <config>
+					<context npcId="1109" iconId="16" str="主人，多多罗有重大发现向你报告！"/>
+					<context npcId="1109" iconId="16" str="地上的石头拼起来就是门上那个标记！">
+						<choice str="好像真的是诶？">
+							<context npcId="1109" iconId="17" str="怎么样，主人，多多罗是不是很聪明？"/>
+							<context npcId="1108" iconId="1" str="嗯。">
+								<choice str="那咱们快把石头拼起来吧！" action="play_3943_ShiTouGuaiWu_finish"></choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3944_AfterTaiShanXi"] = <config>
+					<context npcId="1108" iconId="1" str="它能操纵土石，场地对它有利！"/>
+					<context npcId="1085" iconId="5" str="明王也是天生神力，才不怕它呢！对吧？"/>
+					<context npcId="1086" iconId="18" str="嗷！！！看我的！！！">
+						<choice str="我也来帮忙！" action="play_3944_MingWangVSJuRen_finish"></choice>
+					</context>
+				</config>;
+         talk["0_3945_AfterDuoDuoLuoBaiXiaZhen"] = <config>
+					<context npcId="1086" iconId="14" str="谁？谁在叫我！"/>
+					<context npcId="1085" iconId="10" str="明王，你在和谁说话？别吓我啊！"/>
+					<context npcId="1086" iconId="14" str="小舞，我听到有人在召唤我。">
+						<choice str="明王，你没事吧？" action="finish_3945"></choice>
+					</context>
+				</config>;
+         talk["0_3946_AfterJuLongDeZhaoHuan"] = <config>
+					<context npcId="1108" iconId="1" str="明王，是巨龙之子。"/>
+					<context npcId="1085" iconId="32" str="什么？！明王是上古巨龙的孩子！！！ "/>
+					<context npcId="1086" iconId="15" str="小舞，现在，轮到我来保护你们了！">
+						<choice str="巨龙之子！加油！" action="finish_3946"></choice>
+					</context>
+				</config>;
+         talk["0_3947_AfterJuLongZhiLi"] = <config>
+					<context npcId="1147" iconId="1" str="这片石阵，现在由我来操纵！！！！">
+						<choice str="斗罗明王好帅！" action="play_3947_yugao_finish"></choice>
+					</context>
+				</config>;
+         talk["0_3968_afterLingFengShiJianDie"] = <config>
+					<context npcId="1153" iconId="1" str="伙伴？！我，我可没把你们当伙伴！">
+						<choice str="可恶！白知道你做的一切吗？">
+							<context npcId="1153" iconId="4" str="白他……"/>
+							<context npcId="1153" iconId="5" str="白那么笨当然不知道！他真心把你们当伙伴，所有坏事都是我做的！">
+								<choice str="你竟然连白都骗？！" action="finish_3968"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_3969_afterLingFengVSYiLe"] = <config>
+					<context npcId="1153" iconId="1" str="怎么？见识到了我的力量，还不死心？！"/>
+					<context npcId="1095" iconId="38" str="就算用尽最后的力气，我也要夺回属于我的东西！"/>
+					<context npcId="1153" iconId="7" str="你……那我就不手下留情了！">
+						<choice str="伊乐，小心啊！" action="play_3969_ZaiZhan_finish"/>
+					</context>
+				</config>;
+         talk["0_3970_afterShenMiRenDeShenFen"] = <config>
+					<context npcId="1085" iconId="5" str="啊？！你们居然是为了找间谍才指引我们来这里的！"/>
+					<context npcId="1155" iconId="2" str="轰轰，你们找到了要找的人，我们找到了大赛间谍，一举两得。"/>
+					<context npcId="1156" iconId="2" str="先捉间谍。">
+						<choice str="它们的目标是天羽凌风！" action="finish_3970"/>
+					</context>
+				</config>;
+         talk["0_3971_afterLeiTingWanJunDeLiLiang"] = <config>
+					<context npcId="1155" iconId="2" str="轰轰，在我和万钧的雷啸水界内，你们的能力，都会消失！"/>
+					<context npcId="1153" iconId="8" str="什么？！">
+						<choice str="这是什么结界？" action="play_3971_YiLeLongZhiLi_finish"/>
+					</context>
+				</config>;
+         talk["0_3972_afterJiuHuiLingFeng"] = <config>
+					<context npcId="1155" iconId="3" str="光龙之力，竟然有这么强大？！"/>
+					<context npcId="1085" iconId="32" str="哇！想不到伊乐身上的力量还未完全觉醒就这么厉害了！">
+						<choice str="伊乐，乘胜追击吧！" action="play_3972_HuiMieZhiZhan_finish"/>
+					</context>
+				</config>;
+         talk["0_3973_afterLingFengShiKong"] = <config>
+					<context npcId="1085" iconId="26" str="白？白来了！">
+						<choice str="太好了！" action="play_3973_DouShiJianDie_finish"/>
+					</context>
+				</config>;
+         talk["0_3980_Afterduoduoluodebangzhu"] = <config>
+					<context npcId="1161" iconId="1" str="他们偷走了光的力量，还让比赛中止，你们竟然还帮助他们？"/>
+					<context npcId="1109" iconId="22" str="这是我们自己的事，总之，现在你不能伤害白白组合！"/>
+					<context npcId="1157" iconId="9" str="要带走他们，也要先过我们这一关！"/>
+					<context npcId="1153" iconId="11" str="你们……">
+						<choice str="我们要齐心协力帮助凌风！" action="finish_3980">
+						</choice>
+					</context>
+
+				</config>;
+         talk["0_3982_Afterlingfengdefenshen"] = <config>
+					<context npcId="1109" iconId="24" str="好奇怪啊主人，凌风为什么要跑到蛋里面去呀？">
+						<choice str="我们究竟要怎么才能进去蛋里面呢？" action="play_3982_beixizou_play_YuGao_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_3989_AfterBingBoBo"] = <config>
+					<context npcId="1163" iconId="2" str="你们是谁，为什么要闯进禁地玄冰大陆？？">
+						<choice str="禁地玄冰大陆？" action="finish_3989"/>
+					</context>
+				</config>;
+         talk["0_3995_AfterBingLong"] = <config>
+					<context npcId="1165" iconId="1" str="你，是我冰龙的儿子！是你，把我完全唤醒了！"/>
+					<context npcId="1109" iconId="8" str="啊？？多多罗是你的儿子？">
+						<choice str="……" action="play_3995_BingLongChuanCheng_finish"/>
+					</context>
+				</config>;
+         talk["0_4002_AfterHeiYiSheDeGuoQu"] = <config>
+					<context npcId="1170" iconId="1" str="而这件恐怖的秘密武器，就是一只吸收了大量能量的亚比——路，西，法！">
+						<choice str="就是眼前的这个黑影？！！" taskId="4002"/>
+					</context>
+				</config>;
+         talk["0_4004_AfterYiLong"] = <config>
+					<context npcId="1169" iconId="4" str="哈哈哈，双生翼龙之力，真是梦寐以求的力量啊。"/>
+					<context npcId="1165" iconId="4" str="难道，你们要贡献出龙族的力量？！">
+						<choice str="什么？！">
+							<context npcId="1165" iconId="1" str="多多罗！无论如何，阻止凌风！！">
+								<choice str="伊乐！我们要阻止凌风！" action="play_4004_BingYiDaZhan_finish"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4290_AfterMoShenNiXi"] = <config>
+					<context npcId="1095" iconId="32" str="西泽尔，你没事吧！？"/>
+					<context npcId="1294" iconId="3" str="呼…一不留神还真的差点滚去魔神的老家了…看来魔神这次捡的东西有点值钱…"/>
+					<context npcId="517" iconId="10" str="那是陨石给它的力量！——不能让魔神带走陨石！">
+						<choice str="陨石的力量？" action="finish_4290">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4291_AfterTaoPao"] = <config>
+					<context npcId="1294" iconId="8" str="不…不是让你们跑的吗…魔神由我来…"/>
+					<context npcId="1289" iconId="3" str="未来英雄王哟，认清现实吧，现在已经没有逃跑的时间了。">
+						<choice str="魔神怎么突然变得那么强！？" action="finish_4291">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4292_AfterJueJingDeGuangMang"] = <config>
+					<context npcId="1289" iconId="3" str="怎么回事！？那明明是只有我拥有的力量！">
+						<choice str="修罗真是太棒了！" action="finish_4292">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4293_AfterJiuJiJinHua"] = <config>
+					<context npcId="1095" iconId="3" str="天啊，修罗完全换了一个样子啊！"/>
+					<context npcId="1289" iconId="3" str="到底发生了什么…！从修罗身上传来了截然不同的气息…"/>
+					<context npcId="1295" iconId="1" str="魔神，你的回合结束了。"/>
+					<context npcId="1289" iconId="3" str="哼哼，以为变了一个样子就能吓住我吗？看我几招就把你打回原形！">
+						<choice str="魔神，看不清局势的是你啊！" action="finish_4293">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4294_AfterKunShouZhiDou"] = <config>
+					<context npcId="1095" iconId="1" str="神照修罗王好帅！魔神的攻击对它一点用都没有！"/>
+					<context npcId="1289" iconId="3" str="一定是哪里出了问题！！这不可能！"/>
+					<context npcId="385" iconId="1" str="放弃挣扎吧，魔神！在这份力量面前，所有的反抗都是徒劳的！"/>
+					<context npcId="1289" iconId="3" str="无法控制…自己的身体…可恶…难道这也是那陨石…"/>
+					<context npcId="1294" iconId="1" str="哈哈，魔神，单纯是自己害怕了吧！单从气势而言你就输得不轻啊。"/>
+					<context npcId="1295" iconId="1" str="魔神，你输了。"/>
+					<context npcId="1289" iconId="3" str="不，我还没有输！"/>
+					<context npcId="1289" iconId="3" str="我的大业…我那牺牲了的将领的心愿…还没实现！我怎么可以输给那虚伪的正义！">		
+						<choice str="魔神，不要挣扎了！" action="play_4294_ShenPanZhiJian">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4294_AfterShenPanZhiJian"] = <config>
+					<context npcId="1095" iconId="28" str="魔神被打败了！神照修罗王好厉害！"/>
+					<context npcId="1295" iconId="1" str="这陨石的力量，实在太过强大…"/>
+					<context npcId="385" iconId="1" str="看来…关于究极石的传闻是真的。">		
+						<choice str="究极石？" action="finish_4294">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4295_AfterShouWangZhe"] = <config>
+					<context npcId="1095" iconId="8" str="陨石和西泽尔都被带走了！！！！"/>
+					<context npcId="1295" iconId="1" str="他们消失的方向，似乎正是通往天启神界的接天之廊！"/>
+					<context npcId="385" iconId="1" str="西泽尔…反正我们迟早也要去天启神界，先追上再说！"/>
+					<context npcId="1295" iconId="1" str="慢！贸然前往不一定有好结果。"/>
+					<context npcId="1295" iconId="1" str="方才那两个影子恐怕与某个宇宙势力有关，不可轻举妄动。">
+						<choice str="那要怎么办才好？">
+							<context npcId="1295" iconId="1" str="我和兰丁兵分两路。兰丁找其它英雄王寻求帮助，我前往接天之廊，追回陨石！"/>
+							<context npcId="385" iconId="1" str="这样确实比较妥当。"/>
+							<context npcId="1295" iconId="1" str="事不宜迟，我们快点行动吧！#username#，你要来吗？">
+								<choice str="当然！(*^_^*) " action="show_4296_YuGao_finish">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4295_AfterYunShiDeYouLai"] = <config>
+					<context npcId="1095" iconId="6" str="就是可以变为神照修罗王那样子吗？"/>
+					<context npcId="385" iconId="1" str="没错…我和修罗都很担心这块石头落入魔神之类亚比手中，于是四处寻找陨石下落。追着它来到伏天之城，没想到还是让魔神抢先一步。"/>
+					<context npcId="1095" iconId="1" str="魔神虽然获得了陨石的力量，但似乎并没有究极进化…"/>
+					<context npcId="385" iconId="1" str="我想，并不是所有的亚比都能究极进化，这块石头会选择&lt;font color='#FF0000'&gt;&lt;b&gt;真正的强者&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;！魔神那肉身和灵魂都残破不堪的亚比，不配得到这股力量。"/>
+					<context npcId="1294" iconId="3" str="原来这股力量来自天启神界…那是个怎样的地方？"/>
+					<context npcId="385" iconId="1" str="你可曾听说过‘天启’这个神？"/>
+					<context npcId="1294" iconId="3" str="嗯？天启？相对我那个时代，应该算上古中的上古了吧？"/>
+					<context npcId="385" iconId="1" str="天启神界是天启神创造的世界，是一个属于‘神’的世界，也是天启神沉眠之地。"/>
+					<context npcId="385" iconId="1" str="传闻天启神界上有四个亚比代替天启神守护天启神界,叫‘天启&#10;四皇’。"/>
+					<context npcId="1294" iconId="12" str="喔~居然有这样奇妙的地方…还挺想去观光一下~"/>
+					<context npcId="385" iconId="1" str="我们现在就在天启神界脚下！">
+						<choice str="什么？！">
+							<context npcId="385" iconId="1" str="这座伏天之城正是受了天启神界力量影响，才能悬浮在半空中。"/>
+							<context npcId="385" iconId="1" str="伏天之城最高的地方叫接天之廊，传言那是通往天启神界的唯一通道！"/>
+							<context npcId="1294" iconId="1" str="喔~既然那么近，又跟这陨石有关，不妨一起顺路去看看！"/>
+							<context npcId="1095" iconId="1" str="快看…！天边好像出现了奇怪的影子！">
+								<choice str="那是什么东西(⊙_⊙)？" action="finish_4295">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4298_AfterMeiZiDeXianJing"] = <config>
+					<context npcId="1082" iconId="27" str="呜呜…伊乐现在眼冒金星、站立不稳。"/>
+					<context npcId="1294" iconId="3" str="莓子~这样玩下去我们可不是你的对手呀…不如用一个简单的游戏一决胜负吧！"/>
+					<context npcId="1301" iconId="1" str="什么游戏呀？"/>
+					<context npcId="1294" iconId="2" str="玩个大家都会的游戏吧——剪刀石头布。"/>
+					<context npcId="1294" iconId="1" str="不过我只出&lt;font color='#FFFFFF'&gt;&lt;b&gt;布&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，出别的就算我输。赢了让我们走，输了任你处置，打平互不干涉，好不好？">
+						<choice str="只出布…西泽尔，你没有弄错吧！">
+							<context npcId="1301" iconId="1" str="那可是你自己说的喔！不准反悔！">
+								<choice str="好紧张啊！" action="play_4298_ShiTouJianZiBu">							
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4298_AfterShiTouJianZiBu"] = <config>
+					<context npcId="1294" iconId="10" str="呯！锤子对剪刀，莓子输了！"/>
+					<context npcId="1301" iconId="2" str="输的是你才对！你明明说好只出布的！"/>
+					<context npcId="1294" iconId="15" str="莓子说得对~我出了锤子，也输了——可莓子输了我也输了，最后不就是&lt;font color='#FFFFFF'&gt;&lt;b&gt;平手&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;了吗？"/>
+					<context npcId="1294" iconId="2" str="所以你不能再干涉我们啦。">
+						<choice str="西泽尔，干得漂亮！">
+							<context npcId="1301" iconId="3" str="这…"/>
+							<context npcId="1301" iconId="4" str="呜哇哇哇，西泽尔耍赖！西泽尔耍赖！">
+								<choice str="这是什么情况！？" action="finish_4298">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4299_AfterTuRuQiLaiDeYunShi"] = <config>
+					<context npcId="1082" iconId="8" str="陨石竟然是座飞船！——飞船里居然还有一只小亚比！"/>
+					<context npcId="1294" iconId="4" str="等等，怎么一下子冒出那么多东西？"/>
+					<context npcId="1299" iconId="1" str="西泽尔，拦住那两个&lt;font color='#FF6600'&gt;&lt;b&gt;星际守望者&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，别让他们夺走&lt;font color='#FF6600'&gt;&lt;b&gt;究极石&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;！"/>
+					<context npcId="1294" iconId="3" str="哇，这种搭讪方式还是第一次见…"/>
+					<context npcId="1294" iconId="4" str="等等！…究极石？星际守望者？西泽尔？这句信息量略大…"/>
+					<context npcId="1082" iconId="1" str="伊乐现在看来，那只小亚比似乎是陨石，不，是飞船主人，这两只家伙想要抢它东西。"/>
+					<context npcId="1299" iconId="1" str="我叫天天，可不叫小亚比。"/>
+					<context npcId="1295" iconId="1" str="总之，现在要全力对付这两只大家伙。"/>
+					<context npcId="1297" iconId="1" str="嗬…长剑在低鸣，似乎嗅到了同类的气息呢…"/>
+					<context npcId="1296" iconId="1" str="挚友哟，请谨记你的使命。">
+						<choice str="感觉来者不善！" action="finish_4299">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4300_AfterShenZhiYanWuLiEr"] = <config>
+					<context npcId="1297" iconId="1" str="神照修罗王，有你这样的对手，是神焰天使乌利的荣幸。"/>
+					<context npcId="1082" iconId="1" str="神焰天使乌利怎么不打了…是要认输吗？"/>
+					<context npcId="1294" iconId="2" str="不。手中无剑，心中有剑。那是战士神焰天使乌利致以对手的敬意，更是对神照修罗王提出的挑战！">
+						<choice str="西泽尔好像很了解啊！" action="finish_4300">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4301_AfterXiaoXiaoDeYouQing"] = <config>
+					<context npcId="1294" iconId="9" str="就这样冲上去，还真是不怕死啊。"/>
+					<context npcId="1299" iconId="1" str="死的可未必是我，别小看我了。">		
+						<choice str="西泽尔突然变得好严肃啊！" action="finish_4301">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4301_AfterZhengDuoJiuJiShi"] = <config>
+					<context npcId="1296" iconId="1" str="究极石到手了。走吧，挚友。"/>
+					<context npcId="1299" iconId="2" str="趁我不注意拿走了究极石…魂王天使雷米…太卑鄙了！"/>
+					<context npcId="1298" iconId="1" str="我与神照修罗王的胜负尚未见分晓，你怎么可以…"/>
+					<context npcId="1296" iconId="1" str="神焰天使乌利，你可记得我们当初的誓言？"/>
+					<context npcId="1298" iconId="1" str="…我们只为正义与公理而战，绝不为财富，也绝不为自私的理由而战。"/>
+					<context npcId="1296" iconId="1" str="你与神照修罗王的决斗在我看来对任务毫无帮助！带上究极石走吧，神焰天使乌利。"/>
+					<context npcId="1299" iconId="1" str="偷了东西就想跑？我天天才不会放过你们！">
+						<choice str="天天,冷静啊！" action="play_4301_XiaoXiaoDeYouQing">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4302_AfterShouWeiZheZiShi"] = <config>
+					<context npcId="1299" iconId="1" str="太晚了，我们现在攻击不了魂王天使雷米！反而被它压制了！"/>
+					<context npcId="1300" iconId="1" str="空间涡流…把十字盾与你们间隔的空间扭曲，让它无法到达地面？…不愧是天启神界的小界主。"/>
+					<context npcId="1294" iconId="6" str="这只小亚比还是天启神界的…小界主？"/>
+					<context npcId="1299" iconId="3" str="我的力量还不够强…大家都会被压成肉泥的！"/>
+					<context npcId="1082" iconId="22" str="魂王天使雷米！你们不是只为正义与公理而战的守望者吗，难道就看着我们被活活压死！？"/>
+					<context npcId="1300" iconId="1" str="作为受害者的我只是在自卫罢了。">
+						<choice str="怎么感觉魂王天使雷米比神焰天使乌利可怕多了…！" action="finish_4302">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4303_AfterHunZhiWangLeiMiEr"] = <config>
+					<context npcId="1082" iconId="1" str="呜——全身无法动弹！…碎掉的盾牌居然变成束缚的光环…"/>
+					<context npcId="1299" iconId="1" str="…其实，魂王天使雷米可以随意控制化身的形状…"/>	
+					<context npcId="1294" iconId="14" str="天启神界的小界主,能不能一次把技能说完？…如果还有下次…"/>	
+					<context npcId="1299" iconId="1" str="魂王天使雷米现在如果使用最后的主动技能天堂审判…我们都将必死无疑…">		
+						<choice str="我们要完蛋了吗！？" action="finish_4303">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4304_AfterLeiMiErTuiChang"] = <config>
+					<context npcId="1294" iconId="14" str="魂王天使雷米走了…"/>
+					<context npcId="1082" iconId="1" str="咦！？四周怎么晃动起来！"/>
+					<context npcId="1295" iconId="1" str="与神焰天使乌利和魂王天使雷米的战斗，恐怕让接天之廊撑不下去了…"/>
+					<context npcId="1294" iconId="14" str="啧，小肚鸡肠的魂王天使雷米…不想主动审判我们，倒想把我们困住，活活被落石砸死。"/>
+					<context npcId="1082" iconId="1" str="呜呜，难道这里就是我们的墓地？"/>
+					<context npcId="1302" iconId="1" str="不会的。">
+						<choice str="谁的声音！？" action="finish_4304">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4305_AfterQiLingWangJieWei"] = <config>
+					<context npcId="1082" iconId="6" str="是奇灵王！它解开了魂王天使雷米的束缚！"/>
+					<context npcId="560" iconId="1" str="神照修罗王，你面对敌人还是太大意。"/>
+					<context npcId="1295" iconId="1" str="知道了…只是一时失手。"/>
+					<context npcId="1299" iconId="1" str="刚才的事，谢谢大家了。"/>
+					<context npcId="1294" iconId="2" str="原来天启神界的小界主也会说谢谢喔。"/>
+					<context npcId="560" iconId="1" str="你们的事我听兰丁说了——究极石现在是被谁拿去了？"/>
+					<context npcId="1294" iconId="1" str="两个自称“星际守望者”的家伙，叫什么…神焰天使乌利和魂王天使雷米。"/>
+					<context npcId="560" iconId="1" str="星际守望者？"/>
+					<context npcId="1299" iconId="1" str="你们都没有听说过星际守望者？">
+						<choice str="没听说过(⊙_⊙)？" action="show_4305_XingJiShouWangZhe">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4305_AfterXingJiShouWangZhe"] = <config>
+					<context npcId="1299" iconId="1" str="究极石能改变亚比的基因使其究极进化，守望者们觉得究极石会破坏平衡。所以要带走它！"/>
+					<context npcId="1299" iconId="1" str="但属于天启神界的东西，怎么样也轮不到它们插手！"/>
+					<context npcId="560" iconId="1" str="原来如此——事不宜迟，我们快点追上去！">
+						<choice str="好！这就走！" action="show_4305_yugao_finish">
+						</choice>
+					</context>
+				</config>;
+         talk["0_4307_AfterJueDouChang"] = <config>
+					<context npcId="1300" iconId="1" str="很久以前，勇士就在牢笼中厮杀来定输赢。如果你们真的是至死贯彻自我意志的勇士，就在这牢笼里一决生死吧！"/>
+					<context npcId="1294" iconId="14" str="这种变态的场地…雷米你真的是天使？"/>
+					<context npcId="1300" iconId="1" str="唯一的忠告就是&lt;font color='#FF6600'&gt;&lt;b&gt;不要随意离开结界范围&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;。你们中谁敢与神焰天使乌利一战！？"/>
+					<context npcId="1299" iconId="1" str="当然是——"/>
+					<context npcId="1305" iconId="1" str="这场战斗…由我奇灵王应下吧。">
+						<choice str="奇灵王！" action="finish_4307"/>
+					</context>
+				</config>;
+         talk["0_4308_AfterKunShouZhiDou"] = <config>
+					<context npcId="1294" iconId="16" str="落到神焰天使乌利身上的攻击像水一样渗进去了！难道那就是&lt;font color='#FF6600'&gt;&lt;b&gt;未来的&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;…"/>
+					<context npcId="1295" iconId="1" str="等等！奇灵王越过结界的部分…在消失！"/>
+					<context npcId="1300" iconId="1" str="哈哈，这是真正的困兽之斗啊！想救同伴的话，在越过结界时可要做好形神俱灭的准备啊。"/>
+					<context npcId="1299" iconId="1" str="印象里星际守望者可不是这样残暴的亚比！"/>
+					<context npcId="1294" iconId="1" str="也许是究极石对乌利和雷米施加了影响…"/>
+					<context npcId="1082" iconId="1" str="究极石和守望者都变得好奇怪啊…究竟是怎么回事？">
+						<choice str="这该怎么办？ " action="finish_4308"/>
+					</context>
+				</config>;
+         talk["0_4309_AfterChuangShengTianQiLing"] = <config>
+					<context npcId="1296" iconId="2" str="没想到…亲手设下的牢笼最后竟差点害死挚友…"/>
+					<context npcId="1297" iconId="2" str="不是你的错，挚友…你和我刚才都被究极石上的黑暗力量迷惑了…"/>
+					<context npcId="1296" iconId="2" str="创圣天奇灵…多亏你，我和乌利才没有继续被黑暗力量所控制…救命之恩，魂王天使雷米记下了。">
+						<choice str="黑暗力量？">
+							<context npcId="1306" iconId="1" str="黑暗力量并没能完全控制究极石，正是这样我才有反击的机会。"/>
+							<context npcId="1296" iconId="2" str="不管怎样…我们输了，按照约定，这颗石头交给你们了。"/>
+							<context npcId="1297" iconId="2" str="这块石头上的黑暗力量…你们都看到了…希望你们能做出比我们更好的决定…">
+								<choice str="它们是要走了吗？" action="play_4309_LiKaiChangJing"/>
+							</context>				
+						</choice>
+					</context>
+				</config>;
+         talk["0_4309_AfterLiKaiChangJing"] = <config>
+					<context npcId="1294" iconId="17" str="附在究极石上的黑暗力量么…">
+						<choice str="我们快取回究极石吧！" action="finish_4309"/>
+					</context>
+				</config>;
+         talk["0_4310_AfterBianYi"] = <config>
+					<context npcId="1082" iconId="1" str="难道刚才那股黑暗力量又在试图控制究极石？"/>
+					<context npcId="1299" iconId="1" str="这种情况以前从没发生过…"/>
+					<context npcId="1306" iconId="1" str="看来传言说的没错…"/>
+					<context npcId="1306" iconId="1" str="大家都请退下吧…这块被诅咒的石头必须立刻被销毁。"/>
+					<context npcId="1299" iconId="1" str="你说什么！？"/>
+					<context npcId="1082" iconId="1" str="创圣天奇灵可是靠着它才打败了星际守望者啊！"/>
+					<context npcId="1294" iconId="1" str="创圣天奇灵，你是担心我们会像守望者那样，成为黑暗力量的傀儡吗？"/>
+					<context npcId="1306" iconId="1" str="没错。等到黑暗力量完全控制这块石头，就太晚了！"/>
+					<context npcId="1295" iconId="1" str="销毁究极石…我拒绝！">
+						<choice str="神照修罗王！？">
+							<context npcId="1295" iconId="1" str="记得你曾经告诉我，不在未犯罪时宣判其有罪。"/>
+							<context npcId="1295" iconId="1" str="即使它真是传言中的诅咒之石，也不可在现在就抹杀它所有的可能性——就算被黑暗力量污染，也应先找出清除这股黑暗力量的做法！">
+								<choice str="气氛好像紧张起来了！" action="finish_4310"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4311_AfterShiTuDuiJue"] = <config>
+					<context npcId="1299" iconId="1" str="西泽尔，把究极石还给我。"/>
+					<context npcId="1294" iconId="1" str="大家都冷静一下，不要输给这块究极石挑起的战意！">
+						<choice str="西泽尔…" action="finish_4311"/>
+					</context>
+				</config>;
+         talk["0_4312_AfterSiHuangChuanShuo"] = <config>
+					<context npcId="1299" iconId="1" str="究极石是我唯一对抗达斯特的筹码…我带着究极石离开天启神界，希望能找到同伴，一起去游说四皇，先达斯特一步得到那股究极力量！"/>
+					<context npcId="1299" iconId="1" str="但是，究极石变成现在这样…天启神界那边的情况也不知怎么样了！">
+						<choice str="原来这都是达斯特的阴谋！" action="finish_4312"/>
+					</context>
+				</config>;
+         talk["0_4313_AfterKaiQiTianQiZhiMen"] = <config>
+					<context npcId="1082" iconId="1" str="神照修罗王，创圣天奇灵，等着我们的好消息吧。"/>
+					<context npcId="1295" iconId="1" str="路上小心。"/>
+					<context npcId="1306" iconId="1" str="希望你们能让我不会懊悔今天的决定。"/>
+					<context npcId="1294" iconId="1" str="哈哈，这可说不定哦~#username#，我们出发吧！">
+						<choice str="天启神界，我来了！" action="show_4313_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_4317_Afterzhandou0"] = <config>
+					<context npcId="720" iconId="1" str="可恶！我堂堂雷帝神，竟然对它毫无还手之力！"/>
+					<context npcId="210" iconId="3" str="雷帝神，清醒过来。在没出手前，你已经陷入它的幻术中了。"/>
+					<context npcId="210" iconId="3" str="在你出手之前，所有的招数都已经被意念控制住了。"/>
+					<context npcId="720" iconId="1" str="可恶，竟敢对我使用这些小花招！"/>
+					<context npcId="1308" iconId="2" str="……看来这次的敌手，我必须使出全力对付了。"/>
+					<context npcId="1294" iconId="5" str="小心！白皇的究极之力开始凝聚爆发了！">
+						<choice str="唔……整个幻境都开始震动了！" action="play_4317_JiuJiBianShen_finish"/>
+					</context>
+				</config>;
+         talk["0_4318_AfterHuanShuNiZhuan"] = <config>
+					<context npcId="1294" iconId="19" str="怎么到达这个时空后，总是遇到些恐怖的战斗啊……"/>
+					<context npcId="720" iconId="1" str="黑王子殿下，没想到它竟然也能使用暴雷之力……下次请不要为我的疏忽买单了。"/>
+					<context npcId="210" iconId="3" str="无妨。你可知它在用幻术控制你的行动，那个暴雷是你自己降下的！"/>
+					<context npcId="1308" iconId="2" str="这些都是哥哥…星瞬告诉你的吗？！"/>
+					<context npcId="210" iconId="3" str="我还知道你们家族的宿命。拥有这种实力，要去背负愚蠢的宿命，真是太可惜了。"/>
+					<context npcId="1308" iconId="3" str="这些与你们无关！"/>
+					<context npcId="210" iconId="3" str="拖延的目的已经达成。我会转告幻尊星瞬，这段恩怨将由你们兄弟来解决。"/>
+					<context npcId="1308" iconId="3" str="拖延？！"/>
+					<context npcId="210" iconId="3" str="哼，在我们交战的时候，幻尊星瞬应该已经攻破白皇殿了。"/>
+					<context npcId="1308" iconId="3" str="什么？！白皇殿竟然……"/>
+					<context npcId="1299" iconId="5" str="居然是缓兵之计！白皇殿的究极石可能被夺走了！"/>
+					<context npcId="1294" iconId="5" str="幻术空间开始震动了！看来白皇的情绪非常强烈！">
+						<choice str="大家小心！" action="play_4318_XingYeBengKui_finish"/>
+					</context>
+				</config>;
+         talk["0_4319_AfterJiYiShuiPian"] = <config>
+					<context npcId="1309" iconId="2" str="啊！哥哥和我的记忆都摔碎了呀！"/>
+					<context npcId="1082" iconId="1" str="这不是小时候的白皇星焰吗？它哭得好伤心。"/>
+					<context npcId="1294" iconId="1" str="看来我们陷入了白皇的回忆里，如果帮它平复心情，或许我们就能回到现实了！"/>
+					<context npcId="1294" iconId="2" str="小家伙，别哭啦，我们帮你把相框拼起来吧。"/>
+					<context npcId="1299" iconId="7" str="小星焰，我也可以帮你哦！"/>
+					<context npcId="1309" iconId="2" str="真的吗？谢谢大哥哥们。星瞬哥哥一定会很开心的。"/>
+					<context npcId="1082" iconId="20" str="西泽尔，你怎么随身带着胶水啊？"/>
+					<context npcId="1294" iconId="3" str="逃跑的时候把胶水洒在地上，敌人不小心踩到就会扑倒啦……">
+						<choice str="你的花样还真多……" action="enter_4319_jiaohu_finish"/>
+					</context>
+				</config>;
+         talk["0_4321_AfterSuMing"] = <config>
+					<context npcId="1299" iconId="6" str="父亲它从来没有说过，你背负了这样的命运……"/>
+					<context npcId="1308" iconId="6" str="不需要难过，天天。我愿意为了守护家族而开启力量。"/>
+					<context npcId="1308" iconId="2" str="时间不多了，星瞬已经在攻打白皇殿，我必须马上回去。"/>
+					<context npcId="1082" iconId="38" str="我们也来帮忙，不管什么困难，大家都可以一起战胜的！"/>
+					<context npcId="1294" iconId="2" str="就是这样，同伴是最珍贵、最强大的力量！">
+						<choice str="我们出发吧！" action="play_4321_yugao_finish"/>
+					</context>
+				</config>;
+         talk["0_4328_AfterHeiAnQiShiDengChang"] = <config>
+					<context npcId="1294" iconId="19" str="这么可怕的家伙究竟有多少个啊？这些怪物聚集在一起简直是犯规。"/>
+					<context npcId="1299" iconId="1" str="不管什么组织，我都不会让你们危害我们天启神界！"/>
+					<context npcId="1308" iconId="3" str="星瞬！想不到你在黑暗之路上越走越远，竟然会反攻家族！"/>
+					<context npcId="1310" iconId="2" str="任何禁锢我们兄弟宿命的东西，我都不会让它存在！即使是家族！"/>
+					<context npcId="1310" iconId="2" str="就让你看看，愚蠢的“家族”之力在无尽的黑暗面前是多么渺小吧！"/>
+					<context npcId="1308" iconId="3" str="我绝对不会让你染指究极石！">
+						<choice str="要开战了!" action="play_4328_XiongDiBianSheng_finish"/>
+					</context>
+				</config>;
+         talk["0_4329_AfterDiKang"] = <config>
+					<context npcId="1310" iconId="7" str="想不到杂鱼也有这么强的生命力，真是值得赞赏。"/>
+					<context npcId="1294" iconId="8" str="过奖了，怎么比得上你这种恐怖的怪物。"/>
+					<context npcId="1308" iconId="7" str="哥哥，够了！不要再伤害我的朋友们！"/>
+					<context npcId="1310" iconId="7" str="朋友？你是说这群弱小的，连自己都无法拯救的蝼蚁？"/>
+					<context npcId="1310" iconId="7" str="星焰！在这个世上，只有我在乎你的死活，只有我们兄弟的生命相连！"/>
+					<context npcId="1299" iconId="8" str="胡说八道！你明明就是意图毁灭神界的敌人！"/>
+					<context npcId="1052" iconId="8" str="#username#，大家都在战斗，我们也一起上！">
+						<choice str="好，快点击败这个家伙！" action="fight_4330_zhandou0_finish"/>
+					</context>
+				</config>;
+         talk["0_4329_AfterHeiAnZhili"] = <config>
+					<context npcId="1310" iconId="7" str="星焰，看见了吧？！这就是我粉碎一切虚伪正义的决心。"/>
+					<context npcId="1308" iconId="7" str="哥哥……为什么……"/>
+					<context npcId="1310" iconId="7" str="只有敢于舍弃，才能得到！我舍弃了家族，终于得到了自由和力量！">
+						<choice str="怎么办！白皇被束缚住了！" action="finish_4329"/>
+					</context>
+				</config>;
+         talk["0_4329_AfterHeiQiShi"] = <config>
+					<context npcId="1308" iconId="2" str="哥哥的同伴，都是一群实力堪称宇宙顶级的家伙。"/>
+					<context npcId="1082" iconId="23" str="突然感觉好可怕……从来没有遇到过这种级别的敌人。"/>
+					<context npcId="1299" iconId="1" str="不管敌人有多强，我都要召唤天启之神，守护好整片神界！"/>
+					<context npcId="1294" iconId="3" str="话说，“龙皇”又是怎样的强者？"/>
+					<context npcId="1308" iconId="6" str="&lt;font color='#FF6600'&gt;&lt;b&gt;龙皇&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，那是一个不断追求“最强”的武者。"/>
+					<context npcId="1299" iconId="1" str="在我所知的格斗家中，龙皇在“武技”领域是无人能敌的！"/>
+					<context npcId="1082" iconId="39" str="龙皇这么强，肯定可以帮助我们对付那些敌人！"/>
+					<context npcId="1308" iconId="6" str="天天，&lt;font color='#FF6600'&gt;&lt;b&gt;两个月后&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，将是神界&lt;font color='#FF6600'&gt;&lt;b&gt;四星聚会&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;的时刻。"/>
+					<context npcId="1308" iconId="6" str="我答应你，等修复好白皇殿，我会赶去天启神殿，与你们会合。"/>
+					<context npcId="1299" iconId="7" str="放心吧！&lt;font color='#FF6600'&gt;&lt;b&gt;两个月后&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，我一定可以说服四皇！"/>
+					<context npcId="1294" iconId="12" str="就这样约定了吧。不抢先一步，说不定龙皇殿也会遭到袭击哦。"/>
+					<context npcId="1299" iconId="7" str="西泽尔、伊乐、#username#，我们出发吧！">
+						<choice str="出发吧！" action="play_4334_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_4329_Afterzhandou1"] = <config>
+					<context npcId="1310" iconId="4" str="星焰……家族千万年的究极之力完全爆发，你已经完全压制我了。"/>
+					<context npcId="1308" iconId="2" str="哥哥。就让我为这一切做一个了断吧！">
+						<choice str="要击败幻尊星瞬了！" action="play_4332_ShengFuYiFeng_finish"/>
+					</context>
+				</config>;
+         talk["0_4337_AfterHeiQiShiDengChang"] = <config>
+					<context npcId="1299" iconId="5" str="果然！又是你们这群黑骑士！"/>
+					<context npcId="1320" iconId="1" str="哼，小界主和未来英雄王，你们来迟了。"/>
+					<context npcId="1319" iconId="1" str="啊？！周围什么时候多出一群人了？"/>
+					<context npcId="1299" iconId="4" str="龙皇辉斗！你到现在才发现我们吗！"/>
+					<context npcId="1319" iconId="1" str="这不是小界主吗？什么时候出现在这里的？ "/>
+					<context npcId="1082" iconId="37" str="龙皇真的完全沉醉在决斗里了。"/>
+					<context npcId="1294" iconId="3" str="它战斗外的反应真是格外的迟钝呢。">
+						<choice str="所以我们刚刚一直在自言自语吗！" action="finish_4337"/>
+					</context>
+				</config>;
+         talk["0_4338_AfterTouXi"] = <config>
+					<context npcId="1082" iconId="29" str="可恶的暗行罗刹，竟然偷袭我们！"/>
+					<context npcId="1299" iconId="5" str="卑鄙的家伙！玩这种偷袭的小把戏，你还敢自称是武者！"/>
+					<context npcId="1294" iconId="2" str="果然，“天罪”的家伙都是一群怪物，不过这是一个更彻底的怪物。"/>
+					<context npcId="1294" iconId="2" str="如果被这种力道直接打中，怕是会粉身碎骨。你还真没有留情呢。"/>
+					<context npcId="1320" iconId="1" str="留情？武技的最终目的，就是杀死所有对手，无论用什么手段。">
+						<choice str="你这个无耻的家伙！" action="finish_4338"/>
+					</context>
+				</config>;
+         talk["0_4340_Afterzhandou0"] = <config>
+					<context npcId="1320" iconId="2" str="竟然在一瞬间爆发出这么强的实力，我大意了。"/>
+					<context npcId="1319" iconId="2" str="真正的武者，就应该要堂堂正正面对挑战，正面击垮对手！"/>
+					<context npcId="1320" iconId="2" str="龙皇辉斗，可我和你的“武道”是不同的！我只需要胜利！"/>
+					<context npcId="1320" iconId="2" str="小界主，你就乖乖成为我的人质，让龙皇交出究极石吧！"/>
+					<context npcId="1294" iconId="20" str="天天！小心！它朝我们这边攻过来了！">
+						<choice str="竟然又要偷袭！" action="play_4340_LongHuangDeFenNu_finish"/>
+					</context>
+				</config>;
+         talk["0_4342_AfterShenJieWeiJi"] = <config>
+					<context npcId="1319" iconId="4" str="……感觉卷进好麻烦的事情里了，我只想好好修行自己的武技啊。"/>
+					<context npcId="1299" iconId="1" str="不行！这关乎神界的安危，&lt;font color='#FF6600'&gt;&lt;b&gt;两个月后&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，我们必须齐聚天启神殿！"/>
+					<context npcId="1319" iconId="1" str="既然这么说，那就来一场热血的考验吧！"/>
+					<context npcId="1299" iconId="2" str="考验？！"/>
+					<context npcId="1319" iconId="1" str="只要你们通过我的实力考验，我就答应你们的请求。">
+						<choice str="龙皇的考验？！" action="play_4342_yugao_finish"/>
+					</context>
+				</config>;
+         talk["0_4344_AfterLongHuangDeGuLv"] = <config>
+					<context npcId="1299" iconId="1" str="好，我接受你的试炼，龙皇！">
+						<choice str="加油！天天！" action="finish_4344"/>
+					</context>
+				</config>;
+         talk["0_4345_AfterLongHuangBianShen"] = <config>
+					<context npcId="1319" iconId="7" str="未来英雄王，你成功激起我的斗志了，现在就来看看我的实力够不够吧！"/>
+					<context npcId="1294" iconId="22" str="激将法好像弄巧成拙了……"/>
+					<context npcId="1299" iconId="1" str="哼，小聪明终于失效了，早就告诉你四皇不是一般的存在。"/>
+					<context npcId="1319" iconId="7" str="来吧！只要你们承受得住我全力一拳，我就答应你们！">
+						<choice str="龙皇向我们下了战书！" action="finish_4345"/>
+					</context>
+				</config>;
+         talk["0_4346_AfterChengShouYiJi"] = <config>
+					<context npcId="1082" iconId="8" str="天天！"/>
+					<context npcId="1299" iconId="8" str="不行，我还没有进化，力量没法抵挡住这一击。"/>
+					<context npcId="1294" iconId="20" str="天天，让开！让我来！"/>
+					<context npcId="1319" iconId="7" str="好，未来英雄王终于上场了。"/>
+					<context npcId="1294" iconId="12" str="承受住一拳就可以吗……不过我刚好不擅长防御呢，真头痛。">
+						<choice str="西泽尔好像有新的方法？" action="finish_4346"/>
+					</context>
+				</config>;
+         talk["0_4347_AfterXiZerQiXi"] = <config>
+					<context npcId="1294" iconId="8" str="可恶，行不通啊，速度和力量的差距也太大了吧。"/>
+					<context npcId="1299" iconId="8" str="西泽尔，换我来！"/>
+					<context npcId="1319" iconId="2" str="你们……还是没有找到变强的方法啊。">
+						<choice str="这种车轮战真的能奏效吗？" action="finish_4347"/>
+					</context>
+				</config>;
+         talk["0_4348_AfterBaoHuTianTian"] = <config>
+					<context npcId="1299" iconId="8" str="西泽尔！"/>
+					<context npcId="1294" iconId="8" str="真不让人省心……但我已经不想再失去同伴了，无论在未来，还是现在！"/>
+					<context npcId="1319" iconId="2" str="敌人不会留情，散沙一样的作战方式，只会白白送死！"/>
+					<context npcId="1082" iconId="41" str="#username#，我们也一起上吧！">
+						<choice str="好！龙皇！我们一起来接受你的试炼！" action="fight_4348_zhandou_finish"/>
+					</context>
+				</config>;
+         talk["0_4349_AfterShiLianDeYiYi"] = <config>
+					<context npcId="1299" iconId="9" str="我，通过考验了？"/>
+					<context npcId="1319" iconId="1" str="战斗，是为了守护重要的东西，而同伴才是最强的力量。"/>
+					<context npcId="1299" iconId="8" str="同伴……守护神界，是为了守护着神界里的大家。"/>
+					<context npcId="1319" iconId="1" str="没错！要抗衡强大的敌人，别忘记同伴之间的协助才是最重要的！"/>
+					<context npcId="1294" iconId="21" str="天天，你终于明白这个试炼的意义了。"/>
+					<context npcId="1082" iconId="39" str="原来龙皇的试炼，是想让我们明白伙伴的意义。">
+						<choice str="这个试炼真是太艰难了…" action="finish_4349"/>
+					</context>
+				</config>;
+         talk["0_4350_AfterBuSiChuanShuo"] = <config>
+					<context npcId="1319" iconId="1" str="总之，雀皇因为它的重生神力，是我们四皇里最受世人追崇的一个。"/>
+					<context npcId="1299" iconId="1" str="不过雀皇的涅槃神力并不会轻易地使用。"/>
+					<context npcId="1082" iconId="39" str="真的存在这样拥有重生能力的神级亚比吗？"/>
+					<context npcId="1319" iconId="1" str="它的恢复能力也是十分惊人的，基本上可以瞬间治愈所有的伤口。"/>
+					<context npcId="1294" iconId="3" str="不知道这次又会有什么困难等待我们。"/>
+					<context npcId="1319" iconId="1" str="不管怎么样，两个月后见吧，希望你们一路顺利。"/>
+					<context npcId="1319" iconId="1" str="记住今天的考验，遇到困难时要相信、守护身边的同伴！"/>
+					<context npcId="1299" iconId="7" str="谢谢你，辉斗！大家，我们出发吧！">
+						<choice str="好，出发吧！" action="play_4350_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_4352_AfterTianZuiChuXian"] = <config>
+					<context npcId="864" iconId="1" str="哼，来得正好，我还在想怎么能找到你们这帮“天罪”的黑骑士。"/>
+					<context npcId="863" iconId="1" str="阿风！不要大意，情报里这些家伙的战斗力已经超出所有人想象。"/>
+					<context npcId="1310" iconId="1" str="幻尊星瞬。初次见面，王牌战队的两位上古守护者。"/>
+					<context npcId="1320" iconId="1" str="呵呵，想到能亲手解决大名鼎鼎的王牌战队，真叫人兴奋。">
+						<choice str="这是白皇星焰的哥哥，幻尊星瞬！还有暗行罗刹！" action="play_4352_HeiQiSiDengChang_finish"/>
+					</context>
+				</config>;
+         talk["0_4353_AfterHuanZhunXingShunBianShen"] = <config>
+					<context npcId="863" iconId="1" str="这就是传说中的究极之力吗……完全超乎想象。"/>
+					<context npcId="1294" iconId="20" str="星瞬的力量，竟然在短时间内又强大了许多倍……"/>
+					<context npcId="1320" iconId="1" str="哼，这才是“混沌之镜”的真正实力，它可是盟主最器重的家伙之一。"/>
+					<context npcId="1310" iconId="7" str="今天就让你们明白，究极之力真正的可怕之处。"/>
+					<context npcId="864" iconId="1" str="阿月，小心！这个家伙的力量非同寻常！">
+						<choice str="神武月，幻尊星瞬开始攻击了！" action="play_4353_JiaoShou_finish"/>
+					</context>
+				</config>;
+         talk["0_4354_AfterZhanWuYanBeiXi"] = <config>
+					<context npcId="1320" iconId="1" str="战斗里左顾右盼的，可是会受重创的噢。"/>
+					<context npcId="864" iconId="4" str="可恶……你这个卑鄙的家伙。"/>
+					<context npcId="863" iconId="5" str="阿风，不要管我！你们先走！"/>
+					<context npcId="1320" iconId="1" str="哈哈哈，真是伟大，不过今天你们都会死在这里！"/>				
+					<context npcId="1310" iconId="7" str="我们的目的只是延阻对方，不要浪费时间了！"/>				
+					<context npcId="1320" iconId="1" str="我可不像你那么心软，好不容易有解决对手的机会，怎么可能放过。">
+						<choice str="可恶的暗行罗刹！" action="finish_4354"/>
+					</context>
+				</config>;
+         talk["0_4355_AfterZhengTuo"] = <config>
+					<context npcId="1082" iconId="39" str="神武月挣脱束缚了！"/>
+					<context npcId="1299" iconId="1" str="还有一点机会！千万不能放弃！我们也一起上！"/>
+					<context npcId="1294" iconId="20" str="虽然是死战，但也不能逞强！"/>
+					<context npcId="864" iconId="4" str="哼，明刀明枪战一场吧！阿月，记住我们的三个约定。"/>
+					<context npcId="863" iconId="5" str="阿风，放心，你千万不能死！"/>
+					<context npcId="1320" iconId="1" str="幻尊星瞬，现在你也不得不出手了吧？"/>
+					<context npcId="1310" iconId="7" str="星焰，原谅我吧……">
+						<choice str="我们上吧！" action="fight_4355_zhandou0_finish"/>
+					</context>
+				</config>;
+         talk["0_4356_AfterWuShenYueDeJueYi"] = <config>
+					<context npcId="864" iconId="4" str="阿月！！！"/>
+					<context npcId="863" iconId="5" str="……"/>
+					<context npcId="1082" iconId="31" str="神武月！！"/>
+					<context npcId="1320" iconId="1" str="哼，想不到多了个替死鬼。"/>
+					<context npcId="1310" iconId="7" str="……看来我在星焰心目中，只能成为一个恶魔了。"/>				
+					<context npcId="1294" iconId="8" str="这么重的致命伤，恐怕……">
+						<choice str="快救救神武月！" action="finish_4356"/>
+					</context>
+				</config>;
+         talk["0_4357_AfterLiKai"] = <config>
+					<context npcId="864" iconId="4" str="阿月，记住我们的三个约定！你一定不能死！"/>
+					<context npcId="863" iconId="5" str="阿风……一直受到你的照顾，不管是在上古神殿，还是幽暗冥州。"/>
+					<context npcId="863" iconId="5" str="终于可以挺身保护你一次，我很开心……"/>
+					<context npcId="864" iconId="4" str="不要说了！你这个傻瓜！"/>
+					<context npcId="863" iconId="5" str="很抱歉……我最终还是没能遵守约定……你要代替我活下去……"/>
+					<context npcId="1082" iconId="31" str="神武月的身体开始虚化了！"/>
+					<context npcId="1294" iconId="4" str="为什么不管在哪个时代，这样的事情总是不可避免！">
+						<choice str="神武月开始消散了！" action="play_4357_ShenWuYueZhiSi_finish"/>
+					</context>
+				</config>;
+         talk["0_4358_AfterBubbleComic"] = <config>
+					<context npcId="864" iconId="1" str="什么？！"/>
+					<context npcId="1299" iconId="1" str="这是雀皇的声音！"/>
+					<context npcId="1294" iconId="20" str="看来刚刚的战斗已经惊动了雀皇。"/>
+					<context npcId="1299" iconId="1" str="出发吧！要赶在这群可恶的坏蛋之前找到雀皇！"/>
+					
+					<context npcId="864" iconId="1" str="阿月！等着我！">
+						<choice str="出发吧！" action="play_4358_yugao_finish"/>
+					</context>
+				</config>;
+         talk["0_4358_AfterFuHuoWuShenYue"] = <config>
+					<context npcId="864" iconId="1" str="不管要怎样的代价，甚至付出我的生命，我都要救回阿月！"/>
+					<context npcId="1082" iconId="31" str="战无炎……"/>
+					<context npcId="1294" iconId="20" str="事不宜迟，马上出发吧！再拖延恐怕神武月的灵魂也会消散！">
+						<choice str="那我们动身吧！" action="play_4358_BubbleComic"/>
+					</context>
+				</config>;
+         talk["0_4360_AfterDaiJia"] = <config>
+					<context npcId="1294" iconId="20" str="战无炎，你真的要去挑战命运吗！？">
+						<choice str="可是万一你出了什么意外……" action="play_4360_ZhanWuYanDeJueYi_finish"/>
+					</context>
+				</config>;
+         talk["0_4363_AfterShenMiYanFeng"] = <config>
+					<context npcId="1082" iconId="35" str="糟糕了！炎风看起来很不妙啊！"/>
+					<context npcId="1294" iconId="1" str="刚刚天天的究极石突然发光了！会不会有什么意外…"/>
+					<context npcId="1322" iconId="22" str="可恶，仪式最终还是受到了影响……"/>				
+					<context npcId="1320" iconId="1" str="受我最后一击吧！">
+						<choice str="大家快看法阵中间！那个身影是……神武月！？" action="play_4363_JiuJiShenWuYue_finish"/>
+					</context>
+				</config>;
+         talk["0_4364_AfterAnXingLuoChaLiKai"] = <config>
+					<context npcId="1322" iconId="1" str="“混沌之镜”？是指星瞬那个小鬼吗……"/>
+					<context npcId="1322" iconId="1" str="那孩子是白皇家族百年难遇的天才，恐怕&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;的究极石已经危在旦夕了。"/>
+					<context npcId="1299" iconId="1" str="如果是这样就糟糕了！我们也必须要快点前往&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;阻止它才行。"/>
+					<context npcId="1323" iconId="1" str="幻尊星瞬……它是我和阿风至今遇到最令人绝望的对手……"/>
+					<context npcId="1323" iconId="1" str="……等等，阿风在哪里？">
+						<choice str="大家快来看看！炎风的样子很奇怪呀！" action="play_4364_ShiYiDeYanFeng"/>
+					</context>
+				</config>;
+         talk["0_4364_AfterShiYiDeYanFeng"] = <config>
+					<context npcId="1323" iconId="8" str="阿风……"/>
+					<context npcId="1322" iconId="1" str="不出所料呢，用记忆作为代价最后的结局，就是失去了和挚友全部的记忆。"/>
+					<context npcId="1323" iconId="8" str="阿风！是我呀！我是阿月呀！"/>
+					<context npcId="1324" iconId="1" str="阿月？什么阿月？"/>
+					<context npcId="1323" iconId="8" str="！！！"/>
+					<context npcId="1324" iconId="1" str="从刚刚开始你们就叽叽喳喳的，真是太吵了。想好好睡个觉都不行！"/>				
+					<context npcId="1294" iconId="19" str="失忆之后连性格也变化了吗……"/>				
+					<context npcId="1322" iconId="1" str="不仅是失忆这么简单，小鬼们。仔细看，炎风的样子也发生了变化。"/>				
+					<context npcId="1323" iconId="22" str="为什么会发生这样的事！阿风为什么会变成这个样子！"/>
+					<context npcId="1322" iconId="1" str="本座也是第一次见到这种情况…恐怕是复活过程中，究极力量也影响到了战无炎。">				
+						<choice str="究极力量也会带来这种变化么！" action="finish_4364"/>
+					</context>
+				</config>;
+         talk["0_4364_Afterzhandou1"] = <config>
+					<context npcId="1320" iconId="2" str="……狩猎失败了，一切只能看“混沌之镜”在&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;的表现了。"/>
+					<context npcId="1299" iconId="1" str="“混沌之镜”——它是在说幻尊星瞬，它已经前去&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;了？！"/>
+					<context npcId="1294" iconId="20" str="可恶，又是一次声东击西的圈套。"/>
+					<context npcId="1320" iconId="2" str="哈哈……正义的朋友们，我们&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;见。">
+						<choice str="可恶！" action="play_4364_AnXingLuoChaLiKai"/>
+					</context>
+				</config>;
+         talk["0_4365_AfterHeiDong"] = <config>
+					<context npcId="1323" iconId="31" str="阿风！！！！"/>
+					<context npcId="1299" iconId="1" str="刚刚的那个黑洞…这种扭曲空间的力量，是究极之力无误！"/>
+					<context npcId="1323" iconId="1" str="我不能把阿风一个人丢下不管！我要去找它！"/>
+					<context npcId="1322" iconId="1" str="天启神界这么大，你要怎么找？"/>
+					<context npcId="1323" iconId="1" str="我……"/>
+					<context npcId="1299" iconId="1" str="炎风如果只是被卷到了天启神界的某个地方，暂时倒也不会有太大的危险。 "/>
+					<context npcId="1322" iconId="1" str="当务之急，是回到&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，利用本座究极石千里眼的功能，可以看到它的去向。"/>
+					<context npcId="1323" iconId="1" str="也好！&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;还有两个天罪的家伙在等着我们！"/>
+					<context npcId="1299" iconId="1" str="那我们尽快前往&lt;font color='#FF0000'&gt;&lt;b&gt;雀皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，绝对不能让究极石落入天罪的手中。">
+						<choice str="事不宜迟，出发吧！" action="play_4365_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_4367_AfterBaoHuCeng"] = <config>
+					<context npcId="1310" iconId="1" str="住手吧“断炎”，究极石四周被布下了保护层，硬闯是没用的。"/>
+					<context npcId="1299" iconId="1" str="早闻雀皇殿布局严谨，法阵森严，堪称要塞。真是百闻不如一见。"/>
+					<context npcId="1322" iconId="1" str="自古以来就有名言说得好，不听本座言，吃亏在眼前。"/>
+					<context npcId="1294" iconId="22" str="和原本的名言相比总觉得哪里微妙的不太对……"/>
+					<context npcId="1323" iconId="1" str="你们两个天罪的恶徒，如今我在这里，绝对不会再让你们为所欲为了！"/>
+					<context npcId="1320" iconId="1" str="已经被干掉过一次，还敢这样满口正义地出现在我面前！这次我可不会手下留情！"/>
+					<context npcId="1322" iconId="1" str="星瞬，虽然如今你成为了天罪黑骑士，但本座不相信你已彻底堕入邪道。"/>
+					<context npcId="1310" iconId="1" str="哼，前辈口中的正义之路就是绝对正确的存在吗？">
+						<choice str="幻尊星瞬是不会妥协的，看样子只能一战了！" action="finish_4367"/>
+					</context>				
+				</config>;
+         talk["0_4368_Afterzhandou0"] = <config>
+					<context npcId="1322" iconId="2" str="怎么了黑骑士们，之前不是很凶猛吗？躲躲闪闪可是赢不了本座的。"/>
+					<context npcId="1310" iconId="1" str="（对暗行罗刹）雀皇不让旁人插手战斗，绝对不是担心战斗会破坏这里的装饰，恐怕是担心究极石的保护层会被不经意间破坏。"/>
+					<context npcId="1320" iconId="1" str="原来如此，真是个难搞的老不死！不过如果用那一招，肯定能成功……">
+						<choice str="暗行罗刹突然攻过来了！大家小心！" action="play_4368_JiZhan_finish"/>
+					</context>	
+				</config>;
+         talk["0_4369_AfterBeiJiSuiDeJiuJiShi"] = <config>
+					<context npcId="1299" iconId="10" str="究极石……雀皇的究极石……"/>
+					<context npcId="1082" iconId="35" str="被破坏掉了！"/>
+					<context npcId="1322" iconId="1" str="……没想到真能做到这一步啊……"/>
+					<context npcId="1323" iconId="1" str="能够用来寻找阿风的究极石被…绝对不会原谅你的！暗行罗刹！"/>
+					<context npcId="1299" iconId="10" str="我们好不容易努力走到了现在…现在全部都结束了……">
+						<choice str="大家冷静下来！不要贸然攻击呀！" action="play_4369_TianTianJinGong_finish"/>
+					</context>
+				</config>;
+         talk["0_4370_AfterQueHuangDeJiuJiShi"] = <config>
+					<context npcId="1299" iconId="13" str="雀皇，我又不是小孩子！"/>
+					<context npcId="1322" iconId="38" str="本座何时当你是小孩子了？本座只是想感谢你们，连本座自己都不知道究极石还能变成这么多好看的形状呢！"/>
+					<context npcId="1299" iconId="13" str="你在说什么呀！你的究极石可是被破坏了呀！你就一点儿都不生气吗！"/>
+					<context npcId="1322" iconId="38" str="若是为了这么点小事就生气，号称不死之身的本座不是早就被活活气死了？"/>
+					<context npcId="1299" iconId="1" str="……究极石可不是什么小事！究极石是拯救天启神界的最后的希望！"/>
+					<context npcId="1322" iconId="1" str="小界主，擦干眼泪，好好看看你周围。"/>
+					<context npcId="1322" iconId="1" str="能够带来希望，对抗天罪，拯救天启神界的是你身边的伙伴，可不是这块究极石哟。">
+						<choice str="雀皇紫辰说得对！就算没有天启之神，我们也能够保护好天启神界的！" action="finish_4370"/>
+					</context>
+				</config>;
+         talk["0_4371_AfterJiuJiShiFuYuan"] = <config>
+					<context npcId="1320" iconId="2" str="这股力量……不是一般的强大……"/>
+					<context npcId="1310" iconId="4" str="自带治愈能力…真的很难对付！"/>
+					<context npcId="1299" iconId="15" str="雀皇的力量不仅能复活生命，连究极石都能复原的吗！"/>
+					<context npcId="1322" iconId="2" str="嘿嘿，本座也是大概500年前不小心把它摔碎了之后发现自己还有这个能力的……"/>
+					<context npcId="1299" iconId="4" str="虽然是应该高兴的事情，但总感觉自己被耍了……">
+						<choice str="突然能理解之前龙皇为什么会说雀皇恶趣味了……" action="finish_4371"/>
+					</context>
+
+				</config>;
+         talk["0_4372_AfterTianZuiCeTui"] = <config>
+					<context npcId="1299" iconId="1" str="为何要阻挡我们，&lt;font color='#FF0000'&gt;&lt;b&gt;玄皇&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;！"/>
+					<context npcId="1325" iconId="1" str="……你叫我什么？"/>
+					<context npcId="1299" iconId="14" str="……师傅……">
+						<choice str="现在是什么情况呀！这个没有露出真面目的家伙究竟是谁！？" action="finish_4372"/>
+					</context>
+				</config>;
+         talk["0_4372_AfterXuanHuangDengChang"] = <config>
+					<context npcId="1322" iconId="3" str="这个力量是……"/>
+					<context npcId="1325" iconId="1" str="黑骑士，界主在召唤你们。"/>
+					<context npcId="1320" iconId="1" str="哼！那个老界主可算是记起和咱们盟主的约定了！"/>
+					<context npcId="1310" iconId="1" str="今日先撤。小界主，无论你怎么挣扎，都是改变不了天罪书写的结局的！">
+						<choice str="又要逃了吗！站住！" action="play_4372_TianZuiCeTui"/>
+					</context>
+				</config>;
+         talk["0_4373_AfterBeiDaiZouDeTianTian"] = <config>
+					<context npcId="1082" iconId="13" str="天天！！"/>
+					<context npcId="1322" iconId="32" str="拥有召唤和控制五行元素的力量，一如既往的不好对付……"/>
+					<context npcId="1323" iconId="1" str="现在我们该怎么办！？不知道天天会被带去哪里……"/>
+					<context npcId="1322" iconId="1" str="那家伙一定会将天天关押在&lt;font color='#FF0000'&gt;&lt;b&gt;天际尽头&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，那是玄皇一族世代看守的，天启神界的“监狱”。"/>
+					<context npcId="1322" iconId="1" str="正好还要探寻炎风的下落，让本座先用究极石的天眼帮你们看看方位吧！">
+						<choice str="发生了那么多事，差点忘了来雀皇紫辰殿的初衷了！" action="play_4373_TianYan"/>
+					</context>
+				</config>;
+         talk["0_4373_AfterTianYan"] = <config>
+					<context npcId="1323" iconId="1" str="雀皇紫辰！怎样？阿风现在在何处？"/>
+					<context npcId="1322" iconId="32" str="看样子这就是宿命了…神秘炎风现在也正在&lt;font color='#FF0000'&gt;&lt;b&gt;天际尽头&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;！"/>
+					<context npcId="1323" iconId="1" str="阿风也被关押起来了吗！？"/>
+					<context npcId="1322" iconId="32" str="炎风倒是没有被关押起来……总之，你们尽快赶去&lt;font color='#FF0000'&gt;&lt;b&gt;天际尽头&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;吧！小界主恐怕对它这个师傅一直有心理阴影……"/>
+					<context npcId="1294" iconId="1" str="嗯嗯！雀皇紫辰，为了彻底阻止天罪的阴谋，&lt;font color='#FF0000'&gt;&lt;b&gt;两个月之后将有四皇聚会&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，我们已经与白皇和龙皇约好了，到时候希望你也能够出现。"/>
+					<context npcId="1322" iconId="1" str="都已经插了一脚进来了，本座没理由中途退出。到时一定奉陪。">
+						<choice str="太好了！事不宜迟，我们快点去天际尽头吧！" action="play_4373_yugao_finish"/>
+					</context>
+				</config>;
+         talk["0_4375_AfterShenMiYanFengPaoGuo"] = <config>
+					<context npcId="1323" iconId="1" str="阿风！"/>
+					<context npcId="1324" iconId="34" str="怎么又是你们呀……"/>
+					<context npcId="1082" iconId="22" str="炎风，自从你被黑洞卷走之后我们就一直很担心你呀！"/>
+					<context npcId="1324" iconId="1" str="我知道你们担心我是好心，可是我真的不认识你们啦！"/>
+					<context npcId="1323" iconId="1" str="阿风还是没能恢复记忆……">
+						<choice str="不过看见它平安无事总算是可以安心了。" action="finish_4375"/>
+					</context>
+				</config>;
+         talk["0_4376_AfterPingZhaoPian"] = <config>
+					<context npcId="1294" iconId="16" str="这张照片上是……"/>
+					<context npcId="1324" iconId="8" str="是小青子和白色亚比的合照！"/>
+					<context npcId="1082" iconId="37" str="原来小青子和白色亚比指的是玄皇和天天啊……"/>
+					<context npcId="1294" iconId="13" str="炎风！你有没有看见玄…小青子把这只白色的亚比带去哪里了！？"/>
+					<context npcId="1326" iconId="1" str="是在找我吗。英雄王。">
+						<choice str="是玄皇！" action="play_4376_XuanHuangChuXian_finish"/>
+					</context>
+				</config>;
+         talk["0_4377_AfterDuiZhanXuanHuang"] = <config>
+					<context npcId="1324" iconId="1" str="喂，小青子，怎么突然就打起来！"/>
+					<context npcId="1326" iconId="9" str="……"/>
+					<context npcId="1326" iconId="9" str="让开。与你无关。"/>				
+					<context npcId="1323" iconId="1" str="阿风，这家伙很危险，不仅与天罪黑骑士同伍，还绑架了天启神界的小界主，快离它远一点！"/>				
+					<context npcId="1324" iconId="1" str="小青子一点都不危险，小青子可是我的宠物！/(ㄒoㄒ)/~~">
+						<choice str="太震惊了完全没反应过来。" action="finish_4377"/>
+					</context>
+				</config>;
+         talk["0_4378_AfterChongWu"] = <config>
+					<context npcId="1323" iconId="33" str="……阿风……"/>
+					<context npcId="1082" iconId="37" str="……"/>
+					<context npcId="1294" iconId="22" str="这故事怎么听都觉得你才是宠物吧……"/>
+					<context npcId="1326" iconId="20" str="这没你的事，躲开些，小蓝狗。"/>
+					<context npcId="1324" iconId="30" str="居然叫我小蓝狗……">
+						<choice str="噗…明明是条狐狸……" action="play_4378_YanFengHeXuanHuang"/>
+					</context>
+				</config>;
+         talk["0_4378_AfterYanFengHeXuanHuang"] = <config>
+					<context npcId="1323" iconId="1" str="真没想到，那个冷冰冰的玄皇看起来和阿风关系还挺好的……"/>
+					<context npcId="1294" iconId="1" str="玄皇，你并不是一个毫不近人情味的家伙，天启神界现在正在遭遇怎样的危机，难道你不知道吗？"/>
+					<context npcId="1326" iconId="9" str="天天盗取界主的究极石，这才是天启神界最大的危机。">
+						<choice str="界主的究极石？" action="finish_4378"/>
+					</context>
+				</config>;
+         talk["0_4379_AfterAnXingLuoChaChuXian"] = <config>
+					<context npcId="1320" iconId="1" str="天启界主已经与我们盟主达成了友好盟约，你却说不信任我们，作为伙伴的我可是会伤心的。"/>
+					<context npcId="1326" iconId="9" str="现在擅自闯入天际尽头的你，对我而言不过是个入侵者。"/>					
+					<context npcId="1320" iconId="1" str="别急着发火嘛，听说你还没能从小界主口中打听出界主究极石的下落？"/>
+					<context npcId="1320" iconId="1" str="这方面我可是专家，你把小界主关在了&lt;font color='#FF0000'&gt;&lt;b&gt;玄皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;吧？要不然我帮你“好好”问问它？">
+						<choice str="可恶的暗行罗刹！" action="play_4379_XuanHuangJingGong_finish"/>
+					</context>
+				</config>;
+         talk["0_4380_AfterAnXingLuoChaDeLiKai"] = <config>
+					<context npcId="1294" iconId="1" str="玄皇！你也看见了！天罪才是我们共同的敌人！"/>
+					<context npcId="1294" iconId="1" str="天罪知道天天和你的究极石都在&lt;font color='#FF0000'&gt;&lt;b&gt;玄皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，一定会去袭击那里的！让我们一起作战吧！">
+						<choice str="不知道能不能说服玄皇……" action="play_4380_BeiKun"/>
+					</context>
+				</config>;
+         talk["0_4380_AfterBeiKun"] = <config>
+					<context npcId="1326" iconId="1" str="你们以为我会信任你们这群外来者的话吗？在我找到界主的究极石之前，你们都老老实实呆在这里吧。"/>
+					<context npcId="1082" iconId="34" str="这家伙，完全不听劝！"/>
+					<context npcId="1324" iconId="31" str="再怎么说也不用把他们都关起来呀……"/>
+					<context npcId="1326" iconId="1" str="为了守卫天启神界，我会不惜一切代价。无论是你们还是天罪，别想打究极石的主意。">
+						<choice str="（悄悄地）说起来…天天的究极石不是在……" taskId="4380"/>
+					</context>
+				</config>;
+         talk["0_4381_AfterShenMiYanFengDeLiLiang"] = <config>
+					<context npcId="1324" iconId="1" str="呼呼呼…累死我啦！哈哈！快看！笼子打开了！"/>
+					<context npcId="1294" iconId="1" str="刚刚那是，天天的究极石的光芒。"/>
+					<context npcId="1323" iconId="1" str="阿风……果然你身上有究极之力……"/>
+					<context npcId="1324" iconId="1" str="先别管究极之力啦！你们还愣在这里干什么呀！快点一起出发去&lt;font color='#FF0000'&gt;&lt;b&gt;玄皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;吧！"/>
+					<context npcId="1294" iconId="9" str="下次见到那个不讲道理的玄皇，我一定要第一个冲上去揍它一拳！">
+						<choice str="事不宜迟，我们出发吧！" action="play_4381_YuGao_finish"/>
+					</context>
+				</config>;
+         talk["0_4381_AfterXuanHuangLiKai"] = <config>
+					<context npcId="1323" iconId="1" str="暗行罗刹和幻尊星瞬都不好对付，恐怕就算是玄皇以一敌二也会吃力！"/>
+					<context npcId="1294" iconId="3" str="现在我们着急也没用，得先从这笼子里出去才行。"/>
+					<context npcId="1323" iconId="1" str="从刚刚开始我就一直在发力试图挣脱，可这笼子的材质似乎很特殊……"/>
+					<context npcId="1324" iconId="33" str="来，让我来试试！">
+						<choice str="你行么！？" action="play_4381_ShenMiYanFengDeLiLiang"/>
+					</context>
+				</config>;
+         talk["0_4383_AfterYingJiuTianTian"] = <config>
+					<context npcId="1323" iconId="1" str="干得好阿风！"/>
+					<context npcId="1324" iconId="33" str="嘿嘿嘿嘿……"/>
+					<context npcId="1299" iconId="1" str="这不是神秘炎风吗？你们终于找到它啦！"/>
+					<context npcId="1326" iconId="1" str="连你也来妨碍我吗？小蓝狗！"/>
+					<context npcId="1324" iconId="36" str="小青子，不，玄皇耀凌！我觉得你应该相信大家，大家都是在为了守卫天启神界而努力呀！"/>
+					<context npcId="1320" iconId="1" str="碍事的家伙真是一个接着一个……">
+						<choice str="不知道接下来应该怎么办…" action="finish_4383"/>
+					</context>
+				</config>;
+         talk["0_4384_AfterZhaoPian"] = <config>
+					<context npcId="1299" iconId="2" str="这张照片是…小时候和师傅一起照的…"/>
+					<context npcId="1323" iconId="1" str="你作为天天的师傅，应该最了解天天的性格！"/>
+					<context npcId="1294" iconId="1" str="天天这小子责任心超标！怎么可能做出伤害天启神界的事情！"/>
+					<context npcId="1082" iconId="1" str="玄皇，到了现在你都还不肯信任我们吗？"/>
+					<context npcId="1326" iconId="1" str="我只相信我自己的判断！"/>
+					<context npcId="1310" iconId="1" str="哼，你信任谁都无所谓，只是究极石定会是我们的囊中之物。">
+						<choice str="可恶！天罪真是越来越放肆了！" action="finish_4384"/>
+					</context>
+				</config>;
+         talk["0_4385_AfterBeiXiJiDeYanFeng"] = <config>
+					<context npcId="1323" iconId="1" str="阿风，你没事吧！"/>
+					<context npcId="1324" iconId="37" str="好痛…谢谢你保护我…只是刚刚的感觉是……"/>
+					<context npcId="1326" iconId="2" str="居然在我的领地里袭击我的伙伴。不可饶恕。">
+						<choice str="玄皇真的生气了！" action="finish_4385"/>
+					</context>
+				</config>;
+         talk["0_4386_AfterXuanHuangZhanDouBianShen"] = <config>
+					<context npcId="1320" iconId="1" str="居然用召唤之术将究极石收纳在书中，不愧是天启四皇里最难对付的家伙！"/>
+					<context npcId="1310" iconId="1" str="但只要将究极石的位置暴露了，我们就可以破坏掉它。"/>
+					<context npcId="1323" iconId="1" str="玄皇耀凌，那两个天罪黑骑士不好对付，我们一起上！"/>
+					<context npcId="1326" iconId="3" str="谁都不准插手，入侵者由我亲自驱逐！">
+						<choice str="玄皇耀凌……为什么总是这么拒人于千里之外……" action="fight_4386_zhandou0"/>
+					</context>
+				</config>;
+         talk["0_4386_Afterzhandou0"] = <config>
+					<context npcId="1326" iconId="10" str="怎么会……"/>
+					<context npcId="1310" iconId="1" str="瞻前顾后最终会导致你的失败，很多年前我就已经告诫过你了吧，耀凌。"/>
+					<context npcId="1320" iconId="1" str="没想到吧玄皇耀凌！“混沌之镜”可是天启白皇家族出身的幻术师，对你的战斗模式了如指掌！">
+						<choice str="了如指掌！？" action="finish_4386"/>
+					</context>
+				</config>;
+         talk["0_4387_AfterJiuJiZhanWuYan"] = <config>
+					<context npcId="1326" iconId="10" str="你是……"/>
+					<context npcId="1082" iconId="42" str="炎风不仅恢复了原样，还实现究极进化啦！！"/>
+					<context npcId="1336" iconId="1" str="玄皇，不要再单打独斗了，相信魄月武皇它们吧。"/>
+					<context npcId="1294" iconId="16" str="究极战无炎难道恢复记忆了？"/>
+					<context npcId="1336" iconId="1" str="对不起，我还是没能记起大家，但是我明白，大家一定是我的伙伴！"/>
+					<context npcId="1323" iconId="9" str="阿风……"/>
+					<context npcId="1310" iconId="1" str="没想到炎风也会进化，真是失策……">
+						<choice str="太好了！这下子再也不害怕天罪了！" action="finish_4387"/>
+					</context>
+				</config>;
+         talk["0_4388_AfterBaoLiShuoJiaoFa"] = <config>
+					<context npcId="1299" iconId="2" str="西泽尔！你在做什么！？"/>
+					<context npcId="1294" iconId="24" str="对于听不进别人说话的家伙，就要使用龙皇亲传的暴力说教法！"/>
+					<context npcId="1294" iconId="24" str="之前我也说过了，再遇见这家伙一定会狠狠地揍它一顿！它没受伤的时候我打不过它，现在正是好机会！"/>
+					<context npcId="1326" iconId="10" str="……你这个家伙……"/>
+					<context npcId="1082" iconId="37" str="这真的能有效果吗…感觉掺杂进了不少的个人情感…"/>
+					<context npcId="1336" iconId="1" str="玄皇，相信我们，如果西泽尔是你的敌人，早就会拿起剑攻击你的伤口了。"/>
+					<context npcId="1299" iconId="1" str="或者拿起剑拔腿就跑了。"/>
+					<context npcId="1294" iconId="1" str="喂！给我留点情面啊！">
+						<choice str="仔细想想还真是这么一回事呢。" action="finish_4388"/>
+					</context>
+				</config>;
+         talk["0_4389_AfterXunaHuangZhanDou"] = <config>
+					<context npcId="1310" iconId="4" str="之前的战斗并不是你的全部实力吗…真是大意了……"/>
+					<context npcId="1326" iconId="3" str="我也是会成长的。"/>
+					<context npcId="1310" iconId="8" str="呵呵，也对呢。有了可以依赖的同伴，就更加能够放手一搏了。"/>
+					<context npcId="1310" iconId="8" str="真是和星焰一样，一个两个都离我越来越远了……">
+						<choice str="幻尊星瞬…你……" action="finish_4389"/>
+					</context>
+				</config>;
+         talk["0_4390_AfterHeiHuangZiXiangShen"] = <config>
+					<context npcId="562" iconId="1" str="“断炎”，“混沌之镜”，盟主已经下达了下一步弑神的指令，我们只需去天启神殿待命即可。"/>
+					<context npcId="1326" iconId="1" str="弑神！？这与盟约不一样！天罪并未将这个计划告知过界主！"/>
+					<context npcId="1320" iconId="1" str="喂喂，当真“弑神者”那家伙会来啊，连我都不想再蹚这场浑水了……"/>
+					<context npcId="1299" iconId="13" str="天启神殿是天启之神所在之处，你们要做什么！"/>
+					<context npcId="562" iconId="1" str="多说无用，我们先行告退。">
+						<choice str="等一下！！“弑神者”究竟是谁啊！？" action="play_4390_TianZuiCeTui"/>
+					</context>
+				</config>;
+         talk["0_4390_AfterHuangZhunXingSunLiKai"] = <config>
+					<context npcId="1082" iconId="34" str="怎么回事，突然感觉有大危机要降临了！"/>
+					<context npcId="1323" iconId="1" str="关于那个“弑神者”，玄皇耀凌，你可有听说过？"/>
+					<context npcId="1326" iconId="1" str="我只知道在我儿时，就已经流传出那家伙极度危险的传言了。"/>
+					<context npcId="1336" iconId="1" str="这么危险的家伙会出现在天启之神所在的地方，真是有不好的预感。"/>
+					<context npcId="1323" iconId="1" str="阿风，眼下我必须去通知王牌战队和三英雄这里的危机，否则不仅天启神界，估计整个世界都会受到波及…"/>
+					<context npcId="1323" iconId="1" str="本想尽快找回你的记忆……又要被耽搁了……"/>
+					<context npcId="1336" iconId="1" str="记忆是可以从现在开始创造的，我已经是你的伙伴了！我会和你一起出发，我也想去见识一下你们口中我所在的“王牌战队”呢。"/>
+					<context npcId="1323" iconId="9" str="阿风……"/>
+					<context npcId="1299" iconId="1" str="魄月武皇，究极战无炎，就拜托你们了！">
+						<choice str="再见啦！" action="play_4390_WangPaiZhanDuiLiKai_finish"/>
+					</context>
+				</config>;
+         talk["0_4390_AfterTianZuiCeTui"] = <config>
+					<context npcId="1326" iconId="1" str="慢着星瞬！那个“弑神者”难道是……"/>
+					<context npcId="1310" iconId="1" str="若不想丢了性命，就别跟来天启神殿。也帮我转达给星焰吧。">
+						<choice str="等等！你还没有回答我们的问题！" action="play_4390_HuangZhunXingSunLiKai"/>
+					</context>
+				</config>;
+         talk["0_4390_Afterapocalypse10"] = <config>
+					<context npcId="1322" iconId="32" str="诶…真的要去和大家见面吗？小星焰确实很可爱，天然呆小辉斗我也不讨厌，只是我和耀凌那家伙不太合拍耶…">
+						<choice str="-_-|||别找借口了，大家都需要你！" action="switch_4391_apocalypse12"/>
+					</context>
+				</config>;
+         talk["0_4390_Afterapocalypse12"] = <config>
+					<context npcId="1299" iconId="1" str="接下来恐怕没有时间再给你吃甜甜圈了，西泽尔，现在想要退出我可不答应哟！"/>
+					<context npcId="1294" iconId="1" str="哼哼！我可是等不及接下来的冒险了！出发吧！">
+						<choice str="出发吧！去天启神殿！" action="play_4391_yugao_finish"/>
+					</context>
+				</config>;
+         talk["0_4390_Afterapocalypse5"] = <config>
+					<context npcId="1308" iconId="1" str="星瞬哥哥…我已经做好觉悟了，我一定会去天启神殿的……">
+						<choice str="白皇，我们天启神殿见！" action="switch_4391_apocalypse7"/>
+					</context>
+				</config>;
+         talk["0_4390_Afterapocalypse7"] = <config>
+					<context npcId="1319" iconId="1" str="嘿！终于能和大家见面了！我全身的热血都沸腾了！等着我！">
+						<choice str="嗯嗯！我们也等着你！" action="switch_4391_apocalypse10"/>
+					</context>
+				</config>;
+         talk["0_4393_After4393Left"] = <config>
+				<context npcId="1299" iconId="1" str="我的信念，绝不动摇！"/>
+				<context npcId="1326" iconId="1" str="不愧是我的徒弟。">
+					<choice str="天天，我们都会支持你的！" action="next_4393"/>
+				</context>
+			</config>;
+         talk["0_4393_After4393Next"] = <config>
+				<context npcId="1308" iconId="1" str="我已在这里设下幻术结界，天罪要想再干扰仪式，可不是什么容易的事。"/>
+				<context npcId="1319" iconId="1" str="既然大家都准备好了，那我们就开始吧！">
+					<choice str="大家都要加油啊！" action="play_4393_ZhaoHuan_finish"/>
+				</context>
+			</config>;
+         talk["0_4393_After4393Right"] = <config>
+				<context npcId="1299" iconId="1" str="我真的能担负起大家的信任吗……"/>
+				<context npcId="1082" iconId="1" str="一路过来，我们都明白你的信念！天天，要对自己有信心！">
+					<choice str="天天，我们相信你！" action="next_4393"/>
+				</context>
+			</config>;
+         talk["0_4394_AfterAnXingLuoCha"] = <config>
+				<context npcId="1294" iconId="1" str="奇怪…暗行罗刹的战意并不强…"/>
+				<context npcId="1294" iconId="1" str="不管怎样，#username#，你快进入结界内，把天罪来袭的消息告诉天天它们！">
+					<choice str="好的!" action="switch_4394_apocalypseheart1"/>
+				</context>
+			</config>;
+         talk["0_4394_AfterTianZuiXiJi"] = <config>
+				<context npcId="1294" iconId="1" str="好像出现了不合时宜的家伙啊。"/>
+				<context npcId="1082" iconId="8" str="天启神殿下面可是天启皇都！天罪联盟怎么能那么快杀到！"/>
+				<context npcId="1320" iconId="1" str="哈哈，老界主可是很信任我们的哦，特意让我们管教一下家中那个不听话的孩子呢。"/>
+				<context npcId="1320" iconId="1" str="嗯…看来仪式已经进行到一半了，还设下了白皇的幻术结界…"/>
+				<context npcId="1320" iconId="1" str="混沌之镜，这想必没有人比你更了解如何打开这个结界吧？"/>
+				<context npcId="1082" iconId="29" str="星瞬！你为什么非得要和我们作对！"/>
+				<context npcId="1310" iconId="1" str="我要粉碎家族的枷锁！为了星焰，究极石…必须销毁。"/>
+				<context npcId="1294" iconId="1" str="都是群执迷不悟的疯子…要想破坏结界，先问问我的剑吧！">
+					<choice str="我也来帮忙！" type="3" action="fight_4394_AnXingLuoCha"/>
+				</context>
+			</config>;
+         talk["0_4395_After4395Left"] = <config>
+				<context npcId="1299" iconId="1" str="虽然我不知道先辈与您有什么过节，为什么要将您封印起来——我只知道，现在只有天启之神能拯救天启神界！">
+					<choice str="没错，一定要坚持自己的信念！" action="finish_4395"/>
+				</context>
+			</config>;
+         talk["0_4395_After4395Right"] = <config>
+				<context npcId="1299" iconId="1" str="为什么…先辈要把至高无上的神封印起来！"/>
+				<context npcId="1299" iconId="1" str="我到底是不是在做正确的事……">
+					<choice str="天天被动摇了…" action="save_4395_Schedule"/>
+				</context>
+			</config>;
+         talk["0_4395_AfterJieJie"] = <config>
+				<context npcId="1299" iconId="1" str="这是…天启皇族的秘术结界…"/>
+				<context npcId="1337" iconId="1" str="你真的要忤逆先辈意志，解开封印，召、唤、吾、吗？">
+					<choice str="天天…你要经受住考验啊！" action="enter_4395_ChoicePanel"/>
+				</context>
+			</config>;
+         talk["0_4396_After4396Left"] = <config>
+				<context npcId="1299" iconId="1" str="当我踏入天启神殿这一刻，我已经知道我的选择了。"/>
+				<context npcId="1299" iconId="1" str="一旦有任何犹豫，我和四皇都会被法阵吞噬！为了信任着我的大家，我一定要召唤天启之神！">
+					<choice str="呜呜呜，天天。" action="next_4396"/>
+				</context>
+			</config>;
+         talk["0_4396_After4396Right"] = <config>
+				<context npcId="1299" iconId="6" str="先辈为了封印天启之神竟然做到这个地步…"/>
+				<context npcId="1299" iconId="6" str="我到底是为了什么才来到这个地方的。">
+					<choice str="天天…" action="next_4396"/>
+				</context>
+			</config>;
+         talk["0_4396_AfterJieJieZhenDong"] = <config>
+				<context npcId="1299" iconId="1" str="怎么回事！？难道天罪已经攻进天启神界了！？">
+					<choice str="天罪速度竟然这么快！">
+						<context npcId="1299" iconId="1" str="仪式被打断，四皇和我都会陷入长眠…父亲、#username#、西泽尔…大家都会陷到危险中！">
+							<choice str="天天…你最后的决定是——" action="play_4396_JueYi"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4397_AfterJieJiePoSui"] = <config>
+				<context npcId="1082" iconId="8" str="呜…对不起，没有守护好结界。">
+					<choice str="没事！天天已经把天启之神召唤出来了！看天启之神把它们打跑！">
+						<context npcId="1299" iconId="8" str="只差最后一道封印，天启之神就会苏醒。"/>
+						<context npcId="1299" iconId="8" str="可恶的天罪联盟…接受天启之神的制裁吧！"/>
+						<context npcId="1310" iconId="1" str="终于还是晚了一步吗？"/>
+						<context npcId="1320" iconId="1" str="不，时机掐得刚刚好——混沌之镜，真是多谢你了。做为天罪的棋子，你的用处也到头了！"/>
+						<context npcId="1310" iconId="1" str="你说什么！"/>
+						<context npcId="1320" iconId="1" str="天罪的目标，从来不是那几颗没用的石头啊，而是——"/>
+						<context npcId="1320" iconId="1" str="弑、神！"/>
+						<context npcId="1338" iconId="1" str="一切都该结束了。">
+							<choice str="什么！！！？" action="play_4397_ShiShen_finish"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4398_AfterShiShenZhe"] = <config>
+				<context npcId="1082" iconId="8" str="神…就在我们眼前…被弑杀了…">
+					<choice str="天罪的计划…竟然是弑神！">
+						<context npcId="1294" iconId="13" str="天天它怎么样了！"/>
+						<context npcId="1322" iconId="10" str="那小鬼，被弑神者箭气所伤，加上召唤石精力用尽，已经昏过去…"/>
+						<context npcId="1320" iconId="1" str="哈哈哈，天天一定没想到，因为自己召唤了天启之神，才让天启之神在未苏醒时被弑杀！"/>
+						<context npcId="1310" iconId="6" str="从未有人告诉我…你们的目的竟然是…弑神！"/>
+						<context npcId="1320" iconId="1" str="混沌之镜，你那愤恨的表情是怎么回事？你以为走到这一步，你还有回头的机会吗？ "/>
+						<context npcId="1308" iconId="12" str="星瞬…你竟然帮助天罪弑神，我…永远不会原谅你！"/>
+						<context npcId="1310" iconId="10" str="……"/>
+						<context npcId="1320" iconId="1" str="四皇，神被弑杀后，你们的究极之力可都折损了大半，有空还是多担心担心自己吧！"/>
+						<context npcId="1320" iconId="1" str="现在可是把你们和小界主一举击败，向盟主表忠的好机会！">
+							<choice str="可恶！天罪要对四皇和天天下手！" action="finish_4398"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4400_AfterAnXingLuoCha1"] = <config>
+				<context npcId="1320" iconId="1" str="哈哈哈，没有究极石的你，简直像个笑话！">
+					<choice str="怎么会这样…！" action="play_4400_DangDao"/>
+				</context>
+			</config>;
+         talk["0_4400_AfterDangDao"] = <config>
+				<context npcId="1308" iconId="13" str="哥哥！"/>
+				<context npcId="1310" iconId="10" str="咳…还不快走！？"/>
+				<context npcId="1310" iconId="10" str="我不容许…白皇家族，败给暗行罗刹这种货色。"/>
+				<context npcId="1294" iconId="25" str="大家快走吧。">
+					<choice str="幻尊星瞬……" action="play_4400_LiKai"/>
+				</context>
+			</config>;
+         talk["0_4400_AfterLiKai"] = <config>
+				<context npcId="1320" iconId="1" str="小老鼠还是从下水道逃脱了吗？哼，星瞬，你果然背叛了天罪…"/>
+				<context npcId="1322" iconId="10" str="呵呵，弑神者，有我们三皇在，恐怕一时半会你无法脱身。"/>
+				<context npcId="1338" iconId="1" str="天启神界守护者的实力果然不容小觑…"/>
+				<context npcId="1338" iconId="1" str="看来是得把你们快速解决掉了。">
+					<choice str="不会让你得逞的，弑神者！！！" action="play_4400_YuGao_finish"/>
+				</context>
+			</config>;
+         talk["0_4402_AfterWangZhiJiYin"] = <config>
+					<context npcId="1340" iconId="1" str="每次你们这些小辈来找我们，都是些麻烦的事，这次，竟然连天启之神都挂掉了…"/>
+					<context npcId="1340" iconId="1" str="唉，现在说这些也晚了。未来的小界主，你过来，让我看看你是否配得上这份强大的力量！"/>
+					<context npcId="1340" iconId="1" str="对了，外人就别过来了，天启神界的圣物可不能给你们看。">
+						<choice str="我们不能跟着一起过去吗…总觉得怪怪的…" action="play_4402_TouXi_finish"/>
+					</context>
+				</config>;
+         talk["0_4404_AfterWuRangJiYin"] = <config>
+					<context npcId="1082" iconId="8" str="怎么回事！！！！天启英灵…竟然是暗行罗刹！"/>
+					<context npcId="1299" iconId="18" str="我、没事…！">
+						<choice str="该死！暗行罗刹！你到底对究极基因做了什么！？">
+							<context npcId="1320" iconId="1" str="哈哈，这可不用我动手。难道你们不知道，源于天启之神的究极之力，都开始失控了吗？"/>
+							<context npcId="1320" iconId="1" str=" 这份力量融入了被天启之神封印的黑暗，变得更强大了呢——所以要你小~心~掌~握~——不然，可就会变成……">
+								<choice str="变成什么！" action="play_4404_TianQiYingLingDengChang_finish"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4405_AfterBeiPanZheDeDaoLai"] = <config>
+					<context npcId="1310" iconId="4" str="真是…不让人省心的弟弟…"/>
+					<context npcId="1308" iconId="1" str="哥哥！"/>
+					<context npcId="1320" iconId="4" str="混沌之镜！你明明身受重伤，与三皇一起葬身天启神殿…">
+						<choice str="天启神殿的战斗…失败了！？">
+							<context npcId="1310" iconId="4" str="走吧…星焰，别再…使用究极石，这里的究极之力，都被污染了…"/>
+							<context npcId="1308" iconId="1" str="要走，和我们一起走！"/>
+							<context npcId="1310" iconId="8" str="嗬…真是…愚蠢的弟弟…"/>
+							<context npcId="1310" iconId="8" str="不过…终究还是没能让你摆脱究极石…我也是个…没用的哥哥呢…"/>
+							<context npcId="1310" iconId="8" str="也许这是我能为你做的…最后一件事…">
+								<choice str="幻尊星瞬…" action="finish_4405"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4407_AfterWeiLaiCanXiang"] = <config>
+					<context npcId="1082" iconId="12" str="天天…是我们的同伴…怎么也……无法对它下手！"/>
+					<context npcId="1320" iconId="2" str="哈哈…来吧，让我看看…你们愚蠢的友情，能撑到什么时候！">
+						<choice str="再这样下去…大家都会完蛋的…">
+							<context npcId="1294" iconId="23" str="嘁，友情吗…真是个麻烦的东西…"/>
+							<context npcId="1294" iconId="27" str="不过…袖手旁观什么的——我可做不到！">
+								<choice str="西泽尔，你要做什么！？" action="play_4407_DiRen_finish"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["0_4409_AfterZhuiJi"] = <config>
+					<context npcId="1082" iconId="1" str="星焰！！等等我们啊！！"/>
+					<context npcId="1294" iconId="1" str="星瞬的离开，对星焰打击太大了…">
+						<choice str="呜呜呜…星瞬……">
+							<context npcId="1339" iconId="1" str="谢谢，西泽尔…要是没有你——"/>
+							<context npcId="1294" iconId="15" str="谁叫我们是朋友呢！——再敢有下次我只会把你揍得更厉害！">
+								<choice str="西泽尔，当你的朋友真危险…">
+									<context npcId="1339" iconId="2" str="对不起，大家。今天发生的一切，我一定让天罪十倍奉还！"/>
+									<context npcId="1294" iconId="1" str="看！星轨…已经全部逆转了啊！这一次，总算是我们的主场了吗？…"/>
+									<context npcId="1294" iconId="1" str="好了， 我们还是快追上星焰吧！暗行罗刹逃跑的方向是天启皇都。暗行罗刹提及的弑神者，可能也在那里！"/>
+									<context npcId="1339" iconId="1" str="我们快走吧，现在天启神界还在天罪手中，星焰一个人追击暗行罗刹，恐怕会陷入危险！">
+										<choice str="我们快追上白皇吧！" action="play_4409_yugao_finish"/>
+									</context>				
+								</choice>		
+							</context>				
+						</choice>
+					</context>
+				</config>;
+         talk["0_4411_After4411ChoicePanelLeft"] = <config>
+				<context npcId="1320" iconId="1" str="哼…相当无趣的回答呢。">
+					<choice str="我们才不会投降！！" action="save_4411_Schedule"/>
+				</context>
+			</config>;
+         talk["0_4411_After4411ChoicePanelRight"] = <config>
+				<context npcId="1320" iconId="1" str="哈哈，明智。"/>
+				<context npcId="1320" iconId="1" str="——不过就算是哭着求饶，我们也不会放过你们喔。">
+					<choice str="可恶的天罪联盟！" action="save_4411_Schedule"/>
+				</context>
+			</config>;
+         talk["0_4413_AfterYingXiongZhiJian"] = <config>
+				<context npcId="1082" iconId="1" str="这是…天启之神！！！！！"/>
+				<context npcId="1320" iconId="1" str="天启之神的魂魄，原来是潜入小界主的究极石里了么…">
+					<choice str="原来天启之神一直在我们身边！" action="finish_4413"/>
+				</context>
+			</config>;
+         talk["0_4414_After4411ChoicePanelLeft"] = <config>
+				<context npcId="1339" iconId="1" str="即使是伴随黑暗降临的光明…我也要全力争取！！">
+					<choice str="天天，我们相信你！" action="save_4414_Schedule"/>
+				</context>
+			</config>;
+         talk["0_4414_After4411ChoicePanelRight"] = <config>
+				<context npcId="1339" iconId="1" str="一旦天启之力失控，整个天启神界即将毁灭！担不起！">
+					<choice str="天天…" action="save_4414_Schedule"/>
+				</context>
+			</config>;
+         talk["0_4414_AfterNiZhuan"] = <config>
+				<context npcId="1294" iconId="1" str="弑神者，兵器被敌人夺走可是武士最大的耻辱哟~"/>
+				<context npcId="1339" iconId="10" str="西泽尔！！…不是消失了吗…"/>
+				<context npcId="1294" iconId="15" str="消失的只不过是未来的光学迷彩，真正的我，可一直在暗中找机会呢。"/>
+				<context npcId="1082" iconId="1" str="太好啦！天天，唤醒天启之神的力量吧！"/>
+				<context npcId="1339" iconId="11" str="天启之神…"/>
+				<context npcId="1320" iconId="1" str="唤醒天启之神的力量，最深的黑暗将于光明一起降临——小界主，你真的有承担一切后果的觉悟吗！"/>
+				<context npcId="1294" iconId="5" str="真正的男子汉，能担负起一切后果——选择吧！不论怎样，我都将遵守之前的约定！">
+					<choice str="天天的选择是——！！" action="enter_4414_ChoicePanel"/>
+				</context>
+			</config>;
+         talk["0_4415_AfterJiuJiXinSheng"] = <config>
+				<context npcId="1082" iconId="1" str="太好了！！！天启之神的力量被唤醒，四皇也苏醒了！！但是……"/>
+				<context npcId="1319" iconId="1" str="这完全被解开的、混杂着光明与黑暗的终极力量——就是武道的终极吗？">
+					<choice str="天天的样子好像很不乐观啊！" action="finish_4415"/>
+				</context>
+			</config>;
+         talk["0_4416_AfterByeXiZeEr"] = <config>
+				<context npcId="1299" iconId="17" str="为什么，我的心突然感觉空空的……"/>
+				<context npcId="1082" iconId="59" str="伊乐好像做了一个梦，梦里有一个很重要的朋友不见了。"/>
+				<context npcId="1299" iconId="17" str="到底是什么，悄悄从我们的世界里离开了。">
+					<choice str="今天的黄昏，好像特别漫长……" action="play_4416_GMEnding_finish"/>
+				</context>
+			</config>;
+         talk["0_4416_AfterFengYin"] = <config>
+				<context npcId="1294" iconId="19" str="这样的宿敌，倒也值得敬佩。"/>
+				<context npcId="1082" iconId="8" str="宿敌！？西泽尔，你在说什么？"/>
+				<context npcId="1294" iconId="1" str="那个封印，我绝对不会认错。梵天，就是未来侵蚀世界的黑暗之神。">
+					<choice str="这到底怎么回事！？ ">
+						<context npcId="1294" iconId="1" str="在遥远的未来，当四皇的力量分崩离析之时，被黑暗力量所吞噬的天天化作黑暗之神，试图毁灭我们所在的星系。"/>
+						<context npcId="1082" iconId="1" str="怎么会这样！天天为了天启神界做出的牺牲，最终还是要被自己否定吗…"/>
+						<context npcId="1294" iconId="1" str="不过，经过这次旅行，却也让我了解到，黑暗之神身上兼具光明和黑暗之力，也许未来，通过唤醒自身光明之力能够救回天天。"/>
+						<context npcId="1322" iconId="1" str="西泽尔，你要回到未来，继续与黑暗之神斗争吗？"/>
+						<context npcId="1294" iconId="1" str="当然！只要手中还握着剑，就要与世上的黑暗斗争到底。"/>
+						<context npcId="1294" iconId="1" str="这也是为了天天的心愿……它牺牲自己所换来的和平，不能就这样被毁掉！"/>
+						<context npcId="1082" iconId="40" str="对不起…我们还是没有改变未来…"/>
+						<context npcId="1294" iconId="1" str="不是你们的错…历史已经发生了，多说无益，我要马上赶回未来阻止黑暗之神！"/>
+						<context npcId="1082" iconId="1" str="西泽尔，在未来也要好好加油啊！"/>
+						<context npcId="1294" iconId="1" str="当然啦！我可是被寄予厚望的英雄王！再见了！#username#，小奥拉！">
+							<choice str="再见了…西泽尔…" action="play_4416_HAEnding_finish"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4416_AfterGuangMingEnd"] = <config>
+				<context npcId="1082" iconId="8" str="究极石上的黑暗消散了！…梵天，也变回了天天的样子！"/>
+				<context npcId="1294" iconId="1" str="原来如此！光明与黑暗力量相互抵消，重新达到了平衡!那可是需要足够坚强的意志，才能做到呢！"/>
+				<context npcId="1294" iconId="12" str="哈，所以到头来还是成功了！那个该死的约定，总算不用兑现啦！">
+					<choice str="什么约定？">
+						<context npcId="1299" iconId="1" str="如果我真的被黑暗力量所控制，那么就让我像天启之神那样，重新被封印…">
+							<choice str="吓…不管怎样，终于大团圆啦！击掌！" action="play_4416_XiZeErYuTianTianJiZhang"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4416_AfterHeiAnEnd"] = <config>
+				<context npcId="1082" iconId="22" str="天天！你没有事吧？"/>
+				<context npcId="1341" iconId="2" str="还是…没有想象中的坚强，终究控制不了黑暗之力…那么…西泽尔，也该到了履行约定的时候了。">
+					<choice str="什么约定？">
+						<context npcId="1294" iconId="1" str="一旦天天无法控制这份黑暗的力量，那么，就像当初封印天启之神一样，用四皇之力将天天封印起来。"/>
+						<context npcId="1082" iconId="40" str="明明是拯救了天启神界的英雄，最后却要被封印起来…"/>
+						<context npcId="1341" iconId="2" str="如果我的醒来代表毁灭，那为了神界的大家…我选择永远沉睡。"/>
+						<context npcId="1322" iconId="1" str="下了这样的决心，才来到皇都的吗？天天，你真的…长大了。"/>
+						<context npcId="1294" iconId="1" str="如果这就是你进入永恒的沉睡前的心愿…你的意志，已经传达到了。">
+							<choice str="天天…" action="play_4416_FengYin"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4416_AfterXiZeErYuTianTianJiZhang"] = <config>
+				<context npcId="1299" iconId="21" str="那是什么？西泽尔！那可不是什么光学迷彩吧…"/>
+				<context npcId="1294" iconId="12" str="呵…告别的到来比我想象中要快呢，充满光明的未来，终于要出现了…">
+					<choice str="到底是怎么回事啊！">
+						<context npcId="1294" iconId="12" str="在我的未来，黑暗吞噬了光明；如今，光明战胜了黑暗，那么，来自那个黑暗未来的我，也要和它一起消失了。"/>
+						<context npcId="1294" iconId="12" str="唉，四皇都走了，还有许多许多感谢的话没说完呢……真可惜。"/>
+						<context npcId="1299" iconId="15" str="西泽尔就要从我眼前消失了吗！？用天启之神的力量、用四皇的力量、用我的力量，都不能把你留下来吗！！"/>
+						<context npcId="1294" iconId="12" str="黑暗归于黑暗，光明塑造光明。在光明的未来里，不需要我这个困守在黑暗里的英雄王。天天，未来真正的掌握在你们手中，你们应该开心才对！">
+							<choice str="怎么会这样！！">
+								<context npcId="1294" iconId="12" str="一切都到此为止了。那么…再见了，天天。"/>
+								<context npcId="1299" iconId="17" str="不、不行——"/>
+								<context npcId="1294" iconId="12" str="在我无法陪伴你的今后，要真正地成为大家可以依靠的人哦！"/>
+								<context npcId="1294" iconId="12" str="再遇到不知底细的对手，不要一股脑儿往前冲，下次可是没有人能帮你挡刀哦！"/>
+								<context npcId="1299" iconId="17" str="西泽尔…"/>
+								<context npcId="1294" iconId="12" str="然后，珍惜眼前这些愿意为你两肋插刀、祸福与共的伙伴们，永远不要忘记。"/>
+								<context npcId="1299" iconId="17" str="我一定、一定不会忘记同伴的力量。"/>
+								<context npcId="1082" iconId="59" str="西泽尔…"/>
+								<context npcId="1294" iconId="12" str="哈，真想看看你这个小不点未来将会成为怎样的英雄，可惜我再也没有时间了…">
+									<choice str="西泽尔开始消失了！" action="play_4416_ByeXiZeEr"/>
+								</context>
+							</choice>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["0_4416_AfterZuiHouDeZhanDou"] = <config>
+				<context npcId="1338" iconId="10" str="呵…竟然可以重伤我，虽然弑神计划失败，但命运的齿轮才刚刚开始转动。"/>
+				<context npcId="1326" iconId="1" str="命运的齿轮？究竟你们有怎样的阴谋！"/>
+				<context npcId="1320" iconId="2" str="呵呵…只能先撤了，正义伙伴们，期待我们的下一次见面吧！"/>
+				<context npcId="1319" iconId="3" str="四皇可不会放过你们这些忤逆之徒！"/>
+				<context npcId="1308" iconId="3" str="哥哥…辉斗、耀凌，我们继续追击这群恶徒！">
+					<choice str="可恶！不能让天罪联盟跑了。" action="play_4416_GuangMingOrHeiAnEnding"/>
+				</context>
+			</config>;
+         talk["1047_3744_newheroking0"] = <config>
+					<context npcId="1047" iconId="1" str="新英雄王大赛的海选要开始了！想成为英雄的小奥拉千万别错过！">
+						<choice str="新英雄王大赛？" starterId="3744">
+						</choice>
+						<choice str="等下再过来了解。" action="tongji_3744">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3745_newheroking0"] = <config>
+					<context npcId="1047" iconId="1" str="新英雄王大赛是奥拉星目前最重要的盛事！">
+						<choice str="快跟我讲讲吧！" action="show_3745_NewHeroKingCompete">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3746_afterSanRenChuXian"] = <config>
+					<context npcId="1047" iconId="1" str="怎么了？"/>
+					<context npcId="1048" iconId="3" str="我们的亚比都不见了！">
+						<choice str="怎么会不见了呢？" action="show_3746_ShiZongJingGuo">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3746_newheroking0"] = <config>
+					<context npcId="1047" iconId="1" str="找到伙伴以后，就可以报名参加海选了！">
+						<choice str="明白了！" action="play_3746_SanRenChuXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3764_afterGunLaiDaYuanTong"] = <config>
+					<context npcId="1047" iconId="4" str="司令官好帅啊！"/>
+					<context npcId="1052" iconId="9" str="哪来的大圆桶啊？刚刚很危险呢！"/>
+					<context npcId="1" iconId="1" str="幸好主人身手很敏捷呢！"/>
+					<context npcId="1052" iconId="6" str="#username#，谢谢你刚刚救了我！">
+						<choice str="不客气！我们是伙伴嘛！" taskId="3764">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3764_afterMaiZheLunDengChang"] = <config>
+					<context npcId="1047" iconId="2" str="大家准备好了吗？现在有请我们的司令官！麦哲伦大人！"/>
+					<context npcId="9" iconId="1" str="大家要接受的考验有两个，只有全部通过的队伍才可以进入初赛。"/>
+					<context npcId="9" iconId="1" str="现在是第一个考验：测试默契度。由小机器人负责操作。"/>
+					<context npcId="1" iconId="12" str="主人，它们好像是道具店的小机器人啊！"/>
+					<context npcId="1057" iconId="1" str="大家好！我们的能力是测试主人和亚比之间的默契度！">
+						<choice str="想不到它们还有这样的能力呢！ " action="play_3764_GunLaiDaYuanTong">
+						</choice>
+					</context>
+				</config>;
+         talk["1047_3765_newheroking0"] = <config>
+					<context npcId="1047" iconId="1" str="让我来看看这圆桶里面是什么吧！"/>
+					<context npcId="1058" iconId="1" str="停住了？是到了吗？"/>
+					<context npcId="1047" iconId="3" str="这圆桶会讲话！！"/>
+					<context npcId="1058" iconId="1" str="我就知道这样又快又安全！炎·阳，我们出来吧！">
+						<choice str="难道圆桶里面有人？" action="play_3765_ShaoNianChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1048_3747_newheroking0"] = <config>
+					<context npcId="1048" iconId="1" str="我们是在那边丢失亚比的。">
+						<choice str="那我们去那边吧！" action="play_3747_HeiPaoRenChuXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1048_3752_afterJiaoChuYaBi"] = <config>
+					<context npcId="1048" iconId="2" str="我的亚比身上的茄汁都洗干净了！"/>
+					<context npcId="1049" iconId="1" str="小亚比，是我们误会你了！"/>
+					<context npcId="1050" iconId="1" str="小亚比，谢谢你！"/>
+					<context npcId="1052" iconId="1" str="不客气！我爱干净我快乐！">
+						<choice str="太好了，大家都找回自己的亚比！" taskId="3752">
+						</choice>
+					</context>
+				</config>;
+         talk["1049_3746_afterShiZongJingGuo"] = <config>
+					<context npcId="1049" iconId="1" str="我们的亚比也突然消失了！"/>
+					<context npcId="1047" iconId="1" str="嗯……最近很多报名参赛的选手都来报告他们的亚比失踪了。 "/>
+					<context npcId="1047" iconId="1" str="还有不少人目击到，有一只来去无踪的神秘亚比在广场出没，进行着秘密活动。"/>
+					<context npcId="1" iconId="1" str="竟然有这样的事！那只亚比的目的是什么呢？">
+						<choice str="我们去调查一下吧！">
+							<context npcId="1047" iconId="1" str="太好了！那就交给你们了。">
+								<choice str="我们先去案发现场调查一下吧。" taskId="3746">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1049_3747_afterHeiPaoRenChuXian"] = <config>
+					<context npcId="1049" iconId="1" str="那边好像有什么骚动。"/>
+					<context npcId="1" iconId="1" str="可能跟亚比失踪有关！">
+						<choice str="那我们过去看看吧！" action="play_3747_HeiPaoZhuaYaBi">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3747_afterHeiPaoZhuaYaBi"] = <config>
+					<context npcId="1051" iconId="1" str="所有的优秀亚比，我们都能抓到。所谓的精灵王，自然是我的啦！"/>
+					<context npcId="1048" iconId="2" str="看来他想要抓住所有可能是精灵王的亚比。"/>
+					<context npcId="1049" iconId="1" str="虽然不择手段，不过他真的很厉害啊！是很强的对手！"/>
+					<context npcId="1" iconId="14" str="主人，这人在利用黑暗力量抓亚比！快点阻止他！"/>
+					<context npcId="1050" iconId="1" str="莫非失踪的亚比都是他抓走的？">
+						<choice str="不能让这样的人当上新英雄王！" taskId="3747">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3748_afterFightWithHeiHuaYabi"] = <config>
+					<context npcId="1051" iconId="1" str="哼，你们每个人都说要当英雄王，却没有人能够打败我！"/>
+					<context npcId="1051" iconId="1" str="新英雄王非我莫属啊！"/>
+					<context npcId="1048" iconId="2" str="对方很强啊！"/>
+					<context npcId="1049" iconId="1" str="这里的选手能够打败他的概率为0.00001%。">
+						<choice str="怎么办！看来没有人能够阻止他了！" action="play_3748_DaJiaDeBuMan">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3748_newheroking0"] = <config>
+					<context npcId="1051" iconId="1" str="怎么？你看起来很不满啊！">
+						<choice str="快放了你抓走的亚比！" type="3" action="fight_3748_WithHeiHuaYabi">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3749_newheroking0"] = <config>
+					<context npcId="1051" iconId="1" str="太天真了！没有人可以抵抗我的力量！雷克，让它们见识一下吧！"/>
+					<context npcId="1" iconId="22" str="主人，不好啦！那只亚比身上发出很强大的力量啊！"/>
+					<context npcId="1049" iconId="1" str="根据我的目测，是十分强大的黑暗力量！">
+						<choice str="我们才不会怕！" action="play_3749_YiLeChuXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3750_newheroking0"] = <config>
+					<context npcId="1051" iconId="1" str="真是没用的亚比！"/>
+					<context npcId="1051" iconId="1" str="不过这只小亚比看起来不简单啊！ "/>
+					<context npcId="1052" iconId="1" str="是在夸我吗？">
+						<choice str="谢谢你帮了大家啊！">
+							<context npcId="1052" iconId="1" str="不客气啦！广场上的亚比告诉我，只要做够一百件好事就能找到主人了！"/>
+							<context npcId="1052" iconId="1" str="所以我很努力地做好事呢！">
+								<choice str="看来你很想找到主人啊！">
+									<context npcId="1051" iconId="1" str="那就让我来当你的主人吧！">
+										<choice str="你在打什么主意？！" action="play_3750_HeiHuaTiLiTang">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3751_afterYiLeDeMengXiang"] = <config>
+					<context npcId="1051" iconId="1" str="好！那我就让你知道，什么才是最强！">
+						<choice str="伊乐小心！" action="play_3751_GongJiYiLe">
+						</choice>
+					</context>
+				</config>;
+         talk["1051_3752_newheroking0"] = <config>
+					<context npcId="1051" iconId="1" str="下次得到更强的力量再来抓你！">
+						<choice str="别跑！" action="play_3752_HeiPaoRenTaoPao">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3749_afterYiLeChuXian"] = <config>
+					<context npcId="1052" iconId="1" str="让我来净化它吧！">
+						<choice str="净化？" action="play_3749_YiLeDeJingHua">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3751_afterGongJiYiLe"] = <config>
+					<context npcId="1052" iconId="3" str="我不会让你得逞的！">
+						<choice str="小亚比很厉害啊！" taskId="3751">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3751_newheroking0"] = <config>
+					<context npcId="1052" iconId="2" str="我不会让你当我的主人的！">
+						<choice str="对，你要选择更好的主人！" action="play_3751_YiLeDeMengXiang">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3752_afterHeiPaoRenTaoPao"] = <config>
+					<context npcId="1052" iconId="1" str="嘻嘻，不客气！我最喜欢大家都干干净净的了！"/>
+					<context npcId="1048" iconId="2" str="不过你看着很眼熟啊！"/>
+					<context npcId="1049" iconId="1" str="我们亚比消失的时候，好像有见过你！"/>
+					<context npcId="1050" iconId="1" str="我听过目击者的描述，神秘亚比好像就是你这样的小亚比">
+						<choice str="失踪的亚比不是黑袍人抓走的吗？" action="play_3752_JiaoChuYaBi">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3753_newheroking0"] = <config>
+					<context npcId="1052" iconId="1" str="对了，谢谢你刚刚保护我！"/>
+					<context npcId="1052" iconId="1" str="为了感谢你，我帮你清洁一下这个大枕头吧！"/>
+					<context npcId="1" iconId="14" str="HELLO才不是枕头呢！"/>
+					<context npcId="1052" iconId="1" str="不用客气嘛，我还有90件好事要做呢！">
+						<choice str="对了我们还不知道你的名字呢！">
+							<context npcId="1052" iconId="1" str="我叫伊乐！是要成为最强精灵王的亚比！">
+								<choice str="我是小奥拉！要成为新英雄王！">
+									<context npcId="1" iconId="1" str="主人很厉害！肯定会成功的！">
+										<choice str="伊乐，做我的伙伴，一起向最强进发吧！">
+											<context npcId="1052" iconId="1" str="可是我想要实力更强的主人啊！">
+												<choice str="我会一直变强的！" action="play_3753_TheEnd">
+												</choice>
+											</context>
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3761_newheroking0"] = <config>
+					<context npcId="1052" iconId="1" str="再强大的对手，我都要打败它！">
+						<choice str="伊乐你很有斗志啊！" starterId="3761">
+						</choice>
+						<choice str="上周回顾。" action="show_3761_LastWeek">
+						</choice>
+						<choice str="我等会再来。" action="tongji_3761">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3762_afterYaoQingYiLe"] = <config>
+					<context npcId="1052" iconId="4" str="我本来就是精灵王啊！！">
+						<choice str="可是真正的精灵王，应该有一个英雄王主人！">
+							<context npcId="1" iconId="1" str="对啊对啊，主人肯定能成为新英雄王的！"/>
+							<context npcId="1052" iconId="5" str="呃……嗯……">
+								<choice str="我们可以先试试看啊！ " taskId="3762">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3762_newheroking0"] = <config>
+					<context npcId="1052" iconId="3" str="当然啦！大家都在特训，准备接受考验呢！">
+						<choice str="考验？">
+							<context npcId="1052" iconId="1" str="新英雄王大赛的海选内容，就是要通过考验！成功就能进入初赛了！"/>
+							<context npcId="1052" iconId="3" str="听说考验的内容是要打败一个强劲的对手呢！"/>
+							<context npcId="1" iconId="1" str="原来这样啊！难怪广场上的人看起来都很兴奋啦！">
+								<choice str="伊乐，我们一起去参加考验吧！">
+									<context npcId="1052" iconId="5" str="这个……">
+										<choice str="我们可以一起努力，成为最强！" action="play_3762_YaoQingYiLe">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3763_newheroking0"] = <config>
+					<context npcId="1052" iconId="5" str="我们真的合适吗？"/>
+					<context npcId="1" iconId="1" str="主人跟伊乐肯定很合拍的啦！">
+						<choice str="对啊！我们可以先试试合不合拍！" action="interaction_3763_YiLeHePai">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3764_newheroking0"] = <config>
+					<context npcId="1052" iconId="1" str="看！大家开始聚集起来了！">
+						<choice str="考验要开始了吗？" action="play_3764_MaiZheLunDengChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3767_afterXiaoAoLaYiLeMoQi"] = <config>
+					<context npcId="1052" iconId="1" str="我们的默契只有60啊……">
+						<choice str="我还是相信我们能够最终胜利！" taskId="3767">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3767_afterZhuaKuangLiKai"] = <config>
+					<context npcId="1052" iconId="11" str="到底发生什么事了？">
+						<choice str="……不知道，我们也去测试吧！">
+							<context npcId="1" iconId="1" str="其他队伍的默契度好像都不一样呢！"/>
+							<context npcId="1052" iconId="2" str="不管测出的默契度是多少，我肯定能通过考验的！"/>
+							<context npcId="1052" iconId="4" str="因为我是精灵王啊！">
+								<choice str="我们刚刚那么合拍，默契度肯定很高的！" action="play_3767_XiaoAoLaYiLeMoQi">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3767_newheroking0"] = <config>
+					<context npcId="1052" iconId="7" str="这就是真正的搭档吗？！">
+						<choice str="是因为主人跟亚比相似，默契度才高吗？" action="play_3767_ZhuaKuangLiKai">
+						</choice>
+					</context>
+				</config>;
+         talk["1052_3768_newheroking0"] = <config>
+					<context npcId="1052" iconId="1" str="好吧，既然决定了，就一起走到考验最后吧！"/>
+					<context npcId="1059" iconId="4" str="对啊！伙伴就是要一直走到最后！"/>
+					<context npcId="1052" iconId="11" str="你是谁？干嘛跟我们搭话？"/>
+					<context npcId="1" iconId="5" str="主人，是刚刚那个奇怪的人！">
+						<choice str="他什么时候跑回来的？">
+							<context npcId="1059" iconId="1" str="都是参加新英雄王大赛的选手，就不要见外嘛！"/>
+							<context npcId="1059" iconId="1" str="我叫炎飞！这是我的搭档炎·阳！"/>
+							<context npcId="1060" iconId="1" str="虽然我们是搭档，但不要把我跟他混为一谈。"/>
+							<context npcId="1059" iconId="1" str="对！我们不是一谈，我们是一体的！最好的搭档！"/>
+							<context npcId="1060" iconId="3" str="……">
+								<choice str="=V=看来你们感情很好嘛！">
+									<context npcId="1059" iconId="1" str="当然啦，不然怎么会是英雄王和精灵王呢！"/>
+									<context npcId="1060" iconId="1" str="你们也是搭档吗？">
+										<choice str="没错！我跟伊乐是一起参加考验的搭档！" action="play_3768_YiLeDeJueXin">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1059_3765_afterAFeiChuChang"] = <config>
+					<context npcId="1059" iconId="2" str="大家还在看我吗？哎呀那么敬仰我该怎么办啊…… "/>
+					<context npcId="1" iconId="43" str="HELLO觉得这个人好奇怪啊！"/>
+					<context npcId="1052" iconId="10" str="需要我来净化他吗？">
+						<choice str="……不用了。" taskId="3765">
+						</choice>
+					</context>
+				</config>;
+         talk["1059_3765_afterShaoNianChuChang"] = <config>
+					<context npcId="1059" iconId="1" str="大家怎么都在看着我啊？哈哈，难道是在迎接你们的新英雄王吗？"/>
+					<context npcId="1052" iconId="8" str="英雄王才不会滚着来呢！一点都不闪亮！"/>
+					<context npcId="1059" iconId="1" str="咳咳……炎·阳！炎·阳！你在哪啊？你们有看到另一个圆桶吗？我搭档在里面！">
+						<choice str="没有……" action="play_3765_AFeiChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1059_3766_afterShaoNianHeAFeiMoQi"] = <config>
+					<context npcId="1059" iconId="1" str="哇哈哈，我们果然默契十足！">
+						<choice str="真想不到啊！" taskId="3766">
+						</choice>
+					</context>
+				</config>;
+         talk["1059_3766_newheroking0"] = <config>
+					<context npcId="1059" iconId="1" str="炎·阳，你不是跟在我身边一起滚的吗？怎么会在那呢！"/>
+					<context npcId="1060" iconId="2" str="我是自己走路过来的！"/>
+					<context npcId="1059" iconId="1" str="为什么啊？我的办法又快又安全，还以为你一直跟在我后面呢！"/>
+					<context npcId="1060" iconId="2" str="我昨天就到了，途中一点危险都没有！"/>
+					<context npcId="1052" iconId="11" str="他们真的是搭档吗？"/>
+					<context npcId="9" iconId="1" str="这位少年，你是来参加考验的话，就到这边测试默契度吧！"/>
+					<context npcId="1059" iconId="1" str="好啊！我对我和炎·阳的默契度很有信心！"/>
+					<context npcId="1060" iconId="3" str="这个我可没有信心。">
+						<choice str="他跟他的亚比看起来默契不高啊！" action="play_3766_ShaoNianHeAFeiMoQi">
+						</choice>
+					</context>
+				</config>;
+         talk["1059_3769_newheroking0"] = <config>
+					<context npcId="1059" iconId="1" str="哈哈，不错嘛！司令官要发话了！"/>
+					<context npcId="9" iconId="1" str="第一个考验结束，现在是第二个考验！通过全部考验的队伍，就可以参加初赛了！"/>
+					<context npcId="9" iconId="1" str="这次考验的内容是挑战疾风终结者！"/>
+					<context npcId="1052" iconId="9" str="疾风终结者？">
+						<choice str="疾风终结者？" action="play_3769_JiFengZheChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1066_3782_newheroking1"] = <config>
+					<context npcId="1066" iconId="1" str="麦哲伦拜托我来主持第二个考验！">
+						<choice str="原来这次是奥天主持啊！" starterId="3782">
+						</choice>
+						<choice str="上周回顾。" action="show_3782_LastWeek">
+						</choice>
+						<choice str="我等下再来。" action="tongji_3782">
+						</choice>
+					</context>
+				</config>;
+         talk["1066_3783_newheroking1"] = <config>
+					<context npcId="1066" iconId="1" str="这里有个计时沙漏，显示考验时间还有多少。"/>
+					<context npcId="1066" iconId="1" str="在这个时间内打败疾风终结者，就算通过考验！"/>
+					<context npcId="1070" iconId="1" str="突破我的飓风，来挑战我吧！"/>
+					<context npcId="1067" iconId="2" str="终于可以挑战了！">
+						<choice str="我们一定会胜利的！">
+							<context npcId="1068" iconId="3" str="炎•阳，我们第一个上吧！">
+								<choice str="伊乐！我们也要第一个上！" action="play_3783_DiYiCiTiaoZhan">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1066_3790_newheroking1"] = <config>
+					<context npcId="1066" iconId="1" str="沙漏计时结束！考验到此为止！"/>
+					<context npcId="1067" iconId="14" str="怎么会这样？！">
+						<choice str="明明就差一点了！" action="play_3790_MaiZheLunChuXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3784_afterXiaoWuShuShu"] = <config>
+					<context npcId="1067" iconId="10" str="发生什么事啊？他们是谁？">
+						<choice str="她在数什么呢？" taskId="3784">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3784_newheroking1"] = <config>
+					<context npcId="1067" iconId="4" str="怎样才能突破飓风呢？">
+						<choice str="从四周进去应该是不行的！" action="play_3784_XiaoWuHeMingWangChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3785_afterXiaoWuMingWangChengGong"] = <config>
+					<context npcId="1067" iconId="6" str="好帅好厉害啊！我也要进去！">
+						<choice str="看来要突破飓风，必须要有过人之处啊！" taskId="3785">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3786_newheroking1"] = <config>
+					<context npcId="1067" iconId="4" str="如果速度足够快，我们是不是也能进去呢？">
+						<choice str="有什么马上提速的办法呢？" action="play_3786_YanFeiDeFaXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3787_afterAoTianDeGuLi"] = <config>
+					<context npcId="1067" iconId="2" str="嗯！我们继续想办法吧！">
+						<choice str="我留意到，风速达到最强的时候，会突然减弱！">
+							<context npcId="1067" iconId="2" str="所以我们要在风力再次变强之前进去！">
+								<choice str="虽然时间很短，但速度够快就能进去！" action="play_3787_TuPoJuFeng">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3787_newheroking1"] = <config>
+					<context npcId="1067" iconId="4" str="可是他们的办法我们都用不了！">
+						<choice str="我们会想出适合我们的办法的！">
+							<context npcId="1067" iconId="11" str="我们的默契度也不够，也许真的不适合在一起。">
+								<choice str="我一直相信，我们是最好的搭档！" action="play_3787_AoTianDeGuLi">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3788_afterTiaoZhanKaoYanZhe"] = <config>
+					<context npcId="1067" iconId="12" str="想不到它个头这么大，速度还能这么快！">
+						<choice str="伊乐你没事吧？" taskId="3788">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3788_newheroking2"] = <config>
+					<context npcId="1067" iconId="8" str="我们成功了吗？">
+						<choice str="我们终于进来了！">
+							<context npcId="1070" iconId="1" str="想不到还有队伍能进来，真不错！">
+								<choice str="那边的是炎飞他们吗？">
+									<context npcId="1071" iconId="2" str="我不会认输的！我们还要再挑战一次！ "/>
+									<context npcId="1068" iconId="6" str="我和炎•阳会比你们先打败它的！ "/>
+									<context npcId="1" iconId="46" str="看来他们都还没战胜疾风终结者呢！ "/>
+									<context npcId="1067" iconId="2" str="看来只有我——精灵王才能打败它！ ">
+										<choice str="我相信你！伊乐！" action="play_3788_TiaoZhanKaoYanZhe">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3790_afterDaSaiJingShen"] = <config>
+					<context npcId="1067" iconId="2" str="嗯！我会成为最强大的精灵王！">
+						<choice str="对，我们的梦想肯定会实现！">
+							<context npcId="1067" iconId="11" str="可是考验的结果呢？"/>
+							<context npcId="1070" iconId="1" str="所有突破飓风的选手，你们都被认可了！到初赛继续努力吧！"/>
+							<context npcId="1" iconId="7" str="太好了！主人跟伊乐进入初赛了！"/>
+							<context npcId="1071" iconId="1" str="看来你们还是挺强的，我们初赛见吧！"/>
+							<context npcId="1068" iconId="1" str="好啊，初赛见！">
+								<choice str="伊乐，我们一起参加初赛吧！">
+									<context npcId="1067" iconId="1" str="可是我的主人……">
+										<choice str="是最强的嘛！我知道啦，我们一起参赛吧！" action="play_3790_TheEnd">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3790_afterMaiZheLunChuXian"] = <config>
+					<context npcId="1067" iconId="1" str="是司令官！">
+						<choice str="要公布考验结果吗？" taskId="3789">
+							<context npcId="1067" iconId="13" str="我竟然没有打败疾风终结者！">
+								<choice str="难道就这样被淘汰吗？" action="play_3790_DaSaiJingShen">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3805_afterJinSeDeYinJi"] = <config>
+					<context npcId="1067" iconId="8" str="看来大家都找到了一样的金色印记！"/>
+					<context npcId="1068" iconId="8" str="我的直觉告诉我，这个印记的背后不简单！">
+						<choice str="怎么不简单呢？" taskId="3805">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3807_afterZhuiShangYouQiu"] = <config>
+					<context npcId="1067" iconId="16" str="伊乐出手，果然不会失手！"/>
+					<context npcId="1067" iconId="4" str="不过它看起来不像达斯特啊！">
+						<choice str="金色……是证书的箱子！">
+							<context npcId="1068" iconId="10" str="金色？箱子？"/>
+							<context npcId="1071" iconId="6" str="甩甩有提过，它把放证书的箱子涂成了金色！"/>
+							<context npcId="1071" iconId="1" str="所以这些金色印记不是达斯特，而是证书小偷留下的！"/>
+							<context npcId="1075" iconId="4" str="我没有拿走初赛证书啊！">
+								<choice str="你怎么知道我们讲的是初赛证书啊？" taskId="3807">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3809_newheroking1"] = <config>
+					<context npcId="1067" iconId="8" str="连我的净化能量都没有用吗？！"/>
+					<context npcId="1068" iconId="12" str="怎么会这样？！炎•阳，我们再试一次！"/>
+					<context npcId="1071" iconId="6" str="只是白费力气啦！方法不行，怎么试都没用！">
+						<choice str="我们再想想别的办法吧！" action="play_3809_YiLeDeFaXian">
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3810_afterAoTianChuChang"] = <config>
+					<context npcId="1067" iconId="17" str="当然啦！因为我是精灵王啊！">
+						<choice str="想不到这次的事件也是考验呢！？">
+							<context npcId="1071" iconId="3" str="能跟我们一起通过考验，你们果然不弱呢！"/>
+							<context npcId="1071" iconId="1" str="正式跟你们介绍，我叫小舞！这是明王！"/>
+							<context npcId="1068" iconId="11" str="哈哈，很期待以后跟你们交手啊！">
+								<choice str="我跟伊乐不会输的！">
+									<context npcId="1066" iconId="1" str="下周的集训，才是真正的开始！"/>
+									<context npcId="1066" iconId="1" str="更严苛更残酷的比赛内容，正等着你们！"/>
+									<context npcId="1068" iconId="9" str="哇！肯定会遇到很多超厉害的选手和亚比！"/>
+									<context npcId="1071" iconId="1" str="不要随便输掉哦！"/>
+									<context npcId="1067" iconId="3" str="精灵王就是我啦！">
+										<choice str="向初赛前进吧！" action="play_3810_TheEnd">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1067_3810_newheroking1"] = <config>
+					<context npcId="1067" iconId="17" str="太好了！证书没有损坏！">
+						<choice str="有了证书，就可以继续参赛了！" action="play_3810_AoTianChuChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3783_afterDiYiCiTiaoZhan"] = <config>
+					<context npcId="1068" iconId="4" str="看来直接冲上去不行啊！"/>
+					<context npcId="1069" iconId="2" str="本来就不行啊！"/>
+					<context npcId="1" iconId="46" str="其他选手也一样被甩出来了！">
+						<choice str="看来要另想办法！" taskId="3783">
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3785_afterYanFeiDeBanFa"] = <config>
+					<context npcId="1068" iconId="5" str="我的办法都不好的话，那你有什么办法？">
+						<choice str="是啊，我们都想知道呢！ " action="play_3785_XiaoWuMingWangChengGong">
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3806_newheroking1"] = <config>
+					<context npcId="1068" iconId="3" str="一定是达斯特那帮坏蛋的阴谋！"/>
+					<context npcId="1068" iconId="8" str="他们用金色印记作记号，想要破坏大赛！"/>
+					<context npcId="1067" iconId="2" str="原来如此！偷走证书就是他们的第一步！"/>
+					<context npcId="1067" iconId="2" str="一定要破坏他们的阴谋！这是精灵王的责任啊！"/>
+					<context npcId="1069" iconId="2" str="是不是阴谋还不能确定。"/>
+					<context npcId="1071" iconId="1" str="不管是谁，我们潜伏起来把他们一网打尽吧！">
+						<choice str="嗯！说不定留下记号的人还会再出现！" action="play_3806_AiDanGaoDeYaBi">
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3808_afterZhaoDaoZhengShu"] = <config>
+					<context npcId="1068" iconId="11" str="不管是什么，我们肯定能马上破解！ "/>
+					<context npcId="1071" iconId="1" str="虽然你的自信没有道理，不过我相信明王的力量！">
+						<choice str="我们都试试看吧！" action="play_3808_GeZiDeBanFa">
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3809_afterYiLeDeFaXian"] = <config>
+					<context npcId="1068" iconId="11" str="就说嘛！我们肯定能破解的！"/>
+					<context npcId="1071" iconId="6" str="太耗费时间了！根本不是办法嘛！">
+						<choice str="如果我们同时释放能量呢？">
+							<context npcId="1071" iconId="6" str="不行！三只亚比的能量性质不同！"/>
+							<context npcId="1071" iconId="6" str="碰撞在一起可能会引起巨大的能量爆发，连证书都毁掉！"/>
+							<context npcId="1068" iconId="3" str="每只亚比都控制好自己的力量就好啦！"/>
+							<context npcId="1071" iconId="6" str="事情才没这么简单呢！">
+								<choice str="我们试试看吧！试了才有机会成功！" action="play_3809_PoKaiJingShi">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1068_3895_newheroking7"] = <config>
+					<context npcId="1068" iconId="17" str="快来看快来看！我在艾伦家找到了宝物！">
+						<choice str="啊？你找到什么了？" starterId="3895"/>
+						<choice str="我一会再来。" action="tongji_3895"/>
+					</context>
+				</config>;
+         talk["1068_3896_newheroking7"] = <config>
+					<context npcId="1068" iconId="14" str="嘿嘿，这是艾伦刚刚神秘兮兮偷藏起来的宝物！">
+						<choice str="艾伦的宝物？" action="play_3896_ShiKongJiaoNang"/>
+					</context>
+				</config>;
+         talk["1068_3897_afterSuMing"] = <config>
+					<context npcId="1068" iconId="16" str="哇！#username#，那是卡皮特！！">
+						<choice str="是呀！意想不到呢！" action="end_3897"/>
+					</context>
+				</config>;
+         talk["1069_3784_afterXiaoWuHeMingWangChuChang"] = <config>
+					<context npcId="1069" iconId="3" str="这亚比看起来力量很强！"/>
+					<context npcId="1" iconId="10" str="它的主人看起来很可爱呢！"/>
+					<context npcId="1068" iconId="4" str="你们没有在意我吗……"/>
+					<context npcId="1067" iconId="4" str="四周不能进去的话，就只能从上方或者下方……">
+						<choice str="伊乐的心思都在突破飓风上呢！" action="play_3784_XiaoWuShuShu">
+						</choice>
+					</context>
+				</config>;
+         talk["1069_3786_afterYanFeiDeFaXian"] = <config>
+					<context npcId="1069" iconId="5" str="我才不相信你！"/>
+					<context npcId="1067" iconId="7" str="你的办法都不是办法！">
+						<choice str="我也不相信他……" action="play_3786_YanFeiYanYangChengGong">
+						</choice>
+					</context>
+				</config>;
+         talk["1070_3789_newheroking2"] = <config>
+					<context npcId="1070" iconId="1" str="之前进来的那些选手都离开了，你们也放弃吧！"/>
+					<context npcId="1067" iconId="2" str="我不会放弃的！我要让你见识精灵王的实力！">
+						<choice str="我们会赢的！">
+							<context npcId="1070" iconId="1" str="既然这样，你们全部一起上吧！"/>
+							<context npcId="1067" iconId="2" str="我靠自己的力量就能打败你！">
+								<choice str="时间不多了！冲啊！" action="play_3789_YiQiTiaoZhan">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1071_3785_newheroking1"] = <config>
+					<context npcId="1071" iconId="1" str="想不到这么多人都失败了！大家好弱啊！"/>
+					<context npcId="1067" iconId="10" str="是在说我们吗？">
+						<choice str="好像是……">
+							<context npcId="1071" iconId="1" str="看来我们要成为英雄王和精灵王，不会很难嘛！"/>
+							<context npcId="1068" iconId="5" str="这么说，难道你有办法进去吗？"/>
+							<context npcId="1071" iconId="1" str="当然啦！"/>
+							<context npcId="1068" iconId="5" str="只要我一思考，就会想出很多办法的！">
+								<choice str="真的吗？" action="play_3785_YanFeiDeBanFa">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1071_3804_afterDiuShiDeZhengShu"] = <config>
+					<context npcId="1071" iconId="5" str="谁那么大胆！敢偷我和明王的证书？！"/>
+					<context npcId="1068" iconId="3" str="区区小偷，不会阻止我成为英雄王的！">
+						<choice str="我一定要参赛！一起去找回证书吧！！">
+							<context npcId="1067" iconId="16" str="好啊！伊乐出手，不会失手！"/>
+							<context npcId="1074" iconId="4" str="那就交给你们了！">
+								<choice str="没问题！交给我们吧！" taskId="3804">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1071_3805_newheroking1"] = <config>
+					<context npcId="1071" iconId="6" str="那我们分开去找线索吧！">
+						<choice str="好，我们等下再会合。" action="play_3805_JinSeDeYinJi">
+						</choice>
+					</context>
+				</config>;
+         talk["1071_3808_newheroking1"] = <config>
+					<context npcId="1071" iconId="4" str="小亚比，你再不说实话我就要生气咯！"/>
+					<context npcId="1072" iconId="4" str="嗯嗯，小舞生气很可怕的！"/>
+					<context npcId="1075" iconId="4" str="我……我才不会说出证书在那边的柱子后面！">
+						<choice str="原来就在那！我们去看看吧！" action="play_3808_ZhaoDaoZhengShu">
+						</choice>
+					</context>
+				</config>;
+         talk["1074_3802_newheroking1"] = <config>
+					<context npcId="1074" iconId="5" str="重大突发事件！世纪巨大危机！">
+						<choice str="什么危机？我来帮忙吧！" starterId="3802">
+						</choice>
+						<choice str="上周回顾。" action="show_3802_LastWeek">
+						</choice>
+						<choice str="我等下再来。" action="tongji_3802">
+						</choice>
+					</context>
+				</config>;
+         talk["1074_3803_newheroking1"] = <config>
+					<context npcId="1074" iconId="6" str="我——精明帅气的甩甩竟然把初赛证书弄丢了！">
+						<choice str="这个证书很重要吗？" action="play_3803_ZhengShuDeZhongYao">
+						</choice>
+					</context>
+				</config>;
+         talk["1074_3804_newheroking1"] = <config>
+					<context npcId="1074" iconId="7" str="所以说，你们要好好听我讲话嘛！">
+						<choice str="快跟我们说一下事情经过吧！" action="show_3804_DiuShiDeZhengShu">
+						</choice>
+					</context>
+				</config>;
+         talk["1075_3806_afterAiDanGaoDeYaBi"] = <config>
+					<context npcId="1075" iconId="3" str="怎，怎么了？"/>
+					<context npcId="1068" iconId="9" str="达斯特出现了！炎•阳，上啊！"/>
+					<context npcId="1071" iconId="6" str="冷静点！让我来问问它吧！"/>
+					<context npcId="1071" iconId="1" str="小亚比，快点说出这些印记是什么意思吧！"/>
+					<context npcId="1071" iconId="4" str="不然我家明王最喜欢你这种肥美的小亚比了！"/>
+					<context npcId="1081" iconId="2" str="哇呜——">
+						<choice str="这样真的能问出来吗……" taskId="3806">
+						</choice>
+					</context>
+				</config>;
+         talk["1075_3807_newheroking1"] = <config>
+					<context npcId="1075" iconId="2" str="你们在说什么啊？">
+						<choice str="小亚比，你不要怕……" action="play_3807_ZhuiShangYouQiu">
+						</choice>
+					</context>
+				</config>;
+         talk["1078_3890_newheroking7"] = <config>
+					<context npcId="1078" iconId="3" str="哈哈！打败我啊！打败我，我再考虑一下放不放开它~">
+						<choice str="黑达，我们绝对不放过你！" action="interaction_3890_FightHeiDa">
+						</choice>
+					</context>
+				</config>;
+         talk["1078_4014_newheroking16"] = <config>
+					<context npcId="1078" iconId="6" str="放开我！路西法大人不会放过你们的！">
+						<choice str="少啰嗦！我们现在就去打败它！" starterId="4014"/>
+						<choice str="上周回顾。" action="show_4014_LastWeek"/>
+						<choice str="我先离开，一会再回来。" action="tongji_4014"/>
+					</context>
+				</config>;
+         talk["1082_3850_newheroking5"] = <config>
+					<context npcId="1082" iconId="21" str="炎•阳进化后好帅气啊！"/>
+					<context npcId="1109" iconId="6" str="哇，多多罗都还没试过进化呢~"/>
+					<context npcId="1111" iconId="3" str="估计是情感爆发，导致力量突破了本体的极限，成功进化。"/>
+					<context npcId="1072" iconId="7" str="进化是什么啊？能吃吗？"/>
+					<context npcId="1110" iconId="2" str="吵死了！即使它进化了，也不是我的对手！">
+						<choice str="炎王小心，它要发动攻击了！" action="play_3850_WeiGong"/>
+					</context>
+				</config>;
+         talk["1082_3851_afterShiKong"] = <config>
+					<context npcId="1082" iconId="22" str="炎•阳！炎•阳你怎么了？"/>
+					<context npcId="970" iconId="1" str="力量都控制不了，还敢跟我较量？"/>
+					<context npcId="970" iconId="4" str="炎•阳，你的主人，就归我了！">
+						<choice str="不行，你不能带走炎飞！" taskId="3851"/>
+					</context>
+				</config>;
+         talk["1082_3856_newheroking0"] = <config>
+					<context npcId="1082" iconId="25" str="太好啦，炎•阳打赢了魔戒邪灵！！！"/>
+					<context npcId="1085" iconId="21" str="炎飞终于不用变成洞壁上的印记了！"/>
+					<context npcId="1072" iconId="1" str="咦？山洞不见了耶？"/>
+					<context npcId="1109" iconId="5" str="是哦，原来我们回到了新英雄王广场！！">
+						<choice str="看来我们顺利通关了！" action="play_3856_JiXunJieShu"/>
+					</context>
+				</config>;
+         talk["1082_3857_newheroking0"] = <config>
+					<context npcId="1082" iconId="24" str="要公布排名了，好紧张啊。"/>
+					<context npcId="1109" iconId="4" str="多多罗和主人肯定能拿高分！"/>
+					<context npcId="1087" iconId="1" str="积分排名只公布前五名哦！第一名的奖励你们还记得吗？"/>
+					<context npcId="1098" iconId="1" str="可以直接进入决赛！">
+						<choice str="快公布排名吧，这样真让人揪心啊。" action="show_3857_JiFenPaiMing"/>
+					</context>
+				</config>;
+         talk["1082_4310_apocalypse2"] = <config>
+					<context npcId="1082" iconId="8" str="大家快看！这块究极石又变得奇怪了！">
+						<choice str="怎么回事！？" action="play_4310_BianYi"/>
+					</context>
+				</config>;
+         talk["1082_4315_apocalypse3"] = <config>
+					<context npcId="1082" iconId="16" str="原来神界里有这么美丽的地方，好像一片草海。"/>
+					<context npcId="1294" iconId="12" str="小心一点哦。这个地方的气息十分虚幻，让人感觉有些捉摸不定。"/>
+					<context npcId="1299" iconId="7" str="哼哼，你们肯定不知道，这片原野都是白皇用幻术制作出来的幻境！"/>
+					<context npcId="1082" iconId="8" str="整片原野！都是幻境！"/>
+					<context npcId="1299" iconId="7" str="白皇的力量就是这么强大！快点去拜访它吧！"/>
+					<context npcId="1294" iconId="3" str="自从穿越时空后我一直在战斗，很伤神的。先在这里休息一下吧。"/>
+					<context npcId="1299" iconId="4" str="你不是只专注于怎么逃跑吗……而且还有时间买甜甜圈。"/>
+					<context npcId="1082" iconId="16" str="前面好像有只亚比，我们上去问问它吧！">
+						<choice str="交给你了，伊乐！" action="play_4315_ShenMiRenWu_finish"/>
+					</context>
+				</config>;
+         talk["1082_4331_apocalypse5"] = <config>
+					<context npcId="1082" iconId="12" str="它太强大了！我们只能拖延一点时间！"/>
+					<context npcId="1299" iconId="8" str="伊乐，#username#，你们快点退下来。换我们上！"/>
+					<context npcId="1310" iconId="7" str="愚蠢的蝼蚁。没有舍弃的觉悟，又怎么有资格和强者匹敌。"/>
+					<context npcId="1294" iconId="8" str="别开玩笑了！为了自己而舍弃同伴和亲人，居然让你沾沾自喜！"/>
+					<context npcId="1308" iconId="7" str="大家……都在为了我拼死抵抗……"/>
+					<context npcId="1294" iconId="8" str="天天，还可以支撑下去吗？"/>
+					<context npcId="1299" iconId="8" str="……我才不会就这样被打败！"/>
+					<context npcId="1310" iconId="7" str="不过游戏要到此结束了！和究极石一起粉碎吧！"/>
+					<context npcId="1308" iconId="7" str="大家……舍弃……保护……">
+						<choice str="究极石发光了！" action="play_4331_JiuJiJingHua_finish"/>
+					</context>
+				</config>;
+         talk["1082_4349_apocalypse7"] = <config>
+					<context npcId="1082" iconId="12" str="好痛！伊乐没有力量再次进化了！"/>
+					<context npcId="1299" iconId="8" str="大家……大家都在为我努力……"/>
+					<context npcId="1319" iconId="2" str="所以，单打独斗地跑上来挑战，这就是你们的答案？"/>
+					<context npcId="1319" iconId="2" str="你们说要保护天启，那究竟为了什么要保护神界！"/>
+					<context npcId="1294" iconId="21" str="原来是这样……"/>
+					<context npcId="1299" iconId="8" str="为了什么……我明白了！"/>
+					<context npcId="1319" iconId="2" str="这是我最后的一拳！你们觉悟出这个试炼的意义了吗！">
+						<choice str="怎么办！" action="play_4349_ShiLianDeYiYi"/>
+					</context>
+				</config>;
+         talk["1082_4352_apocalypse8"] = <config>
+					<context npcId="1082" iconId="39" str="神武月和战无炎！你们怎么会出现在这里的！"/>
+					<context npcId="864" iconId="1" str="哼，还不是因为这个突然出现的“天罪”，又是一个难缠的对手。"/>
+					<context npcId="863" iconId="1" str="我们收到兰丁和修罗的消息，所以特地赶来帮助你们寻找四皇。">
+						<choice str="太好了！最近出现的敌人太强大了！">							
+							<context npcId="1299" iconId="3" str="我是天启神界的小界主，天天，你们可以帮忙，但不可以插手究极石的问题！"/>
+							<context npcId="1294" iconId="2" str="怎么说呢，我是来自未来的……"/>
+							<context npcId="863" iconId="1" str="未来英雄王西泽尔，还有天启神界的小界主天天，我和阿风都听说过你们。"/>
+							<context npcId="864" iconId="1" str="虽然你们的实力还差得远，但总算死缠烂打完成了任务。"/>
+							<context npcId="1294" iconId="22" str="战无炎还真是像传闻里一样严厉呢。"/>
+							<context npcId="1310" iconId="1" str="都在这里吗？刚好可以一并解决。"/>
+							<context npcId="1320" iconId="1" str="真不愧是“混沌之镜”，估算的时间刚刚好呢。">
+								<choice str="这个声音，难道？！" action="play_4352_TianZuiChuXian"/>
+							</context>								
+						</choice>
+					</context>					
+				</config>;
+         talk["1082_4394_apocalypseheart0"] = <config>
+				<context npcId="1082" iconId="1" str="天天消失了！">
+					<choice str="它被四皇的力量带到了里•天启神殿，接受考验去了。">
+						<context npcId="1294" iconId="1" str="希望一切顺利，那个小不点还真是教人担心…"/>
+						<context npcId="1320" iconId="1" str="哈哈哈，抱歉让你失望了！">
+							<choice str="暗行罗刹！！！" action="play_4394_TianZuiXiJi"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["1082_4403_apocalypseheart2"] = <config>
+					<context npcId="1082" iconId="1" str="不好！我们快上去帮助天天！">
+						<choice str="好！" action="enter_4403_ChoicePanel"/>
+					</context>
+				</config>;
+         talk["1082_4412_apocalypseheart3"] = <config>
+				<context npcId="1082" iconId="1" str="天罪！未来一定是属于我们的！ "/>
+				<context npcId="1338" iconId="1" str="是西泽尔告诉你们的吗？没想到背负着所有人希望却最终失败的英雄王，已经到了自欺欺人的地步了。"/>
+				<context npcId="1294" iconId="1" str="我不懂你在说什么，不管是胜利还是失败…可都还没有发生啊！ ">
+					<choice str="我们可不怕你！！ " action="play_4412_JueYiSiZhan_play_PK_play_BaoZha_finish"/>
+				</context>
+			</config>;
+         talk["1083_3813_newheroking1"] = <config>
+					<context npcId="1083" iconId="1" str="什么？集训开始了？现在吗？"/>
+					<context npcId="1086" iconId="1" str="可是我今天还没吃早饭……怎么集训呀……"/>
+					<context npcId="1085" iconId="9" str="明王你这个贪吃鬼！明明看你吃了10碗面！"/>
+					<context npcId="1084" iconId="1" str="嘘，大家快听，有什么声音在响？">
+						<choice str="好奇怪的声音！！！" action="play_3813_XiaoShi">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3814_newheroking3"] = <config>
+					<context npcId="1083" iconId="18" str="救命啊！我不会游泳，我会淹死的，我会淹死的！！"/>
+					<context npcId="1085" iconId="9" str="你能在海里说话，还担心自己淹死啊~？"/>
+					<context npcId="1083" iconId="14" str="哎？在海里竟然可以呼吸？哇，好神奇的海啊！">
+						<choice str="我们莫名其妙的怎么就到了海里了？！" action="play_3814_YaBiBuJianLe">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3816_newheroking3"] = <config>
+					<context npcId="1083" iconId="16" str="喂喂！先别走啊！！"/>
+					<context npcId="1085" iconId="1" str="冷静点，当务之急，是想想怎么把它们找回来。">
+						<choice str="对，海洋这么大，我们不能盲目地找啊。" action="play_3816_AiLunDengChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3817_newheroking3"] = <config>
+					<context npcId="1083" iconId="1" str="哇哦，高科技人才啊！"/>
+					<context npcId="1083" iconId="1" str="既然已经定位了，那我们齐心协力去找亚比吧！"/>
+					<context npcId="1085" iconId="1" str="我自己一个就能找到~你就要小心点了哦！海底有怪物的！">
+						<choice str="喂喂，你们别说走就走啊。" action="play_3817_HaiDiXuanWo">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3843_afterHuanXiangShanDong"] = <config>
+					<context npcId="1083" iconId="13" str="咦？快看，山洞的洞壁上有奇怪的图案在发光！">
+						<choice str="那是什么？！" action="play_3843_AnYingShou">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3843_newheroking5"] = <config>
+					<context npcId="1083" iconId="18" str="炎•阳，炎•阳！你在吗？？"/>
+					<context npcId="1084" iconId="2" str="我一直站在你旁边。"/>
+					<context npcId="1083" iconId="19" str="呼，我以为会像上次在海底那样，你又消失了呢。"/>
+					<context npcId="1095" iconId="4" str="这里……是山洞？">
+						<choice str="不知道，这次的考验是什么呢？" action="play_3843_HuanXiangShanDong">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3847_afterYanFeiBeiBiaoJi"] = <config>
+					<context npcId="1095" iconId="11" str="好多战魂猛犸！"/>
+					<context npcId="1083" iconId="11" str="没事，我们炎之组合从来没有失手过~"/>
+					<context npcId="1083" iconId="11" str="炎•阳，我们要展示出最强的实力！"/>
+					<context npcId="1084" iconId="6" str="阿飞你小心点，它们的目标是你！">
+						<choice str="它们要发动攻击了！" action="play_3847_ZuiZhongDuiShou">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3847_newheroking5"] = <config>
+					<context npcId="1083" iconId="1" str="哈！一大群怪物都被我们搞定了呢！"/>
+					<context npcId="1083" iconId="21" str="不过还没用得上炎•阳的新招数，好可惜哦~"/>
+					<context npcId="1084" iconId="6" str="阿飞，你的胸口！"/>
+					<context npcId="1083" iconId="22" str="咦？！我的胸口上怎么有个“幻”字？！">
+						<choice str="炎飞，你身上出现了幻之标记，是下一波怪物的目标！" action="play_3847_YanFeiBeiBiaoJi">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_3879_newheroking6"] = <config>
+					<context npcId="1083" iconId="23" str="甩甩，小狸，刚才那些是什么？好好玩的感觉！"/>
+					<context npcId="1120" iconId="2" str="嘿嘿~那是分队竞逐赛内容的小小提示~"/>
+					<context npcId="1120" iconId="3" str="等一下你们就知道是什么啦！">
+						<choice str="这么神秘啊。" action="play_3879_FenDuiJingZhuSai">
+						</choice>
+					</context>
+				</config>;
+         talk["1083_4006_newheroking15"] = <config>
+					<context npcId="1083" iconId="28" str="炎飞大侠只来迟了一步，黑暗桥梁竟然就开通了！！">
+						<choice str="炎飞，炎•阳，卡皮特，艾伦！你们怎么来了？？" starterId="4006"/>
+						<choice str="前情回顾。" action="show_4006_LastWeek"/>
+						<choice str="我有点事，等下再来找你哦。" action="tongji_4006"/>
+					</context>
+				</config>;
+         talk["1083_4015_newheroking16"] = <config>
+					<context npcId="1083" iconId="25" str="哈哈，有我们新英雄四侠在，还怕区区路西法？">
+						<choice str="= =！我们什么时候变成四侠了。">
+							<context npcId="1157" iconId="16" str="这里是达斯特的大本营，到处都有士兵把守，要找到白和凌风……"/>
+							<context npcId="1157" iconId="17" str="有了！！">
+								<choice str="诶？你想到好办法了？" action="play_4015_WeiZhuang"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1083_4019_newheroking17"] = <config>
+					<context npcId="1083" iconId="25" str="伊乐，#username#，是不是等炎飞大侠很久了？"/>
+					<context npcId="1083" iconId="31" str="啊？！白也在这里！！"/>
+					<context npcId="1176" iconId="1" str="哥哥……">
+						<choice str="大家都聚齐了！" action="play_4019_ZhuiBingLaiLe"/>
+					</context>
+				</config>;
+         talk["1083_4026_newheroking18"] = <config>
+					<context npcId="1083" iconId="13" str="我的天！！狼王竟然超进化了！！！！"/>
+					<context npcId="1169" iconId="10" str="在我黯月的控制下，竟然能超进化！">
+						<choice str="太好了，大家一起上！" action="play_4026_WangPaiZhanDui"/>
+					</context>
+				</config>;
+         talk["1084_3848_newheroking5"] = <config>
+					<context npcId="1084" iconId="6" str="阿飞！！你不要吓我！"/>
+					<context npcId="1110" iconId="1" str="你的主人，就变成洞壁上的印记,永远陪着我们吧!"/>
+					<context npcId="1084" iconId="4" str="这是不可能的！"/>
+					<context npcId="1110" iconId="1" str="除非，你能打败我吧，哈哈哈哈哈！"/>
+					<context npcId="1085" iconId="10" str="明王，我们快去帮忙！">
+						<choice str="伊乐，我们也不能让炎飞变成印记！" action="play_3848_ShouShangDeYanFei">
+						</choice>
+					</context>
+				</config>;
+         talk["1084_3852_newheroking5"] = <config>
+					<context npcId="1084" iconId="7" str="阿飞，你个臭小子，快醒过来！"/>
+					<context npcId="1084" iconId="7" str="一天到晚在我旁边吵吵嚷嚷，现在干嘛装死啊。"/>
+					<context npcId="1085" iconId="20" str="炎飞……你快点醒过来，不然你要变成山洞的印记啦！">
+						<choice str="不行，我们绝对不允许这样的事发生！" action="play_3852_HuiYi"/>
+					</context>
+				</config>;
+         talk["1084_3854_newheroking5"] = <config>
+					<context npcId="1084" iconId="10" str="这一次，我一定要打败你！">
+						<choice str="炎•阳要控制好力量啊!" action="play_3854_KaPiTe"/>
+					</context>
+				</config>;
+         talk["1084_4007_newheroking15"] = <config>
+					<context npcId="1084" iconId="13" str="我们被抓去了黑翼社以后，知道了关于黑暗桥梁的一切。"/>
+					<context npcId="1083" iconId="28" str="听天怒天煞说凌风和白是间谍的时候，我还不相信呢！"/>
+					<context npcId="1111" iconId="15" str="桥梁被打通时，黑翼社都出动了，我们也跟了过来。"/>
+					<context npcId="1083" iconId="10" str="话说，白和凌风呢？！">
+						<choice str="我们也不知道，估计是进去黑暗桥梁的另一边了！" action="show_4007_LiKaiDeBaiHeLingFeng"/>
+					</context>
+				</config>;
+         talk["1084_4011_newheroking16"] = <config>
+					<context npcId="1084" iconId="12" str="你们快，快走，那轮月亮，会吸，吸收所有能量！甚至生命能量！"/>
+					<context npcId="1083" iconId="13" str="什么？！"/>
+					<context npcId="1169" iconId="7" str="虽然你们还没真正变成龙态，但龙之子的力量实在让人惊讶啊，哈哈哈哈！"/>
+					<context npcId="1078" iconId="4" str="怎么样，我们路西法大人的黯月技能，是不是很厉害？"/>
+					<context npcId="1078" iconId="4" str="你们这群小不点，怎么可能和达斯特抗衡？哈哈哈哈！">
+						<choice str="可恶！！！" action="play_4011_BingFengDeShiJian"/>
+					</context>
+				</config>;
+         talk["1085_3812_newheroking1"] = <config>
+					<context npcId="1085" iconId="1" str="甩甩，有什么事要宣布啊？"/>
+					<context npcId="1091" iconId="1" str="什么事啊，搞得大家都好紧张哦。">
+						<choice str="看，麦哲伦司令官过来了！" action="play_3812_ChuSaiGongBu">
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3815_afterHuanXiangGeShaZhe"] = <config>
+					<context npcId="1085" iconId="12" str="幻象孤岛？？原来这是在一个岛周围的海里？"/>
+					<context npcId="1083" iconId="15" str="是你把炎•阳藏起来的吗？！快还给我！"/>
+					<context npcId="1088" iconId="1" str="可笑，你以为初赛的集训是那么容易的事吗？">
+						<choice str="什么? 这是初赛的集训？！">
+							<context npcId="1088" iconId="1" str="没错，你们的初赛集训，将在我的世界进行！">
+								<choice str="没有亚比，我们怎么一起进行集训啊？" action="play_3815_HuanXiangGeShaZheXiaoShi">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3815_newheroking3"] = <config>
+					<context npcId="1085" iconId="10" str="明王，明王你在哪里啊！"/>
+					<context npcId="1085" iconId="11" str="惨了，明王今天早上吃不饱，会不会没力气在海里游呢？"/>
+					<context npcId="1088" iconId="1" str="有什么珍贵的东西不见了吗？？">
+						<choice str="你是谁？！" action="play_3815_HuanXiangGeShaZhe">
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3841_afterXiaoWuDeZaoYu"] = <config>
+					<context npcId="1085" iconId="11" str="哎，明王，现在我们落后了许多……"/>
+					<context npcId="1072" iconId="6" str="没有啊，明王觉得咱们肯定能赶上的！">
+						<choice str="小舞，别垂头丧气啊，明王都还有信心呢。" taskId="3841">
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3841_newheroking4"] = <config>
+					<context npcId="1085" iconId="15" str="哎~!"/>
+					<context npcId="1083" iconId="20" str="小舞，你的伤好了吗？不会再晕倒吧？"/>
+					<context npcId="1085" iconId="16" str="嗯……谢谢关心~我好很多啦。"/>
+					<context npcId="1095" iconId="21" str="呼~那天看到你晕倒吓死我们啦~">
+						<choice str="你们究竟在海底遇到了什么啊？" action="show_3841_XiaoWuDeZaoYu">
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3907_newheroking8"] = <config>
+					<context npcId="1085" iconId="23" str="呼，吓死我了。"/>
+					<context npcId="1085" iconId="23" str="幸亏之前给明王吃了好多东西，这一拳才给力啊。"/>
+					<context npcId="1086" iconId="4" str="小舞……我饿了……"/>
+					<context npcId="1124" iconId="1" str="……">
+						<choice str="大家不能大意呀，它还没被彻底打败呢！" action="play_3907_KaPiTeJinHua"/>
+					</context>
+				</config>;
+         talk["1085_3922_newheroking6"] = <config>
+					<context npcId="1085" iconId="12" str="我们，又回到了时间乱序之殿？"/>
+					<context npcId="1111" iconId="18" str="你们是谁？是达斯特的人吗？">
+						<choice str="竟然破坏了时空之界，太可恶了！" action="play_3922_ShengShi"/>
+					</context>
+				</config>;
+         talk["1085_3932_interstellar"] = <config>
+					<context npcId="1085" iconId="25" str="啊，小奥拉你来啦。我，我们……">
+						<choice str="你们是不是也没打听到伊乐的消息？" action="play_3932_YiWuSuoHuo_finish"/>
+					</context>
+				</config>;
+         talk["1085_3933_interstellar"] = <config>
+					<context npcId="1085" iconId="3" str="好了，打起精神来！伊乐说不定正在幻象海底等我们呢！走吧！">
+						<choice str="小舞，谢谢你。" action="play_3933_ShenMiYouJian_play_YiLeDeXiaLuo"/>
+					</context>
+				</config>;
+         talk["1085_3934_newheroking10"] = <config>
+					<context npcId="1085" iconId="27" str="哇~没想到银光之湖这么漂亮，一点儿也不凶险嘛，还以为我能大显身手呢。"/>
+					<context npcId="1109" iconId="12" str="前面的湖水好漂亮，主人主人，咱们去游泳吧。"/>
+					<context npcId="1108" iconId="3" str="先找伊乐。">
+						<choice str="嗯，伊乐一定在这儿！" action="play_3934_YiLeChuXianLe"/>
+					</context>
+				</config>;
+         talk["1085_3935_newheroking10"] = <config>
+					<context npcId="1085" iconId="3" str="喂~伊乐，我们来接你啦，快和我们回去吧！">
+						<choice str="对啊，伊乐，我们回去继续比赛吧！" action="play_3935_YiLeDeGongJi"/>
+					</context>
+				</config>;
+         talk["1085_3936_newheroking10"] = <config>
+					<context npcId="1085" iconId="28" str="这家伙交给我和明王，你去看看#username#怎么样了！"/>
+					<context npcId="1108" iconId="4" str="小心，它不是伊乐。">
+						<choice str="伊乐……我……" action="play_3936_MengYan"/>
+					</context>
+				</config>;
+         talk["1085_3939_newheroking10"] = <config>
+					<context npcId="1085" iconId="22" str="#username#，#username#，你醒啦？！担心死我和影了！">
+						<choice str="我，我刚刚梦到伊乐了。">
+							<context npcId="1108" iconId="1" str="那是假象。"/>
+							<context npcId="1109" iconId="2" str="多亏了多多罗和明王打败假伊乐，你才能醒过来！">
+								<choice str="对了，伊乐、伊乐呢？！" action="play_3939_MenKaiLe"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3942_afterLongZhiZheng"] = <config>
+					<context npcId="1085" iconId="30" str="哈~最后一定是叫光的那条龙赢了，不然这里怎么会布满银光？">
+						<choice str="那另一条龙呢？" action="continue_3942_1"></choice>
+					</context>
+				</config>;
+         talk["1085_3942_afterLongZhiZheng2"] = <config>
+					<context npcId="1108" iconId="1" str="并没记载。"/>
+					<context npcId="1085" iconId="3" str="哈哈，我想可能它打不过光龙，去找别的地盘了吧~"/>
+					<context npcId="1086" iconId="5" str="可明王刚刚看到它动了！"/>
+					<context npcId="1109" iconId="2" str="明王，你是不是没吃饱眼花啦？画怎么会动呢？">
+						<choice str="对啊，我们还是赶紧找伊乐吧！" taskId="3942"></choice>
+					</context>
+				</config>;
+         talk["1085_3942_newheroking11"] = <config>
+					<context npcId="1085" iconId="12" str="明王，什么东西动啦？"/>
+					<context npcId="1086" iconId="13" str="墙上那条东西，还叫我名字！ "/>
+					<context npcId="1108" iconId="5" str="……龙？！">
+						<choice str="墙上画的是龙！！" action="play_3942_LongZhiZheng"></choice>
+					</context>
+				</config>;
+         talk["1085_3943_newheroking11"] = <config>
+					<context npcId="1085" iconId="29" str="嗯。既然有一股力量往前，我们也继续向前走吧！"/>
+					<context npcId="1085" iconId="6" str="跟着我，有危险躲在我身后。">
+						<choice str="好！我来找出口！" action="play_3943_PoSuiDeShiTou"></choice>
+					</context>
+				</config>;
+         talk["1085_3944_newheroking11"] = <config>
+					<context npcId="1085" iconId="31" str="石，石头变成怪物了！多多罗，被你气死了啦！"/>
+					<context npcId="1085" iconId="31" str="明王，快保护大家！">
+						<choice str="小心！" action="play_3944_TaiShanXi"></choice>
+					</context>
+				</config>;
+         talk["1085_3946_newheroking11"] = <config>
+					<context npcId="1085" iconId="10" str="明王！我是小舞啊，你是不是出现幻觉了？"/>
+					<context npcId="1086" iconId="14" str="小舞，有个声音在叫我，它告诉我，我要变强，才能保护你。"/>
+					<context npcId="1108" iconId="1" str="……难道？">
+						<choice str="明王你到底怎么了？" action="play_3946_JuLongDeZhaoHuan"></choice>
+					</context>
+				</config>;
+         talk["1085_3955_afterZhongLiCiChang"] = <config>
+					<context npcId="1085" iconId="3" str="yeah~~~不愧是我的好明王！我就知道你能保护大家！"/>
+					<context npcId="1147" iconId="6" str="呵呵，小舞……">
+						<choice str="原来重力磁场这么厉害！">
+							<context npcId="1108" iconId="4" str="别放松。">
+								<choice str="好，让我们一起打败石之巨人！" taskId="3955"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3955_afterZhongLiCiChang2"] = <config>
+					<context npcId="1085" iconId="3" str="yeah~~~不愧是我的好明王！我就知道你能保护大家！"/>
+					<context npcId="1147" iconId="6" str="呵呵，小舞……">
+						<choice str="原来重力磁场这么厉害！">
+							<context npcId="1108" iconId="4" str="别放松。">
+								<choice str="好，让我们一起打败石之巨人！" action="finish_3955"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1085_3956_afterDaBaiJuRen"] = <config>
+					<context npcId="1085" iconId="3" str="太好啦！打败石头怪了！伊乐，我们来啦！">
+						<choice str="门是不是要打开了？" action="play_3956_JuLongJiangLin"/>
+					</context>
+				</config>;
+         talk["1085_3959_afterLongShouWei"] = <config>
+					<context npcId="1085" iconId="26" str="唤醒光龙的亚比？！是不是头大大、尾巴像个叉子？！"/>
+					<context npcId="1145" iconId="4" str="就是它！它不仅召唤出光龙，还狠狠地打败了我的巨人！">
+						<choice str="天！小舞，影，伊乐果然来过这里！！！" taskId="3959"/>
+					</context>
+				</config>;
+         talk["1085_3968_newheroking12"] = <config>
+					<context npcId="1085" iconId="34" str="怎么可能？间谍是凌风？这中间一定有什么误会！">
+						<choice str="伊乐，这到底是怎么回事！" action="play_3968_LingFengShiJianDie"/>
+					</context>
+				</config>;
+         talk["1085_3973_afterLingFengShiKong"] = <config>
+					<context npcId="1085" iconId="26" str="白？白来了！">
+						<choice str="太好了！" action="play_3973_DouShiJianDie"/>
+					</context>
+				</config>;
+         talk["1085_3974_newheroking12"] = <config>
+					<context npcId="1085" iconId="35" str="咳咳！到底怎么回事，白怎么攻击我们？"/>
+					<context npcId="1108" iconId="3" str="他知道凌风做的一切。">
+						<choice str="你是说，白也是间谍？" action="play_3974_ZhuiJi"/>
+					</context>
+				</config>;
+         talk["1085_4022_newheroking18"] = <config>
+					<context npcId="1085" iconId="14" str="伊乐，我给你带来了对抗达斯特的秘密武器！">
+						<choice str="秘密武器？" starterId="4022"/>
+						<choice str="上周回顾。" action="show_4022_LastWeek"/>
+						<choice str="我不感兴趣，先走了。" action="tongji_4022"/>
+					</context>
+				</config>;
+         talk["1085_4023_newheroking18"] = <config>
+					<context npcId="1085" iconId="3" str="这是伊乐的爸爸——光龙让我带来的力量！只有伊乐才能开启它。"/>
+					<context npcId="1178" iconId="4" str="光龙？爸爸的力量？">
+						<choice str="这到底是什么？" action="play_4023_ZhengYiZhiMen"/>
+					</context>
+				</config>;
+         talk["1086_3945_afterDuoDuoLuoBaiXiaZhen"] = <config>
+					<context npcId="1086" iconId="14" str="谁？谁在叫我！"/>
+					<context npcId="1085" iconId="10" str="明王，你在和谁说话？别吓我啊！"/>
+					<context npcId="1086" iconId="14" str="小舞，我听到有人在召唤我。">
+						<choice str="明王，你没事吧？" taskId="3945"></choice>
+					</context>
+				</config>;
+         talk["1086_3947_afterJuLongZhiLi"] = <config>
+					<context npcId="1147" iconId="1" str="这片石阵，现在由我来操纵！！！！">
+						<choice str="斗罗明王好帅！" action="play_3947_TheEnd"></choice>
+					</context>
+				</config>;
+         talk["1086_3947_newheroking11"] = <config>
+					<context npcId="1086" iconId="15" str="石头怪，这里是你的主场，但我的巨龙之力已经苏醒，你！听我的！"/>
+					<context npcId="1109" iconId="6" str="想不到明王这么帅！多多罗也想要龙之力量！">
+						<choice str="巨龙加油！" action="play_3947_JuLongZhiLi"></choice>
+					</context>
+				</config>;
+         talk["1087_3811_newheroking1"] = <config>
+					<context npcId="1087" iconId="1" str="注意！注意！麦哲伦司令官有重要的事情宣布！" action="remove_arrow">
+						<choice str="我猜肯定跟新英雄王大赛有关！" starterId="3811">
+						</choice>
+						<choice str="前情回顾。" action="show_3811_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="tongji_3811">
+						</choice>
+					</context>
+				</config>;
+         talk["1087_3857_afterJiFenPaiMing"] = <config>
+					<context npcId="1087" iconId="1" str="炎•阳和炎飞的默契和友情让所有人都感动！">
+						<choice str="炎之组合真的太棒了！" action="play_3857_TuiHuanZhengShu"/>
+					</context>
+				</config>;
+         talk["1088_3820_newheroking3"] = <config>
+					<context npcId="1088" iconId="1" str="小奥拉，作为亚比的主人，你应该对自己的亚比有充分的认识。"/>
+					<context npcId="1088" iconId="1" str="时间不多了，越迟出去的积分会越少。"/>
+					<context npcId="1088" iconId="1" str="你自己看着办吧，哈哈哈哈哈~">
+						<choice str="伊乐，伊乐你究竟在哪里呢?" action="play_3820_LiangDaoYinGuang">
+						</choice>
+					</context>
+				</config>;
+         talk["1088_3853_afterTuiSai"] = <config>
+					<context npcId="1088" iconId="1" str="怎么样？炎飞他撑不过去了，要退赛吗？"/>
+					<context npcId="1084" iconId="8" str="我只听到了他说一句话。"/>
+					<context npcId="1084" iconId="9" str="他说，绝对，不退赛！"/>
+					<context npcId="970" iconId="4" str="有志气啊，我喜欢这样的对手！"/>
+					<context npcId="970" iconId="4" str="在倒计时结束前，来打败我吧！">
+						<choice str="炎•阳，你一定要打败魔戒邪灵！！" taskId="3853"/>
+					</context>
+				</config>;
+         talk["1089_3818_newheroking3"] = <config>
+					<context npcId="1089" iconId="2" str="海底漩涡原来是幻象格杀者的把戏，估计是要增加寻找的难度。">
+						<choice str="你好，我是小奥拉，请问你是……">
+							<context npcId="1089" iconId="3" str="啊，我，我，我是……我是艾伦。">
+								<choice str="你的东西都好高科技啊！" action="play_3818_NuoDongDeHaiCao">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1089_3884_newheroking7"] = <config>
+					<context npcId="1089" iconId="4" str="卡皮特，你不能碰记忆晶体！"/>
+					<context npcId="1111" iconId="5" str="啊？为什么？"/>
+					<context npcId="1089" iconId="4" str="总之，总之你不能碰！">
+						<choice str="艾伦怎么了？那么紧张的？" action="play_3884_KaPiTeDeHuiYi">
+						</choice>
+					</context>
+				</config>;
+         talk["1089_3888_newheroking7"] = <config>
+					<context npcId="1089" iconId="8" str="卡皮特，你怎么了？？">
+						<choice str="它的头好像非常痛啊！" action="play_3888_SecondJiYiJinTi">
+						</choice>
+					</context>
+				</config>;
+         talk["1089_3899_afterBaoHu"] = <config>
+					<context npcId="1089" iconId="3" str="你，你们是谁？怎，怎么，闯，闯进了我家？">
+						<choice str="看来艾伦还不认识卡皮特和神武月呢。" action="play_3899_TuoFu"/>
+					</context>
+				</config>;
+         talk["1089_3899_newheroking8"] = <config>
+					<context npcId="1089" iconId="6" str="咳咳，又失败了，这已经是第133次了！"/>
+					<context npcId="1068" iconId="17" str="这就是以前的艾伦？看起来好傻啊，哈哈哈哈！">
+						<choice str="刚刚的爆炸是艾伦引发的？" action="play_3899_BaoHu"/>
+					</context>
+				</config>;
+         talk["1089_3908_newheroking8"] = <config>
+					<context npcId="1089" iconId="9" str="卡皮特……卡皮特进化了……"/>
+					<context npcId="1123" iconId="3" str="不可能！这里是我的数码领地！！你不可能进化的！！"/>
+					<context npcId="1125" iconId="1" str="因为，这也是我的数码领地！">
+						<choice str="啊？卡皮特说什么？？" action="play_3908_FuYuan"/>
+					</context>
+				</config>;
+         talk["1090_3819_newheroking3"] = <config>
+					<context npcId="1090" iconId="1" str="主人，充分利用电脑呀！ "/>
+					<context npcId="1090" iconId="1" str="刚才，我就是根据你发出的信号才找到这里来的！">
+						<choice str="天啊，两只卡皮特说的话都一模一样。" action="play_3819_JianCe">
+						</choice>
+					</context>
+				</config>;
+         talk["1092_3812_afterChuSaiGongBu"] = <config>
+					<context npcId="1092" iconId="1" str="地狱式培训？！"/>
+					<context npcId="9" iconId="1" str="我敢担保，你们并不是所有人都能撑过集训！">
+						<choice str="看来不是那么简单耶……" action="play_3812_ChuSaiJiangLi">
+						</choice>
+					</context>
+				</config>;
+         talk["1093_3821_newheroking3"] = <config>
+					<context npcId="1093" iconId="3" str="冒牌货，竟敢冒充我！">
+						<choice str="又是两只一模一样的亚比！" starterId="3821">
+						</choice>
+						<choice str="前情回顾。" action="show_3821_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3821">
+						</choice>
+					</context>
+				</config>;
+         talk["1093_3822_afterYinFengDeTeXie"] = <config>
+					<context npcId="1093" iconId="4" str="有看到我的主人白吗？"/>
+					<context npcId="1093" iconId="5" str="冒牌货，不要再跟着我说话！">
+						<choice str="喂喂，你们怎么又打起来了！" action="play_3822_HuanYueTu">
+						</choice>
+					</context>
+				</config>;
+         talk["1093_3822_newheroking3"] = <config>
+					<context npcId="1093" iconId="2" str="哼，你别再装了！看招！！">
+						<choice str="别打了，你们的主人肯定在着急地找你们！">
+							<context npcId="1093" iconId="4" str="你是谁？">
+								<choice str="我也是新英雄王大赛的参赛者啊，我是小奧拉。" action="play_3822_YinFengDeTeXie">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1094_3882_afterShuMaXiaoLi"] = <config>
+					<context npcId="1094" iconId="6" str="为什么要知道他们在干什么？"/>
+					<context npcId="1120" iconId="6" str="因为~看到对手的进度，就能督促自己加快速度寻找记忆晶体啦！">
+						<choice str="究竟我们回到了谁的回忆里啊？？" taskId="3882">
+						</choice>
+					</context>
+				</config>;
+         talk["1094_3999_newheroking14"] = <config>
+					<context npcId="1094" iconId="7" str="我有没有听错？？"/>
+					<context npcId="1168" iconId="2" str="就是它的声音！时间不多了，我们快点！！">
+						<choice str="你们想干嘛？！" action="play_3999_ZhaoHuanHeiAnQiaoLiang"/>
+					</context>
+				</config>;
+         talk["1094_4000_newheroking15"] = <config>
+					<context npcId="1094" iconId="7" str="白，我成功了吗？黑暗桥梁已经打通了吗？"/>
+					<context npcId="1168" iconId="3" str="不对，现在桥梁还是不完整的！暗黑力量还没通过来！"/>
+					<context npcId="1167" iconId="4" str="那是当然了，多多罗还没答应让你们打通！">
+						<choice str="多多罗！" action="play_4000_DuoDuoLuoVsLingFeng"/>
+					</context>
+				</config>;
+         talk["1095_3826_afterYiLeBaoFa"] = <config>
+					<context npcId="1095" iconId="17" str="伊乐牌“炎•阳绝招”，效果很不错呢！ "/>
+					<context npcId="1096" iconId="6" str="怎，怎么可能！你这小不点竟然能把迷幻球击破！"/>
+					<context npcId="1095" iconId="15" str="我们是不会那么容易被这样一个球打败的！">
+						<choice str="所以，你就是真正的伊乐！太好啦！" taskId="3826">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3829_newheroking4"] = <config>
+					<context npcId="1095" iconId="17" str="哈，好开心哦，收了那么多礼物！">
+						<choice str="更重要的是，我们顺利地离开了海底，来到海边！">
+							<context npcId="1098" iconId="1" str="看，已经有好多参赛者在那边了。">
+								<choice str="对耶，我看到炎飞和炎•阳了！">
+									<context npcId="1083" iconId="1" str="小奥拉~~~伊乐~~~~~~"/>
+									<context npcId="1095" iconId="1" str="太好啦！我们都出来了呢！">
+										<choice str="炎飞，你怎么突然又愁眉苦脸啦。" action="play_3829_ChongFeng">
+										</choice>	
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3844_afterYingHeXiaoXingDeTeXie"] = <config>
+					<context npcId="1108" iconId="1" str="多多罗，上！"/>
+					<context npcId="1109" iconId="1" str="OK~！">
+						<choice str="哇，速度好快！" action="play_3844_YingHeXiaoXing">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3844_newheroking5"] = <config>
+					<context npcId="1095" iconId="23" str="小奥拉，这个山洞真是不同寻常！">
+						<choice str="伊乐，小心，暗影兽是会催眠的！">
+							<context npcId="1088" iconId="1" str="还等什么？参赛者们，去抢怪物吧！"/>
+							<context npcId="1108" iconId="1" str="100只怪物，都是我们的。">
+								<choice str="是谁那么狂妄？" action="play_3844_YingHeXiaoXingDeTeXie">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3845_afterXingYingBuLiZuHe"] = <config>
+					<context npcId="1085" iconId="19" str="切~论默契，我和明王才是无敌的！"/>
+					<context npcId="1072" iconId="4" str="是呀是呀！"/>
+					<context npcId="1083" iconId="11" str="炎•阳，去证明我们炎之组合的实力吧！">
+						<choice str="伊乐，我们也不能落后哦！" taskId="3845">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3845_newheroking5"] = <config>
+					<context npcId="1095" iconId="24" str="哇，他们配合得很好呢！">
+						<choice str="感觉他们在战斗时就像合二为一那样呢！" action="play_3845_XingYingBuLiZuHe">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3846_newheroking5"] = <config>
+					<context npcId="1095" iconId="22" str="哈哈，上次自创了一招伊乐牌“炎•阳绝招”，今天可以继续练习练习！"/>
+					<context npcId="1084" iconId="1" str="啊？什么绝招？"/>
+					<context npcId="1095" iconId="22" str="没有啦，就是稍微地学了一下下~"/>
+					<context npcId="1083" iconId="11" str="炎•阳最近也学了一招哦！等下展示给你们看看！"/>
+					<context npcId="1084" iconId="2" str="阿飞，不要罗嗦啦。">
+						<choice str="怪物又出现了，我们抓紧时间上吧！" action="play_3846_GeXianShenTong">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3878_newheroking6"] = <config>
+					<context npcId="1095" iconId="20" str="什么时间到了啊？？"/>
+					<context npcId="1085" iconId="22" str="我还以为是要宣布比赛的事呢。">
+						<choice str="还有，这里是哪里啊？" action="play_3878_NaoZhong">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3880_newheroking6"] = <config>
+					<context npcId="1095" iconId="1" str="那我们究竟什么时候分队?"/>
+					<context npcId="1087" iconId="5" str="我正想说这事呢！来，参赛者过来围成一圈吧。">
+						<choice str="是要怎么分队呢？" action="play_3880_FenDui">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3889_newheroking7"] = <config>
+					<context npcId="1095" iconId="4" str="究竟是谁入侵？？"/>
+					<context npcId="1098" iconId="4" str="不管了，我们先把记忆晶体拿到手吧！">
+						<choice str="咦？星望呢？" action="play_3889_HeiDa">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3891_newheroking7"] = <config>
+					<context npcId="1095" iconId="29" str="黑达，看你还敢不敢捣乱！">
+						<choice str="达斯特想来破坏比赛吗？也多派一些人过来啊~" action="play_3891_JiYiJingTiBeiHui">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3892_afterShiKongCaoZongZhe"] = <config>
+					<context npcId="1095" iconId="29" str="黑达，看你还敢不敢捣乱！">
+						<choice str="达斯特想来破坏比赛吗？也多派一些人过来啊。" action="play_3892_BaWoShiJi">
+						</choice>
+					</context>
+				</config>;
+         talk["1095_3904_afterShenMiYaBi"] = <config>
+					<context npcId="1095" iconId="8" str="那只亚比头上有记忆晶体！"/>
+					<context npcId="1085" iconId="6" str="难怪我们也会被吸引来到这里，原来是因为有记忆晶体啊！">
+						<choice str="估计还是最重要的一颗记忆晶体，它的体积非常大！&#9;" taskId="3904"/>
+					</context>
+				</config>;
+         talk["1095_3906_newheroking8"] = <config>
+					<context npcId="1095" iconId="33" str="大家快帮卡皮特挡掉那些要攻击它的数码数据！">
+						<choice str="一定要让卡皮特有足够的时间找到它的致命点啊。" action="play_3906_JiYiJingTi"/>
+					</context>
+				</config>;
+         talk["1095_3909_newheroking8"] = <config>
+					<context npcId="1095" iconId="32" str="卡皮特，卡皮特，你怎么样了，受的伤严重吗？"/>
+					<context npcId="1111" iconId="17" str="它是我……它是我……">
+						<choice str="卡皮特在说什么？？" action="play_3909_LingYiGeAiLun"/>
+					</context>
+				</config>;
+         talk["1095_3924_newheroking6"] = <config>
+					<context npcId="1095" iconId="32" str="小奥拉，我有件事要跟你说。">
+						<choice str="嗯？伊乐怎么啦？" action="play_3924_ShangDang"/>
+					</context>
+				</config>;
+         talk["1095_3966_newheroking12"] = <config>
+					<context npcId="1095" iconId="36" str="坏蛋，我们把你当朋友，你竟然欺骗大家！"/>
+					<context npcId="1153" iconId="2" str="朋友？在无穷的力量面前，朋友算什么？">
+						<choice str="伊乐！终于找到你了！" starterId="3966"/>
+						<choice str="上周回顾。" action="show_3966_LastWeek"/>
+						<choice str="我有事先走了。" action="tongji_3966"/>
+					</context>
+				</config>;
+         talk["1095_3967_newheroking12"] = <config>
+					<context npcId="1095" iconId="26" str="#username#？你，你们怎么找到这里来了？！">
+						<choice str="我们是搭档啊，当然要一起冒险！" action="play_3967_LingFengXianShen"/>
+					</context>
+				</config>;
+         talk["1095_3971_newheroking12"] = <config>
+					<context npcId="1095" iconId="39" str="我还没夺回我的力量，天羽凌风不能被带走！"/>
+					<context npcId="1085" iconId="5" str="没错！间谍事情还没调查清楚！">
+						<choice str="我们要带它回去找白！" action="play_3971_LeiTingWanJunDeLiLiang"/>
+					</context>
+				</config>;
+         talk["1095_4028_newheroking14"] = <config>
+					<context npcId="1095" iconId="28" str="呼~黑暗桥梁重新被封印，战斗结束了。"/>
+					<context npcId="1083" iconId="25" str="太好啦！新英雄王六侠果然战无不胜！">
+						<choice str="= =！四侠变六侠了……" action="play_4028_ShiLingGuanChuanXun"/>
+					</context>
+				</config>;
+         talk["1095_4289_apocalypse0"] = <config>
+					<context npcId="1095" iconId="1" str="#username#，快看！修罗、兰丁正在和魔神战斗！">
+						<choice str="我也要帮忙！" action="start_4289" starterId="4289"/> 
+						<choice str="让我先做好战斗的准备！" action="finish_4289"/>
+					</context>					
+				</config>;
+         talk["1095_4296_apocalypse0"] = <config>
+					<context npcId="1095" iconId="1" str="西泽尔小心！那两个影子向陨石飞来了！"/>		
+					<context npcId="1294" iconId="1" str="不好！它们要带走陨石！">		
+						<choice str="西泽尔，小心！" action="play_4296_ShouWangZhe">
+						</choice>						
+					</context>
+
+				</config>;
+         talk["1096_3823_newheroking3"] = <config>
+					<context npcId="1096" iconId="2" str="好开心，完成了丑八怪的任务，我终于可以回月宫咯！">
+						<choice str="你是谁？！为什么要抓走那两只亚比和伊乐？？">
+							<context npcId="1096" iconId="3" str="为什么那么凶巴巴的啊，我叫幻月兔~~">
+								<choice str="伊乐是我的亚比，快还给我呀！">
+									<context npcId="1096" iconId="4" str="可是我好不容易才抓到4只亚比当我的手下呢……"/>
+									<context npcId="1097" iconId="19" str="我才不要当你手下，我还要去参加比赛呢！"/>
+									<context npcId="1096" iconId="3" str="小不点，我比你主人强多了哦~">
+										<choice str="那可得比试比试才知道呢！" action="play_3823_BaiYiShaoNian">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1096_3824_afterPoBuKaiDeQiu"] = <config>
+					<context npcId="1096" iconId="2" str="兔子你看，这4只小东西都是我的手下哩！"/>
+					<context npcId="1096" iconId="5" str="我是不是很厉害呀~">
+						<choice str="白……幻月兔真的好喜欢你变出的兔子啊……" taskId="3824">
+						</choice>
+					</context>
+				</config>;
+         talk["1096_3826_afterYiLeDeSiSuo"] = <config>
+					<context npcId="1096" iconId="8" str="这么快就想到办法？？">
+						<choice str="伊乐，你想做什么？" action="play_3826_YiLeBaoFa">
+						</choice>
+					</context>
+				</config>;
+         talk["1096_3827_afterYinFengDeFenShen"] = <config>
+					<context npcId="1096" iconId="10" str="呼，幸亏大家都没事呀~"/>
+					<context npcId="1088" iconId="3" str="幻月兔，怎么样，幻象海底是不是很好玩？">
+						<choice str="是幻象格杀者！" action="play_3827_HuanYueTuDeZaoYun">
+						</choice>
+					</context>
+				</config>;
+         talk["1096_3828_newheroking3"] = <config>
+					<context npcId="1096" iconId="4" str="对呀对呀，我一个不小心掉进了它的幻象世界中。"/>
+					<context npcId="1096" iconId="4" str="要完成它给我的任务，才能离开这里呢~">
+						<choice str="啊……原来是这样啊……" action="play_3828_HuanXiangGeShaZhe">
+						</choice>
+					</context>
+				</config>;
+         talk["1097_3826_newheroking3"] = <config>
+					<context npcId="1097" iconId="18" str="小奥拉，你怎么样了啊？？">
+						<choice str="咳咳，这撞击来得好猛，咳咳咳。" action="play_3826_YiLeDeSiSuo">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3824_afterBaiYaoDeTeXie"] = <config>
+					<context npcId="1098" iconId="3" str="是啊，我刚才听到，你是伊乐的主人.">
+						<choice str="我叫小奧拉，我们赶紧把亚比救出来吧！">
+							<context npcId="1098" iconId="4" str="但是这个球究竟是怎么搞的，竟然能把亚比困得那么严实。">
+								<choice str="好像叫迷幻球，估计有着奇怪的力量。" action="play_3824_PoBuKaiDeQiu">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3824_newheroking3"] = <config>
+					<context npcId="1098" iconId="2" str="凌风，凌风你没事吧？">
+						<choice str="原来你就是这只亚比的主人，白？" action="play_3824_BaiYaoDeTeXie">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3825_afterBaiYaoDeMoShu"] = <config>
+					<context npcId="1098" iconId="4" str="那不是你的迷幻球吗？怎么失控了啊！"/>
+					<context npcId="1096" iconId="9" str="是那个丑八怪的迷幻球呀~~~平时都乖乖的啊！">
+						<choice str="要赶紧想想办法啊！" action="play_3825_ShiKongDeQiu">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3825_newheroking3"] = <config>
+					<context npcId="1098" iconId="3" str="幻月兔，我们来做个交换吧~"/>
+					<context npcId="1096" iconId="6" str="咦？！你又是谁啊？"/>
+					<context npcId="1098" iconId="5" str="我是那只兔子的主人——白！"/>
+					<context npcId="1096" iconId="7" str="啊？它也有主人的呀……"/>
+					<context npcId="1098" iconId="3" str="不要失望啊，如果你把亚比还给我们，我就把兔子送给你。"/>
+					<context npcId="1096" iconId="8" str="真的吗？！">
+						<choice str="对啊，只要你愿意交换~" action="play_3825_BaiYaoDeMoShu">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3827_newheroking3"] = <config>
+					<context npcId="1098" iconId="2" str="凌风，凌风你醒醒啊！"/>
+					<context npcId="1095" iconId="20" str="哎呀，那只亚比怎么样了？">
+						<choice str="哎，两只凌风都受了重伤啊。" action="play_3827_YinFengDeFenShen">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3842_afterBaiYaoDeMoShu"] = <config>
+					<context npcId="1085" iconId="17" str="白，你的魔术真厉害啊！现在我的心情好多了呢！"/>
+					<context npcId="1098" iconId="3" str="嘻嘻，不用谢啦，快振作起来吧！"/>
+					<context npcId="1095" iconId="1" str="对呀，大家都支持你呢~"/>
+					<context npcId="1085" iconId="18" str="嗯！明王，我们一定要在接下来的项目取得高分！"/>
+					<context npcId="1072" iconId="1" str="哇呜！！！"/>
+					<context npcId="1088" iconId="1" str="大家好像休息得不错嘛~">
+						<choice str="是幻象格杀者！" action="play_3842_HuanXiangGeShaZhe">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3842_newheroking4"] = <config>
+					<context npcId="1098" iconId="3" str="这边怎么那么热闹啊？"/>
+					<context npcId="1095" iconId="22" str="咦？白！是你呀！">
+						<choice str="这是小舞和明王，这是炎飞和炎•阳。">
+							<context npcId="1098" iconId="6" str="小舞，怎么那么无精打采啊？">
+								<choice str="她心情很不好呢，快想办法逗逗她开心吧~" action="play_3842_BaiYaoDeMoShu">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3882_newheroking7"] = <config>
+					<context npcId="1098" iconId="8" str="这里是……哪里？"/>
+					<context npcId="1089" iconId="3" str="这里……这里……这里是……"/>
+					<context npcId="1120" iconId="1" str="我们已经回到了某个参赛者的过去啦！">
+						<choice str="哇，数码小狸，你怎么也在？" action="play_3882_ShuMaXiaoLi">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3888_afterSecondJiYiJinTi"] = <config>
+					<context npcId="1098" iconId="10" str="怎么回事？"/>
+					<context npcId="1120" iconId="7" str="另外一队要求跟你们视频！">
+						<choice str="什么？！" action="play_3888_ShiPing">
+						</choice>
+					</context>
+				</config>;
+         talk["1098_3924_afterShangDang"] = <config>
+					<context npcId="1098" iconId="4" str="炎飞、炎•阳、艾伦、卡皮特都被一只拿鞭，一只拿杖的亚比抓走了！"/>
+					<context npcId="1087" iconId="8" str="什么？！我们的第一第二名被抓走了？！"/>
+					<context npcId="9" iconId="7" str="鞭和杖……难道是它们？">
+						<choice str="麦哲伦长官，你知道它们是谁吗？" action="play_3924_MaiZheLunDeJueDing"/>
+					</context>
+				</config>;
+         talk["1098_3979_newheroking13"] = <config>
+					<context npcId="1098" iconId="2" str="凌风，你怎么样了？"/>
+					<context npcId="1094" iconId="8" str="明明我就是由这颗蛋孵化出来的，现在却不能接近它！"/>
+					<context npcId="1094" iconId="8" str="如果不能得到它认可，我就找不到……咳咳咳咳！"/>
+					<context npcId="1109" iconId="8" str="原来这里是凌风出生的地方啊！"/>
+					<context npcId="1098" iconId="12" str="是谁？！"/>
+					<context npcId="1108" iconId="8" str="嘘！"/>
+					<context npcId="1161" iconId="2" str="间谍，跟我走吧！">
+						<choice str="咦？谁在说话？" action="play_3979_guanganshishen">
+						</choice>
+					</context>
+				</config>;
          talk["10_1236_library"] = <config>
 					<context npcId="10" iconId="2" str="哦！你们居然找到了这个！太棒了！"/>
 					<context npcId="1" iconId="7" str="这是不是藏宝图？神秘的高科技力量？还是唤醒魔神的咒语？"/>
@@ -215,6 +3887,878 @@ package mmo.tasknpc
 						<choice type="0" str="现在，我对接下来的旅行更加充满期待了呢！" taskId="1236"/>
 					</context>
 				</config>;
+         talk["1105_3849_newheroking5"] = <config>
+					<context npcId="1105" iconId="1" str="我绝不允许你们，伤害阿飞！！！！">
+						<choice str="炎•阳进化成了炎王！" starterId="3849"/>
+						<choice str="前情回顾。" action="show_3849_LastWeek"/>
+						<choice str="我要离开，等下再来。" action="tongji_3849"/>
+					</context>
+				</config>;
+         talk["1105_3851_newheroking5"] = <config>
+					<context npcId="1105" iconId="2" str="谁胜谁负，要比试过才知道！"/>
+					<context npcId="1110" iconId="3" str="不自量力啊，那就看我怎么打败你吧！">
+						<choice str="炎王要小心！" action="play_3851_ShiKong"/>
+					</context>
+				</config>;
+         talk["1108_3937_newheroking10"] = <config>
+					<context npcId="1108" iconId="1" str="小心倒影。">
+						<choice str="伊乐……" action="play_3937_MingWangVSJiaYiLe"/>
+					</context>
+				</config>;
+         talk["1108_3938_newheroking10"] = <config>
+					<context npcId="1108" iconId="2" str="让湖面结冰！"/>
+					<context npcId="1109" iconId="14" str="好！">
+						<choice str="伊乐，我不是故意的……" action="play_3938_DongJieHuMian"/>
+					</context>
+				</config>;
+         talk["1108_3941_newheroking11"] = <config>
+					<context npcId="1108" iconId="1" str="冷静，没有人被抓走。"/>
+					<context npcId="1085" iconId="29" str="嗯，这里刚刚经过激烈的战斗，两股力量冲撞，破坏了这座石阵。"/>  
+					<context npcId="1085" iconId="12" str="可结果……"/>                                          
+					<context npcId="1108" iconId="1" str="一股力量消失，一股继续往前。">
+						<choice str="那伊乐来过这里吗？" action="play_3941_HuaXiangDongLe"></choice>
+					</context>
+				</config>;
+         talk["1108_3944_aftarTaiShanXi"] = <config>
+					<context npcId="1108" iconId="1" str="它能操纵土石，场地对它有利！"/>
+					<context npcId="1085" iconId="5" str="明王也是天生神力，才不怕它呢！对吧？"/>
+					<context npcId="1086" iconId="18" str="嗷！！！看我的！！！">
+						<choice str="我也来帮忙！" action="play_3944_MingWangVSJuRen"></choice>
+					</context>
+				</config>;
+         talk["1108_3945_newheroking11"] = <config>
+					<context npcId="1108" iconId="1" str="多多罗，冰剑出击！">
+						<choice str="多多罗一定没问题的！" action="play_3945_DuoDuoLuoBaiXiaZhen"></choice>
+					</context>
+				</config>;
+         talk["1108_3946_afterJuLongDeZhaoHuan"] = <config>
+					<context npcId="1108" iconId="1" str="明王，是巨龙之子。"/>
+					<context npcId="1085" iconId="32" str="什么？！明王是上古巨龙的孩子！！！ "/>
+					<context npcId="1086" iconId="15" str="小舞，现在，轮到我来保护你们了！">
+						<choice str="巨龙之子！加油！" taskId="3946"></choice>
+					</context>
+				</config>;
+         talk["1108_3954_newheroking11"] = <config>
+					<context npcId="1108" iconId="1" str="重力磁场是巨龙之力。">
+						<choice str="这是什么能力？" action="play_3954_ZhongLiCiChang"/>
+					</context>
+				</config>;
+         talk["1108_3960_newheroking11"] = <config>
+					<context npcId="1108" iconId="1" str="那只亚比往前走了？"/>
+					<context npcId="1145" iconId="6" str="嗯！它穿越了光石之阵，进入了璇光空间。">
+						<choice str="我们赶紧进入璇光空间，伊乐一定在里面！" action="play_3960_DaDouSheng"/>
+					</context>
+				</config>;
+         talk["1108_3973_newheroking12"] = <config>
+					<context npcId="1108" iconId="1" str="糟了！这里快塌了！"/>
+					<context npcId="1155" iconId="2" str="轰轰！想不到光龙的老巢这么不堪一击！这一战真是痛快啊！"/>
+					<context npcId="1156" iconId="2" str="我们先走。">
+						<choice str="这里怎么办啊？" action="play_3973_LingFengShiKong"/>
+					</context>
+				</config>;
+         talk["1108_3991_newheroking14"] = <config>
+					<context npcId="1108" iconId="1" str="大家退开，有点问题。"/>
+					<context npcId="1109" iconId="27" str="主人，它怎么啦？">
+						<choice str="多多罗快过来，那只亚比有点问题啊！" action="play_3991_BingLongDeShouWei"/>
+					</context>
+				</config>;
+         talk["1108_4001_newheroking15"] = <config>
+					<context npcId="1108" iconId="1" str="这场对决，胜负难分。"/>
+					<context npcId="1153" iconId="5" str="就算我今天不能活着离开，也要不惜一切打开黑暗桥梁！！"/>
+					<context npcId="1167" iconId="1" str="凌风！你为什么要这么倔！"/>
+					<context npcId="1169" iconId="2" str="没有牺牲何来收获，凌风，来激发你潜藏的力量吧！">
+						<choice str=" 谁？！" action="play_4001_LuXiFa"/>
+					</context>
+				</config>;
+         talk["1109_3853_newheroking5"] = <config>
+					<context npcId="1109" iconId="3" str="呜呜呜呜，好凄惨啊，多多罗好伤心啊~"/>
+					<context npcId="1088" iconId="1" str="你们，还有另外一个选择。">
+						<choice str="又是幻象格杀者？！" action="play_3853_TuiSai"/>
+					</context>
+				</config>;
+         talk["1109_3915_newheroking8"] = <config>
+					<context npcId="1109" iconId="8" str="主人快看！有两个艾伦！"/>
+					<context npcId="1086" iconId="6" str="一个艾伦，两个艾伦，三个艾伦……好多个艾伦。">
+						<choice str="这么说，那个艾伦抱着的，就是以前的卡皮特？" starterId="3915"/>
+						<choice str="前情回顾。" action="show_3915_LastWeek"/>
+						<choice str="我要离开，等下再来。" action="tongji_3915"/>
+					</context>
+				</config>;
+         talk["1109_3923_afterZhuaZou"] = <config>
+					<context npcId="1109" iconId="9" str="为什么炎•阳和卡皮特先被挑走啊，多多罗和主人明明很厉害啊！"/>
+					<context npcId="1109" iconId="10" str="嗯嗯，肯定是因为强大的圣师都在后面才出现！"/>
+					<context npcId="1095" iconId="35" str="伊乐不会被挑中了吧……">
+						<choice str="伊乐你怎么突然这么消沉了？" taskId="3923"/>
+					</context>
+				</config>;
+         talk["1109_3925_newheroking6"] = <config>
+					<context npcId="1109" iconId="11" str="但是伊乐他们是为了救大家啊！"/>
+					<context npcId="1087" iconId="9" str="规则就是规则，破坏了就要接受惩罚。">
+						<choice str="那惩罚是……" action="play_3925_QuXiaoZiGe"/>
+					</context>
+				</config>;
+         talk["1109_3940_newheroking11"] = <config>
+					<context npcId="1109" iconId="15" str="怎么办怎么办，伊乐被人抢先一步抓走了！">
+						<choice str="怎么回事？这里被人破坏了？" starterId="3940">
+						</choice>
+						<choice str="前情回顾。" action="show_3940_LastWeek"></choice>
+						<choice str="我一会再来。" action="tongji_3940"></choice>
+					</context>
+				</config>;
+         talk["1109_3943_afterPoSuiDeShiTou"] = <config>
+					<context npcId="1109" iconId="16" str="主人，多多罗有重大发现向你报告！"/>
+					<context npcId="1109" iconId="16" str="地上的石头拼起来就是门上那个标记！">
+						<choice str="好像真的是诶？" action="continue_3943_1"></choice>
+					</context>
+				</config>;
+         talk["1109_3943_afterPoSuiDeShiTou2"] = <config>
+					<context npcId="1109" iconId="17" str="怎么样，主人，多多罗是不是很聪明？"/>
+					<context npcId="1108" iconId="1" str="嗯。">
+						<choice str="那咱们快把石头拼起来吧！" action="play_3943_ShiTouGuaiWu"></choice>
+					</context>
+
+				</config>;
+         talk["1109_3956_newheroking11"] = <config>
+					<context npcId="1109" iconId="1" str="多多罗打头阵，我可不输明王哦！">
+						<choice str="嗯！" action="play_3956_DaBaiJuRen"/>
+					</context>
+				</config>;
+         talk["1109_3975_knightstar3"] = <config>
+					<context npcId="1109" iconId="18" str="白白二人组呢？白白二人组呢？">
+						<choice str="白白二人组……是白和凌风吗？ " starterId="3975">
+						</choice>
+						<choice str="前情回顾。" action="show_3975_LastWeek">
+						</choice>
+						<choice str="我不知道哦，等下来找你。" action="tongji_3975">
+						</choice>
+					</context>
+				</config>;
+         talk["1109_3976_knightstar3"] = <config>
+					<context npcId="1109" iconId="19" str="对啊，刚才我还看到凌风那一撮小尾巴一闪而过！"/>
+					<context npcId="1157" iconId="10" str="但是在这个森林里面，真的很容易跟丢呢！">
+						<choice str="我们再找找看吧，白和凌风应该还在这里附近。" action="play_3976_jiebing">
+						</choice>
+					</context>
+				</config>;
+         talk["1109_3982_afterlingfengdefenshen"] = <config>
+					<context npcId="1109" iconId="24" str="好奇怪啊主人，凌风为什么要跑到蛋里面去呀？">
+						<choice str="我们究竟要怎么才能进去蛋里面呢？" action="play_3982_beixizou">
+						</choice>
+					</context>
+				</config>;
+         talk["1109_3988_newheroking14"] = <config>
+					<context npcId="1109" iconId="33" str="白白组合被冰住了！怎么办啊！">
+						<choice str="多多罗你不是用冰的吗，怎么解不掉这层冰封？" starterId="3988"/>
+						<choice str="前情回顾。" action="show_3988_LastWeek"/>
+						<choice str="我也帮不了你哦，等下来帮你吧。" action="tongji_3988"/>
+					</context>
+				</config>;
+         talk["1109_3989_newheroking14"] = <config>
+					<context npcId="1109" iconId="25" str="但是那层冰的力量，比多多罗的力量厉害多了呀！"/>
+					<context npcId="1157" iconId="10" str="话说，为什么白和凌风都被冰封在这里啊？"/>
+					<context npcId="1108" iconId="1" str="这里还有一条不动的冰龙。">
+						<choice str="这里的一切都很诡异啊！" action="play_3989_BingBoBo"/>
+					</context>
+				</config>;
+         talk["1109_3992_newheroking14"] = <config>
+					<context npcId="1109" iconId="28" str="主人！！伊乐！！小奥拉！！！">
+						<choice str="我……嘴巴……都僵，僵住……了……">
+							<context npcId="1164" iconId="2" str="多，多，罗！"/>
+							<context npcId="1109" iconId="29" str="干嘛？！"/>
+							<context npcId="1109" iconId="30" str="你为什么要把多多罗的朋友都冰住！！亏多多罗还送你盾和剑呢！">
+								<choice str="多，多，多罗，小，小，小心！" action="play_3992_JiJiangFa"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1109_3993_newheroking14"] = <config>
+					<context npcId="1109" iconId="31" str="无论如何，多多罗一定要打败你，救回主人和好朋友！！">
+						<choice str="多，多，多，罗，加，加油！" action="play_3993_BingBoSiDeLiHai"/>
+					</context>
+				</config>;
+         talk["1109_3996_newheroking14"] = <config>
+					<context npcId="1109" iconId="33" str="等等！！"/>
+					<context npcId="1165" iconId="1" str="怎么了？"/>
+					<context npcId="1109" iconId="32" str="既然，既然多多罗是你的儿子，为什么，你就从来没来找过多多罗呢？"/>
+					<context npcId="1165" iconId="3" str="总有一天，你会明白的。"/>
+					<context npcId="1109" iconId="33" str="你现在告诉多多罗呀~"/>
+					<context npcId="1165" iconId="2" str="我的时间已经不多了，在传承冰龙力量的时候，你好好体会吧！">
+						<choice str="……" action="play_3996_ChuanCheng"/>
+					</context>
+				</config>;
+         talk["1109_4008_newheroking15"] = <config>
+					<context npcId="1109" iconId="34" str="多多罗抓不住凌风，它那一撮小尾巴又逃了！"/>
+					<context npcId="1108" iconId="7" str="他们肯定正在赶去达斯特战舰。"/>
+					<context npcId="1083" iconId="29" str="那我们还等什么！我们也快去那什么战舰吧！">
+						<choice str="喂喂，炎飞！别那么冲动！咦？你的口袋在发光！" action="play_4008_ZhongYaoZhiShi"/>
+					</context>
+				</config>;
+         talk["1109_4009_afterHeiDa"] = <config>
+					<context npcId="1109" iconId="35" str="黑翼社被抓住了吗？！"/>
+					<context npcId="1083" iconId="30" str="要不我们现在就上去打飞这些坏蛋，直接闯进去救回黑翼社！">
+						<choice str="千万不能冲动，看，路西法出来了！" taskId="4009"/>
+					</context>
+				</config>;
+         talk["1111_3854_afterKaPiTe"] = <config>
+					<context npcId="1111" iconId="2" str="不行啊，时间不多了。"/>
+					<context npcId="1082" iconId="23" str="这样子，炎•阳还是赢不了的！"/>
+					<context npcId="1089" iconId="1" str="卡皮特，快分析魔戒邪灵的致命点。">
+						<choice str="卡皮特还有这样的特长？？" action="play_3854_KaPiTeFenXi"/>
+					</context>
+				</config>;
+         talk["1111_3883_newheroking7"] = <config>
+					<context npcId="1111" iconId="2" str="艾伦，我怎么觉得这里那么熟悉？"/>
+					<context npcId="1089" iconId="5" str="因为……因为……"/>
+					<context npcId="1111" iconId="4" str="咦？你们看，那里漂浮着一颗东西！">
+						<choice str="你发现了什么？" action="play_3883_JiYiJingTi">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3885_newheroking7"] = <config>
+					<context npcId="1111" iconId="4" str="为什么偏偏是回到我的过去呢？">
+						<choice str="卡皮特，你为什么不确定那是不是自己的过去呢？" starterId="3885">
+						</choice>
+						<choice str="前情回顾。" action="show_3885_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3885">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3886_newheroking7"] = <config>
+					<context npcId="1111" iconId="5" str="我搜索了大脑中的所有记忆，都没找到刚才看到的那些。"/>
+					<context npcId="1111" iconId="5" str="艾伦，我的记忆是不是残缺了？"/>
+					<context npcId="1089" iconId="7" str="没，没有，没有这回事。"/>
+					<context npcId="1095" iconId="28" str="卡皮特，既然我们在你的过去，你就能找回自己的回忆啦！"/>
+					<context npcId="1089" iconId="10" str="我，我说了，它没有残缺。"/>
+					<context npcId="1121" iconId="2" str="哇！！那不是书呆瓜卡皮特吗？！">
+						<choice str="咦？这是谁？" action="play_3886_XingWang">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3887_newheroking7"] = <config>
+					<context npcId="1111" iconId="6" str="星望，我和你以前是朋友？"/>
+					<context npcId="1121" iconId="3" str="哼！"/>
+					<context npcId="1098" iconId="3" str="哎哟，不要那么小气啦，快告诉卡皮特吧。"/>
+					<context npcId="1121" iconId="4" str="忘恩负义的家伙，我勉为其难告诉你好了！认真听清楚啊！">
+						<choice str="星望和卡皮特以前究竟是怎样的呢？" action="show_3887_KaPiTeAndXingWang">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3892_newheroking7"] = <config>
+					<context npcId="1111" iconId="8" str="我的记忆，我的过去……"/>
+					<context npcId="1095" iconId="30" str="黑达！！把记忆晶体还给我们！！"/>
+					<context npcId="1078" iconId="4" str="哈哈哈哈，记忆晶体已经被我毁掉了！">
+						<choice str="太可恶了，那是卡皮特最珍贵的回忆啊！" action="play_3892_ShiKongCaoZongZhe">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3893_afterShenWuYue"] = <config>
+					<context npcId="1111" iconId="4" str="我的缺陷？神武月？师父？神武月是我师父？"/>
+					<context npcId="1121" iconId="6" str="哇！！神武月是你师父！你小子怎么从来不告诉我啊！"/>
+					<context npcId="1098" iconId="11" str="卡皮特以前竟然和神武月有这么一层关系啊……">
+						<choice str="太酷了，卡皮特！幸亏你现在终于找回这段记忆了！" taskId="3893">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3893_newheroking7"] = <config>
+					<context npcId="1111" iconId="9" str="呼！终于保住了记忆晶体。"/>
+					<context npcId="1095" iconId="16" str="黑达而已嘛，很容易搞定！嘿嘿！"/>
+					<context npcId="1095" iconId="16" str="卡皮特，快去看一下记忆晶体里是什么吧！">
+						<choice str="对啊！里面是你最珍贵的回忆呢！" action="play_3893_ShenWuYue">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3894_newheroking7"] = <config>
+					<context npcId="1111" iconId="5" str="艾伦，为什么神武月会是我师父？"/>
+					<context npcId="1089" iconId="7" str="这，这个……"/>
+					<context npcId="1095" iconId="26" str="你怎么吞吞吐吐的啊~"/>
+					<context npcId="1111" iconId="5" str="还有，我……有什么缺陷？"/>
+					<context npcId="1089" iconId="7" str="我，我也不记得了……"/>
+					<context npcId="1111" iconId="10" str="啊……这样啊……"/>
+					<context npcId="1111" iconId="11" str="不过，只要我在这里找回以前的记忆，什么谜题就能解开了！">
+						<choice str="嗯，对啊，卡皮特，我们一起努力找你的记忆晶体吧！" action="play_3894_HeiPaoRen">
+						</choice>
+					</context>
+				</config>;
+         talk["1111_3900_newheroking9"] = <config>
+					<context npcId="1111" iconId="13" str="艾伦！我要再试一次！！就一次，这次一定可以进化成功！"/>
+					<context npcId="1089" iconId="1" str="不行！你已经太累了，不要再强迫自己了！！"/>
+					<context npcId="1" iconId="1" str="主人，卡皮特看起来很累的样子，它在强迫自己进化呢！">
+						<choice str="是啊，这样下去很危险呢！" action="play_3900_YiHuaJinHua"/>
+					</context>
+				</config>;
+         talk["1111_3903_newheroking7"] = <config>
+					<context npcId="1111" iconId="5" str="为什么我们不能进去？"/>
+					<context npcId="1089" iconId="11" str="即使退赛，我也不想你进去，面对里面的东西。"/>
+					<context npcId="1113" iconId="16" str="啊？你已经知道里面有什么东西了吗？我刚想剧透呢！">
+						<choice str="艾伦，里面的东西有那么恐怖吗？" action="play_3903_ErCiBaoZha"/>
+					</context>
+				</config>;
+         talk["1111_3904_newheroking8"] = <config>
+					<context npcId="1111" iconId="4" str="这是一座实验室？"/>
+					<context npcId="1095" iconId="32" str="卡皮特，你们没事吧？！"/>
+					<context npcId="1111" iconId="14" str="很奇怪，那只亚比不见了。"/>
+					<context npcId="1113" iconId="1" str="肯定是因为怕了炎飞大侠再次光临，所以逃了！"/>
+					<context npcId="1084" iconId="2" str="刚才是哪个大侠被炸出去了？"/>
+					<context npcId="1113" iconId="15" str="啊……不要拆穿我……"/>
+					<context npcId="1098" iconId="4" str="大家还是得小心点，我还是能感觉到有强大的气息在这里。">
+						<choice str="还有无处不在的杀气！" action="play_3904_ShenMiYaBi"/>
+					</context>
+				</config>;
+         talk["1111_3905_afterYanYangGongJi"] = <config>
+					<context npcId="1111" iconId="16" str="不打败你，我们绝对不走！">
+						<choice str="大家按照计划行事，上！" action="play_3905_QiXinXieLi"/>
+					</context>
+				</config>;
+         talk["1111_3905_newheroking8"] = <config>
+					<context npcId="1111" iconId="15" str="看来，要得到记忆晶体，就必须打败它！"/>
+					<context npcId="1123" iconId="2" str="打败我？在这里，就算你们一起上，也没有可能打败我！"/>
+					<context npcId="1113" iconId="8" str="这么嚣张，让你尝尝我们炎王的厉害！这次我们不会再被你轰出去！">
+						<choice str="我们也帮忙！" action="play_3905_YanYangGongJi"/>
+					</context>
+				</config>;
+         talk["1112_3840_newheroking4"] = <config>
+					<context npcId="1072" iconId="5" str="小舞，不要沮丧啊~">
+						<choice str="小舞的伤好了吗?" starterId="3840">
+						</choice>
+						<choice str="前情回顾。" action="show_3840_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3840">
+						</choice>
+					</context>
+				</config>;
+         talk["1112_3931_interstellar"] = <config>
+					<context npcId="1085" iconId="21" str="明王，我们找了这么久，还是没找到伊乐，小奥拉肯定伤心死了。">
+						<choice str="小舞，你们有伊乐的消息了吗？" starterId="3931"/>
+						<choice str="前情回顾。" action="show_3931_LastWeek"/>
+						<choice str="我不敢面对这个结果，一会再来。" action="tongji_3931"/>
+					</context>
+				</config>;
+         talk["1113_3921_newheroking8"] = <config>
+					<context npcId="1113" iconId="17" str="自己不出现，这么远传来的力量就那么厉害。"/>
+					<context npcId="1113" iconId="17" str="神武月好厉害啊！">
+						<choice str="幸亏神武月及时出现，否则后果不堪设想呀。" action="play_3921_HuiQu"/>
+					</context>
+				</config>;
+         talk["1119_3877_newheroking6"] = <config>
+					<context npcId="1119" iconId="1" str="快来看啊快来看啊！">
+						<choice str="这个闹钟怎么这么奇怪啊？" starterId="3877">
+						</choice>
+						<choice str="上周回顾。" action="show_3877_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3877">
+						</choice>
+					</context>
+				</config>;
+         talk["1120_3878_afterNaoZhong"] = <config>
+					<context npcId="1120" iconId="2" str="你们好啊，新英雄王大赛的参赛者们！"/>
+					<context npcId="1109" iconId="8" str="哇，是甩甩和麦哲伦长官！还有一只小狐狸！"/>
+					<context npcId="1120" iconId="2" str="我是数码小狸~你们现在就在我的家--时间乱序之殿！"/>
+					<context npcId="1087" iconId="6" str="今天将由我们宣布分队竞逐赛的事~">
+						<choice str="果然是要宣布比赛的事呢。" taskId="3878">
+						</choice>
+					</context>
+				</config>;
+         talk["1121_3887_afterKaPiTeAndXingWang"] = <config>
+					<context npcId="1121" iconId="5" str="怎么那么快回来了，都不告诉我啊！"/>
+					<context npcId="1121" iconId="5" str="你是不是不把星望当朋友了啊~"/>
+					<context npcId="1111" iconId="7" str="为什么我都不记得这些了！">
+						<choice str="艾伦，卡皮特很痛苦的样子啊！" taskId="3887">
+						</choice>
+					</context>
+				</config>;
+         talk["1121_3902_newheroking7"] = <config>
+					<context npcId="1121" iconId="7" str="当然是去你的家啦！"/>
+					<context npcId="1111" iconId="4" str="我的家？我的家在哪里？"/>
+					<context npcId="1121" iconId="8" str="你看，我就知道你忘了。"/>
+					<context npcId="1121" iconId="9" str="跟着神机妙算的星望吧！去到你家，你肯定能想起以前的东西。">
+						<choice str="那事不宜迟，快点去吧！说不定还会有记忆晶体在那里呢。" action="play_3902_BaoZha"/>
+					</context>
+				</config>;
+         talk["1123_3908_afterFuYuan"] = <config>
+					<context npcId="1123" iconId="4" str="什么记忆晶体，我是无敌的！">
+						<choice str="快想办法攻击它的致命点啊！" action="play_3908_WeiGui"/>
+					</context>
+				</config>;
+         talk["1126_3901_newheroking7"] = <config>
+					<context npcId="1111" iconId="5" str="去哪里？">
+						<choice str="星望，你想带卡皮特去哪？" starterId="3901"/>
+						<choice str="前情回顾。" action="show_3901_LastWeek"/>
+						<choice str="我要离开，等下再来。" action="tongji_3901"/>
+					</context>
+				</config>;
+         talk["1129_3918_newheroking8"] = <config>
+					<context npcId="1129" iconId="9" str="艾伦！！艾伦！！！"/>
+					<context npcId="1129" iconId="10" str="我竟然，杀死了艾伦！！"/>
+					<context npcId="1130" iconId="3" str="以前的我，以前的我，竟然，竟然……"/>
+					<context npcId="1086" iconId="5" str="艾伦不会是死了吧？"/>
+					<context npcId="1094" iconId="1" str="傻，现在的艾伦不是活生生的在你旁边吗？">
+						<choice str="不过，以前的艾伦那个时候是真的死了吗？那他是怎么活过来的？" action="play_3918_BeiTongDeDiKa"/>
+					</context>
+				</config>;
+         talk["1129_3919_newheroking8"] = <config>
+					<context npcId="1129" iconId="11" str="师父？？是你吗师父？"/>
+					<context npcId="1132" iconId="1" str="是神武月的声音？！">
+						<choice str="神武月竟然真的是卡皮特的师父！" action="play_3919_ShenWuYue"/>
+					</context>
+				</config>;
+         talk["1130_3916_newheroking8"] = <config>
+					<context npcId="1130" iconId="1" str="对，那只亚比是我，以前的我。"/>
+					<context npcId="1130" iconId="1" str="这里，就是我们以前的家，无尽空间实验室！"/>
+					<context npcId="1122" iconId="2" str="看来，记忆晶体已经告诉你所有的事。">
+						<choice str="咦？这是谁？" action="play_3916_ShiKongCaoZongZhe"/>
+					</context>
+				</config>;
+         talk["1131_3917_newheroking8"] = <config>
+					<context npcId="1131" iconId="2" str="对，对，它经常会忘记自己的，自己的过去。"/>
+					<context npcId="1122" iconId="3" str="原来是这样，难怪，时间沙漏会选择了它呢。"/>
+					<context npcId="1130" iconId="2" str="求求你了，请让我看完这一段过去吧！"/>
+					<context npcId="1095" iconId="34" str="尊敬的考验官，伊乐也求求你了。"/>
+					<context npcId="1122" iconId="2" str="好吧，这段回忆一结束，我们马上就回去。">
+						<choice str="太感谢你啦！" action="play_3917_TongKuDeKaPiTe"/>
+					</context>
+				</config>;
+         talk["1133_3919_afterShenWuYue"] = <config>
+					<context npcId="1133" iconId="1" str="艾伦！！艾伦！！"/>
+					<context npcId="1133" iconId="1" str="太好了！！！谢谢师父！！艾伦活过来了！！">
+						<choice str="呼，松了一口气啊。" taskId="3919"/>
+					</context>
+				</config>;
+         talk["1134_3917_afterTongKuDeKaPiTe"] = <config>
+					<context npcId="1134" iconId="2" str="卡皮特，不要，不要激动，我，我们一定能熬过去的！">
+						<choice str="卡皮特的数码能量就要攻击到艾伦了！！" action="play_3917_AiLunZhiSi"/>
+					</context>
+				</config>;
+         talk["1134_3920_newheroking8"] = <config>
+					<context npcId="1134" iconId="3" str="卡皮特，我没事了，神武月，谢谢您。"/>
+					<context npcId="1094" iconId="7" str="竟然，有让人起死回生的力量？">
+						<choice str="影龙之力真的好神奇啊！" action="play_3920_ShenWuYueDeZhuFu"/>
+					</context>
+				</config>;
+         talk["1135_3923_newheroking6"] = <config>
+					<context npcId="1135" iconId="1" str="圣师是什么啊？？"/>
+					<context npcId="1128" iconId="2" str="一名圣师负责指导一名参赛者，把自己的绝学传授出去~"/>
+					<context npcId="1128" iconId="3" str="还要做什么来着？喂，老弟！"/>
+					<context npcId="1127" iconId="2" str="嗯，啊？"/>
+					<context npcId="1136" iconId="1" str="它们当圣师真的靠谱吗……"/>
+					<context npcId="1128" iconId="4" str="总之，我们兄弟俩已经挑选好自己指导的参赛者啦！">
+						<choice str="啊？等等，这么快就挑好啦？！" action="play_3923_ZhuaZou"/>
+					</context>
+				</config>;
+         talk["1142_4003_newheroking15"] = <config>
+					<context npcId="1142" iconId="1" str="我们以为黑暗桥梁被龙族封印后，就不会再打开。"/>
+					<context npcId="1148" iconId="1" str="谁知，星盘显示，即将开启黑暗桥梁的人，就混在新英雄王大赛里！"/>
+					<context npcId="1153" iconId="5" str="你们这烦人的黑翼社，别想挡路！"/>
+					<context npcId="1171" iconId="1" str="凌风！你！"/>
+					<context npcId="1169" iconId="4" str="哈哈哈哈，你终于选好了你的阵营，非常好，非常好。"/>
+					<context npcId="1169" iconId="4" str="别忘了，你还有最后一步没做。"/>
+					<context npcId="1153" iconId="5" str="别废话了，我们会做的！">
+						<choice str="白，凌风，你们怎么能站在坏人那一边！" action="play_4003_JinGongLingFeng"/>
+					</context>
+				</config>;
+         talk["1145_3957_newheroking11"] = <config>
+					<context npcId="1145" iconId="2" str="上古巨龙也醒过来啦！"/>
+					<context npcId="1108" iconId="1" str="那……是上古巨龙？">
+						<choice str="上古巨龙？！" action="play_3957_ShangGuJuLong"/>
+					</context>
+				</config>;
+         talk["1145_3959_newheroking11"] = <config>
+					<context npcId="1145" iconId="1" str="我，我是上古龙守卫，追随着光龙和巨龙的传说来这里的。">
+						<choice str="上古龙守卫？" action="show_3959_LongShouWei"/>
+					</context>
+				</config>;
+         talk["1147_3953_newheroking11"] = <config>
+					<context npcId="1147" iconId="4" str="巨龙之力已经觉醒，石头怪，在重力磁场里碎成粉末吧！"/>
+					<context npcId="1085" iconId="33" str="明王，一鼓作气打败这坏家伙，去找伊乐！！">
+						<choice str="斗罗明王的重力磁场？" starterId="3953"/>
+						<choice str="上周回顾。" action="show_3953_LastWeek"/>
+						<choice str="避免被误伤，我先离开！" action="tongji_3953"/>
+					</context>
+				</config>;
+         talk["1147_3955_newheroking11"] = <config>
+					<context npcId="1147" iconId="5" str="小舞，保护好自己，剩下的交给我！">
+						<choice str="放心，我会保护好小舞的！" action="play_3955_ZhongLiCiChang"/>
+					</context>
+				</config>;
+         talk["1147_3958_afterJuLongHeGuangLong"] = <config>
+					<context npcId="1147" iconId="8" str="那，刚刚画里那条白龙在叫我，不是我眼花了？"/>
+					<context npcId="1151" iconId="1" str="嗯。你能感应到我，我也能感应到你，是你把我召唤来了。">
+						<choice str="那光龙去哪里了？">
+							<context npcId="1145" iconId="3" str="我知道光龙的下落。">
+								<choice str="诶？！你是谁？" taskId="3958"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1147_3958_newheroking11"] = <config>
+					<context npcId="1147" iconId="7" str="原来，我是龙的力量幻化而来的。"/>
+					<context npcId="1151" iconId="1" str="不错，你的确是我巨龙之子。"/>
+					<context npcId="1085" iconId="12" str="可为什么我和明王去了那么多地方修行，现在才感应到巨龙的力量呢？"/>
+					<context npcId="1151" iconId="1" str="这里，是我曾经战斗的地方！">
+						<choice str="战斗？" action="play_3958_JuLongHeGuangLong"/>
+					</context>
+				</config>;
+         talk["1153_3968_afterLingFengShiJianDie"] = <config>
+					<context npcId="1153" iconId="1" str="伙伴？！我，我可没把你们当伙伴！">
+						<choice str="可恶！白知道你做的一切吗？">
+							<context npcId="1153" iconId="4" str="白他……"/>
+							<context npcId="1153" iconId="5" str="白那么笨当然不知道！他真心把你们当伙伴，所有坏事都是我做的！">
+								<choice str="你竟然连白都骗？！" taskId="3968"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1153_3969_afterLingFengVSYiLe"] = <config>
+					<context npcId="1153" iconId="1" str="怎么？见识到了我的力量，还不死心？！"/>
+					<context npcId="1095" iconId="38" str="就算用尽最后的力气，我也要夺回属于我的东西！"/>
+					<context npcId="1153" iconId="7" str="你……那我就不手下留情了！">
+						<choice str="伊乐，小心啊！" action="play_3969_ZaiZhan"/>
+					</context>
+				</config>;
+         talk["1153_3969_newheroking12"] = <config>
+					<context npcId="1153" iconId="1" str="好，别啰嗦了！让你们看看我得到力量以后有多强！">
+						<choice str="你想做什么？！" action="play_3969_LingFengVSYiLe"/>
+					</context>
+				</config>;
+         talk["1153_3981_newheroking13"] = <config>
+					<context npcId="1153" iconId="1" str="不要管我们了，黑翼社只冲我们而来！"/>
+					<context npcId="1109" iconId="23" str="少啰嗦！看多乐组合怎么把这个坏蛋打跑！我们以后再算账！"/>
+					<context npcId="1153" iconId="9" str="但是，我做了那么多坏事……"/>
+					<context npcId="1157" iconId="7" str="虽然我不知道你为什么偷走我的力量。"/>
+					<context npcId="1157" iconId="7" str="但我们还是不能看着你被抓走无动于衷！！我还要问你问题呢！">
+						<choice str="对，我们要为凌风而战！" action="play_3981_duolezuhe">
+						</choice>
+					</context>
+
+				</config>;
+         talk["1155_3970_newheroking12"] = <config>
+					<context npcId="1155" iconId="2" str="轰轰，还好来得不算太晚！"/>
+					<context npcId="1156" iconId="2" str="追到了。">
+						<choice str="你们，你们是谁啊？" action="play_3970_LeiTingWanJun"/>
+					</context>
+				</config>;
+         talk["1155_3971_afterLeiTingWanJunDeLiLiang"] = <config>
+					<context npcId="1155" iconId="2" str="轰轰，在我和万钧的雷啸水界内，你们的能力，都会消失！"/>
+					<context npcId="1153" iconId="8" str="什么？！">
+						<choice str="这是什么结界？" action="play_3971_YiLeLongZhiLi"/>
+					</context>
+				</config>;
+         talk["1155_3972_afterJiuHuiLingFeng"] = <config>
+					<context npcId="1155" iconId="3" str="光龙之力，竟然有这么强大？！"/>
+					<context npcId="1085" iconId="32" str="哇！想不到伊乐身上的力量还未完全觉醒就这么厉害了！">
+						<choice str="伊乐，乘胜追击吧！" action="play_3972_HuiMieZhiZhan"/>
+					</context>
+				</config>;
+         talk["1156_3970_afterShenMiRenDeShenFen"] = <config>
+					<context npcId="1085" iconId="5" str="啊？！你们居然是为了找间谍才指引我们来这里的！"/>
+					<context npcId="1155" iconId="2" str="轰轰，你们找到了要找的人，我们找到了大赛间谍，一举两得。"/>
+					<context npcId="1156" iconId="2" str="先捉间谍。">
+						<choice str="它们的目标是天羽凌风！" taskId="3970"/>
+					</context>
+				</config>;
+         talk["1157_3972_newheroking12"] = <config>
+					<context npcId="1157" iconId="3" str="放下天羽凌风，我们的事，要自己解决！"/>
+					<context npcId="1085" iconId="26" str="伊乐？伊乐刚刚爆发出什么力量了？"/>
+					<context npcId="1155" iconId="2" str="轰轰！看来你果然是光龙之子。">
+						<choice str="什么？伊乐是光龙之子？！" action="play_3972_JiuHuiLingFeng"/>
+					</context>
+				</config>;
+         talk["1157_3977_knightstar3"] = <config>
+					<context npcId="1157" iconId="8" str="咦？？我的力量要去哪里？！"/>
+					<context npcId="1108" iconId="7" str="估计和凌风有关。"/>
+					<context npcId="1109" iconId="20" str="主人主人，你知道凌风在哪里了？"/>
+					<context npcId="1108" iconId="1" str="伊乐的力量，伊乐自己能感应得到。">
+						<choice str="咦？这个意思是……" action="play_3977_zhaolingfengdefangfa">
+						</choice>
+					</context>
+				</config>;
+         talk["1157_3978_newheroking13"] = <config>
+					<context npcId="1157" iconId="6" str="他们果然在这里！我的力量感应果然没错呢！"/>
+					<context npcId="1109" iconId="8" str="哇！白白组合在那里耶！还有一颗蛋和一条龙！！"/>
+					<context npcId="1108" iconId="8" str="嘘。">
+						<choice str="我们要小声一点，看看他们逃到这里要干嘛。" action="play_3978_shuijinjindan">
+						</choice>
+					</context>
+				</config>;
+         talk["1157_3980_newheroking13"] = <config>
+					<context npcId="1157" iconId="11" str="黑翼社成员又出现了！"/>
+					<context npcId="1109" iconId="8" str="我们要去帮凌风吗？要吗？">
+						<choice str="这次的对手，感觉比上次的雷霆万钧更厉害了，我们要小心点。" action="play_3980_duoduoluodebangzhu">
+						</choice>
+					</context>
+				</config>;
+         talk["1157_3990_newheroking14"] = <config>
+					<context npcId="1157" iconId="1" str="我们是被一个大旋涡吸进来的！"/>
+					<context npcId="1163" iconId="2" str="撒谎！没有冰龙大人的允许，谁都不能踏进禁地！"/>
+					<context npcId="1163" iconId="2" str="你们再不走，就尝尝我冰飞镖的厉害吧！！"/>
+					<context npcId="1109" iconId="26" str="哇，原来那些叫冰飞镖！酷毙了！！">
+						<choice str="喂，多多罗……" action="play_3990_YiJianRuGu"/>
+					</context>
+				</config>;
+         talk["1157_3997_newheroking14"] = <config>
+					<context npcId="1157" iconId="13" str="多多罗！你进化了！">
+						<choice str="太好了！！咦？我们身上的冰也消失了！" starterId="3997"/>
+						<choice str="前情回顾。" action="show_3997_LastWeek"/>
+						<choice str="我有些事，先走了哦。" action="tongji_3997"/>
+					</context>
+				</config>;
+         talk["1157_4002_newheroking15"] = <config>
+					<context npcId="1157" iconId="11" str="是黑翼社！"/>
+					<context npcId="1169" iconId="3" str="黑翼社，哦~~真是个遥远的名字啊~~"/>
+					<context npcId="1161" iconId="1" str="路西法，我们黑翼社，绝对不会让历史再重演！！">
+						<choice str="历史重演？？" action="show_4002_HeiYiSheDeGuoQu"/>
+					</context>
+				</config>;
+         talk["1157_4009_newheroking16"] = <config>
+					<context npcId="1157" iconId="15" str="黑暗桥梁果然通向达斯特的战舰。"/>
+					<context npcId="1108" iconId="7" str="但是很多SR战士在巡逻，我们不能硬闯。"/>
+					<context npcId="1078" iconId="1" str="你们这群废物！打起精神来！">
+						<choice str="是黑达！" action="play_4009_HeiDa"/>
+					</context>
+				</config>;
+         talk["1157_4017_newheroking17"] = <config>
+					<context npcId="1157" iconId="3" str="可恶！没想到我这么完美的伪装竟然被路西法看穿了！">
+						<choice str="没找到白和凌风，反而被抓了！">
+							<context npcId="1175" iconId="1" str="你们，你们认识白和凌风吗？！">
+								<choice str="谁在说话？？" action="play_4017_AnDengChang"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1157_4018_newheroking17"] = <config>
+					<context npcId="1157" iconId="18" str="安，不要哭了！白是我们的伙伴，我们一定会救你出去！"/>
+					<context npcId="1176" iconId="3" str="可哥哥和凌风在哪里……">
+						<choice str="别担心，白和凌风一定正赶过来。" action="play_4018_WoMenLaiLe"/>
+					</context>
+				</config>;
+         talk["1157_4020_newheroking17"] = <config>
+					<context npcId="1157" iconId="19" str="为了我们，大家都在奋力战斗，丝毫不退缩！"/>
+					<context npcId="1157" iconId="18" str="我也不能输！我是有着最强梦想的精灵王啊！">
+						<choice str="好样的！相信自己！" action="play_4020_JinHuaQianZhao"/>
+					</context>
+				</config>;
+         talk["1161_3980_afterduoduoluodebangzhu"] = <config>
+					<context npcId="1161" iconId="1" str="他们偷走了光的力量，还让比赛中止，你们竟然还帮助他们？"/>
+					<context npcId="1109" iconId="22" str="这是我们自己的事，总之，现在你不能伤害白白组合！"/>
+					<context npcId="1157" iconId="9" str="要带走他们，也要先过我们这一关！"/>
+					<context npcId="1153" iconId="11" str="你们……">
+						<choice str="我们要齐心协力帮助凌风！" taskId="3980">
+						</choice>
+					</context>
+
+				</config>;
+         talk["1161_3982_newheroking13"] = <config>
+					<context npcId="1161" iconId="1" str="真是麻烦的间谍，黑翼社一定会惩治你们！"/>
+					<context npcId="1098" iconId="13" str="所有事都是我做的，带走我，不要伤害凌风！"/>
+					<context npcId="1153" iconId="10" str="白，我感应到它了，它正往这边赶来！"/>
+					<context npcId="1098" iconId="14" str="真的吗？？太好了！">
+						<choice str="他们在说什么？咦，那是什么？" action="play_3982_lingfengdefenshen">
+						</choice>
+					</context>
+				</config>;
+         talk["1163_3989_afterBingBoBo"] = <config>
+					<context npcId="1163" iconId="2" str="你们是谁，为什么要闯进禁地玄冰大陆？？">
+						<choice str="禁地玄冰大陆？" taskId="3989"/>
+					</context>
+				</config>;
+         talk["1164_3994_newheroking14"] = <config>
+					<context npcId="1164" iconId="3" str="弱者，就是连自己的主人和朋友都守护不了，你放弃吧！"/>
+					<context npcId="1164" iconId="2" str="看你有冰的能力，我可以让你自己离开这里，免你一死！"/>
+					<context npcId="1109" iconId="22" str="多多罗说过，上了战场就不会退缩，多多罗是不会放弃主人和朋友的！！！">
+						<choice str="多多……多罗……" action="play_3994_BaoFa"/>
+					</context>
+				</config>;
+         talk["1164_3995_newheroking14"] = <config>
+					<context npcId="1164" iconId="1" str="万年寒冰在这一刻觉醒，看来今天这封印是守不住了。">
+						<choice str="万，万，万年寒，寒冰？" action="play_3995_BingLong"/>
+					</context>
+				</config>;
+         talk["1165_3995_afterBingLong"] = <config>
+					<context npcId="1165" iconId="1" str="你，是我冰龙的儿子！是你，把我完全唤醒了！"/>
+					<context npcId="1109" iconId="8" str="啊？？多多罗是你的儿子？">
+						<choice str="……" action="play_3995_BingLongChuanCheng"/>
+					</context>
+				</config>;
+         talk["1167_3998_newheroking14"] = <config>
+					<context npcId="1167" iconId="2" str="是呀，多多罗终于进化了，是爸爸牺牲了自己，帮多多罗进化的……"/>
+					<context npcId="1157" iconId="14" str="多多罗，你变得这么强，你爸爸肯定很欣慰呢~"/>
+					<context npcId="1167" iconId="3" str="对！多多罗一定会好好运用冰的力量的！">
+						<choice str="咦，你们快看，凌风它们身上的冰要消失了！" action="play_3998_LingFengJieFeng"/>
+					</context>
+				</config>;
+         talk["1167_4005_newheroking15"] = <config>
+					<context npcId="1167" iconId="5" str="翼龙！为了帮助达斯特，你竟然动用禁忌龙术！"/>
+					<context npcId="1172" iconId="1" str="有些选择，根本和正义或邪恶无关！">
+						<choice str="那为什么要这样做？！" action="play_4005_XianChu"/>
+					</context>
+				</config>;
+         talk["1167_4012_newheroking16"] = <config>
+					<context npcId="1167" iconId="6" str="路西法，今天就让冰龙的力量解决了你吧！">
+						<choice str="……" action="play_4012_YiNianGongJi"/>
+					</context>
+				</config>;
+         talk["1167_4013_newheroking16"] = <config>
+					<context npcId="1167" iconId="7" str="怎么样，敢不敢再来一场？！"/>
+					<context npcId="1169" iconId="6" str="哼，弦月力量不足，等满月之时，再来吸收你们的龙之力量！"/>
+					<context npcId="1169" iconId="7" str="到时候，就算龙族聚首，也只能是我的手下败将！！！">
+						<choice str="路西法要跑了！" action="play_4013_HaoJinLiLiang"/>
+					</context>
+				</config>;
+         talk["1169_4004_afterYiLong"] = <config>
+					<context npcId="1169" iconId="4" str="哈哈哈，双生翼龙之力，真是梦寐以求的力量啊。"/>
+					<context npcId="1165" iconId="4" str="难道，你们要贡献出龙族的力量？！">
+						<choice str="什么？！">
+							<context npcId="1165" iconId="1" str="多多罗！无论如何，阻止凌风！！">
+								<choice str="伊乐！我们要阻止凌风！" action="play_4004_BingYiDaZhan"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1169_4004_newheroking15"] = <config>
+					<context npcId="1169" iconId="4" str="双生翼龙，终于出现了。"/>
+					<context npcId="1108" iconId="7" str="凌风，居然是双生翼龙的后裔。">
+						<choice str="貌似路西法对双生翼龙有不轨企图！" action="play_4004_YiLong"/>
+					</context>
+				</config>;
+         talk["1169_4010_newheroking16"] = <config>
+					<context npcId="1169" iconId="5" str="第三次模拟练兵要开始了，黑达，你还不进去？！"/>
+					<context npcId="1078" iconId="5" str="路，路西法大，大人！怎么竟然要劳驾您出来通知小的呢？小的马上去！"/>
+					<context npcId="1169" iconId="6" str="我不是来通知你的，我是来会一会龙之子的！">
+						<choice str="惨了，它发现了我们！！" action="play_4010_AnYue"/>
+					</context>
+				</config>;
+         talk["1169_4019_afterZhuiBingLaiLe"] = <config>
+					<context npcId="1169" iconId="8" str="你们已经被团团包围，还想垂死挣扎？乖乖交出龙之力！"/>
+					<context npcId="1031" iconId="1" str="说那么多废话干嘛！直接解决它们，抢夺力量！">
+						<choice str="大家要小心啊！" action="play_4019_JiZhan"/>
+					</context>
+				</config>;
+         talk["1169_4021_afterGengDuoDeDiRen"] = <config>
+					<context npcId="1169" iconId="1" str="怎么样？再厉害的龙，也敌不过成千上万的SR战士！"/>
+					<context npcId="1178" iconId="3" str="再多的黑暗，都能被我照亮！">
+						<choice str="我们可不会退缩！" action="play_4021_XiaoWuChuChang"/>
+					</context>
+				</config>;
+         talk["1169_4024_afterLangwanglaile"] = <config>
+					<context npcId="1169" iconId="8" str="什么正义、邪恶，达斯特可不在乎。"/>
+					<context npcId="1031" iconId="1" str="只要获得了龙之力，让你们这些自称正义的家伙全部消失！">
+						<choice str="开战吧！" action="goto_1169_4025"/>
+					</context>
+				</config>;
+         talk["1169_4025_afterLiangWangVsFaXiLu"] = <config>
+                        <context npcId="1169" iconId="8" str="黯月之力，就算是狼王也承受不了。"/>
+                        <context npcId="859" iconId="3" str="光明之力，嗷！！！！！！">
+                            <choice str="狼王身上的力量？！" action="play_4025_LiangWangChaoJinHua_finish"/>
+                        </context>
+                    </config>;
+         talk["1169_4025_beforeLangwangjinhua"] = <config>
+					<context npcId="1169" iconId="8" str="黯月之力，就算是狼王也承受不了。"/>
+					<context npcId="859" iconId="3" str="光明之力，嗷！！！！！！">
+						<choice str="狼王身上的力量？！" action="play_4025_LiangWangChaoJinHua"/>
+					</context>					
+				</config>;
+         talk["1169_4025_newheroking18"] = <config>
+					<context npcId="1169" iconId="8" str="不知好歹的家伙，就让你们尝尝黯月的力量！">
+						<choice str="我们不怕你！" action="play_4025_LiangWangVsFaXiLu"/>
+					</context>					
+				</config>;
+         talk["1169_4027_newheroking18"] = <config>
+					<context npcId="1169" iconId="11" str="呃、啊！我的黯月、我的力量开始流失了！！"/>
+					<context npcId="1031" iconId="2" str="伟大的达斯特不可能失败！我，我没有败！">
+						<choice str="你们已经不能继续作恶了！" action="play_4027_HeiYuanShouShouShiCanJu"/>
+					</context>
+				</config>;
+         talk["1170_4002_afterHeiYiSheDeGuoQu"] = <config>
+					<context npcId="1170" iconId="1" str="而这件恐怖的秘密武器，就是一只吸收了大量能量的亚比——路，西，法！">
+						<choice str="就是眼前的这个黑影？！！" taskId="4002"/>
+					</context>
+				</config>;
+         talk["1174_4016_afterLuXiFaLaiLe"] = <config>
+					<context npcId="1174" iconId="2" str="没、没错，我怕“他们”被那几个小鬼救走，特地来看看。">
+						<choice str="嗯，没错。">
+							<context npcId="1169" iconId="8" str="几个小鬼头有什么好怕的？“他们”交给你了，我去收拾那群小鬼！">
+								<choice str="太好……好！" action="play_4016_ZhongJi"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1174_4016_newheroking17"] = <config>
+					<context npcId="1174" iconId="1" str="咦？这里怎么有个牢房？难道白和凌风被抓起来了？">
+						<choice str="嘘！好像有人来了！" action="play_4016_LuXiFaLaiLe"/>
+					</context>
+				</config>;
+         talk["1176_4017_afterAnDengChang"] = <config>
+					<context npcId="1176" iconId="2" str="你们是白的朋友对不对？可不可以告诉我他现在在哪里？安全吗？"/>
+					<context npcId="1177" iconId="2" str="还、还有凌风……">
+						<choice str="啊？你不是凌风？" action="play_4017_AnHeBai"/>
+					</context>
+				</config>;
+         talk["1176_4030_afterSuangShengWangGuo"] = <config>
+                        <context npcId="1176" iconId="1" str="哥哥，这么多年来，我都是在你的保护下长大，一旦离开你，就手足无措。"/>
+                        <context npcId="1176" iconId="8" str="正因为这样，我只能眼睁睁地看着银风受伤。现在，我该长大了。"/>
+                        <context npcId="1098" iconId="2" str="你，准备好了？"/>
+                        <context npcId="1176" iconId="12" str="嗯！我不能再活在你的保护下，我要变得强大，保护你和银风。"/>
+                        <context npcId="1095" iconId="40" str="安，要不我和#username#陪你去双生王国吧？">
+                            <context npcId="1176" iconId="10" str="你们陪我去？"/>
+                            <choice str="嗯！我们一同作战、一起成长！">
+                                <context npcId="1098" iconId="1" str="好主意！安，让#username#和你一起上路吧，你要成长，也要让我放心。"/>
+                                <context npcId="1176" iconId="11" str="可是……"/>
+                                <context npcId="1095" iconId="28" str="别再犹豫啦！有我和#username#在，我们可以互相帮助！"/>
+                                <context npcId="1177" iconId="2" str="安，让伊乐和我们一起上路吧。"/>
+                                <context npcId="1176" iconId="9" str="……好！">
+                                    <choice str="太好啦！伙伴们，让我们踏上新的旅途，下次重逢吧！" action="play_4030_YuGao_finish"/>
+                                </context>
+                            </choice>
+                        </context>
+
+                    </config>;
+         talk["1176_4030_beforeNext"] = <config>
+					<context npcId="1176" iconId="1" str="哥哥，这么多年来，我都是在你的保护下长大，一旦离开你，就手足无措。"/>
+					<context npcId="1176" iconId="8" str="正因为这样，我只能眼睁睁地看着银风受伤。现在，我该长大了。"/>
+					<context npcId="1098" iconId="2" str="你，准备好了？"/>
+					<context npcId="1176" iconId="12" str="嗯！我不能再活在你的保护下，我要变得强大，保护你和银风。"/>
+					<context npcId="1095" iconId="40" str="安，要不我和#username#陪你去双生王国吧？">
+					<context npcId="1176" iconId="10" str="你们陪我去？"/>
+						<choice str="嗯！我们一同作战、一起成长！">
+							<context npcId="1098" iconId="1" str="好主意！安，让#username#和你一起上路吧，你要成长，也要让我放心。"/>
+							<context npcId="1176" iconId="11" str="可是……"/>
+							<context npcId="1095" iconId="28" str="别再犹豫啦！有我和#username#在，我们可以互相帮助！"/>
+							<context npcId="1177" iconId="2" str="安，让伊乐和我们一起上路吧。"/>
+							<context npcId="1176" iconId="9" str="……好！">
+								<choice str="太好啦！伙伴们，让我们踏上新的旅途，下次重逢吧！" action="play_4030_TheEnd"/>
+							</context>
+						</choice>
+					</context>
+
+				</config>;
+         talk["1176_4030_newheroking14"] = <config>
+					<context npcId="1176" iconId="2" str="我……自从被关进达斯特，银风就饱受折磨，它的力量，正在一点一点流失，我担心……"/>
+					<context npcId="1098" iconId="1" str="我陪你去凌风和银风的家乡——双生王国，治好银风的病。">
+						<choice str="双生王国？" action="play_4030_SuangShengWangGuo"/>
+					</context>
+				</config>;
+         talk["1178_4021_newheroking17"] = <config>
+					<context npcId="1178" iconId="2" str="达斯特，光王已经苏醒。你们的黑暗，我来封印！"/>
+					<context npcId="1169" iconId="9" str="可笑！就算你进化，也敌不过达斯特大军！你的龙之力我们要定了！">
+						<choice str="你们等着被我们消灭吧！" action="play_4021_GengDuoDeDiRen"/>
+					</context>
+				</config>;
+         talk["1178_4024_afterDuiHuaZhengYiZhiMen"] = <config>
+                        <context npcId="1169" iconId="8" str="什么正义、邪恶，达斯特可不在乎。"/>
+                        <context npcId="1031" iconId="1" str="只要获得了龙之力，让你们这些自称正义的家伙全部消失！">
+                            <choice str="开战吧！" action="finish_4024"/>
+                        </context>
+                    </config>;
+         talk["1178_4024_newheroking18"] = <config>
+					<context npcId="1178" iconId="5" str="我的力量，竟然打开了那扇门？">
+						<choice str="这是怎么回事？" action="play_4024_DuiHuaZhengYiZhiMen"/>
+					</context>
+				</config>;
+         talk["1178_4397_apocalypseheart0"] = <config>
+				<context npcId="1178" iconId="1" str="太好了！天天成功召唤出了天启之神！">
+					<choice str="伊乐，小心啊！" action="play_4397_JieJiePoSui"/>
+				</context>
+			</config>;
          talk["11_1396_afterMovie"] = <config>
 					<context npcId='11' str="我觉得问题是出在融合的过程中，小小鸟与犀牛的融合已经有久远的传统，但是月月鸟的融合却没有这样的先例。"/>
 					<context npcId='11' str="一般的融合需要特定的材料，否则就会产生一定的排斥反应，也许找到合适的材料，融入大鹏鸟的身体之中，大鹏鸟就会好转。">
@@ -489,6 +5033,577 @@ package mmo.tasknpc
 						<choice str="你们在说些什么啊！" action="1640_fightMovie3"/>
 					</context>
 				</config>;
+         talk["1289_4290_apocalypse0"] = <config>
+					<context npcId="1289" iconId="3" str="修罗、兰丁，就凭你们两个，也想阻止我魔神吗！"/>
+					<context npcId="385" iconId="4" str="魔神，你不要太狂妄了！胜利，永远站在正义这一边！"/>
+					<context npcId="1289" iconId="3" str="哈哈哈哈…真是一群自说自话的家伙！正义…那种脆弱又虚伪的东西，只要有我魔神在，就不会让它存在！"/>
+					<context npcId="1294" iconId="1" str="曾经被我一剑劈得连身体都找不到的家伙在瞎嚷嚷什么呢。"/>
+					<context npcId="517" iconId="10" str="你是？"/>
+					<context npcId="385" iconId="1" str="这人身上的气场…似乎跟常人不同。"/>
+					<context npcId="1289" iconId="3" str="喔~原来追到这里来了啊，未来英、雄、王。"/>
+					<context npcId="385" iconId="1" str="未来英雄王？"/>
+					<context npcId="1095" iconId="28" str="是啊！兰丁，我们成功把未来英雄王西泽尔带到这个时空啦！"/>
+					<context npcId="1095" iconId="1" str="在树灵圣域我们差点就把魔神消灭了，谁知道魔神竟然带着陨石消失！一路追到伏天之城，可找到魔神了！"/>
+					<context npcId="1294" iconId="3" str="真不高兴又和你见面了——被我一剑劈得连身体都找不到的家伙。"/>
+					<context npcId="517" iconId="10" str="都退下！现在的情况并不是你们想象的那么简单。"/>
+					<context npcId="1289" iconId="3" str="未来的英~雄~王哟，好好看看你同伴们那畏手畏脚的样子，现在逃跑不会有谁嘲笑你的~"/>
+					<context npcId="1294" iconId="3" str="这狂妄的口气，就像捡了骨头就汪汪乱叫的流浪狗一样，叫人讨厌。"/>
+					<context npcId="1289" iconId="3" str="你会为这句话付出代价的，英雄王！让我痛痛快快送你下地狱！">
+						<choice str="西泽尔，小心！" action="play_4290_MoShenNiXi">
+						</choice>
+					</context>
+				</config>;
+         talk["1289_4291_apocalypse0"] = <config>
+					<context npcId="1289" iconId="3" str="没错！这强大的力量，已经归我魔神所有了！"/>
+					<context npcId="1289" iconId="3" str="愚蠢的人类！愚蠢的亚比！还想妄图和我对抗吗？跪下吧，哀求吧，我也许会大发慈悲让你们多喘一会！"/>
+					<context npcId="1095" iconId="30" str="做你的美梦！伊乐绝不会向邪恶投降的！">
+						<choice str="大家一起上！">
+							<context npcId="1294" iconId="5" str="慢着！这不是靠勇气就能解决的，对于那块陨石我们知道得还太少…"/>
+							<context npcId="1294" iconId="5" str="这种时候，应该把我教你们的独门绝技在心中大喊三次！"/>
+							<context npcId="1095" iconId="5" str="什么绝技！？"/>
+							<context npcId="1294" iconId="13" str="跑啊！">
+								<choice str="西泽尔！" action="play_4291_TaoPao">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1289_4294_apocalypse0"] = <config>
+					<context npcId="1289" iconId="3" str="你以为刚才就是我的极限了？我四分之三的能力都还没有发挥出来呢…你们这些可恶的小偷，统统消失吧！">
+						<choice str="神照修罗王，把魔神消灭吧！" action="play_4294_KunShouZhiDou">
+						</choice>
+					</context>
+				</config>;
+         talk["1294_4292_apocalypse0"] = <config>
+					<context npcId="1294" iconId="8" str="这陨石…究竟有怎样的力量，比未来之树还…"/>
+					<context npcId="1289" iconId="3" str="未来英雄王，好好看着同伴一个个死在眼前吧，就像你未来无数次看到那样…好好地品味魔神大人赐予的愤怒与绝望吧！"/>
+					<context npcId="1294" iconId="8" str="可恶…！我…"/>
+					<context npcId="1289" iconId="3" str="那…从你开始吧——高贵的修~罗~大~人~！">
+						<choice str="修罗小心啊！" action="play_4292_JueJingDeGuangMang">
+						</choice>
+					</context>
+				</config>;
+         talk["1294_4299_apocalypse1"] = <config>
+					<context npcId="1294" iconId="3" str="耍赖什么的…我可是事先就把规则都说好了呀…"/>
+					<context npcId="1082" iconId="37" str="伊乐觉得你只是遇到了一个更会耍赖的…"/>
+					<context npcId="1295" iconId="1" str="西泽尔，你怎么在这里？陨石呢？"/>
+					<context npcId="1294" iconId="3" str="这…说来话长…那两个家伙不简单，总之最后把它们和陨石都跟丢了。"/>
+					<context npcId="1301" iconId="3" str="嗯？！这！！！！有一股强大的力量在飞速靠近！"/>
+					<context npcId="1301" iconId="1" str="莓子还是先闪为妙！">
+						<choice str="怎么回事！" action="play_4299_TuRuQiLaiDeYunShi">
+						</choice>
+					</context>
+				</config>;
+         talk["1294_4302_apocalypse1"] = <config>
+					<context npcId="1294" iconId="14" str="好吧，反正在我的时代，有太多这样急着送死的蠢货了。"/>
+					<context npcId="1300" iconId="1" str="未来英雄王，你倒是比许多同龄人识时务。"/>
+					<context npcId="1294" iconId="3" str="魂王天使雷米，在骑士精神上你远远比不上你的同伴…看来，一时半会无法追上神焰天使乌利了。"/>
+					<context npcId="1300" iconId="1" str="不错。"/>
+					<context npcId="1300" iconId="1" str="神啊，围起属灵的荆棘篱笆吧！没有隐而未现的破口，不许仇敌任何攻击的机会，赐下属天的能力与平安吧！"/>
+					<context npcId="1082" iconId="20" str="魂王天使雷米是在念叨什么？"/>
+					<context npcId="1299" iconId="1" str="不好…！快阻止魂王天使雷米！">
+						<choice str="魂王天使雷米要做什么！？" action="play_4302_ShouWeiZheZiShi">
+						</choice>
+					</context>
+				</config>;
+         talk["1294_4313_apocalypse2"] = <config>
+					<context npcId="1294" iconId="17" str="原来如此…我明白了。"/>
+					<context npcId="1294" iconId="1" str="天天，我跟你一起去天启神界游说四皇吧！"/>
+					<context npcId="1299" iconId="1" str="你…要当我的同伴？"/>
+					<context npcId="1295" iconId="1" str="西泽尔，你并不属于这个时代，为什么要插手到这件事中？"/>
+					<context npcId="1294" iconId="1" str="时空巨龙把我从未来召唤到这里，一定有更重要的理由…也许天启神界之行，能对未来…">
+						<choice str="未来？">
+							<context npcId="1294" iconId="3" str="…没什么，只是个人猜测罢了。"/>
+							<context npcId="1306" iconId="1" str="如果你有这样的觉悟，究极石…就交给你们吧，西泽尔，如果究极石没有处理好，你的未来也将深受其害！"/>
+							<context npcId="1295" iconId="1" str="让究极石恢复原来的样子吧，西泽尔。"/>
+							<context npcId="1299" iconId="1" str="哼…天启神界之途凶险异常，胆小鬼还是不要来拖后腿了。"/>
+							<context npcId="1294" iconId="18" str="还不知道是谁拖谁后腿呢…好好学着珍惜同伴吧，可不要等到什么都失去才大哭起来啊，小鬼。"/>
+							<context npcId="1299" iconId="1" str="算了…西泽尔，还不把究极石还给我吗？"/>
+							<context npcId="1294" iconId="3" str="哎！我们都是同伴了，谁拿还不一样，难道你担心我中途跑路不成？"/>
+							<context npcId="1082" iconId="1" str="天天，我和#username#也来当你的同伴吧！"/>
+							<context npcId="1299" iconId="1" str="切，真是麻烦…你们这些平民，我可不是在担心你们，想来就来吧！">
+								<choice str="终于可以去天启神界了吗？" action="enter_4313_jiaohu_play_KaiQiTianQiZhiMen"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1294_4316_apocalypse3"] = <config>
+					<context npcId="1294" iconId="12" str="啊哈哈，只是打个招呼而已，不用这么警惕吧。"/>
+					<context npcId="1082" iconId="23" str="伊乐只是想打个招呼而已啦！"/>
+					<context npcId="1308" iconId="2" str="抱歉，最近我的领域里出现了入侵者。请这位客人放下武器。"/>
+					<context npcId="1299" iconId="7" str="是白皇！你终于出现了！我是天天，他们都是我的朋友。"/>
+					<context npcId="1308" iconId="4" str="天天？你为什么会出现在白皇殿的领地内。"/>
+					<context npcId="1299" iconId="1" str="这次我是专程来找你的！天启神界里发生了超级严重的事情！"/>
+					<context npcId="1308" iconId="2" str="最近幻之星野出现了入侵者，而且现在神界又有情况吗……"/>
+					<context npcId="1299" iconId="1" str="这次我专程拜访四皇，希望你们能聚集力量，召唤天启之神！"/>
+					<context npcId="1299" iconId="1" str="我父亲……老界主被达斯特迷惑了，想要集齐四皇的究极石，得到天启之神的力量！"/>
+					<context npcId="1308" iconId="2" str="达斯特……"/>
+					<context npcId="210" iconId="3" str="很抱歉，打扰各位。但闲聊时间到此结束。">
+						<choice str="这个声音？！" action="play_4316_HeiWangZiJiangLin_finish"/>
+					</context>
+				</config>;
+         talk["1294_4319_apocalypse4"] = <config>
+					<context npcId="1294" iconId="19" str="看来白皇的情绪发生了波动，整片幻之星野也陷入了混乱里。"/>
+					<context npcId="1299" iconId="1" str="要等白皇的情绪平复后，我们才能回到原来的地方了。"/>
+					<context npcId="1082" iconId="23" str="如果白皇不回复的话，我们就会被永远困在这里了！"/>
+					<context npcId="1294" iconId="2" str="我带了甜甜圈，现在正好没人打扰，我们开始愉快的野餐吧！">
+						<choice str="你居然还有心情野餐……" action="play_4319_JiYiShuiPian"/>
+					</context>
+				</config>;
+         talk["1294_4332_apocalypse5"] = <config>
+					<context npcId="1294" iconId="21" str="终于撑到这一刻，真是太艰难了。"/>
+					<context npcId="1308" iconId="6" str="谢谢你们，西泽尔、天天、伊乐、#username#，我终于明白自己的使命。"/>
+					<context npcId="1310" iconId="7" str="什么？！星焰，你竟然开启了究极石的力量。"/>
+					<context npcId="1294" iconId="21" str="这，才是所谓舍弃的觉悟。为了所要守护的事物而舍弃自己。"/>
+					<context npcId="1310" iconId="7" str="星焰！你的生命已经开始燃烧了！"/>
+					<context npcId="1308" iconId="6" str="哥哥，这是你教给我的最后一件事——舍弃的觉悟。"/>
+					<context npcId="1308" iconId="6" str="星瞬，曾经的我确实很软弱。现在，就是我承担一切的时刻了！"/>
+					<context npcId="1310" iconId="7" str="星焰……我终究还是，没能阻止你背负命运。">
+						<choice str="加油，白皇星焰！" action="fight_4332_zhandou1"/>
+					</context>
+				</config>;
+         talk["1294_4340_apocalypse6"] = <config>
+					<context npcId="1294" iconId="2" str="看来武者的尊严让龙皇爆发了。"/>
+					<context npcId="1319" iconId="2" str="身为一个武者，竟然玩偷袭的卑鄙伎俩！而且还对弱者下手！"/>
+					<context npcId="1082" iconId="37" str="虽然是为我打抱不平，但这话听上去怎么有点怪怪的。"/>
+					<context npcId="1320" iconId="3" str="切……这家伙，看来说服已经行不通了。"/>
+					<context npcId="1320" iconId="1" str="不过，如果不是盟主的要求，本来我就想杀了你。"/>
+					<context npcId="1319" iconId="2" str="那就尽管来试试吧！让你明白什么才是真正的武技！"/>				
+					<context npcId="1299" iconId="7" str="不愧是天启的战神，坏蛋们，准备求饶吧！">
+						<choice str="加油，龙皇辉斗！" action="fight_4340_zhandou0"/>
+					</context>
+				</config>;
+         talk["1294_4344_apocalypse7"] = <config>
+					<context npcId="1294" iconId="3" str="究竟是什么样的试炼……莫非就是和你打一架吗？"/>
+					<context npcId="1319" iconId="5" str="答对了！刚刚和暗行罗刹的决斗已经让我热血沸腾了！"/>
+					<context npcId="1082" iconId="37" str="真的打起来，我们一点还手之力都没有……"/>
+					<context npcId="1294" iconId="22" str="真是一个狂热的战斗爱好者。"/>
+					<context npcId="1299" iconId="1" str="龙皇！我们是为了天启神界的安危而来的，并不想做什么无聊的比试。"/>
+					<context npcId="1319" iconId="6" str="天天，我可不是搞不清状况的家伙。 ">
+						<choice str="我们听听龙皇辉斗的想法吧！" action="show_4344_LongHuangDeGuLv"/>
+					</context>
+				</config>;
+         talk["1294_4345_apocalypse7"] = <config>
+					<context npcId="1294" iconId="22" str="天天，你答应得太快了。本来我还想说服辉斗用猜拳决胜负呢。"/>
+					<context npcId="1299" iconId="1" str="别开玩笑了，龙皇辉斗怎么可能答应这种请求！"/>
+					<context npcId="1319" iconId="1" str="哼哼，就算是猜拳，我也是战无不胜。"/>
+					<context npcId="1082" iconId="37" str="看来还真的有可能说服龙皇猜拳……"/>
+					<context npcId="1294" iconId="12" str="龙皇，你既然那么热衷挑战强者，有没有想过天启之神会是什么实力？"/>
+					<context npcId="1319" iconId="8" str="天启之神的实力？"/>
+					<context npcId="1294" iconId="12" str="没错，创世之神的力量，绝对是无可匹敌的。"/>
+					<context npcId="1294" iconId="12" str="你要用试炼为难我们，是不是担心自己的实力比不上天启之神呢。"/>
+					<context npcId="1299" iconId="1" str="西泽尔，你想用天启之神激将龙皇，但是辉斗可是遇强则强的战神……"/>
+					<context npcId="1319" iconId="1" str="哈哈哈，担心我自己的实力不足？有意思……">
+						<choice str="整个龙皇殿都开始震动了！" action="play_4345_LongHuangBianShen"/>
+					</context>
+				</config>;
+         talk["1294_4347_apocalypse7"] = <config>
+					<context npcId="1294" iconId="12" str="龙皇可没规定我不能进攻哦，而你却只能出全力的一拳对吧？"/>
+					<context npcId="1319" iconId="7" str="啊哈！有意思，你想扰乱我的攻击？那就来试试吧。"/>
+					<context npcId="1082" iconId="8" str="西泽尔想攻击龙皇，削弱龙皇的出拳力道吗？！"/>
+					<context npcId="1299" iconId="8" str="这个不按规矩出牌的家伙……">
+						<choice str="西泽尔加油！" action="play_4347_XiZerQiXi"/>
+					</context>
+				</config>;
+         talk["1294_4350_apocalypse7"] = <config>
+					<context npcId="1294" iconId="21" str="就算是说教，都要用这么爆裂的方式，辉斗你这家伙……"/>
+					<context npcId="1319" iconId="4" str="啊哈哈……刚刚打到兴起，不知不觉就用上全力了。"/>
+					<context npcId="1294" iconId="22" str="幸好我们全力以赴，总算没有被不知不觉地打死……"/>
+					<context npcId="1299" iconId="7" str="龙皇辉斗，那&lt;font color='#FF0000'&gt;&lt;b&gt;两个月&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;后的四皇聚会，你一定要出现！"/>
+					<context npcId="1319" iconId="5" str="到时一定会有很多强手出现！这两个月我要继续修行！"/>
+					<context npcId="1294" iconId="12" str="那我们继续启程吧，下一站应该是雀皇殿了。"/>
+					<context npcId="1319" iconId="4" str="雀皇……那个恶趣味的老不死。"/>
+					<context npcId="1082" iconId="20" str="老不死？！"/>
+					<context npcId="1299" iconId="7" str="雀皇，是我们天启神界的不死传说。">
+						<choice str="不死传说？！" action="show_4350_BuSiChuanShuo"/>
+					</context>
+				</config>;
+         talk["1294_4370_apocalypse10"] = <config>
+					<context npcId="1294" iconId="13" str="天天！都跟你说了多少次了，这么贸然一个人冲出去是很危险的！"/>
+					<context npcId="1299" iconId="8" str="对抗天罪的希望破灭了！明明下定决心要保护好天启神界…我真是没用！"/>
+					<context npcId="1323" iconId="1" str="天天，这不是你的错…是我太大意了，没想到反而帮他们解开了保护层。"/>
+					<context npcId="1299" iconId="11" str="现在说这些有什么用！！一切都结束了！天罪的阴谋已经得逞了！"/>
+					<context npcId="1082" iconId="34" str="天天…神武月也不是故意的，不要发这么大的火呀。"/>
+					<context npcId="1320" iconId="1" str="哈哈，快看看你们自己失败者的样子！就凭你们还想对抗天罪！？"/>
+					<context npcId="1310" iconId="1" str="只要究极石被破坏，立刻就失去理智，想必只是个贪恋究极之力的家伙罢了。"/>
+					<context npcId="1322" iconId="1" str="是吗？怎么本座眼里只看见了一个责任心过重的可爱的小界主呢。">
+						<choice str="雀皇…好像完全没有因为究极石被破坏而生气的样子…" action="play_4370_QueHuangDeJiuJiShi"/>
+					</context>
+				</config>;
+         talk["1294_4371_apocalypse10"] = <config>
+					<context npcId="1294" iconId="1" str="雀皇说得对！你这家伙！我们都一起走了这么久了，早就不是外人了吧！"/>
+					<context npcId="1323" iconId="1" str="如果无法集齐四皇的究极石，反过来讲，正好可以避免天罪利用天启之神。"/>
+					<context npcId="1299" iconId="1" str="大家……"/>
+					<context npcId="1299" iconId="1" str="对不起…是我一时太心急了，说了过分的话…"/>
+					<context npcId="1294" iconId="1" str="你的坏脾气也不是一天两天了~看在你请我吃天启甜甜圈的份上就原谅你吧！"/>
+					<context npcId="1299" iconId="1" str="等战胜了天罪之后，你想要多少甜甜圈都行！"/>
+					<context npcId="1322" iconId="1" str="哈哈，这才是天启小界主应当有的淡定和气量哟。"/>
+					<context npcId="1310" iconId="1" str="雀皇让气氛改变了…不仅能够治愈人的肉体，更重要的是能够治愈人的心灵么？"/>
+					<context npcId="1320" iconId="1" str="不管怎么治愈，那家伙都无法再使用究极石的力量了！让我最后陪他们玩一场吧！">
+						<choice str="糟糕了！暗行罗刹又打过来了！" action="play_4371_JiuJiShiFuYuan"/>
+					</context>
+				</config>;
+         talk["1294_4374_apocalypse11"] = <config>
+					<context npcId="1294" iconId="1" str="这里就是雀皇所说的天际尽头了，好厚的雾气！">
+	<choice str="我们快点四处看看，说不定就能找到天天了！" action="start_4374" starterId="4374"/>
+						<choice str="腿发软，还是休息一会儿再出发吧。" action="finish_4374"/>
+					</context>					
+				</config>;
+         talk["1294_4377_apocalypse11"] = <config>
+					<context npcId="1294" iconId="1" str="没错，就是在找你，天天在哪里？"/>
+					<context npcId="1326" iconId="9" str="天天原来是因为认识了坏朋友才会叛逆的。 "/>
+					<context npcId="1082" iconId="29" str="我们才不是什么坏朋友！"/>
+					<context npcId="1323" iconId="1" str="自己和天罪黑骑士勾结，你有什么资格指责小界主？ "/>
+					<context npcId="1326" iconId="9" str="天启神界轮不到你们指手画脚。请离开吧。">
+						<choice str="看样子免不了一战了。" action="play_4377_DuiZhanXuanHuang"/>
+					</context>
+				</config>;
+         talk["1294_4391_apocalypse12"] = <config>
+					<context npcId="1294" iconId="1" str="之前与白皇，龙皇和雀皇都定下了约定，看样子很快又能见到大家了！"/>
+					<context npcId="1326" iconId="1" str="哼，它们不要添乱就好。出发吧。">
+						<choice str="嗯嗯！出发！" action="switch_4391_apocalypse5"/>
+					</context>
+				</config>;
+         talk["1294_4393_apocalypseheart0"] = <config>
+				<context npcId="1294" iconId="12" str="天天，这句话也应该问问你自己吧？"/>
+				<context npcId="1294" iconId="12" str="等下你可是要一个人到里•天启神殿，召唤天启之神喔！"/>
+				<context npcId="1299" iconId="1" str="我当然早就做好准备了！"/>
+				<context npcId="1082" iconId="1" str="经过两个月的奔走，我们终于能够召集四皇，召唤天启之神了！中间真是付出了很多努力呢。">
+					<choice str="这次一定能顺利召唤出天启之神！">
+						<context npcId="1322" iconId="1" str="哎呀，忘记提醒你了，进入里•天启神殿后，千万要坚定信念不要动摇。"/>
+						<context npcId="1322" iconId="1" str="要是没有坚定的信念，或是外界有干涉的话，我们都会被法阵吞噬的！">
+							<choice str="被…吞噬！？">
+								<context npcId="1322" iconId="38" str="也不是什么大事，不过是你和我们四皇一起睡着了，要很久很久才能醒来！"/>
+								<context npcId="1322" iconId="38" str="天天，如果你真的想好了，我们就把力量交给你！">
+									<choice str="天天，你的决定是…" action="enter_4393_ChoicePanel"/>
+								</context>
+							</choice>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["1294_4402_apocalypseheart2"] = <config>
+					<context npcId="1294" iconId="1" str="天天，这就是你要找的天启英灵吗？"/>
+					<context npcId="1299" iconId="17" str="是的，这里是…吾辈英灵安息之地。我的祖辈死后俱化作天启英灵，守护着天启界主的究极基因。"/>
+					<context npcId="1299" iconId="17" str="如今，我要来取回我的究极基因，重新唤醒究极之力，对抗…弑神者！！">
+						<choice str="天启皇族的究极基因？" action="show_4402_WangZhiJiYin"/>
+					</context>
+				</config>;
+         talk["1294_4408_AfterPlayZaiDaYiQuanLeft"] = <config>
+					<context npcId="1294" iconId="26" str="那就给我清醒过来啊混蛋！">
+						<choice str="西泽尔…" action="play_4408_TongBanDeLiLiang"/>
+					</context>
+				</config>;
+         talk["1294_4408_AfterPlayZaiDaYiQuanRight"] = <config>
+					<context npcId="1294" iconId="26" str="看来不把你打醒不行了！">
+						<choice str="西泽尔…" action="play_4408_TongBanDeLiLiang"/>
+					</context>
+				</config>;
+         talk["1294_4408_apocalypseheart2"] = <config>
+					<context npcId="1294" iconId="1" str="天天，看清楚了！你在与什么战斗！"/>
+					<context npcId="1294" iconId="1" str="回答不出来，我可真的要杀了你啊！">
+						<choice str="西泽尔！！！" action="enter_4408_ChoicePanel"/>
+					</context>
+				</config>;
+         talk["1295_4298_apocalypse1"] = <config>
+					<context npcId="1295" iconId="1" str="等等！这接天之廊里似乎有许多古怪！">
+						<choice str="但是西泽尔就在前面呀。" action="play_4298_MeiZiDeXianJing">
+						</choice>
+					</context>
+				</config>;
+         talk["1295_4305_apocalypse1"] = <config>
+					<context npcId="1295" iconId="1" str="这声音，难道是…！">
+						<choice str="大家快看那边！" action="play_4305_QiLingWangJieWei">
+						</choice>
+					</context>
+				</config>;
+         talk["1296_4300_apocalypse1"] = <config>
+					<context npcId="1296" iconId="1" str="你们执意与我们作对？"/>
+					<context npcId="1295" iconId="1" str="我只知道，不能让你们靠近这究极石半步！"/>
+					<context npcId="1297" iconId="1" str="看，挚友哟，这战意并非因我而起。这一战势在难免，当欣然答允才是。"/>
+					<context npcId="1297" iconId="1" str="王牌的战神哟，神焰天使乌利，在此向你提出挑战！"/>
+					<context npcId="1295" iconId="1" str="哼，那就来吧。"/>
+					<context npcId="1297" iconId="1" str="未来英雄王，就由你来见证这场决斗吧！"/>
+					<context npcId="1294" iconId="3" str="啊？！这是这个时代的骑士礼仪吗？">
+						<choice str="决斗要开始了吗？" action="play_4300_ShenZhiYanWuLiEr">
+						</choice>
+					</context>
+				</config>;
+         talk["1297_4301_apocalypse1"] = <config>
+					<context npcId="1297" iconId="1" str="神照修罗王！战斗才刚刚开始呢——">
+						<choice str="神焰天使乌利身上的气场好可怕！" action="play_4301_ZhengDuoJiuJiShi">
+						</choice>
+					</context>
+				</config>;
+         talk["1298_4309_apocalypse2"] = <config>
+					<context npcId="1298" iconId="1" str="奇灵王…不想赌上生死的话，现在退出还来得及！"/>
+					<context npcId="1305" iconId="1" str="我可从未想过以认输的方式走出结界。">
+						<choice str="奇灵王，小心啊！" action="fight_4309_zhandou1_play_ChuangShengTianQiLing"/>
+					</context>
+				</config>;
+         talk["1299_4303_apocalypse1"] = <config>
+					<context npcId="1299" iconId="3" str="可恶…要是有&lt;font color='#FF6600'&gt;&lt;b&gt;白皇&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;在…绝对不会出现这种情况…"/>
+					<context npcId="1082" iconId="12" str="现在什么情况？"/>
+					<context npcId="1299" iconId="3" str="…进入化身状态后的魂王天使雷米对敌攻击都可以通过反伤和化身完成！这盾就是魂王天使雷米的…化身！"/>
+					<context npcId="1294" iconId="1" str="也就是说！如果对盾造成伤害，即使是免疫攻击的魂王天使雷米也会受伤吗？"/>
+					<context npcId="1299" iconId="3" str="它们…是这样说的…"/>
+					<context npcId="1294" iconId="15" str="那么现在可是攻击魂王天使雷米最好机会！神照修罗王，你还能动吗？"/>
+					<context npcId="1295" iconId="2" str="可以。"/>
+					<context npcId="1294" iconId="1" str="天天，我跟你一起把盾撑起，让神照修罗王有攻击的空间吧！">
+						<choice str="西泽尔、天天，加油啊！" action="play_4303_HunZhiWangLeiMiEr">
+						</choice>
+					</context>
+				</config>;
+         talk["1299_4314_apocalypse3"] = <config>
+					<context npcId="1299" iconId="1" str="我们终于抢先一步到了白皇的领地！">
+						<choice str="快点开始寻找白皇吧！" action="start_4314" starterId="4314"/>
+						<choice str="无动于衷。" action="finish_4314"/>
+					</context>					
+				</config>;
+         talk["1299_4320_apocalypse4"] = <config>
+					<context npcId="1299" iconId="2" str="小星焰怎么不见了！"/>
+					<context npcId="1294" iconId="2" str="原来这就是星焰的哥哥，幻尊星瞬。"/>
+					<context npcId="1082" iconId="28" str="它们兄弟的感情这么好，为什么星焰的哥哥还会出走呢？"/>
+					<context npcId="1299" iconId="1" str="星瞬的出逃是在我出生前发生的重大事件，我也不是很清楚。"/>
+					<context npcId="1294" iconId="2" str="谜底不是就在眼前，看前面出现的那是谁。">
+						<choice str="白皇星焰！还有它的哥哥幻尊星瞬！">
+							<context npcId="1308" iconId="2" str="哥哥！你应该知道，出逃意味着对我们家族的背叛！"/>
+							<context npcId="1310" iconId="2" str="星焰。我不在乎家族，只在乎我们兄弟自己的人生！"/>
+							<context npcId="1310" iconId="2" str="凭什么我们的生命，从一出生就要被家族所禁锢？！"/>
+							<context npcId="1308" iconId="2" str="哥哥，不只是我们，整个家族世世代代都背负着这样的宿命……"/>	
+							<context npcId="1310" iconId="3" str="所以，就由我星瞬，来斩断困扰家族千万年的宿命！"/>
+							<context npcId="1308" iconId="2" str="不行！我绝不会让你破坏究极石！">
+								<choice str="它们争斗起来了！" action="play_4320_XiongDiXiangZheng_finish"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1299_4321_apocalypse3"] = <config>
+					<context npcId="1299" iconId="2" str="我们又回来了……为什么记忆突然中断了。"/>
+					<context npcId="1294" iconId="2" str="看来白皇星焰已经恢复正常了。"/>
+					<context npcId="1308" iconId="2" str="很抱歉……天天和各位，让你们卷进我的记忆中。"/>
+					<context npcId="1082" iconId="28" str="白皇星焰，我们在记忆里见到你们兄弟决裂的情景……"/>
+					<context npcId="1294" iconId="2" str="可以告诉我们，所谓的“家族宿命”到底是什么吗……"/>
+					<context npcId="1308" iconId="2" str="……那是白皇家族继承人无法摆脱的魔咒。">
+						<choice str="无法摆脱的魔咒？！" action="show_4321_SuMing"/>
+					</context>
+				</config>;
+         talk["1299_4329_apocalypse5"] = <config>
+					<context npcId="1299" iconId="1" str="幻尊星瞬的变身竟然充满了黑暗之力！和白皇星焰完全不一样！"/>
+					<context npcId="1308" iconId="2" str="哥哥……星瞬，你真的完全坠入黑暗了。"/>
+					<context npcId="1310" iconId="7" str="坠入黑暗也好，化身为魔也好——只要能斩断扭曲的命运就行了！"/>
+					<context npcId="1294" iconId="20" str="这股未知的黑暗力量太过强大了！大家小心！"/>
+					<context npcId="1308" iconId="3" str="所以，摧毁养育你的家族、和兄弟相杀，这就是你的目的吗！"/>
+					<context npcId="1310" iconId="7" str="家族这种东西，只是束缚我生命的雀笼。"/>
+					<context npcId="1310" iconId="7" str="我从不后悔叛逃。唯一遗憾的是，我当时没能把你一起带走！">
+						<choice str="它开始攻击了！" action="play_4329_HeiAnZhili"/>
+					</context>
+				</config>;
+         talk["1299_4335_apocalypse6"] = <config>
+					<context npcId="1299" iconId="1" str="这就是龙皇辉斗！它正在和那个陌生的武者决斗！">
+						<choice str="我们快点看看这场惊天对决。" action="start_4335" starterId="4335"/>
+						<choice str="我忘了带瓜子和小板凳，等一下再来。" action="finish_4335"/>
+					</context>					
+				</config>;
+         talk["1299_4338_apocalypse6"] = <config>
+					<context npcId="1299" iconId="5" str="就是这群人，蛊惑我的父亲，还想毁坏四皇的究极石。"/>
+					<context npcId="1319" iconId="6" str="原来是敌人吗……"/>
+					<context npcId="1320" iconId="1" str="龙皇。我们是全宇宙最强者的联盟，“天罪”。"/>
+					<context npcId="1320" iconId="1" str="只要你放弃究极石，就能加入我们，和最强者们切磋武艺。"/>					
+					<context npcId="1294" iconId="2" str="直接投其所好的劝说方式呢，看来“天罪”是有备而来。"/>
+					<context npcId="1299" iconId="5" str="龙皇，千万不要听它的！它就是想破坏神界的究极石。"/>
+					<context npcId="1319" iconId="6" str="原来你是想破坏神界的渣滓！"/>
+					<context npcId="1320" iconId="1" str="龙皇辉斗，看来你被这些人动摇了，让我来帮你清理一下垃圾吧。"/>				
+					<context npcId="1294" iconId="20" str="大家小心！它的杀意已经爆发了。">
+						<choice str="暗行罗刹攻过来了！" action="play_4338_TouXi"/>
+					</context>
+				</config>;
+         talk["1299_4342_apocalypse6"] = <config>
+					<context npcId="1299" iconId="1" str="终于赶走这些坏蛋了。龙皇辉斗，我们希望四皇可以聚合力量，召唤天启之神。"/>
+					<context npcId="1319" iconId="4" str="天启之神？我只记得爷爷提到过这个名字，这是多古老的事情了。"/>					
+					<context npcId="1294" iconId="1" str="果然，在战斗之外就是个神经大条的家伙。">
+						<choice str="天天快点说清楚整件事吧。" action="show_4342_ShenJieWeiJi"/>
+					</context>
+				</config>;
+         talk["1299_4346_apocalypse7"] = <config>
+					<context npcId="1299" iconId="1" str="龙皇，就由我来接受你的试炼吧！"/>
+					<context npcId="1294" iconId="20" str="小界主，不要逞强……这可不是你能应付得了的！"/>
+					<context npcId="1319" iconId="7" str="很有勇气！提醒你一下，一定要全力防御。"/>
+					<context npcId="1082" iconId="23" str="天天可以撑住吗？！">
+						<choice str="龙皇要出招了！" action="play_4346_ChengShouYiJi"/>
+					</context>
+				</config>;
+         talk["1299_4353_apocalypse8"] = <config>
+					<context npcId="1299" iconId="5" str="幻尊星瞬！你不是说过是为了星焰才破坏究极石的吗！"/>
+					<context npcId="1310" iconId="2" str="如果召唤天启之神，星焰的生命会燃烧得更加剧烈。"/>
+					<context npcId="1310" iconId="2" str="我不会让你们再走下去。今天没人能从这里突破一步。"/>
+					<context npcId="1294" iconId="19" str="看来今天这场战斗，是无法全身而退了。"/>
+					<context npcId="863" iconId="1" str="幻尊星瞬、暗行罗刹，这是我们之间的战斗，不要波及其他人。"/>
+					<context npcId="1320" iconId="1" str="呵呵，正义伙伴们又开始擅自决定游戏规则了。"/>
+					<context npcId="864" iconId="1" str="阴阳怪气的家伙，准备好战斗吧！"/>					
+					<context npcId="1310" iconId="2" str="很可惜，今天的战斗由我一个人来应付就足够了。">
+						<choice str="小心！幻尊星瞬拥有究极变身的力量！" action="play_4353_HuanZhunXingShunBianShen"/>
+					</context>
+				</config>;
+         talk["1299_4373_apocalypse10"] = <config>
+					<context npcId="1299" iconId="12" str="师傅……为何要与天罪为伍！？"/>
+					<context npcId="1294" iconId="1" str="师傅！？原来玄皇是天天的师傅呀……"/>
+					<context npcId="1325" iconId="1" str="奉老界主之命，捉拿逆徒天天。"/>
+					<context npcId="1299" iconId="2" str="什么！？"/>
+					<context npcId="1322" iconId="1" str="糟糕了，这家伙是出了名的守旧派，一心只听从老界主的命令……">
+						<choice str="守旧派！？" action="play_4373_BeiDaiZouDeTianTian"/>
+					</context>
+				</config>;
+         talk["1299_4392_apocalypseheart0"] = <config>
+					<context npcId="1299" iconId="1" str="#username#，做好召唤天启之神的准备了吗？">
+						<choice str="准备好了！" action="start_4392" starterId="4392"/>
+						<choice str="我要先看个片治愈下，谢谢！" action="finish_4392"/>
+					</context>					
+			</config>;
+         talk["1299_4403_AfterChoicePanelLeft"] = <config>
+					<context npcId="1299" iconId="1" str="都说了，不需要！">
+						<choice str="天天…">
+							<context npcId="1340" iconId="1" str="嗯，虽然有点弱，但是这份孤注一掷的勇气值得赞赏。"/>
+							<context npcId="1340" iconId="1" str="我就承认你通过了考验，获得了拥有这力量的资格吧。">
+								<choice str="太好了！天天…" action="save_4403_Schedule"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1299_4403_AfterChoicePanelRight"] = <config>
+					<context npcId="1299" iconId="1" str="需要！我的力量还是太弱小了…">
+						<choice str="天天，我们来帮你！">
+							<context npcId="1340" iconId="1" str="嗯，虽然有点弱，但是你的同伴却很强大。"/>
+							<context npcId="1340" iconId="1" str="我就承认你通过了考验，获得了拥有这力量的资格吧。">
+								<choice str="太好啦！天天！" action="save_4403_Schedule"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1299_4408_AfterChoicePanelLeft"] = <config>
+					<context npcId="1299" iconId="1" str="你们是我的…同伴。">
+						<choice str="天天！" action="play_4408_ZaiDaYiQuan"/>
+					</context>
+				</config>;
+         talk["1299_4408_AfterChoicePanelRight"] = <config>
+					<context npcId="1299" iconId="19" str="你们是我的…敌人。">
+						<choice str="天天！" action="play_4408_ZaiDaYiQuan"/>
+					</context>
+				</config>;
+         talk["1300_4304_apocalypse1"] = <config>
+					<context npcId="1300" iconId="2" str="把我逼到使用天堂审判的地步…还不赖。"/>
+					<context npcId="1295" iconId="2" str="不愧是将灵魂引导向最后审判的魂王…神照修罗王，接受你的审判！"/>
+					<context npcId="1300" iconId="1" str="呵。天堂审判不是用在无聊的比试上的。"/>
+					<context npcId="1294" iconId="3" str="看来还是一个明事理的审判长嘛。"/>
+					<context npcId="1300" iconId="1" str="祈祷吧！一个祷告的时间后，你们将重获自由。"/>
+					<context npcId="1299" iconId="3" str="魂王天使雷米，你要逃到哪里去！">
+						<choice str="等等…魂王天使雷米！" action="play_4304_LeiMiErTuiChang">
+						</choice>
+					</context>
+				</config>;
+         talk["1300_4307_apocalypse2"] = <config>
+					<context npcId="1300" iconId="1" str="天启之门被结界所封印，吾等之力无法打开…"/>
+					<context npcId="1299" iconId="1" str="神焰天使乌利，魂王天使雷米…快把究极石乖乖奉上！"/>
+					<context npcId="1298" iconId="1" str="还是逃出接天之廊了吗…不安祈祷的灵魂哟，这是你们最后的救赎了！解开结界，我们就互不干涉；再往前一步，你们就是守望者的敌人！"/>
+					<context npcId="1299" iconId="1" str="我们本来就是敌人！犯不着多此一举。"/>
+					<context npcId="1298" iconId="1" str="看来今日之战无法避免了啊。那么…还是遵从老规矩吧，双方派出一名代表决斗，究极石归胜者所有。如何？"/>
+					<context npcId="1299" iconId="1" str="哼，不管哪种方式，结果都是一样的。"/>
+					<context npcId="1298" iconId="1" str="不错…持剑的武士与归来的王者哟，神焰天使乌利之剑，已经等候多时了！"/>
+					<context npcId="1300" iconId="1" str="既然决定了，那么就由我来布置战场吧。">
+						<choice str="魂王天使雷米想要做什么？" action="play_4307_JueDouChang"/>
+					</context>
+				</config>;
+         talk["1300_4308_apocalypse2"] = <config>
+					<context npcId="1300" iconId="1" str="原来来了个不容小觑的援手啊！"/>
+					<context npcId="1295" iconId="1" str="神焰天使乌利可不是容易对付的对手">
+						<choice str="奇灵王小心！" action="play_4308_KunShouZhiDou"/>
+					</context>
+				</config>;
+         talk["1303_4297_apocalypse1"] = <config>
+					<context npcId="1082" iconId="1" str="#username#，快看！那不是西泽尔吗？">
+						<choice str="我们快上去看看吧！" action="start_4297" starterId="4297"/>
+						<choice str="我还有其他事要做。" action="finish_4297"/>
+					</context>					
+				</config>;
+         talk["1304_4306_apocalypse2"] = <config>
+					<context npcId="1082" iconId="1" str="#username#，快看！神焰天使乌利和魂王天使雷米正试图打开天启之门！">
+						<choice str="必须尽快阻止它们！" action="start_4306" starterId="4306"/> 
+						<choice str="先假装看看四周的风景吧。" action="finish_4306"/>
+					</context>					
+				</config>;
+         talk["1306_4311_apocalypse2"] = <config>
+					<context npcId="1306" iconId="1" str="神照修罗王，难道你忘了那颗&lt;font color='#FF6600'&gt;&lt;b&gt;黑暗之实&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;的教训了吗？"/>
+					<context npcId="1295" iconId="1" str="我做出的选择，可未后悔过。"/>
+					<context npcId="1306" iconId="1" str="你执意如此，那么也只能以这种方式解决问题了。">
+						<choice str="嗯？这是要打架的节奏！？" action="fight_4311_zhandou2_play_ShiTuDuiJue"/>
+					</context>
+				</config>;
+         talk["1306_4312_apocalypse2"] = <config>
+					<context npcId="1306" iconId="1" str="西泽尔…你要销毁究极石吗？"/>
+					<context npcId="1294" iconId="3" str="这块石头对那小鬼很重要吧…重要的东西至今为止我失去多少已经数不清了，可不想那小鬼遭遇和我一样的心情。"/>
+					<context npcId="1299" iconId="1" str="就算你这么说，我也不会感谢你的——把究极石还给我！"/>
+					<context npcId="1294" iconId="1" str="天天，你刚才说究极石以前不是这样子的？"/>
+					<context npcId="1299" iconId="1" str="是。它变成这个样子，想来想去也只有达斯特这个原因！"/>
+					<context npcId="1295" iconId="1" str="达斯特的势力已经潜入天启神界！？"/>
+					<context npcId="1299" iconId="1" str="大概半年前，达斯特蛊惑父…老界主，希望它集齐四皇的力量，得到天启神殿的究极力量。">
+						<choice str="天启四皇？" action="show_4312_SiHuangChuanShuo"/>
+					</context>
+				</config>;
+         talk["1308_4317_apocalypse3"] = <config>
+					<context npcId="1308" iconId="2" str="终于等到你们现身了，入侵者！报上你们的名字！"/>
+					<context npcId="720" iconId="1" str="达斯特战将，雷帝神！以及达斯特的未来领袖——黑王子殿下！"/>
+					<context npcId="1082" iconId="29" str="你们达斯特又有什么阴谋诡计？！"/>
+					<context npcId="210" iconId="3" str="雷帝神，无需多言。我现在执行的计划，与达斯特无关。"/>
+					<context npcId="1299" iconId="5" str="就是这些人在蛊惑我的父亲！"/>
+					<context npcId="210" iconId="3" str="白皇星焰，我受你的哥哥——幻尊星瞬的托付，来劝你放弃白皇殿，加入我们。"/>
+					<context npcId="1294" iconId="3" str="哥哥？幻尊星瞬？看来对手又多了一个难缠的家伙。"/>
+					<context npcId="1308" iconId="2" str="星瞬……它果然加入了你们这群乌合之众。"/>
+					<context npcId="720" iconId="1" str="注意你的口气！我可不想说服你这小鬼，只要打倒你之后带走就可以吧！"/>
+					<context npcId="1308" iconId="2" str="在我的幻术之境里，没人能和我匹敌！">
+						<choice str="小心，要开战了！" action="fight_4317_zhandou0"/>
+					</context>
+				</config>;
+         talk["1308_4318_apocalypse3"] = <config>
+					<context npcId="1308" iconId="5" str="不管你们和星瞬有什么关系，我都不会让你们踏进白皇族领域一步！"/>
+					<context npcId="720" iconId="1" str="哼！黑王子殿下请看着，这次我要一雪前耻！"/>
+					<context npcId="1299" iconId="7" str="哼，就让你们见识一下白皇的实力！"/>
+					<context npcId="1294" iconId="19" str="小界主，别顾着加油了。在这种情况下，先避免自己不要被误伤才对吧。">
+						<choice str="它们开始战斗了！" action="play_4318_HuanShuNiZhuan"/>
+					</context>
+				</config>;
+         talk["1308_4327_apocalypse5"] = <config>
+					<context npcId="1308" iconId="3" str="星瞬果然在破坏白皇殿！我们快点阻止它！">
+						<choice str="阻止幻尊星瞬！" action="start_4327" starterId="4327"/>
+						<choice str="胆小地走开。" action="finish_4327"/>
+					</context>					
+				</config>;
+         talk["1308_4330_apocalypse5"] = <config>
+					<context npcId="1308" iconId="7" str="不要管我……快保护好究极石……"/>
+					<context npcId="1310" iconId="7" str="弟弟，现在就让我彻底将你从宿命里拯救出来吧！"/>
+					<context npcId="1299" iconId="1" str="可恶！白皇受了重伤。"/>
+					<context npcId="1299" iconId="1" str="西泽尔，我们用游击战术！让幻尊星瞬没有空隙摧毁究极石！"/>
+					<context npcId="1294" iconId="12" str="事到如今也只能这样了。只要我活着，你就别想接近究极石一步。"/>
+					<context npcId="1310" iconId="7" str="呵呵，就算有再好的战略，蝼蚁也只是蝼蚁，永远无法和雄狮匹敌。">
+						<choice str="西泽尔小心！它进攻了！" action="play_4330_DiKang"/>
+					</context>
+				</config>;
+         talk["1308_4334_apocalypse5"] = <config>
+					<context npcId="1308" iconId="2" str="哥哥……"/>
+					<context npcId="1294" iconId="12" str="虽然是个恐怖的敌人，但它也是个可敬的兄长。"/>
+					<context npcId="1082" iconId="40" str="白皇，你还是开启了燃烧生命的究极之力。"/>
+					<context npcId="1308" iconId="6" str="不必为我难过。只要能够保护这片神界，我不会后悔。"/>
+					<context npcId="1299" iconId="1" str="白皇，等到天启之神降临，我一定会请求它延长你的生命。"/>
+					<context npcId="1308" iconId="6" str="那我们更不能落在星瞬他们身后了。"/>
+					<context npcId="1294" iconId="20" str="根据现在的情况，“天罪”这个组织至少派来了三个强敌——">
+						<choice str="三个强敌？" action="play_4334_HeiQiShi"/>
+					</context>
+				</config>;
+         talk["1308_4400_apocalypseheart0"] = <config>
+				<context npcId="1308" iconId="1" str="大家随我离开！"/>
+				<context npcId="1320" iconId="1" str="想走，没那么容易！">
+					<choice str="白皇小心！" type="3" action="fight_4400_AnXingLuoCha1"/>
+				</context>
+			</config>;
          talk["130_9_mingzhongzhudingdezaihui0"] = <config>
 					<context npcId="9" iconId="1" str="刚来到奥拉星就在战斗中立下了大功，#username#，你的表现果然没有让我失望！ "/>
 					<context npcId="1278" iconId="16" str="(*^__^*)谢谢司令官！"/>
@@ -497,6 +5612,130 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1310_4328_apocalypse5"] = <config>
+					<context npcId="1310" iconId="1" str="终于来了吗？我最亲爱、最愚蠢的弟弟——星焰？"/>
+					<context npcId="1308" iconId="3" str="星瞬！想不到你真的成了达斯特的走狗！"/>
+					<context npcId="1310" iconId="1" str="呵呵，达斯特？我幻尊星瞬怎么可能屈居那种组织。"/>
+					<context npcId="1294" iconId="19" str="看来黑王子没说谎，这次的幕后黑手真的远远超过达斯特的力量。"/>
+					<context npcId="1299" iconId="5" str="实力远超达斯特的幕后黑手？难道……蛊惑父皇的就是它们！"/>
+					<context npcId="1310" iconId="1" str="看来黑王子什么也没有告诉你们呢。"/>
+					<context npcId="1310" iconId="1" str="愚蠢的弟弟和它的弱小朋友们，请允许我重新介绍一下自己。">
+						<choice str="什么！" action="play_4328_HeiAnQiShiDengChang"/>
+					</context>
+				</config>;
+         talk["1310_4333_apocalypse5"] = <config>
+					<context npcId="1310" iconId="4" str="这么多年来，我费尽心思变强，却连拯救自己的弟弟也没法做到。"/>
+					<context npcId="1308" iconId="2" str="哥哥，你错了。我并不怨恨宿命，每个人都有自己必须背负的责任。"/>
+					<context npcId="1310" iconId="4" str="所以一定要牺牲我们兄弟中的一个吗！"/>
+					<context npcId="1308" iconId="6" str="我并不难过……现在的我不仅可以守护大家，也替哥哥承担了宿命。"/>
+					<context npcId="1310" iconId="5" str="星焰……你果然是……最愚蠢的家伙……"/>
+					<context npcId="210" iconId="2" str="“混沌之镜”，白皇殿究极石暂时无法破坏了。是时候离开了。"/>
+					<context npcId="210" iconId="2" str="只要顺利破坏龙皇殿的究极石，我们的“弑神”计划就可以顺利完成。"/>
+					<context npcId="1294" iconId="3" str="貌似又出现了这种实力等级的强敌，这简直就是作弊啊！"/>
+					<context npcId="210" iconId="2" str="放心。我不会和你们纠缠的。“断炎”，已经前去龙皇殿了。"/>
+					<context npcId="1299" iconId="5" str="“断炎”，那是谁？！这群家伙已经先去找龙皇了！"/>
+					<context npcId="1310" iconId="4" str="星焰，这场对决还没有结束。我们会再见的，你一定要活着！"/>
+					<context npcId="1308" iconId="2" str="哥哥……">
+						<choice str="他们要走了吗？" action="play_4333_LiKai_finish"/>
+					</context>
+				</config>;
+         talk["1310_4354_apocalypse8"] = <config>
+					<context npcId="1310" iconId="7" str="比想象中更加不堪一击，看来你们还不明白“天罪”的实力。"/>
+					<context npcId="863" iconId="5" str="阿风，不行！究极之力的强大太出乎意料了。"/>
+					<context npcId="864" iconId="1" str="可恶，竟然被这个家伙锁住了行动。"/>
+					<context npcId="1320" iconId="1" str="战无炎，你可是我的猎物。我才不想让“混沌之镜”独自享受猎杀的乐趣。"/>
+					<context npcId="1310" iconId="7" str="“断炎”，这不是儿戏，速战速决。"/>
+					<context npcId="1082" iconId="23" str="神武月、战无炎，千万要小心！">
+						<choice str="它们要开始战斗了！" action="play_4354_ZhanWuYanBeiXi"/>
+					</context>
+				</config>;
+         talk["1310_4372_apocalypse10"] = <config>
+					<context npcId="1310" iconId="6" str="本来以为终于成功了……"/>
+					<context npcId="1323" iconId="1" str="觉悟吧！这次不会再放过你们了！"/>
+					<context npcId="1322" iconId="2" str="本座的雀皇紫辰殿和天启神界都不欢迎你们，回去禀告你们的盟主，让它终结弑神计划吧！">
+						<choice str="雀皇紫辰和究极神武月要一起攻击啦！" action="play_4372_XuanHuangDengChang"/>
+					</context>
+				</config>;
+         talk["1310_4387_apocalypse12"] = <config>
+					<context npcId="1310" iconId="1" str="闭嘴，“断炎”。我与白皇家族已经毫无关系了！"/>
+					<context npcId="1326" iconId="10" str="你居然是…星瞬吗？"/>
+					<context npcId="1310" iconId="1" str="小时候经常玩闹着交手，你也曾将召唤术的原理教会给我，没想到现在居然成了敌人，真是无奈。">
+						<choice str="玄皇耀凌和幻尊星瞬以前就认识！？" action="play_4387_JiuJiZhanWuYan"/>
+					</context>
+				</config>;
+         talk["1319_4336_apocalypse6"] = <config>
+					<context npcId="1319" iconId="1" str="哈哈，想不到神界除了四皇外，还有你这样的高手。"/>
+					<context npcId="1320" iconId="1" str="能和站在武技之巅的人交手，真让人兴奋。"/>
+					<context npcId="1294" iconId="3" str="这两个人都是狂热的武者，看来对决之外的我们被完全无视了。"/>
+					<context npcId="1082" iconId="8" str="居然有四皇之外的人能和龙皇匹敌。"/>
+					<context npcId="1299" iconId="1" str="哼，四皇都是不可战胜的，你们接着看吧！"/>
+					<context npcId="1319" iconId="1" str="接下来要动真章了。让你看看我华丽的必杀武技！"/>
+					<context npcId="1320" iconId="1" str="面对这种盛情，不全力回应就太不痛快了。">
+						<choice str="好强大的气场。" action="play_4336_JingTianZhiZhan_finish"/>
+					</context>
+				</config>;
+         talk["1319_4337_apocalypse6"] = <config>
+					<context npcId="1319" iconId="5" str="太痛快了！竟然有人能接下我的奥义，能和你对战真叫人热血沸腾！"/>
+					<context npcId="1320" iconId="1" str="和最强者对战，是每个武者的梦想。"/>
+					<context npcId="1320" iconId="1" str="如果你真的渴望变强，那就加入我们吧。"/>
+					<context npcId="1319" iconId="5" str="加入“你们”？"/>
+					<context npcId="1294" iconId="2" str="看来我们还是落后了一步，敌人已经近在眼前了。"/>
+					<context npcId="1299" iconId="1" str="什么？！西泽尔，你是说……"/>
+					<context npcId="1320" iconId="1" str="没错！加入我们——“天罪”黑骑士。">
+						<choice str="是天罪的黑骑士！" action="play_4337_HeiQiShiDengChang"/>
+					</context>
+				</config>;
+         talk["1319_4339_apocalypse6"] = <config>
+					<context npcId="1319" iconId="3" str="我还没开口，轮不到你在龙魂斗场放肆！"/>
+					<context npcId="1320" iconId="1" str="我只是想解决掉那些困扰你的小小烦恼罢了。"/>
+					<context npcId="1319" iconId="3" str="说什么武学的目的是杀人……别胡说八道了！"/>
+					<context npcId="1320" iconId="1" str="难道你的战斗不是为了击败对手？"/>
+					<context npcId="1319" iconId="3" str="“天罪”黑骑士，暗行罗刹——你真正地激怒我了！"/>
+					<context npcId="1294" iconId="20" str="好强大的斗气！">
+						<choice str="眼睛都快睁不开了！" action="play_4339_LongHuangBianShen_finish"/>
+					</context>
+				</config>;
+         talk["1319_4341_apocalypse6"] = <config>
+					<context npcId="1319" iconId="6" str="你输了。从决定偷袭那一刻起，你就已经输了。"/>
+					<context npcId="1320" iconId="2" str="可恶…这种爆发力，远远超过刚刚的状态。"/>
+					<context npcId="1319" iconId="3" str="好好听别人说话啊！你这个混蛋！"/>
+					<context npcId="1319" iconId="6" str="你选择偷袭这种手段，事实上是你对自己实力并不自信！"/>
+					<context npcId="1294" iconId="3" str="怎么说呢，这种狂暴式的说教还真是不留情面呢。"/>
+					<context npcId="1320" iconId="2" str="呵……竟然被你们这些虚伪的家伙教训了。"/>
+					<context npcId="1319" iconId="1" str="你的武技非常高超，如果坚持正面和我对抗，或许不会露出那么大破绽。"/>
+					<context npcId="1299" iconId="1" str="龙皇，没有必要同情这些坏蛋！"/>	
+					<context npcId="1320" iconId="1" str="哼，龙皇，你的说教我都记下来了。下次见面，我一定会杀了你。"/>
+					<context npcId="1319" iconId="1" str="哈哈，下次的结局也肯定是正义战胜邪恶。"/>
+					<context npcId="1320" iconId="1" str="龙皇殿的任务失败了，但计划仍在进行中。我们会再见的！">
+						<choice str="是指“弑神”计划吗？" action="play_4341_LiKai_finish"/>
+					</context>
+				</config>;
+         talk["1319_4343_apocalypse7"] = <config>
+					<context npcId="1319" iconId="1" str="哈哈，准备好接受我的试炼了吗！">
+						<choice str="来吧，龙皇！" action="start_4343" starterId="4343"/>
+						<choice str="胆小地离开。" action="finish_4343"/>
+					</context>					
+				</config>;
+         talk["1319_4348_apocalypse7"] = <config>
+					<context npcId="1319" iconId="2" str="只有这点实力，又不懂得怎样变强！说什么保护神界！"/>
+					<context npcId="1299" iconId="8" str="龙皇！虽然我力量不足，但我不会放弃，再来吧！"/>
+					<context npcId="1319" iconId="2" str="天天，我赞赏你的勇气和毅力，但一个人是不可能成功的！"/>
+					<context npcId="1294" iconId="8" str="天天，不要逞强！刚刚那一击后你已经没有力量了！">
+						<choice str="怎么办！龙皇要出招了！" action="play_4348_BaoHuTianTian"/>
+					</context>
+				</config>;
+         talk["1319_4399_apocalypseheart0"] = <config>
+				<context npcId="1319" iconId="10" str="那你得先问问龙皇的铁拳答不答应！"/>
+				<context npcId="1326" iconId="10" str="弑神者，唯有以死谢罪了。"/>				
+				<context npcId="1082" iconId="31" str="星焰、西泽尔、#username#，你们快带天天离开这里！我和龙皇、玄皇留下来对抗天罪！">
+					<choice str="我也要和你们一起阻止天罪！">
+						<context npcId="1294" iconId="25" str="我们现在不是天罪的对手，没有必要制造更大的伤亡。"/>
+						<context npcId="1322" iconId="38" str="英雄王，你果然是个在关键时刻做出正确选择的人，把天天交给你，我也就放心了…">
+							<choice str="四皇，你们要顶住啊！" action="finish_4399"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
          talk["131_9_mingzhongzhudingdezaihui1"] = <config>
 					<context npcId="9" iconId="4" str="（这只亚比与王者之书…）"/>
 					<context npcId="9" str="没想到这只亚比竟然被你选中，那就按照命运的安排走下去吧！">
@@ -509,6 +5748,336 @@ package mmo.tasknpc
 								</choice>
 							</context>
 						</choice>
+					</context>
+				</config>;
+         talk["1320_4356_apocalypse8"] = <config>
+					<context npcId="1320" iconId="1" str="哈哈，不堪一击，你们所谓友情、正义的力量呢？！"/>
+					<context npcId="1299" iconId="8" str="可恶，刚刚答应龙皇辉斗要守护大家，现在却……"/>
+					<context npcId="1310" iconId="7" str="暗行罗刹，住手！你忘记“弑神”计划了吗？！"/>
+					<context npcId="1320" iconId="1" str="不要那么着急——至少让我带走战无炎的性命！"/>
+					<context npcId="864" iconId="4" str="可恶……动不了了……"/>
+					<context npcId="863" iconId="5" str="不要伤害阿风！">
+						<choice str="战无炎小心！" action="play_4356_WuShenYueDeJueYi"/>
+					</context>
+				</config>;
+         talk["1320_4357_apocalypse8"] = <config>
+					<context npcId="1320" iconId="1" str="今天的捕猎终于有所收获，要不是时间紧迫……"/>
+					<context npcId="1310" iconId="7" str="给我闭嘴，“断炎”！现在马上离开！"/>					
+					<context npcId="1320" iconId="3" str="切……好吧。">
+						<choice str="这群可恶的家伙！" action="play_4357_LiKai"/>
+					</context>
+				</config>;
+         talk["1320_4363_apocalypse9"] = <config>
+					<context npcId="1320" iconId="1" str="我最憎恨的，就是你们这群弱小、无知、满口正义的家伙。"/>
+					<context npcId="1299" iconId="8" str="可恶，这是第三次和它交手了，依然没有办法战胜它！ "/>
+					<context npcId="1320" iconId="1" str="复活？已经被我送入地狱的家伙，绝不可能再次出现在世上！">
+						<choice str="不好！暗行罗刹要攻击法阵了！" action="play_4363_ShenMiYanFeng"/>
+					</context>
+				</config>;
+         talk["1320_4366_apocalypse10"] = <config>
+					<context npcId="1320" iconId="1" str="你们已经输了！现在我就破坏这个究极石！">
+						<choice str="不好！我们快上去阻止它！" action="start_4366" starterId="4366"/>
+						<choice str="等等！等我准备好了再打！" action="finish_4366"/>
+					</context>					
+				</config>;
+         talk["1320_4368_apocalypse10"] = <config>
+					<context npcId="1320" iconId="1" str="不用和这群家伙多言，“混沌之镜”，你我一同进攻，打破这保护层是早晚的事！"/>
+					<context npcId="1299" iconId="12" str="要打吗！这次我们可不会输了！"/>
+					<context npcId="1322" iconId="1" str="黑骑士由本座亲自解决，雀皇殿里的饰物很贵重的，由不得你们这群毛手毛脚的小鬼乱折腾！"/>
+					<context npcId="1323" iconId="1" str="雀皇紫辰，这帮家伙都是怪物，千万不要一个人逞强。"/>
+					<context npcId="1322" iconId="1" str="放心，本座心里有数。你们在反而可能会给本座添乱。">
+						<choice str="真的没问题吗……" action="fight_4368_zhandou0"/>
+					</context>		
+				</config>;
+         talk["1320_4380_apocalypse11"] = <config>
+					<context npcId="1320" iconId="1" str="切。真是个无趣的家伙。听说玄皇家族世代深得天启界主信任，我可是看在界主和盟主的面子上才对你客客气气的！"/>
+					<context npcId="1326" iconId="9" str="大可不必，请离开天启神界。"/>
+					<context npcId="1320" iconId="1" str="高傲的臭小子，我有的是能够得到界主究极石情报的办法！">
+						<choice str="暗行罗刹太阴险狡猾了！得多提防它才行！" action="play_4380_AnXingLuoChaDeLiKai"/>
+					</context>
+				</config>;
+         talk["1320_4405_apocalypseheart2"] = <config>
+					<context npcId="1320" iconId="1" str="——变成黑暗力量的宿体，不死之英灵，吾、之、天、罪、的、奴、仆！">
+						<choice str="小心！" action="play_4405_BeiPanZheDeDaoLai"/>
+					</context>
+				</config>;
+         talk["1320_4406_apocalypseheart2"] = <config>
+					<context npcId="1320" iconId="1" str="混沌之镜，你不会是忘记了吧——做为死者的英灵，无法被杀死第二遍！"/>
+					<context npcId="1310" iconId="1" str="当然…要打倒这些不死之身，只能将它们炸碎成无法修复的粉末！"/>
+					<context npcId="1308" iconId="1" str="哥哥——！！！！">
+						<choice str="星焰、星瞬！！" action="play_4406_XingHunBaoPo_fight_zhandou0_finish"/>
+					</context>
+				</config>;
+         talk["1320_4407_apocalypseheart2"] = <config>
+					<context npcId="1320" iconId="2" str="哈哈…怎么，不帅气地还击一下吗？"/>
+					<context npcId="1308" iconId="7" str="可恶——！"/>
+					<context npcId="1299" iconId="1" str="我到底…在做什么…"/>
+					<context npcId="1299" iconId="19" str="把一切…都破坏掉——！！！！">
+						<choice str="天天，快清醒过来啊！" action="play_4407_WeiLaiCanXiang"/>
+					</context>
+				</config>;
+         talk["1320_4409_apocalypseheart2"] = <config>
+					<context npcId="1320" iconId="2" str="居然…控制住了那股黑暗的力量吗！！！"/>
+					<context npcId="1320" iconId="2" str="必须尽快把这个消息…告诉弑神者——！"/>
+					<context npcId="1308" iconId="1" str="恐怕你活不到那个时候了！">
+						<choice str="快阻止暗行罗刹！" action="play_4409_ZhuiJi"/>
+					</context>
+				</config>;
+         talk["1320_4411_apocalypseheart3"] = <config>
+				<context npcId="1320" iconId="1" str="小界主，你和你那无知的同伴一样，是来送死吗？">
+					<choice str="同伴…难道说的是白皇！？">
+						<context npcId="1320" iconId="1" str="那个叛徒用生命换来的、愚蠢的、弟弟啊，盲目信仰着天启之神赐予的力量，最终落得跟三皇一样的下场。"/>
+						<context npcId="1339" iconId="1" str="以为这样说我们就会信你吗？"/>
+						<context npcId="1320" iconId="1" str="先担心自己吧，在归墟之海被黑暗力量所控制的事还没忘记吧？——算了，看这情形，还是哭着求我们放你一马吧！"/>
+						<context npcId="1338" iconId="1" str="小界主，你要与我一战吗？">
+							<choice str="可恶的天罪联盟！" action="enter_4411_ChoicePanel"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["1320_4416_apocalypseheart3"] = <config>
+				<context npcId="1320" iconId="1" str="哈哈哈，小界主，你现在可是连自身的意志也不能留存、成为黑暗的傀儡了！！"/>
+				<context npcId="1326" iconId="1" str="坚持住！天天！"/>
+				<context npcId="1341" iconId="1" str="天罪…是毁灭天启神界的魔鬼…如果只有魔鬼才能斩杀魔鬼，那么就成为魔鬼好了！"/>
+				<context npcId="1341" iconId="1" str="光明也好、毁灭也好，即使是被嘲笑的毫无能力的王，我也要尽到最后一份努力！ ">
+					<choice str="天天！！" action="play_4416_ZuiHouDeZhanDou"/>
+				</context>
+			</config>;
+         talk["1322_4360_apocalypse9"] = <config>
+					<context npcId="1322" iconId="38" str="连个招呼都不打就开始直入主题了，你们这求人的态度还真是诚恳。"/>
+					<context npcId="1299" iconId="1" str="雀皇紫辰，拜托您了！如果再拖延下去，神武月的灵魂怕是要……"/>
+					<context npcId="1322" iconId="32" str="年轻人们，你们难道以为战斗只靠气势就能打赢么？"/>
+					<context npcId="1322" iconId="32" str="那两个天罪的成员，尤其是“断炎”手段残忍恶劣，若没有究极之力，和它们战斗只会是以卵击石。"/>
+					<context npcId="1299" iconId="1" str="传说雀皇紫辰的究极石拥有“天眼”的神力，看来确实如此！"/>
+					<context npcId="1294" iconId="1" str="你在世间活了千年，一定能理解失去挚友的心情吧！请务必帮忙复活神武月！"/>
+					<context npcId="303" iconId="1" str="阿月是我绝对不能失去的朋友…绝对不能……"/>
+					<context npcId="1322" iconId="38" str="这个忙本座愿意帮，不过复活的代价，天天已经和你们讲清楚了吧！ "/>
+					<context npcId="303" iconId="1" str="月圆之力、涅槃之力……还有另外的代价，是吗？">
+						<choice str="还需要其他的代价吗……" action="play_4360_DaiJia"/>							
+					</context>					
+				</config>;
+         talk["1322_4361_apocalypse9"] = <config>
+					<context npcId="1322" iconId="38" str="战无炎，你的这份心情，才是整个复活仪式中最重要的东西！"/>
+					<context npcId="1322" iconId="38" str="若是你有这样的觉悟，本座也能毫无顾忌地开始仪式了。">
+						<choice str="事不宜迟，我们开始复活仪式吧！">
+							<context npcId="1299" iconId="1" str="雀皇紫辰，复活仪式将由我和西泽尔来守护，你可以专心用法力复活神武月！"/>
+							<context npcId="1294" iconId="3" str="话虽这么说…感觉压力很大啊……"/>
+							<context npcId="303" iconId="1" str="未来的英雄王，你是一个在关键时刻永远都能够做出正确选择的人，我相信你。"/>
+							<context npcId="1294" iconId="3" str="被王牌战队夸奖了之后压力更大了呢……战无炎，你真的没问题么？"/>
+							<context npcId="303" iconId="1" str="放心吧，我和阿月约定要一起活下去，无论发生什么事，我都不会轻易放弃。"/>
+							<context npcId="1082" iconId="34" str="要开始了，伊乐好害怕啊……">
+								<choice str="相信大家吧！" action="play_4361_FuHuo_finish"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1322_4362_apocalypse9"] = <config>
+					<context npcId="1322" iconId="1" str="今天本座的领地还真是热闹呢，又来了一位贵客。"/>
+					<context npcId="1082" iconId="34" str="是暗行罗刹！"/>
+					<context npcId="1320" iconId="1" str="狩猎的时机选得刚刚好。幻尊星瞬不在，我可不会对你们手软！"/>
+					<context npcId="1299" iconId="5" str="就是你们这群家伙，害死了神武月！如今又瞄上了雀皇紫辰的究极石！"/>
+					<context npcId="1320" iconId="1" str="如果不是“混沌之镜”的阻止，你们早就全军覆没了。爱说大话的正义朋友。"/>
+					<context npcId="303" iconId="2" str="可恶……仇人就在眼前，我却无法离开一步。"/>
+					<context npcId="1322" iconId="1" str="看来星瞬那个小鬼还没有完全坠入魔道，至少没有像你一样——泯灭人性。"/>
+					<context npcId="1294" iconId="20" str="这真是一个彻头彻尾的恶魔……"/>
+					<context npcId="1322" iconId="1" str="仪式还在进行中，小鬼们，你们可以暂时阻挡这个家伙吗？"/>
+					<context npcId="1299" iconId="1" str="#username#，我们不能让暗行罗刹破坏复活仪式！一起上吧！">
+						<choice str="求之不得！" action="fight_4362_zhandou0_finish"/>
+					</context>
+				</config>;
+         talk["1322_4367_apocalypse10"] = <config>
+					<context npcId="1322" iconId="1" str="哼，小鬼，我劝你不要在本座的地盘上撒野。">
+						<choice str="雀皇好像一点都不慌张的样子……" action="play_4367_BaoHuCeng"/>
+					</context>				
+				</config>;
+         talk["1323_4364_apocalypse9"] = <config>
+					<context npcId="1323" iconId="1" str="这一次，我一定要守护好我的伙伴！"/>					
+					<context npcId="1082" iconId="35" str="神武月！你终于回来了！伊乐太开心了！呜……"/>
+					<context npcId="1320" iconId="1" str="哼……不但复活，而且还吸收了究极石之力。"/>					
+					<context npcId="1322" iconId="1" str="终于腾出手来了。怎么样，小家伙，想和本座较量一下吗？"/>					
+					<context npcId="1323" iconId="1" str="不！这个家伙就交给我吧，我要为之前的战斗雪耻！">					
+						<choice str="加油，魄月武皇" action="fight_4364_zhandou1"/>
+					</context>
+				</config>;
+         talk["1323_4369_apocalypse10"] = <config>
+					<context npcId="1323" iconId="1" str="我并未使出全力，力量只是接触了一下究极石，保护层就消失了……"/>
+					<context npcId="1322" iconId="2" str="你复活之后体内有本座的平衡之力，与保护层的物质可以相融。"/>
+					<context npcId="1322" iconId="2" str="所以本座让你们不要轻易动手……"/>
+					<context npcId="1320" iconId="1" str="哈哈哈哈！没想到居然是究极神武月帮了我们大忙！那我可就不客气了！">
+						<choice str="快阻止它啊！" action="play_4369_BeiJiSuiDeJiuJiShi"/>
+					</context>
+				</config>;
+         talk["1323_4375_apocalypse11"] = <config>
+					<context npcId="1323" iconId="1" str="据说这里是天启神界的边境，景观果真十分壮丽……"/>
+					<context npcId="1082" iconId="34" str="可是伊乐总觉得在云雾里透着一股寒气呀…让人怪害怕的！"/>
+					<context npcId="1294" iconId="1" str="雀皇之前也有提到，这里是天启神界的“监狱”，现在看起来，更像放逐之地。">
+						<choice str="天天和神秘炎风都在这里吗？" action="play_4375_ShenMiYanFengPaoGuo"/>							
+					</context>					
+				</config>;
+         talk["1324_4365_apocalypse9"] = <config>
+					<context npcId="1324" iconId="1" str="你们真是好难缠啊，都说了不认识你们了！再缠着我，我可要发火了啊！"/>
+					<context npcId="1323" iconId="31" str="阿风…为什么…你不记得我们的三个约定了吗！"/>					
+					<context npcId="1324" iconId="1" str="三个约定？和一个陌生人能有什么约定？"/>
+					<context npcId="1323" iconId="31" str="！！阿风…"/>					
+					<context npcId="1324" iconId="32" str="……"/>
+					<context npcId="1324" iconId="32" str="不知道为什么，看见你这么伤心的样子，好像我的心情也变得不好了……">
+						<choice str="炎风……" action="play_4365_HeiDong"/>
+					</context>
+				</config>;
+         talk["1324_4376_apocalypse11"] = <config>
+					<context npcId="1324" iconId="1" str="不过你们来得正好，和我一起来把这些碎片拼起来吧！"/>
+					<context npcId="1082" iconId="36" str="这些碎片是哪里来的呀？"/>
+					<context npcId="1324" iconId="1" str="刚刚看见小青子带着另外一只白色的小亚比气哼哼地走了，随手扔下来的。"/>
+					<context npcId="1294" iconId="1" str="小青子？白色的亚比？"/>
+					<context npcId="1324" iconId="1" str="这碎片看起来像照片一样，应该是挺重要的东西吧，喂，那边的大家伙，一起来拼图吧！"/>
+					<context npcId="1323" iconId="32" str="大家伙…阿风是在叫我吗……">
+						<choice str="那我们一起来把这些碎片拼起来吧！" action="enter_4376_PingZhaoPian"/>
+					</context>
+				</config>;
+         talk["1324_4378_apocalypse11"] = <config>
+					<context npcId="1324" iconId="33" str="哼哼！小青子可是我到这片云海之后捡到的宠物！"/>					
+					<context npcId="1326" iconId="1" str="再胡说……">					
+						<choice str="这微妙的气氛……" action="show_4378_ChongWu"/>
+					</context>
+				</config>;
+         talk["1324_4382_apocalypse12"] = <config>
+					<context npcId="1324" iconId="1" str="果然小青子和黑家伙都在这里！好像已经打起来了！">
+						<choice str="打架神马的最喜欢了，我们也快上吧！" action="start_4382" starterId="4382"/>
+						<choice str="准备好爆米花和甜甜圈进入围观群众模式。" action="finish_4382"/>
+					</context>					
+				</config>;
+         talk["1326_4379_apocalypse11"] = <config>
+					<context npcId="1326" iconId="9" str="界主的究极石不同于四皇究极石，能量巨大，非常危险。"/>
+					<context npcId="1326" iconId="9" str="天天完全不顾天启神界的安危，擅自将它带去外界，还引来了你们这群外人。"/>
+					<context npcId="1323" iconId="1" str="小界主也是为了阻止天罪的阴谋才这么做的！相比起来，你为何要与天罪合作！"/>
+					<context npcId="1326" iconId="9" str="与天罪合作是老界主的决定，我从未信任过那群人。"/>
+					<context npcId="1320" iconId="1" str="话可不能这么说哟，玄皇。">				
+						<choice str="什么！？是暗行罗刹！" action="play_4379_AnXingLuoChaChuXian"/>
+					</context>
+				</config>;
+         talk["1326_4381_apocalypse11"] = <config>
+					<context npcId="1326" iconId="1" str="想必天罪黑骑士会去&lt;font color='#FF0000'&gt;&lt;b&gt;玄皇殿&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;。等我去解决了它们，再将你们一同驱逐出天启神界！"/>
+					<context npcId="1294" iconId="13" str="喂！别走啊！！我们的话还没说完呢！">
+						<choice str="可恶，这笼子完全打不开！" action="play_4381_XuanHuangLiKai"/>
+					</context>
+				</config>;
+         talk["1326_4383_apocalypse12"] = <config>
+					<context npcId="1326" iconId="9" str="果然不出所料，你们的目的就是得到究极石！"/>
+					<context npcId="1310" iconId="1" str="我们已经与界主达成了盟约，将究极石交给我们也是理所当然。"/>
+					<context npcId="1299" iconId="13" str="胡说！师傅，它们三番五次来骚扰天启四皇，是为了破坏四皇的究极石！"/>
+					<context npcId="1326" iconId="9" str="现在都不肯将界主的究极石交出来，天天，你的话也不可信！"/>
+					<context npcId="1299" iconId="1" str="天启之神是对抗天罪最后的砝码，不能让如今已经被天罪蒙蔽了双眼的父王所用！"/>
+					<context npcId="1320" iconId="1" str="玄皇耀凌你真是好脾气！想知道界主的究极石在哪里，让我帮你拷问一下小界主吧！">
+						<choice str="发现天天！快点先把它救出来吧！" action="play_4383_YingJiuTianTian"/>
+					</context>
+				</config>;
+         talk["1326_4384_apocalypse12"] = <config>
+					<context npcId="1326" iconId="1" str="哼，居然能从我的元素牢笼中逃脱，看样子是我小看你们了。"/>
+					<context npcId="1324" iconId="33" str="那种小笼子，我一下子就打开啦！"/>
+					<context npcId="1310" iconId="1" str="刚刚就是这个小子，轻易就打开了小界主的笼子…又是一个得多加提防的角色。"/>
+					<context npcId="1294" iconId="1" str="喂，玄皇，上次咱们的话还没有说完你就跑了，这次我要让你好好听清楚！">
+						<choice str="西泽尔拿出来的是…之前神秘炎风玩的拼图？" action="play_4384_ZhaoPian"/>
+					</context>
+				</config>;
+         talk["1326_4385_apocalypse12"] = <config>
+					<context npcId="1326" iconId="1" str="天罪，在我看来，你们不仅想要界主的究极石，也想要我的究极石吧。"/>
+					<context npcId="1310" iconId="1" str="（悄悄话）我事先已经对玄皇殿进行了探查，没有发现玄皇究极石的下落。"/>
+					<context npcId="1310" iconId="1" str="（悄悄话）据我了解，玄皇行事谨慎，究极石一定是随身携带的…"/>
+					<context npcId="1320" iconId="1" str="大不了就撕破脸皮！只要我们这边得手，盟主也不必介意和天启界主的盟约了！"/>
+					<context npcId="1310" iconId="1" str="在这之前，要先弄清楚那只神秘炎风的能力。">
+						<choice str="小心！天罪突然攻过来了！" action="play_4385_BeiXiJiDeYanFeng"/>
+					</context>
+				</config>;
+         talk["1326_4386_apocalypse12"] = <config>
+					<context npcId="1326" iconId="1" str="你们这群入侵者，我要彻底将你们从玄皇殿清除出去！">
+						<choice str="天罪的行为真是太恶劣了！" action="play_4386_XuanHuangZhanDouBianShen"/>
+					</context>
+				</config>;
+         talk["1326_4388_apocalypse12"] = <config>
+					<context npcId="1326" iconId="10" str="炎风究极进化的光芒，那是界主究极石的力量！果然是你们拿走了究极石！"/>
+					<context npcId="1299" iconId="13" str="师傅！那是当初我刚刚与大家见面时，拜托西泽尔帮忙保管的！"/>
+					<context npcId="1326" iconId="10" str="你与老界主相似，天性就容易轻信别人，怎么能知道这不是他们的陷阱！"/>
+					<context npcId="1299" iconId="13" str="西泽尔和大家一路协助我克服了很多危机！还教会了我很多重要的东西！"/>
+					<context npcId="1320" iconId="1" str="玄皇是我们计划中的心头大患！混沌之镜，你若是下不了手，就由我来吧！">
+						<choice str="哼！现在的我们才不会再怕你们了！" action="play_4388_BaoLiShuoJiaoFa"/>
+					</context>
+				</config>;
+         talk["1326_4389_apocalypse12"] = <config>
+					<context npcId="1326" iconId="1" str="你们…罢了，就当又是天天找上的麻烦吧！"/>
+					<context npcId="1326" iconId="1" str="话先说在前头，我可没有信任你们！我只相信炎风和天天。如果你们敢辜负它们对你们的信任，我一定会教训你们的。"/>
+					<context npcId="1082" iconId="37" str="哇，这教科书一般的傲娇……"/>
+					<context npcId="1294" iconId="23" str="这态度真是让人不爽……"/>
+					<context npcId="1299" iconId="16" str="师傅……"/>
+					<context npcId="1326" iconId="1" str="只是你，星瞬！你果然已经堕入了不可被拯救的黑暗中了……"/>
+					<context npcId="1310" iconId="1" str="类似的话我已听腻了。我只是为了守护重要的东西罢了。拿出究极石，让我们做个了断吧。">
+						<choice str="曾经的朋友被迫成为敌人…这感觉真是不好受。" action="play_4389_XunaHuangZhanDou"/>
+					</context>
+				</config>;
+         talk["1337_4395_apocalypseheart1"] = <config>
+				<context npcId="1337" iconId="1" str="汝是谁，因何事召唤我？"/>
+				<context npcId="1299" iconId="1" str="你就是…天启之神！？为何…是这副样子…">
+					<choice str="天天好像看不到也听不到我！怎么办…无法把外面的消息传达给它！">
+						<context npcId="1337" iconId="1" str="神之寿命长至万年，距离上次重生才数百年，我尚未聚拢成形。"/>
+						<context npcId="1299" iconId="1" str="我是天天，天启神界的小界主！"/>
+						<context npcId="1299" iconId="1" str="天启之神啊…天启神界现在一片混乱，请你从梦中醒来，拯救天启神界吧！"/>
+						<context npcId="1337" iconId="1" str="原来是天启神界的小界主…"/>
+						<context npcId="1337" iconId="1" str="可笑…当初天启皇族用究极石将我亲手封印在天启神殿，如今它们的后辈却来祈求我的帮助？！">
+							<choice str="天启之神竟是被天启皇族所封印的！？" action="play_4395_JieJie"/>
+						</context>
+					</choice>
+				</context>
+			</config>;
+         talk["1337_4396_apocalypseheart1"] = <config>
+				<context npcId="1337" iconId="1" str="再好好考虑吧！解开封印不仅需要究极石的力量，还需要你的究极力量。"/>
+				<context npcId="1299" iconId="1" str="我的究极力量！？"/>
+				<context npcId="1337" iconId="1" str="这是天启皇族以家族之名结下的封印。打破封印，就是对皇族的背叛。"/>
+				<context npcId="1337" iconId="1" str="当你做出这个决定，你皇族的身份不再被天启神界承认；一旦使用究极之力，就会就被克制和反噬！"/>
+				<context npcId="1337" iconId="1" str="小界主，你真的想好了吗？">
+					<choice str="天天，坚持住啊！" action="enter_4396_ChoicePanel"/>
+				</context>
+			</config>;
+         talk["1338_4398_apocalypseheart0"] = <config>
+				<context npcId="1338" iconId="1" str="任务完成。">
+					<choice str="那是…弑神者！" action="play_4398_ShiShenZhe"/>
+				</context>
+			</config>;
+         talk["1338_4413_apocalypseheart3"] = <config>
+				<context npcId="1338" iconId="1" str="专注于眼前可不是什么好事，英雄王。无论——"/>
+				<context npcId="1294" iconId="8" str="无论重复多少次，也终将走向注定失败的未来吗？…这样的台词，我可不会承认！"/>
+				<context npcId="1294" iconId="8" str="只要手里还握着剑，就得像个英雄一样战斗到最后！">
+					<choice str="西泽尔！！！" action="play_4413_YingXiongZhiJian"/>
+				</context>
+			</config>;
+         talk["1338_4414_apocalypseheart3"] = <config>
+				<context npcId="1338" iconId="1" str="哼…即使出现，也不过是被我再弑杀一次罢了！！">
+					<choice str="小心！！！" action="play_4414_NiZhuan"/>
+				</context>
+			</config>;
+         talk["1338_4415_apocalypseheart3"] = <config>
+				<context npcId="1338" iconId="1" str="没有给你决定的时间了。">
+					<choice str="糟糕！弑神者要反击了！" action="play_4415_JiuJiXinSheng"/>
+				</context>
+			</config>;
+         talk["1339_4408_AfterTongBanDeLiLiang"] = <config>
+					<context npcId="1339" iconId="2" str="不许伤害…我的伙伴！">
+						<choice str="天天终于找到它真正的力量啦！" action="save_4408_Schedule"/>
+					</context>
+				</config>;
+         talk["1339_4410_apocalypseheart3"] = <config>
+				<context npcId="1339" iconId="1" str="#username#，最后的决战到了！做好准备了吗？">
+					<choice str="不管等待我的是哪种结局，我都做好准备了！" starterId="4410" action="start_4410"/>
+					<choice str="不，我还需要时间思考人生！！" action="finish_4410"/>
+				</context>					
+			</config>;
+         talk["1340_4401_apocalypseheart2"] = <config>
+					<context npcId="1340" iconId="1" str="#username#，天天，你终于来取回属于自己的力量吗？">
+						<choice str="你…是谁？" action="start_4401" starterId="4401"/>
+						<choice str="哼，居然越过我进行对话，等会再理你吧！" action="finish_4401"/>
+					</context>					
+				</config>;
+         talk["1340_4404_apocalypseheart2"] = <config>
+					<context npcId="1340" iconId="2" str="过来吧，孩子。这份力量很强大，你可要小~心~掌~握~">
+						<choice str="天启英灵怎么看上去有点怪怪的…" action="play_4404_WuRangJiYin"/>
 					</context>
 				</config>;
          talk["13_1424_mantenxiagu3"] = <config>
@@ -5319,6 +10888,74 @@ package mmo.tasknpc
 						</choice>	
 					</context>
 				</config>;
+         talk["1_3414_afterSneakRaid"] = <config>
+					<context npcId="1" iconId="26" str="主人，它们这样打下去会两败俱伤的，我们快点阻止它们吧！">
+						<choice str="喂，你们两个，别打啦！" taskId="3414">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3415_afterMakeFriend"] = <config>
+					<context npcId="1" iconId="10" str="哈，主人，真是太好了，数码小诺和圣灵小诺成了好朋友呢！">
+						<choice str="是呢！咦，怎么回事，空间又震荡起来了？！" action="play_3415_BackToStarShine">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3417_afterStarTurntable"] = <config>
+					<context npcId="1" iconId="51" str="哦~HELLO懂了，所以你们现在要占星？">
+						<choice str="原来如此！ " taskId="3417">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3418_afterMachineBreak"] = <config>
+					<context npcId="1" iconId="23" str="数码小诺，你怎么能毁了观星仪啊？"/>
+					<context npcId="926" iconId="5" str="哼，什么破东西！"/>
+					<context npcId="925" iconId="2" str="数码小诺，只要你努力，也能变得强大的！"/>
+					<context npcId="926" iconId="5" str="你闭嘴！"/>
+					<context npcId="1" iconId="16" str="你怎么能对朋友这么凶呀！">
+						<choice str="就是呀！哎呀，空间又开始震荡了！" action="play_3418_CrashAgain">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3425_afterRelex"] = <config>
+					<context npcId="1" iconId="1" str="对啦，数码小诺，刚才怎么没看见你呀？">
+						<choice str="是呢！">
+							<context npcId="926" iconId="1" str="我和圣灵小诺正在分开寻找其他星诺的线索呢，要不然进展太慢了。">
+								<choice str="原来如此。" taskId="3425">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1_3426_afterDisappoint"] = <config>
+					<context npcId="1" iconId="1" str="你们知不知道究竟是谁破坏了星辉之城啊？"/>
+					<context npcId="925" iconId="8" str="当时邪恶的火焰突然就烧起来了，我还没来得及看清……">
+						<choice str="数码小诺呢？">
+							<context npcId="926" iconId="1" str="……嗯……"/>
+							<context npcId="1" iconId="1" str="什么，你说什么了？哎呀，怎么空间又震荡起来了？！">
+								<choice str="啊！" action="play_3426_EnergyCrash">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1_3427_afterTheBadEgg"] = <config>
+					<context npcId="1" iconId="11" str="黑影扑过来了，好可怕！">
+						<choice str="他伤害不了我们，快看清楚他究竟是谁！ " action="play_3427_BlackOneMan">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3428_afterStarPower"] = <config>
+					<context npcId="1" iconId="1" str="既然星诺家族的力量那么强大，为什么会落入黑衣人的手中？"/>
+					<context npcId="925" iconId="13" str="他一定是通过什么途径，把我们的家族力量偷走了！">
+						<choice str="我们赶紧去星辉之城内部看看情况吧！">
+							<context npcId="925" iconId="13" str="不行的，我和数码小诺试了各种各样的办法，都没法进入星辉之城。"/>
+							<context npcId="926" iconId="1" str="嗯，那个黑衣人好像用某种封印，把进入星辉之城的道路给封锁了。">
+								<choice str="怎么会这样……" taskId="3428">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
          talk["1_347_Iamcoming"] = <config>
 			        <context npcId="66" str="嘿哟哟！我们真有缘分，又见面了！看我来哗啦啦收服这只华丽丽的大鸟吧！"/>
 			        <context npcId="68" str="不准你伤害烈焰鸟！">
@@ -5361,6 +10998,78 @@ package mmo.tasknpc
          talk["1_351_fragment"] = <config>				   
 				    <context npcId="1" str="辉之碎片已经融合成功了，我们快去向司令官报告吧！">				    
 						<choice type="0" str="好！我们去指挥中心吧。" taskId="351"/>
+					</context>
+				</config>;
+         talk["1_3745_afterNewHeroKingCompete"] = <config>
+					<context npcId="1" iconId="1" str="听起来好厉害啊！"/>
+					<context npcId="1047" iconId="1" str="参赛必须要你和你的亚比伙伴一起组队哦！所以你要找到自己的精灵王哦！"/>
+					<context npcId="1047" iconId="1" str="快去寻找精灵王伙伴吧！">
+						<choice str="好，我现在就去！" taskId="3745">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3748_afterDaJiaDeBuMan"] = <config>
+					<context npcId="1" iconId="8" str="大家一起合力对抗他吧！">
+						<choice str="好！大家团结起来肯定能够制止他的！" taskId="3748">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3749_afterYiLeDeJingHua"] = <config>
+					<context npcId="1" iconId="1" str="哇，你好厉害啊！">
+						<choice str="不过我怎么觉得有点不太对劲的地方啊！">
+							<context npcId="1052" iconId="1" str="哎呀，净化过头了！把你变成白色了不好意思！"/>
+							<context npcId="1053" iconId="2" str="到底发生什么事了？"/>
+							<context npcId="1052" iconId="1" str="不过白色也很好看哦！跟你很搭！">
+								<choice str="……" taskId="3749">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["1_3750_afterHeiHuaTiLiTang"] = <config>
+					<context npcId="1" iconId="27" str="不好啦！那只亚比身上冒出的力量更强大了！"/>
+					<context npcId="1051" iconId="1" str="跟我走，就可以得到这种强大力量。"/>
+					<context npcId="1052" iconId="2" str="才不会跟你走！">
+						<choice str="没错！绝对不可以跟他走！" taskId="3750">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3763_afterYiLeHePai"] = <config>
+					<context npcId="1" iconId="1" str="太好了！主人和伊乐很合拍呢！"/>
+					<context npcId="1052" iconId="1" str="好吧，我们先试试看，一起参加考验吧！"/>
+					<context npcId="1052" iconId="1" str="如果我们真的不合适，我还是会找更好的主人的！">
+						<choice str="我相信我们会是很好的搭档！" taskId="3763">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3768_afterYiLeDeJueXin"] = <config>
+					<context npcId="1" iconId="1" str="主人和伊乐肯定会成功的！">
+						<choice str="没错！！" taskId="3768">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3769_afterJiFengZheChuChang"] = <config>
+					<context npcId="1" iconId="5" str="这只亚比看起来好厉害啊！ "/>
+					<context npcId="1052" iconId="2" str="为了通过考验，一定要打败它！"/>
+					<context npcId="9" iconId="1" str="谁第一个挑战？"/>
+					<context npcId="1059" iconId="1" str="我！我啊！我要跟炎·阳一起挑战它！"/>
+					<context npcId="1052" iconId="1" str="虽然那人很奇怪，可是很有勇气呢！">
+						<choice str="是啊！他会挑战成功吗？" action="play_3769_TheEnd">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3786_afterYanFeiYanYangChengGong"] = <config>
+					<context npcId="1" iconId="44" str="哇！好厉害啊！ "/>
+					<context npcId="1067" iconId="6" str="他们真的很默契啊！配合那么好！">
+						<choice str="是啊！果然是默契度满分的搭档！" taskId="3786">
+						</choice>
+					</context>
+				</config>;
+         talk["1_3818_afterNuoDongDeHaiCao"] = <config>
+					<context npcId="1" iconId="1" str="两，两只卡皮特！"/>
+					<context npcId="1089" iconId="4" str="是，是的，电脑显示，海底有，有亚比的复制品！">
+						<choice str="那究竟哪只才是真的？！" taskId="3818">
+						</choice>
 					</context>
 				</config>;
          talk["1_63_AfterShoot"] = <dialog>
@@ -7640,6 +13349,25 @@ package mmo.tasknpc
          talk["303_1639_youanmingzhou5"] = <config>
 					<context npcId="303" action="1639_standUp"/>
 				</config>;
+         talk["303_3897_afterLanSeJingYuan"] = <config>
+					<context npcId="303" iconId="5" str="不寻常的能量？为什么我感应不到？"/>
+					<context npcId="863" iconId="4" str="阿风，我隐隐觉得有一种宿命的安排，这股力量似乎在寻找它的主人。">
+						<choice str="这颗能量球怎么看起来有点眼熟？" action="play_3897_SuMing"/>
+					</context>
+				</config>;
+         talk["303_3897_temple1"] = <config>
+					<context npcId="303" iconId="5" str="一股不明力量闯入上古神殿！阿月，要小心！！"/>
+					<context npcId="863" iconId="4" str="不对……我觉得那股力量在召唤我！"/>
+					<context npcId="1068" iconid="15" str="哇！我们居然到了上古神殿，看！是战无炎和神武月！！">
+						<choice str="嘘！先看看那股力量是什么？" action="play_3897_LanSeJingYuan"/>
+					</context>
+				</config>;
+         talk["303_4359_apocalypse9"] = <config>
+					<context npcId="303" iconId="1" str="雀皇紫辰，你真的可以复活阿月吗？！">
+						<choice str="拜托您了！" action="start_4359" starterId="4359"/>
+						<choice str="扑在地上大哭起来。" action="finish_4359"/>
+					</context>								
+				</config>;
          talk["313_1322_temple4"] = <config>
 					<context str="你，为何来到我的宝殿前？">
 						<choice str="我要挑战你！" action="task_1322"/>
@@ -9189,6 +14917,12 @@ package mmo.tasknpc
          talk["385_2145_lanDingLeave"] = <config>
 					<context npcId="385" str="我还有一件重要的事情要去处理，得先走一步了。">
 						<choice str="再见兰丁。 " action="2145_lanDingLeave"/>
+					</context>
+				</config>;
+         talk["385_4295_apocalypse0"] = <config>
+					<context npcId="385" iconId="1" str="这说来就话长了……">		
+						<choice str="陨石到底有什么来历呢？" action="show_4295_YunShiDeYouLai">
+						</choice>
 					</context>
 				</config>;
          talk["386_1585_youanmingzhou2"] = <config>
@@ -13638,6 +19372,13 @@ package mmo.tasknpc
 						<choice str="修罗，谢谢你，一路走好！" action="2947_friendMeet"/>
 					</context>
 				</config>;
+         talk["517_4293_apocalypse0"] = <config>
+					<context npcId="517" iconId="1" str="魔神！正义，永远不会被邪恶打败的！"/>
+					<context npcId="1289" iconId="3" str="修罗！这话还说得太早了！">
+						<choice str="修罗，小心啊！" action="play_4293_JiuJiJinHua">
+						</choice>
+					</context>
+				</config>;
          talk["519_2073_bingxuestar1"] = <config>
 					<context npcId="519" iconId="1" str="暴……暴风雪要来了，赶紧跑吧，要不然就没命了。">
 						<choice str="暴风雪？" action="2073_storm"/>
@@ -15193,6 +20934,11 @@ package mmo.tasknpc
 					<context npcId="562" iconId="1" str="多克特，把那东西给凯撒吧。"/>
 					<context npcId="46" iconId="1" str="是！">
 						<choice str="你们要干嘛？！" action="2236_Movie1"/>
+					</context>
+				</config>;
+         talk["562_4390_apocalypse12"] = <config>
+					<context npcId="562" iconId="1" str="“混沌之镜”你不必伤感，如今真正的“弑神者”已经来到天启神界了，之后的事情就交给它吧。">
+						<choice str="是黑王子！什么时候出现的！" action="play_4390_HeiHuangZiXiangShen"/>
 					</context>
 				</config>;
          talk["581_2293_nextTalk"] = <config>
@@ -23680,6 +29426,51 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["863_3898_newheroking9"] = <config>
+					<context npcId="863" iconId="8" str="奇怪，我明明感应到那个小家伙飞到这里来了，怎么看不到？">
+						<choice str="小家伙？神武月在找卡皮特吗？" action="play_3898_JingYuanLaiLe"/>
+					</context>
+				</config>;
+         talk["863_3899_afterTuoFu"] = <config>
+					<context npcId="863" iconId="1" str="既然你们俩已经相见，我想是时候把卡皮特交给你照顾了。"/>
+					<context npcId="1089" iconId="3" str="给，给我吗？"/>
+					<context npcId="863" iconId="1" str="没错，卡皮特早就认定你是主人了，今后你要好好培养它。"/>
+					<context npcId="1111" iconId="12" str="嗷~嗷~主伦。">
+						<choice str="原来是神武月将卡皮特交给艾伦的。" action="end_3899"/>
+					</context>
+				</config>;
+         talk["863_3900_afterYiHuaJinHua"] = <config>
+					<context npcId="863" iconId="1" str="艾伦！！你们在干什么？！"/>
+					<context npcId="1089" iconId="5" str="卡，卡皮特，想，要保护我，强，强迫自己进化……"/>
+					<context npcId="863" iconId="1" str="胡闹！你们怎么可以这么做！这样下去，卡皮特十分危险！而且，卡皮特现在的进化动向已经出现了异化现象！！"/>
+					<context npcId="1089" iconId="9" str="异化？！"/>
+					<context npcId="863" iconId="4" str="没错，人为强迫亚比进化会让亚比身体内部的力量混乱，很有可能会出现黑化或者异化的进化状态！！最终会给亚比的身体造成严重伤害！！">
+						<choice str="啊，这么严重……" action="play_3900_DuiZhi"/>
+					</context>
+				</config>;
+         talk["863_4351_apocalypse8"] = <config>
+					<context npcId="863" iconId="1" str="好久不见，#username#、伊乐！">
+						<choice str="神武月和战无炎！你们怎么会出现在这？！" action="start_4314" starterId="4351"/>
+						<choice str="你谁呀？" action="finish_4351"/>
+					</context>					
+				</config>;
+         talk["863_4355_apocalypse8"] = <config>
+					<context npcId="863" iconId="5" str="不准伤害阿风！"/>					
+					<context npcId="1310" iconId="7" str="爆发出斗气了吗？">
+						<choice str="神武月加油！" action="play_4355_ZhengTuo"/>
+					</context>
+				</config>;
+         talk["864_4358_apocalypse8"] = <config>
+					<context npcId="864" iconId="4" str="阿月……"/>
+					<context npcId="1082" iconId="31" str="神武月完全消散了！"/>
+					<context npcId="1294" iconId="20" str="它还没有完全消失！至少灵魂还附着在这个神武之魂上。"/>
+					<context npcId="864" iconId="4" str="那是我们小时候分开时，交给对方的信物……"/>
+					<context npcId="1299" iconId="8" str="大家……我们不能灰心，龙皇说过，守护大家的心才是最重要的！"/>
+					<context npcId="1299" iconId="8" str="我们赶去拜访雀皇，或许还有复活神武月的机会！"/>					
+					<context npcId="864" iconId="4" str="什么？！可以复活阿月？">
+						<choice str="雀皇真的像传说中那样，拥有复活的神力吗？" action="play_4358_FuHuoWuShenYue"/>
+					</context>
+				</config>;
          talk["86_1424_mantenxiagu3"] = <config>
 					<context npcId='86' str="我要统治蔓藤峡谷。"/>
 				</config>;
@@ -24476,6 +30267,573 @@ package mmo.tasknpc
 						<choice str="别傻了，我还没使出百分百战斗力呢。"></choice>
 					</context>
 				</config>;
+         talk["906_4029_newheroking14"] = <config>
+					<context npcId="906" iconId="1" str="达斯特被重创、新英雄王大赛也结束了。龙之子，你们接下来有什么计划？">
+						<choice str="大家要分别了吗？" action="play_4029_JiHua"/>
+					</context>
+				</config>;
+         talk["924_3412_starland"] = <config>
+					<context npcId="924" iconId="2" str="重大新闻！重大新闻！宇宙空间能量大波动，空间震荡强烈，各地发布橙色预警！！">
+						<choice str="不会吧，真的假的？！" starterId="3412">
+						</choice>
+						<choice str="待会儿再说。" action="show_3412_LastWeek">
+						</choice>
+					</context>
+				</config>;
+         talk["924_3413_afterCrashFeel"] = <config>
+					<context npcId="1" iconId="12" str="主人，刚刚那是怎么回事？！好像突然有个巨大的星系出现了！">
+						<choice str="（拼命揉眼睛）我是不是眼花了……" action="play_3413_LinkCommander">
+						</choice>
+					</context>
+				</config>;
+         talk["924_3413_starland"] = <config>
+					<context npcId="924" iconId="1" str="空、空间又开始震荡啦！啊啊啊啊啊！！">
+						<choice str="啊?" action="play_3413_CrashFeel">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3414_starshinecity0"] = <config>
+					<context npcId="925" iconId="2" str="咦，你是谁呀？我从来没在星辉之城见过你呢。">
+						<choice str="星辉之城？是这里的名字吗？">
+							<context npcId="925" iconId="2" str="对呀！我叫圣灵小诺，是星诺家族里的一员哦！"/>
+							<context npcId="1" iconId="29" str="主人，为什么这里会有星诺家族的亚比呢？HELLO总觉得怪怪的……">
+								<choice str="是有点……那个圣灵小诺，你真的是星诺家族的吗？" action="play_3414_SneakRaid">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3416_starshinecity0"] = <config>
+					<context npcId="1" iconId="29" str="这是怎么回事，HELLO怎么又回到了这个地方……那边是，数码小诺？">
+						<choice str="过去打个招呼吧……嗨，圣灵小诺，你好呀！">
+							<context npcId="925" iconId="5" str="咦？你是谁啊？">
+								<choice str="汗，我是小奥拉，你怎么那么快忘了呀~">
+									<context npcId="925" iconId="3" str="呵呵，可能是我记性不好，不好意思啦。"/>
+									<context npcId="926" iconId="3" str="哈哈哈，水小诺你的样子好好笑啊，哈哈哈~">
+										<choice str="你怎么那么开心呀，水小诺怎么啦？">
+											<context npcId="928" iconId="2" str="数码小诺刚才用幻术变了个大恶魔出来抓我，吓了我一跳！这个小坏蛋！"/>
+											<context npcId="926" iconId="4" str="啊哈哈，我没想到你反应那么激烈嘛~">
+												<choice str="呃，数码小诺你真是太淘气了……" action="play_3416_FireNosNew">
+												</choice>
+											</context>
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3418_starshinecity0"] = <config>
+					<context npcId="925" iconId="6" str="对啊，等一下就能看到啦~"/>
+					<context npcId="926" iconId="1" str="哎哟，别啰嗦啦，快开始吧！"/>
+					<context npcId="927" iconId="1" str="好啦好啦，就你没耐性！">
+						<choice str="其实我也好想快点知道呢~" action="play_3418_LookStarMachine">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3419_starshinecity0"] = <config>
+					<context npcId="925" iconId="4" str="星辉之城，我的家……星诺们……">
+						<choice str="发生什么事了？！">
+							<context npcId="925" iconId="4" str="你、你又是谁？我在星辉之城从来没见过你……你也是来破坏我的家，伤害我的伙伴的吗？">
+								<choice str="我是你的朋友呀！星辉之城怎么了？">
+									<context npcId="925" iconId="4" str="有个坏蛋，它打破了保护星辉之城的结界，夺走了星诺家族的力量，毁了我的家……">
+										<choice str="坏蛋……难道是它？" action="play_3419_CommingBadMan">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3421_starshinecity1"] = <config>
+					<context npcId="925" iconId="8" str="为什么就是找不到其他星诺呢，大家，到底怎么样了啊？">
+						<choice str="啊！这不是圣灵小诺嘛！" starterId="3421">
+						</choice>
+						<choice str="上周回顾！" action="show_3421_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3421_event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3422_starshinecity1"] = <config>
+					<context npcId="925" iconId="7" str="你是谁，怎么会认识我的？">
+						<choice str="这已经是你第四次这样问我了……">
+							<context npcId="925" iconId="7" str="是、是吗？可是我真的不认识你呢……为什么，你会来星之崖呢？"/>
+							<context npcId="1" iconId="1" str="HELLO和主人是来寻找传说中的战斗家族——星诺家族哦！">
+								<choice str="嗯嗯！没错！">
+									<context npcId="925" iconId="4" str="星诺家族，也许已经不存在在这个世上了吧……"/>
+									<context npcId="925" iconId="4" str="如果它们还在的话，为什么我找了这么久，大家都没有出现呢……">
+										<choice str="究竟发生了什么？" taskId="3422">
+										</choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3423_afterDemonCome"] = <config>
+					<context npcId="925" iconId="9" str="不行，我不能就这么放弃，一定要想办法找到我的伙伴才行！">
+						<choice str="圣灵小诺……" action="play_3423_HandHurt">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3423_starshinecity1"] = <config>
+					<context npcId="925" iconId="8" str="那天，简直如同恶魔降临一般……">
+						<choice str="恶魔降临？" action="show_3423_DemonCome">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3424_starshinecity1"] = <config>
+					<context npcId="925" iconId="9" str="才这点小伤，我不会放弃的！">
+						<choice str="我帮你包扎一下吧！" action="play_3424_BindUp">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3426_starshinecity1"] = <config>
+					<context npcId="925" iconId="11" str="怎么样，在那边有找到什么线索吗？"/>
+					<context npcId="926" iconId="7" str="嗯……没有耶……"/>
+					<context npcId="1" iconId="1" str="你之前没有被黑衣人伤到吧？"/>
+					<context npcId="926" iconId="1" str="当然没有，你们别多管闲事了。">
+						<choice str="呀，你怎么突然翻脸呢？" action="play_3426_Disappoint">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3427_starshinecity0"] = <config>
+					<context npcId="925" iconId="12" str="这、这就是星辉之城被破坏的那天！！我们怎么会在这里？！"/>
+					<context npcId="1" iconId="11" str="呀，看来这次HELLO和圣灵小诺、数码小诺一起穿越了！">
+						<choice str="快看，半空中有个黑影！" action="play_3427_TheBadEgg">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3428_starshinecity1"] = <config>
+					<context npcId="925" iconId="13" str="我要去打败那个黑衣人，为星诺家族报仇！！">
+						<choice str="没想到竟然是黑化了小佐的黑衣人干的坏事！">
+							<context npcId="925" iconId="14" str="可是黑衣人的手中那股力量，为什么那么熟悉呢……"/>
+							<context npcId="1" iconId="29" str="HELLO之前都没见过黑衣人有这么惊人的力量呢！"/>
+							<context npcId="925" iconId="15" str="我知道了！那是我们星诺家族的力量！">
+								<choice str="星诺家族的力量？" action="show_3428_StarPower">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3429_starshinecity1"] = <config>
+					<context npcId="925" iconId="9" str="我不会放弃的，我要再试一次，一定要打破这个封印！">
+						<choice str="嗯，我来帮你！" action="interaction_3429_LookForDifference">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3430_starshinecity2"] = <config>
+					<context npcId="925" iconId="16" str="我的伙伴们！你们怎么会这样！">
+						<choice str="它们是谁啊？" starterId="3430">
+						</choice>
+						<choice str="上周回顾！" action="show_3430_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3430_Event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3431_afterstater"] = <config>
+					<context npcId="925" iconId="4" str="它们就是火星诺，水星诺，木星诺和机械星诺。它们都是我的好朋友啊……呜呜，怎么会变成这样……">
+						<choice str="看上去像是被冰封住了一样呢。" action="3431_ShowFrostXingnuo">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3431_starshinecity2"] = <config>
+					<context npcId="925" iconId="16" str="我的伙伴们！你们怎么会这样！">
+						<choice str="它们是谁啊？" action="3430_starter">
+						</choice>
+						<choice str="上周回顾！" action="show_3430_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3430_Event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3432_afterstarshinecity2"] = <config>
+					<context npcId="926" iconId="8" str="别浪费力气啦，根本是白搭！">
+						<choice str="=_=" action="3432_SingingPower2">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3432_starshinecity2"] = <config>
+					<context npcId="925" iconId="8" str="这不是一般的冰，我怎么弄都不碎……"/>
+					<context npcId="926" iconId="8" str="想想都知道，怎么可能那么容易敲碎嘛。"/>
+					<context npcId="1" iconId="1" str="HELLO有个提议，要不我们射击这些冰块试试吧？">
+						<choice str="好主意！" action="3432_LightInteraction">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3433_afteragainlightinteraction"] = <config>
+					<context npcId="925" iconId="18" str="火星诺，水星诺，木星诺，机械星诺！">
+						<choice str="终于把你们救出来了！谢天谢地！" action="3433_AfterDesaster">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3433_starshinecity2"] = <config>
+					<context npcId="925" iconId="17" str="#￥•#—#￥（还在唱歌中）">
+				    	<choice str="圣灵小诺，你的歌声已经把封印解掉了！">
+							<context npcId="1" iconId="1" str="HELLO真是看呆了，你唱的是什么神奇的歌？可以教教HELLO么？"/>
+							<context npcId="925" iconId="3" str="呵呵，那是我们星诺家族的圣曲，我只是试一下行不行而已啦，呵呵~">
+								<choice str="既然封印已经破碎了，这回射击一定管用！" action="3433_AgainLightInteraction">						
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3434_starshinecity2"] = <config>
+					<context npcId="925" iconId="19" str="是不是黑衣人把你们变成这样？"/>
+					<context npcId="937" iconId="2" str="对，就是一个裹在黑衣里的坏蛋！想起它我就恨得牙痒痒！">
+						<choice str="那究竟是怎么一回事呢？" action="3434_WhatTheBlackmanDone">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3435_starshinecity2"] = <config>
+					<context npcId="933" iconId="1" str="因为黑衣人，星辉之城差点就被完全摧毁了……">
+						<choice str="难怪星诺家族会突然音讯全无……">
+							<context npcId="925" iconId="20" str="幸亏有你们出现了，星辉之城才有了获救的机会！"/>
+							<context npcId="1" iconId="1" str="嘿嘿，其实我们也没有帮上多大的忙啦，数码小诺也有功劳的呢！"/>
+							<context npcId="937" iconId="3" str="什么？数码小诺在这里？！">
+								<choice str="对啊，它就在后面，怎么啦？" action="3435_FrightenDigitXiaonuo">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3436_starshinecity2"] = <config>
+					<context npcId="925" iconId="21" str="冷静冷静，机械星诺，发生什么事了？">
+						<choice str="数码小诺怎么那么害怕的样子。">
+							<context npcId="937" iconId="2" str="哼，数码小诺做了坏事，当然心虚了！"/>
+							<context npcId="915" iconId="1" str="数码小诺这不中用的东西，我就知道你完成不了任务！">
+								<choice str="黑衣人！！！大家小心！" action="3436_BlackmanAppear">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3437_afterrealfeaturesblackman"] = <config>
+					<context npcId="938" iconId="1" str="圣灵小诺，交出你的力量吧！！"/>
+					<context npcId="934" iconId="1" str="我们不会让你得逞的！">
+						<choice str="我们也不会！" action="3437_BlackmanAttack">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3437_starshinecity2"] = <config>
+					<context npcId="925" iconId="1" str="你究竟是谁！竟然对星诺家族干出这样的坏事！"/>
+					<context npcId="915" iconId="1" str="哈哈哈哈，我是谁？既然你那么好奇，我就让你们看清楚！擦亮眼睛了！">
+						<choice str="黑衣人要露出他的真面目了！" action="3437_RealFeaturesBlackman">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3438_afterstarshinecity2"] = <config>
+					<context npcId="1" iconId="15" str="圣灵小诺！你怎么了，别吓HELLO啊！"/>
+					<context npcId="925" iconId="23" str="呵呵，我没事，只是，只是没力气了……">
+						<choice str="圣灵小诺刚才用了太多能量了。" action="3438_Collapse">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3438_starshinecity2"] = <config>
+					<context npcId="925" iconId="22" str="我绝对，绝对不会交出我的力量的！"/>
+					<context npcId="938" iconId="1" str="别再逞强了，甘心做我的手下败将吧，哈哈哈哈哈！">
+						<choice str="你这坏蛋，我们不会屈服的！" action="3438_Evolution">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3439_starshinecity3"] = <config>
+					<context npcId="925" iconId="25" str="别，别走啊！">
+						<choice str="圣灵小诺醒了吗？" starterId="3439">
+						</choice>
+						<choice str="上周回顾！" action="show_3439_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3439_Event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3440_afterstater"] = <config>
+					<context npcId="939" iconId="1" str="圣灵小诺一直在说梦话呢，我看它力量估计恢复得差不多了。">
+						<choice str="呀，圣灵小诺，你醒了！" action="task_3440_ShenglingWakeUp">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3440_laststater"] = <config>
+					<context npcId="925" iconId="1" str="我正想问它什么意思，我就醒过来了……">
+						<choice str="当心无情巨石是什么意思啊……太阳星诺说话很深奥耶……" taskId="3440">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3440_starshinecity3"] = <config>
+					<context npcId="925" iconId="25" str="别，别走啊！">
+						<choice str="圣灵小诺醒了吗？" action="task_3440_starter">
+						</choice>
+						<choice str="上周回顾！" action="show_3439_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3439_Event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3441_afterDigitXiaoNuoAppear"] = <config>
+					<context npcId="925" iconId="12" str="数码小诺！你怎么会在这里？"/>
+					<context npcId="926" iconId="1" str="我……"/>
+					<context npcId="943" iconId="1" str="数码小诺你这坏蛋！看我们怎么收拾你！">
+						<choice str="慢着慢着！" action="3441_Internecine">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3441_afterInternecine"] = <config>
+					<context npcId="932" iconId="1" str="这，这是啥，我之前怎么不知道星辉圣殿有闪电冰雹呢？？"/>
+					<context npcId="925" iconId="21" str="你们没事吧？怎么都不愿意先好好谈一谈呢！">
+						<choice str="就是啊，什么都不说就打起来。" taskId="3441">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3445_afterRegretTear"] = <config>
+					<context npcId="925" iconId="24" str="冰星诺，电星诺！！"/>
+					<context npcId="941" iconId="2" str="怎么样，是不是想死我啦？哈哈，给我掌声，给你歌声！"/>	
+					<context npcId="932" iconId="2" str="你刚才差点把我电死啦！还给你掌声？！">	
+						<choice str="你们怎么被封印成一朵云了？" taskId="3445">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3445_starshinecity3"] = <config>
+					<context npcId="925" iconId="8" str="数码小诺，其实大家都没有不喜欢你，我们一直是好朋友，不是吗？"/>
+					<context npcId="925" iconId="8" str="你是因为愧疚，才任由我们攻击你的，对不对？"/>
+					<context npcId="926" iconId="9" str="圣、圣灵小诺，我回不了头了……你们打我吧。">
+						<choice str="你不要这样故意伤害自己啊！">
+							<context npcId="932" iconId="1" str="数码小诺你这个笨孩子，这次我竟然也中了你的计，哎！"/>
+							<context npcId="926" iconId="9" str="我知道，我知道自己不可饶恕的……">	
+								<choice str="哎，其实数码小诺真的后悔了……" action="3445_RegretTear">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3447_starshinecity3"] = <config>
+					<context npcId="925" iconId="1" str="没错，数码小诺也不会再帮你干坏事了！"/>
+					<context npcId="938" iconId="1" str="我现在不指望它了，我自己就能收拾你们！"/>
+					<context npcId="926" iconId="9" str="我，我不会允许你这样做的，咳咳……">
+						<choice str="哎呀，数码小诺你受重伤了就别说那么多话呀。" action="3447_BlackmanNextPlan">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3448_starshinecity4"] = <config>
+					<context npcId="925" iconId="21" str="太阳星诺、月亮星诺，你们在这里吗？">
+						<choice str="圣灵小诺，你怎么不等大家先来这里了？" starterId="3448">
+						</choice>
+						<choice str="上周回顾！" action="show_3448_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3448_Event">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3449_starshinecity4"] = <config>
+					<context npcId="925" iconId="21" str="我感觉到了太阳、月亮星诺的气息，它们在召唤我。">
+						<choice str="你是说，它们还在日月星殿？">
+							<context npcId="925" str="没错，它们是星诺家族的守护神，绝对不会离开星辉之城！"/>
+							<context npcId="925" iconId="12" str="等等，快看那两座石像？！">
+								<choice str="石像？" action="3449_StoneEffigy">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["925_3452_afterXingnuoFamilyCome"] = <config>
+					<context npcId="937" iconId="1" str="看来，你梦到的“当心无情巨石”就是这两个大家伙啊！"/>
+					<context npcId="925" iconId="22" str="嗯。但它们不仅仅是两个石像，它们，还是太阳星诺和月亮星诺！">
+						<choice str="什么？" action="3452_BeSeal">
+						</choice>
+					</context>
+				</config>;
+         talk["925_3452_starshinecity4"] = <config>
+					<context npcId="925" iconId="27" str="呼~呼~没想到这两个石像这么厉害！"/>
+					<context npcId="926" iconId="5" str="哼，如果今天我死在这里，下辈子一定要比你厉害！">
+						<choice str="都什么时候了，还不忘比较。" action="3452_XingnuoFamilyCome">
+						</choice>
+					</context>
+				</config>;
+         talk["926_3415_afterFightNumberNo"] = <config>
+					<context npcId="926" iconId="2" str="真是个缠人的家伙，不打了！">
+						<choice str="这样才对嘛！" action="play_3415_MakeFriend">
+						</choice>
+					</context>
+				</config>;
+         talk["926_3415_starshinecity0"] = <config>
+					<context npcId="926" iconId="2" str="你少管闲事啦！别来插手我们的战斗！">
+						<choice str="不能让你继续欺负圣灵小诺啦！" type="3" action="fight_3415_WithNumberNo">
+						</choice>
+					</context>
+				</config>;
+         talk["926_3425_starshinecity1"] = <config>
+					<context npcId="926" iconId="6" str="圣灵小诺，那些人是谁？"/>
+					<context npcId="925" iconId="10" str="他们是好人哦！是我刚刚认识的朋友呢！"/>
+					<context npcId="926" iconId="6" str="朋友？我看是想要得到星诺家族的力量的人吧！"/>
+					<context npcId="925" iconId="1" str="数码小诺，不要这样啦，他们真的是朋友，刚刚还有帮我包扎伤口哦！">
+						<choice str="是的，你要相信我们！" action="play_3425_Relex">
+						</choice>
+					</context>
+				</config>;
+         talk["926_3450_starshinecity4"] = <config>
+					<context npcId="926" iconId="10" str="你是傻瓜吗？明知危险还闯进来！"/>
+					<context npcId="925" iconId="22" str="我感觉到太阳、月亮星诺的气息，它们一定还在守护着我们。">
+						<choice str="可这里除了石像，什么都没有啊。">
+							<context npcId="926" iconId="5" str="对啊，都什么时候了还逞英雄，你不走我可不管你了！"/>
+							<context npcId="925" iconId="26" str="我……">	
+								<choice str="圣灵小诺，先回去吧。" action="3450_StoneEffigyRelive">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["926_3451_starshinecity4"] = <config>
+					<context npcId="926" iconId="11" str="不好！石像被人操纵，向我们攻击了！">
+						<choice str="一定是黑衣人搞的鬼！">
+							<context npcId="925" iconId="22" str="看我打败它们，找出太阳和月亮星诺的下落！">
+								<choice str="嗯，我来帮你！" action="3451_DodgeStoneEffigy">
+								</choice>
+							</context>			
+						</choice>
+					</context>
+				</config>;
+         talk["927_3417_starshinecity0"] = <config>
+					<context npcId="927" iconId="2" str="快看快看，观星仪终于拿到手了哟~"/>
+					<context npcId="1" iconId="4" str="这不就是水晶球嘛？你们怎么那么期待呀？"/>
+					<context npcId="925" iconId="6" str="呵呵，这是神奇的观星仪，用来看我们的星盘的啦。">
+						<choice str="神马是星盘？" action="show_3417_StarTurntable">
+						</choice>
+					</context>
+				</config>;
+         talk["932_3441_starshinecity3"] = <config>
+					<context npcId="932" iconId="1" str="什么巨石啊，可能只是一个梦而已啦，你太思念太阳星诺了！"/>
+					<context npcId="925" iconId="1" str="咦？火小诺和水小诺呢？"/>
+					<context npcId="939" iconId="1" str="因为你需要时间休息，所以我们决定兵分两路寻找太阳星诺和月亮星诺。"/>
+					<context npcId="925" iconId="1" str="那我们也不要拖了，快在星辉圣殿找找看。">
+						<choice str="事不宜迟，赶紧出发！" action="3441_DigitXiaoNuoAppear">
+						</choice>
+					</context>
+				</config>;
+         talk["932_3442_afterstarshinecity3"] = <config>
+					<context npcId="925" iconId="12" str="数码小诺，机械小诺说的都是真的吗？"/>
+					<context npcId="926" iconId="2" str="是又怎么样，你有意见吗？"/>
+					<context npcId="925" iconId="8" str="你为什么要这样做啊，我们都是你的伙伴啊！"/>
+					<context npcId="926" iconId="2" str="哈，伙伴？！你们只是我的手下败将，我数码小诺才是最强大的！">
+						<choice str="数码小诺你怎么那么嚣张！" action="3442_Defiance">
+						</choice>
+					</context>
+				</config>;
+         talk["932_3442_starshinecity3"] = <config>
+					<context npcId="932" iconId="1" str="好，我先说，让我揭开这个坏蛋的真面目！">
+						<choice str="数码小诺的真面目?" action="3442_DigitXiaoNuoWrongdoing">
+						</choice>
+					</context>
+				</config>;
+         talk["932_3444_starshinecity3"] = <config>
+					<context npcId="932" iconId="2" str="圣灵小诺，你干嘛要拦着我，这是打数码小诺的好机会呢！"/>
+					<context npcId="925" iconId="22" str="不对，数码小诺有点不对劲，这朵乌云也是。我们不能轻举妄动。">
+						<choice str="貌似数码小诺是故意在讨打呢……">
+							<context npcId="932" iconId="1" str="那好吧，看在圣灵小诺……和这坨云的份上，我就先不收拾你！"/>
+							<context npcId="926" iconId="9" str="哼，胆，胆小鬼，只会说，不敢做……"/>
+							<context npcId="939" iconId="1" str="到这个时候你还嘴硬，谢谢圣灵小诺吧，你做了这样的错事它都放过你！"/>
+							<context npcId="926" iconId="9" str="为什么圣灵小诺永远对，我就永远错呢！">
+								<choice str="数码小诺是在妒忌圣灵小诺吗？" action="3444_DigitXiaoNuoThinking">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["937_3453_starshinecity4"] = <config>
+					<context npcId="937" iconId="4" str="既然打破石像就能救出太阳和月亮星诺，还等什么？"/>
+					<context npcId="941" iconId="3" str="没错，快让它们见识见识星诺家族的力量！">
+						<choice str="这两个石像不好对付，大家小心啊！" action="3453_XingnuoFamilyBeBeat">
+						</choice>
+					</context>
+				</config>;
+         talk["938_3456_afterPowerOfXingnuoFamily"] = <config>
+					<context npcId="945" iconId="2" str="以卑劣手段夺人力量者，必受惩罚！"/>
+					<context npcId="937" iconId="2" str="丑八怪！你已经没有力气作恶了！">
+						<choice str="对，我们不会放过你的。" action="3456_BlackmanComeback">
+						</choice>
+					</context>
+				</config>;
+         talk["938_3456_starshinecity4"] = <config>
+					<context npcId="938" iconId="3" str="哈哈，这招“影子分身术”怎么样？">
+						<choice str="可恶，星诺家族才不会输给你！" action="3456_PowerOfXingnuoFamily">
+						</choice>
+					</context>
+				</config>;
+         talk["940_3446_afterBlackmanKeek"] = <config>
+					<context npcId="938" iconId="1" str="哼……还以为数码小诺突然回星辉之城做什么，原来是来弃明投暗了！">
+						<choice str="胡说，这是弃暗投明好吗？">
+							<context npcId="938" iconId="1" str="哼……只要太阳星诺和月亮星诺的力量还在我的手上，你们永远都不可能拯救星诺家族！">
+								<choice str="快把太阳星诺和月亮星诺放了！" taskId="3446">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["940_3446_starshinecity3"] = <config>
+					<context npcId="940" iconId="2" str="是黑衣人。"/>
+					<context npcId="941" iconId="1" str="数码小诺今天来想把我们的封印偷偷解掉，谁知就碰见你们啦。"/>
+					<context npcId="941" iconId="1" str="其实这小不点还是有点良知的啦，所以我就尽量不让你们伤害它。你们别怪它了。">
+						<choice str="嗯！确实呢！" action="3446_BlackmanKeek">
+						</choice>
+					</context>
+				</config>;
+         talk["942_3443_starshinecity3"] = <config>
+					<context npcId="942" iconId="1" str="数码星诺，你怎么变成这样了！"/>
+					<context npcId="944" iconId="1" str="我怎么啦？我一直都这样！是你笨看不清而已！"/>
+					<context npcId="942" iconId="1" str="你这种伤害伙伴的人，没有人会原谅你！">
+						<choice type="3" str="数码星诺你太过份了，圣灵星诺，我也要帮你！" action="3443_EnterFighting">						
+						</choice>
+					</context>
+				</config>;
+         talk["942_3447_afterBlackmanNextPlan"] = <config>
+					<context npcId="925" iconId="14" str="日月星殿？看来太阳星诺和月亮星诺都在那里！"/>
+					<context npcId="932" iconId="1" str="我也觉得是，但不知道这次丑八怪又有什么阴谋诡计。">
+						<choice str="数码小诺应该知道内情吧？">
+							<context npcId="926" iconId="9" str="黑衣人它，它正在用星诺家族的力量，炼化一个邪恶又强大的东西。"/>
+							<context npcId="926" iconId="9" str="它一直说，那是，那是它的超级秘密武器。你们要小心，小心……">
+								<choice str="可恶的黑衣人！我们不会放弃的！" action="3447_NextWeek">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["942_3454_afterShenglingRiseinrevolt"] = <config>
+					<context npcId="945" iconId="2" str="被束缚这么久，终于得以施展力量了！"/>
+					<context npcId="946" iconId="2" str="没想到，当初为了保护星诺家族交出力量，反而使家族陷入危机！">
+						<choice str="太阳、月亮星诺终于出现了！" action="3454_SunMoonAppear">						
+						</choice>
+					</context>
+				</config>;
+         talk["942_3454_starshinecity4"] = <config>
+					<context npcId="942" iconId="2" str="我感觉全身充满力量，今天一定要救出太阳、月亮星诺！">
+						<choice str="圣灵星诺的力量爆发了？！" action="3454_ShenglingRiseinrevolt">
+						</choice>
+					</context>
+				</config>;
+         talk["942_3456_afterBlackmanComeback"] = <config>
+					<context npcId="925" iconId="10" str="黑衣人被赶跑了吗？多亏了数码小诺的最后一击！"/>
+					<context npcId="926" iconId="12" str="哼哼，只是比你厉害一点点啦。">
+						<choice str="哈哈，既然黑衣人被打败，我要回去向司令官报告了！" action="3456_TransmissionPanel">
+						</choice>
+					</context>
+				</config>;
+         talk["945_3455_afterBlackmanEnter"] = <config>
+					<context npcId="938" iconId="2" str="可惜啊，一场“自家人打自家人”的好戏，硬生生被打断了。">
+						<choice str="可恶！你这个卑鄙的家伙。">
+							<context npcId="938" iconId="2" str="哎，看来你们不仅不懂潮流，还不懂艺术。"/>
+							<context npcId="937" iconId="2" str="可恶的丑八怪，没了星诺家族的力量，你还敢嚣张吗？">	
+								<choice str="对，我们要一起打败你！" action="3455_PowerOfBlackman">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["945_3455_starshinecity4"] = <config>
+					<context npcId="945" iconId="2" str="星诺家族重聚，该为保护家园进行最后一战了！"/>
+					<context npcId="946" iconId="2" str="黑衣人，出来吧，惩治你的时间到了！">
+						<choice str="黑衣人也在日月星殿？" action="3455_BlackmanEnter">
+						</choice>
+					</context>
+				</config>;
          talk["94_1556_diamondisland3"] = <config>
 					<context npcId='94' iconId="10" str="拉贝尔……怎么会变成这样……"/>
 					<context npcId='194' iconId="9" str="现在不是难过的时候，兰丁，我们必须赶紧想办法救拉贝尔！"/>
@@ -24515,6 +30873,12 @@ package mmo.tasknpc
 								</choice>
 							</context>
 						</choice>
+					</context>
+				</config>;
+         talk["970_3855_newheroking5"] = <config>
+					<context npcId="970" iconId="1" str="那只小鬼给你发了什么？"/>
+					<context npcId="1105" iconId="3" str="那是……可以消灭你的方法！">
+						<choice str="时间不多了!抓紧时间啊!" action="play_3855_JueZhan"/>
 					</context>
 				</config>;
          talk["9_1033_maintown2"] = <config>
@@ -24847,12 +31211,43 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["9_3420_afterTheStarNoFamily"] = <config>
+					<context npcId="9" iconId="1" str="#username#，请你继续密切关注这件事情，最近宇宙中黑暗力量有异变的倾向，也许就与这件事情有关。">
+						<choice str="是！司令官！" action="play_3420_TheEnd">
+						</choice>
+					</context>
+				</config>;
+         talk["9_3420_maintown2"] = <config>
+					<context npcId="9" iconId="1" str="（听了我们的讲述后）看来这次的空间震荡与传说中的星诺家族的灾难有着很大的关系。">
+						<choice str="星诺家族究竟是个什么样的家族呢？" action="show_3420_TheStarNoFamily">
+						</choice>
+					</context>
+				</config>;
+         talk["9_3457_maintown2"] = <config>
+					<context npcId="9" iconId="1" str="看来，危机已经解除了。我感受到星诺家族正义的力量又重新出现了。">
+						<choice str="嗯！圣灵星诺一路上付出了好多呢！">
+							<context npcId="9" iconId="1" str="#username#，这一路你也辛苦了，星诺家族的复原你功不可没。">
+								<choice str="谢谢司令官！我会继续努力的。" action="3457_finishTask">
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
          talk["9_352_maintown2"] = <config>
 					<context str="哦？你们在费尔区见到了烈焰鸟？真是令人赞叹啊！" npcId="9"/>
 			        <context str="是啊！是啊！烈焰鸟的美丽真是无法形容呢，比利的坚持也令人感动。" npcId="1"/>
 			        <context str="只要相信并努力，奇迹就会出现的。我现在特别授予你&lt;font color='#FF6600'&gt;&lt;b&gt;烈焰徽章&lt;/b&gt;&lt;/font&gt;，相信你接下来的探险会更加精彩。" npcId="9">
 			            <choice type="0" str="谢谢！我会更加努力的。" taskId="352"/>
 			        </context>
+				</config>;
+         talk["9_3881_newheroking6"] = <config>
+					<context npcId="9" iconId="1" str="在分队竞逐赛中，你们将和队友荣辱与共，胜负相依。"/>
+					<context npcId="1120" iconId="4" str="在某个参赛者的过去中，将有许多记忆晶体等着你们。"/>
+					<context npcId="1098" iconId="7" str="究竟是要回到谁的过去？"/>
+					<context npcId="1120" iconId="5" str="我也不知道哦，时间沙漏会自己作出选择的！">
+						<choice str="时间沙漏会自己作出选择？？！" action="play_3881_XuanZeCanSaiZhe">
+						</choice>
+					</context>
 				</config>;
          talk["9_725_maintown2"] = <config>
 					<context npcId="9" str="#username#，异空间出现了紧急情况，传送核心扫描到，异空间中出现了极其强大且不稳定的能量。"/>
@@ -24898,6 +31293,209 @@ package mmo.tasknpc
 						<choice type="0" str="谢谢司令官！！" action="9_80_showpanel"/>
 					</context> 
 				</dialog>;
+         starts["1047_3744_newheroking0"] = <config>
+					<context npcId="1047" iconId="1" str="新英雄王大赛的海选要开始了！想成为英雄的小奥拉千万别错过！">
+						<choice str="新英雄王大赛？" starterId="3744">
+						</choice>
+						<choice str="等下再过来了解。" action="tongji_3744">
+						</choice>
+					</context>
+				</config>;
+         starts["1052_3761_newheroking0"] = <config>
+					<context npcId="1052" iconId="1" str="再强大的对手，我都要打败它！">
+						<choice str="伊乐你很有斗志啊！" starterId="3761">
+						</choice>
+						<choice str="上周回顾。" action="show_3761_LastWeek">
+						</choice>
+						<choice str="我等会再来。" action="tongji_3761">
+						</choice>
+					</context>
+				</config>;
+         starts["1066_3782_newheroking1"] = <config>
+					<context npcId="1066" iconId="1" str="麦哲伦拜托我来主持第二个考验！">
+						<choice str="原来这次是奥天主持啊！" starterId="3782">
+						</choice>
+						<choice str="上周回顾。" action="show_3782_LastWeek">
+						</choice>
+						<choice str="我等下再来。" action="tongji_3782">
+						</choice>
+					</context>
+				</config>;
+         starts["1068_3895_newheroking7"] = <config>
+					<context npcId="1068" iconId="17" str="快来看快来看！我在艾伦家找到了宝物！">
+						<choice str="啊？你找到什么了？" starterId="3895"/>
+						<choice str="我一会再来。" action="tongji_3895"/>
+					</context>
+				</config>;
+         starts["1074_3802_newheroking1"] = <config>
+					<context npcId="1074" iconId="5" str="重大突发事件！世纪巨大危机！">
+						<choice str="什么危机？我来帮忙吧！" starterId="3802">
+						</choice>
+						<choice str="上周回顾。" action="show_3802_LastWeek">
+						</choice>
+						<choice str="我等下再来。" action="tongji_3802">
+						</choice>
+					</context>
+				</config>;
+         starts["1078_4014_newheroking16"] = <config>
+					<context npcId="1078" iconId="6" str="放开我！路西法大人不会放过你们的！">
+						<choice str="少啰嗦！我们现在就去打败它！" starterId="4014"/>
+						<choice str="上周回顾。" action="show_4014_LastWeek"/>
+						<choice str="我先离开，一会再回来。" action="tongji_4014"/>
+					</context>
+				</config>;
+         starts["1083_4006_newheroking15"] = <config>
+					<context npcId="1083" iconId="28" str="炎飞大侠只来迟了一步，黑暗桥梁竟然就开通了！！">
+						<choice str="炎飞，炎•阳，卡皮特，艾伦！你们怎么来了？？" starterId="4006"/>
+						<choice str="前情回顾。" action="show_4006_LastWeek"/>
+						<choice str="我有点事，等下再来找你哦。" action="tongji_4006"/>
+					</context>
+				</config>;
+         starts["1085_4022_newheroking18"] = <config>
+					<context npcId="1085" iconId="14" str="伊乐，我给你带来了对抗达斯特的秘密武器！">
+						<choice str="秘密武器？" starterId="4022"/>
+						<choice str="上周回顾。" action="show_4022_LastWeek"/>
+						<choice str="我不感兴趣，先走了。" action="tongji_4022"/>
+					</context>
+				</config>;
+         starts["1087_3811_newheroking1"] = <config>
+					<context npcId="1087" iconId="1" str="注意！注意！麦哲伦司令官有重要的事情宣布！" action="remove_arrow">
+						<choice str="我猜肯定跟新英雄王大赛有关！" starterId="3811">
+						</choice>
+						<choice str="前情回顾。" action="show_3811_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="tongji_3811">
+						</choice>
+					</context>
+				</config>;
+         starts["1093_3821_newheroking3"] = <config>
+					<context npcId="1093" iconId="3" str="冒牌货，竟敢冒充我！">
+						<choice str="又是两只一模一样的亚比！" starterId="3821">
+						</choice>
+						<choice str="前情回顾。" action="show_3821_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3821">
+						</choice>
+					</context>
+				</config>;
+         starts["1095_3966_newheroking12"] = <config>
+					<context npcId="1095" iconId="36" str="坏蛋，我们把你当朋友，你竟然欺骗大家！"/>
+					<context npcId="1153" iconId="2" str="朋友？在无穷的力量面前，朋友算什么？">
+						<choice str="伊乐！终于找到你了！" starterId="3966"/>
+						<choice str="上周回顾。" action="show_3966_LastWeek"/>
+						<choice str="我有事先走了。" action="tongji_3966"/>
+					</context>
+				</config>;
+         starts["1095_4289_apocalypse0"] = <config>
+					<context npcId="1095" iconId="1" str="#username#，快看！修罗、兰丁正在和魔神战斗！">
+						<choice str="我也要帮忙！" action="start_4289" starterId="4289"/> 
+						<choice str="让我先做好战斗的准备！" action="finish_4289"/>
+					</context>					
+				</config>;
+         starts["1105_3849_newheroking5"] = <config>
+					<context npcId="1105" iconId="1" str="我绝不允许你们，伤害阿飞！！！！">
+						<choice str="炎•阳进化成了炎王！" starterId="3849"/>
+						<choice str="前情回顾。" action="show_3849_LastWeek"/>
+						<choice str="我要离开，等下再来。" action="tongji_3849"/>
+					</context>
+				</config>;
+         starts["1109_3915_newheroking8"] = <config>
+					<context npcId="1109" iconId="8" str="主人快看！有两个艾伦！"/>
+					<context npcId="1086" iconId="6" str="一个艾伦，两个艾伦，三个艾伦……好多个艾伦。">
+						<choice str="这么说，那个艾伦抱着的，就是以前的卡皮特？" starterId="3915"/>
+						<choice str="前情回顾。" action="show_3915_LastWeek"/>
+						<choice str="我要离开，等下再来。" action="tongji_3915"/>
+					</context>
+				</config>;
+         starts["1109_3940_newheroking11"] = <config>
+					<context npcId="1109" iconId="15" str="怎么办怎么办，伊乐被人抢先一步抓走了！">
+						<choice str="怎么回事？这里被人破坏了？" starterId="3940">
+						</choice>
+						<choice str="前情回顾。" action="show_3940_LastWeek">
+						</choice>
+						<choice str="我一会再来。" action="tongji_3940">
+						</choice>
+					</context>
+				</config>;
+         starts["1109_3975_knightstar3"] = <config>
+					<context npcId="1109" iconId="18" str="白白二人组呢？白白二人组呢？">
+						<choice str="白白二人组……是白和凌风吗？ " starterId="3975">
+						</choice>
+						<choice str="前情回顾。" action="show_3975_LastWeek">
+						</choice>
+						<choice str="我不知道哦，等下来找你。" action="tongji_3975">
+						</choice>
+					</context>
+				</config>;
+         starts["1109_3988_newheroking14"] = <config>
+					<context npcId="1109" iconId="33" str="白白组合被冰住了！怎么办啊！">
+						<choice str="多多罗你不是用冰的吗，怎么解不掉这层冰封？" starterId="3988"/>
+						<choice str="前情回顾。" action="show_3988_LastWeek"/>
+						<choice str="我也帮不了你哦，等下来帮你吧。" action="tongji_3988"/>
+					</context>
+				</config>;
+         starts["1111_3885_newheroking7"] = <config>
+					<context npcId="1111" iconId="4" str="为什么偏偏是回到我的过去呢？">
+						<choice str="卡皮特，你为什么不确定那是不是自己的过去呢？" starterId="3885">
+						</choice>
+						<choice str="前情回顾。" action="show_3885_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3885">
+						</choice>
+					</context>
+				</config>;
+         starts["1112_3840_newheroking4"] = <config>
+					<context npcId="1072" iconId="5" str="小舞，不要沮丧啊~">
+						<choice str="小舞的伤好了吗?" starterId="3840">
+						</choice>
+						<choice str="前情回顾。" action="show_3840_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3840">
+						</choice>
+					</context>
+				</config>;
+         starts["1112_3931_interstellar"] = <config>
+					<context npcId="1085" iconId="21" str="明王，我们找了这么久，还是没找到伊乐，小奥拉肯定伤心死了。">
+						<choice str="小舞，你们有伊乐的消息了吗？" starterId="3931"/>
+						<choice str="前情回顾。" action="show_3931_LastWeek"/>
+						<choice str="我不敢面对这个结果，一会再来。" action="tongji_3931"/>
+					</context>
+				</config>;
+         starts["1119_3877_newheroking6"] = <config>
+					<context npcId="1119" iconId="1" str="快来看啊快来看啊！">
+						<choice str="这个闹钟怎么这么奇怪啊？" starterId="3877">
+						</choice>
+						<choice str="上周回顾。" action="show_3877_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3877">
+						</choice>
+					</context>
+				</config>;
+         starts["1126_3901_newheroking7"] = <config>
+					<context npcId="1111" iconId="5" str="去哪里？">
+						<choice str="星望，你想带卡皮特去哪？" starterId="3901">
+						</choice>
+						<choice str="前情回顾。" action="show_3901_LastWeek">
+						</choice>
+						<choice str="我要离开，等下再来。" action="tongji_3901">
+						</choice>
+					</context>
+				</config>;
+         starts["1147_3953_newheroking11"] = <config>
+					<context npcId="1147" iconId="4" str="巨龙之力已经觉醒，石头怪，在重力磁场里碎成粉末吧！"/>
+					<context npcId="1085" iconId="33" str="明王，一鼓作气打败这坏家伙，去找伊乐！！">
+						<choice str="斗罗明王的重力磁场？" starterId="3953"/>
+						<choice str="上周回顾。" action="show_3953_LastWeek"/>
+						<choice str="避免被误伤，我先离开！" action="tongji_3953"/>
+					</context>
+				</config>;
+         starts["1157_3997_newheroking14"] = <config>
+					<context npcId="1157" iconId="13" str="多多罗！你进化了！">
+						<choice str="太好了！！咦？我们身上的冰也消失了！" starterId="3997"/>
+						<choice str="前情回顾。" action="show_3997_LastWeek"/>
+						<choice str="我有些事，先走了哦。" action="tongji_3983"/>
+					</context>
+				</config>;
          starts["11_1515_yabistudy"] = <config>
 					<context npcId='11' str="#username#，你现在到来，我猜一定遇到了什么困难！">
 						<choice type='0' str="被你猜中了，我是来请求你的帮助的！" starterId="1515">
@@ -24954,6 +31552,78 @@ package mmo.tasknpc
 						<choice str="太好了！要经历最后的考验了。" starterId="1633" action="1633_start"/>
 						<choice str="我去准备准备，一会儿再来。"/>
 					</context>
+				</config>;
+         starts["1294_4374_apocalypse11"] = <config>
+					<context npcId="1294" iconId="1" str="这里就是雀皇所说的天际尽头了，好厚的雾气！">
+						<choice str="我们快点四处看看，说不定就能找到天天了！" action="start_4374" starterId="4374"/>
+						<choice str="腿发软，还是休息一会儿再出发吧。" action="finish_4374"/>
+					</context>					
+				</config>;
+         starts["1299_4314_apocalypse3"] = <config>
+					<context npcId="1299" iconId="7" str="我们终于抢先一步到了白皇的领地！">
+						<choice str="快点开始寻找白皇吧！" action="start_4314" starterId="4314"/>
+						<choice str="无动于衷。" action="finish_4314"/>
+					</context>					
+				</config>;
+         starts["1299_4335_apocalypse6"] = <config>
+					<context npcId="1299" iconId="1" str="这就是龙皇辉斗！它正在和那个陌生的武者决斗！">
+						<choice str="我们快点看看这场惊天对决。" action="start_4335" starterId="4335"/>
+						<choice str="我忘了带瓜子和小板凳，等一下再来。" action="finish_4335"/>
+					</context>					
+				</config>;
+         starts["1299_4392_apocalypseheart0"] = <config>
+				<context npcId="1299" iconId="1" str="#username#，做好召唤天启之神的准备了吗？" action="log_click_npc_4392">
+					<choice str="准备好了！" action="start_4392" starterId="4392"/>
+					<choice str="我要先看个片治愈下，谢谢！" action="finish_4392"/>
+				</context>					
+			</config>;
+         starts["1303_4297_apocalypse1"] = <config>
+					<context npcId="1082" iconId="1" str="#username#，快看！那不是西泽尔吗？">
+						<choice str="我们快上去看看吧！" action="start_4297" starterId="4297"/>
+						<choice str="我还有其他事要做。" action="finish_4297"/>
+					</context>					
+				</config>;
+         starts["1304_4306_apocalypse2"] = <config>
+					<context npcId="1082" iconId="1" str="#username#，快看！神焰天使乌利和魂王天使雷米正试图打开天启之门！">
+						<choice str="必须尽快阻止它们！" action="start_4306" starterId="4306"/> 
+						<choice str="先假装看看四周的风景吧。" action="finish_4306"/>
+					</context>					
+				</config>;
+         starts["1308_4327_apocalypse5"] = <config>
+					<context npcId="1308" iconId="3" str="星瞬果然在破坏白皇殿！我们快点阻止它！">
+						<choice str="阻止幻尊星瞬！" action="start_4327" starterId="4327"/>
+						<choice str="胆小地走开。" action="finish_4327"/>
+					</context>					
+				</config>;
+         starts["1319_4343_apocalypse7"] = <config>
+					<context npcId="1319" iconId="1" str="哈哈，准备好接受我的试炼了吗！">
+						<choice str="来吧，龙皇！" action="start_4343" starterId="4343"/>
+						<choice str="胆小地离开。" action="finish_4343"/>
+					</context>					
+				</config>;
+         starts["1320_4366_apocalypse10"] = <config>
+					<context npcId="1320" iconId="1" str="你们已经输了！现在我就破坏这个究极石！">
+						<choice str="不好！我们快上去阻止它！" action="start_4366" starterId="4366"/>
+						<choice str="等等！等我准备好了再打！" action="finish_4366"/>
+					</context>					
+				</config>;
+         starts["1324_4382_apocalypse12"] = <config>
+					<context npcId="1324" iconId="1" str="果然小青子和黑家伙都在这里！好像已经打起来了！">
+						<choice str="打架神马的最喜欢了，我们也快上吧！" action="start_4382" starterId="4382"/>
+						<choice str="准备好爆米花和甜甜圈进入围观群众模式。" action="finish_4382"/>
+					</context>					
+				</config>;
+         starts["1339_4410_apocalypseheart3"] = <config>
+				<context npcId="1339" iconId="1" str="#username#，最后的决战到了！做好准备了吗？">
+					<choice str="不管等待我的是哪种结局，我都做好准备了！" starterId="4410" action="start_4410"/>
+					<choice str="不，我还需要时间思考人生！！" action="finish_4410"/>
+				</context>					
+			</config>;
+         starts["1340_4401_apocalypseheart2"] = <config>
+					<context npcId="1340" iconId="1" str="#username#，天天，你终于来取回属于自己的力量吗？">
+						<choice str="你…是谁？" action="start_4401" starterId="4401"/>
+						<choice str="哼，居然越过我进行对话，等会再理你吧！" action="finish_4401"/>
+					</context>					
 				</config>;
          starts["16_56_suolide1"] = <config name="16_56_aixiscene1">
 					<context npcId="16" str="呀！难道你就是盖布？——来指引我完成王之考验的人。">
@@ -25056,6 +31726,12 @@ package mmo.tasknpc
 						<choice type="0" str="好，让我们去月亮之殿看看吧！" action="1606_Start"/>
 						<choice type="0" str="嗯，我们在这儿等赤月好了。"/>
 					</context>
+				</config>;
+         starts["303_4359_apocalypse9"] = <config>
+					<context npcId="303" iconId="1" str="雀皇紫辰，你真的可以复活阿月吗？！">
+						<choice str="拜托您了！" action="start_4359" starterId="4359"/>
+						<choice str="扑在地上大哭起来。" action="finish_4359"/>
+					</context>					
 				</config>;
          starts["316_1378_mantenxiagu1"] = <config>
 					<context npcId='316' str="唉呀！哎呀！困扰死我了。我怎么变成了小小鸟呢？怎么回事？？？？">
@@ -25988,6 +32664,12 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["863_4351_apocalypse8"] = <config>
+					<context npcId="863" iconId="1" str="好久不见，#username#、伊乐！">
+						<choice str="神武月和战无炎！你们怎么会出现在这？！" action="start_4314" starterId="4351"/>
+						<choice str="你谁呀？" action="finish_4351"/>
+					</context>					
+				</config>;
          starts["86_1549_diamondisland3"] = <config>
 					<context npcId='86' str="威尔斯，你到此为止吧！今天，我就要将你终结在钻石宝殿！" starterId="1549"/>
 					<context npcId='367' iconId="2" str="就凭你？！这还真是个冷笑话。"/>
@@ -26036,6 +32718,54 @@ package mmo.tasknpc
 						<choice str="我懒得理你！"/>;
 			</context>
 		</config>;
+         starts["924_3412_starland"] = <config>
+					<context npcId="924" iconId="2" str="重大新闻！重大新闻！宇宙空间能量大波动，空间震荡强烈，各地发布橙色预警！！">
+						<choice str="不会吧，真的假的？！" starterId="3412">
+						</choice>
+						<choice str="待会儿再说。" action="show_3412_LastWeek">
+						</choice>
+					</context>
+				</config>;
+         starts["925_3421_starshinecity1"] = <config>
+					<context npcId="925" iconId="8" str="为什么就是找不到其他星诺呢，大家，到底怎么样了啊？">
+						<choice str="啊！这不是圣灵小诺嘛！" starterId="3421">
+						</choice>
+						<choice str="上周回顾！" action="show_3421_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3421_event">
+						</choice>
+					</context>
+				</config>;
+         starts["925_3430_starshinecity2"] = <config>
+					<context npcId="925" iconId="16" str="我的伙伴们！你们怎么会这样！">
+						<choice str="它们是谁啊？" starterId="3430">
+						</choice>
+						<choice str="上周回顾！" action="show_3430_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3430_Event">
+						</choice>
+					</context>
+				</config>;
+         starts["925_3439_starshinecity3"] = <config>
+					<context npcId="925" iconId="25" str="别，别走啊！">
+						<choice str="圣灵小诺醒了吗？" starterId="3439">
+						</choice>
+						<choice str="上周回顾！" action="show_3439_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3439_Event">
+						</choice>
+					</context>
+				</config>;
+         starts["925_3448_starshinecity4"] = <config>
+					<context npcId="925" iconId="21" str="太阳星诺、月亮星诺，你们在这里吗？">
+						<choice str="圣灵小诺，你怎么不等大家先来这里了？" starterId="3448">
+						</choice>
+						<choice str="上周回顾！" action="show_3448_LastWeek">
+						</choice>
+						<choice str="我要离开。" action="log_3448_Event">
+						</choice>
+					</context>
+				</config>;
          starts["9_1028_maintown2"] = <config name="9_1028_maintown2">
 					<context npcId="9" str="#username#，异空间出现了紧急情况，传送核心扫描到，异空间中出现了极其强大且不稳定的能量。"></context>
 					<context npcId="9" str="这股能量被命名为宇宙风暴，现在，我们需要敢于冒险的奥拉小勇士进入宇宙风暴，查探其中的情况。"></context>

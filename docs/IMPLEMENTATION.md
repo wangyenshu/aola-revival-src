@@ -216,6 +216,13 @@ repeat a value counts as the value).
 | `planetacts.ts`, `areafuncs.ts` | the planets' activities, the functions of the places |
 | `sevenstar.ts`, `kingbosses.ts`, `fightking.ts` | 黑暗三连星 and 魔将挑战; 修罗, 凯撒 and 召唤奇灵王; 武神大陆 (their fights through `54_22` and `addActFight`) |
 | `wnking.ts` | 狼王再现 and 夜王回归 (February 2013): the 分身's fights, the 光之星 / 幽之星, 召唤狼王 / 召唤夜王, the 终极试炼 |
+| `laterquests.ts` | 天启之心's quests' 光明 / 黑暗 scale (141010Task) and the later clothes their last one asks for (not given) |
+| `starshine.ts` | 星辉之城's trials of March 2013: 燃烧吧！火星诺, 战斗吧！水星诺, 逆袭吧！数码星诺 (their 徽章 and 数码点, the fights, a 小星诺 into its 星诺, the second round) |
+| `zodiac.ts` | 天界十二宫: the 天神 of each month (MemberExtension 11_12 / 11_13, a 蓝宝石's), 雷神的试炼 (MA-1228), the seven temples' 试炼 (the 天神 against the first 亚比 alone, three a week; a win raises a 天赋) |
+| `yaxi.ts` | 亚希国: 剑圣太白 (太白之剑's 伤害挑战 and its 圣剑之力, the challenge opened with 20, 剑圣太白 and its egg: 130621TaiBai) 人鱼国亲卫队 (体力, its game, the ranks, 居里公主: 20130614_HF), 贝克多芬 (命运钢琴's game, 净化晶石, the six parts: Beethoven_) and 音弗欢乐颂 (the game's 音符, the 乐谱, 音弗 caught once a day: 130614note) |
+| `majicorsair.ts` | 麻吉号: 斑比 (its egg; 吃货斑比's 美食币 and 套餐, 假面斑比's 营救 and 赞美, 狂暴斑比's fight; the evolutions, free or for 星币: BanBi_), and the bosses: 战武罗德's two 分身 and the three 刀 (their levels in the fight: 130510roder), 钢炮奥斯卡 and its weapons (130517Franky), 旋风桑吉's five tries a day and its 秒杀 after round 15 (SangJi, `Battle.deadline`) |
+| `newheroking.ts` | 六龙星系: 新英雄王大赛's 星之迷宫 (毅力星魂 and 勇气星魂, the 守护者 beaten as task 亚比 (`taskPetWon`), the two 奖励, 甩甩's egg: 130809NewHero_), 疾风之试炼 (疾风幻境's 祝福, 疾风终结者's 伤害挑战 to 10万, its egg: 20130823_WA), 光石之阵's 迷阵 (生命能量, the four 关, 光石 and its 兑换: 131115StoneMaze_) |
+| `taolesi.ts` | 小心！桃乐丝！ (炫光森林): 魔法币 and the 营救, the 魔法阵's 宝箱 and 探路狗狗 (130419peach_), 桃乐丝 to catch at its end (54_2, `addRobotCatch`; `Battle.flee`: it runs away after 5 rounds) |
 | `finaltemple.ts` | 终极神殿 (December 2012): 幻极's 召唤 (the five masters' lines), its fight (`addActFight` 90) and 灵极; 签到得小幻 |
 | `exchanges.ts` | the reward exchanges of 黑星堡垒 (its bosses' materials, `battle.ts` `FORTRESS_DROPS`) and of the 四大副本 (their 奥拉战记奖章, `fb.ts` `FB_MEDALS`), both `SynthesizeExtension.57_8`; 尤亚's evolution into 尤莱亚 (`PetExtension2.54e_1`) |
 | `redfeather.ts` | 朱雀神殿's 赤羽: the 修炼台 (`PetExtension2.54e_1`, 赤羽修行者 into its three forms at Lv1; 赤羽武士 when the last task 亚比 beaten, `battle.ts` `taskPetWon`, is the panel's 赤羽武士), 赤羽神功秘籍 of September 2012 (`54e_5`: 5 赤羽卷轴 a skill, then viewAllSkill's answer), 忍术修炼's 赤羽卷轴 (`ZhuQ_1`) and its 兑换 (`57_8` 338–340) |
@@ -284,10 +291,9 @@ None checks the year, so each opens on its days every year. The timed quests
 
 The 2013 server's rules are lost. The main reconstructions:
 
-- **Stats and battles**: the client's 亚比 tables have the columns of the
-  Pokémon games they were modelled on (base stats, effort yields, base
-  experience, experience groups, catch values), so the classic formulas for
-  those columns are used (`pmdata.ts`). What a skill does is read from its
+- **Stats and battles**: the client's 亚比 tables have columns for base
+  stats, effort yields, base experience, experience groups and catch values,
+  so the usual formulas for such columns are used (`pmdata.ts`). What a skill does is read from its
   description (`skilltext.ts`), clause by clause, and the battle engine does
   it: stat changes (全属性 is all eight 属性等级: 攻击, 防御, 特攻, 特防, 速度, 命中, 闪避 and 暴击), statuses,
   priority, damage that is not the formula's (half the foe's HP, levels,
@@ -501,7 +507,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `gamestandins` | what later copies of mini games load from later activities (lost): 欢乐萌果果's opening film, the panels 飞天奇奇, 对决无双 and 灵兽保卫战 open at their end, the 生态园 defence games' 排行榜; they show nothing and let the game go on |
 | `phoenixlearn` | phoenix/learnskillpanel, the May 2012 赤羽神功秘籍 that 朱雀神殿's button and the 修炼台's 技能书 ask for: it opens the September 2012 one (phoenixnew/learnskillpanelnew) |
 | `spacetime` | 时空隧道 (later code) |
-| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013), the 动物园手册 (book201113) a book that only tells (`TOLD`: its page file counts when it sells nothing) |
+| `catalog`, `bconfig`, `buyback`, `rmbmall` | the catalog books, the buy flow (catalog/catalogservice on the art of its copy under the 2013 URL: its ConfirmBuy and ConfirmBuyClothes dialogs), the 兜兜回收器 (the LATER buyback/stuffbuyback of 2021, whose panel is the 2010 one, its code on the 2013 libraries: its 特性 tab taken off, a plain Object for its HashMap, the era 61_2 answers), the 商城; the 超进化手册 (book201103) is a guide book of `gen_bconfig.py` (`GUIDES`: its later page files count when every 道具 and 亚比 they name is of 2013), the 动物园手册 (book201113) a book that only tells (`TOLD`: its page file counts when it sells nothing); the books that only tell and were kept whole (`WHOLE`: the 亚比手册, the 亚比坐骑图鉴 and 奥拉展馆's nine books) have every page of their last edition whose file survives |
 | `catalogpages` | the 收费亚比蛋商品册's first page (catalog/egg1), on its 2016 art; the 动物园手册's page (catalog/zoohandbook1, book201113, the zoo's btnZooBook), on its 2018 art without the later 珍藏 row and 观看教学动画 |
 | `house`, `housecommon`, `garden`, `zoo` | the 小屋 (with yz/plantdecorator: the trees made furniture), the 家园, the 动物园 |
 | `zoopanels` | the 动物园's 2012 panels on their art (their later code cannot run on the 2013 files): the 动物仓库 (zoo/zoores_1), 动物园信息 (zoo/zoores), an animal's panel (zoo/petbreedingservice), each a module `zoo/revival/*` |
@@ -544,13 +550,59 @@ the 2013 libraries do not have. They are handled in these ways:
 - **Later classes in play.swf**: a few later classes the later mini games use are written
   again in `rebuild/src/control` (`mmo.interfaces.game.GameResultWrapper`,
   `mmo.common.datastructure.ConfuseNumber` of 飞天独角兽 and 毛毛飞天记,
-  `mmo.loader.SimpleCLParam` and `SimpleCLLoader`), so those games find them.
+  `mmo.loader.SimpleCLParam` and `SimpleCLLoader`), so those games find them; and the
+  later classes the rooms of 2013–14 and their quests name (`GQH_Mgr` and `SSH_Mgr`, whose
+  honour stands are hidden, `ResourceObject`, `mmo.loader.scheduler.ResDomain`), the
+  `EasyPanelHelper` of 星辉之城's panels, and for 天启神界's quests `TaskSubIdsPanelBase` (the panel
+  of a quest series they end on, on the 2013 task service: no 任务回顾), `OpenReviewTaskConfig`
+  (none may be seen again) and `ShowMovieOrCartoonHelper` (films, and comics through RComic; it
+  was 酷跑星世界's, which now finds it and `ResourceObject` in play.swf); for 天界十二宫's panels of
+  late 2013 `ImperialSecretHelper` (the later 秘籍 panel: it opens nothing); `LaterTipsMgr`, the
+  2013 `TipsManager` with the later `addMaterialTips` (adding nothing), which 贝克多芬's panel asks
+  for (its `TipsManager` renamed); the later interface `IClosePanel`, which 吃货斑比's and 小盾's
+  panels declare; `MaterialResultDialogHelper` (a failed buy's message: 酷跑星世界's, 吃货斑比's and
+  六龙星系's; its 900, the revival's, says a prize is lost);
+  the later interface `IPetBattleEffDataService` (亚比 战斗力),
+  the type of a variable of 剑圣太白's panel for a 亚比 under Lv100 (without it Flash runs none of
+  that panel's buttons; no service answers it); `SceneItemClickHandler` (a later room's activity
+  tile: its film the first time, then its panel: 光石之阵's 迷阵); GreenSock's `TimelineLite`, which
+  the 2013 util library (TweenLite and TweenMax of v11) lacks and 疾风之试炼's board game walks its
+  player with (only what that game asks: the tweens appended run one after another, then the
+  timeline's `onComplete`).
 - **Renamed calls**: `tools/abc_rename.py` renames one string in a SWF's
   bytecode; 22 later mini games call `SocketClient.startGame`, which the 2013
   library lacks, and now call a harmless method instead (`hasEventListener`;
   `getBuddyByName` for the eight with a `startGame` of their own, 冰之迷阵 and 霓虹泡泡珠
   among them); 卖蛋糕小达人 and 对决无双 name `SimpleCLLoader` for the later
-  `SimpleCustomLoader.loadSingleRes`.
+  `SimpleCustomLoader.loadSingleRes`; 天启之心's quests (task4392, 4401, 4410) and 六龙星系's first
+  (task3744) name
+  `LaterCustomLoader` for `SimpleCustomLoader`, whose 2013 `loadSingleResource` takes two
+  arguments fewer than they give (it passes on the first seven), and so does 剑圣太白's 太白挑战
+  (activity130627/taibaifight), whose button for a 亚比 under Lv100 opens the 我要变强 panel of 2014
+  (not in this world: `LaterCustomLoader` says the panel is not there yet); 数码星诺's panel asks
+  `LocalStore.allowStore`, which the 2013 library lacks, and asks `compileMe` instead (no answer:
+  its first-time tip is not shown); 剑圣太白's panel (activity130620/taibai) and 疾风之试炼's panel and
+  game (activity130822/highwindtrial) start their 伤害挑战 with
+  the later `IPetFight.hurtFight(false, start)` and call `switchFightMode` instead, which the
+  rebuilt petfight answers by calling `start` (the battle is the server's `hurt` kind: the
+  opponent's 体力 high, ten rounds, the damage done sent with the end as `hurt`, which the
+  rebuilt battle screen passes to `FIGHT_END`); 人鱼国 and 幻象海底 swim with the later
+  `IMoveStateService.flyWithSuperClothes` / `cancalFlyWithSuperClothes`, and call `fly` / `walk`
+  (their rooms ask `IRideService.getMyRidePetId` for -1 when no 坐骑 is ridden, as the rebuilt
+  RideService answers); 战武罗德's panel asks `LocalStore.allowStore` too (`compileMe`). And
+  `abc_rename.py --drop-arg` takes a constant last argument out of the calls of a method (the push
+  a nop, the call one argument fewer, the same length): 数码星诺's and 欢乐颂's panels heal with the
+  later `IPetDataService.recureAllPet(callback, true)`, which the 2013 method (one argument) refused,
+  and so does 小心！桃乐丝！'s game (activity130418/bewaretaolesi) before 桃乐丝's fight.
+- **Later arguments read from `arguments`**: the rebuilt `PetUIService.showPackagePetSelectPanel`
+  takes the later second argument (the 亚比 that may be chosen: 斑比's evolution offers its 斑比)
+  from `arguments`, which lets Flash pass it (the 2013 interface has one parameter). 吃货斑比's
+  panel holds the screen with the later `ProgressFullSprite.lockScreen` / `unlockScreen`: `show` /
+  `close` (renamed).
+- **Activity views over a battle**: 旋风桑吉's panel starts its fight with the later
+  `commonTitleView` (its rounds to the 秒杀) and counts them on `PetFightEvent.NEXT_TURN`: the
+  rebuilt petfight shows the view at the top of the battle screen (it is not sent) and tells each
+  turn.
 - **Transplanted**: `tools/swf_transplant.py` puts compiled code into an
   original SWF's art, binding the art's symbols to the new classes (the art's
   own classes are renamed `…Revived` so they do not shadow the new ones).
@@ -558,7 +610,8 @@ the 2013 libraries do not have. They are handled in these ways:
   a small picture one made from their large picture, and the 亚比 with no
   `peticon` file at all (23: 星石, 图腾, 拉贝尔幻影 …) one made from their battle
   sprite's standing move (_S, _L and _F, the classes from compiled templates);
-  the three without any art anywhere (119, 1929, 2295) get the "no art" templates'
+  鲁阿鲁 (119), 震天石人 renamed, gets 震天石人's (36: `RENAMED`); the two without any art
+  anywhere (1929, 2295) get the "no art" templates'
   pictures (`rebuild/src/peticonunknown`: a dark figure with a "?", drawn by their
   code) and no battle sprite (the battle shows the picture), not 圣渊露龙's (2011), which
   the later client's PetAssetsMap gave every 亚比 it did not name. A `peticon` file whose
@@ -781,8 +834,8 @@ The words of the battle's reports are the server's (every client, the later one 
 shows the server's desc, adding " 。"; its own line is 第N回合), and the server is lost: they
 are RECONSTRUCTED, in the game's own words where they are known — "[亚比] 使用了 技能" as the
 official screenshots of 2011 show it, 出战 (the later 亚比 tab's 当前出战), 克制 / 微弱 (the
-numbers floating over the 亚比), 秒杀 (the skills' words), 究极变身; no 精灵宝可梦 phrasing
-(就决定是你了, 效果拔群, 一击必杀). The cut-ins of 究极变身 and 超奥义 and the 圣域 movies hold no
+numbers floating over the 亚比), 秒杀 (the skills' words), 究极变身; no wording
+from other games. The cut-ins of 究极变身 and 超奥义 and the 圣域 movies hold no
 text field: their words are drawn in them (the form's name), and no client file has a line (台词)
 for them; the later client writes nothing when 究极变身 or 逃跑 is clicked, so neither does this
 one (its 第N回合 in the later client's colour). The 2417 line (X究极变身成了Y！ and the row's own
@@ -896,8 +949,12 @@ in `battle.ts`, and the wins count for 我的荣誉's 胜利数量 (`bossWins`).
 brings is `guardianEgg` there: the last form's, the egg of its line among the 2013
 PetEggData's and `LATER_EGGS` (守护者 eggs of the February and August 2013 tables, which
 the client adds at start, `control` `LaterEggs`), or `BOSS_EGGS` (终极麦斗王's 麦斗猪蛋,
-猎空's egg). 猎空's panel (`dailyactivity/bosspanel/shikarskybosspanel`, August 2013) is its
+猎空's egg, 奥弗's and 赫提's). 猎空's panel (`dailyactivity/bosspanel/shikarskybosspanel`, August 2013) is its
 decompiled code compiled against the 2013 libraries (`rebuild/src/shikarsky`), on its art.
+赫提's panel (`activityres/activity131212/alliancewatch`, December 2013) runs as it is, opened by
+`ScenePatches` on 光翼联盟's 联盟守护者 stand; it fights 11852 with `fightWithTaskPet` (`54_2`),
+which the server fights as the 守护者 it is (its egg with the first win, its mark 1850 in
+`54_19`'s list for the panel's 已战胜).
 
 The 念之塔 (黑暗念之塔) is the seals' scenes of 2011–12 (`scene/thinktowerof*`)
 with `thinktower/thinktowerservice` (the later module's code compiled

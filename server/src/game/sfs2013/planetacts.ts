@@ -181,6 +181,8 @@ export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
   knightstar1: { 932: [531, 1] },
   // 武神大陆's 黄巾战魂 (fightking.ts): "在恶人山道击败黄巾小兵就有几率获得黄巾战魂" (one a win: RECONSTRUCTED).
   fightkingwar2: { 853: [509, 1] },
+  // 小心！桃乐丝！'s 魔法币 (taolesi.ts): "与幻虫战斗有机会获得" (one a win: RECONSTRUCTED).
+  bingxuestar4: { 751: [760, 1] },
 };
 
 const actsOf = (o: ActsOwner): ActsRec => (o.planetActs ??= {});

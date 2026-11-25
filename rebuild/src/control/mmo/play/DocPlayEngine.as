@@ -64,6 +64,22 @@ package mmo.play
    import mmo.play.task.NewBaseTaskInitialler;
    import mmo.play.task.TaskHelper;
    import mmo.play.task.TaskInitiallerConfig;
+   import mmo.common.gqhonour.GQH_Mgr;
+   import mmo.common.strongesthonour.SSH_Mgr;
+   import mmo.loader.common.datastructures.ResourceObject;
+   import mmo.loader.LaterCustomLoader;
+   import mmo.loader.scheduler.ResDomain;
+   import mmo.play.activity.EasyPanelHelper;
+   import mmo.play.task.TaskSubIdsPanelBase;
+   import mmo.common.simplemoviehelper.ShowMovieOrCartoonHelper;
+   import mmo.interfaces.task.config.OpenReviewTaskConfig;
+   import mmo.common.act_operation.ImperialSecretHelper;
+   import mmo.common.utils.tips.LaterTipsMgr;
+   import mmo.interfaces.pet.data.IPetBattleEffDataService;
+   import mmo.interfaces.IClosePanel;
+   import mmo.common.act_operation.SceneItemClickHandler;
+   import com.greensock.TimelineLite;
+   import mmo.common.material.MaterialResultDialogHelper;
 
    /**
     * REBUILT. Links the rebuilt scene engine (mmo.play.*) into play.swf, which
@@ -94,6 +110,17 @@ package mmo.play
          var q26:ActClientSender, q27:Tracer;
          // Main-domain classes of the lost 2013 play.swf that era and later modules name.
          var r1:PetFunctionShortcut, r2:KMPlayer, r3:FunCallInfo, r4:SceneLoad_Helper, r5:Movable;
+         // Of the later client, that the later rooms of 天启神界, 黑翼社, 火山小镇 and 天启七星 and the
+         // quests of 天启之心 name.
+         var r6:GQH_Mgr, r7:SSH_Mgr, r8:ResourceObject, r9:LaterCustomLoader, r10:ResDomain;
+         // And 星辉之城's activities of 2013.
+         var r11:EasyPanelHelper;
+         // The quest series panels 天启神界's quests end on; their films and comics; their 任务回顾 table.
+         var r12:TaskSubIdsPanelBase, r13:ShowMovieOrCartoonHelper, r14:OpenReviewTaskConfig;
+         // 天界十二宫's panels of late 2013.
+         var r15:ImperialSecretHelper, r16:LaterTipsMgr, r17:IPetBattleEffDataService, r18:IClosePanel, r19:MaterialResultDialogHelper;
+         // 六龙星系's: 光石之阵's 迷阵 (SceneItemClickHandler) and 疾风之试炼's game (TimelineLite).
+         var r20:SceneItemClickHandler, r21:TimelineLite;
       }
    }
 }

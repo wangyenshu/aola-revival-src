@@ -6,16 +6,17 @@ package mmo.control
    import mmo.revival.RUI;
 
    /**
-    * REVIVAL. The 工具箱's 传送 without typing: the places of the 30 Nov 2012
-    * world map (tools/data/map-places-2012.json, map/mapguide2012) and the
-    * scenes each of them shows, as buttons. Chinese can not be typed into
-    * the Flash field under Ruffle; a pick needs no input method and no
-    * browser box.
+    * REVIVAL. The 工具箱's 传送 without typing: the 星系 and 章节 of the game's maps (the town
+    * of 奥拉星, 异空间, 风暴星系, 六芒星系 … 天启神界), their places and the rooms each shows, as
+    * buttons; the town's places are those of the 30 Nov 2012 world map (tools/data/
+    * map-places-2012.json, map/mapguide2012); the later areas (天界十二宫 to 天启神界) have no
+    * entry on the 2013 world map and are reached from here. Chinese can not be typed into the
+    * Flash field under Ruffle; a pick needs no input method and no browser box.
     */
    public class PlacePicker extends Sprite
    {
-      /** title:scene,scene;… (generated once from the map's places and config.xml). */
-      private static const PLACES:String = "M7星云:msevenstar1,msevenstar2,msevenstar3;指挥中心:maintown2;传送核心:maintown1;极速俱乐部:fastclub;主题公园:themepark;生态园:ecologicalpark;奥拉广场:starland;HELLO学院:helloschool,science;十字大道:crossroad,loveassociation,library,xianxiazhanguan;太空港:teambattleoutside;银河商会:employmenttown;蓝宝石要塞:bluesquare;奥拉之树:aolatree;奥拉运动场:gymnasium;战斗星域:spacetimechallenge;流星购物街:starshopping,clothesshop,furnitureshop,toolshop,plantpark;亚比研究中心:yabistudy,yabitrain,science;星光游乐场:amusementpark;欢乐岛:summerhotspring;百田大剧场:theatre;亚比协会:yabiunion;费尔区:feier1,feier2,feier3,feier4,volcano;比特区:bite1,bite2,bite3,bite4;海文花园:haiwen1,haiwen2,haiwen3,haiwen4,haiwen5;雷鸣大陆:leiming1,leiming2,leiming3,leiming4;沃尔特区:woerte1,woerte2,woerte3,woerte4;思伍德区:siwude1,siwude2,siwude3,siwude4,siwude6,siwude5;索里德区:suolide,suolide1,suolide2,suolide3,suolide4,suolide5;艾夕区:aixiscene1,aixiscene2,aixiscene4,aixiscene6;艺术之都:yishuzhidu1,yishuzhidu2,yishuzhidu3,yishuzhidu4,yishuzhidu5,aquarium,yishuzhidu6;发明岛:inventisland1,inventisland2,inventisland3,inventisland4,inventisland5;上古神殿:temple1,temple2,temple3,temple6;云端王国:cloudstar1,cloudstar2,cloudstar3,cloudstar4,cloudstar5,cloudstar6;大地迷城:mysticearth1,mysticearth2,mysticearth3,mysticearth4;海洋幻境:mysticocean1,mysticocean2,mysticocean3,mysticocean4;六芒神殿:hexagrampalace1,hexagrampalace2,hexagrampalace3,hexagrampalace4;美食之星:catestar1,catestar2,catestar3,catestar4;魔术之星:magicstar1,magicstar2,magicstar3;童话之星:fairytalestar1,fairytalestar2,fairytalestar3,fairytalestar4;独角之星:unicornstar1,unicornstar2,unicornstar3,unicornstar4,unicornstar5;海枯之星:haikustar1,haikustar2,haikustar3,haikustar4;冰雪之星:bingxuestar1,bingxuestar2,bingxuestar3,bingxuestar4;尖叫游乐园:screampark1,screampark2,screampark3,screampark4;音乐之都:musicstar1,musicstar2,musicstar3,musicstar4;白灵圣殿:bailingstar1,bailingstar2,bailingstar3,bailingstar4;雅克星:yakestar1,yakestar2,yakestar3,yakestar4;糖果星:candystar1,candystar2,candystar3,candystar4;风车谷:windmillstar1,windmillstar2,windmillstar3,windmillstar4;时钟之域:clockstar1,clockstar2,clockstar3,clockstar4;骑士王国:knightstar1,knightstar2,knightstar3,knightstar4;惊雷道馆:huanlei;炼火道馆:huanyan;御水道馆:huanliu;命运道馆:huanming;光明道馆:huanguang;终极神殿:huanfinal";
+      /** group=title:scene,scene;title:scene|group=… */
+      private static const GROUPS:String = "奥拉星=指挥中心:maintown2;传送核心:maintown1;极速俱乐部:fastclub;主题公园:themepark;道馆:firetower,woodtower,watertower;光翼联盟:alliance;生态园:ecologicalpark;奥拉广场:starland;HELLO学院:helloschool,science;十字大道:crossroad,loveassociation,library,xianxiazhanguan,kapaidaren;太空港:teambattleoutside;银河商会:employmenttown;蓝宝石要塞:bluesquare,kingepic1,kingepic0;奥拉之树:aolatree;奥拉运动场:gymnasium;战斗星域:spacetimechallenge,spacetimechallenge4,spacetimechallenge5,blueaolatree,spacetimechallenge10,spacetimechallenge11;星际圈:interstellar;流星购物街:starshopping,clothesshop,furnitureshop,toolshop,plantpark;亚比研究中心:yabistudy,yabitrain,science;星光游乐场:amusementpark;王子密语学院:princecollege,magicclass,miyupavilion,miyuarena,princeroom,miyumagichall;欢乐岛:summerhotspring;百田大剧场:theatre;亚比协会:yabiunion|异空间=艾夕区:aixiscene1,aixiscene2,aixiscene3,aixiscene4,aixiscene5,aixiscene6;索里德区:suolide,suolide1,suolide2,suolide3,suolide4,suolide5,suolide6;思伍德区:siwude1,siwude2,siwude3,siwude4,siwude6,siwude5;沃尔特区:woerte1,woerte2,woerte3,woerte4;费尔区:feier1,feier2,feier3,feier4,volcano;比特区:bite1,bite2,bite3,bite4;海文花园:haiwen1,haiwen2,haiwen3,haiwen4,haiwen5;雷鸣大陆:leiming1,leiming2,leiming3,leiming4;艺术之都:yishuzhidu1,yishuzhidu2,yishuzhidu3,yishuzhidu4,yishuzhidu5,aquarium,yishuzhidu6;发明岛:inventisland1,inventisland2,inventisland3,inventisland4,inventisland5;上古神殿:temple1,temple2,temple3,temple4,temple5,temple6,temple7,temple8,temple9,temple10,temple11,temple12,temple13,temple14,temple15,temple16,temple17,temple18|风暴星系=上古神殿:temple1,temple2,temple3,temple4,temple5,temple6,temple7,temple8,temple9,temple10,temple11,temple12,temple13,temple14,temple15,temple16,temple17,temple18;斗魂空间:fightspace1,fightspace2,fightspace3,waterhole;巨人山脉:giantcordillera1,giantcordillera2,giantcordillera3,giantcordillera4,giantcordillera5,giantcordillera6;蔓藤峡谷:mantenxiagu1,mantenxiagu2,mantenxiagu3;星云海洋:starsea1,starsea2,starsea3;钻石岛:diamondisland1,diamondisland2,diamondisland3,diamondisland4;幽暗冥州:choicetemple,youanmingzhou1,youanmingzhou2,youanmingzhou3,youanmingzhou4,youanmingzhou5,thinktowerofwater,thinktoweroffire,thinktowerofice,thinktowerofthunder,thinktowerofthink;虚无空间:emptyspace1,emptyspace2|六芒星系=美食之星:catestar1,catestar2,catestar3,catestar4;独角之星:unicornstar1,unicornstar2,unicornstar3,unicornstar4,unicornstar5;童话之星:fairytalestar1,fairytalestar2,fairytalestar3,fairytalestar4;魔术之星:magicstar1,magicstar2,magicstar3;海枯之星:haikustar1,haikustar2,haikustar3,haikustar4;冰雪之星:bingxuestar1,bingxuestar2,bingxuestar3,bingxuestar4;六芒神殿:hexagrampalace1,hexagrampalace2,hexagrampalace3,hexagrampalace4|诺亚星系=雅克星:yakestar1,yakestar2,yakestar3,yakestar4;糖果星:candystar1,candystar2,candystar3,candystar4;风车谷:windmillstar1,windmillstar2,windmillstar3,windmillstar4;时钟之域:clockstar1,clockstar2,clockstar3,clockstar4;骑士王国:knightstar1,knightstar2,knightstar3,knightstar4;尖叫游乐园:screampark1,screampark2,screampark3,screampark4;音乐之都:musicstar1,musicstar2,musicstar3,musicstar4;白灵圣殿:bailingstar1,bailingstar2,bailingstar3,bailingstar4|米洛奇号冒险=冒险基地:skycity1;天空之城:skycity2;火山小镇:skycity3;海底世界:skycity4;上古神殿:temple1,temple2,temple3,temple4,temple5,temple6,temple7,temple8,temple9,temple10,temple11,temple12,temple13,temple14,temple15,temple16,temple17,temple18|幻龙星系=云端王国:cloudstar1,cloudstar2,cloudstar3,cloudstar4,cloudstar5,cloudstar6;大地迷城:mysticearth1,mysticearth2,mysticearth3,mysticearth4;海洋幻境:mysticocean1,mysticocean2,mysticocean3,mysticocean4,mysticocean5;白夜山:whitenight0,whitenight1,whitenight2,whitenight3|幻灵之域=炼火道馆:huanyan;惊雷道馆:huanlei;御水道馆:huanliu;命运道馆:huanming;光明道馆:huanguang;终极道馆:huanfinal|M7星云=古代遗迹:msevenstar1;龙族圣殿:msevenstar2;黑暗星穴:msevenstar3;深渊之门:msevenstar4;深渊魔域:msevenstar5;浮岛废墟:msevenstar6|龙族远征军=奥拉广场:starland;古代遗迹:msevenstar1|天界十二宫=天界十二宫:zodiac0,zodiac1,zodiac3,zodiac4,zodiac5,zodiac6,zodiac7,zodiac8,zodiac9,zodiac10,zodiac11,zodiac12,zodiac13;炫光王国:zodiac2|星辉之城=星辉之城:starshinecity0,starshinecity1,starshinecity2,starshinecity3,starshinecity4,starshinecity5|魔戒邪灵=魔戒迷境:magicringforest0,magicringforest1,magicringforest2,magicringforest3,magicringforest4,magicringforest5,magicringforest6,magicringforest7,magicringforest8|麻吉号=麻吉号:majicorsair0,majicorsair1,majicorsair2,majicorsair3,majicorsair4|亚希国=亚希国:holysword0,holysword1,holysword2,holysword3|神兵浮岛=神兵浮岛:godice0,godice1,godice2,godice3,godice4|六龙星系=新英雄王战域:newheroking0,newheroking1,newheroking2;幻象孤岛:newheroking3,newheroking4,newheroking5;时空竞赛:newheroking6,newheroking7,newheroking8;光之大陆:newheroking10,newheroking11,newheroking12,newheroking9;冰翼禁地:newheroking13,newheroking14,newheroking15,newheroking16,newheroking17,newheroking18|黑翼社=黑翼社:xielunyan4,xielunyan5,xielunyan,xielunyan1,xielunyan2,xielunyan3|双生王国=双生王国:twinkingdom1,twinkingdom2,twinkingdom3,twinkingdom4|加比星=光翼传说:jiabistar1,jiabistar2,jiabistar3,jiabistar4|未来星系=时空要塞:macross1,macross2,macross3,macross4,macross5,macross6,macross7,macross8;云空之国:holyarea1,holyarea2,holyarea3,holyarea4,holyarea5;深海秘境:deepsea0,deepsea1,deepsea2,deepsea3;月骑谷:moonrider0,moonrider1,moonrider2,moonrider3;满月湾:fullmoonrider0,fullmoonrider1,fullmoonrider2,fullmoonrider3|天启神界=天启七星:apocsevenstar;天启战场:apocbattlefield;伏天之城:apocalypse0,apocalypse1,apocalypse2,apocalypse3,apocalypse4,apocalypse5,apocalypse6,apocalypse7,apocalypse8,apocalypse9,apocalypse10,apocalypse11,apocalypse12;天启之心:apocalypseheart0,apocalypseheart1,apocalypseheart2,apocalypseheart3|契约骑士=月骑谷:moonrider0,moonrider1,moonrider2,moonrider3;满月湾:fullmoonrider0,fullmoonrider1,fullmoonrider2,fullmoonrider3";
 
       private static const W:int = 438;
       private static const H:int = 330;
@@ -38,14 +39,27 @@ package mmo.control
          showPlaces();
       }
 
+      private static function groups():Array
+      {
+         var out:Array = [];
+         for each (var g:String in GROUPS.split("|"))
+         {
+            var i:int = g.indexOf("=");
+            var places:Array = [];
+            for each (var p:String in g.substr(i + 1).split(";"))
+            {
+               var j:int = p.indexOf(":");
+               places.push({title: p.substr(0, j), scenes: p.substr(j + 1).split(",")});
+            }
+            out.push({title: g.substr(0, i), places: places});
+         }
+         return out;
+      }
+
       private static function places():Array
       {
          var out:Array = [];
-         for each (var p:String in PLACES.split(";"))
-         {
-            var i:int = p.indexOf(":");
-            out.push({title: p.substr(0, i), scenes: p.substr(i + 1).split(",")});
-         }
+         for each (var g:Object in groups()) out = out.concat(g.places);
          return out;
       }
 
@@ -63,21 +77,44 @@ package mmo.control
 
       private function showPlaces():void
       {
-         fresh("选一个地方");
-         var all:Array = places();
-         var cols:int = 5;
+         fresh("选一个星系");
+         var all:Array = groups();
+         var cols:int = 4;
          for (var i:int = 0; i < all.length; i++)
          {
-            var p:Object = all[i];
-            var b:Sprite = RUI.button(p.title, placeClick(p), 80, 20, 0x8ED0FA, 0x3C96DC, "pickPlace" + i);
+            var g:Object = all[i];
+            var b:Sprite = RUI.button(g.title, groupClick(g), 100, 22, 0x8ED0FA, 0x3C96DC, "pickGroup" + i);
+            b.x = 14 + (i % cols) * 104;
+            b.y = 38 + int(i / cols) * 26;
+            page.addChild(b);
+         }
+         var more:Sprite = RUI.button("其他场景", function():void { showOthers(0); }, 100, 22, 0xFFC45A, 0xF07812, "pickMore");
+         more.x = 14 + (all.length % cols) * 104;
+         more.y = 38 + int(all.length / cols) * 26;
+         page.addChild(more);
+      }
+
+      private function groupClick(g:Object):Function
+      {
+         return function():void { showGroup(g); };
+      }
+
+      private function showGroup(g:Object):void
+      {
+         fresh(g.title);
+         var cols:int = 5;
+         for (var i:int = 0; i < g.places.length; i++)
+         {
+            var p:Object = g.places[i];
+            var b:Sprite = RUI.button(p.title, placeClick(p, g), 80, 20, 0x8ED0FA, 0x3C96DC, "pickPlace" + i);
             b.x = 12 + (i % cols) * 84;
             b.y = 36 + int(i / cols) * 22;
             page.addChild(b);
          }
-         var more:Sprite = RUI.button("其他场景", function():void { showOthers(0); }, 92, 20, 0xFFC45A, 0xF07812, "pickMore");
-         more.x = 12 + (all.length % cols) * 84;
-         more.y = 36 + int(all.length / cols) * 22;
-         page.addChild(more);
+         var back:Sprite = RUI.button("返回", showPlaces, 70, 24, 0x6CC0F5, 0x2E86D6, "pickBack");
+         back.x = 14;
+         back.y = H - 34;
+         page.addChild(back);
       }
 
       private static const PER_PAGE:int = 24;
@@ -147,16 +184,16 @@ package mmo.control
          page.addChild(next);
       }
 
-      private function placeClick(p:Object):Function
+      private function placeClick(p:Object, g:Object):Function
       {
          return function():void
          {
             if (p.scenes.length == 1) onPick(p.scenes[0]);
-            else showScenes(p);
+            else showScenes(p, g);
          };
       }
 
-      private function showScenes(p:Object):void
+      private function showScenes(p:Object, g:Object):void
       {
          fresh(p.title);
          var cfg:ConfigReader = ConfigReader.instance;
@@ -176,7 +213,7 @@ package mmo.control
             page.addChild(b);
             n++;
          }
-         var back:Sprite = RUI.button("返回", showPlaces, 70, 24, 0x6CC0F5, 0x2E86D6, "pickBack");
+         var back:Sprite = RUI.button("返回", function():void { showGroup(g); }, 70, 24, 0x6CC0F5, 0x2E86D6, "pickBack");
          back.x = 14;
          back.y = H - 34;
          page.addChild(back);

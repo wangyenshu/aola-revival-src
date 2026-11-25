@@ -326,6 +326,7 @@ of each file explains its inputs.
 | `swfinfo.py` | read compression, format, AS3 and the dates Flash wrote into a SWF |
 | `swf_recon.py` | first-pass survey of the client's network code |
 | `engine_census.py` | what the surviving code expects from the lost engine classes |
+| `static_check.py` | static check of added SWFs (the build's copy where it changed one): classes their code imports that nothing has, calls with the wrong number of arguments to 2013 classes (and static calls to methods they lack), files they name that game/ lacks, commands (sent directly or through a panel's own sender) and fights the server does not answer |
 | `module_status.py` | where each 2013 module can come from (original, later copy, lost) |
 | `map_pets.py` | read the places, 亚比 and games of the November 2012 world map |
 
@@ -355,7 +356,7 @@ table or the skill reader.
 | Tool | Purpose |
 | --- | --- |
 | `swf_transplant.py` | put compiled code into an original SWF's art |
-| `abc_rename.py` | rename a string in a SWF's bytecode |
+| `abc_rename.py` | rename a string in a SWF's bytecode; drop a constant last argument of a method's calls |
 | `peticon_fill.py` | add missing small pictures to `peticon` files |
 | `clean_start.py` | remove the January 2013 campaign from the start screen |
 | `patch_scripts.py` | small fixes to era files: a line of a class (FFDec), a named child in a symbol |

@@ -3,10 +3,9 @@
 // client's own PMDataList (revival/pmdata.json), and the arithmetic built on
 // them.
 //
-// The 2013 server's formulas are lost. The client tables have the columns of
-// the Pokémon games they were modelled on (base stats, effort yields, base
-// exp, exp curve groups, catch values), so the formulas here are the classic
-// ones those columns were made for: RECONSTRUCTED.
+// The 2013 server's formulas are lost. The client tables have columns for
+// base stats, effort yields, base exp, exp curve groups and catch values, so
+// the formulas here are the usual ones for such columns: RECONSTRUCTED.
 
 export interface PmSpecies {
   n: string;
@@ -114,7 +113,7 @@ export const MAX_LEVEL = 100;
  * (aola.100bt.com/mijixinde/13841.html): the stat each raises and the one it
  * lowers (indexes into hp, attack, defence, sp.attack, sp.defence, speed);
  * 坦率 害羞 认真 实干 浮躁 are balanced. The size of the change (10%) is not
- * given there: RECONSTRUCTED after the Pokémon natures the table copies.
+ * given there: RECONSTRUCTED (10%, the usual size for such a table).
  */
 export const NATURES: Record<string, [number, number]> = {
   孤僻: [1, 2], 固执: [1, 3], 调皮: [1, 4], 勇敢: [1, 5], 坦率: [0, 0],

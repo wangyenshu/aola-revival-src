@@ -3,7 +3,7 @@ package mmo.dailyactivity
    import flash.events.MouseEvent;
    import flash.text.TextField;
    import mmo.interfaces.material.clothes.AvatarInfo;
-   import mmo.interfaces.pet.data.PetClothesMap;
+   import mmo.revival.RPetClothes;
    import mmo.play.player.sceneplayer.ScenePlayer;
 
    /**
@@ -22,7 +22,7 @@ package mmo.dailyactivity
       public var label:String;
       private var onPick:Function;
 
-      /** label: its name plate, else the boss's tip or 守护者 and its name (one of a pair of bosses: its own name). */
+      /** label: its name plate, else the boss's tip or its name (one of a pair of bosses: its own name). */
       public function BossAvatar(boss:Object, view:int, onPick:Function, label:String = null)
       {
          super("guardian_" + boss.scene + "_" + boss.part + (label ? "_" + view : ""));
@@ -30,7 +30,8 @@ package mmo.dailyactivity
          this.boss = boss;
          this.label = label;
          this.onPick = onPick;
-         var clothes:int = PetClothesMap.getClothesId(view);
+         // (The 亚比 after the 2013 tables, 奥弗 and 赫提 …, in their later clothes: RPetClothes.)
+         var clothes:int = RPetClothes.of(view);
          if (clothes == 0) clothes = 20060;
          var info:AvatarInfo = new AvatarInfo();
          info.setAvatarInfoWithString(String(clothes));
@@ -39,7 +40,7 @@ package mmo.dailyactivity
          // its name plate kept at the size of the others.)
          scaleX = scaleY = SIZE;
          // (After the name is set: setNickName puts its plate back to the scale of 1.)
-         try { setNickName(label || boss.tip || "守护者 " + boss.name); } catch (e:Error) {}
+         try { setNickName(label || boss.tip || boss.name); } catch (e:Error) {}
          for (var i:int = 0; i < numChildren; i++)
          {
             var t:TextField = getChildAt(i) as TextField;

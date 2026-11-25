@@ -18,7 +18,7 @@ origin "era" when uploaded by 25 January 2013 or when the date Flash wrote in
 it (XMP) is that early, else "later". Building never downloads anything; this
 is for curating game/. tools/gen_bconfig.py then makes each issue a book.
 
-  tools/weeklies.py --game game --first 1 --last 128 --why "奥拉周刊 back issues"
+  tools/weeklies.py --game game --first 1 --last 206 --why "奥拉周刊 back issues"
 """
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -43,14 +44,18 @@ ERA_END = "2013-01-26"
 
 def retry(fn):
     def wrapped(*args):
-        for attempt in range(4):
+        for attempt in range(6):
             try:
                 return fn(*args)
-            except urllib.error.HTTPError:
-                raise
-            except Exception:  # noqa: BLE001
-                if attempt == 3:
+            except urllib.error.HTTPError as e:
+                # The server's own busy answers pass; a missing page (404) is an answer.
+                if e.code not in (502, 503, 504) or attempt == 5:
                     raise
+                time.sleep(2 * (attempt + 1))
+            except Exception:  # noqa: BLE001
+                if attempt == 5:
+                    raise
+                time.sleep(1 + attempt)
     return wrapped
 
 

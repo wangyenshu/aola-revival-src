@@ -34,6 +34,7 @@ package mmo.petfightnew
    import flash.utils.Timer;
    import flash.utils.getDefinitionByName;
    import flash.utils.getTimer;
+   import mmo.common.eventdispatcher.CommonEventDispatcher;
    import mmo.framework.comm.PetClient;
    import mmo.framework.comm.SocketClient;
    import mmo.framework.comm.SocketClientEvent;
@@ -43,6 +44,7 @@ package mmo.petfightnew
    import mmo.interfaces.material.item.IItemService;
    import mmo.interfaces.material.item.Item;
    import mmo.interfaces.material.item.UserItem;
+   import mmo.interfaces.pet.fight.PetFightEvent;
    import mmo.loader.layer.HangUpLevel;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.loader.layer.LayerManager;
@@ -77,6 +79,8 @@ package mmo.petfightnew
    {
       /** [class, file] set through IPetFight.changeBackgroundRes. */
       public static var backgroundOverride:Array;
+      /** An activity's view over the battle (startFight's commonTitleView), for the next battle. */
+      public static var titleView:DisplayObject;
 
       public static const ATTR_NAMES:Array = ["普通", "格斗", "飞行", "毒", "爬行", "土", "虫", "数码", "机械", "火", "水", "木", "电", "神秘", "冰", "上古", "暗黑", "未知", "光明", "龙", "圣灵", "神兵", "王"];
       private static const DEFAULT_BACK:Array = ["mmo.petfight.FightSpace", "petfightbackground/fightspace"];
@@ -477,6 +481,20 @@ package mmo.petfightnew
          buildLog();
          buildVsTag();
          buildClock();
+         buildTitleView();
+      }
+
+      /** An activity's view (旋风桑吉's rounds): top middle, under the clock; each turn told (NEXT_TURN). */
+      private function buildTitleView():void
+      {
+         var v:DisplayObject = titleView;
+         titleView = null;
+         if (v == null) return;
+         var r:Rectangle = v.getBounds(v);
+         v.x = 480 - r.x - r.width / 2;
+         v.y = 56 - r.y;
+         if (v is DisplayObjectContainer) DisplayObjectContainer(v).mouseChildren = false;
+         ui.addChild(v);
       }
 
       /** Top middle: the seconds left of the turn (red for the last 5). */
@@ -2423,6 +2441,7 @@ package mmo.petfightnew
                playFilm(hpFilm(), function():void
                {
                   turn++;
+                  CommonEventDispatcher.instance.dispatchEvent(new PetFightEvent(PetFightEvent.NEXT_TURN, {turn: turn}));
                   addLog("<font color='#B7DCFF'>第" + turn + "回合</font>");
                   newTurnClock();
                   setCommands(hpOf(me) > 0);
@@ -2963,7 +2982,7 @@ package mmo.petfightnew
          {
             if (ended) return;
             ended = true;
-            close({isWin: win, isCatched: p.isCatched == true, raceId: int(p.raceId), id: int(p.id), isEscape: false, myFinalRaceId: int(p.myFinalRaceId)});
+            close({isWin: win, isCatched: p.isCatched == true, raceId: int(p.raceId), id: int(p.id), isEscape: false, myFinalRaceId: int(p.myFinalRaceId), hurt: int(p.hurt)});
             showBonus(bonus);
          };
          if (p.isCatched && caught)

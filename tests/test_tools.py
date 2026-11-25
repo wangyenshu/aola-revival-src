@@ -428,6 +428,28 @@ class GameSourcesTest(unittest.TestCase):
         self.assertEqual(missing[:5], [], f"{len(missing)} files of game/ have no source: run tools/game_sources.py build")
 
 
+class StaticCheckTest(unittest.TestCase):
+    """The argument counts static_check.py reads from decompiled calls."""
+
+    def test_args_of(self):
+        import static_check
+
+        def n(call):
+            return static_check.args_of(call, call.index("("))
+
+        self.assertEqual(n('f()'), 0)
+        self.assertEqual(n('f(a)'), 1)
+        self.assertEqual(n('f("a,b",[1,2],{"k":1,"j":2})'), 3)
+        self.assertEqual(n('load(url,cls,1,"加载中，请稍候……",function(p:IShowPanel):void { p.show(a, b); },null,null,null,new ResDomain(d))'), 9)
+        with tempfile.NamedTemporaryFile("w", suffix=".as", delete=False, encoding="utf-8") as f:
+            f.write("public static function load(a:String, b:String, c:int, d:String, e:Function, f:Object = null, g:Function = null) : void\n"
+                    "public function show(... rest) : void\n")
+        self.addCleanup(Path(f.name).unlink)
+        sig = static_check.signatures(f.name)
+        self.assertEqual(sig["load"], (5, 7, True))
+        self.assertEqual(sig["show"], (0, None, False))
+
+
 class GenTasksTest(unittest.TestCase):
     """The conversations the later uploads of task scripts carry themselves."""
 
@@ -456,6 +478,25 @@ class GenTasksTest(unittest.TestCase):
         self.assertIn('action="1742_afterStart"', got[("npcTaskTalkConfig", "1_1742_catestar1")])
         # Without the config, keyed talks are left out.
         self.assertEqual(len(gen_tasks.script_talks(body)), 2)
+
+    def test_script_talks_scene_name(self):
+        # 天启神界's quests end their keys in a room constant: "1294_4374_" + SCENE_NAME.
+        import gen_tasks
+
+        body = """
+         this.npcTaskTalkConfig[this._nodeKey[4374]] = <config><context npcId="1294" str="a"/></config>;
+         this.npcTaskTalkConfig[this._nodeKey[4395]] = <config><context npcId="1337" str="b"/></config>;
+         this.npcTaskTalkConfig[this._nodeKey["JieJie"]] = <config><context str="c"/></config>;
+        """
+        config = """private static var SCENE_NAME:String = "apocalypse11";
+      private static var SCENE1_NAME:String = "apocalypseheart1";
+      private const TASK_NPC_PANEL_DATA:Object = {
+         4374:"1294_4374_" + SCENE_NAME,
+         4395:"1337_4395_" + SCENE1_NAME,
+         "JieJie":"0_4395_AfterJieJie"
+      };"""
+        keys = sorted(key for _, key, _ in gen_tasks.script_talks(body, config))
+        self.assertEqual(keys, ["0_4395_AfterJieJie", "1294_4374_apocalypse11", "1337_4395_apocalypseheart1"])
 
 
 class GenNpcDataTest(unittest.TestCase):
