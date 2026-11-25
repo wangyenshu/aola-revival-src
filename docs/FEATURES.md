@@ -727,7 +727,7 @@ hatches 猎小空.
 星际寻宝 (18 November 2011, its scenes' pictures and panels lost): 伊莎女王 (Lv20) in 艾夕区,
 蓝鹰斗士 (Lv30) at 生命之树 and 歌拉迪 (Lv40) at 回音海岸, dressed as their 亚比 and named
 plainly (not as 守护者), are fought one
-after another; each win brings 晶币 (200, 300, 400) and the clue to the next.
+after another; each win brings 晶币 (200, 300, 400).
 
 ### 黑星堡垒's exchange
 

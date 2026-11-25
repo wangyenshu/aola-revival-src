@@ -561,9 +561,17 @@ package mmo.play.scene
             icon.y = b.bottom - sign.height * 0.5 - ib.bottom * k;
          });
          icon.startLoad();
-         btn.upState = look;
-         btn.overState = look;
-         btn.downState = look;
+         // One picture beside the button, where its states were: one display object as the up, over and
+         // down states is run once for each by Ruffle, its 亚比 moving three times as fast. The button keeps
+         // its hit area (the statue and its sign) for the clicks.
+         if (btn.hitTestState == null) btn.hitTestState = btn.upState;
+         look.transform.matrix = btn.transform.matrix;
+         look.name = btn.name + "Look";
+         look.mouseEnabled = look.mouseChildren = false;
+         btn.parent.addChildAt(look, btn.parent.getChildIndex(btn));
+         btn.upState = new Sprite();
+         btn.overState = new Sprite();
+         btn.downState = new Sprite();
          btn.addEventListener(MouseEvent.ROLL_OVER, function(e:MouseEvent):void { look.filters = [new GlowFilter(0xFFFFFF, 1, 10, 10, 2)]; });
          btn.addEventListener(MouseEvent.ROLL_OUT, function(e:MouseEvent):void { look.filters = []; });
          // A click opens the 踢馆, as its master's menu does (MENUS).

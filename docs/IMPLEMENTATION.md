@@ -103,8 +103,8 @@ open nothing. `?dev=1` enables test commands in the emulator.
 others) by opening the game's 百田大剧场 (`control/TheatrePanel`, which plays
 the surviving FLVs, and the videos of 奥拉星's site of 2012 and the 三周年 ones by category:
 `tools/theatre.py`, their list `tools/data/theatre-shipin.json`; their FLVs, of
-img2/img3.a0bi.com, kept in game/ but not in git, are answered by the service worker
-as the game's hosts are). `web/translate.js` is the page's 翻译画面: the game draws its
+img2/img3.a0bi.com, kept in game/, are answered by the service worker as the game's hosts
+are). `web/translate.js` is the page's 翻译画面: the game draws its
 screen for it (`control/ScreenSnapshot`, the callback `revivalSnapshot`: the stage at
 twice its size, grey, its thirds packed into the red, green and blue of one picture,
 zlib and base64), tesseract.js reads the Chinese (its worker, LSTM cores and chi_sim
@@ -145,7 +145,10 @@ file's real extension (a static host cannot tell it from
 `aola.js~3F20121227`), passes range requests on and
 answers `crossdomain.xml` itself. Requests for other origins are answered as
 missing, so nothing is fetched from other sites. Without an index (the Node
-server), it tries each file root in turn.
+server), it tries each file root in turn. An FLV whose `onMetaData` lacks
+`videocodecid` (218 of the theatre's 229 site videos), which Ruffle plays without
+its picture, gets it (and `audiocodecid`) from its first video and audio tags as it
+is served (`server/src/core/flv.ts`); the files stay as 百田's CDN had them.
 `server/src/core/mirrorPath.ts` holds the URL-to-file rules shared with the
 build and the Node server (Python copy: `tools/mirrorpath.py`).
 

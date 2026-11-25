@@ -13,6 +13,8 @@ package mmo.control
    import flash.events.IOErrorEvent;
    import flash.utils.ByteArray;
    import mmo.loader.scheduler.VersManager;
+   import flash.display.MovieClip;
+   import flash.display.SimpleButton;
    import flash.events.Event;
    import mmo.common.dialog.NewDialog;
    import mmo.common.member.MemberManager;
@@ -538,6 +540,24 @@ package mmo.control
          return null;
       }
 
+      /** The last count of the "pace" hook (tests/e2e). */
+      private static var paceResult:String = "";
+
+      /** The first clip under d with more than one frame (a button's states looked into too), for the "pace" hook. */
+      private static function animatedIn(d:DisplayObject):MovieClip
+      {
+         if (d is MovieClip && MovieClip(d).totalFrames > 1) return MovieClip(d);
+         var kids:Array = [];
+         if (d is SimpleButton) kids = [SimpleButton(d).upState, SimpleButton(d).overState, SimpleButton(d).downState];
+         else if (d is DisplayObjectContainer) for (var i:int = 0; i < DisplayObjectContainer(d).numChildren; i++) kids.push(DisplayObjectContainer(d).getChildAt(i));
+         for each (var k:DisplayObject in kids)
+         {
+            var f:MovieClip = k ? animatedIn(k) : null;
+            if (f != null) return f;
+         }
+         return null;
+      }
+
       /** Test hook for the automated scene walk-through (tests/e2e): not in the 2013 game. */
       private function installDebugHook():void
       {
@@ -765,6 +785,25 @@ package mmo.control
                         return int(o.x) + "," + int(o.y);
                      }
                      return String(clickPoint(found) || "none");
+                  case "pace":
+                     // How many frames the first animated clip under name (a button's states too) moves in 24
+                     // frames of the stage: "pace name" starts counting, "pace" gives the last count (tests/e2e).
+                     if (!arg) return paceResult;
+                     var po:DisplayObject = LayerManager.stage ? findNamed(LayerManager.stage, arg, true) : null;
+                     var pm:MovieClip = po ? animatedIn(po) : null;
+                     if (pm == null) return "none";
+                     paceResult = "counting";
+                     var pLeft:int = 24, pMoved:int = 0, pLast:int = pm.currentFrame;
+                     var pTick:Function = function(e:Event):void
+                     {
+                        pMoved += (pm.currentFrame - pLast + pm.totalFrames) % pm.totalFrames;
+                        pLast = pm.currentFrame;
+                        if (--pLeft > 0) return;
+                        LayerManager.stage.removeEventListener(Event.ENTER_FRAME, pTick);
+                        paceResult = pMoved + " of " + pm.totalFrames + " frames in 24";
+                     };
+                     LayerManager.stage.addEventListener(Event.ENTER_FRAME, pTick);
+                     return "started";
                   case "bounds":
                      // name: visible, bounds on the stage, parent chain (tests/e2e).
                      var bo:DisplayObject = LayerManager.stage ? findNamed(LayerManager.stage, arg, true) : null;

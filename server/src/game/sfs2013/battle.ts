@@ -4396,14 +4396,13 @@ export const GUARDIANS: [string, string][] = [
 
 /**
  * 星际寻宝 (the 守护BOSS of 18 November 2011; its panels and scenes' files are lost): 伊莎女王 in 艾夕区,
- * then 蓝鹰斗士 at 思伍德区's 生命之树, then 歌拉迪 at 沃尔特区's 回音海岸, one after another, each win
- * telling where the next waits; each brings experience, 晶币 (RECONSTRUCTED amounts) and its 亚比蛋.
- * [boss, 晶币, the clue its win gives].
+ * then 蓝鹰斗士 at 思伍德区's 生命之树, then 歌拉迪 at 沃尔特区's 回音海岸, one after another; each win
+ * brings experience, 晶币 (RECONSTRUCTED amounts) and its 亚比蛋. [boss, 晶币].
  */
-export const STAR_HUNT: [number, number, string][] = [
-  [10039, 200, "蓝鹰斗士在思伍德区的生命之树等着你！"],
-  [10084, 300, "歌拉迪在沃尔特区的回音海岸等着你！"],
-  [10075, 400, ""],
+export const STAR_HUNT: [number, number][] = [
+  [10039, 200],
+  [10084, 300],
+  [10075, 400],
 ];
 
 /** The 亚比 whose skill film the game has (petlearning/petlearning<race>: 艾尔利克 192 and 230). */
@@ -5512,12 +5511,12 @@ export function installBattles(world: World, deps: BattleDeps): void {
         again = marks.includes(mark);
         if (!again) marks.push(mark);
       }
-      // 星际寻宝: its 晶币 and the clue to the next.
+      // 星际寻宝: its 晶币.
       const hunt = STAR_HUNT.find(([id]) => id === asked);
       if (hunt) {
         const rec = o as { score?: number };
         rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + hunt[1]);
-        out.push(["onScoreUpdated", { score: rec.score }], [NOTE, { text: `获得了${hunt[1]}晶币！${hunt[2]}` }]);
+        out.push(["onScoreUpdated", { score: rec.score }], [NOTE, { text: `获得了${hunt[1]}晶币！` }]);
       }
       if (!egg || (again && FIRST_WIN_ONLY.has(asked))) return out;
       const eggs = (items["5"] ??= {});

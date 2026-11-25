@@ -49,7 +49,8 @@ def main(argv=None) -> None:
         if race in era or race not in later:
             continue
         c = later[race]
-        m = re.search(r'"%d":\[\[new ClothesParts\("(\w+)",SkinPosInfo\.(\w+),SkinInfoFactory\.(\w+),ClothesSideTypes\.(\w+),"(\d*)"\)\],"(\w+)"\]' % c, parts)
+        # (神威吕布's frames end in a space in the later table.)
+        m = re.search(r'"%d":\[\[new ClothesParts\("(\w+)",SkinPosInfo\.(\w+),SkinInfoFactory\.(\w+),ClothesSideTypes\.(\w+),"(\d*)\s*"\)\],"(\w+)"\]' % c, parts)
         if not m or m.group(6) not in skins:
             continue
         n = re.search(r'"%d":new Clothes\(%d,"([^"]*)"' % (c, c), names)

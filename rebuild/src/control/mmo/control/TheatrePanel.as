@@ -442,7 +442,7 @@ package mmo.control
          }
          nc = new NetConnection();
          nc.connect(null);
-         ns = new NetStream(nc);
+         var stream:NetStream = ns = new NetStream(nc);
          ns.client = {
             onMetaData: function(m:Object):void { if (Number(m.duration) > 0) duration = Number(m.duration); },
             onCuePoint: function(m:Object):void {},
@@ -451,7 +451,8 @@ package mmo.control
          };
          ns.addEventListener(NetStatusEvent.NET_STATUS, onStatus);
          ns.addEventListener(AsyncErrorEvent.ASYNC_ERROR, function(e:AsyncErrorEvent):void { RLog.log("theatre: " + e.text); });
-         ns.addEventListener(IOErrorEvent.IO_ERROR, function(e:IOErrorEvent):void { missing(); });
+         // (A stream left that errs later is not this film's.)
+         ns.addEventListener(IOErrorEvent.IO_ERROR, function(e:IOErrorEvent):void { if (ns == stream) missing(); });
          video.attachNetStream(ns);
          ns.play(String(f.url));
          drawPlayIcon();
