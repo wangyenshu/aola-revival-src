@@ -52,6 +52,17 @@ import { installYaxi, YAXI_ITEM_ROWS, type BeethovenRec, type MermaidRec, type O
 import { installMajiCorsair, MAJI_ITEM_ROWS, type MajiRec } from "./majicorsair.ts";
 import { installNewHeroKing, NEWHERO_ITEM_ROWS, type NewHeroRec } from "./newheroking.ts";
 import { installTaolesi, TAOLESI_ITEM_ROWS, type TaolesiRec } from "./taolesi.ts";
+import { installPowerFight, type PowerRec } from "./powerfight.ts";
+import { installLightGym, type LightRec } from "./lightgym.ts";
+import { installMSeven, type M7Rec } from "./mseven.ts";
+import { BLACKWING_ITEM_ROWS, installBlackWing, type BlackWingRec } from "./blackwing.ts";
+import { installWeeklyGames } from "./weeklygames.ts";
+import { CASE_KILL_ITEM_ROWS, installCaseKill, type CaseKillRec } from "./casekill.ts";
+import { installXieLing, type XieLingRec } from "./xieling.ts";
+import { installMeiZi, type MeiZiRec } from "./meizi.ts";
+import { GODICE_ITEM_ROWS, installGodice, type GodiceRec } from "./godice.ts";
+import { MACROSS_ITEM_ROWS, installMacross, type MacrossRec } from "./macross.ts";
+import { HOLYAREA_ITEM_ROWS, installHolyarea, type HolyareaRec } from "./holyarea.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
 import { installClockStar } from "./clockstar.ts";
@@ -145,6 +156,17 @@ export interface UserRecord {
   maji?: MajiRec;
   newhero?: NewHeroRec;
   taolesi?: TaolesiRec;
+  power?: PowerRec;
+  lightGym?: LightRec;
+  mseven?: M7Rec;
+  blackwing?: BlackWingRec;
+  weeklyGames?: string[];
+  caseKill?: CaseKillRec;
+  xieling?: XieLingRec;
+  meizi?: MeiZiRec;
+  godice?: GodiceRec;
+  macross?: MacrossRec;
+  holyarea?: HolyareaRec;
   /** Messages left today on others' 留言板 (garden.ts). */
   boardDay?: { day: string; n: number };
   /** Friends and asks to be friends (social.ts), by player id. */
@@ -689,7 +711,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1712,6 +1734,36 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installMajiCorsair(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installNewHeroKing(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installTaolesi(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  installPowerFight(world, { load: me, save: (o) => save(o as UserRecord), today, tables, get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f) });
+  installMSeven(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  installLightGym(world, {
+    load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
+    get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f),
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+  });
+  // The 奥拉周刊's page games (找不同, 涂色, 猜一猜): weeklygames.ts.
+  installWeeklyGames(world, { load: me, save: (o) => save(o as UserRecord), tables });
+  // 幻象格杀者 (September 2013, 主题公园): casekill.ts.
+  installCaseKill(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 魔戒邪灵 (April and September 2013, 魔戒大殿): xieling.ts.
+  installXieLing(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 莓子的机关大作战 (July 2014, 天启神界): meizi.ts.
+  installMeiZi(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 黑翼社's 道馆 (瞳术道馆 and 纵星道馆, November 2013): blackwing.ts.
+  installBlackWing(world, {
+    load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
+    get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f),
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+  });
+  // 神兵浮岛's 神兵合体 (July 2013: 小盾, 圣盾, 小奇凌, 圣盾奇凌王): godice.ts.
+  installGodice(world, {
+    load: me, save: (o) => save(o as UserRecord), today, tables,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+  });
+  // 时空要塞's activities of April 2014 (裂空菲洛, 菲洛的迷阵, 乐酷乐酷, 暗影匣, 帝夜奇纳): macross.ts.
+  installMacross(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  // 云空之国's activities of May 2014 (盼达博士的心愿, 斗士豪达): holyarea.ts.
+  installHolyarea(world, { load: me, save: (o) => save(o as UserRecord), today });
   // The world map's 功能 of places (神奇摇摇树, 骑士王座, 星愿气球, 爱心协会 …): areafuncs.ts.
   installAreaFuncs(world, {
     load: async (ctx) => (await me(ctx)) as UserRecord & AreaRec,

@@ -181,7 +181,16 @@ export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
   knightstar1: { 932: [531, 1] },
   // 武神大陆's 黄巾战魂 (fightking.ts): "在恶人山道击败黄巾小兵就有几率获得黄巾战魂" (one a win: RECONSTRUCTED).
   fightkingwar2: { 853: [509, 1] },
-  // 小心！桃乐丝！'s 魔法币 (taolesi.ts): "与幻虫战斗有机会获得" (one a win: RECONSTRUCTED).
+  // 小心！桃乐丝！'s 魔法币 (taolesi.ts): "与幻虫战斗有机会获得" (one a win: RECONSTRUCTED), the 幻虫 of
+  // 炫光王国 (炫光森林, the activity's room) and of 冰雪之星.
+  zodiac2: { 751: [760, 1] },
+  // 唤醒传说斗士's 光之能量 (mseven.ts): "想要更多的光之能量，就去击败小黑侠吧！" (one a win: RECONSTRUCTED).
+  msevenstar1: { 779: [489, 1] },
+  msevenstar2: { 779: [489, 1] },
+  msevenstar3: { 779: [489, 1] },
+  msevenstar4: { 779: [489, 1] },
+  msevenstar5: { 779: [489, 1] },
+  msevenstar6: { 779: [489, 1] },
   bingxuestar4: { 751: [760, 1] },
 };
 

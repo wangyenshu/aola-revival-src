@@ -17,7 +17,7 @@ import { Down, EXT_NAMES, Reader, Up, clientPayload, encodeClientFrame, nextPack
 const EXT_NUMBER = (name: string) => Number(Object.entries(EXT_NAMES).find(([, n]) => n === name)![0]);
 import { SFS2013_FRAMING } from "../src/game/sfs2013/server.ts";
 
-const EXT = { UserExtension: 1, TeamExtension: 2, BuddyManagerExtension: 3, PocketMonsterExtension: 13, PetExtension: 15, HouseExtension: 26, SundriesExtension: 34, FBExtension: 35, TeamTowerExtension: EXT_NUMBER("TeamTowerExtension"), AchievementExtension: EXT_NUMBER("AchievementExtension"), MentalHallExtension: EXT_NUMBER("MentalHallExtension"), PetEggExtension: EXT_NUMBER("PetEggExtension"), HotSpringExtension: EXT_NUMBER("HotSpringExtension") } as const;
+const EXT = { UserExtension: 1, TeamExtension: 2, BuddyManagerExtension: 3, PocketMonsterExtension: 13, PetExtension: 15, HouseExtension: 26, SundriesExtension: 34, FBExtension: 35, TeamTowerExtension: EXT_NUMBER("TeamTowerExtension"), AchievementExtension: EXT_NUMBER("AchievementExtension"), MentalHallExtension: EXT_NUMBER("MentalHallExtension"), PetEggExtension: EXT_NUMBER("PetEggExtension"), HotSpringExtension: EXT_NUMBER("HotSpringExtension"), PeriodicActiveExtension: EXT_NUMBER("PeriodicActiveExtension") } as const;
 const TABLES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../rebuild/static/www.9aola.com");
 /** The game's tables (pets, skills) for the battles. */
 const tables = async (p: string) => {
@@ -1061,4 +1061,52 @@ test("组队: 加入队伍 asks the leader, 拒绝组队 keeps invitations away,
   await a.wait("revival_team_ask");
   a.xt("TeamExtension", "revival_team_deny", { leader: "奥拉B" });
   assert.equal((await b.wait("revival_team_denied"))?.name, "奥拉A");
+});
+
+test("光明道馆: 幻光's 踢馆 alone with 菲莉 or as a team of two; 友情的试炼 with its 伙伴, round by round", async () => {
+  const { a, b } = await twoPlayers(true);
+  await pets(a, b, 100);
+  a.join("huanguang");
+  b.join("huanguang");
+  await tick();
+  a.xts();
+  b.xts();
+  // Alone: 菲莉 and her 灵光 beside the player, 幻光 the other side.
+  a.xt("PetExtension", "54_2", { raceId: 12567, level: -1 });
+  const alone = (await a.wait("2303"))!;
+  assert.deepEqual(alone.team, { n: 2, foes: 1, lead: "奥拉A" });
+  a.xt("PocketMonsterExtension", "1404", {});
+  assert.equal((await a.wait("2414"))?.raceId, 12567);
+  // A team of two: both players come in, no 菲莉.
+  await team(a, b);
+  a.xt("PetExtension", "54_2", { raceId: 12567, level: -1 });
+  assert.deepEqual((await a.wait("2303"))?.team, { n: 2, foes: 1, lead: "奥拉A" });
+  assert.ok(await b.wait("2303"));
+  a.xt("PocketMonsterExtension", "1404", {});
+  assert.ok(await b.wait("2414"));
+  // No win yet: no stone; the 名人榜 empty.
+  a.xt("PeriodicActiveExtension", "20121123light_C2", { fin: true });
+  assert.equal((await a.wait("20121123light_C2"))?.res, 0);
+  a.xt("PeriodicActiveExtension", "20121123light_C1", {});
+  assert.equal((await a.wait("20121123light_C1"))?.top, "");
+  b.xt("TeamExtension", "revival_team_leave", {});
+  a.xt("TeamExtension", "revival_team_leave", {});
+  await tick(50);
+  // 友情的试炼: 芭芭拉 always there; 小南 bought (2 星币); the round's battle with both.
+  a.xt("PeriodicActiveExtension", "20121123light_F1", {});
+  assert.equal((await a.wait("20121123light_F1"))?.friend, "2_0;3_0;4_0;5_0;6_0");
+  a.xt("SundriesExtension", "revival_toolbox", { xingbi: 10 });
+  await a.wait("revival_toolbox");
+  a.xt("PeriodicActiveExtension", "20121123light_B1", { index: 2, num: 1 });
+  assert.equal((await a.wait("20121123light_B1"))?.res, 1);
+  a.xt("PetExtension", "54_22", { type: 89, buddies: "1:2" });
+  assert.equal((await a.wait("54_22"))?.res, true);
+  assert.deepEqual((await a.wait("2303"))?.team, { n: 3, foes: 1, lead: "奥拉A" });
+  a.xt("PocketMonsterExtension", "1404", {});
+  assert.ok(await a.wait("2414"));
+  a.xt("PeriodicActiveExtension", "20121123light_F1", {});
+  assert.equal((await a.wait("20121123light_F1"))?.friend, "2_0;3_0;4_0;5_0;6_0", "小南's chance spent on the run");
+  // The run lost at its first round: nothing to take.
+  a.xt("PeriodicActiveExtension", "20121123light_F2", {});
+  assert.deepEqual((await a.wait("20121123light_F2"))?.bn, []);
 });

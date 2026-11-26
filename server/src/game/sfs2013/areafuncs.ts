@@ -628,7 +628,8 @@ export function installAreaFuncs(world: World, deps: AreaDeps): void {
     await deps.save(rec);
     ctx.reply({ suc: true, bn });
   });
-  // Opening the others. (雷霆之塔's run and rank, the 踢馆's stones and 幻冥's 命运 are gyms.ts's, 命运玩偶 fatedoll.ts's.)
+  // Opening the others. (雷霆之塔's run and rank, the 踢馆's stones and 幻冥's 命运 are gyms.ts's, 命运玩偶 fatedoll.ts's,
+  // 幻光's 踢馆 and 友情的试炼 lightgym.ts's.)
   const empty: Record<string, Record<string, unknown>> = {
     "20121112_lookbonus": { c: 0, p: "0,0,0,0" },
     "2012113_tbo": { bn: [] },
@@ -638,11 +639,7 @@ export function installAreaFuncs(world: World, deps: AreaDeps): void {
     "20121116water_e1": {},
     Dark_6: { recent: "" },
     "20121123light_E1": { enter: true },
-    "20121123light_C1": { top: "" },
-    "20121123light_F1": { friend: "" },
     "20121123light_G1": { score: 0, friend: "0:0:0:0:0", got: false },
-    Fire_1: { acc: 0, highest: 0, rank: 0, flag: 0 },
-    Fire_2: { num: 0 },
   };
   for (const [cmd, reply] of Object.entries(empty)) world.xt(`${PA}.${cmd}`, (ctx) => ctx.reply(structuredClone(reply)));
 

@@ -72,6 +72,12 @@ export const PET_CARDS: Record<number, CardDef> = {
   35: { name: "慎重之武者卡", type: 2, color: 1, hp: 0, sp: 0, at: 0, de: 0, sa: -20, sd: 40 },
 };
 
+/**
+ * Cards of later activities, kept in the bag and listed there but not worn (their numbers are lost):
+ * 幻象格杀者's 格杀之刃 (September 2013, casekill.ts), 盼达博士's 专属紫装 (May 2014, holyarea.ts).
+ */
+export const LATER_CARDS: Record<number, string> = { 66: "格杀之刃", 449: "盼达巨炮", 450: "盼达钢盾", 451: "盼达护符", 452: "盼达战靴" };
+
 /** What a 亚比's 战术卡 add to its stats, in statsOf's order: 体力, 攻击, 防御, 特攻, 特防, 速度. */
 export function cardBonus(cards: readonly number[] | undefined): number[] {
   const add = [0, 0, 0, 0, 0, 0];
@@ -121,7 +127,7 @@ export function installPetCards<R extends CardOwner>(world: World, deps: CardDep
     const o = await deps.load(ctx);
     const have = o.items?.[String(PET_CARD)] ?? {};
     const cards = Object.entries(have)
-      .filter(([id, n]) => n > 0 && PET_CARDS[Number(id)])
+      .filter(([id, n]) => n > 0 && (PET_CARDS[Number(id)] || LATER_CARDS[Number(id)]))
       .map(([id, n]) => ({ id: Number(id), qt: n, uq: 0 }));
     ctx.reply({ cards }, "61_7");
   });
@@ -138,7 +144,7 @@ export function installPetCards<R extends CardOwner>(world: World, deps: CardDep
     // Not in a fight (its 亚比 are the bag's own: a card changes its 体力 and stats).
     if (inFight(world, (o as { id?: number }).id ?? -1)) return reply(0, "战斗还没有结束，现在不能换战术卡。");
     const def = PET_CARDS[cid];
-    if (!def) return reply(0, "没有这种战术卡。");
+    if (!def) return reply(0, LATER_CARDS[cid] ? "这张战术卡还不能装备哦！" : "没有这种战术卡。");
     const have = ((o.items ??= {})[String(PET_CARD)] ??= {});
     const cards = cardsOf(pet);
     const changed: [number, number][] = [];

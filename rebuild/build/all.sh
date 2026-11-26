@@ -105,12 +105,75 @@ mkdir -p "$W/activityres/activity130418/bewaretaolesi"
 python3 "$TOOLS/abc_rename.py" --drop-arg recureAllPet:2=1 \
   --note "activity130418 bewaretaolesi tlsgame: recureAllPet's second argument dropped (aola-revival)" \
   "$(art activityres/activity130418/bewaretaolesi/tlsgame.swf)" "$W/activityres/activity130418/bewaretaolesi/tlsgame.swf%3F1210"
+# 黑翼社 (November 2013): 瞳术道馆's room (scene/xielunyan, a later copy) and the 天怒挑战 and 天煞挑战 panels load
+# with the later SimpleCustomLoader.loadSingleRes (SimpleCLLoader, play.swf's, does it and the 2013 loader's
+# loadSingleResource); 天煞挑战's films with the later ResScheduler.getRes (ResLater, play.swf's); 天怒挑战,
+# 疾星特训 and 开启六芒星阵 hold the screen with the later ProgressFullSprite.lockScreen / unlockScreen.
+mkdir -p "$W/scene/xielunyan" "$W/activityres/activity131031/skyangrychallenge" "$W/activityres/activity131031/skybreakchallenge" \
+  "$W/activityres/activity131114/fightfaststar" "$W/activityres/activity131121/opensixstar"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "LATER scene/xielunyan: SimpleCustomLoader renamed SimpleCLLoader, play.swf's (aola-revival)" \
+  "$(art scene/xielunyan/xielunyan.swf)" "$W/scene/xielunyan/xielunyan.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131031 skyangrychallenge: SimpleCustomLoader renamed SimpleCLLoader, ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131031/skyangrychallenge/mainpanel.swf)" "$W/activityres/activity131031/skyangrychallenge/mainpanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename ResScheduler=ResLater \
+  --note "activity131031 skybreakchallenge: SimpleCustomLoader renamed SimpleCLLoader, ResScheduler renamed ResLater, play.swf's (aola-revival)" \
+  "$(art activityres/activity131031/skybreakchallenge/sbc_mainpanel.swf)" "$W/activityres/activity131031/skybreakchallenge/sbc_mainpanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131114 fightfaststar: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131114/fightfaststar/fightfaststar.swf)" "$W/activityres/activity131114/fightfaststar/fightfaststar.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131121 opensixstar: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131121/opensixstar/mainpanel.swf)" "$W/activityres/activity131121/opensixstar/mainpanel.swf%3F1210"
+# 神兵小盾 (July 2013): its panel holds the screen with lockScreen / unlockScreen while 小盾 levels up.
+mkdir -p "$W/activityres/activity130711/xiaodun_nurturance"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity130711 xiaodun_nurturance: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity130711/xiaodun_nurturance/nurturancepanel.swf)" "$W/activityres/activity130711/xiaodun_nurturance/nurturancepanel.swf%3F1210"
+# 圣盾奇凌王合体 (July 2013): its panel shows the player's buffs with the later service IBuffCache, which
+# the 2013 ServiceContainer cannot give: that call made nops.
+mkdir -p "$W/activityres/activity130725/sdqlw"
+python3 "$TOOLS/abc_rename.py" --nop-seq '60{ServiceContainer}60{IBuffCache}46{getService}01 60{IBuffCache}87 80{IBuffCache} d5 d1 d0 2401 240d 2a 4f{addBuffView}04=1' \
+  --note "activity130725 sdqlw: SDQLW_Main's IBuffCache.addBuffView call made nops (aola-revival)" \
+  "$(art activityres/activity130725/sdqlw/sdqlw_main.swf)" "$W/activityres/activity130725/sdqlw/sdqlw_main.swf%3F1210"
+# 时空要塞's activities of April 2014 load their films with the later SimpleCustomLoader.loadSingleRes
+# (SimpleCLLoader's): 裂空菲洛 and 暗影匣.
+# 时空裂缝 (scene/macross/macross3, a later copy) opens 裂空菲洛's panel the same way; 暗影匣's panel asks
+# TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity140410/liekongfeinuo" "$W/activityres/activity140424/shadowbox" "$W/scene/macross"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "activity140410 liekongfeinuo: SimpleCustomLoader -> SimpleCLLoader (aola-revival)" \
+  "$(art activityres/activity140410/liekongfeinuo/liekongfeinuo.swf)" "$W/activityres/activity140410/liekongfeinuo/liekongfeinuo.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename TipsManager=LaterTipsMgr \
+  --note "activity140424 shadowbox: SimpleCustomLoader -> SimpleCLLoader, TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140424/shadowbox/shadowbox.swf)" "$W/activityres/activity140424/shadowbox/shadowbox.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "LATER scene/macross/macross3: SimpleCustomLoader -> SimpleCLLoader (aola-revival)" \
+  "$(art scene/macross/macross3.swf)" "$W/scene/macross/macross3.swf%3F1210"
+# 菲洛的迷阵's 兑换 (activity140403/mazypass) and 盼达博士的心愿 (activity140509/pandadrpray) ask
+# TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity140403/mazypass" "$W/activityres/activity140509/pandadrpray"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity140403 mazypass: TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140403/mazypass/mazypass.swf)" "$W/activityres/activity140403/mazypass/mazypass.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity140509 pandadrpray: TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140509/pandadrpray/pandadrpray.swf)" "$W/activityres/activity140509/pandadrpray/pandadrpray.swf%3F1210"
+# 幻象格杀者 (September 2013): its panel holds the screen with lockScreen / unlockScreen, plays its
+# win film with ResScheduler.getRes (ResLater) and asks TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity130912/casekill"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename ResScheduler=ResLater \
+  --rename TipsManager=LaterTipsMgr \
+  --note "activity130912 casekill: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, ResScheduler -> ResLater, TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity130912/casekill/casekillpanel.swf)" "$W/activityres/activity130912/casekill/casekillpanel.swf%3F1210"
 # play.swf carries the rebuilt scene engine (mmo.play.*, sources in src/control):
 # it is in the main domain before any module loads. Everything else links
 # against it as an external library.
-export GEN="$SRC/control"
+# (with rebuild/gen/petfollow: the later 亚比's scene clothes, RPetClothes, for the 亚比 a scene puts.)
+export GEN="$SRC/control" GEN2="$HERE/../gen/petfollow"
 build play mmo/playmain/PlayMain.as play.swf "play.swf%3F130110"
-unset GEN
+unset GEN GEN2
 java -jar "${FFDEC:?ffdec.jar}" -swf2swc "$OUT/swc/play.swc" "$OUT/play.swf" > /dev/null
 export EXTRA_SWC="$OUT/swc/play.swc"
 # The control bar: rebuilt control/control. Its 地图 planet is character 81
@@ -307,8 +370,10 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art game/catchanimalpanel.swf)" --co
 # points in rebuild/gen/wildpet from tools/gen_wildpets.py) and
 # pet/loginpetfightnew (the battle screen, after the official screenshots of
 # 2011–12; backgrounds in rebuild/gen/petfight).
-export GEN="$HERE/../gen/wildpet"
+# (and rebuild/gen/petfollow: the wild 亚比 after the 2013 tables in their later scene clothes.)
+export GEN="$HERE/../gen/wildpet" GEN2="$HERE/../gen/petfollow"
 build wildpet mmo/wildpet/DocWildPet.as wildpet.swf ""
+unset GEN2
 # On the 2013 file's art: its FightIcon (the cursor 时空隧道 asks it for).
 python3 "$TOOLS/swf_transplant.py" --art "$(art pet/wildpetservice.swf)" --code "$OUT/wildpet.swf" --drop-art-abc \
   --bind 0=mmo.wildpet.DocWildPet --bind 4=mmo.wildpet.WildPetArtStub \
@@ -476,12 +541,11 @@ build garden mmo/house/b000247/b000247_Doc.as garden.swf "furniture/b000247.swf%
 # The HELLO's 经验分配 as the service quest 21 opens (pet/petshareexp, lost): the 经验分配器 (RExpPanel).
 build petshareexp mmo/pet/petshareexp/DocPetShareExp.as petshareexp.swf "pet/petshareexp.swf%3F130110"
 # What later copies of mini games load from later activities (lost), which kept their loading sign
-# on: 欢乐萌果果's opening film, the panels 飞天奇奇, 对决无双 and 灵兽保卫战 open at their end, the
-# 生态园 defence games' 排行榜.
+# on: 欢乐萌果果's opening film, the panel 对决无双 opens at its end, the 生态园 defence games' 排行榜.
+# (灵兽保卫战's, activity131107/actkakaxi, is 黑翼社's own panel in game/: blackwing.ts; 飞天奇奇's,
+# activity130725/sdqlw, 圣盾奇凌王合体's: godice.ts.)
 build gamestandins mmo/activity130523/catefight/GameOpenMovie.as catefightgameopenmovie.swf "activityres/activity130523/catefight/catefightgameopenmovie.swf%3F1210"
-build gamestandins mmo/activity130725/sdqlw/pl/SDQLW_Main.as sdqlw_main.swf "activityres/activity130725/sdqlw/sdqlw_main.swf%3F1210"
 build gamestandins mmo/activity160715/levelfivetianyi/panel/LFTYLevelUpPanel.as levelfivetianyi.swf "activityres/activity160715/levelfivetianyi/levelfivetianyi.swf%3F1210"
-build gamestandins mmo/activity131107/actkakaxi/main/ActKaKaXi.as actkakaxi.swf "activityres/activity131107/actkakaxi/actkakaxi.swf%3F1210"
 build gamestandins mmo/zoodefend/ZoodefendRankPanel.as zoodefendrankpanel.swf "zoodefend/zoodefendrankpanel.swf%3F1210"
 # 朱雀神殿's 赤羽神功秘籍 as of September 2012: what asks for its May 2012 panel (phoenix/learnskillpanel:
 # the room's button, the 修炼台's 技能书) gets phoenixnew/learnskillpanelnew.

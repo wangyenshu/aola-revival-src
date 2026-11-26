@@ -21,5 +21,14 @@ package mmo.loader
             else cb.apply(p.callbackObject, [o]);
          }, null, p.otherFunction);
       }
+
+      /**
+       * The 2013 loader's own, for the panels whose every SimpleCustomLoader is renamed to this class
+       * (黑翼社's 天怒挑战 and 天煞挑战 load with both).
+       */
+      public static function loadSingleResource(... a):void
+      {
+         SimpleCustomLoader.loadSingleResource.apply(null, a);
+      }
    }
 }

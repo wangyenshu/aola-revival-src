@@ -96,6 +96,7 @@ package mmo.control
          installDebugHook();
          LaterItems.install();
          LaterEggs.install();
+         LaterCards.install();
          TheatrePanel.install();
          // The page's 屏幕翻译 (web/translate.js): the screen as it shows.
          ScreenSnapshot.install();
@@ -643,6 +644,20 @@ package mmo.control
                      var rp:Array = String(arg).split("|");
                      ResScheduler.getResource(String(rp[0]), function(d:*):void { if (d is DisplayObject) ModalDialogManager.getInstance().addModalDialog(DisplayObject(d)); }, String(rp[1]));
                      return "ok";
+                  case "playres":
+                     // A film of a resource SWF, "path|class", started as the later panels start theirs
+                     // (gotoAndStop(1), then gotoAndPlay(1) at once), as a modal (tests/e2e).
+                     var pp:Array = String(arg).split("|");
+                     ResScheduler.getResource(String(pp[0]), function(d:*):void
+                     {
+                        var fm:MovieClip = d as MovieClip;
+                        if (fm == null) return;
+                        fm.name = "playresFilm";
+                        fm.gotoAndStop(1);
+                        fm.gotoAndPlay(1);
+                        ModalDialogManager.getInstance().addModalDialog(fm);
+                     }, String(pp[1]));
+                     return "ok";
                   case "top":
                      // The names of what lies on the top layer (revivalComic, panels …).
                      var tl:DisplayObjectContainer = LayerManager.getBaseTop();
@@ -650,6 +665,7 @@ package mmo.control
                      for (var ti:int = 0; tl && ti < tl.numChildren; ti++) names.push(tl.getChildAt(ti).name + ":" + getQualifiedClassName(tl.getChildAt(ti)));
                      return names.join(",");
                   case "layers": return describe(LayerManager.stage, int(arg) || 3);
+                  case "fps": return String(LayerManager.stage ? LayerManager.stage.frameRate : 0);
                   case "pet": showPanel("NewPetPackage"); return "ok";
                   case "items": ItemsPanel.toggle(); return "ok";
                   case "saves": SaveMenu.toggle(); return "ok";
@@ -716,6 +732,12 @@ package mmo.control
                      if (pr == null) return "none";
                      pr.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
                      return "ok";
+                  case "where":
+                     // Where the first object of that name is: its place, its place on the stage, its parent (tests/e2e).
+                     var wh:DisplayObject = LayerManager.stage ? findNamed(LayerManager.stage, arg) : null;
+                     if (wh == null) return "none";
+                     var gp:Point = wh.localToGlobal(new Point(0, 0));
+                     return int(wh.x) + "," + int(wh.y) + " " + int(gp.x) + "," + int(gp.y) + " " + (wh.parent ? wh.parent.name : "") + " " + wh.visible;
                   case "clickwild":
                      // Click the n-th wild 亚比 of the scene (pet/wildpetservice names them wildpet0…).
                      var layer:DisplayObjectContainer = sm.loadedSceneInfo && sm.loadedSceneInfo.scene ? sm.loadedSceneInfo.scene.playerLayer : null;
@@ -935,7 +957,8 @@ package mmo.control
       {
          if (d == null) return "";
          var s:String = indent + getQualifiedClassName(d) + " '" + d.name + "' vis=" + d.visible + " a=" + d.alpha
-            + " " + int(d.x) + "," + int(d.y) + " " + int(d.width) + "x" + int(d.height) + "\n";
+            + " " + int(d.x) + "," + int(d.y) + " " + int(d.width) + "x" + int(d.height)
+            + (d is MovieClip && MovieClip(d).totalFrames > 1 ? " f=" + MovieClip(d).currentFrame + "/" + MovieClip(d).totalFrames : "") + "\n";
          var c:DisplayObjectContainer = d as DisplayObjectContainer;
          if (c != null && depth > 0)
          {

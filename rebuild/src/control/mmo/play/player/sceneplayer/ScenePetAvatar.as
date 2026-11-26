@@ -4,6 +4,7 @@ package mmo.play.player.sceneplayer
    import flash.geom.Point;
    import mmo.interfaces.material.clothes.AvatarInfo;
    import mmo.interfaces.pet.data.PetClothesMap;
+   import mmo.revival.RPetClothes;
    import mmo.play.player.movable.strategy.RoundPointStrategy;
    import mmo.revival.RLog;
 
@@ -26,7 +27,7 @@ package mmo.play.player.sceneplayer
          this.race = race;
          this.onClick = onClick;
          try { setNickNameVisible(false); } catch (e:Error) {}
-         var clothes:int = PetClothesMap.getClothesId(race % 10000);
+         var clothes:int = RPetClothes.of(race % 10000);
          if (clothes <= 0) clothes = 20068;
          var info:AvatarInfo = new AvatarInfo();
          info.setAvatarInfoWithString(String(clothes));

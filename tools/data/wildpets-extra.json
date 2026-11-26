@@ -591,6 +591,23 @@
      ]
     }
    ]
+  },
+  "zodiac2": {
+   "pets": [
+    {
+     "raceId": 751,
+     "name": "幻虫",
+     "min": 5,
+     "max": 8,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (as in 冰雪之星's 冰原圣殿)",
+     "source": [
+      "activityres/activity130418/bewaretaolesi (小心！桃乐丝！, 炫光森林): 魔法币 \"与幻虫战斗有机会获得\"",
+      "炫光王国's wild 亚比 as players of the time remember them; points from the room's obstruction (WildPetService)"
+     ]
+    }
+   ]
   }
  }
 }

@@ -2,12 +2,14 @@ package mmo.common.utils.tips
 {
    import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
+   import flash.utils.getDefinitionByName;
 
    /**
     * REVIVAL. The 2013 TipsManager for the later panels that also ask its addMaterialTips (the tips of
     * the 道具 a panel shows, by their names: 贝克多芬's of 2013, activity130627/beethoven/mainpanel);
     * their calls to TipsManager come here (rebuild/build/all.sh renames the class in them). The
-    * other methods go to TipsManager; addMaterialTips adds nothing.
+    * other methods go to TipsManager; addMaterialTips names the panel's mTips_<type>_<id> pictures
+    * (道具, 亚比蛋, 战术卡, 晶币) by the materialdata tables.
     */
    public class LaterTipsMgr
    {
@@ -41,6 +43,42 @@ package mmo.common.utils.tips
 
       public function addMaterialTips(o:DisplayObjectContainer, b:Boolean = false, ...rest):void
       {
+         nameAll(o, 3);
+      }
+
+      private static const TABLES:Object = {"0": "ClothesData", "1": "FurnitureData", "2": "ItemData", "5": "PetEggData", "8": "PetCardData", "14": "PetCard2Data"};
+
+      private function nameAll(o:DisplayObjectContainer, depth:int):void
+      {
+         if (o == null || depth < 0) return;
+         for (var i:int = 0; i < o.numChildren; i++)
+         {
+            var c:InteractiveObject = o.getChildAt(i) as InteractiveObject;
+            if (c == null) continue;
+            var part:Array = c.name.split("_");
+            if (part.length == 3 && part[0] == "mTips")
+            {
+               var text:String = materialName(String(part[1]), String(part[2]));
+               if (text) TipsManager.getInstance().addTips(c, text);
+            }
+            else if (c is DisplayObjectContainer) nameAll(c as DisplayObjectContainer, depth - 1);
+         }
+      }
+
+      private static function materialName(type:String, id:String):String
+      {
+         if (type == "100") return "晶币";
+         if (type == "101") return "经验";
+         if (TABLES[type] == null) return null;
+         try
+         {
+            var row:Object = Object(getDefinitionByName("mmo.materialdata." + TABLES[type])).data[id];
+            return row != null ? String(row.name) : null;
+         }
+         catch (e:Error)
+         {
+         }
+         return null;
       }
    }
 }

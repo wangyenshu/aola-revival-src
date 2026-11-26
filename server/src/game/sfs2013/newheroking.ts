@@ -56,6 +56,7 @@
 import { addHandlerFight, gainExp, type Battle, type Msg, type TaskPetOwner } from "./battle.ts";
 import type { PetOwner, PetTables } from "./pets.ts";
 import { eggNow } from "./sevenstar.ts";
+import { installMazy, LOST, type MazyRec } from "./mazy.ts";
 import type { World, XtContext } from "./server.ts";
 
 const H = "HolidayExtension";
@@ -105,8 +106,7 @@ export const STONE_MAZE = {
     { cost: 10, daily: 10, exp: 500 },
   ] as { cost: number; daily?: number; egg?: number; coins?: number; exp?: number }[],
 };
-/** The reply of a prize that is lost (play.swf's MaterialResultDialogHelper says so). */
-export const LOST = 900;
+export { LOST };
 /** 光石: the November 2013 row is lost (RECONSTRUCTED: not sold), its icon item/view906. */
 export const NEWHERO_ITEM_ROWS: Record<string, [number, number, number, number, number, string]> = {
   "906": [0, 0, 0, 9999, 0, "光石"],
@@ -125,14 +125,7 @@ export interface NewHeroRec {
     run?: { will: number[]; courage: boolean[] };
   };
   wind?: { day?: string; used?: number; paid?: number; buff?: number; blood?: number; hurt?: number; egg?: boolean };
-  stone?: {
-    day?: string;
-    runs?: number;
-    energy?: number;
-    at?: number;
-    ex?: Record<string, number>;
-    run?: number[][];
-  };
+  stone?: MazyRec;
 }
 export interface NewHeroOwner extends PetOwner, TaskPetOwner {
   items?: Record<string, Record<string, number>>;
@@ -366,114 +359,11 @@ export function installNewHeroKing(world: World, deps: NewHeroDeps): void {
     ctx.reply({ res: 1, bn }, "20130823_WA5");
   });
 
-  // ------------------------------------------------------------ 光石之阵's 迷阵
-  const stone = (o: NewHeroOwner) => {
-    const s = (rec(o).stone ??= {});
-    if (s.day !== deps.today()) {
-      s.day = deps.today();
-      s.runs = 0;
-      s.ex = {};
-    }
-    // 生命能量: one more each minute up to 5, counted from `at`.
-    const t = now();
-    if (s.energy === undefined || s.at === undefined) {
-      s.energy = STONE_MAZE.maxEnergy;
-      s.at = t;
-    }
-    if (s.energy >= STONE_MAZE.maxEnergy) s.at = t;
-    else {
-      const gained = Math.floor((t - s.at) / STONE_MAZE.energyMs);
-      if (gained > 0) {
-        s.energy = Math.min(STONE_MAZE.maxEnergy, s.energy + gained);
-        s.at = s.energy >= STONE_MAZE.maxEnergy ? t : s.at + gained * STONE_MAZE.energyMs;
-      }
-    }
-    return s;
-  };
-  const energyIn = (s: NonNullable<NewHeroRec["stone"]>) =>
-    (s.energy ?? 0) >= STONE_MAZE.maxEnergy ? 0 : Math.max(1, Math.ceil(((s.at ?? now()) + STONE_MAZE.energyMs - now()) / 1000));
-  const totals = (s: NonNullable<NewHeroRec["stone"]>) => (s.run ?? []).reduce((t, l) => t.map((x, i) => x + (l?.[i] ?? 0)), [0, 0, 0]);
-  world.xt(`${H}.131115StoneMaze_p`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    await deps.save(o);
-    ctx.reply({ p: s.energy, s: energyIn(s), l: Math.max(0, STONE_MAZE.daily - (s.runs ?? 0)) }, "131115StoneMaze_p");
-  });
-  world.xt(`${H}.131115StoneMaze_e`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    const ok = (s.runs ?? 0) < STONE_MAZE.daily && (s.energy ?? 0) > 0;
-    if (ok) {
-      s.runs = (s.runs ?? 0) + 1;
-      s.run = [];
-    }
-    await deps.save(o);
-    ctx.reply({ res: ok }, "131115StoneMaze_e");
-  });
-  world.xt(`${H}.131115StoneMaze_c`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    if ((s.energy ?? 0) > 0) {
-      if (s.energy! >= STONE_MAZE.maxEnergy) s.at = now();
-      s.energy! -= 1;
-    }
-    await deps.save(o);
-    ctx.reply({ p: s.energy }, "131115StoneMaze_c");
-  });
-  world.xt(`${H}.131115StoneMaze_s`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    const i = int(ctx.params.i);
-    const a = Array.isArray(ctx.params.a) ? (ctx.params.a as unknown[]).map(int) : [];
-    const msgs: Msg[] = [];
-    const bn: Bonus[] = [];
-    if (s.run && i >= 0 && i < STONE_MAZE.levels.length) {
-      const max = STONE_MAZE.levels[i];
-      const had = (s.run[i] ??= [0, 0, 0]);
-      // 光石 one a bubble, 经验 100 and 晶币 20 a bubble: what the 关 has left.
-      const add = [a[0] ?? 0, Math.floor((a[1] ?? 0) / 100) * 100, Math.floor((a[2] ?? 0) / 20) * 20].map((n, k) =>
-        Math.max(0, Math.min(n, max[k] * [1, 100, 20][k] - had[k])),
-      );
-      for (let k = 0; k < 3; k++) had[k] += add[k];
-      if (add[0]) msgs.push(addItem(o, STONE_MAZE.stone, add[0]));
-      if (add[1]) await exp(o, add[1], msgs, bn);
-      if (add[2]) coins(o, add[2], msgs, bn);
-    }
-    const t = totals(s);
-    if (a[3] === 1) delete s.run;
-    await deps.save(o);
-    send(ctx, msgs);
-    ctx.reply({ t }, "131115StoneMaze_s");
-  });
-  world.xt(`${H}.131115StoneMaze_r`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    const n = Math.min(int(ctx.params.n), STONE_MAZE.maxEnergy - (s.energy ?? 0));
-    if (n <= 0) return ctx.reply({ r: 0, rn: 0, p: s.energy, s: energyIn(s) }, "131115StoneMaze_r");
-    if (!pay(ctx, o, n)) return ctx.reply({ r: 101, rn: 0, p: s.energy, s: energyIn(s) }, "131115StoneMaze_r");
-    s.energy = (s.energy ?? 0) + n;
-    if (s.energy >= STONE_MAZE.maxEnergy) s.at = now();
-    await deps.save(o);
-    ctx.reply({ r: 1, rn: n, p: s.energy, s: energyIn(s) }, "131115StoneMaze_r");
-  });
-  world.xt(`${H}.131115StoneMaze_ex`, async (ctx) => {
-    const o = await deps.load(ctx);
-    const s = stone(o);
-    const i = int(ctx.params.i);
-    const prize = STONE_MAZE.prizes[i];
-    if (!prize) return ctx.reply({ r: 0 }, "131115StoneMaze_ex");
-    if (!prize.egg && !prize.coins && !prize.exp) return ctx.reply({ r: LOST }, "131115StoneMaze_ex");
-    const ex = (s.ex ??= {});
-    if ((ex[String(i)] ?? 0) >= (prize.daily ?? 0)) return ctx.reply({ r: -1 }, "131115StoneMaze_ex");
-    if ((bag(o)[String(STONE_MAZE.stone)] ?? 0) < prize.cost) return ctx.reply({ r: 0 }, "131115StoneMaze_ex");
-    const msgs: Msg[] = [addItem(o, STONE_MAZE.stone, -prize.cost)];
-    const bn: Bonus[] = [];
-    if (prize.egg) egg(o, prize.egg, msgs, bn);
-    if (prize.coins) coins(o, prize.coins, msgs, bn);
-    if (prize.exp) await exp(o, prize.exp, msgs, bn);
-    ex[String(i)] = (ex[String(i)] ?? 0) + 1;
-    await deps.save(o);
-    send(ctx, msgs);
-    ctx.reply({ r: 1, bn }, "131115StoneMaze_ex");
+  // ------------------------------------------------------------ 光石之阵's 迷阵 (mazy.ts)
+  installMazy<NewHeroOwner>(world, { cmd: "131115StoneMaze", end: "a3", ...STONE_MAZE, item: STONE_MAZE.stone }, {
+    load: deps.load, save: deps.save, today: deps.today, now,
+    rec: (o) => (rec(o).stone ??= {}),
+    pay, coins, exp, egg, addItem,
+    has: (o, id) => bag(o)[String(id)] ?? 0,
   });
 }

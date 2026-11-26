@@ -13,7 +13,7 @@
 //   54_2 {raceId: 1535}       桃乐丝 at the 魔法阵's end (fightWithPetByRaceId), to be caught; it runs
 //        away after 5 rounds ("桃乐丝战斗5回合就会逃走哦！")
 //
-// 魔法币 come from 幻虫 (751, 冰雪星's: "与幻虫战斗有机会获得", planetacts.ts WILD_DROPS) and for
+// 魔法币 come from 幻虫 (751, 炫光森林's and 冰雪星's: "与幻虫战斗有机会获得", planetacts.ts WILD_DROPS) and for
 // 1 星币 each (MaterialExtension.buyMaterial: Act130418_BuyItemPanel).
 //
 // The 2013 server is lost. RECONSTRUCTED: the day's gift (5 魔法币, a 营救's), a 宝箱's prize (100

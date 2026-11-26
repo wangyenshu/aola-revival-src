@@ -25,6 +25,7 @@ package mmo.wildpet
    import mmo.interfaces.pet.data.IPetDataService;
    import mmo.interfaces.pet.data.IPetDictionaryDataService;
    import mmo.interfaces.pet.data.PetClothesMap;
+   import mmo.revival.RPetClothes;
    import mmo.interfaces.pet.data.PetDictionaryDataItem;
    import mmo.interfaces.pet.fight.PetFightEvent;
    import mmo.loader.scheduler.ResScheduler;
@@ -66,7 +67,8 @@ package mmo.wildpet
          this.raceId = raceId;
          this.levelText = level;
          setNickNameVisible(false);
-         var clothes:int = PetClothesMap.getClothesId(raceId);
+         // (A 亚比 after the 2013 tables, 星辉城池's 小星诺 …, in its later scene clothes: RPetClothes.)
+         var clothes:int = RPetClothes.of(raceId);
          if (clothes <= 0) clothes = 20068;
          var info:AvatarInfo = new AvatarInfo();
          info.setAvatarInfoWithString(String(clothes));

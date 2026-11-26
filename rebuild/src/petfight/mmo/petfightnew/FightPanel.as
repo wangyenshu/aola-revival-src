@@ -2407,7 +2407,7 @@ package mmo.petfightnew
                break;
             case 2414:
                addLines(p.desc ? String(p.desc) : "成功逃跑了！");
-               TweenLite.delayedCall(1.2, function():void { close({isEscape: true, isWin: false, raceId: int(p.raceId), id: int(p.id)}); });
+               TweenLite.delayedCall(1.2, function():void { close({isEscape: true, isWin: false, raceId: int(p.raceId), id: int(p.id), myTeamRaceIdArr: []}); });
                break;
             case 2415:
                catchPet(p);
@@ -2982,7 +2982,7 @@ package mmo.petfightnew
          {
             if (ended) return;
             ended = true;
-            close({isWin: win, isCatched: p.isCatched == true, raceId: int(p.raceId), id: int(p.id), isEscape: false, myFinalRaceId: int(p.myFinalRaceId), hurt: int(p.hurt)});
+            close({isWin: win, isCatched: p.isCatched == true, raceId: int(p.raceId), id: int(p.id), isEscape: false, myFinalRaceId: int(p.myFinalRaceId), hurt: int(p.hurt), myTeamRaceIdArr: p.myTeamRaceIdArr is Array ? p.myTeamRaceIdArr : []});
             showBonus(bonus);
          };
          if (p.isCatched && caught)
@@ -3130,7 +3130,7 @@ package mmo.petfightnew
          for each (var v:FightPetView in pv) if (v) v.dispose();
          if (parent) parent.removeChild(this);
          LayerManager.switchLayer(LayerManager.BASE_LAYER, HangUpLevel.REMOVE);
-         svc.onPanelClosed(result || {isEscape: true});
+         svc.onPanelClosed(result || {isEscape: true, myTeamRaceIdArr: []});
       }
    }
 }

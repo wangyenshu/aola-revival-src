@@ -54,17 +54,27 @@ package mmo.common.simplemoviehelper
                ModalDialogManager.getInstance().removeModalDialog(content);
                apply(callback);
             };
+            // A film of pages (a few frames, with its 上一页 / 下一页: 小心！桃乐丝！'s, 音弗欢乐颂's, 联盟守护者's
+            // first films) is turned by its buttons and closed by its 关闭; a film that plays (its own
+            // stops waiting for 下一步) runs to its last frame.
+            var paged:Boolean = has(content, "btnPre") || has(content, "btnpre") || ((has(content, "btnNext") || has(content, "btnnext")) && content.totalFrames <= 20);
             var onClick:Function = function(e:MouseEvent):void
             {
                var name:String = String(e.target.name).split("_")[0];
-               if (name == "btnNext" || name == "btnnext") content.play();
+               if (name == "btnNext" || name == "btnnext")
+               {
+                  if (!paged) content.play();
+                  else if (content.currentFrame < content.totalFrames) content.nextFrame();
+                  else finish();
+               }
+               else if (paged && (name == "btnPre" || name == "btnpre")) content.prevFrame();
                else if (name == "btnClose" || name == "btnclose") finish();
             };
             content.gotoAndStop(1);
             content.addEventListener(MouseEvent.CLICK, onClick);
-            content.addFrameScript(content.totalFrames - 1, finish);
+            if (!paged) content.addFrameScript(content.totalFrames - 1, finish);
             ModalDialogManager.getInstance().addModalDialogWithChangLayer(content, AlignType.NONE, 0, grayBackground);
-            content.gotoAndPlay(1);
+            if (!paged) content.gotoAndPlay(1);
          }, null, function():void
          {
             // Called on success (just before the content), on a cancel and on a load error:
@@ -78,6 +88,12 @@ package mmo.common.simplemoviehelper
                }
             }, 0);
          });
+      }
+
+      private static function has(mc:MovieClip, name:String):Boolean
+      {
+         try { return mc.hasOwnProperty(name) || mc.getChildByName(name) != null; } catch (e:Error) {}
+         return false;
       }
 
       private static function apply(callback:Function):void

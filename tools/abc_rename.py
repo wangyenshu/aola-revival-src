@@ -18,6 +18,11 @@ where that argument is a constant (true, false, null): the later panels heal wit
 IPetDataService.recureAllPet(callback, true), which the 2013 method (one argument) refuses
 (ArgumentError #1063). The constant's push becomes a nop and the call takes one argument fewer
 (same length, no offset moves). The build stops when the calls found are not COUNT.
+
+--nop-seq PATTERN=COUNT makes nops (same length) of COUNT runs of instructions matching PATTERN: hex
+bytes, where {Name} stands for the u30 index of a multiname named Name (any of them): 圣盾奇凌王合体's
+panel asks the later service IBuffCache, which the 2013 ServiceContainer cannot give, for its buff
+icons ("60{ServiceContainer}60{IBuffCache}46{getService}01 … 4f{addBuffView}04"; spaces ignored).
 """
 from __future__ import annotations
 
@@ -144,10 +149,47 @@ def drop_args(abc: bytes, name: str, argc: int) -> tuple[bytes, int]:
     return bytes(b), hits
 
 
+def _u30_bytes(v: int) -> bytes:
+    out = bytearray()
+    while True:
+        c = v & 0x7F
+        v >>= 7
+        out.append(c | (0x80 if v else 0))
+        if not v:
+            return bytes(out)
+
+
+def nop_seq(abc: bytes, pattern: str) -> tuple[bytes, int]:
+    """Runs of bytes matching PATTERN (hex with {Name} multinames) made nops."""
+    import re
+
+    parts = re.split(r"(\{\w+\})", pattern.replace(" ", ""))
+    _, start = multinames_named(abc, "")
+    rx = b""
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("{"):
+            ids, _ = multinames_named(abc, part[1:-1])
+            if not ids:
+                return abc, 0
+            rx += b"(?:" + b"|".join(re.escape(_u30_bytes(i)) for i in sorted(ids)) + b")"
+        else:
+            rx += re.escape(bytes.fromhex(part))
+    b = bytearray(abc)
+    hits = 0
+    for m in re.finditer(rx, bytes(b[start:]), re.S):
+        for k in range(start + m.start(), start + m.end()):
+            b[k] = 0x02
+        hits += 1
+    return bytes(b), hits
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rename", action="append", default=[], help="OLD=NEW")
     ap.add_argument("--drop-arg", action="append", default=[], help="NAME:ARGC=COUNT")
+    ap.add_argument("--nop-seq", action="append", default=[], help="PATTERN=COUNT")
     ap.add_argument("--note", default="", help="what was changed, put in the SWF's metadata")
     ap.add_argument("src")
     ap.add_argument("out")
@@ -158,11 +200,13 @@ def main(argv=None) -> None:
         call, count = r.split("=", 1)
         nm, argc = call.split(":", 1)
         drops.append((nm, int(argc), int(count)))
-    if not names and not drops:
-        raise SystemExit("nothing to do: --rename or --drop-arg")
+    seqs = [(r.rsplit("=", 1)[0], int(r.rsplit("=", 1)[1])) for r in a.nop_seq]
+    if not names and not drops and not seqs:
+        raise SystemExit("nothing to do: --rename, --drop-arg or --nop-seq")
     version, header, tags = parse(Path(a.src))
     total = 0
     dropped = [0] * len(drops)
+    nopped = [0] * len(seqs)
     out = []
 
     def patch(abc: bytes) -> tuple[bytes, int]:
@@ -170,6 +214,9 @@ def main(argv=None) -> None:
         for k, (nm, argc, _count) in enumerate(drops):
             abc, n = drop_args(abc, nm, argc)
             dropped[k] += n
+        for k, (pat, _count) in enumerate(seqs):
+            abc, n = nop_seq(abc, pat)
+            nopped[k] += n
         return rename_abc(abc, names) if names else (abc, 0)
 
     for c, d in tags:
@@ -193,10 +240,14 @@ def main(argv=None) -> None:
     for (nm, argc, count), n in zip(drops, dropped):
         if n != count:
             raise SystemExit(f"{a.src}: {n} calls of {nm} with {argc} arguments and a constant last, not {count}")
+    for (pat, count), n in zip(seqs, nopped):
+        if n != count:
+            raise SystemExit(f"{a.src}: {n} runs of {pat}, not {count}")
     body = header + b"".join(write_tag(c, d) for c, d in out)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_bytes(b"CWS" + bytes([version]) + struct.pack("<I", 8 + len(body)) + zlib.compress(body, 9))
-    print(f"{a.out}: {total} names changed" + "".join(f", {n} calls of {d[0]} one argument fewer" for d, n in zip(drops, dropped)))
+    print(f"{a.out}: {total} names changed" + "".join(f", {n} calls of {d[0]} one argument fewer" for d, n in zip(drops, dropped))
+          + "".join(f", {n} runs made nops" for n in nopped))
 
 
 if __name__ == "__main__":

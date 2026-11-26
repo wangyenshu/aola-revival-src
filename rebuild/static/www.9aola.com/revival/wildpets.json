@@ -2259,5 +2259,14 @@
 "common": 0,
 "rate": 10
 }
+],
+"zodiac2": [
+{
+"raceId": 751,
+"min": 5,
+"max": 8,
+"common": 1,
+"rate": 0
+}
 ]
 }

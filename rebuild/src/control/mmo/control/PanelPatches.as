@@ -2,6 +2,7 @@ package mmo.control
 {
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
+   import flash.display.MovieClip;
    import flash.display.Sprite;
    import flash.events.Event;
    import flash.filters.DropShadowFilter;
@@ -11,7 +12,12 @@ package mmo.control
    import flash.text.TextFormat;
    import flash.utils.Dictionary;
    import flash.utils.getQualifiedClassName;
+   import flash.events.MouseEvent;
+   import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.pet.fight.IPetFight;
    import mmo.interfaces.pet.peticon.PetIconContainer;
+   import mmo.interfaces.team.ITeamService;
+   import mmo.interfaces.team.TeamInfo;
    import mmo.interfaces.pet.peticon.PetIconEvent;
    import mmo.interfaces.pet.peticon.PetIconType;
    import mmo.loader.layer.LayerManager;
@@ -53,6 +59,7 @@ package mmo.control
       {
          var c:DisplayObjectContainer = e.target as DisplayObjectContainer;
          if (c == null || done[c]) return;
+         if (c is MovieClip && pagedFilm(MovieClip(c))) return;
          var cls:String = getQualifiedClassName(c);
          if (cls.indexOf("mmo.activity121122.") != 0) return;
          var p:Array = PANELS[cls] as Array;
@@ -60,6 +67,45 @@ package mmo.control
          done[c] = true;
          try { patch(c, p); }
          catch (err:Error) { RLog.error("panel patch " + cls, err); }
+         if (cls == LIGHT_CHALLENGE) alone(c);
+      }
+
+      private static const LIGHT_CHALLENGE:String = "mmo.activity121122.huanguang.challenge.challengepanel::ChallengePanel";
+
+      /**
+       * 踢馆！挑战幻光 alone: the panel asks for a team of two (TeamMemberLessPanel); a player of the
+       * revival, often the only one, takes 菲莉 (of this 道馆) with him, whom the server puts beside him
+       * (lightgym.ts): the 挑战 button starts the fight as the panel's does for a team.
+       */
+      private static function alone(c:DisplayObjectContainer):void
+      {
+         var btn:DisplayObject = c.getChildByName("btnChalleng");
+         if (btn == null) return;
+         btn.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+            var mine:TeamInfo = team != null ? team.getMyTeam() : null;
+            if (mine != null && mine.teamLength > 1) return;
+            e.stopImmediatePropagation();
+            var fight:IPetFight = ServiceContainer.getService(IPetFight) as IPetFight;
+            if (fight != null) fight.fightWithPetByRaceId(12567, -1, true, false, 1278);
+         }, false, 100);
+      }
+
+      /**
+       * A film of pages (a few frames turned by its 上一页 / 下一页: 音弗欢乐颂's first film …), which its
+       * panel starts with gotoAndPlay(1) and whose first frame stops it. Ruffle does not run that frame's
+       * script for a film just made (it plays through its pages at once, and its panel closes it at the
+       * last): it is stopped on its first page as it comes out.
+       */
+      private static function pagedFilm(mc:MovieClip):Boolean
+      {
+         if (mc.totalFrames < 2 || mc.totalFrames > 30) return false;
+         if (!/movie|cartoon|comic/i.test(getQualifiedClassName(mc))) return false;
+         if (mc.getChildByName("btnNext") == null && mc.getChildByName("btnnext") == null && mc.getChildByName("btnPrev") == null && mc.getChildByName("btnPre") == null) return false;
+         done[mc] = true;
+         if (mc.currentFrame <= 2) mc.gotoAndStop(1);
+         return true;
       }
 
       private static function patch(c:DisplayObjectContainer, p:Array):void

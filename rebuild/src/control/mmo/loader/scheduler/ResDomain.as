@@ -11,5 +11,11 @@ package mmo.loader.scheduler
       {
          this.domain = domain;
       }
+
+      /** The main domain (黑翼社's panels and 瞳术道馆's room hand it to SimpleCLParam.resDomain). */
+      public static function get currentDomain():ResDomain
+      {
+         return new ResDomain(ApplicationDomain.currentDomain);
+      }
    }
 }

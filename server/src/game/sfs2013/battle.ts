@@ -68,7 +68,7 @@ import { registerFights } from "./fighting.ts";
 import { markDic, MET, NEW_RECORD, OWNED } from "./petdic.ts";
 import { ATTRS, BAD_STATUSES, nameSkills, readSkill, type Cond, type SkillEffects, type StatKey, type StatusName, type Timed } from "./skilltext.ts";
 import { installDuels, type Duel } from "./duel.ts";
-import { installTeamBattles, type Team, type TeamFight } from "./teambattle.ts";
+import { installTeamBattles, type Team, type TeamFight, type TeamSpec } from "./teambattle.ts";
 import type { Session } from "../../core/emulator.ts";
 import { AUTO_EVERY, FIELDS, fieldByName, fieldsOfTrait, syOf, type FieldAct, type FieldRule } from "./shengyu.ts";
 import type { Boosts, PetItemOwner } from "./petitems.ts";
@@ -97,6 +97,8 @@ export function parseEffects(desc: string): SkillEffects {
 
 const STAT_LABEL: Record<StatKey, string> = { atk: "攻击", def: "防御", satk: "特攻", sdef: "特防", spd: "速度", acc: "命中", eva: "闪避", crit: "暴击" };
 const STAT_INDEX = { atk: 1, def: 2, satk: 3, sdef: 4, spd: 5 } as const;
+/** The fighters given their bagUp points already (a fighter coming back keeps them). */
+const flatDone = new WeakSet<object>();
 const ALL_KEYS: StatKey[] = ["atk", "def", "satk", "sdef", "spd", "acc", "eva", "crit"];
 
 // ---------------------------------------------------------------- fighters
@@ -310,7 +312,32 @@ export interface Battle {
    * An activity boss's own trait, at the end of each round: knocks out the player's 亚比 every
    * killEvery rounds ("每5回合会秒掉你一只亚比"), gets back healFrac of its 体力 ("每回合会恢复部分血量").
    */
-  boss?: { killEvery?: number; healFrac?: number };
+  boss?: {
+    killEvery?: number;
+    healFrac?: number;
+    /**
+     * From round `from` on (黑翼社's 天怒, its 法杖 "从第N回合开始爆发出真正的实力"): its stages
+     * raised once at the end of the round before (burst), `heal` 体力 back at each round's end.
+     */
+    from?: number;
+    burst?: { stats: StatKey[]; delta: number };
+    heal?: number;
+    burst_done?: boolean;
+    /** 星皇's 星神: the player's 亚比 afraid (害怕) every fearEvery rounds; 1 level of both 防 taken every stealEvery. */
+    fearEvery?: number;
+    stealEvery?: number;
+    /** 幻象格杀者's 幻境: one of these on the player's 亚比 every `every` rounds (迷魂: 混乱; 冰火: 烧伤 or 冰冻). */
+    statusEvery?: { every: number; statuses: StatusName[] };
+    /** 春风幻境: the player's 亚比 gets this much 体力 back at each round's end. */
+    mineHeal?: number;
+    /** 裂空菲洛's 转换空间: its stages raised every `every` rounds ("每4回合会转换空间，额外为自己提升属性"). */
+    upEvery?: { every: number; stats: StatKey[]; delta: number; words: string };
+  };
+  /**
+   * What each 亚比 of a side comes out with, the whole battle: stages (瞳灵's 战斗祝福: 背包亚比…等级+1),
+   * or points added to its stats when `flat` (幻象格杀者's 迷魂幻境: 双攻+100).
+   */
+  bagUp?: { stats: StatKey[]; delta: number; flat?: boolean }[][];
   /**
    * A team battle (teambattle.ts): every fighter of both sides; mine and wild are pointed at the two
    * of each act. only: the fighters a round's start or end is worked for (the others' come in their
@@ -1228,6 +1255,11 @@ export class BattleEngine {
       b.nextUp![f.slot] = [];
       for (const u of up) this.stage(f, f, u.stats, u.delta, lines);
     }
+    for (const u of (f.pet.hp > 0 && b.bagUp?.[f.slot]) || []) {
+      if (!u.flat) this.stage(f, f, u.stats, u.delta, lines);
+      else if (!flatDone.has(f)) for (const k of u.stats) if (k in STAT_INDEX) f.stats[STAT_INDEX[k as keyof typeof STAT_INDEX]] += u.delta;
+    }
+    if (b.bagUp?.[f.slot]?.some((u) => u.flat)) flatDone.add(f);
     const own = fieldsOfTrait(speciesOf(this.t, f.pet.race)?.f);
     if (own.length) {
       this.makeField(b, own[0], f.slot, lines);
@@ -3961,6 +3993,32 @@ export class BattleEngine {
       if (b.boss.killEvery && (b.turn + 1) % b.boss.killEvery === 0 && b.mine.pet.hp > 0) {
         lose(b.mine, b.mine.pet.hp, `${foe}秒杀了${petName(this.t, b.mine)}！`);
       }
+      const round = b.turn + 1;
+      const from = b.boss.from ?? 1;
+      if (!lineOf.has(b.wild)) lineOf.set(b.wild, []);
+      if (!lineOf.has(b.mine)) lineOf.set(b.mine, []);
+      if (b.boss.burst && !b.boss.burst_done && round >= from - 1) {
+        b.boss.burst_done = true;
+        lineOf.get(b.wild)!.push(`${foe}爆发出了真正的实力！`);
+        this.stage(b.wild, b.wild, b.boss.burst.stats, b.boss.burst.delta, lineOf.get(b.wild)!);
+      }
+      if (b.boss.heal && round >= from) gain(b.wild, b.boss.heal, `${foe}恢复了体力！`);
+      if (b.boss.fearEvery && round % b.boss.fearEvery === 0 && b.mine.pet.hp > 0) this.applyStatus(b.mine, "害怕", lineOf.get(b.mine)!);
+      const se = b.boss.statusEvery;
+      if (se && round % se.every === 0 && b.mine.pet.hp > 0) {
+        this.applyStatus(b.mine, se.statuses[Math.floor(this.rng() * se.statuses.length)], lineOf.get(b.mine)!);
+      }
+      if (b.boss.mineHeal && b.mine.pet.hp > 0) gain(b.mine, b.boss.mineHeal, `${petName(this.t, b.mine)}恢复了体力！`);
+      const ue = b.boss.upEvery;
+      if (ue && round % ue.every === 0) {
+        lineOf.get(b.wild)!.push(`${foe}${ue.words}`);
+        this.stage(b.wild, b.wild, ue.stats, ue.delta, lineOf.get(b.wild)!);
+      }
+      if (b.boss.stealEvery && round % b.boss.stealEvery === 0 && b.mine.pet.hp > 0) {
+        lineOf.get(b.wild)!.push(`${foe}偷取了${petName(this.t, b.mine)}的双防！`);
+        this.stage(b.mine, b.wild, ["def", "sdef"], -1, lineOf.get(b.mine)!);
+        this.stage(b.wild, b.wild, ["def", "sdef"], 1, lineOf.get(b.wild)!);
+      }
     }
     // 每当自身体力流失，则回合末提升自身X技能威力N% (曹魏武王): for the rest of the battle.
     for (const f of who) {
@@ -4372,6 +4430,19 @@ export function addRobotCatch(world: World, race: number, spec: RobotCatchSpec):
   let m = ROBOT_CATCHES.get(world);
   if (!m) ROBOT_CATCHES.set(world, (m = new Map()));
   m.set(race, spec);
+}
+/**
+ * A team's fight of an activity (teambattle.ts), asked for by a 54_2 species ("race:12567": 幻光's 踢馆)
+ * or a 54_22 type ("type:89": 友情的试炼; type 99 by its handler, "handler:131101SHC_f": 天煞挑战): its
+ * spec (foes, partners for a player alone, what a win and a loss bring), words that refuse it, or null
+ * when it is not a team's fight this time. A player alone without partners fights the first foe by himself.
+ */
+export type TeamFightSpec = (ctx: XtContext, o: PetOwner, t: PetTables) => Promise<TeamSpec | string | null> | TeamSpec | string | null;
+const TEAM_FIGHTS = new WeakMap<World, Map<string, TeamFightSpec>>();
+export function addTeamFight(world: World, key: string, spec: TeamFightSpec): void {
+  let m = TEAM_FIGHTS.get(world);
+  if (!m) TEAM_FIGHTS.set(world, (m = new Map()));
+  m.set(key, spec);
 }
 const HANDLER_FIGHTS = new WeakMap<World, Map<string, ActFightSpec>>();
 /**
@@ -4891,9 +4962,32 @@ export function installBattles(world: World, deps: BattleDeps): void {
   // Task 亚比 with a level of their own: 念 (40461) and 邪念 (20605) of 念之大厅 (thinktowerofthink); a
   // player's letter in 奥拉周刊 54 fought 念 "80级时都那么难打", then 邪念 (RECONSTRUCTED: 邪念 at 90).
   const TASK_PET_LEVELS: Record<number, number> = { 40461: 80, 20605: 90 };
+  /** An activity's team fight (addTeamFight): the team's battle, or alone the first foe; false: none such. */
+  const teamFight = async (ctx: XtContext, key: string, answer54_22: boolean): Promise<boolean> => {
+    const f = TEAM_FIGHTS.get(world)?.get(key);
+    if (!f) return false;
+    const o = await deps.load(ctx);
+    const t = await deps.tables();
+    const no = cannotBegin(o);
+    const spec = no ?? (await f(ctx, o, t));
+    // null: not a team's fight this time (the activity's own fight of addHandlerFight then).
+    if (spec === null) return false;
+    if (typeof spec === "string") {
+      if (answer54_22) ctx.reply({ res: false });
+      ctx.reply({ msg: spec }, "2303");
+      return true;
+    }
+    if (answer54_22) ctx.reply({ res: true });
+    if (await teams.begin(ctx, spec)) return true;
+    const foes = typeof spec.foes === "function" ? spec.foes(1) : spec.foes;
+    if (!foes.length) return true;
+    await begin(ctx, foes[0].race, foes[0].level, false, spec.onWin ? (w) => spec.onWin!(w, t) : undefined, spec.asked, spec.onLose ? (w) => spec.onLose!(w, t) : undefined);
+    return true;
+  };
   world.xt("PetExtension.54_2", async (ctx) => {
     const asked = Number(ctx.params.level);
     const id = Number(ctx.params.raceId);
+    if (await teamFight(ctx, `race:${id}`, false)) return;
     const onWin: Battle["onWin"] = (o) => {
       const now = deps.now?.() ?? Date.now();
       return settleTasks(world, o as TaskOwner, stepsByPetWin(o as TaskOwner, id, now), now);
@@ -5104,6 +5198,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       return void (await begin(ctx, mi % 10000, level, false, (o) => fortressDrop(o, mi), mi));
     }
     const type = Number(ctx.params.type);
+    if (await teamFight(ctx, type === 99 ? `handler:${String(ctx.params.handler ?? "")}` : `type:${type}`, true)) return;
     if (type >= GYM_THUNDER && type <= GYM_LIGHT) return gymFight(ctx, type);
     const act = ACT_FIGHTS.get(world)?.get(type);
     if (act) {
@@ -5765,7 +5860,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       b.over = true;
       e.unchange(b.mine);
       if (b.onLose) out.push(...b.onLose(o));
-      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myFinalRaceId: b.mine.pet.race, desc: `${nameOf(t, b.wild.pet.race)}逃走了！${autoRestore(b, o, t)}`, pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: `${nameOf(t, b.wild.pet.race)}逃走了！${autoRestore(b, o, t)}`, pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -5790,7 +5885,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       out.push(...won.filter(([c]) => c !== NOTE));
       const desc = b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : (stood ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
       // myFinalRaceId: the 亚比 that ended it (PetFightEvent.myFinalRaceId; the 道馆 panels give their stone for their own).
-      out.push(["2403", { isWin: true, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: true, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -5806,7 +5901,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       if (b.onLose) out.push(...b.onLose(o));
       const healed = autoRestore(b, o, t);
       const lostDesc = keepFell ? b.keepText || `${nameOf(t, b.mine.pet.race)}倒下了……` : healed ? `战斗失败了……${healed}` : "你的亚比都倒下了……快带它们去治疗吧！";
-      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myFinalRaceId: b.mine.pet.race, desc: b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : lostDesc, ...hurtOut, pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : lostDesc, ...hurtOut, pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }

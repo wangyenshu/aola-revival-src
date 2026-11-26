@@ -81,6 +81,11 @@ export interface TeamSpec {
   onWin?: (o: PetOwner, t: PetTables) => Msg[];
   /** What a loss (or running away) brings each player (时空隧道: out of the tunnel). */
   onLose?: (o: PetOwner, t: PetTables) => Msg[];
+  /**
+   * Teammates the game puts beside a player who comes alone (an activity's characters with their 亚比:
+   * 友情的试炼's 伙伴, 幻光's 踢馆 alone): each a name and its 亚比; with them the player fights as a team.
+   */
+  partners?: (t: PetTables, today: string) => { name: string; pets: { race: number; level: number }[] }[];
 }
 
 export interface TeamFight {
@@ -116,6 +121,9 @@ export interface TeamDeps {
 
 const SLOT_FIELDS = ["reqSId", "tarSId", "slotId", "locaId"];
 const WEAK = "你的亚比很虚弱了，快去治疗它吧！\n点击亚比背包内的亚比恢复就可以治疗它哦！";
+
+/** The 亚比 of every player of the team (the panels ask whether one of a kind fought: 幻光's 踢馆). */
+const teamRaces = (tf: TeamFight): number[] => tf.members.flatMap((m) => (m.owner.pets ?? []).map((p) => p.race));
 
 export function installTeamBattles(world: World, deps: TeamDeps) {
   const rng = () => (deps.rng ?? Math.random)();
@@ -315,7 +323,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       const pet = outOf(m.f);
       if (!win) {
         if (tf.spec.onLose) out[i].push(...tf.spec.onLose(o, t));
-        out[i].push(["2403", { isWin: false, raceId: tf.spec.asked, id: tf.spec.copyId ?? 0, myFinalRaceId: pet.race, desc: "你们的亚比都倒下了……快带它们去治疗吧！", pmmList: viewsFor(tf, i, e) }]);
+        out[i].push(["2403", { isWin: false, raceId: tf.spec.asked, id: tf.spec.copyId ?? 0, myTeamRaceIdArr: teamRaces(tf), myFinalRaceId: pet.race, desc: "你们的亚比都倒下了……快带它们去治疗吧！", pmmList: viewsFor(tf, i, e) }]);
         return;
       }
       const before = pet.race;
@@ -332,7 +340,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       const notes = won.filter(([c]) => c === NOTE).map(([, x]) => String(x.text));
       const bn = won.filter(([c, x]) => c === NOTE && x.bn).map(([, x]) => x.bn);
       out[i].push(...won.filter(([c]) => c !== NOTE));
-      out[i].push(["2403", { isWin: true, raceId: tf.spec.asked, id: tf.spec.copyId ?? 0, evolveFrom, myFinalRaceId: before, desc, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: viewsFor(tf, i, e) }]);
+      out[i].push(["2403", { isWin: true, raceId: tf.spec.asked, id: tf.spec.copyId ?? 0, myTeamRaceIdArr: teamRaces(tf), evolveFrom, myFinalRaceId: before, desc, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: viewsFor(tf, i, e) }]);
     });
     await saveAll(tf);
   };
@@ -630,9 +638,13 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
    * when the player fights alone (no team, or none of it here).
    */
   const begin = async (ctx: XtContext, spec: TeamSpec, bots = 0): Promise<boolean> => {
-    // bots: computer teammates with copies of the player's 亚比 (revival_teamtest, the walk-throughs').
-    const team = bots > 0 ? { leader: ctx.player.name, members: [ctx.player.name] } : deps.teamOf(ctx.player.name);
-    if (!team || (team.members.length < 2 && !bots)) return false;
+    // bots: computer teammates with copies of the player's 亚比 (revival_teamtest, the walk-throughs');
+    // spec.partners: the activity's own, for a player alone.
+    const own = deps.teamOf(ctx.player.name);
+    const alone = !own || own.members.length < 2;
+    const partners = alone && spec.partners ? spec.partners(await deps.tables(), deps.today()) : [];
+    const team = bots > 0 || partners.length ? { leader: ctx.player.name, members: [ctx.player.name] } : own;
+    if (!team || (team.members.length < 2 && !bots && !partners.length)) return false;
     const refuse = (msg: string) => (ctx.reply({ msg }, "2303"), true);
     if (team.leader !== ctx.player.name) return refuse("只有队长才能带领队伍战斗哦！");
     const room = ctx.player.room?.name;
@@ -660,6 +672,14 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       }
       here.push({ name: `队友${k}`, session: { closed: true } as Session, owner: { id: -k, name: `队友${k}`, pets } });
     }
+    partners.forEach((pt, k) => {
+      const pets = pt.pets.map((x, j) => {
+        const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), deps.today(), 9500 + 10 * k + j);
+        p.hp = statsOf(p, t)[0];
+        return p;
+      });
+      if (pets.length) here.push({ name: pt.name, session: { closed: true } as Session, owner: { id: -(10 + k), name: pt.name, pets } });
+    });
     if (here.length < 2) return false;
     const e = engine(t);
     const today = deps.today();

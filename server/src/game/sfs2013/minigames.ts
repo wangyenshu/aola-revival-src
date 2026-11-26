@@ -120,8 +120,6 @@ export const LATER_BONUS: Record<string, Record<string, unknown>> = {
   "HolidayExtension.74_8_6": { res: false },
   // 飞天独角兽 (game/flyingunicorn) {sc, id}, in its 进化 mode: no 进化, its own end panel.
   "PeriodicActiveExtension.91_41": { res: false },
-  // 灵兽保卫战 (game/linthrowball) {gain}: [晶币, 经验, 物品] none.
-  "HolidayExtension.131108EDG_2": { res: 1, bn: [], gain: [0, 0, 0], limit: false },
   // 对决无双 (game/matchthree4activity) {sn}: received (its panel of July 2016 is a stand-in).
   "HolidayExtension.161111FLBLH_submit": { suc: true },
 };

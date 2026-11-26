@@ -79,6 +79,31 @@ package mmo.play
    import mmo.interfaces.IClosePanel;
    import mmo.common.act_operation.SceneItemClickHandler;
    import com.greensock.TimelineLite;
+   import mmo.common.parse.Parse;
+   import mmo.common.event.BtEventDispatcher;
+   import mmo.common.movieplayer.MovieHelper;
+   import mmo.common.movieplayer.FirstMovie;
+   import mmo.common.movieplayer.MovieMaster;
+   import mmo.interfaces.pet.ui.FilterParam;
+   import mmo.play.activity.IActServerData;
+   import mmo.play.petfight.PetFightContext;
+   import mmo.play.activity.helper.SchedulerBar_Helper;
+   import mmo.play.activity.helper.ItemQuantity_Helper;
+   import mmo.play.activity.helper.AntiAddition_Helper;
+   import mmo.play.activity.helper.SelectPet_Helper;
+   import mmo.play.activity.handler.PetFunctionShotCutHandler;
+   import mmo.play.display.OverRecurrentMovieClip;
+   import mmo.common.UIUtil;
+   import mmo.util.cd.SimpleCdManager;
+   import mmo.common.simplemoviehelper.PlayMovieHelper;
+   import mmo.common.dialog.DialogProxy;
+   import com.adobe.utils.LaterStringUtil;
+   import mmo.common.shareobject.LaterLocalStore;
+   import mmo.common.utils.bit.BitUtil;
+   import mmo.play.activity.handler.money.MyXingBiHandler;
+   import mmo.play.activity.helper.TimeText_Helper;
+   import mmo.loader.scheduler.ResLater;
+   import mmo.loader.scheduler.ResParams;
    import mmo.common.material.MaterialResultDialogHelper;
 
    /**
@@ -121,6 +146,15 @@ package mmo.play
          var r15:ImperialSecretHelper, r16:LaterTipsMgr, r17:IPetBattleEffDataService, r18:IClosePanel, r19:MaterialResultDialogHelper;
          // 六龙星系's: 光石之阵's 迷阵 (SceneItemClickHandler) and 疾风之试炼's game (TimelineLite).
          var r20:SceneItemClickHandler, r21:TimelineLite;
+         // 黑翼社's (November 2013): 疾星特训's Parse, 天煞挑战's films (ResLater for its ResScheduler.getRes).
+         var r22:Parse, r23:ResLater, r24:ResParams;
+         // 暗影匣's (April 2014) BtEventDispatcher.
+         var r25:BtEventDispatcher;
+         // The later helpers of the activities of 2014 (圣域, 深海, 时空要塞).
+         var r26:MovieHelper, r27:FirstMovie, r28:MovieMaster, r29:FilterParam, r30:IActServerData, r31:PetFightContext;
+         var r32:SchedulerBar_Helper, r33:ItemQuantity_Helper, r34:AntiAddition_Helper, r35:SelectPet_Helper, r36:PetFunctionShotCutHandler;
+         var r37:OverRecurrentMovieClip, r38:UIUtil, r39:SimpleCdManager, r40:PlayMovieHelper, r41:DialogProxy;
+         var r42:LaterStringUtil, r43:LaterLocalStore, r44:BitUtil, r45:MyXingBiHandler, r46:TimeText_Helper;
       }
    }
 }

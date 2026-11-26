@@ -4,6 +4,7 @@ package mmo.common.act_operation
    import mmo.interfaces.IService;
    import mmo.interfaces.IShowPanel;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.callback.FunCallInfo;
    import mmo.interfaces.pet.data.IPetDataService;
 
    /**
@@ -28,6 +29,28 @@ package mmo.common.act_operation
             return;
          }
          data.recureAllPet();
+      }
+
+      /**
+       * The later cureBeforFight (the activities of 2014 before their fights): the bag healed, then the
+       * fight's call (none when the bag is empty).
+       */
+      public static function cureBeforFight(fight:FunCallInfo):void
+      {
+         var data:IPetDataService = ServiceContainer.getService(IPetDataService) as IPetDataService;
+         if (data == null || data.checkPetIsEmpty())
+         {
+            NewDialog.showMessage("你的背包里没有亚比哦！");
+            return;
+         }
+         if (!(data.checkAllPetHPIsFull() && data.checkAllPetPPIsFull())) data.recureAllPet();
+         fight.invoke();
+      }
+
+      /** The later openPetEgg: the 孵化 of the bag's eggs. */
+      public static function openPetEgg():void
+      {
+         open("PetEgg");
       }
 
       public static function openPetPackage():void

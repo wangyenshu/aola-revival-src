@@ -154,9 +154,13 @@ package mmo.petfightnew
          return false;
       }
 
+      /**
+       * 炼火道馆's 最强力量PK战 (activity121115/activity_fire/powerfight): its 伤害挑战 against 幻炎, b the
+       * 力量祝福 used (the server's: areafuncs.ts, handler 121115Fire_power); the end's hurt is the damage.
+       */
       public function hurtFight(b:Boolean = false):void
       {
-         RLog.stub("LoginPetFightService.hurtFight");
+         startFight(99, false, {handler: "121115Fire_power", wish: b ? 1 : 0});
       }
 
       public function changeBackgroundRes(file:String, cls:String):void

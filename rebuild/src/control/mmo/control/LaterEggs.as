@@ -62,7 +62,29 @@ package mmo.control
          // 六龙星系's (newheroking.ts): 新英雄王大赛's 甩甩, 疾风之试炼's 疾风终结者, 光石之阵's 达蒙.
          [1683, "甩甩亚比蛋", 0],
          [1704, "疾风终结者亚比蛋", 0],
-         [1807, "达蒙亚比蛋", 0]
+         [1807, "达蒙亚比蛋", 0],
+         // 幻象格杀者's (casekill.ts), as its panel names it.
+         [1735, "幻象格杀者亚比蛋", 0],
+         // 魔戒邪灵's (xieling.ts), as its panel names it (the egg of 魔戒幼灵, which grows into it).
+         [1540, "魔戒邪灵亚比蛋", 0],
+         // 莓子的机关大作战's (meizi.ts): the egg of 小莓, which grows into 莓子, as its panel names it.
+         [2181, "莓子亚比蛋", 0],
+         // 神兵浮岛's (godice.ts): 神兵小盾's and 小奇凌强战's, as their panels name them.
+         [1644, "小盾亚比蛋", 0],
+         [1661, "小奇凌亚比蛋", 0],
+         // 时空要塞's (macross.ts): 裂空菲洛's, 乐酷乐酷's and 暗影匣's.
+         [2026, "菲洛亚比蛋", 0],
+         [2017, "乐酷乐酷亚比蛋", 0],
+         [2040, "小暗夜亚比蛋", 0],
+         [2016, "奇纳亚比蛋", 0],
+         // 云空之国's (holyarea.ts): 盼达博士的心愿's (the egg of 盼达) and 斗士豪达's (of 豪达), as their panels name them.
+         [2065, "盼达博士亚比蛋", 0],
+         [2063, "斗士豪达亚比蛋", 0],
+         // 黑翼社's (blackwing.ts): 天怒挑战's, 天煞挑战's, 挑战瞳灵's and 挑战星皇's, as their panels name them.
+         [1791, "天怒亚比蛋", 0],
+         [1793, "天煞亚比蛋", 0],
+         [1802, "瞳灵亚比蛋", 0],
+         [1822, "星皇亚比蛋", 0]
       ];
 
       public static function install():void

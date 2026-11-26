@@ -439,6 +439,12 @@ package mmo.revival.book
          return b;
       }
 
+      /** The page shown (its index, the cover 0). */
+      public function get pageIndex():int
+      {
+         return index;
+      }
+
       public function go(i:int):void
       {
          if (book.pageCount == 0 || i < 0 || i >= book.pageCount) return;
@@ -582,7 +588,9 @@ package mmo.revival.book
             if (n && n.indexOf("instance") != 0 && t != closeBtn && t != bar && t.parent != bar)
             {
                var done:Boolean = true;
-               if (low.indexOf("btnclose") == 0) close();
+               // A 周刊's buttons (the catalogservice's way: WeeklyButtons).
+               if (book.no.indexOf("weekly") == 0 && WeeklyButtons.handle(this, n, page)) {}
+               else if (low.indexOf("btnclose") == 0) close();
                else if (n == "btnPrevGroup") { group--; showBar(); }
                else if (n == "btnNextGroup") { group++; showBar(); }
                else if (n == "btnPrevPage" || low.indexOf("btnback") == 0) go(index - 1);

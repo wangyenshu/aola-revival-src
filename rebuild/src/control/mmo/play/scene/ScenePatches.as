@@ -43,6 +43,9 @@ package mmo.play.scene
    import mmo.play.activity.helper.Panel_Helper;
    import mmo.revival.RIcon;
    import mmo.revival.RLog;
+   import mmo.play.player.sceneplayer.ScenePetAvatar;
+   import mmo.common.act_operation.SceneItemClickHandler;
+   import mmo.loader.common.datastructures.ResourceObject;
    import mmo.revival.RUI;
 
    /**
@@ -59,7 +62,7 @@ package mmo.play.scene
     * to 博物馆大厅, moved off the room in the later copy. 古代遗迹, 龙族圣殿 and
     * 亚比训练室: doors their later copies lost (spot, ARRIVALS). 蓝宝石要塞, 六芒前殿,
     * 奇灵神树, 六芒内殿 and 龙族圣殿: the later copies' advertisements are hidden
-    * (LATER_PROMOS); 光明道馆's 友情的试炼, of the 2015 return, too.
+    * (LATER_PROMOS).
     *
     * NPC menus (the 功能 the 30 Nov 2012 world map lists for places): the
     * revival's NPC service has no per-NPC menus, while the later scenes still
@@ -100,6 +103,10 @@ package mmo.play.scene
          "amusementpark": [[239, "我要兑换奖品", "parkExchange"]],
          "employmenttown": [[465, "职业协会！", "465_occupationMes"], [465, "职业亚比大变身！", "465_evolution"]],
          "yabiunion": [[827, "亚比协会", "827_YabiUnion"]],
+         // 新英雄广场 (the copy of 2014) keeps the handler of 新英雄王大赛 (activity130808/herokingsignup,
+         // August 2013) but wires it to nothing: 凡凡 (1047, who stands by the 海选's flag in 六龙星系's
+         // quests) offers it (RECONSTRUCTED).
+         "newheroking0": [[1047, "新英雄王大赛", "revival_heroking"]],
          "aolatree": [[44, "奥拉星历史漫画", "revival_historycomic"]],
          // 亚比融合 (PetMixService, pet/petmixnew) and 亚比超进化 (the 超进化机, pet/superevolution, rebuilt):
          // the rebuilt 亚比研究中心's art (the 2014 copy) has no machine of its own for them; 贝鲁特 offers
@@ -199,6 +206,20 @@ package mmo.play.scene
                case "plantpark":
                   lift(info);
                   break;
+               case "twinkingdom1":
+                  // 双生王国's 传送飞碟 (the copy of November 2014: 主题公园, 凯撒王座, 蓝宝石要塞): the room's
+                  // handler names a panel of another year; its 凯撒王座 is a later room, not here.
+                  takeOver(info, "btnFlyShip", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("bariconpanels/kaixueflyshippanel", "mmo.bariconpanels.kaixueparty.FlyShipPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void
+                        {
+                           var go2:DisplayObject = (panel as DisplayObjectContainer).getChildByName("btnGo2");
+                           if (go2 != null) go2.visible = false;
+                           panel.showPanelByData({});
+                        });
+                  });
+                  break;
                case "zodiac0":
                   // 太阳神殿 (the copy of 2024): its 天界之门 (scene/zodiac/transdoor, the panel of the
                   // twelve temples) is no longer wired to anything: on the hall's middle, where its
@@ -209,27 +230,35 @@ package mmo.play.scene
                         LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanelByData({}); });
                   });
                   break;
+               case "zodiac3": case "zodiac4": case "zodiac5": case "zodiac6": case "zodiac7": case "zodiac8":
+               case "zodiac9": case "zodiac10": case "zodiac11": case "zodiac12":
+                  // 天界十二宫's palaces (the copies of 2013): each one's 天神 button opens the month's 天神
+                  // panel, of which only 圣古神殿's (苏恩克, December 2013) is kept: the others' 天神 are
+                  // shown by ZodiacGodPanel.
+                  takeOver(info, "btnZodiac", function():void { ZodiacGodPanel.show(ZodiacGodPanel.monthOf(info.sceneName)); });
+                  break;
                case "starshinecity0":
                   // 星辉城池 (a copy of 2025) still has the handlers of 燃烧吧！火星诺 and 战斗吧！水星诺
-                  // (March 2013, starshine.ts) but no longer wires them to anything: on the fire bowl
-                  // and the blue lens of the room (RECONSTRUCTED places).
-                  panelSpot(info, new Rectangle(5, 240, 95, 100), "燃烧吧！火星诺", function():void
+                  // (March 2013, starshine.ts) but none of their places in the room: 火星诺 by the fire
+                  // bowl and 水星诺 by the blue lens open them (RECONSTRUCTED places), as the room's
+                  // handlers did (the 星诺家族 panel sends one here for both).
+                  nuoNpc(info, 1467, 120, 330, "燃烧吧！火星诺", function():void
                   {
                      nuoActivity("ACT130301_MARS_CLICKED", "activityres/activity130228/mars/marsstory", "mmo.activity130228.mars.MarsStory",
                         "activityres/activity130228/mars/marsmainpanel", "mmo.activity130228.mars.MarsMainPanel", true);
-                  }, "Fire");
-                  panelSpot(info, new Rectangle(140, 120, 95, 95), "战斗吧！水星诺", function():void
+                  });
+                  nuoNpc(info, 1469, 250, 255, "战斗吧！水星诺", function():void
                   {
                      nuoActivity("MERCURY_0227", "activityres/activity130228/mercury/mercury_story", "mmo.activity130228.mercury.MercuryStory",
                         "activityres/activity130228/mercury/mercury_main", "mmo.activity130228.mercury.MercuryMain", false);
-                  }, "Water");
+                  });
                   break;
                case "starshinecity1":
-                  // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), on the room's pink crystals.
-                  panelSpot(info, new Rectangle(675, 315, 100, 95), "逆袭吧！数码星诺", function():void
+                  // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), 数码星诺 by the room's pink crystals.
+                  nuoNpc(info, 1471, 700, 420, "逆袭吧！数码星诺", function():void
                   {
                      nuoActivity(null, null, null, "activityres/activity130307/datastar/mainpanel", "mmo.activity130307.datastar.MainPanel", false);
-                  }, "Digital");
+                  });
                   break;
                case "temple2":
                case "temple3":
@@ -288,6 +317,38 @@ package mmo.play.scene
                   // 古代遗迹 (a copy of August 2013) lost its way to 黑暗星穴, which still sends
                   // players back as from3to1 and takes them in as from1to3: the cave on the left.
                   spot(info, new Rectangle(40, 160, 170, 150), "msevenstar3", "from1to3", "黑暗星穴");
+                  // M7星云's return (December 2012): 唤醒传说斗士 and 黑化星宇侠's 封印, of the bar's M7 panel
+                  // (their buttons of the room are lost): 怒风侠 and 星宇侠 stand for them (RECONSTRUCTED
+                  // places; server mseven.ts).
+                  nuoNpc(info, 782, 850, 430, "唤醒传说斗士", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/msevenactivitypanel", "mmo.msevenavtivity.MainActivityPanel");
+                  });
+                  nuoNpc(info, 901, 430, 320, "黑化星宇侠", function():void
+                  {
+                     if (inTeam("组队状态不能挑战星宇侠哦！")) return;
+                     Panel_Helper.loadResAndShow("activityres/msevenchallenge", "mmo.msevenchallenge.ChallengePanel");
+                  });
+                  break;
+               case "xielunyan1":
+                  // 纵星道馆 (a later copy) draws 疾星特训, 开启六芒星阵 and 挑战星皇 (November 2013) but wires none
+                  // of them: as the copy's own unused handlers open them (server blackwing.ts).
+                  takeOver(info, "btnffs", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity131114/fightfaststar/fightfaststar", "mmo.activity131114.fightfaststar.main.FightFastStar");
+                  });
+                  takeOver(info, "btnsixstar", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity131121/opensixstar/mainpanel", "mmo.activity131121.opensixstar.DocClass");
+                  });
+                  takeOver(info, "btnstarking", function():void
+                  {
+                     if (inTeam("组队状态下不能参加挑战星皇活动哦！")) return;
+                     var h:SceneItemClickHandler = new SceneItemClickHandler("xielunyan1_act_20131121_starking", SocketClient.instance.myUserName);
+                     h.setFirstMovieResInfo(new ResourceObject("activityres/activity131121/starking/firstmovie", "mmo.activity131121.starking.firstmovie.FirstMovie"));
+                     h.setMovieEndPanelInfo(new ResourceObject("activityres/activity131121/starking/mainpanel", "mmo.activity131121.starking.panel.MainPanel"));
+                     h.execute();
+                  });
                   break;
                case "msevenstar2":
                   // 龙族圣殿 (a copy of 2020) has no way out: down the carpet on the left to 古代遗迹
@@ -319,6 +380,11 @@ package mmo.play.scene
                   // 签到得小幻 (activity121115/xiaohuan, November 2012): 小幻 by the 惊雷道馆's door.
                   if (info.sceneName == "huanlei") takeOver(info, "btnXiaoHuan", showXiaoHuan);
                   if (info.sceneName == "huanming") fateDoll();
+                  // 光明道馆's 友情的试炼 tile (its later copy wires it to nothing): as 幻光's menu does.
+                  if (info.sceneName == "huanguang") takeOver(info, "btnYouqingshilian", function():void
+                  {
+                     TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_TASK_ACTION, {action: "835_youqingshilian"}));
+                  });
                   break;
                case "huanfinal":
                   finalTemple(info);
@@ -358,6 +424,15 @@ package mmo.play.scene
                   // the park's lower right (RECONSTRUCTED place).
                   spot(info, new Rectangle(860, 380, 100, 110), "alliance", "fromthemepark", "光翼联盟");
                   break;
+               case "newheroking3":
+                  // 幻象格杀者 (September 2013); its tile is lost: the 亚比 itself, in 幻象海底 (幻象孤岛),
+                  // opens its panel (RECONSTRUCTED place).
+                  nuoNpc(info, 1736, 690, 350, "挑战幻象格杀者", function():void
+                  {
+                     if (inTeam("组队状态下不能挑战哦！")) return;
+                     Panel_Helper.loadResAndShow("activityres/activity130912/casekill/casekillpanel", "mmo.activity130912.casekill.CaseKillMainPanel");
+                  });
+                  break;
                case "alliance":
                   // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
                   // 天空之城 are not in this world. Its 联盟守护者 (赫提, December 2013) opens as the room
@@ -367,12 +442,6 @@ package mmo.play.scene
                case "interstellar":
                   // 星际圈 (the copy of 2017): its 兵团基地 (corpsscene3, of 2017) is not in this world.
                   hide(info, ["et1"]);
-                  break;
-               case "newheroking0":
-                  // 新英雄广场 (the copy of 2014) keeps the handler of 新英雄王大赛 (activity130808/
-                  // herokingsignup, August 2013) but wires it to nothing: on 凡凡 with its flag, "快来参加
-                  // 海选吧！" (RECONSTRUCTED place).
-                  panelSpot(info, new Rectangle(500, 225, 170, 200), "新英雄王大赛", heroKingSignUp, "HeroKing");
                   break;
                case "newheroking1":
                   // 新英雄擂台 (the copy of 2014) keeps the handler of 疾风之试炼 (activity130822/
@@ -485,6 +554,7 @@ package mmo.play.scene
             switch (action)
             {
                case "revival_historycomic": showHistoryComic(); break;
+               case "revival_heroking": heroKingSignUp(); break;
                case "revival_vipgift":
                   ServiceContainer.instance.tryGetService("VipGiftService", function(svc:*, o:Object = null):void
                   {
@@ -803,7 +873,6 @@ package mmo.play.scene
          // 光翼联盟's other tiles are activities of 2014 (光翼的召唤, 神兽兑换, 大联盟, 排行榜, 战斗力号,
          // 加比家族, 光翼大决战).
          alliance: ["btncall", "btnAllianceReward", "btnAlliance", "btnRank", "btncombat", "btnFamily", "btngyfinal"],
-         apocalypse1: ["btnMeiZi"],
          // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记,
          // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡夫's 学院地图;
          // 卡牌达人馆's four; the 道馆's 副本, 排行榜, 兰丁的试炼 and 兑换).
@@ -820,19 +889,13 @@ package mmo.play.scene
          watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          apocsevenstar: ["mcbuttonview"],
          deepsea0: ["btnBJ"], deepsea1: ["btnbbxh"], deepsea2: ["btnNumberMaze"], deepsea3: ["btnxlk"],
-         godice0: ["btnXDEvolve", "btnxiaodun", "btnXqlFightPanel"],
-         holyarea1: ["btnmicheng", "btnPanda", "btnAyn", "btnhaoda"],
+         holyarea1: ["btnmicheng", "btnAyn"],
          holyarea2: ["btnAiEn", "btnprecious", "btnwhale"],
          holyarea3: ["btnprecious", "btnwhale"],
          holyarea4: ["btnAdventureOfSnowland", "btnHRAE", "btnliepo"],
          holyarea5: ["btnmelee", "btnShengYuJianDi"],
-         macross1: ["btnShadowBox"],
-         macross2: ["btnMazy", "btnLekuLeku"],
-         macross3: ["btnLKFN"], macross4: ["btnDYQN"],
-         macross6: ["btnShadowBox"],
-         magicringforest8: ["btnBoss"],
-         twinkingdom1: ["btnFlyShip"],
-         xielunyan: ["btnFightKK", "btnFightAct", "btnSkyChallenge"],
+         // 轰鸣道馆's 雷霆挑战 and 万钧挑战 (November 2013): teams of two or more, their team panels on the
+         // 战队 service the revival leaves out.
          xielunyan2: ["btnleiting", "btnwanjun"],
          // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).
          zodiac10: ["btnTrain"], zodiac11: ["btnTrain"], zodiac12: ["btnTrain"], zodiac13: ["btnTrain"]
@@ -856,15 +919,13 @@ package mmo.play.scene
          hexagrampalace4: ["btnGQSC"],
          // 试炼平台 (2014): 勇者之路 (activity140313).
          spacetimechallenge2: ["btnWarrior"],
-         // 神宠殿堂 (the copy of 2025): its way to 传奇圣殿 (a later room) and its tiles of 2015–16 (大闹天宫,
-         // 天神宙斯).
-         spacetimechallenge5: ["et3", "mcME"],
+         // 神宠殿堂 (the copy of 2025): its way to 传奇圣殿 (a later room), its tiles of 2015–16 (大闹天宫,
+         // 天神宙斯) and the later ones its code wires to nothing (光启, 星辉, 祈愿, 神宠召唤 …).
+         spacetimechallenge5: ["et3", "mcME", "btnGPSZ", "btnGQSC", "btnSupplication", "btnXHZHZ", "btncallofpet"],
          // 炫光森林 (2014): 炫光武器折上折 (activity140213).
          zodiac2: ["btnWeapon"],
          // 龙族圣殿 (2020): the three 帝皇龙 sales and the 最强荣耀 stand.
          msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"],
-         // 光明道馆 (2015): 友情的试炼, 幻光's trial of the 2015 return (its fight is not of 2012: 54_22 refuses it).
-         huanguang: ["btnYouqingshilian"],
          // The later areas' rooms in copies of 2016–2026 (their code answers none of these: the tiles
          // of the 异次元, 光启 and later years, the 最强荣耀 stands). Those of their own years stay
          // (星辉之城's 诺, 黑翼社's 试炼 of November 2013, 时空要塞, 云空之国 …).
@@ -952,7 +1013,28 @@ package mmo.play.scene
          try { TipsManager.getInstance().addTips(face, tip); } catch (e:Error) {}
       }
 
-      /** A place of the room that opens something (a panel): lit faintly under the pointer, as spot's doors. */
+      /**
+       * A 亚比 standing in its room (its scene clothes), opening its activity when clicked: for the
+       * activities whose places the room's later copy lost (星辉之城's 星诺, M7星云's 侠).
+       */
+      private static function nuoNpc(info:SceneInfo, race:int, x:Number, y:Number, tip:String, f:Function):void
+      {
+         var scene:SceneBase = info.scene as SceneBase;
+         if (scene == null || scene.container == null) return;
+         try
+         {
+            // Its point given (as the scenes' own 亚比 have it): without one a scene player is put where
+            // the player came in.
+            var pet:ScenePetAvatar = new ScenePetAvatar(race, new Point(x, y), function(e:MouseEvent):void { f(); });
+            pet.name = "revivalNpc" + race;
+            pet.x = x;
+            pet.y = y;
+            scene.container.addChild(pet);
+            TipsManager.getInstance().addTips(pet, tip);
+         }
+         catch (e:Error) { RLog.error("npc " + race + " in " + info.sceneName, e); }
+      }
+
       /**
        * A 星诺 activity of 星辉之城 as its room opened it: not in a team; its story the first time (the
        * room's own LocalStore key), then its main panel.

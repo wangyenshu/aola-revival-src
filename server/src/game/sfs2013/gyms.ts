@@ -26,8 +26,8 @@
 //     (free for 蓝宝石).
 //
 // The 2013 server is lost: the masters' 亚比 and levels, the 雷霆之塔's floors, the odds of the
-// stones and the 命运's range are RECONSTRUCTED. 幻光's 踢馆 takes a team of two (its panel says so)
-// and 友情的试炼 (54_22 type 89) a friend's 亚比: neither is played here (refused with a message).
+// stones and the 命运's range are RECONSTRUCTED. 幻光's 踢馆 (a team's battle) and 友情的试炼 (54_22 type
+// 89, with its 伙伴) are lightgym.ts's.
 
 import { inFight } from "./fighting.ts";
 import type { World, XtContext } from "./server.ts";

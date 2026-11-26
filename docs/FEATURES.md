@@ -38,7 +38,8 @@ The areas opened after January 2013 and before the 超系 era (2015) are there
 too, with their rooms' music and doors, from the later game's files (the
 newest copy of each room the CDN keeps): 天界十二宫 (太阳神殿 and the twelve
 temples, reached through 太阳神殿's 天界之门), 米洛奇号冒险's 天空之城 and
-火山小镇 rooms, 星辉之城 (星辉城池, 星之崖, 星辉角斗场, 星辉圣殿, 日月星殿, 星神之眼),
+火山小镇 rooms, 星辉之城 (星辉城池, 星之崖, 星辉角斗场, 星辉圣殿, 日月星殿; 星神之眼, which leads only
+back to 星辉城池, is among the other rooms), 炫光王国 (炫光森林, its wild 亚比 幻虫),
 魔戒邪灵 (魔戒迷境: 魔戒密林 to 魔戒大殿, nine rooms), 麻吉号 (May 2013: 麻吉海盗船, 樱之刀剑城,
 钢之枪炮城, 居酒美食城, 龙之宝藏; the ship's 航海图 on its wheel leads to the cities), 亚希国
 (June to September 2013: 亚希国, 人鱼国, 白塔塔底, 国王的房间), 神兵浮岛 (神兵要塞, 盾之殿, 矛盾空间,
@@ -61,8 +62,10 @@ world map the 工具箱 reaches it. Doors the later copies lost are drawn back w
 2013 lead to them (亚希国 to 人鱼国 and 国王的房间, 疾风擂台 back to 新英雄擂台: RECONSTRUCTED
 places). Not there, their rooms lost: 过去的王城城郊 and 双生之源 (双生王国), and the rooms of
 神兵浮岛 after 神兵圣域. In these rooms the tiles of later activities (超系 and after: 传奇, 异次元,
-星辉, 光启 …) are taken away; 天启七星's door to the later 神宠殿堂 goes to 伏天之城 instead, and
-星际圈's to the later 兵团基地 is closed. The wild 亚比 of 麻吉号, 亚希国 and 加比星 are not there:
+星辉, 光启 …) are taken away; the doors to 神宠殿堂 (王者之域's, 天启七星's, 深渊魔域's, 蓝宝石神宠秘境's
+way back) go to it, the 道馆's way out to the later 训练师广场 offers the six 道馆 of 幻灵之域 (as the
+战斗星域 menu, which lists 神宠殿堂 too), and 星际圈's to the later 兵团基地 is closed. 双生王城's 传送飞碟 (its panel of November 2014) flies to
+主题公园 and 蓝宝石要塞; its 凯撒王座, a later room, is left out. The wild 亚比 of 麻吉号, 亚希国 and 加比星 are not there:
 the later 图鉴 says only "这只亚比现在已经绝版咯" of them.
 
 NPCs come in two kinds:
@@ -352,7 +355,7 @@ The 功能 the 2012 world map lists for each place:
 | 传送核心 | 异星传送枢纽 | 可用 (opens the world map) |
 | 传送核心 | 冒险协会 | 不可用 |
 | 传送核心 | 奥拉之辉融合 | 部分 (a step of the quests 257 and 258, whose scripts are lost) |
-| 极速俱乐部 | 教官先锋队 | 不可用 (its talk works; joining does not) |
+| 极速俱乐部 | 教官先锋队 | 不可用 (its talk works; joining does not: 师徒 is left out of the revival) |
 | 主题公园 | 舞会神秘来客、疯狂可乐盖、小问大冒险 | 不可用 (the redrawn room has no buttons for them; 小问大冒险's panel survives but is a timed game of several players) |
 | 生态园 | 捕捉小动物 (动物捕捉: its panel with 购买道具 and the map of 大地乐园, 天空乐园, 海洋乐园, 狗狗之家; the 捕鱼 spot its 海洋乐园) | 可用 |
 | 生态园 | 动物协会 | 不可用 |
@@ -362,7 +365,7 @@ The 功能 the 2012 world map lists for each place:
 | HELLO学院 | HELLO技能学习 | 可用 |
 | 十字大道 | 爱心捐赠、爱心领取 | 可用 |
 | 十字大道 | 星际兑换机 | 不可用 |
-| 太空港 | 组建战队、执行战队任务、发布招募信息、战队荣誉排行 | 不可用 |
+| 太空港 | 组建战队、执行战队任务、发布招募信息、战队荣誉排行 | 不可用 (战队 is left out of the revival) |
 | 银河商会 | 职业亚比进化 | 可用 |
 | 银河商会 | 星际航线 | 不可用 |
 | 银河商会 | 乔布斯的宝藏 | 不可用 (its 2012 panel is lost) |
@@ -377,7 +380,7 @@ The 功能 the 2012 world map lists for each place:
 | 亚比研究中心 | 亚比融合 (贝鲁特; the 元生体 hatch in their places' 孵化器)、神奇摇摇树 | 可用 |
 | 亚比研究中心 | 亚比天赋改造 | 部分 (the 天赋改造机 opens the 天赋启迪 of January 2013; the 天赋改造 panel itself is lost) |
 | 亚比研究中心 | 亚比训练 | 可用 (the pad of the two 亚比, as the HELLO's 亚比训练) |
-| 亚比研究中心 | 亚比超进化 | 不可用 |
+| 亚比研究中心 | 亚比超进化 | 可用 (贝鲁特's 超进化机: see 亚比超进化 below) |
 | 星光游乐场 | 欢乐券兑换 | 可用 |
 | 欢乐岛 | 亚比成长计划、百田卡通大剧院 | 可用 |
 | 欢乐岛 | 魔法秋游 | 不可用 (the room is of December 2012, after the 秋游, and has no button for it) |
@@ -392,19 +395,21 @@ The 功能 the 2012 world map lists for each place:
 | 糖果星 | 糖糖获得 | 可用 (大战TT兔: each game gives 1 + 2 + … 积分 for the 关 passed; 20 积分 for 糖糖, once) |
 | 云端王国 | 列卡获得 | 可用 (列卡捕鸟 in 星芒小镇: a game's points bring 积分, one for 50 points, at most 10 a game and 30 a day; 30 积分 for 列卡, once a day) |
 | 骑士王国 | 骑士王座 | 可用 |
-| M7星云 | 传说斗士、万龙之王 | 不可用 (唤醒传说斗士 of December 2012 was a button of 古代遗迹, whose surviving file is of August 2013; 万龙之王 was a 2012 充值活动) |
+| M7星云 | 传说斗士 | 可用 (唤醒传说斗士 of M7星云's return, December 2012, its panel the June 2013 re-run's: 光之能量 put into one of the four 宇宙侠, 5 a time, ten times (天辉侠's for a 蓝宝骑士), a 冷却 of 10 minutes after each or 星币 to end it, the day's 10 光之能量 and one a 小黑侠 beaten; then a 小黑侠 of Lv30 or more, first, becomes 怒风侠, 爆裂侠, 霸气侠 or 天辉侠 at Lv1, with its film; 怒风侠 in 古代遗迹 opens it. And 黑化星宇侠's 封印: three tries a day for 5 光之能量, a win or 150 星币 bringing 小星侠's egg; 星宇侠 stands for it. RECONSTRUCTED: the 冷却, 黑化星宇侠's Lv50, the drop) |
+| M7星云 | 万龙之王 | 不可用 (a 2012 充值活动) |
 | 惊雷道馆 | 踢馆！挑战幻雷！、雷霆之塔 | 可用 |
 | 惊雷道馆 | 幻雷的试炼 | 可用 |
 | 炼火道馆 | 踢馆！挑战幻炎！ | 可用 |
 | 炼火道馆 | 爆发力大冲击 | 可用 |
-| 炼火道馆 | 最强力量PK战 | 不可用 (its panel opens empty; its fights, record, 祝福 and rewards are not answered) |
+| 炼火道馆 | 最强力量PK战 | 可用 (幻炎's 伤害挑战 of 10 rounds, its damage counted, the best and its place among the players; 力量祝福 for 3 星币, 双攻+200 for one fight; the 奖励 at 1万, 3万, 6万 and 10万 damage, once a day: RECONSTRUCTED rounds, 幻炎's level, the day's count) |
 | 御水道馆 | 踢馆！挑战幻流！ | 可用 |
 | 御水道馆 | 幻流特训营 | 可用 |
 | 御水道馆 | 最强防御pk战 | 可用 (30 局 standing a number of rounds with the first 亚比; the day's rewards at 5, 10, 15, 20 局) |
 | 命运道馆 | 踢馆！挑战幻冥！ | 可用 |
 | 命运道馆 | 命运玩偶 | 可用 (a turn of the doll brings a 命运 for three minutes, 1 星币 a minute to end it sooner: in the 好运 the room's 命运玩偶 drop 99 晶币 or 9 流星碎片 a fight, walking and shots at others bring 经验, 表情 晶币; in the 厄运 the player's look changes; every three turns a prize, 幻冥 on the 18th, once) |
 | 命运道馆 | 玩偶迷阵 | 可用 (命运玩偶 one after another, 幻冥's 战斗祝福 on both sides; the run's 战斗力评价 and its rewards) |
-| 光明道馆 | 踢馆！挑战幻光、友情的试炼 | 不可用 (need a team of two and a friend's 亚比) |
+| 光明道馆 | 踢馆！挑战幻光 | 可用 (幻光 Lv100 in a team's battle, the leader taking his team in; alone, 菲莉 and her 灵光 Lv80 fight beside the player; a win brings 幻光进化石 with 灵光 or 幻光 in the team, else by chance; the 名人榜 of the first ten. RECONSTRUCTED: 幻光's level, 菲莉, the odds) |
+| 光明道馆 | 友情的试炼 | 可用 (six fights in a row, 幻光, 幻冥, 幻雷, 幻炎, 幻流, then 幻光 and 幻冥, with up to two 伙伴 beside the first 亚比: 芭芭拉 always, 小南 2 星币, 贝鲁特, 泰勒, 维克 4 星币, 拉贝尔 15 星币 a chance; the run's time and best; its 奖励 by the fights won, 1000 经验 to 灵光 Lv70 for all six. RECONSTRUCTED: the 伙伴's 亚比, the rounds, the last 奖励 (the copy's is a 超系 亚比)) |
 | 光明道馆 | 我的伙伴我做主 | 部分 (its panel opens empty; its mini game plays and pays 晶币; the 积分 and the 幻光 bought for 10000 of them are not kept) |
 | 终极神殿 | 幻极挑战 | 可用 (召唤 with one of each of the five masters' lines in the bag, then 幻极 at Lv100; its first win, or 200 星币 once, brings 灵极. The 2012 summon and win films are lost: a short stand-in says what happened) |
 | 终极神殿 | 签到得小幻 | 可用 (one sign a day, seven in all; the 2nd, 5th and 7th bring a 小幻 亚比蛋) |
@@ -440,13 +445,13 @@ and name the 2012 master instead of its 超系 form.
 | 海洋之神 波塞冬 (five tries a day; or 200 星币) | 海洋神域 (波塞冬 offers it) | 波塞's egg |
 | 魔龙之战 (赤翼魔龙王's three 分身 in turn, five tries a day; or the three 魂石 for 星币) | 深渊魔域 (赤翼魔龙王 offers it) | 小魔龙's egg |
 | 狼王再现, 夜王回归 (February 2013: three 分身 each, Lv80, 90 and 100, for the three 剑魂 or 封印, or 70–130 星币 each; a lost fight with the first lights a 光之星 or 幽之星, one a day, and three give its item; then 召唤狼王 / 召唤夜王; with both, the 终极试炼 against the two kings at Lv100, five tries a day) | 魂塔顶端 (狼王迪洛斯 and 夜王狄米特 offer them) | 洛洛's, 小夜's egg |
-| 燃烧吧！火星诺 (March 2013: the five 火系大师 for 3–20 火纹徽章, six a day and the 特训 game's; or 5–40 星币 each; a second round) | 星辉城池 (the fire bowl) | a 小星诺 of Lv30 or more becomes 火星诺 |
-| 战斗吧！水星诺 (the five 超强水星诺 for 3–20 水纹徽章, six a day and one a 水之魔法阵; or 星币; a second round) | 星辉城池 (the blue lens) | a 小星诺 becomes 水星诺 |
-| 逆袭吧！数码星诺 (four 星诺 for 1–4 数码点, 32 to evolve; 3000 经验 at 6; a second round) | 星之崖 (the pink crystals) | a 小星诺 becomes 数码星诺 |
-| 天界十二宫's 天神 (December 2012 – December 2013: a 蓝宝石 takes each month's 天神 once; the copies' panels give 雷神•托尔 from 响雷神殿's 雷神的试炼 and 圣古之神•苏恩克 from the 天神 panel) | 响雷神殿, the twelve temples | 托尔's, 苏恩克's egg |
+| 燃烧吧！火星诺 (March 2013: the five 火系大师 for 3–20 火纹徽章, six a day and the 特训 game's; or 5–40 星币 each; a second round) | 星辉城池 (火星诺 by the fire bowl) | a 小星诺 of Lv30 or more becomes 火星诺 |
+| 战斗吧！水星诺 (the five 超强水星诺 for 3–20 水纹徽章, six a day and one a 水之魔法阵; or 星币; a second round) | 星辉城池 (水星诺 by the blue lens) | a 小星诺 becomes 水星诺 |
+| 逆袭吧！数码星诺 (four 星诺 for 1–4 数码点, 32 to evolve; 3000 经验 at 6; a second round) | 星之崖 (数码星诺 by the pink crystals) | a 小星诺 becomes 数码星诺 |
+| 天界十二宫's 天神 (December 2012 – December 2013: a 蓝宝石 takes each month's 天神 once; each temple's 天神 button opens its own: 雷神•托尔 from 响雷神殿's 雷神的试炼, 圣古之神•苏恩克 from its panel (December 2013, the only one kept), the others from a panel of the revival with the 天神's picture and the kept panel's words) | 响雷神殿, the twelve temples | each 天神's egg |
 | 雷神的试炼 (catch 托尔's 雷光球: 250 经验 each, 10000 at most; three a week) | 响雷神殿 | 经验 for the first 亚比 |
 | The twelve temples' 试炼 (火神•洛基, 怒涛之神•欧比, 森罗之神•维达尔, 数码之神•玛尔斯, 格斗之神•伊格斯, 毁灭之神•霍尔德, 光明之神•巴尔德: the first 亚比 alone against the 天神 Lv60, three a week, ten minutes apart) | 火云神殿 to 光明神殿 | 1–3 天赋 (攻击, 特防, 体力 or 速度, as each temple trains) |
-| 小心！桃乐丝！ (April 2013, its panels the 2014 re-run's: 5 魔法币 a 营救, twenty a day, a day's gift of 5; 魔法币 from 冰雪星's 幻虫 or for 1 星币; the 魔法阵's 暗雷 and six 宝箱 (经验 or 晶币), 探路狗狗 2 星币, 复活 5 星币; at its end 桃乐丝 to catch, who runs away after 5 rounds; 托托's 特训, a game of 2014, is not there) | 炫光森林 (炫光萌主) | 桃乐丝 |
+| 小心！桃乐丝！ (April 2013, its panels the 2014 re-run's: 5 魔法币 a 营救, twenty a day, a day's gift of 5; 魔法币 from 炫光森林's and 冰雪星's 幻虫 or for 1 星币; the 魔法阵's 暗雷 and six 宝箱 (经验 or 晶币), 探路狗狗 2 星币, 复活 5 星币; at its end 桃乐丝 to catch, who runs away after 5 rounds; 托托's 特训, a game of 2014, is not there) | 炫光森林 (炫光萌主) | 桃乐丝 |
 | 剑圣太白, 圣剑守护者 (June 2013: 太白之剑's 伤害挑战 brings 1–5 圣剑之力 by the damage; 20 open the challenge; 剑圣太白 Lv100; its comics) | 亚希国 (the fountain's statue) | 太白's egg, the first win |
 | 人鱼国亲卫队 (June 2013: hold off 亚希国's attack in its game, 5 体力 a game, one back a minute or for 星币; ranks at 1, 3, 5 and 7: 1888 晶币, 3000 经验) | 人鱼国 | 居里公主, at the seventh |
 | 贝克多芬 (June 2013: 命运钢琴's game, ten a day, 净化晶石 for its levels or for 星币; the 魔琴's six parts 净化ed for 2–20 each) | 国王的房间 (亚希国王) | 贝克多芬, at the sixth part |
@@ -455,9 +460,30 @@ and name the 2012 master instead of its 超系 form.
 | 战武罗德降临 (May 2013: its two 分身, 一刀 and 三刀, or 60 and 100 星币; three 刀 forged from 飞儿, 索利德 and 比特's materials in the 铸刀 game, each raising the 亚比's levels in the fight) | 樱之刀剑城 | 罗德's egg, both 分身 beaten |
 | 钢炮奥斯卡 (May 2013: a weapon drawn first, its 能力 added to the 亚比 in the fight; or 160 星币) | 钢之枪炮城 | 奥斯卡's egg |
 | 旋风桑吉 (May 2013: five tries a day, one more for 5 星币; after its 15th round it 秒杀s; or its egg for 160 星币) | 居酒美食城 | 桑吉's egg |
-| 新英雄王大赛 (August 2013: 星之迷宫's three 层, 毅力星魂 to pick up and a 守护者 on each (Lv20, 40, 60) for 3–5 勇气星魂; three entries a day, one more for 6 星币; at 30 each 800 晶币 and a 高级体力糖, 800 经验 and a 高级亚比球) | 新英雄广场 (凡凡 with its flag) | 甩甩's egg, at 60 毅力星魂 and 60 勇气星魂 |
+| 新英雄王大赛 (August 2013: 星之迷宫's three 层, 毅力星魂 to pick up and a 守护者 on each (Lv20, 40, 60) for 3–5 勇气星魂; three entries a day, one more for 6 星币; at 30 each 800 晶币 and a 高级体力糖, 800 经验 and a 高级亚比球) | 新英雄广场 (凡凡's menu) | 甩甩's egg, at 60 毅力星魂 and 60 勇气星魂 |
+| 幻象格杀者 (September 2013: five 幻境 drawn, five draws a day, or one chosen for 10 星币; 幻象格杀者 Lv80 in each: 迷魂 (混乱 every fifth round, 双攻+100), 冰火 (烧伤 or 冰冻 every fifth round, 双防+100), 青风 (50 体力 a round, 双防+1), 格杀 (its 双攻+2), 风速 (its 速度+2, 双防−1); or each 奖励 for 200, 40 and 60 星币) | 幻象海底 (幻象格杀者 itself; the room's tile is lost) | at 1, 3 and 5 幻境 beaten: 幻象格杀者's egg, the 战术卡 格杀之刃, 原界剥离技能石 |
 | 疾风之试炼 (August 2013: 疾风幻境's board game, five a day, one more for 10 星币, its 祝福 weakening 疾风终结者 for the next fight; its damage counts to 10万; or its egg for 200 星币) | 新英雄擂台 (the throne) | 疾风终结者's egg |
+| 神兵小盾 (July 2013: six 元素, 10 for 1 星币, bring 小盾 up 10 levels at a time; at 小盾 Lv0, 30, 50, 60 and 80 its foes in turn: 火焰飞侠, 嘉嘉龙王, 猪猪超人, 符文泰坦, 100级小盾; or its egg for 70 星币; its 元素 game, 小盾对对碰, is lost) | 神兵要塞 (神兵小盾) | 小盾's egg |
+| 盾临天下: 小盾进化 (July 2013: 圣盾 Lv100, weakened with 神兵之源 from 神兵阵's maze (three a day) or 1 星币 each: 速度 and 攻击, 防御 and 特防, its level −20, every 能力; beaten, a 小盾 of the bag becomes 圣盾, twice) | 神兵要塞 (盾临天下) | 圣盾 |
+| 小奇凌强者之战 (July 2013: its game against 小奇灵 and 奇灵王, eight a day, one more for 6 星币; 15 wins for its three 勋章; or its egg for 88 星币) | 神兵要塞 (小奇凌强者之战) | 小奇凌's egg |
+| 圣盾奇凌王合体 (July 2013: 圣盾 and 小奇凌 at Lv30 (99 星币 each, or 9 星币 to raise one), 圣盾奇凌王's 攻击 and 防御 lowered by 红水晶 and 黄水晶 from 收集水晶's game (飞天奇奇, three a day) or 2 星币 each; beaten (or 149 星币), the two become 圣盾奇凌王) | the 神兵合体 buttons of the three panels | 圣盾奇凌王 |
+| 裂空菲洛 (April 2014: 重振之试炼, 菲洛 with 伊乐 beside the player (or a 菲洛免战必过牌, or 48 星币); 突破之试炼, 裂空菲洛 with 克丽丝汀 (or 88 星币); then 裂空菲洛, five tries a day, 每4回合转换空间 (or 198 星币)) | 时空裂缝 (空之主宰！裂空菲洛！) | 菲洛's egg |
+| 菲洛的迷阵 (April 2014: the 迷阵 of 光石之阵's kind, ten runs a day, 5 生命能量; 菲洛好感 for 菲洛免战必过牌 (90, once), 晶币×1000 and 经验×1000 (10 each); its 学习力果 are lost) | 时空裁决场 (菲洛的迷阵) | 菲洛免战必过牌 |
+| 乐酷乐酷 (April 2014: 方块能量 from its 连连看 game, five a day, or 2 星币 each, rebuild its six parts (20, 15, 10, 10, 12, 12), each with 经验) | 时空裁决场 (机械军团！乐酷乐酷！) | 乐酷乐酷's egg |
+| 暗影匣 (April 2014: its game of 组件 linking the 暗影流沙, 10 at most a game, five a day, or 1 星币 each; 100 fill the 流光沙漏) | 时空钟摆, 暗影时盘 (挑战暗影匣) | 小暗夜's egg |
+| 帝夜奇纳 (April 2014: three 幻境 in turn, five tries a day: 荣耀, 暗黑角龙 with 奇纳 beside the player (or 48 星币); 夺魂, 暗影魔将 and 黑化奇纳 with 裂空菲洛, 10 光明能量 a loss, full a win (or 1 星币 each left); 心魔, 帝夜奇纳 Lv100 (or 198 星币)) | 光影时盘 (时之主宰——帝夜奇纳) | 奇纳's egg |
+| 盼达博士的心愿 (May 2014: the city rebuilt with 数码能源石, 10 a day, 1–3 能源 each, in four areas of 30, 45, 75 and 100 能源, or 2 星币 each 能源; each area's 奖品 on the way (摇摇果实 and other 果实, 20000 晶币, 性格改造-特攻, 天赋重组胶囊, 万众天赋果, 双倍经验器, the 战术卡 盼达巨炮); three more 专属紫装 for 90, 100 and 90 星币; 供电站's 小能量果 and 光之印 are not kept) | 数码迷城 (盼达博士的心愿) | 盼达博士's egg |
+| 斗士豪达 (May 2014: four 历险 in turn: 奥拉奇遇's three questions, 圣光血脉 (盼达博士), 迷城之战 (two 魔小兵, then 魔大将), 热血乾坤 (斗士豪达 Lv100), five tries a day, each passed for 28, 48, 88 and 198 星币; the 斗士豪达 lent for the second and third is not kept: one's own 亚比 fight) | 数码迷城 (铁拳之怒——斗士豪达) | 斗士豪达's egg |
+| 魔戒邪灵 (April 2013, again from September 2013: 魔戒邪灵 Lv80, five tries a day; or its egg for 200 星币) | 魔戒大殿 (魔戒邪灵) | 魔戒邪灵's egg (of 魔戒幼灵) |
+| 莓子的机关大作战 (July 2014: its game, 莓子's four 机关 against the waves, three free a day, more for 5 星币; at 5 waves 高级摇摇果实, at 15 莓子's egg; the 10 waves' 速度学习力果 and the later 珍奇强化星砂 are lost) | 接天之廊 (莓子机关大作战) | 莓子's egg |
 | 光石之阵's 迷阵 (November 2013: four 关 of bubbles, 光石, 经验 and 晶币, ten runs a day, 5 生命能量, one back a minute or for 星币; 光石 for 达蒙's egg, 100 晶币 or 500 经验; its furniture and 学习力果 are lost) | 光石之阵 (闯关！光石迷阵) | 达蒙's egg |
+| 挑战瞳灵 (November 2013: 天怒 and 天煞 Lv80 first, then 瞳灵 Lv100, five tries a day; 瞳术封印 seal 天怒 or 天煞 or bless the bag for one fight, 10, 30 or 50 of them; 1 星币 each; or its egg for 200 星币) | 瞳术道馆 | 瞳灵's egg |
+| 灵兽保卫战 (its game, ten a day, three minutes between, or 1 星币 a minute left: the 瞳术封印, 晶币 and 经验 caught) | 瞳术道馆 | 瞳术封印 |
+| 天怒挑战 (a draw of the round 天怒 bursts out and its 法杖 (速度 and 100 体力 a round; 双攻; both and 200), the 法杖 taken away for 10 星币; five tries a day, one more for 10 星币; 6 星焱碎片 a win, 1 a loss, 5 星币 each) | 瞳术道馆 (天怒天煞之试炼) | 30 for 天怒's egg, once |
+| 天煞挑战 (幻象格杀者 and 疾风终结者 Lv80 each beaten once to leave 天煞 and again to fight beside the player, or 20 and 40 星币; 天煞 Lv100 with those left; five tries a day; or its egg for 160 星币) | 瞳术道馆 (天怒天煞之试炼) | 天煞's egg |
+| 疾星特训 (疾星 Lv60, five tries a day, or 120 星币: 星仔 Lv1; ten 特训 a day against 疾星 of Lv40–120, or 10–100 星币 each: 等级 to 40, 60, 80, 100, 天赋 to 百里挑一 … 王者无敌, 攻击 and 速度 学习力 to 255 each) | 纵星道馆 | 星仔, trained |
+| 开启六芒星阵 (the six 亚比 around the 星阵 fought until each is of its place's 系, five rounds a day, timed and ranked; a round begun again for 5 星币) | 纵星道馆 | 5–20 星之水晶 and 5000–20000 经验 a round |
+| 挑战星皇 (星皇 Lv100 with its four 星神: 每8回合偷取1级双防, 30%闪避, 技能威力+60%, 每5回合令对手害怕; each sealed for good with 8–15 星之水晶, 3 星币 each; or its egg for 200 星币) | 纵星道馆 | 星皇's egg |
 | 武神战争: 黄巾军旗 (黄巾战魂 from 恶人山道's 黄巾小兵; 注入 to make a 黄巾小兵 张角 or 张梁), 关羽, 赵云, 张飞, 诸葛亮, 吕布, 刘备, 将军令 (five a day), 将军榜 | 武神大陆 | the generals' eggs |
 
 The wild 亚比 of these planets drop the items the activities need (弹珠,
@@ -486,7 +512,10 @@ Tasks 135, 140 and 150, after the official walkthrough of December 2011:
 
 ### Story, side and guide quests
 
-After the newbie quest the task panel offers these 225 quests. Each runs its
+After the newbie quest the task panel offers these 225 quests. It lists them all as the 2013
+panel did: 最新探索 the quests that can start and those being done, 奥拉历险 every quest by place
+and area (each marked new, 进行中, 已完成 or locked while the one before is not done); a quest's
+own pictures, 现在GO就去 and its 任务奖励 on the right (the panel is drawn: its art is lost). Each runs its
 own original script (`taskext/task<id>`), with its films, comics and panels.
 The newbie quest, 1214 and 1219 are played from start to end by the
 automated tests; for the other quests the tests open the first step. Quests whose script needs a service the
@@ -1027,7 +1056,7 @@ upload or a later copy. Not every game was played to its end in testing.
 | 云霄飞车 | `gameCarSurf` | `game/carsurf` | 后期文件 |
 | 路比跳音符 | `gameLubiJump` | `game/lubigame` | 后期文件 |
 | 王子记忆翻牌 | `gameMemoryCard` | `game/memorycard` | 2013 年或更早 |
-| 飞天奇奇 | `gameFlyingQiQi` | `game/flyingqiqi` | 后期文件 |
+| 飞天奇奇 (收集水晶, 圣盾奇凌王合体's) | `gameFlyingQiQi` | `game/flyingqiqi` | 2013 年或更早 |
 | 极限投篮王 | `gameYaYaSlamDunk` | `game/yayaslamdunk` | 2013 年或更早 |
 | 炮打外星人 | `gameHitAlien` | `game/hitalien` | 2013 年或更早 |
 | 疯狂的水果 | `gameFlyingFruit` | `game/flyingfruit` | 后期文件 (its code compiled again without the later services it waited for) |
@@ -1280,7 +1309,12 @@ run pays 晶豆, as its end panel says.
   among them). 奥拉展馆's 奥拉星图书: the bookshelf of 2011 and its nine books (亚比秘籍,
   亚比图鉴, 奥拉小说, 奥拉总动员 2–4, 奥拉决胜全书, 时空制霸全书, 亚比究级秘传), each with all
   its pages. The 奥拉新闻 of January 2013 (第128期) with its contents: one list at a time,
-  turned with its arrows, the page shown lit, a line clicked turning to its page.
+  turned with its arrows, the page shown lit, a line clicked turning to its page; the side lists of
+  the later issues (热点活动, 热血战斗, 开心互动, 奥拉投稿, 精彩预告 …) turn to their pages too. A page's
+  buttons do what the catalog service of the time did: a place's (btnclose_<room>) closes the 周刊
+  and goes there when the room is in this world, a panel's (任务, 蓝宝石新闻, 天界十二宫, 商城, 亚比图鉴,
+  挑战之旅, 游戏王 …) opens it; links to 百田's site, 密保 and the lost HELLO提问 do nothing. Its games
+  (找不同, 涂色, 猜一猜) give their 奖励 once an issue (500 经验 and 300 晶币: RECONSTRUCTED).
 - The 百田大剧场 with the films that survive: 奥拉星2周年 (July 2012) and the
   战队 film, played in the game (their FLVs), first among 奥拉视频, and the videos of 奥拉星's site of 2012 with
   the 三周年 films of July 2013 (229: 百田's 奥拉视频 with the 2nd and 3rd 周年庆 films, 副本攻略,
@@ -1311,7 +1345,7 @@ run pays 晶豆, as its end panel says.
 
 - With other players (联机模式, docs/MULTIPLAYER.md): 好友, 组队 (its 2010 menu and
   windows), 组队挑战 (a team's battles, 副本 and 时空隧道), visiting homes, chat, 射击,
-  亚比对战 and mods together work; 战队, 兵团 and trading do not.
+  亚比对战 and mods together work; trading does not. 师徒, 战队 and 兵团 are left out of the revival.
 - Daily tasks, the NPC guide.
 - Most time-limited activities of 2012–13 (their panels show
   这个功能还在修复中). Not recovered, their files lost: the 四灵兽挑战 (only later re-runs
@@ -1319,7 +1353,7 @@ run pays 晶豆, as its end panel says.
   much changed survives, and 夜影之渊's button for it is lost); 永夜三巨头 (红魔, 绿焰, 紫渊:
   a team of two or more, its team panel lost). The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
-- The other activities of the areas of 2013–14 (魔戒邪灵's boss, 神兵浮岛's 小盾, 黑翼社's trials, 挑战暗影匣, 天启七星 …):
+- The other activities of the areas of 2013–14 (轰鸣道馆's 雷霆 and 万钧 (teams on the 战队 service), 天启七星 …):
   their panels are in game/ (every file of theirs the CDN still serves), their server is not rebuilt
   yet; their tiles say 这个功能还在修复中. 星辉城池's wild 亚比 is 小星诺; 时空要塞 has none. 天界十二宫's temples 9–12 (奥秘,
   极空, 冰封, 圣古) gave 蓝宝石 a weekly gift box of their 天神's 装备, of the 亚比装备 of mid-2013 the January 2013
@@ -1338,9 +1372,9 @@ run pays 晶豆, as its end panel says.
   特性 (特性晶石, PetCard2: 斗志, 破釜沉舟, 上古之印 …; 奥拉周刊 101 of July 2012) is not
   there; the bag is the earlier 2012 one (信息, 道具, 装扮, 战术卡).
 - Some later copies of mini games ask at their end for the bonus of a later activity, or load
-  its panel or film (粽子大作战, 飞天独角兽, 灵兽保卫战, 对决无双, 飞天奇奇, 欢乐萌果果, the
-  生态园 保卫战 games' 排行榜): the bonus is none, and its panels and films are stand-ins that show
-  nothing. 斗魂小星猴's surviving copy is the March 2013 activity's (it reads that activity's
+  its panel or film (粽子大作战, 飞天独角兽, 对决无双, 欢乐萌果果, the 生态园 保卫战 games'
+  排行榜): the bonus is none, and its panels and films are stand-ins that show nothing. 飞天奇奇
+  is 圣盾奇凌王合体's 收集水晶 and opens its panel. 斗魂小星猴's surviving copy is the March 2013 activity's (it reads that activity's
   小星猴 and asks its server), and 皇牌空战 needs its lost multiplayer server. 开心餐厅 and
   奥拉大战达斯特 are lost.
 - 风暴星系's two mini games, 天降神饼 (斗魂平原) and 斗魂小星猴 (虚无长廊): the
