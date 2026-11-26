@@ -229,7 +229,7 @@ repeat a value counts as the value).
 | `casekill.ts` | 幻象格杀者 (September 2013, 幻象海底): the day's draws of its five 幻境, one chosen for 星币, each 幻境 as a boss trait or the bag's stats (statusEvery, mineHeal, bagUp), the 奖励 at 1, 3 and 5 wins or for 星币 (HolidayExtension Killer_1–4, fight handler killer0913) |
 | `godice.ts` | 神兵浮岛's 神兵合体 (July 2013): 神兵小盾 (元素, 小盾's level, its five foes, 130712Shield_*), 小盾进化 (神兵阵's 神兵之源, 圣盾's weakenings, the evolution, StShield_1–9), 小奇凌强战 (its game's wins, 130726Power_*) and 圣盾奇凌王合体 (水晶 from 收集水晶's game, 圣盾奇凌王's 攻击 and 防御, the 合体, 130726Fuse_*) |
 | `macross.ts` | 时空要塞's activities of April 2014: 裂空菲洛 (its 试炼, the first two team battles with a helper, the third's 转换空间 as a boss trait, skysplitfl0411-*), 菲洛的迷阵 (mazy.ts, StrongerFeiluo140404_*), 乐酷乐酷 (方块能量, its parts, 140404Cool_*), 暗影匣 (暗影流沙 and the 沙漏, 140425DarkSpirit_*), 帝夜奇纳 (its three 幻境, the first two team battles with a helper, KingNight140425_*) |
-| `holyarea.ts` | 云空之国's activities of May 2014: 盼达博士的心愿 (数码能源石, the four areas and their 奖品, the 专属紫装, PandaDoc_1–5), 斗士豪达 (its four 历险, 140509FighterHaoDa_*), 数码迷城大冒险 (the 实验室's times and floors, 实验室奖章 and its 兑换, 140509DM_*), 艾恩皇子的复国之路 (its four 篇章, 艾恩's levels, KingBack140501_*), 极影艾恩 (极影之力, the three 试炼, the 数码进化, 140509AynEvo_*), 圣纹艾恩 (昼夜灵力 from 飞翔的艾恩, the 圣纹爆发's level and 天赋, 140516HolyAyn_*), 天极宝藏洞 (its floors, 石台, 石板, BOSS and 宝石, 140516Hole_*), 天极鲸 (its three 考验, 140516Whale_*) |
+| `holyarea.ts` | 云空之国's activities of May 2014: 盼达博士的心愿 (数码能源石, the four areas and their 奖品, the 专属紫装, PandaDoc_1–5), 斗士豪达 (its four 历险, 140509FighterHaoDa_*), 数码迷城大冒险 (the 实验室's times and floors, 实验室奖章 and its 兑换, 140509DM_*), 艾恩皇子的复国之路 (its four 篇章, 艾恩's levels, KingBack140501_*), 极影艾恩 (极影之力, the three 试炼, the 数码进化, 140509AynEvo_*), 圣纹艾恩 (昼夜灵力 from 飞翔的艾恩, the 圣纹爆发's level and 天赋, 140516HolyAyn_*), 天极宝藏洞 (its floors, 石台, 石板, BOSS and 宝石, 140516Hole_*), 天极鲸 (its three 考验, 140516Whale_*), 荒之雪原大冒险 (the room's 封印, its game, 抽奖 and 兑换, SnowLand_*), 烈魄——剑魄之炼 (苏醒之力, the 剑之试炼 and the 奖励, SoulBlade_*) |
 | `mazy.ts` | the 迷阵 of MazyPassPanel and CollectBubble (生命能量, the 关's bubbles, the prizes): 光石之阵's (newheroking.ts) and 菲洛's (macross.ts) |
 | `xieling.ts` | 魔戒邪灵 (April 2013, its September run, 魔戒大殿): the day's tries, its egg won or for 星币 (HolidayExtension 20130426_XL1, XL3, fight handler holiday.xielingboss20130426) |
 | `meizi.ts` | 莓子的机关大作战 (July 2014, 天启神界): free games a day or for 星币, the waves' marks and their 奖励 (HolidayExtension MGF-140718_p, _e, _be, _s) |
@@ -491,7 +491,7 @@ rebuilt classes match.
 | `PathGrid` | A* on a 10 px grid of the obstruction layer, 8 neighbours, no corner cutting, the path pulled tight |
 | `Movable`, `PlayerBase`, `Player`, `ScenePlayer`, `PlayerManager` | players in the scene: walking, depth sorting, avatars, names (a scene's own figure, not a player in the room, shows none), the following 亚比; `Movable` (empty) is there because the 2012 modules that extend the scene's players name it among their classes' ancestors |
 | `MouseControlStrategy`, `ClickAndHitHelper` | click to walk; walk up to a target, then act |
-| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, NPC menus, buttons whose later handler is missing, a room's lost list of resource services (命运道馆's 命运玩偶, activity121122/fate/fatedoll: started with the room, disposed as it is left); later copies' buttons for later activities hidden (试炼平台's 勇者之路, 炫光森林's 炫光武器) or sent where they went in 2012 (挑战平台's 魔方迷宫: the room cubemansion) |
+| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, NPC menus, buttons whose later handler is missing, a room's lost list of resource services (命运道馆's 命运玩偶, activity121122/fate/fatedoll; 荒之雪原's 副本's, activity140523/adventureofsnowland/snowland: started with the room, disposed as it is left); later copies' buttons for later activities hidden (试炼平台's 勇者之路, 炫光森林's 炫光武器) or sent where they went in 2012 (挑战平台's 魔方迷宫: the room cubemansion) |
 | `PetFunctionShortcut`, `KMPlayer`, `SceneLoad_Helper`, `FunCallInfo` | main-domain classes of the lost 2013 play.swf that era and later modules name: the activities' panels' 背包, 治疗 and 仓库 (the 道馆, 玩偶迷阵, 幻极's summon), 乐乐快跑's 剧情 film, quest 724's way to 崩坏的上古神殿 |
 
 The namespace `mmo.play.scene.revival` holds the members the revival adds
@@ -574,7 +574,7 @@ the 2013 libraries do not have. They are handled in these ways:
   late 2013 `ImperialSecretHelper` (the later 秘籍 panel: it opens nothing); `LaterTipsMgr`, the
   2013 `TipsManager` with the later `addMaterialTips` (the names of a panel's `mTips_<type>_<id>`
   pictures, from the materialdata tables) and `replaceTips`, which 贝克多芬's, 幻象格杀者's, 暗影匣's,
-  菲洛的迷阵's, 盼达博士的心愿's, 数码迷城大冒险's, 艾恩皇子的复国之路's, 极影艾恩's and 天极宝藏洞's panels ask for (their
+  菲洛的迷阵's, 盼达博士的心愿's, 数码迷城大冒险's, 艾恩皇子的复国之路's, 极影艾恩's, 天极宝藏洞's, 荒之雪原大冒险's and 烈魄's panels ask for (their
   `TipsManager` renamed); `LaterBonusShow`, the later `ShowBonusHelper.showBonus`, which goes on to its
   callback when there is no 奖励 (数码迷城大冒险's 实验室 leaves the room there; it, 艾恩皇子的复国之路 and
   极影艾恩 and 天极宝藏洞 have their `ShowBonusHelper` renamed); the later interface `IClosePanel`, which 吃货斑比's and 小盾's
@@ -697,7 +697,8 @@ during a battle and remembers the music switch.
 `tasknpc/npc<id>`, and opens conversations with choices, actions and scene
 changes. Scene NPCs are always shown; task NPCs only while a quest has a
 conversation for them. Names and greetings come from the later
-`task/tasknpcdefine` data.
+`task/tasknpcdefine` data. A conversation opens under a message box already open, or, while the
+fighting layer is the one shown, on its top (a later panel kept there opens it: 烈魄's 剑之试炼).
 
 `task/taskservice` keeps quest state with the 2013 TaskExtension protocol
 (10-0 to 10-5). `task/taskextmanager` loads each scene's quest scripts
@@ -893,9 +894,9 @@ The special 暴击 pictures of 2013–14 (a 亚比's portrait over the screen, �
 (FightCriEffectConfig's specialIdArr, empty in the later client): none of numbers 1–2400 is
 on the game's server any more, nor the 超系 portraits (`pet/degeneratorsuperpomovie`).
 
-Wild 亚比 (`pet/wildpetservice`) walk in 125 rooms; the list per room comes
+Wild 亚比 (`pet/wildpetservice`) walk in 126 rooms; the list per room comes
 from the November 2012 world map and the later location table, and for the
-story rooms of 风暴星系, 星辉城池 and 炫光森林 from `tools/data/wildpets-extra.json` (its sources per
+story rooms of 风暴星系, 星辉城池, 炫光森林 and 荒之雪原's 副本 from `tools/data/wildpets-extra.json` (its sources per
 亚比); a wild 亚比 after the 2013 tables (小星诺) wears its later walking figure. The
 following 亚比 wears its walking figure (`PetClothesMap` → `skin/a0<id>`)
 or, without one, its large picture, and the 亚比装扮 it wears: the follow variable's dress

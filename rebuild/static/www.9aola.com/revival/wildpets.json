@@ -1702,6 +1702,15 @@
 "rate": 0
 }
 ],
+"snowland": [
+{
+"raceId": 10,
+"min": 30,
+"max": 35,
+"common": 1,
+"rate": 0
+}
+],
 "starsea1": [
 {
 "raceId": 540,

@@ -87,6 +87,10 @@ package mmo.control
          // 天极宝藏洞's (the egg of 小卡加), as its 兑换 names it; 天极鲸's (of 小天鲸).
          [2077, "水魔将卡加亚比蛋", 0],
          [2075, "天极鲸亚比蛋", 0],
+         // 荒之雪原大冒险's (of 云空小骑), as its 冰原石 name it.
+         [2087, "云空战骑亚比蛋", 0],
+         // 烈魄——剑魄之炼's (of 烈魄 itself), as its panel names it.
+         [2085, "烈魄亚比蛋", 0],
          // 黑翼社's (blackwing.ts): 天怒挑战's, 天煞挑战's, 挑战瞳灵's and 挑战星皇's, as their panels name them.
          [1791, "天怒亚比蛋", 0],
          [1793, "天煞亚比蛋", 0],

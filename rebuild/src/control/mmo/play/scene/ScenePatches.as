@@ -433,6 +433,11 @@ package mmo.play.scene
                      Panel_Helper.loadResAndShow("activityres/activity140430/aienprince/aienprince", "mmo.activity140430.aienprince.main.AiEnPrinceMain");
                   });
                   break;
+               case "snowland":
+                  // 荒之雪原 (May 2014, 荒之雪原大冒险): its 封印, 冰原石 game and fights are the activity's own
+                  // service of the room (adventureofsnowland/snowland, SnowlandDocClass).
+                  roomRes("activityres/activity140523/adventureofsnowland/snowland", "mmo.activity140523.adventureofsnowland.main.SnowlandDocClass", "snowland");
+                  break;
                case "newheroking3":
                   // 幻象格杀者 (September 2013); its tile is lost: the 亚比 itself, in 幻象海底 (幻象孤岛),
                   // opens its panel (RECONSTRUCTED place).
@@ -721,39 +726,48 @@ package mmo.play.scene
 
       /**
        * 命运玩偶 in the 命运道馆 (activity121122/fate/fatedoll of November 2012, an IResourceService of
-       * the room: the scene's list of them is lost): started as the room is shown (it asks its 命运,
-       * Dark_4), told the scene is up once it has its answer, disposed as the room is left. Its
-       * dolls, its walk and its looks follow the 命运 the doll's panel (fatedollpanel) turns up.
+       * the room: the scene's list of them is lost). Its dolls, its walk and its looks follow the 命运
+       * the doll's panel (fatedollpanel) turns up.
        */
       private static function fateDoll():void
       {
-         var asked:* = SceneManager.getInstance().loadedSceneInfo;
-         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveFateDoll);
-         ResScheduler.getResource("activityres/activity121122/fate/fatedoll", function(svc:*):void
-         {
-            if (svc == null) return;
-            if (SceneManager.getInstance().loadedSceneInfo != asked || fate != null)
-            {
-               if (svc != fate) try { svc.dispose(); } catch (e0:Error) {}
-               return;
-            }
-            fate = svc;
-            svc.addEventListener(ResourceServiceEvent.onInited, function(e:Event):void
-            {
-               if (fate == svc) try { svc.onSceneInited(); } catch (e1:Error) { RLog.error("fatedoll: scene", e1); }
-            });
-            try { svc.init(); } catch (e2:Error) { RLog.error("fatedoll: init", e2); }
-         }, "mmo.activity121122.fate.fatedoll.FateDoll");
+         roomRes("activityres/activity121122/fate/fatedoll", "mmo.activity121122.fate.fatedoll.FateDoll", "fatedoll");
       }
 
-      private static var fate:*;
-
-      private static function leaveFateDoll(e:Event):void
+      /**
+       * A room's IResourceService (the later scene list that named them is lost): started as the room
+       * is shown (init: it asks the server what it needs), told the scene is up once it is ready
+       * (onInited), disposed as the room is left.
+       */
+      private static function roomRes(url:String, cls:String, what:String):void
       {
-         SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveFateDoll);
-         var svc:* = fate;
-         fate = null;
-         if (svc != null) try { svc.dispose(); } catch (e0:Error) { RLog.error("fatedoll: dispose", e0); }
+         var asked:* = SceneManager.getInstance().loadedSceneInfo;
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveRoomRes);
+         ResScheduler.getResource(url, function(svc:*):void
+         {
+            if (svc == null) return;
+            if (SceneManager.getInstance().loadedSceneInfo != asked || roomSvc != null)
+            {
+               if (svc != roomSvc) try { svc.dispose(); } catch (e0:Error) {}
+               return;
+            }
+            roomSvc = svc;
+            svc.addEventListener(ResourceServiceEvent.onInited, function(e:Event):void
+            {
+               if (roomSvc == svc) try { svc.onSceneInited(); } catch (e1:Error) { RLog.error(what + ": scene", e1); }
+            });
+            try { svc.init(); } catch (e2:Error) { RLog.error(what + ": init", e2); }
+         }, cls);
+      }
+
+      private static var roomSvc:*;
+
+      private static function leaveRoomRes(e:Event):void
+      {
+         SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leaveRoomRes);
+         var svc:* = roomSvc;
+         roomSvc = null;
+         if (svc != null) try { svc.dispose(); } catch (e0:Error) { RLog.error("room resource: dispose", e0); }
       }
 
       private static function master(info:SceneInfo, m:Array):void
@@ -903,7 +917,7 @@ package mmo.play.scene
          watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          apocsevenstar: ["mcbuttonview"],
          deepsea0: ["btnBJ"], deepsea1: ["btnbbxh"], deepsea2: ["btnNumberMaze"], deepsea3: ["btnxlk"],
-         holyarea4: ["btnAdventureOfSnowland", "btnHRAE", "btnliepo"],
+         holyarea4: ["btnHRAE"],
          holyarea5: ["btnmelee", "btnShengYuJianDi"],
          // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).
          zodiac10: ["btnTrain"], zodiac11: ["btnTrain"], zodiac12: ["btnTrain"], zodiac13: ["btnTrain"]

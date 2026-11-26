@@ -608,6 +608,23 @@
      ]
     }
    ]
+  },
+  "snowland": {
+   "pets": [
+    {
+     "raceId": 10,
+     "name": "朵朵兔",
+     "min": 30,
+     "max": 35,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "activityres/activity140523/adventureofsnowland (荒之雪原大冒险, the room snowland of May 2014): \"雪冰晶可以通过击败朵朵兔获得\"",
+      "points: the later WildPetLocationMap's snowland"
+     ]
+    }
+   ]
   }
  }
 }

@@ -141,8 +141,10 @@ package mmo.tasknpc
          this.iconId = iconId;
          build();
          // Under whatever is already open on top (a 购买成功 message box …),
-         // so that can still be closed.
-         LayerManager.getBaseTop().addChildAt(this, 0);
+         // so that can still be closed. While the fighting layer is the one shown (a later activity's
+         // panel kept there opens the talk and stays under it: 烈魄's 剑之试炼), on its top.
+         if (LayerManager.getCurrentLayer() != LayerManager.BASE_LAYER) LayerManager.getFightingTop().addChild(this);
+         else LayerManager.getBaseTop().addChildAt(this, 0);
          TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_START_NPC_TALK, {npcId: npcId}));
       }
 

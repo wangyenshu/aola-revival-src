@@ -796,6 +796,7 @@
       <r nm="macross8" rm="macross8" swf="scene/macross/macross8" desc="X隐地" cansearch="true" mu="music/jiabistar.mp3" ms="macross"/>
       <r nm="holyarea1" rm="holyarea1" swf="scene/holyarea/holyarea1" desc="数码迷城" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="preciouscavesc" rm="preciouscavesc" swf="scene/activitytempscene/preciouscavesc/preciouscavesc" desc="天极宝藏洞" cansearch="false" mu="music/themepark.mp3" ms="holyarea"/>
+      <r nm="snowland" rm="snowland" swf="scene/activitytempscene/snowland" desc="荒之雪原" cansearch="false" mu="music/themepark.mp3" ms="holyarea"/>
       <r nm="roomescapescene" rm="roomescapescene" swf="scene/activitytempscene/roomescape/roomescapescene" desc="数码迷城大冒险" cansearch="false" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="holyarea2" rm="holyarea2" swf="scene/holyarea/holyarea2" desc="天极之岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="holyarea3" rm="holyarea3" swf="scene/holyarea/holyarea3" desc="夜之天极岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>

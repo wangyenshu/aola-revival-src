@@ -193,6 +193,18 @@ mkdir -p "$W/activityres/activity140516/preciouscave"
 python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
   --note "activity140516 preciouscave: TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
   "$(art activityres/activity140516/preciouscave/preciouscave.swf)" "$W/activityres/activity140516/preciouscave/preciouscave.swf%3F1210"
+# 荒之雪原大冒险 (activity140523/adventureofsnowland) asks TipsManager.addMaterialTips (LaterTipsMgr) and the
+# later ProgressFullSprite.lockScreen/unlockScreen (show/close).
+mkdir -p "$W/activityres/activity140523/adventureofsnowland"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity140523 adventureofsnowland: TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity140523/adventureofsnowland/snowland.swf)" "$W/activityres/activity140523/adventureofsnowland/snowland.swf%3F1210"
+# 烈魄——剑魄之炼 (activity140523/liepo) asks TipsManager.addMaterialTips (LaterTipsMgr) and the later
+# ProgressFullSprite.lockScreen/unlockScreen (show/close).
+mkdir -p "$W/activityres/activity140523/liepo"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity140523 liepo: TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity140523/liepo/lp_main.swf)" "$W/activityres/activity140523/liepo/lp_main.swf%3F1210"
 # 奋起吧，圣纹艾恩！ (activity140516/ae) shows the 圣纹爆发's 奖励 with the later ShowBonusHelper (LaterBonusShow).
 mkdir -p "$W/activityres/activity140516/ae"
 python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \

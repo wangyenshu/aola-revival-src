@@ -16,6 +16,7 @@ package mmo.wildpet
    import mmo.interfaces.InitServiceEvent;
    import mmo.interfaces.pet.fight.IWildPet;
    import mmo.interfaces.pet.fight.PetFightEvent;
+   import mmo.play.scene.FBSceneInfo;
    import mmo.play.scene.SceneInfo;
    import mmo.play.scene.SceneManager;
    import mmo.play.scene.SceneManagerEvent;
@@ -92,11 +93,14 @@ package mmo.wildpet
          info = null;
       }
 
-      /** A 副本 room: its service places the room's own 亚比 (fb_3, generatePetsAtCurrentScene); the room's wild ones are not asked for. */
+      /**
+       * A 副本 room: its service places the room's own 亚比 (fb_3, generatePetsAtCurrentScene); the room's wild
+       * ones are not asked for. An activity's temporary room (荒之雪原's 副本) asks as any room.
+       */
       private static function inFB():Boolean
       {
          var si:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
-         return si != null && si.isFB;
+         return si != null && si.isFB && !(si is FBSceneInfo && FBSceneInfo(si).isTemp);
       }
 
       private function onAppearTime(e:TimerEvent):void

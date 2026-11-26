@@ -192,6 +192,9 @@ export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
   msevenstar5: { 779: [489, 1] },
   msevenstar6: { 779: [489, 1] },
   bingxuestar4: { 751: [760, 1] },
+  // 荒之雪原大冒险's 雪冰晶 (holyarea.ts): "雪冰晶可以通过击败朵朵兔获得" (one a win: RECONSTRUCTED), the 朵朵兔
+  // of 荒之雪原.
+  snowland: { 10: [1304, 1] },
 };
 
 const actsOf = (o: ActsOwner): ActsRec => (o.planetActs ??= {});

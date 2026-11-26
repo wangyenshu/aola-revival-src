@@ -3,13 +3,17 @@ package mmo.common.utils.tips
    import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
    import flash.utils.getDefinitionByName;
+   import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.material.IMaterialFactory;
+   import mmo.interfaces.material.IMaterialService;
 
    /**
     * REVIVAL. The 2013 TipsManager for the later panels that also ask its addMaterialTips (the tips of
     * the 道具 a panel shows, by their names: 贝克多芬's of 2013, activity130627/beethoven/mainpanel);
     * their calls to TipsManager come here (rebuild/build/all.sh renames the class in them). The
     * other methods go to TipsManager; addMaterialTips names the panel's mTips_<type>_<id> pictures
-    * (道具, 亚比蛋, 战术卡, 晶币) by the materialdata tables.
+    * (道具, 亚比蛋, 战术卡, 晶币) by the materialdata tables, other kinds (the zoo's animals and 饲料)
+    * by their material services.
     */
    public class LaterTipsMgr
    {
@@ -75,11 +79,26 @@ package mmo.common.utils.tips
       {
          if (type == "100") return "晶币";
          if (type == "101") return "经验";
-         if (TABLES[type] == null) return null;
+         if (TABLES[type] == null) return serviceName(int(type), int(id));
          try
          {
             var row:Object = Object(getDefinitionByName("mmo.materialdata." + TABLES[type])).data[id];
             return row != null ? String(row.name) : null;
+         }
+         catch (e:Error)
+         {
+         }
+         return null;
+      }
+
+      private static function serviceName(type:int, id:int):String
+      {
+         try
+         {
+            var f:IMaterialFactory = ServiceContainer.getService(IMaterialFactory) as IMaterialFactory;
+            var s:IMaterialService = f ? f.getService(type) : null;
+            var m:Object = s ? s.getMaterialById(id) : null;
+            return m != null && m.name ? String(m.name) : null;
          }
          catch (e:Error)
          {

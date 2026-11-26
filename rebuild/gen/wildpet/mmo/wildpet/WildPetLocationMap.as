@@ -100,6 +100,7 @@ package mmo.wildpet
          m["siwude5"] = [new Point(420,380), new Point(600,350), new Point(750,330), new Point(630,130), new Point(410,180)];
          m["siwude6"] = [new Point(220,360), new Point(300,400), new Point(350,300), new Point(400,300), new Point(650,250)];
          m["skycity4"] = [new Point(450,350), new Point(600,400), new Point(700,400), new Point(750,350)];
+         m["snowland"] = [new Point(698,366), new Point(698,423), new Point(453,366), new Point(453,423)];
          m["starsea1"] = [new Point(720,190), new Point(450,430), new Point(550,300), new Point(500,230)];
          m["starsea2"] = [new Point(590,230), new Point(750,230), new Point(680,350), new Point(870,275), new Point(850,410)];
          m["starsea3"] = [new Point(160,500), new Point(270,400), new Point(200,300), new Point(350,100), new Point(600,50)];

@@ -89,6 +89,34 @@
 //   140516Whale_buy {}     -> {r}
 //   startFight(99, {handler: "140516Whale"})
 //
+// 荒之雪原大冒险 (activityres/activity140523/adventureofsnowland, 荒之雪原's btnAdventureOfSnowland): its 副本
+// (the room snowland), five times a day; its wild 朵朵兔 bring 雪冰晶, 5 of which open a 封印's 镶嵌冰原石 game (a 冰原石碎片
+// a row filled, all five rows the 封印 open); the 亚比 of the four 封印 (魔小兵, 魔大将, 魔大将, 魔小兵), then 云空战骑,
+// each for 冰原石; 10 碎片 a turn of the 抽奖, 20 冰原石 云空战骑's egg; 碎片 and 冰原石 bought (2 and 8 星币):
+//   SnowLand_1 {}            -> {left}          the times left today
+//   SnowLand_7 {}            -> {flag, flag2}   the 封印 opened, the 封印 beaten (bits)
+//   SnowLand_2 {}            -> {}              a time used, the 封印 closed again
+//   SnowLand_3 {id}          -> {res}           1: the game of 封印 id begun, 5 雪冰晶 taken
+//   SnowLand_4 {count}       -> {count, bn}     the game's rows filled (game.swf)
+//   startFight(99, {handler: "SnowLand", id})  the 亚比 of 封印 id (4: 云空战骑)
+//   SnowLand_5 {}            -> {index, bn}     the 抽奖 (LuckyDrawPanel, clockwise from the top)
+//   SnowLand_6 {}            -> {bn}            云空战骑's egg
+//   SnowLand_8 {id, num}     -> {res}           碎片 (id 0) or 冰原石 (1) bought
+//
+// 烈魄——剑魄之炼 (activityres/activity140523/liepo, 荒之雪原's btnliepo): 苏醒之力 to 100 from 剑之试炼 drawn in
+// turn, five minutes between: 剑之壁 (lp_game0, 5), 剑之灵 (lp_game1, a 剑灵 each, 15 at most), 剑之魂 (the
+// sleeping 烈魄, 20), or each passed for 5, 15 and 20 星币; 苏醒之力 also 2 星币 each; at 20 and 60 晶币 and
+// 经验, at 100 烈魄's egg, and one more each day after:
+//   SoulBlade_1 {}        -> {egg, count, done, flag, cd}   egg taken today, 苏醒之力, 100 reached, 奖励
+//                            taken (bits), the seconds to wait
+//   SoulBlade_2 {}        -> {id, cd}        a 试炼 drawn (0 剑之壁, 1 剑之灵, 2 剑之魂)
+//   SoulBlade_3 {count?}  -> {count}         the 试炼's game won (剑之灵's 剑灵 count)
+//   startFight(99, {handler: "SoulBlade"})   剑之魂 (20 a win)
+//   SoulBlade_4 {}        -> {res, count}    the 试炼 passed for 星币
+//   SoulBlade_5 {}        -> {res, num}      the wait ended for 星币 (1 a minute)
+//   SoulBlade_6 {}        -> {egg, bn}       the 奖励 reached
+//   SoulBlade_7 {num}     -> {res}           苏醒之力 bought
+//
 // The 2014 server is lost. RECONSTRUCTED: 1 to 3 能源 a 数码能源石, the day's stones made up to 10 when the
 // panel opens (每天登陆都能获得10个), 盼达博士 as its egg; 斗士豪达's levels (盼达博士 Lv80, two 魔小兵 Lv70
 // then 魔大将 Lv80, 斗士豪达 Lv100) and its five tries a day; 圣光血脉 and 迷城之战 fought by the player's own
@@ -102,7 +130,11 @@
 // Lv70–90 by floor), 2 宝石之力 a win, a 石板's 宝石 as many as it asks of their 力, the BOSS's 珍贵宝石 (1, 2, 3
 // by floor), the "?" 果实 as five of the six 学习力果实. Lost: its 兑换 of 10 珍贵宝石 (a purple orb) and of 6
 // (a card "?"), their pictures without names; 天极鲸's levels (Lv80, Lv90, Lv100) and its five tries a day,
-// 修纳 (剑帝修纳 Lv80); not kept: its 月光's and 日光's 护佑 (免疫 by chance) and their turns every five rounds.
+// 修纳 (剑帝修纳 Lv80); not kept: its 月光's and 日光's 护佑 (免疫 by chance) and their turns every five rounds; 荒之雪原's 朵朵兔 (Lv30–35, one 雪冰晶 a win:
+// planetacts.ts WILD_DROPS), the 封印's levels (魔小兵 Lv50, 魔大将 Lv60, 云空战骑 Lv70), 1 冰原石 a 封印 beaten
+// and 2 for 云空战骑, the 抽奖's chances (the same for each), the 封印 closed again at each time. Lost: the
+// 抽奖's 传说强化星砂 and 珍奇强化星砂 (in no table of 2013); 剑之魂's 烈魄 (Lv70), the five minutes
+// between 试炼.
 
 import { addHandlerFight, addTeamFight, gainExp, type Msg } from "./battle.ts";
 import type { TeamSpec } from "./teambattle.ts";
@@ -249,6 +281,54 @@ export const HOLYAREA = {
       { race: 2076, level: 100 },
     ] as { race: number; level: number; partner?: { name: string; race: number; level: number } }[],
   },
+  snow: {
+    daily: 5,
+    crystal: 1304,
+    perGame: 5,
+    shard: 1287,
+    stone: 1286,
+    /** SnowlandSetting.BuyItemIdList and ItemPriceList: 冰原石碎片 2 星币, 冰原石 8. */
+    buy: [1287, 1286],
+    prices: [2, 8],
+    rows: 5,
+    draw: 10,
+    exchange: 20,
+    egg: 2087,
+    /** The 封印 (SealNameList: 魔小兵, 魔大将, 魔大将, 魔小兵, 云空战骑): the 亚比, its level, the 冰原石 a win. */
+    seals: [
+      { race: 2061, level: 50, stones: 1 },
+      { race: 2062, level: 60, stones: 1 },
+      { race: 2062, level: 60, stones: 1 },
+      { race: 2061, level: 50, stones: 1 },
+      { race: 2088, level: 70, stones: 2 },
+    ],
+    /** The 抽奖's eight, clockwise from the top (LuckyDrawPanel's mTips; null: lost). */
+    wheel: [
+      null,
+      { type: 12, id: 10005, num: 1 },
+      { type: 2, id: 61, num: 1 },
+      { type: 12, id: 10008, num: 1 },
+      null,
+      { type: 2, id: 1286, num: 1 },
+      { type: 100, id: -1, num: 200 },
+      { type: 13, id: 5, num: 1 },
+    ] as ({ type: number; id: number; num: number } | null)[],
+  },
+  liepo: {
+    full: 100,
+    /** Each 试炼's 苏醒之力 (剑之壁, 剑之灵 at most, 剑之魂) and its 星币 to pass it. */
+    gains: [5, 15, 20],
+    passPrices: [5, 15, 20],
+    tokenPrice: 2,
+    waitS: 300,
+    foe: { race: 2085, level: 70 },
+    /** The 奖励 at 20 and 60 苏醒之力: 晶币, 经验; at 100, 烈魄's egg. */
+    marks: [
+      { at: 20, coins: 4000, exp: 15000 },
+      { at: 60, coins: 8000, exp: 30000 },
+    ],
+    egg: 2085,
+  },
   holyAyn: {
     pet: 2079,
     ayn: [2048, 2049],
@@ -268,7 +348,7 @@ export const HOLYAREA = {
   },
 };
 
-/** 数码能源石, 万众天赋果, 实验室奖章 and the 天极宝石 (the January 2013 tables lack them; the client's rows: LaterItems). */
+/** 数码能源石, 万众天赋果, 实验室奖章, the 天极宝石 and 荒之雪原's 冰原石, 碎片 and 雪冰晶 (the January 2013 tables lack them; the client's rows: LaterItems). */
 export const HOLYAREA_ITEM_ROWS: Record<string, [number, number, number, number, number, string]> = {
   "1276": [0, 0, 0, 9999, 0, "数码能源石"],
   "681": [0, 0, 0, 999, 0, "万众天赋果"],
@@ -277,6 +357,9 @@ export const HOLYAREA_ITEM_ROWS: Record<string, [number, number, number, number,
   "1279": [0, 0, 0, 9999, 0, "天极红宝石"],
   "1280": [0, 0, 0, 9999, 0, "天极绿宝石"],
   "1281": [0, 0, 0, 9999, 0, "天极珍贵宝石"],
+  "1286": [0, 0, 0, 999, 0, "冰原石"],
+  "1287": [0, 0, 0, 999, 0, "冰原石碎片"],
+  "1304": [0, 0, 0, 999, 0, "雪冰晶"],
 };
 
 export interface HolyareaRec {
@@ -287,6 +370,10 @@ export interface HolyareaRec {
   ayn?: { day?: string; played?: number; bought?: number; p?: number; st?: number; got?: boolean; waitTo?: number };
   holyAyn?: { p?: number; got?: boolean };
   whale?: { day?: string; used?: number; i?: number };
+  /** 荒之雪原: the day's times, the 封印 opened and beaten (bits), the 封印 whose game is on. */
+  snow?: { day?: string; used?: number; games?: number; wins?: number; game?: number };
+  /** 烈魄: 苏醒之力, the 奖励 taken (bits), the 试炼 drawn, when the next may be (ms), the day of the last egg. */
+  liepo?: { p?: number; flag?: number; trial?: number; waitTo?: number; eggDay?: string };
   cave?: {
     day?: string; used?: number; bought?: number; got?: number[]; today?: number[];
     /** The time in the 宝藏洞: its floor, 宝石之力, BOSS能量, 石板 broken (bits), BOSS beaten. */
@@ -1141,5 +1228,245 @@ export function installHolyarea(world: World, deps: HolyareaDeps): void {
       level: f.level,
       onWin: (w: PetOwner) => (whale(w as HolyareaOwner).i === i ? whalePass(w as HolyareaOwner) : []),
     };
+  });
+
+  // ------------------------------------------------------------ 荒之雪原大冒险
+  const SN = HOLYAREA.snow;
+  const SC = "SnowLand";
+  const snow = (o: HolyareaOwner) => {
+    const r = (rec(o).snow ??= {});
+    if (r.day !== deps.today()) {
+      r.day = deps.today();
+      r.used = 0;
+    }
+    r.games ??= 0;
+    r.wins ??= 0;
+    return r;
+  };
+  const have = (o: HolyareaOwner, id: number) => o.items?.["2"]?.[String(id)] ?? 0;
+  world.xt(`${H}.${SC}_1`, async (ctx) => {
+    const r = snow(await deps.load(ctx));
+    ctx.reply({ left: Math.max(0, SN.daily - (r.used ?? 0)) }, `${SC}_1`);
+  });
+  world.xt(`${H}.${SC}_7`, async (ctx) => {
+    const r = snow(await deps.load(ctx));
+    ctx.reply({ flag: r.games, flag2: r.wins }, `${SC}_7`);
+  });
+  world.xt(`${H}.${SC}_2`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = snow(o);
+    if ((r.used ?? 0) < SN.daily) {
+      r.used = (r.used ?? 0) + 1;
+      r.games = 0;
+      r.wins = 0;
+      delete r.game;
+      await deps.save(o);
+    }
+    ctx.reply({}, `${SC}_2`);
+  });
+  world.xt(`${H}.${SC}_3`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = snow(o);
+    const id = int(ctx.params.id);
+    if (id < 0 || id >= SN.seals.length - 1 || (r.games! >> id) & 1) return ctx.reply({ res: 0 }, `${SC}_3`);
+    if (have(o, SN.crystal) < SN.perGame) return ctx.reply({ res: 2 }, `${SC}_3`);
+    const msgs = [add(o, 2, SN.crystal, -SN.perGame)];
+    r.game = id;
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ res: 1 }, `${SC}_3`);
+  });
+  world.xt(`${H}.${SC}_4`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = snow(o);
+    const id = r.game;
+    if (id === undefined) return ctx.reply({ count: 0, bn: [] }, `${SC}_4`);
+    delete r.game;
+    const count = Math.max(0, Math.min(SN.rows, int(ctx.params.count)));
+    const msgs: Msg[] = [];
+    const bn: Bonus[] = [];
+    if (count) {
+      msgs.push(add(o, 2, SN.shard, count));
+      bn.push({ type: 2, id: SN.shard, num: count });
+    }
+    if (count === SN.rows) r.games! |= 1 << id;
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ count, bn }, `${SC}_4`);
+  });
+  addHandlerFight(world, SC, async (ctx, owner) => {
+    const o = owner as HolyareaOwner;
+    const r = snow(o);
+    const id = int(ctx.params.id);
+    const main = SN.seals.length - 1;
+    const seal = SN.seals[id];
+    if (!seal) return "这里没有封印哦！";
+    if ((r.wins! >> id) & 1) return "你已经打败它啦！";
+    if (id === main ? (r.wins! & 15) !== 15 : !((r.games! >> id) & 1)) return "先解开封印吧！";
+    return {
+      race: seal.race,
+      level: seal.level,
+      onWin: (w: PetOwner) => {
+        const q = snow(w as HolyareaOwner);
+        if ((q.wins! >> id) & 1) return [];
+        q.wins! |= 1 << id;
+        return [add(w as HolyareaOwner, 2, SN.stone, seal.stones)];
+      },
+    };
+  });
+  world.xt(`${H}.${SC}_5`, async (ctx) => {
+    const o = await deps.load(ctx);
+    if (have(o, SN.shard) < SN.draw) return ctx.reply({ index: -1, bn: [] }, `${SC}_5`);
+    const kept = SN.wheel.map((p, i) => (p ? i : -1)).filter((i) => i >= 0);
+    const index = kept[Math.floor(rng() * kept.length)];
+    const p = SN.wheel[index]!;
+    const msgs: Msg[] = [add(o, 2, SN.shard, -SN.draw)];
+    if (p.type === 100) {
+      o.score = (o.score ?? 0) + p.num;
+      msgs.push(["onScoreUpdated", { score: o.score }]);
+    } else {
+      const m = add(o, p.type, p.id, p.num);
+      // A 饲料 (type 13): the zoo asks its 仓库 of the server (97_11); the 2013 client's service of
+      // them makes no new UserMaterial of an onAmountUpdated.
+      if (p.type !== 13) msgs.push(m);
+    }
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ index, bn: [p] }, `${SC}_5`);
+  });
+  world.xt(`${H}.${SC}_6`, async (ctx) => {
+    const o = await deps.load(ctx);
+    if (have(o, SN.stone) < SN.exchange) return ctx.reply({ bn: [] }, `${SC}_6`);
+    const msgs = [add(o, 2, SN.stone, -SN.exchange), ...eggNow(o, SN.egg)];
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ bn: [{ type: 5, id: SN.egg, num: 1 }] }, `${SC}_6`);
+  });
+  world.xt(`${H}.${SC}_8`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const i = int(ctx.params.id);
+    const num = int(ctx.params.num);
+    const id = SN.buy[i];
+    if (id === undefined || num < 1 || num > 99) return ctx.reply({ res: 0 }, `${SC}_8`);
+    if (have(o, id) + num > 999) return ctx.reply({ res: 3 }, `${SC}_8`);
+    if (!pay(ctx, o, SN.prices[i] * num)) return ctx.reply({ res: 101 }, `${SC}_8`);
+    const msgs = [add(o, 2, id, num)];
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ res: 1 }, `${SC}_8`);
+  });
+
+  // ------------------------------------------------------------ 烈魄——剑魄之炼
+  const LP = HOLYAREA.liepo;
+  const LC = "SoulBlade";
+  const liepo = (o: HolyareaOwner) => {
+    const r = (rec(o).liepo ??= {});
+    r.p = Math.max(0, Math.min(LP.full, int(r.p)));
+    r.flag ??= 0;
+    return r;
+  };
+  const lpWait = (r: NonNullable<HolyareaRec["liepo"]>) => Math.max(0, Math.ceil(((r.waitTo ?? 0) - now()) / 1000));
+  /** 苏醒之力 gained (to 100 at most): what it came to. */
+  const lpGain = (o: HolyareaOwner, n: number) => {
+    const r = liepo(o);
+    const before = r.p!;
+    r.p = Math.min(LP.full, before + Math.max(0, n));
+    return r.p - before;
+  };
+  world.xt(`${H}.${LC}_1`, async (ctx) => {
+    const r = liepo(await deps.load(ctx));
+    const eggToday = r.eggDay === deps.today();
+    // Full, the egg of each day: its 奖励 open again on a day it has not been taken.
+    const flag = r.p! >= LP.full && !eggToday ? r.flag! & 3 : r.flag!;
+    ctx.reply({ egg: eggToday ? 1 : 0, count: r.p, done: r.p! >= LP.full, flag, cd: lpWait(r) }, `${LC}_1`);
+  });
+  world.xt(`${H}.${LC}_2`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    if (r.trial === undefined) r.trial = Math.floor(rng() * LP.gains.length);
+    if (!lpWait(r)) r.waitTo = now() + LP.waitS * 1000;
+    await deps.save(o);
+    ctx.reply({ id: r.trial, cd: lpWait(r) }, `${LC}_2`);
+  });
+  world.xt(`${H}.${LC}_3`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    const t = r.trial;
+    let count = 0;
+    if (t === 0) count = lpGain(o, LP.gains[0]);
+    if (t === 1) count = lpGain(o, Math.max(0, Math.min(LP.gains[1], int(ctx.params.count))));
+    if (t === 0 || t === 1) delete r.trial;
+    await deps.save(o);
+    ctx.reply({ count }, `${LC}_3`);
+  });
+  world.xt(`${H}.${LC}_4`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    const t = r.trial;
+    if (t === undefined) return ctx.reply({ res: 0, count: 0 }, `${LC}_4`);
+    if (!pay(ctx, o, LP.passPrices[t])) return ctx.reply({ res: 101, count: 0 }, `${LC}_4`);
+    delete r.trial;
+    const count = lpGain(o, LP.gains[t]);
+    await deps.save(o);
+    ctx.reply({ res: 1, count }, `${LC}_4`);
+  });
+  world.xt(`${H}.${LC}_5`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    const num = Math.ceil(lpWait(r) / 60);
+    if (num && !pay(ctx, o, num)) return ctx.reply({ res: 101, num: 0 }, `${LC}_5`);
+    r.waitTo = 0;
+    await deps.save(o);
+    ctx.reply({ res: 1, num }, `${LC}_5`);
+  });
+  addHandlerFight(world, LC, async (_ctx, owner) => {
+    const r = liepo(owner as HolyareaOwner);
+    if (r.trial !== 2) return "先抽取剑之试炼吧！";
+    return {
+      race: LP.foe.race,
+      level: LP.foe.level,
+      onWin: (w: PetOwner) => {
+        const q = liepo(w as HolyareaOwner);
+        if (q.trial !== 2) return [];
+        delete q.trial;
+        lpGain(w as HolyareaOwner, LP.gains[2]);
+        return [];
+      },
+    };
+  });
+  world.xt(`${H}.${LC}_6`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    const msgs: Msg[] = [];
+    const bn: Bonus[] = [];
+    const t = deps.tables ? await deps.tables() : undefined;
+    LP.marks.forEach((m, i) => {
+      if (r.p! < m.at || (r.flag! >> i) & 1) return;
+      r.flag! |= 1 << i;
+      o.score = (o.score ?? 0) + m.coins;
+      msgs.push(["onScoreUpdated", { score: o.score }]);
+      bn.push({ type: 100, id: -1, num: m.coins }, { type: 101, id: -1, num: m.exp });
+      const pet = o.pets?.[0];
+      if (pet && pet.level < 100 && t) msgs.push(...gainExp(t, pet, m.exp).msgs);
+    });
+    if (r.p! >= LP.full && r.eggDay !== deps.today()) {
+      r.flag! |= 4;
+      r.eggDay = deps.today();
+      msgs.push(...eggNow(o, LP.egg));
+      bn.push({ type: 5, id: LP.egg, num: 1 });
+    }
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ egg: r.eggDay === deps.today() ? 1 : 0, bn }, `${LC}_6`);
+  });
+  world.xt(`${H}.${LC}_7`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const r = liepo(o);
+    const num = Math.min(int(ctx.params.num), LP.full - r.p!);
+    if (num < 1) return ctx.reply({ res: 0 }, `${LC}_7`);
+    if (!pay(ctx, o, num * LP.tokenPrice)) return ctx.reply({ res: 101 }, `${LC}_7`);
+    lpGain(o, num);
+    await deps.save(o);
+    ctx.reply({ res: 1 }, `${LC}_7`);
   });
 }

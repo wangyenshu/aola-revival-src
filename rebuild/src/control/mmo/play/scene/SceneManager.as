@@ -205,7 +205,8 @@ package mmo.play.scene
        */
       public function loadTempScene(sceneName:String, name:String, desc:String = "", b:String = "", locationKey:* = "default", face:String = "ld", ext:* = null):void
       {
-         loadFB(sceneName, name, desc, b, locationKey, face, ext);
+         _nextFB = {fbName: name, teamKey: b, desc: desc, temp: true};
+         loadScene(sceneName, String(locationKey), false, false, face, ext);
       }
 
       public function getLastRoomName():String
@@ -300,6 +301,7 @@ package mmo.play.scene
             var fb:FBSceneInfo = new FBSceneInfo(sceneName, room, swf);
             fb.fbName = _nextFB.fbName;
             fb.teamKey = _nextFB.teamKey;
+            fb.isTemp = !!_nextFB.temp;
             info = fb;
             _nextFB = null;
          }

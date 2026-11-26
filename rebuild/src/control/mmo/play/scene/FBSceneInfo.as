@@ -7,6 +7,8 @@ package mmo.play.scene
       public var fbName:String;
       public var teamKey:String;
       public var step:int;
+      /** A temporary room (loadTempScene: an activity's room, not a 副本 of the 副本 service). */
+      public var isTemp:Boolean;
 
       public function FBSceneInfo(sceneName:String = null, roomName:String = null, swf:String = null)
       {
