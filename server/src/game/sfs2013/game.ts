@@ -1367,10 +1367,11 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   );
   void taskTables();
   // A new 亚比 for the player: into the bag (2201 tells the client), or the 亚比仓库 when it is full.
-  const givePetTo = async (rec: UserRecord, race: number, level: number): Promise<[string, Record<string, unknown>][]> => {
+  const givePetTo = async (rec: UserRecord, race: number, level: number, adjust?: (p: PetRecord) => void): Promise<[string, Record<string, unknown>][]> => {
     const t = await tables();
     if (!speciesOf(t, race)) return [];
     const pet = newPet(rec, t, race, level, today());
+    adjust?.(pet);
     if ((rec.pets ??= []).length < 6) {
       rec.pets.push(pet);
       return [["2201", { pm: detailOf(pet, rec, t) }]];
@@ -1762,8 +1763,11 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   });
   // 时空要塞's activities of April 2014 (裂空菲洛, 菲洛的迷阵, 乐酷乐酷, 暗影匣, 帝夜奇纳): macross.ts.
   installMacross(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
-  // 云空之国's activities of May 2014 (盼达博士的心愿, 斗士豪达): holyarea.ts.
-  installHolyarea(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 云空之国's activities of 2014 (盼达博士的心愿, 斗士豪达, 数码迷城大冒险, 艾恩皇子的复国之路, the 艾恩): holyarea.ts.
+  installHolyarea(world, {
+    load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
+    givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust),
+  });
   // The world map's 功能 of places (神奇摇摇树, 骑士王座, 星愿气球, 爱心协会 …): areafuncs.ts.
   installAreaFuncs(world, {
     load: async (ctx) => (await me(ctx)) as UserRecord & AreaRec,

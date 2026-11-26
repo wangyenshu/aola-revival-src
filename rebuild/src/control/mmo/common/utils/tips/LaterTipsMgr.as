@@ -31,6 +31,12 @@ package mmo.common.utils.tips
          TipsManager.getInstance().removeTips(o);
       }
 
+      public function replaceTips(o:InteractiveObject, text:String, ...rest):void
+      {
+         TipsManager.getInstance().removeTips(o);
+         addTips.apply(null, [o, text].concat(rest));
+      }
+
       public function addComplexTips(o:InteractiveObject, a:String, b:String, ...rest):*
       {
          return TipsManager.getInstance().addComplexTips.apply(null, [o, a, b].concat(rest));

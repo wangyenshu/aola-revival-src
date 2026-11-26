@@ -16,6 +16,7 @@ package mmo.map
    import flash.system.LoaderContext;
    import flash.text.TextField;
    import flash.text.TextFormat;
+   import flash.utils.Dictionary;
    import mmo.config.ConfigReader;
    import mmo.interfaces.IService;
    import mmo.interfaces.IShowPanel;
@@ -41,13 +42,25 @@ package mmo.map
     * map/mapguide2012.swf. Its own timeline pages between 奥拉星 and the
     * galaxies; every place on it is a button named btn_<map name>, and the
     * map names are the ones in config.xml <map> (nm -> room rm), so a click
-    * goes to the same room the 2013 map sent players to.
+    * goes to the same room the 2013 map sent players to. Some of its places
+    * are drawn wrongly (终极神殿 with 光明道馆's picture, both named 终极道馆;
+    * 云端王国 with an earlier picture): they wear the buttons of the galaxies'
+    * own maps instead (map/galaxy6's and map/galaxy5's, of the same names).
     */
    public class AolaMapService extends EventDispatcher implements IShowPanel
    {
       private static const ART:String = "map/mapguide2012";
       private static const W:int = 736;
       private static const H:int = 500;
+
+      /** The guide's buttons drawn wrongly: the galaxy map file and its page, whose button of that name they wear. */
+      private static const ICONS:Object = {
+         btn_huanfinal: ["map/galaxy6", "mmo.map.galaxy.Galaxy6"],
+         btn_huanguang: ["map/galaxy6", "mmo.map.galaxy.Galaxy6"],
+         btn_cloudstar: ["map/galaxy5", "mmo.map.galaxy.Galaxy5"]
+      };
+      private static var _iconDomains:Object = {};
+      private static var _patched:Dictionary = new Dictionary(true);
 
       private static var _panel:Sprite;
       private static var _art:DisplayObject;
@@ -132,8 +145,88 @@ package mmo.map
          if (wait) _panel.removeChild(wait);
          _art.scrollRect = new Rectangle(0, 0, W, H);
          _panel.addChildAt(_art, 1);
+         // The guide's pages build their buttons as they are turned to: each one wanted is dressed then.
+         _loader.content.addEventListener(Event.ADDED, function(ev:Event):void { patchAll(ev.target as DisplayObject); }, true);
+         loadIcons();
          // Capture phase: decide before the guide's own timeline handlers run.
          _panel.addEventListener(MouseEvent.CLICK, onClick, true);
+      }
+
+      /** The galaxy maps with the right pictures, each in its own domain (under the game's, for their logs). */
+      private static function loadIcons():void
+      {
+         var urls:Object = {};
+         for each (var spec:Array in ICONS) urls[spec[0]] = true;
+         for (var url:String in urls)
+         {
+            if (_iconDomains[url] != null) continue;
+            (function(u:String):void
+            {
+               var dom:ApplicationDomain = new ApplicationDomain(ApplicationDomain.currentDomain);
+               var l:Loader = new Loader();
+               l.contentLoaderInfo.addEventListener(Event.COMPLETE, function(e:Event):void
+               {
+                  _iconDomains[u] = dom;
+                  if (_loader != null && _loader.content != null) patchAll(_loader.content);
+               });
+               l.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR, function(e:IOErrorEvent):void { RLog.error("map", "icons missing: " + u); });
+               l.load(CustomLoader.getVerURLRequest(u), new LoaderContext(false, dom));
+            })(url);
+         }
+      }
+
+      private static function patchAll(d:DisplayObject):void
+      {
+         if (d is SimpleButton) patch(d as SimpleButton);
+         var c:DisplayObjectContainer = d as DisplayObjectContainer;
+         if (c == null) return;
+         for (var i:int = 0; i < c.numChildren; i++) patchAll(c.getChildAt(i));
+      }
+
+      /**
+       * A guide place drawn wrongly: its picture (the page's child just under its button, which is only
+       * the name's label) hidden, and the button given the states of its galaxy map's own (picture and
+       * label), fitted to where the two were.
+       */
+      private static function patch(b:SimpleButton):void
+      {
+         var spec:Array = ICONS[b.name] as Array;
+         if (spec == null || _patched[b] || b.parent == null) return;
+         var dom:ApplicationDomain = _iconDomains[spec[0]] as ApplicationDomain;
+         if (dom == null || !dom.hasDefinition(spec[1])) return;
+         try
+         {
+            var page:DisplayObjectContainer = new (dom.getDefinition(spec[1]) as Class)() as DisplayObjectContainer;
+            var nb:SimpleButton = page != null ? page.getChildByName(b.name) as SimpleButton : null;
+            if (nb == null) return;
+            var label:Rectangle = b.upState != null ? b.upState.getBounds(b) : null;
+            var fresh:Rectangle = nb.upState != null ? nb.upState.getBounds(nb.upState) : null;
+            if (label == null || fresh == null || fresh.height <= 0) return;
+            var at:int = b.parent.getChildIndex(b);
+            var pic:DisplayObject = at > 0 ? b.parent.getChildAt(at - 1) : null;
+            var old:Rectangle = pic != null ? label.union(pic.getBounds(b)) : label;
+            if (pic != null) pic.visible = false;
+            var k:Number = old.height / fresh.height;
+            var place:Function = function(st:DisplayObject):DisplayObject
+            {
+               if (st == null) return null;
+               var box:Sprite = new Sprite();
+               st.scaleX = st.scaleY = k;
+               st.x = old.x + old.width / 2 - (fresh.x + fresh.width / 2) * k;
+               st.y = old.bottom - fresh.bottom * k;
+               box.addChild(st);
+               return box;
+            };
+            b.upState = place(nb.upState);
+            b.overState = place(nb.overState);
+            b.downState = place(nb.downState);
+            b.hitTestState = place(nb.hitTestState);
+            _patched[b] = true;
+         }
+         catch (err:Error)
+         {
+            RLog.error("map", "icon " + b.name + ": " + err.message);
+         }
       }
 
       private function onClick(e:MouseEvent):void

@@ -17,9 +17,17 @@ function setup() {
   const world = { xt: (k: string, h: XtHandler) => (handlers.set(k, h), world), setUserVars: () => {}, setUserVarOnce: () => {} } as unknown as World;
   const o: HolyareaOwner = { id: 10001, name: "小奥拉", xingbi: 1000, score: 0, items: {} } as HolyareaOwner;
   o.pets = [makePet(tables, 1300, 100, "d", 1), makePet(tables, 1300, 100, "d", 2)];
-  const clock = { day: "2014-05-09" };
+  const clock = { day: "2014-05-09", now: 1_000_000 };
   installBattles(world, { load: async () => o, save: async () => {}, tables: async () => tables, wild: async () => ({}), today: () => clock.day, rng: () => 0.5 });
-  installHolyarea(world, { load: async () => o, save: async () => {}, today: () => clock.day, rng: () => 0.99 });
+  installHolyarea(world, {
+    load: async () => o, save: async () => {}, today: () => clock.day, rng: () => 0.99, tables: async () => tables, now: () => clock.now,
+    givePet: async (w, race, level, adjust) => {
+      const pet = makePet(tables, race, level, "d", 99);
+      adjust?.(pet);
+      w.pets!.push(pet);
+      return [["givePet", { race, level }]];
+    },
+  });
   const call = async (key: string, params: Record<string, unknown> = {}) => {
     const out: Msg[] = [];
     const ctx = { params, player: { name: o.name, room: { name: "holyarea1" } }, reply: (b: Record<string, unknown>, cmd = key.split(".")[1]) => out.push([cmd, b]) } as unknown as XtContext;
@@ -79,4 +87,164 @@ test("斗士豪达: 奥拉奇遇 answered, then the fights in turn (five tries a
   assert.equal(s.o.items!["5"]["2063"], 1);
   assert.deepEqual(await s.last(C + "panel"), { p: 4, lt: 4 });
   assert.equal((await s.last(C + "buypass")).r, 0);
+});
+
+test("数码迷城大冒险: five times a day (five more for 星币); 2 实验室奖章 a floor passed and for the hidden 奖励; 兰斯's egg and 装备 once, 果实 three a day", async () => {
+  const s = setup();
+  const M = "140509DM_";
+  const medals = () => s.o.items!["2"]?.["1274"] ?? 0;
+  assert.deepEqual(await s.last(M + "main"), { t: 5, b: 5 });
+  assert.deepEqual(await s.last(M + "start", { i: 1, l: 0 }), { suc: false }, "floor 0 first");
+  assert.deepEqual(await s.last(M + "start", { i: 0, l: 0 }), { suc: true });
+  assert.equal((await s.last(M + "bonus")).bn[0].num, 2);
+  assert.deepEqual(await s.last(M + "bonus"), { bn: [] }, "once a time");
+  assert.deepEqual(await s.last(M + "start", { i: 1, l: 0 }), { suc: true });
+  assert.deepEqual(await s.last(M + "start", { i: 2, l: 0 }), { suc: true });
+  assert.deepEqual(await s.last(M + "end", { p: true }), { bn: [{ type: 2, id: 1274, num: 6 }] });
+  assert.equal(medals(), 8);
+  assert.deepEqual(await s.last(M + "start", { i: 0, l: 0 }), { suc: true });
+  assert.deepEqual(await s.last(M + "end", { p: false }), { bn: [] }, "left on floor 0");
+  assert.deepEqual(await s.last(M + "main"), { t: 3, b: 5 });
+  assert.equal((await s.last(M + "buyT")).r, 1);
+  assert.deepEqual(await s.last(M + "main"), { t: 4, b: 4 });
+  assert.equal(s.o.xingbi, 990);
+  assert.equal((await s.last(M + "e", { i: 0 })).r, 0, "30 asked");
+  assert.deepEqual(await s.last(M + "buyTo", { n: 22 }), { r: 1, bn: [{ type: 2, id: 1274, num: 22 }] });
+  assert.equal(s.o.xingbi, 990 - 66);
+  assert.deepEqual(await s.last(M + "e", { i: 0 }), { r: 1, bn: [{ type: 5, id: 2068, num: 1 }] });
+  assert.equal((await s.last(M + "e", { i: 0 })).r, -1, "once");
+  s.o.items!["2"]["1274"] = 100;
+  for (let k = 0; k < 3; k++) assert.equal((await s.last(M + "e", { i: 5 })).r, 1);
+  assert.equal((await s.last(M + "e", { i: 5 })).r, -1, "three a day");
+  assert.deepEqual(await s.last(M + "ep"), { t: [0, 1, 1, 1, 1, 0, 3] });
+  assert.equal(s.o.items!["2"]["527"], 9);
+});
+
+test("艾恩皇子的复国之路: 序章's fight, 次章's 特训, 间章's 搜集 (ten a day, 3 of each 能量) for 艾恩's egg, 终章's three waves; an 艾恩 raised to the level allowed", async () => {
+  const s = setup();
+  const K = "KingBack140501_";
+  assert.deepEqual(await s.last(K + "p"), { p: 0, lv: 0, lc: 0, l: 10, c: [0, 0, 0], ln: 3 });
+  const start = await s.call("PetExtension.54_22", { type: 99, handler: K + "jy" });
+  assert.equal((start.find(([c]) => c === "54_22")![1] as any).res, true);
+  await s.call("PocketMonsterExtension.1404");
+  assert.equal((await s.last(K + "ebh")).r, false, "not 间章 yet");
+  s.o.holyarea!.prince!.p = 1; // 序章 won
+  assert.deepEqual(await s.last(K + "rsw", { r: true }), { bn: [{ type: 8, id: 378, num: 1 }] });
+  assert.deepEqual(await s.last(K + "rsw", { r: true }), { bn: [] }, "once");
+  assert.equal((await s.last(K + "p")).lv, 30);
+  for (let i = 0; i < 9; i++) assert.equal((await s.last(K + "ebh")).r, true);
+  assert.deepEqual((await s.last(K + "p")).c, [27, 27, 27]);
+  assert.equal((await s.last(K + "ebh")).r, true);
+  assert.equal(s.o.items!["5"]["2048"], 1, "艾恩's egg");
+  assert.equal(s.o.items!["8"]["382"], 1, "艾恩皇家护盾");
+  assert.deepEqual(await s.last(K + "p"), { p: 3, lv: 60, lc: 0, l: 0, c: [30, 30, 30], ln: 3 });
+  // An 艾恩 Lv10 raised to 60 (it grows into 艾恩 at 40).
+  s.o.pets!.push(makePet(tables, 2048, 10, "d", 3));
+  assert.deepEqual(await s.last(K + "lu", { p: 3 }), { r: true });
+  assert.equal(s.o.pets![2].level, 60);
+  assert.equal(s.o.pets![2].race, 2049);
+  assert.deepEqual(await s.last(K + "lu", { p: 3 }), { r: false }, "already there");
+  const jm = await s.call("PetExtension.54_22", { type: 99, handler: K + "jm" });
+  assert.equal((jm.find(([c]) => c === "54_22")![1] as any).res, true);
+});
+
+test("极影艾恩: its game's 极影之力 to each 试炼's mark (a wait after the third), the 试炼 for 星币 or won, then 极影艾恩 for an 艾恩", async () => {
+  const s = setup();
+  const E = "140509AynEvo_";
+  assert.deepEqual(await s.last(E + "panel"), { lt: 10, p: 0, st: 0, got: false, cd: 0 });
+  assert.deepEqual(await s.last(E + "submit", { e: 300, m: 200, p: 12 }), { p: 12 });
+  assert.equal(s.o.score, 200);
+  assert.deepEqual(await s.last(E + "submit", { e: 0, m: 0, p: 20 }), { p: 13 }, "to the first mark");
+  assert.equal((await s.last(E + "panel")).cd, 0);
+  assert.deepEqual(await s.last(E + "submit", { e: 0, m: 0, p: 9 }), { p: 0 }, "the 试炼 first");
+  assert.deepEqual(await s.last(E + "panel"), { lt: 7, p: 25, st: 0, got: false, cd: 180 });
+  assert.equal((await s.last(E + "buycd")).r, 1);
+  assert.equal(s.o.xingbi, 995);
+  assert.deepEqual(await s.last(E + "buypass"), { r: 1, bn: [{ type: 100, id: -1, num: 5000 }, { type: 101, id: -1, num: 10000 }] });
+  assert.equal(s.o.xingbi, 980);
+  const f = await s.call("PetExtension.54_22", { type: 99, handler: E + "f" });
+  assert.equal((f.find(([c]) => c === "54_22")![1] as any).res, false, "极影之力 short of 60");
+  s.o.holyarea!.ayn!.p = 60;
+  assert.equal((await s.last(E + "buypass")).bn.length, 4, "极影艾恩's blue cards");
+  assert.equal(s.o.items!["8"]["461"], 1);
+  s.o.holyarea!.ayn!.p = 100;
+  assert.equal((await s.last(E + "buypass")).r, 1);
+  assert.deepEqual(await s.last(E + "getpet"), { suc: false, bn: [] }, "no 艾恩");
+  s.o.pets!.push(makePet(tables, 2049, 55, "d", 5));
+  assert.deepEqual(await s.last(E + "getpet"), { suc: true, bn: [] });
+  assert.deepEqual(s.o.pets!.map((p) => p.race).slice(-2), [2049, 2070], "the 艾恩 kept");
+  assert.equal(s.o.pets!.at(-1)!.level, 55);
+  assert.equal((await s.last(E + "getpet")).suc, false, "once");
+});
+
+test("圣纹艾恩: 飞翔的艾恩's 昼夜灵力 (20 a game, 100 in all); from 50 the 圣纹爆发 for one with an 艾恩, its level and 天赋 by the 灵力", async () => {
+  const s = setup();
+  const SW = "140516HolyAyn_";
+  assert.deepEqual(await s.last(SW + "panel"), { p: 0, got: false });
+  assert.deepEqual(await s.last(SW + "submit", { p: 35 }), { p: 20, f: false });
+  assert.deepEqual(await s.last(SW + "submit", { p: 12 }), { p: 12, f: false });
+  assert.deepEqual(await s.last(SW + "pet"), { suc: false, bn: [] }, "32: short of 50");
+  for (let i = 0; i < 4; i++) await s.last(SW + "submit", { p: 20 });
+  assert.deepEqual(await s.last(SW + "panel"), { p: 100, got: false });
+  assert.deepEqual(await s.last(SW + "submit", { p: 20 }), { p: 0, f: true });
+  assert.deepEqual(await s.last(SW + "pet"), { suc: false, bn: [] }, "no 艾恩");
+  s.o.pets!.push(makePet(tables, 2048, 30, "d", 7));
+  assert.deepEqual(await s.last(SW + "pet"), { suc: true, bn: [] });
+  const pet = s.o.pets!.at(-1)!;
+  assert.equal(pet.race, 2079);
+  assert.equal(pet.level, 80);
+  assert.deepEqual(pet.iv, [55, 55, 55, 45, 45, 45]);
+  assert.equal((await s.last(SW + "pet")).suc, false, "once");
+});
+
+test("天极宝藏洞: five times a day; the 石台's 亚比 for 宝石之力, 石板 for 宝石 and BOSS能量, the BOSS for 珍贵宝石 and the way down; the 兑换", async () => {
+  const s = setup();
+  const HC = "140516Hole_";
+  assert.deepEqual(await s.last(HC + "panel"), { t: 5, b: 5 });
+  assert.deepEqual(await s.last(HC + "open", { i: 0 }), { suc: false, b: 0, bn: [] }, "not in the 洞");
+  assert.deepEqual(await s.last(HC + "start"), { suc: true });
+  assert.deepEqual(await s.last(HC + "open", { i: 0 }), { suc: false, b: 0, bn: [] }, "no 黄宝石之力");
+  const f = await s.call("PetExtension.54_22", { type: 99, handler: "140516Hole", i: 3 });
+  assert.equal((f.find(([c]) => c === "54_22")![1] as any).res, false, "no BOSS yet");
+  const run = s.o.holyarea!.cave!.run!;
+  run.power = [4, 2, 2]; // the 石台 won
+  assert.deepEqual(await s.last(HC + "open", { i: 0 }), { suc: true, b: 1, bn: [{ type: 2, id: 1278, num: 2 }] });
+  assert.equal((await s.last(HC + "open", { i: 0 })).suc, false, "broken");
+  assert.equal((await s.last(HC + "open", { i: 1 })).suc, true);
+  assert.equal((await s.last(HC + "open", { i: 3 })).suc, true);
+  assert.equal(run.energy, 3);
+  assert.deepEqual(await s.last(HC + "next"), { r: 0 }, "the BOSS first");
+  const b = await s.call("PetExtension.54_22", { type: 99, handler: "140516Hole", i: 3 });
+  assert.equal((b.find(([c]) => c === "54_22")![1] as any).res, true, "伊莎女王");
+  await s.call("PocketMonsterExtension.1404");
+  run.boss = true;
+  assert.deepEqual(await s.last(HC + "next"), { r: 2 });
+  assert.equal(s.o.holyarea!.cave!.run!.floor, 1);
+  assert.deepEqual(s.o.holyarea!.cave!.run!.power, [0, 0, 0]);
+  // The 兑换: 高级摇摇果实×2 for 10 黄 twice a day; 水魔将卡加's egg once.
+  s.o.items!["2"]["1278"] = 30;
+  assert.deepEqual(await s.last(HC + "ex", { i: 1 }), { r: 1, bn: [{ type: 2, id: 664, num: 2 }] });
+  assert.equal((await s.last(HC + "ex", { i: 0 })).r, 0, "绿 and 红 short");
+  assert.deepEqual(await s.last(HC + "buyTo", { n: "0:15:15:0" }), { r: 1, bn: [{ type: 2, id: 1280, num: 15 }, { type: 2, id: 1279, num: 15 }] });
+  assert.equal(s.o.xingbi, 1000 - 60);
+  assert.deepEqual(await s.last(HC + "ex", { i: 0 }), { r: 1, bn: [{ type: 5, id: 2077, num: 1 }] });
+  assert.equal((await s.last(HC + "ex", { i: 4 })).r, 900, "lost");
+  assert.deepEqual(await s.last(HC + "ep"), { t: [0, 1, 2, 2, 1, 1] });
+});
+
+test("天极鲸: 皓月之眼, 曜日之眼 and 天极鲸 in turn, five tries a day, or 星币; the last, 小天鲸's egg", async () => {
+  const s = setup();
+  const WC = "140516Whale_";
+  assert.deepEqual(await s.last(WC + "panel"), { i: 0, t: 5 });
+  // 皓月之眼 is a team's battle (剑帝修纳 beside the player): passed for 星币 here.
+  assert.equal((await s.last(WC + "buy")).r, 1);
+  assert.equal(s.o.xingbi, 1000 - 48);
+  const g = await s.call("PetExtension.54_22", { type: 99, handler: "140516Whale" });
+  assert.equal((g.find(([c]) => c === "54_22")![1] as any).res, true, "曜日之眼");
+  await s.call("PocketMonsterExtension.1404");
+  assert.equal((await s.last(WC + "buy")).r, 1);
+  assert.equal((await s.last(WC + "buy")).r, 1);
+  assert.equal(s.o.items!["5"]["2075"], 1);
+  assert.deepEqual(await s.last(WC + "panel"), { i: 3, t: 4 });
+  assert.equal((await s.last(WC + "buy")).r, 0);
 });

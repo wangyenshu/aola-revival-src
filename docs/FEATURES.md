@@ -29,7 +29,8 @@ were reconstructed; [IMPLEMENTATION.md](IMPLEMENTATION.md) explains how.
 ## Places and NPCs
 
 Every place of the November 2012 world map opens (the map is the one 百田
-published on its guide page). The 工具箱's 传送 reaches every room, including
+published on its guide page; its 终极神殿, 光明道馆 and 云端王国, drawn wrongly there, wear the
+pictures of the 幻灵之域 and 幻龙星系 maps of December 2012 and January 2013). The 工具箱's 传送 reaches every room, including
 those of the 2011–12 story quests that had left the map by 2013. Its 地图 lists
 the places by 区域 (奥拉星, 异空间, 风暴星系 … 天启神界, 契约骑士), a 区域 opening on
 its places and a place on its rooms.
@@ -408,7 +409,7 @@ The 功能 the 2012 world map lists for each place:
 | 命运道馆 | 踢馆！挑战幻冥！ | 可用 |
 | 命运道馆 | 命运玩偶 | 可用 (a turn of the doll brings a 命运 for three minutes, 1 星币 a minute to end it sooner: in the 好运 the room's 命运玩偶 drop 99 晶币 or 9 流星碎片 a fight, walking and shots at others bring 经验, 表情 晶币; in the 厄运 the player's look changes; every three turns a prize, 幻冥 on the 18th, once) |
 | 命运道馆 | 玩偶迷阵 | 可用 (命运玩偶 one after another, 幻冥's 战斗祝福 on both sides; the run's 战斗力评价 and its rewards) |
-| 光明道馆 | 踢馆！挑战幻光 | 可用 (幻光 Lv100 in a team's battle, the leader taking his team in; alone, 菲莉 and her 灵光 Lv80 fight beside the player; a win brings 幻光进化石 with 灵光 or 幻光 in the team, else by chance; the 名人榜 of the first ten. RECONSTRUCTED: 幻光's level, 菲莉, the odds) |
+| 光明道馆 | 踢馆！挑战幻光 | 可用 (幻光 Lv100 in a team's battle, the leader taking his team in, or alone; a win brings 幻光进化石 with 灵光 or 幻光 in the team, else by chance; the 名人榜 of the first ten. RECONSTRUCTED: 幻光's level, the odds) |
 | 光明道馆 | 友情的试炼 | 可用 (six fights in a row, 幻光, 幻冥, 幻雷, 幻炎, 幻流, then 幻光 and 幻冥, with up to two 伙伴 beside the first 亚比: 芭芭拉 always, 小南 2 星币, 贝鲁特, 泰勒, 维克 4 星币, 拉贝尔 15 星币 a chance; the run's time and best; its 奖励 by the fights won, 1000 经验 to 灵光 Lv70 for all six. RECONSTRUCTED: the 伙伴's 亚比, the rounds, the last 奖励 (the copy's is a 超系 亚比)) |
 | 光明道馆 | 我的伙伴我做主 | 部分 (its panel opens empty; its mini game plays and pays 晶币; the 积分 and the 幻光 bought for 10000 of them are not kept) |
 | 终极神殿 | 幻极挑战 | 可用 (召唤 with one of each of the five masters' lines in the bag, then 幻极 at Lv100; its first win, or 200 星币 once, brings 灵极. The 2012 summon and win films are lost: a short stand-in says what happened) |
@@ -474,6 +475,12 @@ and name the 2012 master instead of its 超系 form.
 | 帝夜奇纳 (April 2014: three 幻境 in turn, five tries a day: 荣耀, 暗黑角龙 with 奇纳 beside the player (or 48 星币); 夺魂, 暗影魔将 and 黑化奇纳 with 裂空菲洛, 10 光明能量 a loss, full a win (or 1 星币 each left); 心魔, 帝夜奇纳 Lv100 (or 198 星币)) | 光影时盘 (时之主宰——帝夜奇纳) | 奇纳's egg |
 | 盼达博士的心愿 (May 2014: the city rebuilt with 数码能源石, 10 a day, 1–3 能源 each, in four areas of 30, 45, 75 and 100 能源, or 2 星币 each 能源; each area's 奖品 on the way (摇摇果实 and other 果实, 20000 晶币, 性格改造-特攻, 天赋重组胶囊, 万众天赋果, 双倍经验器, the 战术卡 盼达巨炮); three more 专属紫装 for 90, 100 and 90 星币; 供电站's 小能量果 and 光之印 are not kept) | 数码迷城 (盼达博士的心愿) | 盼达博士's egg |
 | 斗士豪达 (May 2014: four 历险 in turn: 奥拉奇遇's three questions, 圣光血脉 (盼达博士), 迷城之战 (two 魔小兵, then 魔大将), 热血乾坤 (斗士豪达 Lv100), five tries a day, each passed for 28, 48, 88 and 198 星币; the 斗士豪达 lent for the second and third is not kept: one's own 亚比 fight) | 数码迷城 (铁拳之怒——斗士豪达) | 斗士豪达's egg |
+| 数码迷城大冒险 (May 2014: 盼达博士's 实验室, three floors of puzzles and fights with 兰斯, five times a day and five more for 10 星币 each, a 解谜提示 for 3 星币; 实验室奖章, two a floor passed and two for its hidden 奖励, or 3 星币 each, for 兰斯's egg (30), 兰斯之靴, 兰斯之盾, 兰斯之刃, 兰斯护符 (once each) and 特攻果实 or 速度果实 ×3 (three a day)) | 数码迷城 (盼达科技屋) | 兰斯's egg |
+| 艾恩皇子的复国之路 (April 2014: four 篇章 in turn, each with a 艾恩皇家 战术卡: 序章's fight (and 2000 晶币), 次章's 特训 game, 间章's 搜集 of three 能量 to 30 (ten a day, one more for 5 星币; its 对对碰 game is lost: a 搜集 brings 3 of each), 终章's three waves of ten rounds; an 艾恩 raised to Lv30, 60 and 80 as the 篇章 allow; its GO to the 艾恩 of 云空之国's rooms; the 伊乐 and 艾恩 lent for the fights are not kept: one's own 亚比 fight) | 数码迷城 (艾恩 itself; no room has its tile) | 艾恩's egg |
+| 极影艾恩 数码爆发 (May 2014: 极影之力 from its game, ten a day, three minutes between after the third (5 星币 to go at once, 10 for one more); at 25, 60 and 100 a 试炼 against 斗士豪达, 盼达博士 and 极影艾恩 (or 15, 25, 35 星币): 5000 晶币 and 10000 经验, 极影艾恩's four blue 战术卡, the 数码进化; then an 艾恩 brings 极影艾恩, the 艾恩 kept; the 艾恩 lent for the 试炼 is not kept) | 数码迷城 (极影艾恩 数码爆发！) | 极影艾恩 |
+| 奋起吧，圣纹艾恩！ (May 2014: 艾恩 healed by 昼夜灵力 from 飞翔的艾恩, 20 at most a game, 100 in all; from 50 the 圣纹爆发, once, for one with an 艾恩 in his bag (kept): 圣纹艾恩 at Lv40 百里挑一, Lv60 千载难逢 or Lv80 万众瞩目 as the 灵力 has come to 50, 75 or 100) | 天极之岛 (奋起吧，圣纹艾恩！) | 圣纹艾恩 |
+| 天极宝藏洞 (May 2014: a 宝藏洞 of three floors, five times a day and five more for 20 星币 each; on each floor three 亚比 on the 石台 give 宝石之力 (黄, 绿, 红; 2 a win, 10 at most), which break its eight 石板 for 天极宝石 and BOSS能量; then its BOSS (伊莎女王, 战武巨神, 水魔将卡加) for 天极珍贵宝石 and the way down; the 宝石 (or 2 星币 each, the 珍贵 5) for 水魔将卡加's egg (once), 高级摇摇果实 ×2, five 学习力果实 or 20000 晶币 (twice a day each); its 兑换 of 10 and of 6 珍贵宝石 are lost) | 天极之岛 (天极宝藏洞) | 水魔将卡加's egg |
+| 上古圣兽！天极鲸！ (May 2014: three 考验 in turn, five tries a day: 皓月之眼, 天极鲸's 月之分身 with 剑帝修纳 beside the player (or 48 星币); 曜日之眼, 太阳星诺 (or 88 星币); 天极鲸 Lv100 (or 198 星币); its 月光's and 日光's 护佑 are not kept) | 天极之岛 (上古圣兽！天极鲸！) | 天极鲸's egg |
 | 魔戒邪灵 (April 2013, again from September 2013: 魔戒邪灵 Lv80, five tries a day; or its egg for 200 星币) | 魔戒大殿 (魔戒邪灵) | 魔戒邪灵's egg (of 魔戒幼灵) |
 | 莓子的机关大作战 (July 2014: its game, 莓子's four 机关 against the waves, three free a day, more for 5 星币; at 5 waves 高级摇摇果实, at 15 莓子's egg; the 10 waves' 速度学习力果 and the later 珍奇强化星砂 are lost) | 接天之廊 (莓子机关大作战) | 莓子's egg |
 | 光石之阵's 迷阵 (November 2013: four 关 of bubbles, 光石, 经验 and 晶币, ten runs a day, 5 生命能量, one back a minute or for 星币; 光石 for 达蒙's egg, 100 晶币 or 500 经验; its furniture and 学习力果 are lost) | 光石之阵 (闯关！光石迷阵) | 达蒙's egg |
@@ -1353,9 +1360,9 @@ run pays 晶豆, as its end panel says.
   much changed survives, and 夜影之渊's button for it is lost); 永夜三巨头 (红魔, 绿焰, 紫渊:
   a team of two or more, its team panel lost). The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
-- The other activities of the areas of 2013–14 (轰鸣道馆's 雷霆 and 万钧 (teams on the 战队 service), 天启七星 …):
-  their panels are in game/ (every file of theirs the CDN still serves), their server is not rebuilt
-  yet; their tiles say 这个功能还在修复中. 星辉城池's wild 亚比 is 小星诺; 时空要塞 has none. 天界十二宫's temples 9–12 (奥秘,
+- The other activities of the areas of 2013–14 (天启七星 …): their panels are in game/ (every file of theirs
+  the CDN still serves), their server is not rebuilt yet; their tiles say 这个功能还在修复中. 轰鸣道馆's copy
+  shows 雷霆万钧 神迹觉醒 of the 超系 era with its 雷霆 and 万钧: they are taken away. 星辉城池's wild 亚比 is 小星诺; 时空要塞 has none. 天界十二宫's temples 9–12 (奥秘,
   极空, 冰封, 圣古) gave 蓝宝石 a weekly gift box of their 天神's 装备, of the 亚比装备 of mid-2013 the January 2013
   client lacks: their 赠礼 stay closed, and 剑圣太白's 专属神装 (战术卡 of a fourth place, 太白's alone) too. The
   天神 panel's 2014 年费 tile and its 秘籍 (ImperialSecretHelper, of 2014) open nothing. 光石之阵's 兑换 of

@@ -239,15 +239,15 @@ package mmo.play.scene
                   break;
                case "starshinecity0":
                   // 星辉城池 (a copy of 2025) still has the handlers of 燃烧吧！火星诺 and 战斗吧！水星诺
-                  // (March 2013, starshine.ts) but none of their places in the room: 火星诺 by the fire
-                  // bowl and 水星诺 by the blue lens open them (RECONSTRUCTED places), as the room's
+                  // (March 2013, starshine.ts) but none of their places in the room: 火星诺 on the ground
+                  // on the fire's side and 水星诺 on the 星阵 open them (RECONSTRUCTED places), as the room's
                   // handlers did (the 星诺家族 panel sends one here for both).
-                  nuoNpc(info, 1467, 120, 330, "燃烧吧！火星诺", function():void
+                  nuoNpc(info, 1467, 240, 390, "燃烧吧！火星诺", function():void
                   {
                      nuoActivity("ACT130301_MARS_CLICKED", "activityres/activity130228/mars/marsstory", "mmo.activity130228.mars.MarsStory",
                         "activityres/activity130228/mars/marsmainpanel", "mmo.activity130228.mars.MarsMainPanel", true);
                   });
-                  nuoNpc(info, 1469, 250, 255, "战斗吧！水星诺", function():void
+                  nuoNpc(info, 1469, 700, 400, "战斗吧！水星诺", function():void
                   {
                      nuoActivity("MERCURY_0227", "activityres/activity130228/mercury/mercury_story", "mmo.activity130228.mercury.MercuryStory",
                         "activityres/activity130228/mercury/mercury_main", "mmo.activity130228.mercury.MercuryMain", false);
@@ -255,7 +255,7 @@ package mmo.play.scene
                   break;
                case "starshinecity1":
                   // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), 数码星诺 by the room's pink crystals.
-                  nuoNpc(info, 1471, 700, 420, "逆袭吧！数码星诺", function():void
+                  nuoNpc(info, 1471, 700, 480, "逆袭吧！数码星诺", function():void
                   {
                      nuoActivity(null, null, null, "activityres/activity130307/datastar/mainpanel", "mmo.activity130307.datastar.MainPanel", false);
                   });
@@ -424,6 +424,15 @@ package mmo.play.scene
                   // the park's lower right (RECONSTRUCTED place).
                   spot(info, new Rectangle(860, 380, 100, 110), "alliance", "fromthemepark", "光翼联盟");
                   break;
+               case "holyarea1":
+                  // 艾恩皇子的复国之路 (April 2014): no room of this world has its tile; 艾恩 itself, in 数码迷城
+                  // (the way into 云空之国, whose 艾恩 its 篇章 lead to), opens its panel (RECONSTRUCTED place).
+                  nuoNpc(info, 2049, 490, 395, "艾恩皇子的复国之路", function():void
+                  {
+                     if (inTeam("组队状态不能进入哦！")) return;
+                     Panel_Helper.loadResAndShow("activityres/activity140430/aienprince/aienprince", "mmo.activity140430.aienprince.main.AiEnPrinceMain");
+                  });
+                  break;
                case "newheroking3":
                   // 幻象格杀者 (September 2013); its tile is lost: the 亚比 itself, in 幻象海底 (幻象孤岛),
                   // opens its panel (RECONSTRUCTED place).
@@ -432,6 +441,11 @@ package mmo.play.scene
                      if (inTeam("组队状态下不能挑战哦！")) return;
                      Panel_Helper.loadResAndShow("activityres/activity130912/casekill/casekillpanel", "mmo.activity130912.casekill.CaseKillMainPanel");
                   });
+                  break;
+               case "xielunyan2":
+                  // 轰鸣道馆 (a copy of the 超系 era): its 雷霆万钧 神迹觉醒 and the 雷霆 and 万钧 beside it are of
+                  // that era: taken away.
+                  hide(info, ["btnTA", "btnleiting", "btnwanjun"]);
                   break;
                case "alliance":
                   // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
@@ -889,14 +903,8 @@ package mmo.play.scene
          watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          apocsevenstar: ["mcbuttonview"],
          deepsea0: ["btnBJ"], deepsea1: ["btnbbxh"], deepsea2: ["btnNumberMaze"], deepsea3: ["btnxlk"],
-         holyarea1: ["btnmicheng", "btnAyn"],
-         holyarea2: ["btnAiEn", "btnprecious", "btnwhale"],
-         holyarea3: ["btnprecious", "btnwhale"],
          holyarea4: ["btnAdventureOfSnowland", "btnHRAE", "btnliepo"],
          holyarea5: ["btnmelee", "btnShengYuJianDi"],
-         // 轰鸣道馆's 雷霆挑战 and 万钧挑战 (November 2013): teams of two or more, their team panels on the
-         // 战队 service the revival leaves out.
-         xielunyan2: ["btnleiting", "btnwanjun"],
          // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).
          zodiac10: ["btnTrain"], zodiac11: ["btnTrain"], zodiac12: ["btnTrain"], zodiac13: ["btnTrain"]
       };
@@ -1023,16 +1031,34 @@ package mmo.play.scene
          if (scene == null || scene.container == null) return;
          try
          {
-            // Its point given (as the scenes' own 亚比 have it): without one a scene player is put where
-            // the player came in.
-            var pet:ScenePetAvatar = new ScenePetAvatar(race, new Point(x, y), function(e:MouseEvent):void { f(); });
+            // It stands still where a player can stand: the point given, or the nearest one off the
+            // room's obstruction. Its point given (as the scenes' own 亚比 have it): without one a scene
+            // player is put where the player came in.
+            var at:Point = standable(scene, x, y);
+            var pet:ScenePetAvatar = new ScenePetAvatar(race, at, function(e:MouseEvent):void { f(); }, false);
             pet.name = "revivalNpc" + race;
-            pet.x = x;
-            pet.y = y;
+            pet.x = at.x;
+            pet.y = at.y;
             scene.container.addChild(pet);
             TipsManager.getInstance().addTips(pet, tip);
          }
          catch (e:Error) { RLog.error("npc " + race + " in " + info.sceneName, e); }
+      }
+
+      /** The point nearest (x, y) where a player can stand in the scene (off its obstruction). */
+      private static function standable(scene:SceneBase, x:Number, y:Number):Point
+      {
+         if (!scene.isBlocked(x, y)) return new Point(x, y);
+         for (var r:int = 10; r <= 300; r += 10)
+         {
+            for (var k:int = 0; k < 24; k++)
+            {
+               var a:Number = k * Math.PI / 12;
+               var px:Number = x + r * Math.cos(a), py:Number = y + r * Math.sin(a);
+               if (px > 20 && px < 940 && py > 60 && py < 540 && !scene.isBlocked(px, py)) return new Point(px, py);
+            }
+         }
+         return new Point(x, y);
       }
 
       /**

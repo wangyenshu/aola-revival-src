@@ -58,6 +58,10 @@ import xml.etree.ElementTree as ET
 
 WWW = "www.9aola.com"
 NEWBIE = {135, 140, 150}
+# The 任务 panel's places for quests the later tables file elsewhere (QuestBook's areas): 挑战玄武 (of
+# 上古神殿, not an 引导) under 其他任务, 赤火斗士的意志 and 赤火剑的力量 (烈焰洞穴) in 费尔区, 纯白之翼的信念
+# (艺术之都's 海洋馆) in 奥拉星's 艺术之都.
+AREA_OF = {1321: 300, 1411: 5, 1416: 5, 1652: 9}
 # The story quests of the later areas the map has, from before the 超系 era (2015): 星辉之城 (2013:
 # 神秘星域的出现 … 日月星殿的胜利曙光), 新英雄战域 (September to December 2013: 奇特的亚比——伊乐！ …
 # 最终决战，王牌助阵！) and 天启神界 (2014: 伏天之城 … 我是伙伴, 诸神黄昏 … 再见！西泽尔！; their
@@ -269,6 +273,7 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
 
 def write(t: dict, chosen: list[int], out_gen: str, out_static: str) -> dict:
     defines, starters, panels = t["defines"], t["starters"], t["panels"]
+    starters = {k: dict(st, area=AREA_OF.get(k, st["area"])) for k, st in starters.items()}
     step_ids = {s for k in chosen for s in steps_of(t, k)}
     ids = set(chosen) | step_ids
     scene_te: dict[str, list] = {}

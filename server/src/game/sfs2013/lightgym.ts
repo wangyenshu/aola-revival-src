@@ -24,9 +24,9 @@
 //        摇摇果*2, 3000 经验, 摇摇果*5, 8000 经验, 70级 …), once a run
 //
 // The 2012 server is lost. RECONSTRUCTED: 幻光's level, the stone's odds (always with 灵光 or 幻光 in
-// the team, else STONE_CHANCE), the 名人榜 kept from the revival's own wins; alone, 菲莉 (66, of this
-// 道馆) beside the player with her 灵光 (the panel's own check is passed by the rebuilt control: a
-// player of the revival is often alone); the 伙伴's 亚比 (each of its 系: 芭芭拉 灵光, 小南 灵流, 贝鲁特
+// the team, else STONE_CHANCE), the 名人榜 kept from the revival's own wins; alone, the player fights
+// 幻光 by himself (the panel's own check is passed by the rebuilt control: a player of the revival is
+// often alone); the 伙伴's 亚比 (each of its 系: 芭芭拉 灵光, 小南 灵流, 贝鲁特
 // 灵冥, 泰勒 灵雷, 维克 灵炎, 拉贝尔 灵极), the six rounds (幻光, 幻冥, 幻雷, 幻炎, 幻流, then 幻光 and
 // 幻冥 together, Lv70 up to Lv95), the 伙伴's chances given (none), the last 奖励: the copy's
 // 70级超光精灵 is of the 超系 era; here 灵光 at Lv70.
@@ -45,7 +45,6 @@ export const LIGHT = {
   ownLine: [1306, 1307],
   topKey: "huanguang/top",
   topMax: 10,
-  helper: { name: "菲莉", race: 1306, level: 80 },
 };
 
 export const TRIAL = {
@@ -119,7 +118,6 @@ export function installLightGym(world: World, deps: LightDeps): void {
     foes: [{ race: LIGHT.boss.race, level: LIGHT.boss.level }],
     asked: LIGHT.boss.id,
     boss: LIGHT.boss.race,
-    partners: () => [{ name: LIGHT.helper.name, pets: [{ race: LIGHT.helper.race, level: LIGHT.helper.level }] }],
     onWin: (o) => {
       const r = recOf(o);
       r.won = true;

@@ -80,6 +80,13 @@ package mmo.control
          // 云空之国's (holyarea.ts): 盼达博士的心愿's (the egg of 盼达) and 斗士豪达's (of 豪达), as their panels name them.
          [2065, "盼达博士亚比蛋", 0],
          [2063, "斗士豪达亚比蛋", 0],
+         // 盼达科技屋's (the egg of 阿兰), as its panel names it.
+         [2068, "兰斯亚比蛋", 0],
+         // 艾恩皇子的复国之路's (the egg of 艾小恩), as its panel names it.
+         [2048, "艾恩亚比蛋", 0],
+         // 天极宝藏洞's (the egg of 小卡加), as its 兑换 names it; 天极鲸's (of 小天鲸).
+         [2077, "水魔将卡加亚比蛋", 0],
+         [2075, "天极鲸亚比蛋", 0],
          // 黑翼社's (blackwing.ts): 天怒挑战's, 天煞挑战's, 挑战瞳灵's and 挑战星皇's, as their panels name them.
          [1791, "天怒亚比蛋", 0],
          [1793, "天煞亚比蛋", 0],

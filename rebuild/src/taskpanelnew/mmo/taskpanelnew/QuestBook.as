@@ -14,7 +14,7 @@ package mmo.taskpanelnew
    {
       /** [place, [area ids]]: the areas each place's list shows, in order. */
       public static const PLACES:Array = [
-         ["奥拉星", [1, 2, 3, 4, 5, 11]],
+         ["奥拉星", [1, 2, 3, 4, 5, 9, 11]],
          ["风暴星系", [16, 17, 20, 21, 22, 23]],
          ["六芒星系", [25, 26, 27, 28, 29, 30, 31]],
          ["诺亚星系", [32, 33, 34, 35, 36, 37, 38, 39]],
@@ -26,9 +26,12 @@ package mmo.taskpanelnew
          ["新手引导", [200]]
       ];
 
-      /** The areas' names (the later TaskOrder's AREA_NAME_AND_ID; the 幻龙星系's, 星辉之城's and the side quests' by their places). */
+      /**
+       * The areas' names (the later TaskOrder's AREA_NAME_AND_ID; the 幻龙星系's, 星辉之城's and the side quests'
+       * by their places; 艺术之都 (9) and 上古神殿 (300, under 其他任务) the revival's: tools/gen_tasks.py AREA_OF).
+       */
       public static const AREA_NAMES:Object = {
-         1: "艾夕区", 2: "索里德", 3: "思伍德", 4: "沃尔特", 5: "费尔区", 11: "宇宙风暴",
+         1: "艾夕区", 2: "索里德", 3: "思伍德", 4: "沃尔特", 5: "费尔区", 9: "艺术之都", 11: "宇宙风暴",
          16: "斗魂空间", 17: "巨人山脉", 20: "蔓藤峡谷", 21: "星云海洋", 22: "钻石岛", 23: "幽暗冥州",
          25: "美食之星", 26: "独角之星", 27: "童话之星", 28: "魔术之星", 29: "海枯之星", 30: "冰雪之星", 31: "六芒神殿",
          32: "雅克星", 33: "糖果星", 34: "风车谷", 35: "时钟之域", 36: "骑士王国", 37: "尖叫游乐园", 38: "音乐之都", 39: "白灵圣殿",
@@ -36,7 +39,7 @@ package mmo.taskpanelnew
          48: "星诺家族",
          53: "新英雄战域", 79: "幻象孤岛", 80: "时空竞逐", 81: "光之大陆", 82: "冰翼之谜",
          59: "天启之门", 60: "天启四皇", 61: "天启之心",
-         200: "引导任务"
+         200: "引导任务", 300: "上古神殿"
       };
 
       public static const NEW:int = 0, DOING:int = 1, LOCKED:int = 2, DONE:int = 3;

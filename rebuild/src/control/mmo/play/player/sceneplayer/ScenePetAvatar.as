@@ -13,15 +13,16 @@ package mmo.play.player.sceneplayer
     * scene's own script: new ScenePetAvatar(race, point, onClick) dresses a
     * scene player in the 亚比's scene "clothes" (PetClothesMap; 20068 when
     * unmapped, as the wild 亚比 do), lets it wander a little round the point
-    * and calls onClick(event) when it is clicked (上古之境's 龙族大法师,
-    * 倒立金字塔's wood and soil 亚比, which then start their battles).
+    * (or stand there: wander false, the revival's own NPCs) and calls
+    * onClick(event) when it is clicked (上古之境's 龙族大法师, 倒立金字塔's wood
+    * and soil 亚比, which then start their battles).
     */
    public class ScenePetAvatar extends ScenePlayer
    {
       private var race:int;
       private var onClick:Function;
 
-      public function ScenePetAvatar(race:int, point:Point = null, onClick:Function = null)
+      public function ScenePetAvatar(race:int, point:Point = null, onClick:Function = null, wander:Boolean = true)
       {
          super("scenepet_" + race);
          this.race = race;
@@ -37,7 +38,7 @@ package mmo.play.player.sceneplayer
          {
             x = point.x;
             y = point.y;
-            try { setStrategy(new RoundPointStrategy(point, 30, 2000, 5000)); } catch (e2:Error) { RLog.error("scene pet " + race, e2); }
+            if (wander) try { setStrategy(new RoundPointStrategy(point, 30, 2000, 5000)); } catch (e2:Error) { RLog.error("scene pet " + race, e2); }
          }
       }
 

@@ -196,10 +196,13 @@ package mmo.play.scene
       public function loadFB(sceneName:String, fbName:String, desc:String = "", teamKey:String = "", locationKey:* = "default", face:* = "ld", ext:* = null):void
       {
          _nextFB = {fbName: fbName, teamKey: teamKey, desc: desc};
-         loadScene(sceneName, String(locationKey));
+         loadScene(sceneName, String(locationKey), false, false, face, ext);
       }
 
-      /** A temporary room (时空隧道's floors): an FB room named `name` (FBSceneInfo.fbName), as the later engine. */
+      /**
+       * A temporary room (时空隧道's floors, 盼达科技屋's 实验室): an FB room named `name` (FBSceneInfo.fbName),
+       * as the later engine; ext is the next room's loadedSceneInfo.extInfo (the 实验室's floor).
+       */
       public function loadTempScene(sceneName:String, name:String, desc:String = "", b:String = "", locationKey:* = "default", face:String = "ld", ext:* = null):void
       {
          loadFB(sceneName, name, desc, b, locationKey, face, ext);

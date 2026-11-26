@@ -224,12 +224,12 @@ repeat a value counts as the value).
 | `newheroking.ts` | 六龙星系: 新英雄王大赛's 星之迷宫 (毅力星魂 and 勇气星魂, the 守护者 beaten as task 亚比 (`taskPetWon`), the two 奖励, 甩甩's egg: 130809NewHero_), 疾风之试炼 (疾风幻境's 祝福, 疾风终结者's 伤害挑战 to 10万, its egg: 20130823_WA), 光石之阵's 迷阵 (生命能量, the four 关, 光石 and its 兑换: 131115StoneMaze_) |
 | `taolesi.ts` | 小心！桃乐丝！ (炫光森林): 魔法币 and the 营救, the 魔法阵's 宝箱 and 探路狗狗 (130419peach_), 桃乐丝 to catch at its end (54_2, `addRobotCatch`; `Battle.flee`: it runs away after 5 rounds) |
 | `mseven.ts` | M7星云's return of December 2012: 唤醒传说斗士 (光之能量 into the four 宇宙侠, the 冷却 and its 星币, the day's gift, the 小黑侠 that becomes one, m7sc_1–6) and 黑化星宇侠's 封印 (three tries a day, 54_22 type 30, or 150 星币 for the egg, m7sc_11–13) |
-| `lightgym.ts` | 光明道馆: 幻光's 踢馆 (54_2 raceId 12567: 幻光 Lv100 in a team's battle, 菲莉 beside a player alone; the stone after a win and the 名人榜, 20121123light_C) and 友情的试炼 (54_22 type 89: six rounds with the chosen 伙伴, their chances bought, the run's time and 奖励, 20121123light_F/B1/finBattle) |
+| `lightgym.ts` | 光明道馆: 幻光's 踢馆 (54_2 raceId 12567: 幻光 Lv100 in a team's battle, or a player alone against it; the stone after a win and the 名人榜, 20121123light_C) and 友情的试炼 (54_22 type 89: six rounds with the chosen 伙伴, their chances bought, the run's time and 奖励, 20121123light_F/B1/finBattle) |
 | `blackwing.ts` | 黑翼社's 瞳术道馆 and 纵星道馆 (November 2013): 挑战瞳灵 (瞳术封印's seals and blessing, 天怒 and 天煞 before 瞳灵, 131108EDC_*), 灵兽保卫战 (game/linthrowball's 奖励 and its wait, 131108EDG_*), 天怒挑战 (the drawn round and 法杖 as a boss trait, 星焱碎片, 131101RS_*), 天煞挑战 (its helpers beaten, then beside the player in a team's battle: addTeamFight "handler:131101SHC_f", 131101SHC_*), 疾星特训 (星仔 and its 等级, 天赋 and 学习力 特训, 131115Star_*), 开启六芒星阵 (rounds, time and 排行, 131122SAS_*) and 挑战星皇 (its four 星神 as traits, 131122SOC_*); the 黑翼勋章 |
 | `casekill.ts` | 幻象格杀者 (September 2013, 幻象海底): the day's draws of its five 幻境, one chosen for 星币, each 幻境 as a boss trait or the bag's stats (statusEvery, mineHeal, bagUp), the 奖励 at 1, 3 and 5 wins or for 星币 (HolidayExtension Killer_1–4, fight handler killer0913) |
 | `godice.ts` | 神兵浮岛's 神兵合体 (July 2013): 神兵小盾 (元素, 小盾's level, its five foes, 130712Shield_*), 小盾进化 (神兵阵's 神兵之源, 圣盾's weakenings, the evolution, StShield_1–9), 小奇凌强战 (its game's wins, 130726Power_*) and 圣盾奇凌王合体 (水晶 from 收集水晶's game, 圣盾奇凌王's 攻击 and 防御, the 合体, 130726Fuse_*) |
 | `macross.ts` | 时空要塞's activities of April 2014: 裂空菲洛 (its 试炼, the first two team battles with a helper, the third's 转换空间 as a boss trait, skysplitfl0411-*), 菲洛的迷阵 (mazy.ts, StrongerFeiluo140404_*), 乐酷乐酷 (方块能量, its parts, 140404Cool_*), 暗影匣 (暗影流沙 and the 沙漏, 140425DarkSpirit_*), 帝夜奇纳 (its three 幻境, the first two team battles with a helper, KingNight140425_*) |
-| `holyarea.ts` | 云空之国's activities of May 2014: 盼达博士的心愿 (数码能源石, the four areas and their 奖品, the 专属紫装, PandaDoc_1–5), 斗士豪达 (its four 历险, 140509FighterHaoDa_*) |
+| `holyarea.ts` | 云空之国's activities of May 2014: 盼达博士的心愿 (数码能源石, the four areas and their 奖品, the 专属紫装, PandaDoc_1–5), 斗士豪达 (its four 历险, 140509FighterHaoDa_*), 数码迷城大冒险 (the 实验室's times and floors, 实验室奖章 and its 兑换, 140509DM_*), 艾恩皇子的复国之路 (its four 篇章, 艾恩's levels, KingBack140501_*), 极影艾恩 (极影之力, the three 试炼, the 数码进化, 140509AynEvo_*), 圣纹艾恩 (昼夜灵力 from 飞翔的艾恩, the 圣纹爆发's level and 天赋, 140516HolyAyn_*), 天极宝藏洞 (its floors, 石台, 石板, BOSS and 宝石, 140516Hole_*), 天极鲸 (its three 考验, 140516Whale_*) |
 | `mazy.ts` | the 迷阵 of MazyPassPanel and CollectBubble (生命能量, the 关's bubbles, the prizes): 光石之阵's (newheroking.ts) and 菲洛's (macross.ts) |
 | `xieling.ts` | 魔戒邪灵 (April 2013, its September run, 魔戒大殿): the day's tries, its egg won or for 星币 (HolidayExtension 20130426_XL1, XL3, fight handler holiday.xielingboss20130426) |
 | `meizi.ts` | 莓子的机关大作战 (July 2014, 天启神界): free games a day or for 星币, the waves' marks and their 奖励 (HolidayExtension MGF-140718_p, _e, _be, _s) |
@@ -508,7 +508,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `play`, `login` | the boot modules |
 | `shared` | code compiled into several modules: `mmo.revival.*` (logging, JSON, base64, UI drawing, `RDef`, `RMaterialView`: a material's picture as it loads), the mod API `mmo.revival.mod` |
 | `scenes` | rebuilt scenes: 奥拉广场 and 流星购物街 (`starland`), 主题公园, 亚比研究中心, 奥拉之树, 生态园, 十字大道, 图书馆, 欢乐岛, 烈焰洞穴 (`feier4`), 崩坏的上古神殿 (`temple1`), 道具店, 奇草树林, the 沙盒 room |
-| `tasknpc`, `taskservice`, `taskdefines`, `taskextmanager`, `taskpanelnew`, `tasktransport`, `taskext` | NPCs, conversations and the quest engine; the newbie quest's scripts; the 任务 panel drawn as the 2013 one (最新探索 / 奥拉历险, places, areas and quests: `QuestBook`) |
+| `tasknpc`, `taskservice`, `taskdefines`, `taskextmanager`, `taskpanelnew`, `tasktransport`, `taskext` | NPCs, conversations and the quest engine; the newbie quest's scripts; the 任务 panel drawn as the 2013 one (最新探索 / 奥拉历险, places, areas and quests: `QuestBook`; a few quests filed by the revival: 挑战玄武 under 其他任务, 赤火斗士的意志 and 赤火剑的力量 in 费尔区, 纯白之翼的信念 in 奥拉星's 艺术之都, tools/gen_tasks.py `AREA_OF`); a quest whose picture is lost (the 引导's, 挑战玄武's) says so and its GO goes to the room whose script starts it |
 | `pet`, `petpackage`, `newpetpackage`, `petwarehouse`, `petfollow`, `petride`, `peteggservice`, `pethatchegg`, `petskillmes`, `pmservice`, `petfight`, `wildpet`, `peticonservice`, `peticonfill` | 亚比 data, the 亚比 tables (PMService), the bag (and the "PetPackage" service that opens it), the 仓库, following, riding, eggs, the battle screen and battle entry, wild 亚比, 亚比 pictures |
 | `dailyactivity` | the 守护者 and event bosses, the planets' activities (a boss whose picture is lost stands as its 亚比's scene clothes, 1.8 times a player: `BossAvatar`) |
 | `shikarsky` | 猎空's 守护者之战 panel (dailyactivity/bosspanel/shikarskybosspanel, August 2013), on its art |
@@ -573,8 +573,11 @@ the 2013 libraries do not have. They are handled in these ways:
   was 酷跑星世界's, which now finds it and `ResourceObject` in play.swf); for 天界十二宫's panels of
   late 2013 `ImperialSecretHelper` (the later 秘籍 panel: it opens nothing); `LaterTipsMgr`, the
   2013 `TipsManager` with the later `addMaterialTips` (the names of a panel's `mTips_<type>_<id>`
-  pictures, from the materialdata tables), which 贝克多芬's, 幻象格杀者's, 暗影匣's, 菲洛的迷阵's and
-  盼达博士的心愿's panels ask for (their `TipsManager` renamed); the later interface `IClosePanel`, which 吃货斑比's and 小盾's
+  pictures, from the materialdata tables) and `replaceTips`, which 贝克多芬's, 幻象格杀者's, 暗影匣's,
+  菲洛的迷阵's, 盼达博士的心愿's, 数码迷城大冒险's, 艾恩皇子的复国之路's, 极影艾恩's and 天极宝藏洞's panels ask for (their
+  `TipsManager` renamed); `LaterBonusShow`, the later `ShowBonusHelper.showBonus`, which goes on to its
+  callback when there is no 奖励 (数码迷城大冒险's 实验室 leaves the room there; it, 艾恩皇子的复国之路 and
+  极影艾恩 and 天极宝藏洞 have their `ShowBonusHelper` renamed); the later interface `IClosePanel`, which 吃货斑比's and 小盾's
   panels declare; `MaterialResultDialogHelper` (a failed buy's message: 酷跑星世界's, 吃货斑比's and
   六龙星系's; its 900, the revival's, says a prize is lost);
   the later interface `IPetBattleEffDataService` (亚比 战斗力),
@@ -956,7 +959,7 @@ later McPetDie (pet/petfightnew_res, loaded with the battle: a burst at its feet
 shrinking away from the 5th frame), and in a team battle its label goes with it. `revival_teamtest` (?dev=1) makes one with computer teammates for the
 walk-throughs. An activity's team fight is added with `addTeamFight` (battle.ts), by a 54_2
 species ("race:12567") or a 54_22 type ("type:89"): its spec may name `partners`, the
-characters the game puts beside a player who comes alone (菲莉 for 幻光's 踢馆, 友情的试炼's 伙伴),
+characters the game puts beside a player who comes alone (友情的试炼's 伙伴),
 each a computer teammate with its own 亚比; a player alone without partners fights the first foe
 by himself. The end (2403) carries `myTeamRaceIdArr`, the 亚比 of the player's side, which the
 panels ask (FightPanel passes it to PetFightEvent).

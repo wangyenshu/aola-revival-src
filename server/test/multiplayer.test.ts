@@ -1063,7 +1063,7 @@ test("组队: 加入队伍 asks the leader, 拒绝组队 keeps invitations away,
   assert.equal((await b.wait("revival_team_denied"))?.name, "奥拉A");
 });
 
-test("光明道馆: 幻光's 踢馆 alone with 菲莉 or as a team of two; 友情的试炼 with its 伙伴, round by round", async () => {
+test("光明道馆: 幻光's 踢馆 alone or as a team of two; 友情的试炼 with its 伙伴, round by round", async () => {
   const { a, b } = await twoPlayers(true);
   await pets(a, b, 100);
   a.join("huanguang");
@@ -1071,13 +1071,13 @@ test("光明道馆: 幻光's 踢馆 alone with 菲莉 or as a team of two; 友�
   await tick();
   a.xts();
   b.xts();
-  // Alone: 菲莉 and her 灵光 beside the player, 幻光 the other side.
+  // Alone: the player and 幻光, no team's battle.
   a.xt("PetExtension", "54_2", { raceId: 12567, level: -1 });
   const alone = (await a.wait("2303"))!;
-  assert.deepEqual(alone.team, { n: 2, foes: 1, lead: "奥拉A" });
+  assert.equal(alone.team, undefined);
   a.xt("PocketMonsterExtension", "1404", {});
   assert.equal((await a.wait("2414"))?.raceId, 12567);
-  // A team of two: both players come in, no 菲莉.
+  // A team of two: both players come in.
   await team(a, b);
   a.xt("PetExtension", "54_2", { raceId: 12567, level: -1 });
   assert.deepEqual((await a.wait("2303"))?.team, { n: 2, foes: 1, lead: "奥拉A" });

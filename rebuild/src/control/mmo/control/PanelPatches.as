@@ -74,8 +74,8 @@ package mmo.control
 
       /**
        * 踢馆！挑战幻光 alone: the panel asks for a team of two (TeamMemberLessPanel); a player of the
-       * revival, often the only one, takes 菲莉 (of this 道馆) with him, whom the server puts beside him
-       * (lightgym.ts): the 挑战 button starts the fight as the panel's does for a team.
+       * revival, often the only one, fights 幻光 by himself (lightgym.ts): the 挑战 button starts the
+       * fight as the panel's does for a team.
        */
       private static function alone(c:DisplayObjectContainer):void
       {

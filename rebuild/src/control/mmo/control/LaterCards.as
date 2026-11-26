@@ -5,7 +5,7 @@ package mmo.control
    /**
     * LATER: 战术卡 of later activities the January 2013 materialdata (PetCardData) lacks, added at
     * start so their name and picture show (petcard/view<id>): 幻象格杀者's 格杀之刃 (September 2013,
-    * server casekill.ts), 盼达博士's 专属紫装 (May 2014, holyarea.ts). Their numbers are lost: they add
+    * server casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts). Their numbers are lost: they add
     * nothing and are not worn (petcards.ts LATER_CARDS).
     */
    public class LaterCards
@@ -17,7 +17,17 @@ package mmo.control
          [449, "盼达巨炮", 1, 2, "盼达博士的专属紫装。"],
          [450, "盼达钢盾", 2, 2, "盼达博士的专属紫装。"],
          [451, "盼达护符", 0, 2, "盼达博士的专属紫装。"],
-         [452, "盼达战靴", 0, 2, "盼达博士的专属紫装。"]
+         [452, "盼达战靴", 0, 2, "盼达博士的专属紫装。"],
+         // 盼达科技屋's (May 2014, holyarea.ts): for 实验室奖章.
+         [441, "兰斯之刃", 1, 2, "兰斯的专属装备。"],
+         [442, "兰斯之盾", 2, 2, "兰斯的专属装备。"],
+         [443, "兰斯护符", 0, 2, "兰斯的专属装备。"],
+         [444, "兰斯之靴", 0, 2, "兰斯的专属装备。"],
+         // 艾恩皇子的复国之路's (April 2014, holyarea.ts): one for each 篇章.
+         [384, "艾恩皇家护靴", 0, 2, "艾恩的专属装备。"],
+         [378, "艾恩皇家护符", 0, 2, "艾恩的专属装备。"],
+         [382, "艾恩皇家护盾", 2, 2, "艾恩的专属装备。"],
+         [380, "艾恩皇家圣剑", 1, 2, "艾恩的专属装备。"]
       ];
 
       public static function install():void

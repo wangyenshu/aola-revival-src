@@ -50,6 +50,7 @@ package mmo.control
    import mmo.loader.SimpleCustomLoader;
    import mmo.loader.layer.LayerManager;
    import mmo.play.scene.SceneManager;
+   import mmo.play.scene.SceneBase;
    import mmo.play.scene.revival;
    import mmo.interfaces.task.TaskEvent;
    import mmo.interfaces.task.TaskEventDispatcher;
@@ -738,6 +739,18 @@ package mmo.control
                      if (wh == null) return "none";
                      var gp:Point = wh.localToGlobal(new Point(0, 0));
                      return int(wh.x) + "," + int(wh.y) + " " + int(gp.x) + "," + int(gp.y) + " " + (wh.parent ? wh.parent.name : "") + " " + wh.visible;
+                  case "walkmap":
+                     // The room's ground in cells of 40 (tests/e2e): "." a player can stand there, "#" not.
+                     var wmap:SceneBase = sm.loadedSceneInfo ? sm.loadedSceneInfo.scene as SceneBase : null;
+                     if (wmap == null) return "none";
+                     var rows:Array = [];
+                     for (var wy:int = 20; wy < 560; wy += 40)
+                     {
+                        var row:String = "";
+                        for (var wx:int = 20; wx < 960; wx += 40) row += wmap.isBlocked(wx, wy) ? "#" : ".";
+                        rows.push(row);
+                     }
+                     return rows.join("|");
                   case "clickwild":
                      // Click the n-th wild 亚比 of the scene (pet/wildpetservice names them wildpet0…).
                      var layer:DisplayObjectContainer = sm.loadedSceneInfo && sm.loadedSceneInfo.scene ? sm.loadedSceneInfo.scene.playerLayer : null;

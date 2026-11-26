@@ -699,7 +699,17 @@ package mmo.taskpanelnew
                none.y = RY + 160;
                right.addChild(none);
             }
-         }, cls);
+         }, cls, function(e:* = null):void
+         {
+            // No picture of it is left (the 2013 引导's and 挑战玄武's): its words, and GO.
+            if (panel == null || ask != shown) return;
+            if (loading.parent) loading.parent.removeChild(loading);
+            var lost:TextField = label("这个任务的介绍还在修复中哦！", 14, 0x1E4F80, 0xFFFFFFFF);
+            lost.x = RX + RW / 2 - lost.width / 2;
+            lost.y = RY + 160;
+            right.addChild(lost);
+            if (where) right.addChild(goButton(id, where));
+         });
       }
 
       /** 现在GO就去 (or why not), and the 任务奖励, below the pictures. */
@@ -813,10 +823,22 @@ package mmo.taskpanelnew
       }
 
       /** Where a task begins: its panel's scene. */
+      /** Where GO takes the player for a quest: its panel's scene, else the room whose script starts it. */
       private static function sceneOf(id:int):String
       {
          var r:Object = panelRes(id);
-         return r && r.sc ? String(r.sc) : "";
+         if (r && r.sc) return String(r.sc);
+         try
+         {
+            var exts:Object = getDefinitionByName("mmo.taskdefines.TaskData").sceneExts;
+            var names:Array = [];
+            for (var sc:String in exts) names.push(sc);
+            names.sort();
+            for each (sc in names)
+               for each (var e:Object in exts[sc]) if (e.starterIds && (e.starterIds as Array).indexOf(id) >= 0) return sc;
+         }
+         catch (err:Error) {}
+         return "";
       }
 
       private static function make(cls:String):DisplayObject

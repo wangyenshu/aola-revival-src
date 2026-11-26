@@ -151,15 +151,53 @@ python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rena
 python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader \
   --note "LATER scene/macross/macross3: SimpleCustomLoader -> SimpleCLLoader (aola-revival)" \
   "$(art scene/macross/macross3.swf)" "$W/scene/macross/macross3.swf%3F1210"
-# 菲洛的迷阵's 兑换 (activity140403/mazypass) and 盼达博士的心愿 (activity140509/pandadrpray) ask
-# TipsManager.addMaterialTips (LaterTipsMgr).
-mkdir -p "$W/activityres/activity140403/mazypass" "$W/activityres/activity140509/pandadrpray"
+# 菲洛的迷阵's 兑换 (activity140403/mazypass), 盼达博士的心愿 (activity140509/pandadrpray) and 数码迷城大冒险's
+# 兑换 (activity140509/roomescape) ask TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity140403/mazypass" "$W/activityres/activity140509/pandadrpray" "$W/activityres/activity140509/roomescape"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity140509 roomescape: TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140509/roomescape/roomescapemain.swf)" "$W/activityres/activity140509/roomescape/roomescapemain.swf%3F1210"
+# Its 实验室 leaves the room after ShowBonusHelper.showBonus, the later one (LaterBonusShow), which goes on
+# when there is nothing to show.
+python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140509 roomescape: ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140509/roomescape/roomescapesceneres.swf)" "$W/activityres/activity140509/roomescape/roomescapesceneres.swf%3F1210"
 python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
   --note "activity140403 mazypass: TipsManager -> LaterTipsMgr (aola-revival)" \
   "$(art activityres/activity140403/mazypass/mazypass.swf)" "$W/activityres/activity140403/mazypass/mazypass.swf%3F1210"
 python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
   --note "activity140509 pandadrpray: TipsManager -> LaterTipsMgr (aola-revival)" \
   "$(art activityres/activity140509/pandadrpray/pandadrpray.swf)" "$W/activityres/activity140509/pandadrpray/pandadrpray.swf%3F1210"
+# 艾恩皇子的复国之路 (activity140430/aienprince): its 篇章 ask TipsManager.addMaterialTips (LaterTipsMgr) and show
+# their 奖励 with the later ShowBonusHelper (LaterBonusShow).
+mkdir -p "$W/activityres/activity140430/aienprince"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140430 aienprince: TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140430/aienprince/aienprince.swf)" "$W/activityres/activity140430/aienprince/aienprince.swf%3F1210"
+# 极影艾恩 数码爆发 (activity140509/aynevolution) and its game ask the later LocalStore.getAndSetFlag
+# (LaterLocalStore), StringUtil.isNullOrEmpty (LaterStringUtil), ProgressFullSprite.lockScreen / unlockScreen,
+# SimpleCustomLoader.loadSingleRes (SimpleCLLoader's), TipsManager.replaceTips (LaterTipsMgr) and the later
+# ShowBonusHelper (LaterBonusShow).
+mkdir -p "$W/activityres/activity140509/aynevolution"
+python3 "$TOOLS/abc_rename.py" --rename LocalStore=LaterLocalStore --rename StringUtil=LaterStringUtil \
+  --rename lockScreen=show --rename unlockScreen=close --rename SimpleCustomLoader=SimpleCLLoader \
+  --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140509 aynevolution: LocalStore -> LaterLocalStore, StringUtil -> LaterStringUtil, lockScreen -> show, unlockScreen -> close, SimpleCustomLoader -> SimpleCLLoader, TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140509/aynevolution/aynevolution.swf)" "$W/activityres/activity140509/aynevolution/aynevolution.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename StringUtil=LaterStringUtil --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity140509 aynevolution game: StringUtil -> LaterStringUtil, lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity140509/aynevolution/game.swf)" "$W/activityres/activity140509/aynevolution/game.swf%3F1210"
+# 天极宝藏洞 (activity140516/preciouscave) asks TipsManager.addMaterialTips (LaterTipsMgr) and shows its 奖励
+# with the later ShowBonusHelper (LaterBonusShow).
+mkdir -p "$W/activityres/activity140516/preciouscave"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140516 preciouscave: TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140516/preciouscave/preciouscave.swf)" "$W/activityres/activity140516/preciouscave/preciouscave.swf%3F1210"
+# 奋起吧，圣纹艾恩！ (activity140516/ae) shows the 圣纹爆发's 奖励 with the later ShowBonusHelper (LaterBonusShow).
+mkdir -p "$W/activityres/activity140516/ae"
+python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140516 ae: ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140516/ae/ae_mainpanel.swf)" "$W/activityres/activity140516/ae/ae_mainpanel.swf%3F1210"
 # 幻象格杀者 (September 2013): its panel holds the screen with lockScreen / unlockScreen, plays its
 # win film with ResScheduler.getRes (ResLater) and asks TipsManager.addMaterialTips (LaterTipsMgr).
 mkdir -p "$W/activityres/activity130912/casekill"

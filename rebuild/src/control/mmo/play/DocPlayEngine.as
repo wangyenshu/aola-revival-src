@@ -75,6 +75,7 @@ package mmo.play
    import mmo.interfaces.task.config.OpenReviewTaskConfig;
    import mmo.common.act_operation.ImperialSecretHelper;
    import mmo.common.utils.tips.LaterTipsMgr;
+   import mmo.common.bonus.LaterBonusShow;
    import mmo.interfaces.pet.data.IPetBattleEffDataService;
    import mmo.interfaces.IClosePanel;
    import mmo.common.act_operation.SceneItemClickHandler;
@@ -154,7 +155,7 @@ package mmo.play
          var r26:MovieHelper, r27:FirstMovie, r28:MovieMaster, r29:FilterParam, r30:IActServerData, r31:PetFightContext;
          var r32:SchedulerBar_Helper, r33:ItemQuantity_Helper, r34:AntiAddition_Helper, r35:SelectPet_Helper, r36:PetFunctionShotCutHandler;
          var r37:OverRecurrentMovieClip, r38:UIUtil, r39:SimpleCdManager, r40:PlayMovieHelper, r41:DialogProxy;
-         var r42:LaterStringUtil, r43:LaterLocalStore, r44:BitUtil, r45:MyXingBiHandler, r46:TimeText_Helper;
+         var r42:LaterStringUtil, r43:LaterLocalStore, r44:BitUtil, r45:MyXingBiHandler, r46:TimeText_Helper, r47:LaterBonusShow;
       }
    }
 }
