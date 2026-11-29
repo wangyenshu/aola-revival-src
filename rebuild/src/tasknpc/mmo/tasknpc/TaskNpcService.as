@@ -88,6 +88,18 @@ package mmo.tasknpc
          dispatchEvent(new InitServiceEvent(InitServiceEvent.onInited, {}));
       }
 
+      /**
+       * Rooms that are one room under two names: 流星购物街 is installed as scene/starshopping too
+       * (the 道具店 leads back there), the same scene as scene/starland, whose name the NPC tables
+       * use. Its NPCs (芭芭拉 …) are looked up by that name, or the room came in empty.
+       */
+      private static const SAME_ROOM:Object = {starshopping: "starland"};
+
+      public static function npcScene(name:String):String
+      {
+         return SAME_ROOM[name] != null ? String(SAME_ROOM[name]) : name;
+      }
+
       private function onSceneInited(e:SceneManagerEvent):void
       {
          initNpc();
@@ -164,15 +176,16 @@ package mmo.tasknpc
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
          if (info == null) return;
          // Scenes without NPCs of their own still announce ON_INITED_NPC: task scripts wait for it.
-         var list:Array = (SceneNpcData.SCENES[info.sceneName] as Array) || [];
+         var scene:String = npcScene(info.sceneName);
+         var list:Array = (SceneNpcData.SCENES[scene] as Array) || [];
          for each (var row:Array in list)
          {
             // Task NPCs come with their tasks; the hosts of their rooms are always there.
-            if (row[4] != 0 && !isResident(row[0], info.sceneName) && taskTalksOf(row[0], info.sceneName).length == 0) continue;
+            if (row[4] != 0 && !isResident(row[0], scene) && taskTalksOf(row[0], scene).length == 0) continue;
             addNpcToScene(row[0], row[1], -1, row[2], row[3]);
          }
-         for each (var host:Array in (HOSTS[info.sceneName] as Array) || []) addNpcToScene(host[0], host[1], -1, host[2], host[3]);
-         oneOfEach(info.sceneName);
+         for each (var host:Array in (HOSTS[scene] as Array) || []) addNpcToScene(host[0], host[1], -1, host[2], host[3]);
+         oneOfEach(scene);
          TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_INITED_NPC, {sceneName: info.sceneName}));
       }
 
@@ -181,14 +194,15 @@ package mmo.tasknpc
       {
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
          if (info == null || SceneManager.getInstance().isLoading) return;
-         for each (var row:Array in (SceneNpcData.SCENES[info.sceneName] as Array) || [])
+         var scene:String = npcScene(info.sceneName);
+         for each (var row:Array in (SceneNpcData.SCENES[scene] as Array) || [])
          {
-            if (row[4] == 0 || isResident(row[0], info.sceneName)) continue;
-            var has:Boolean = taskTalksOf(row[0], info.sceneName).length > 0;
+            if (row[4] == 0 || isResident(row[0], scene)) continue;
+            var has:Boolean = taskTalksOf(row[0], scene).length > 0;
             if (has && npcs[row[0]] == null) addNpcToScene(row[0], row[1], -1, row[2], row[3]);
             else if (!has && npcs[row[0]] != null && taskTalks[row[0]] == null) removeNpcFromScene(row[0]);
          }
-         oneOfEach(info.sceneName);
+         oneOfEach(scene);
          for (var k:String in npcs) Npc(npcs[k]).setTaskMark(hasTaskTalk(int(k)));
       }
 
@@ -315,7 +329,7 @@ package mmo.tasknpc
       public function getSceneNpcInfo(scene:String):Array
       {
          var out:Array = [];
-         for each (var row:Array in (SceneNpcData.SCENES[scene] as Array) || [])
+         for each (var row:Array in (SceneNpcData.SCENES[npcScene(scene)] as Array) || [])
          {
             out.push({npcId: row[0], viewId: row[1], x: row[2], y: row[3], type: row[4]});
          }
@@ -362,7 +376,7 @@ package mmo.tasknpc
             return;
          }
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
-         var list:Array = info ? taskTalksOf(npc.id, info.sceneName) : [];
+         var list:Array = info ? taskTalksOf(npc.id, npcScene(info.sceneName)) : [];
          if (list.length == 1)
          {
             NpcTalkPanel.show(list[0].xml, npc.id);
@@ -435,7 +449,7 @@ package mmo.tasknpc
       {
          if (taskTalks[npcId] != null) return true;
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
-         return info != null && taskTalksOf(npcId, info.sceneName).length > 0;
+         return info != null && taskTalksOf(npcId, npcScene(info.sceneName)).length > 0;
       }
 
       /**
@@ -552,7 +566,7 @@ package mmo.tasknpc
             xml.context.appendChild(c);
          }
          var here:Object = SceneManager.getInstance().loadedSceneInfo;
-         if (CHALLENGE[npcId] != null && here != null && here.sceneName == CHALLENGE[npcId])
+         if (CHALLENGE[npcId] != null && here != null && npcScene(here.sceneName) == CHALLENGE[npcId])
          {
             var ch:XML = <choice str="我要和你进行亚比对战！"/>;
             ch.@action = "npcchallenge" + npcId;
