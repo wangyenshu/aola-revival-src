@@ -1,10 +1,12 @@
 package mmo.taskpanelnew
 {
+   import flash.display.BitmapData;
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
    import flash.display.MovieClip;
    import flash.display.GradientType;
    import flash.display.Graphics;
+   import flash.display.Shape;
    import flash.display.Sprite;
    import flash.events.EventDispatcher;
    import flash.events.MouseEvent;
@@ -659,23 +661,39 @@ package mmo.taskpanelnew
             if (step != null) pics.push(step);
             var W:Number = RW - 16, H:Number = 318, X:Number = RX + 8, Y:Number = RY + 36;
             var maxW:Number = 1, sumH:Number = 0;
+            var boxes:Array = [];
             for each (var d:DisplayObject in pics)
             {
-               var b:Rectangle = d.getBounds(d);
+               var b:Rectangle = seen(d);
+               boxes.push(b);
                maxW = Math.max(maxW, b.width);
                sumH += b.height;
             }
-            var k:Number = Math.min(1, W / maxW, (H - 6 * (pics.length - 1)) / Math.max(1, sumH));
-            var y:Number = Y + Math.max(0, (H - sumH * k - 6 * (pics.length - 1)) / 2);
-            for each (d in pics)
+            // The pictures (measured by what they show: some carry hidden parts far wider than the art,
+            // which made 伏天之城's small) fill the room whole, enlarged when small, or made smaller down to
+            // three quarters of their size; larger ones stay at their own size, narrowed only to the width
+            // (their words stay readable), and scroll (the wheel, or the bar on the right).
+            var gaps:Number = 6 * (pics.length - 1);
+            var fit:Number = Math.min(W / maxW, (H - gaps) / Math.max(1, sumH));
+            var k:Number = fit >= 0.75 ? Math.min(fit, 1.6) : Math.min(1, W / maxW);
+            var tall:Boolean = sumH * k + gaps > H + 0.5;
+            if (tall) k = Math.min(1, (W - 14) / maxW);
+            var pane:Sprite = new Sprite();
+            var y:Number = tall ? 0 : Math.max(0, (H - sumH * k - gaps) / 2);
+            for (var pi:int = 0; pi < pics.length; pi++)
             {
-               b = d.getBounds(d);
+               d = pics[pi];
+               b = boxes[pi];
                d.scaleX = d.scaleY = k;
-               d.x = X + (W - b.width * k) / 2 - b.left * k;
+               d.x = ((tall ? W - 14 : W) - b.width * k) / 2 - b.left * k;
                d.y = y - b.top * k;
                y += b.height * k + 6;
-               right.addChildAt(d, 0);
+               pane.addChild(d);
             }
+            pane.x = X;
+            pane.y = Y;
+            right.addChildAt(pane, 0);
+            if (tall) scrollPictures(pane, X, Y, W, H, y - 6);
             // A picture's own 前往 takes the player there; the drawn GO is then not needed.
             var own:MovieClip = null;
             for each (d in pics) if (own == null) own = findGo(d);
@@ -709,6 +727,82 @@ package mmo.taskpanelnew
             lost.y = RY + 160;
             right.addChild(lost);
             if (where) right.addChild(goButton(id, where));
+         });
+      }
+
+      /**
+       * The quest's pictures taller than their room: shown through a window (x, y, w, h), moved by the
+       * wheel over them or by the thumb of a slim bar at the window's right.
+       */
+      /**
+       * Where a picture shows something: its bounds less the empty edges (pictures carry hidden or
+       * transparent parts, a 前往 for another state, a frame wider than the art), else its bounds.
+       */
+      private static function seen(d:DisplayObject):Rectangle
+      {
+         var b:Rectangle = d.getBounds(d);
+         if (b.width < 1 || b.height < 1 || b.width > 2000 || b.height > 2000) return b;
+         try
+         {
+            var bd:BitmapData = new BitmapData(Math.ceil(b.width), Math.ceil(b.height), true, 0);
+            bd.draw(d, new Matrix(1, 0, 0, 1, -b.x, -b.y));
+            var r:Rectangle = bd.getColorBoundsRect(0xFF000000, 0, false);
+            bd.dispose();
+            if (r.width >= 8 && r.height >= 8) return new Rectangle(b.x + r.x, b.y + r.y, r.width, r.height);
+         }
+         catch (e:Error) {}
+         return b;
+      }
+
+      private function scrollPictures(pane:Sprite, x:Number, y:Number, w:Number, h:Number, contentH:Number):void
+      {
+         var win:Shape = new Shape();
+         win.graphics.beginFill(0);
+         win.graphics.drawRect(x, y, w, h);
+         win.graphics.endFill();
+         right.addChild(win);
+         pane.mask = win;
+         var track:Shape = new Shape();
+         track.graphics.beginFill(0xBFDDF6);
+         track.graphics.drawRoundRect(x + w - 8, y, 8, h, 6, 6);
+         track.graphics.endFill();
+         right.addChild(track);
+         var bar:Sprite = new Sprite();
+         var barH:Number = Math.max(30, h * h / contentH);
+         var bm:Matrix = new Matrix();
+         bm.createGradientBox(8, barH, 0, 0, 0);
+         bar.graphics.lineStyle(1, 0x2E6FB8);
+         bar.graphics.beginGradientFill(GradientType.LINEAR, [0x6FBEFF, 0x2F82DA], [1, 1], [0, 255], bm);
+         bar.graphics.drawRoundRect(0, 0, 8, barH, 6, 6);
+         bar.graphics.endFill();
+         bar.x = x + w - 8;
+         bar.buttonMode = true;
+         right.addChild(bar);
+         var max:Number = contentH - h;
+         var at:Number = 0;
+         var place:Function = function(v:Number):void
+         {
+            at = Math.max(0, Math.min(max, v));
+            pane.y = y - at;
+            bar.y = y + (h - barH) * at / max;
+         };
+         place(0);
+         pane.addEventListener(MouseEvent.MOUSE_WHEEL, function(e:MouseEvent):void { place(at - e.delta * 12); });
+         bar.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void
+         {
+            e.stopPropagation();
+            var from:Number = e.stageY, was:Number = at;
+            var move:Function = function(ev:MouseEvent):void { place(was + (ev.stageY - from) / Math.max(1, h - barH) * max); };
+            var up:Function = function(ev:MouseEvent):void
+            {
+               bar.stage.removeEventListener(MouseEvent.MOUSE_MOVE, move);
+               bar.stage.removeEventListener(MouseEvent.MOUSE_UP, up);
+            };
+            if (bar.stage != null)
+            {
+               bar.stage.addEventListener(MouseEvent.MOUSE_MOVE, move);
+               bar.stage.addEventListener(MouseEvent.MOUSE_UP, up);
+            }
          });
       }
 

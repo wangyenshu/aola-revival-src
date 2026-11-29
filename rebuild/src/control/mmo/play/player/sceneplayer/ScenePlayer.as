@@ -6,12 +6,14 @@ package mmo.play.player.sceneplayer
    import mmo.interfaces.ServiceContainer;
    import mmo.play.player.dressily.Dressily;
    import mmo.play.player.dressily.IDressily;
+   import mmo.play.player.PlayerManager;
    import mmo.play.player.movable.IMovable;
    import mmo.revival.RLog;
 
    /**
     * REBUILT. A player in a normal scene: new ScenePlayer(userName[, forbiddenActions]).
-    * Clicking a player opens the player card (UserCardService.showUserCard), as in 2013.
+    * Clicking a player of the room opens the player card (UserCardService.showUserCard), as in 2013;
+    * the figures activities make with it are left to the activity.
     */
    public class ScenePlayer extends Player implements IMovable, IDressily
    {
@@ -38,8 +40,11 @@ package mmo.play.player.sceneplayer
 
       protected function onClickPlayer(e:MouseEvent):void
       {
-         e.stopPropagation();
          var name:String = getName();
+         // A figure an activity dresses as a 亚比 or an NPC (天极宝藏洞's "expfield_pet<n>" on its 石台): not a
+         // player of the room, so its click is the activity's (its container listens), not a card.
+         if (PlayerManager.getInstance().getPlayer(name) !== this && pick == null) return;
+         e.stopPropagation();
          if (pick != null)
          {
             var chosen:Function = pick;

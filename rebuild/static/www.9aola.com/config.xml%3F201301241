@@ -695,6 +695,9 @@
       <r desc="圣诞礼物盒" game="1" ms="" nm="gameGoldPitman" owner="themepark" rm="gameGoldPitman" swf="game/goldpitman"/>
       <r desc="斑比向前冲" game="1" ms="" nm="gameNinjaRush" owner="gymnasium" rm="gameNinjaRush" swf="game/ninja/ninjarush"/>
       <r desc="极限轰炸" game="1" ms="" nm="gameLimitBomb" owner="maintown2" rm="gameLimitBomb" swf="game/limitbomb"/>
+      <r desc="地盘争夺赛" game="1" ms="" nm="gameZillionaire2" owner="teambattleoutside" rm="gameZillionaire2" swf="game/zillionaire2"/>
+      <r desc="莫奈向前冲" game="1" ms="" nm="gameMonaiRush" owner="xielunyan2" rm="gameMonaiRush" swf="activityres/activity131128/monaigame/monaigo"/>
+      <r desc="魔法脆脆多" game="1" ms="" nm="gameMagicccd" owner="magicclass" rm="gameMagicccd" swf="game/magicccd"/>
       <r desc="酷跑星世界" game="1" ms="" nm="gameParkour" owner="amusementpark" rm="gameParkour" swf="game/parkour/parkour"/>
       <r desc="对决无双" game="1" ms="" nm="gameMatchThree4Activity" owner="themepark" rm="gameMatchThree4Activity" swf="game/matchthree4activity"/>
       <r desc="飞翔的艾恩" game="1" ms="" nm="gameFlyAiEn" owner="themepark" rm="gameFlyAiEn" swf="game/flyaien"/>

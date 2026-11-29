@@ -25,6 +25,9 @@ function fixtureMirror(): { mirror: string; web: string } {
   put("aola.100bt.com/play/map.swf%3Fv=3", "map-v3");
   put("aola.100bt.com/play/%E4%BA%9A%E6%AF%94.swf", "yabi");
   put("aola.100bt.com/play/index.html", "<html>play</html>");
+  // Kept for later only (an activity not rebuilt): not served.
+  put("aola.100bt.com/play/kept.swf%3F1210", "kept");
+  put("FILES.jsonl", JSON.stringify({ path: "aola.100bt.com/play/kept.swf%3F1210", added: "保存 (not rebuilt, before 超系): play" }) + "\n");
   const web = path.join(root, "web");
   mkdirSync(web);
   writeFileSync(path.join(web, "index.html"), "front end");
@@ -74,7 +77,9 @@ test("HTTP server: hosts-file mode, proxy mode, front end, misses", async (t) =>
   assert.match(r.body, /allow-access-from/);
   r = await request(port, { path: "/play/gone.swf", headers: { host: "aola.100bt.com" } });
   assert.equal(r.status, 404);
-  assert.deepEqual(misses, ["http://aola.100bt.com/play/gone.swf"]);
+  r = await request(port, { path: "/play/kept.swf?1210", headers: { host: "aola.100bt.com" } });
+  assert.equal(r.status, 404, "a file kept for later only is not served");
+  assert.deepEqual(misses, ["http://aola.100bt.com/play/gone.swf", "http://aola.100bt.com/play/kept.swf?1210"]);
 
   r = await request(port, { path: "/", headers: { host: `127.0.0.1:${port}` } });
   assert.equal(r.body, "front end");

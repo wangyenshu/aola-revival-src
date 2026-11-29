@@ -11,7 +11,8 @@
 //   131108EDC_3 {index}   -> {state}   a 封印 used: 10, 30 or 50 瞳术封印 ("需要x10个" …)
 //   131108EDC_4 {}        -> {res, bn}   瞳灵亚比蛋 (1802) for 200 星币, once
 //   131108EDC_5 {num}     -> {res, bn}   瞳术封印 for 1 星币 each
-//   131108EDC_6 {}        -> {state}   the 黑翼勋章 (fightkakaxi_assn): 瞳灵, 星皇, 雷霆, 万钧, 光暗弑神 beaten (1)
+//   131108EDC_6 {}        -> {state}   the 黑翼勋章 (fightkakaxi_assn): 瞳灵, 星皇, 雷霆, 万钧 (轰鸣道馆,
+//        hongming.ts), 光暗弑神 beaten (1)
 //   startFight(99, {handler: "131108EDC_f"}): 天怒 and 天煞 (those not sealed), then 瞳灵; a win brings its egg
 // 灵兽保卫战 (activity131107/actkakaxi, btnFightAct; game/linthrowball): "在这里可以获得大量瞳灵封印":
 //   131108EDG_1 {}        -> {cd, lt}   the wait (seconds) and the day's games
@@ -153,6 +154,8 @@ export interface BlackWingOwner extends PetOwner {
   score?: number;
   storage?: PetRecord[];
   blackwing?: BlackWingRec;
+  /** 轰鸣道馆's (hongming.ts): 雷霆 and 万钧 beaten, for the 黑翼勋章. */
+  hongming?: { lei?: { win?: boolean }; jun?: { win?: boolean } };
 }
 export interface BlackWingDeps {
   load(ctx: XtContext): Promise<BlackWingOwner>;
@@ -273,8 +276,10 @@ export function installBlackWing(world: World, deps: BlackWingDeps): void {
   });
   world.xt(`${H}.131108EDC_5`, (ctx) => buyItems(ctx, "131108EDC_5", "res", BW.seal, BW.tong.sealPrice, int(ctx.params.num)));
   world.xt(`${H}.131108EDC_6`, async (ctx) => {
-    const r = rec(await deps.load(ctx));
-    ctx.reply({ state: [r.tong?.win ? 1 : 0, r.king?.win ? 1 : 0, 0, 0, 0] }, "131108EDC_6");
+    const o = await deps.load(ctx);
+    const r = rec(o);
+    const hm = o.hongming;
+    ctx.reply({ state: [r.tong?.win ? 1 : 0, r.king?.win ? 1 : 0, hm?.lei?.win ? 1 : 0, hm?.jun?.win ? 1 : 0, 0] }, "131108EDC_6");
   });
   addHandlerFight(world, "131108EDC_f", async (_ctx, owner) => {
     const o = owner as BlackWingOwner;

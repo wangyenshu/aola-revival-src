@@ -15,8 +15,9 @@
 // (PetRecord.buff) are read by battle.ts.
 
 import type { World, XtContext } from "./server.ts";
+import { APOC_SKILL_STONES } from "./apocstars.ts";
 import { inFight } from "./fighting.ts";
-import { learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
+import { expToNext, learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
 import { BUFF_ROUNDS, gainExp, type Msg } from "./battle.ts";
 import { NATURE_NAMES } from "./pmdata.ts";
 
@@ -59,9 +60,11 @@ export const PP_ITEMS: Record<number, number> = { 31: 5, 103: 10, 104: 20, 391: 
 const CURES = [94, 95, 96, 97, 98, 99, 100, 101];
 /** 初始亚比经验糖: experience for the starters' lines (吉拉, 滴滴, 兔小子). */
 const STARTER_EXP: Record<number, number> = { 233: 500, 234: 3000, 235: 7000, 236: 12000, 237: 17000, 238: 22000, 239: 27000, 240: 32000, 241: 37000 };
-const STARTER_RACES = [1, 2, 3, 500, 4, 5, 6, 501, 7, 8, 9, 502];
+export const STARTER_RACES = [1, 2, 3, 500, 4, 5, 6, 501, 7, 8, 9, 502];
 /** 摇摇果实. */
 const FRUIT_EXP: Record<number, number> = { 419: 1000, 664: 5000, 665: 400000 };
+/** 升级果 (July 2013; 龙魂经验迷宫's, dragonmaze.ts): "使用后亚比等级提升1级". */
+const LEVEL_FRUIT = 815;
 /** 学习力 fruits: +5 to one (index into hp, atk, def, satk, sdef, spd). */
 const EV_FRUITS: Record<number, number> = { 524: 0, 525: 1, 526: 2, 527: 3, 528: 4, 529: 5 };
 /** 遗忘喷雾: one 学习力 to 0; 523 超级遗忘喷雾 all of them. */
@@ -85,18 +88,22 @@ const BOOST_ITEMS: Record<number, [Exclude<keyof Boosts, "autoOff">, number]> = 
 const EVO_STONES: Record<number, [number, number]> = {
   614: [1292, 1295], 615: [1292, 1297], 616: [1292, 1299], 620: [1292, 1308], 621: [1292, 1306],
   645: [371, 372], 646: [371, 373], 647: [371, 374], 648: [371, 375],
+  // LATER: 球球小黑进化石 (June 2014, deepsea.ts): "可以将小黑进化为球球小黑".
+  1342: [2105, 2117],
 };
 /** 2013 PetStoneData: SkillStone(item, race, skill, levelLimit). */
 const SKILL_STONES: Record<number, [number, number, number]> = {
   617: [1296, 10284, 40], 618: [1298, 11297, 40], 619: [1300, 13262, 40], 622: [1309, 17260, 40], 623: [1307, 19065, 40],
   631: [105, 16235, 60], 632: [111, 16234, 60], 642: [1381, 14317, 60],
   649: [372, 2226, 60], 650: [373, 6215, 60], 651: [374, 9223, 60], 652: [375, 3221, 60], 657: [592, 8257, 40],
+  // 天启七星's (July–September 2014; the later PetStoneData, apocstars.ts).
+  ...APOC_SKILL_STONES,
 };
 
 /** Every item this file knows (the 道具 page shows the bag's items of types 5 and 7). */
 export const PET_ITEM_IDS: number[] = [
   ...Object.keys(HP_ITEMS), ...Object.keys(PP_ITEMS), ...CURES, ...Object.keys(STARTER_EXP), ...Object.keys(FRUIT_EXP),
-  ...Object.keys(EV_FRUITS), ...Object.keys(FORGET), 523, 63, 65, 66, 193, 220, ...Object.keys(NATURE_SETS),
+  ...Object.keys(EV_FRUITS), ...Object.keys(FORGET), 523, 63, 65, 66, 193, 220, LEVEL_FRUIT, ...Object.keys(NATURE_SETS),
   ...Object.keys(BUFF_ITEMS), ...Object.keys(BOOST_ITEMS), ...Object.keys(EVO_STONES), ...Object.keys(SKILL_STONES),
 ].map(Number);
 
@@ -153,6 +160,12 @@ export function applyPetItem(t: PetTables, o: PetItemOwner, ii: number, pet: Pet
     const before = pet.race;
     const r = gainExp(t, pet, exp);
     return { ok: true, msg: `${name}获得了${exp}点经验！`, msgs: r.msgs, raceChanged: pet.race !== before };
+  }
+  if (ii === LEVEL_FRUIT) {
+    if (pet.level >= 100) return no(`${name}已经100级了，不需要再升级啦！`);
+    const before = pet.race;
+    const r = gainExp(t, pet, Math.max(1, expToNext(pet, t) - pet.exp));
+    return { ok: true, msg: `${name}升到了${pet.level}级！`, msgs: r.msgs, raceChanged: pet.race !== before };
   }
   pet.ev ??= [0, 0, 0, 0, 0, 0];
   const ev = pet.ev;

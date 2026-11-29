@@ -118,6 +118,9 @@ package mmo.petfightnew
        */
       private var team:Object;
       private var views:Object = {};
+      /** 亚比 felled this battle ("place:race_id") and who is out at each place, for countFalls. */
+      private var fell:Object = {};
+      private var outAt:Object = {};
       private var pv:Object = {};
       /** The foe my skills go for (its place); in a team battle the one last clicked after a skill. */
       private var tgt:int = 1;
@@ -260,8 +263,39 @@ package mmo.petfightnew
 
       // ---------------------------------------------------------------- data
 
+      /**
+       * REVIVAL. The later battle screen told the panels each 亚比 felled (PetFightEvent.PET_BE_KILLED:
+       * diePetLocalId 6 and up the other side's, killerLocalId 0 mine): 龙皇挑战's second stage counts
+       * them (activity140822/dragonkingchallenge, FightUI1). The 2013 PetFightEvent has no such type: the
+       * build renames it START_EFFECT there, which nothing else dispatches here. A 亚比 is felled when its
+       * view shows no 体力, or (the other side, whose next one comes out by itself) when another stands
+       * in its place.
+       */
+      private function countFalls(list:Array):void
+      {
+         for each (var o:Object in list || [])
+         {
+            if (o == null || o.battleView == null) continue;
+            var k:int = int(o.battleView.slotId);
+            var s:Object = view(o);
+            var key:String = String(s.r) + "_" + String(s.i);
+            var before:String = outAt[k];
+            if (k % 2 == 1 && before != null && before != key && !fell[k + ":" + before]) felled(k, before);
+            outAt[k] = key;
+            if (int(s.c0) <= 0 && !fell[k + ":" + key]) felled(k, key);
+         }
+      }
+
+      private function felled(k:int, key:String):void
+      {
+         fell[k + ":" + key] = true;
+         var mine:Boolean = k % 2 == 0;
+         CommonEventDispatcher.instance.dispatchEvent(new PetFightEvent(PetFightEvent.START_EFFECT, {diePetLocalId: mine ? 0 : 6, killerLocalId: mine ? 6 : 0}));
+      }
+
       private function takeViews(list:Array):void
       {
+         countFalls(list);
          for each (var o:Object in list || [])
          {
             if (o == null || o.battleView == null) continue;
@@ -2972,6 +3006,8 @@ package mmo.petfightnew
 
       private function finish(p:Object):void
       {
+         // The last to fall, before the end is told.
+         if (p.pmmList is Array) countFalls(p.pmmList as Array);
          setCommands(false);
          var win:Boolean = p.isWin == true;
          sound(win ? "x7009" : "x7010");

@@ -7,7 +7,7 @@
 //   2. proxy mode        GET http://aola.100bt.com/x     -> mirror lookup
 //   3. local front end   Host: localhost / 127.0.0.1    -> web/ and /mirror/
 
-import { createReadStream, promises as fs } from "node:fs";
+import { createReadStream, promises as fs, readFileSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { CROSSDOMAIN_XML } from "../core/policy.ts";
@@ -62,14 +62,34 @@ async function readBody(req: http.IncomingMessage): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
+/**
+ * The files a root keeps for later only (its FILES.jsonl rows whose "added" begins 保存 (not rebuilt: the
+ * activities not rebuilt), which are not served, as the static build leaves them out.
+ */
+export function keptFiles(root: string): Set<string> {
+  const out = new Set<string>();
+  try {
+    for (const line of readFileSync(path.join(root, "FILES.jsonl"), "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line) as { path: string; added?: string };
+      if (String(r.added ?? "").startsWith("保存 (not rebuilt")) out.add(r.path);
+    }
+  } catch {
+    // No FILES.jsonl (build/rebuilt): nothing kept.
+  }
+  return out;
+}
+
 export function createMirrorServer(opts: MirrorServerOptions): http.Server {
   const local = new Set(opts.localNames ?? DEFAULT_LOCAL);
   const roots = (Array.isArray(opts.mirrorDir) ? opts.mirrorDir : [opts.mirrorDir]).map((r) => path.resolve(r));
   const rootNames = new Map(roots.map((r) => [path.basename(r), r]));
-  /** First root holding rel (or its query-less form). */
+  const kept = new Map(roots.map((r) => [r, keptFiles(r)]));
+  /** First root holding rel (or its query-less form); not the files a root only keeps for later. */
   async function find(rel: string, only?: string): Promise<{ file: string; rel: string; root: string } | null> {
     for (const root of only ? [only] : roots) {
       for (const candidate of [rel, withoutQuery(rel)]) {
+        if (kept.get(root)?.has(candidate)) continue;
         const file = inside(root, candidate);
         if (await isFile(file)) return { file: file!, rel: candidate, root: path.basename(root) };
       }

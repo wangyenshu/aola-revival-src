@@ -76,7 +76,7 @@ export const PET_CARDS: Record<number, CardDef> = {
  * Cards of later activities, kept in the bag and listed there but not worn (their numbers are lost):
  * 幻象格杀者's 格杀之刃 (September 2013, casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts).
  */
-export const LATER_CARDS: Record<number, string> = { 66: "格杀之刃", 449: "盼达巨炮", 450: "盼达钢盾", 451: "盼达护符", 452: "盼达战靴", 441: "兰斯之刃", 442: "兰斯之盾", 443: "兰斯护符", 444: "兰斯之靴", 378: "艾恩皇家护符", 380: "艾恩皇家圣剑", 382: "艾恩皇家护盾", 384: "艾恩皇家护靴" };
+export const LATER_CARDS: Record<number, string> = { 66: "格杀之刃", 449: "盼达巨炮", 450: "盼达钢盾", 451: "盼达护符", 452: "盼达战靴", 441: "兰斯之刃", 442: "兰斯之盾", 443: "兰斯护符", 444: "兰斯之靴", 378: "艾恩皇家护符", 380: "艾恩皇家圣剑", 382: "艾恩皇家护盾", 384: "艾恩皇家护靴", 801: "星辉雀皇法杖", 805: "星辉雀皇护盾", 809: "星辉雀皇护符", 813: "星辉雀皇战靴" };
 
 /** What a 亚比's 战术卡 add to its stats, in statsOf's order: 体力, 攻击, 防御, 特攻, 特防, 速度. */
 export function cardBonus(cards: readonly number[] | undefined): number[] {

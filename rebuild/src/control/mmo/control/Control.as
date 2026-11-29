@@ -3,6 +3,7 @@ package mmo.control
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.loader.scheduler.ResScheduler;
    import flash.display.DisplayObject;
+   import mmo.common.bonus.ShowBonusHelper;
    import mmo.common.ProgressFullSprite;
    import mmo.common.eventdispatcher.CommonEventDispatcher;
    import mmo.common.eventdispatcher.CommonEvent;
@@ -667,6 +668,17 @@ package mmo.control
                      return names.join(",");
                   case "layers": return describe(LayerManager.stage, int(arg) || 3);
                   case "fps": return String(LayerManager.stage ? LayerManager.stage.frameRate : 0);
+                  case "bonus":
+                     // A reward list shown as a server's bn is ("type:id:num,…", tests/e2e: "1:739:1,5:2105:1").
+                     var bns:Array = [];
+                     for each (var bx:String in String(arg).split(","))
+                     {
+                        var bxp:Array = bx.split(":");
+                        bns.push({type: int(bxp[0]), id: int(bxp[1]), num: int(bxp[2])});
+                     }
+                     try { ShowBonusHelper.showBonus(bns, null); }
+                     catch (be:Error) { return "error " + be.message; }
+                     return "ok";
                   case "pet": showPanel("NewPetPackage"); return "ok";
                   case "items": ItemsPanel.toggle(); return "ok";
                   case "saves": SaveMenu.toggle(); return "ok";
@@ -727,6 +739,26 @@ package mmo.control
                         if (wd.name.indexOf("wildpet") == 0) ws.push(wd.name + ":" + (wd.hasOwnProperty("race") ? wd.race : "?") + "@" + int(wd.x) + "," + int(wd.y) + "h" + int(wd.height));
                      }
                      return ws.join(",");
+                  case "static":
+                     // A static method of a loaded class called ("a.b.Class.method arg …", numbers as numbers; tests/e2e):
+                     // its result or what it throws.
+                     var sp:Array = String(arg).split(" ");
+                     var sq:String = String(sp.shift());
+                     var sdot:int = sq.lastIndexOf(".");
+                     try
+                     {
+                        var scls:Object = getDefinitionByName(sq.substr(0, sdot));
+                        var sargs:Array = [];
+                        for each (var sa:String in sp) sargs.push(isNaN(Number(sa)) ? sa : Number(sa));
+                        return "ok " + String(scls[sq.substr(sdot + 1)].apply(null, sargs));
+                     }
+                     catch (se:Error) { return "error " + se.message + " " + se.getStackTrace(); }
+                     return "none";
+                  case "clearall":
+                     // ModalDialogManager.clearAll, as later panels call it before a fight (tests/e2e): what it throws.
+                     try { ModalDialogManager.getInstance().clearAll(); }
+                     catch (ce:Error) { return "error " + ce.message + " " + ce.getStackTrace(); }
+                     return "ok";
                   case "press":
                      // A click on the first shown object of that name, as the player's would arrive (tests/e2e).
                      var pr:DisplayObject = LayerManager.stage ? findNamed(LayerManager.stage, arg) : null;

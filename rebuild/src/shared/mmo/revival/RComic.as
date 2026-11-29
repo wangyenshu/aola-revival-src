@@ -59,7 +59,9 @@ package mmo.revival
 
       private static function show(mc:MovieClip, finish:Function, skippable:Boolean):void
       {
-         var top:DisplayObjectContainer = LayerManager.getBaseTop();
+         // Over the panels of the layer shown: a panel shown "with ChangLayer" (骇客小黑数字迷阵's, which
+         // plays its comic as it opens) is on the fighting layer's top, above the base layer's.
+         var top:DisplayObjectContainer = LayerManager.getCurrentLayer() == LayerManager.FIGHTING_LAYER ? LayerManager.getFightingTop() : LayerManager.getBaseTop();
          var box:Sprite = new Sprite();
          box.name = "revivalComic";
          box.graphics.beginFill(0x000000, 0.82);

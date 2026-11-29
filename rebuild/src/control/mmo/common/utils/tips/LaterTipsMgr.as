@@ -25,8 +25,11 @@ package mmo.common.utils.tips
          return one;
       }
 
+      /** A tip without words is none: the 2013 TipsManager throws "tips message null" where a later panel
+       *  passes one (天启四皇's TIPS has two words for its four pages: activity140808/tianqisihuang). */
       public function addTips(o:InteractiveObject, text:String, ...rest):void
       {
+         if (text == null) return;
          TipsManager.getInstance().addTips.apply(null, [o, text].concat(rest));
       }
 

@@ -13,6 +13,7 @@ package mmo.petUI.service
    import mmo.interfaces.pet.data.IPetDataService;
    import mmo.interfaces.pet.data.PetBriefInfo;
    import mmo.interfaces.pet.data.PetDetailedInfo;
+   import mmo.interfaces.pet.ui.FilterParam;
    import mmo.interfaces.pet.ui.IPetUIService;
    import mmo.interfaces.pet.ui.PetSkillPanel;
    import mmo.interfaces.pet.ui.PetUIServiceEvent;
@@ -75,6 +76,59 @@ package mmo.petUI.service
             return false;
          };
          return choose(may, "选择你要超进化的亚比：", null);
+      }
+
+      /** The later IPetUIService's namespace: its methods the 2013 interface lacks are called in it. */
+      public namespace later = "mmo.interfaces.pet.ui:IPetUIService";
+
+      /**
+       * The later choice of several (辉刃艾恩's 神兵合体: an 艾恩 and a 烈魄; FilterParam: the filter, at most
+       * and at least): one at a time in the era's chooser, each among those the filter lets in and not yet
+       * chosen; SELECTPANEL_OK's params.pbiAry the chosen once there are as many as asked (min), 取消 at any
+       * point SELECTPANEL_CLOSE.
+       */
+      later function showCommonPetSelectPanel(param1:FilterParam):Sprite
+      {
+         return chooseSeveral(param1);
+      }
+
+      public function showCommonPetSelectPanel(param1:FilterParam):Sprite
+      {
+         return chooseSeveral(param1);
+      }
+
+      private function chooseSeveral(fp:FilterParam):Sprite
+      {
+         var picked:Array = [];
+         var need:int = Math.max(1, fp != null ? fp.minCount : 1);
+         var may:Function = function(p:PetBriefInfo):Boolean
+         {
+            for each (var q:PetBriefInfo in picked) if (q.id == p.id) return false;
+            return fp == null || fp.filter == null || Boolean(fp.filter.apply([p]));
+         };
+         var next:Function = function():Sprite
+         {
+            close(false);
+            var question:String = need > 1 ? "请选择第" + (picked.length + 1) + "只亚比" : "请先选择一只亚比";
+            var panel:PetSelectPanel = new PetSelectPanel(myPets(), may, question, null, function(p:PetBriefInfo):void
+            {
+               picked.push(p);
+               if (picked.length < need)
+               {
+                  next();
+                  return;
+               }
+               close(false);
+               dispatchEvent(new PetUIServiceEvent(PetUIServiceEvent.SELECTPANEL_OK, {pbi: picked[0], pbiAry: picked}));
+            }, function():void { close(true); });
+            panel.name = "petSelectPanel";
+            shown = panel;
+            ModalDialogManager.getInstance().addModalDialog(panel, AlignType.MIDDLE_CENTER, PanelEffect.NONE, true);
+            return panel;
+         };
+         var first:Sprite = next();
+         dispatchEvent(new PetUIServiceEvent(PetUIServiceEvent.SELECTPANEL_OPEN, {panel: first}));
+         return first;
       }
 
       private static function myPets():Array

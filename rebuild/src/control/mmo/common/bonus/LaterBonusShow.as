@@ -17,5 +17,11 @@ package mmo.common.bonus
          }
          ShowBonusHelper.showBonus(bn, callback);
       }
+
+      /** The later createBonus: one 奖励 as showBonus takes it (龙皇挑战's egg, activity140822). */
+      public static function createBonus(type:int, id:int, num:int = 1):Object
+      {
+         return {type: type, id: id, num: num};
+      }
    }
 }

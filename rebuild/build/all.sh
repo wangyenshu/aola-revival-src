@@ -126,6 +126,34 @@ python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=cl
 python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
   --note "activity131121 opensixstar: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
   "$(art activityres/activity131121/opensixstar/mainpanel.swf)" "$W/activityres/activity131121/opensixstar/mainpanel.swf%3F1210"
+# 轰鸣道馆 (November 2013): 雷霆挑战's and 万钧挑战's panels ask the later IBossSeason and 兵团 services through
+# ServiceContainer's statics and its instance (LaterHub, play.swf's, hands out the revival's for them) and
+# hold the screen with lockScreen / unlockScreen; so does 莫奈向前冲's game, which its panel starts by the later
+# GameTable's GAME_MonaiRush (LaterGameTable, play.swf's).
+mkdir -p "$W/activityres/activity131128/leiting" "$W/activityres/activity131128/wanjun" "$W/activityres/activity131128/monaigame" \
+  "$W/activityres/activity131128/monaigo"
+python3 "$TOOLS/abc_rename.py" --rename GameTable=LaterGameTable \
+  --note "activity131128 monaigo: GameTable -> LaterGameTable, play.swf's (aola-revival)" \
+  "$(art activityres/activity131128/monaigo/mainpanel.swf)" "$W/activityres/activity131128/monaigo/mainpanel.swf%3F1210"
+# 双生机甲 (January 2014): its panel asks the later TipsManager.addMaterialTips (LaterTipsMgr, play.swf's).
+mkdir -p "$W/activityres/activity140116/twinmecha"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity140116 twinmecha: TipsManager -> LaterTipsMgr, play.swf's (aola-revival)" \
+  "$(art activityres/activity140116/twinmecha/twinmecha.swf)" "$W/activityres/activity140116/twinmecha/twinmecha.swf%3F1210"
+for f in leiting/mainpanel wanjun/mainpanel; do
+  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename lockScreen=show --rename unlockScreen=close \
+    --note "activity131128 $f: ServiceContainer -> LaterHub, ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+    "$(art activityres/activity131128/$f.swf)" "$W/activityres/activity131128/$f.swf%3F1210"
+done
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131128 monaigame: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131128/monaigame/monaigo.swf)" "$W/activityres/activity131128/monaigame/monaigo.swf%3F1210"
+# 密语魔法教室 (July 2013): its 魔法脆脆多 is started by the later GameTable's GAME_MAGICCCD (LaterGameTable,
+# play.swf's).
+mkdir -p "$W/scene/kafu"
+python3 "$TOOLS/abc_rename.py" --rename GameTable=LaterGameTable \
+  --note "scene/kafu magicclass: GameTable -> LaterGameTable, play.swf's (aola-revival)" \
+  "$(art scene/kafu/magicclass.swf)" "$W/scene/kafu/magicclass.swf%3F1210"
 # 神兵小盾 (July 2013): its panel holds the screen with lockScreen / unlockScreen while 小盾 levels up.
 mkdir -p "$W/activityres/activity130711/xiaodun_nurturance"
 python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
@@ -210,6 +238,111 @@ mkdir -p "$W/activityres/activity140516/ae"
 python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
   --note "activity140516 ae: ShowBonusHelper -> LaterBonusShow (aola-revival)" \
   "$(art activityres/activity140516/ae/ae_mainpanel.swf)" "$W/activityres/activity140516/ae/ae_mainpanel.swf%3F1210"
+# 天启七星 (July–September 2014; apocstars.ts): the seven stars' panels ask the later services the 2013
+# ServiceContainer cannot give (IPetBattleEffDataService: LaterServices hands out play.swf's), the later
+# ArtNumberManager.setAlignNumbers (LaterArtNumber), TipsManager.addMaterialTips (LaterTipsMgr) and
+# ProgressFullSprite.lockScreen / unlockScreen (show / close); 廉贞's game setAlignNumbers too.
+for f in activity140704/greedwolfstar/gws_code activity140711/sevenstar/ss_code activity140718/sevenstar2/ss2_code \
+  activity140808/sevenstar3/ss3_code activity140822/sevenstar4/ss4_code activity140912/sevenstar5/ss5_code \
+  activity140926/sevenstar6/ss6_code; do
+  mkdir -p "$W/activityres/$(dirname $f)"
+  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename ArtNumberManager=LaterArtNumber \
+    --rename TipsManager=LaterTipsMgr --rename lockScreen=show --rename unlockScreen=close \
+    --note "$f: ServiceContainer -> LaterServices, ArtNumberManager -> LaterArtNumber, TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close (aola-revival)" \
+    "$(art activityres/$f.swf)" "$W/activityres/$f.swf%3F1210"
+done
+mkdir -p "$W/activityres/activity140822/sevenstar4"
+python3 "$TOOLS/abc_rename.py" --rename ArtNumberManager=LaterArtNumber \
+  --note "activity140822 sevenstar4 ss4_game: ArtNumberManager -> LaterArtNumber (aola-revival)" \
+  "$(art activityres/activity140822/sevenstar4/ss4_game.swf)" "$W/activityres/activity140822/sevenstar4/ss4_game.swf%3F1210"
+# 天启四皇 (August 2014; sihuang.ts): its hub opens the eight activities with SimpleCustomLoader
+# (LaterCustomLoader: those not rebuilt yet say so) and replaces tips (LaterTipsMgr); 白皇挑战 asks the later
+# IBuffCache the 2013 ServiceContainer cannot give (LaterServices); 龙皇挑战 starts its 伤害挑战 with the
+# later hurtFight(false, start) (switchFightMode), shows its egg with the later ShowBonusHelper
+# (LaterBonusShow: createBonus) and counts the 亚比 felled with the later PetFightEvent.PET_BE_KILLED, which
+# the rebuilt battle screen tells as START_EFFECT.
+mkdir -p "$W/activityres/activity140808/tianqisihuang" "$W/activityres/activity140808/whitekingchallenge" "$W/activityres/activity140822/dragonkingchallenge"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=LaterCustomLoader --rename TipsManager=LaterTipsMgr \
+  --note "activity140808 tianqisihuang: SimpleCustomLoader -> LaterCustomLoader, TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140808/tianqisihuang/tianqisihuang.swf)" "$W/activityres/activity140808/tianqisihuang/tianqisihuang.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices \
+  --note "activity140808 whitekingchallenge wkc_main: ServiceContainer -> LaterServices (aola-revival)" \
+  "$(art activityres/activity140808/whitekingchallenge/wkc_main.swf)" "$W/activityres/activity140808/whitekingchallenge/wkc_main.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode --rename ShowBonusHelper=LaterBonusShow --rename PET_BE_KILLED=START_EFFECT \
+  --note "activity140822 dragonkingchallenge: IPetFight.hurtFight -> switchFightMode, ShowBonusHelper -> LaterBonusShow, PetFightEvent.PET_BE_KILLED -> START_EFFECT (aola-revival)" \
+  "$(art activityres/activity140822/dragonkingchallenge/dragonkingchallenge.swf)" "$W/activityres/activity140822/dragonkingchallenge/dragonkingchallenge.swf%3F1210"
+# 雀皇紫辰 (September 2014): its 史诗挑战 panel names its 道具 with the later addMaterialTips (LaterTipsMgr) and
+# shows 奖励 lists that may be empty (LaterBonusShow). 红莲羽朱雀: its panels hold the screen with lockScreen /
+# unlockScreen, play films with ResScheduler.getRes (ResLater) and show a 奖励 with one argument (LaterBonusShow).
+mkdir -p "$W/activityres/activity140912/undeadbird" "$W/activityres/activity140912/rosefinchsuperevolutionfight"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140912 undeadbird: TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140912/undeadbird/undeadbird.swf)" "$W/activityres/activity140912/undeadbird/undeadbird.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename ResScheduler=ResLater --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140912 rosefinchsuperevolutionfight: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, ResScheduler -> ResLater, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140912/rosefinchsuperevolutionfight/rosefinchsuperevolutionfight_as.swf)" "$W/activityres/activity140912/rosefinchsuperevolutionfight/rosefinchsuperevolutionfight_as.swf%3F1210"
+# 玄皇挑战 (September 2014): its first film the first time, by the later LocalStore.getAndSetFlag
+# (LaterLocalStore); its panel asks the later IBuffCache the 2013 ServiceContainer cannot give
+# (LaterServices). 断海流玄武: its panels hold the screen with lockScreen / unlockScreen.
+mkdir -p "$W/activityres/activity140926/xhtz" "$W/activityres/activity140926/superturtle"
+python3 "$TOOLS/abc_rename.py" --rename LocalStore=LaterLocalStore --rename ServiceContainer=LaterServices \
+  --note "activity140926 xhtz: LocalStore -> LaterLocalStore, ServiceContainer -> LaterServices (aola-revival)" \
+  "$(art activityres/activity140926/xhtz/xhtz.swf)" "$W/activityres/activity140926/xhtz/xhtz.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity140926 superturtle: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity140926/superturtle/superturtlepanel.swf)" "$W/activityres/activity140926/superturtle/superturtlepanel.swf%3F1210"
+# 龙魂经验迷宫 (August 2014): its panels hold the screen with lockScreen / unlockScreen, play films with
+# ResScheduler.getRes (ResLater) and show a 奖励 with one argument, or none (LaterBonusShow).
+mkdir -p "$W/activityres/activity140815/dragonsoulexpmaze"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename ResScheduler=ResLater --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140815 dragonsoulexpmaze: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, ResScheduler -> ResLater, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140815/dragonsoulexpmaze/dragonsoulexpmaze_as.swf)" "$W/activityres/activity140815/dragonsoulexpmaze/dragonsoulexpmaze_as.swf%3F1210"
+# 凌天霸青龙's 究极进化 (August 2014): its panels hold the screen with lockScreen / unlockScreen, name their
+# 道具 with addMaterialTips (LaterTipsMgr), show a 奖励 list that may be empty (LaterBonusShow) and ask the
+# later IBuffCache (LaterServices).
+mkdir -p "$W/activityres/activity140822/ultimatebluedragon"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow --rename ServiceContainer=LaterServices \
+  --note "activity140822 ultimatebluedragon_doc: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow, ServiceContainer -> LaterServices (aola-revival)" \
+  "$(art activityres/activity140822/ultimatebluedragon/ultimatebluedragon_doc.swf)" "$W/activityres/activity140822/ultimatebluedragon/ultimatebluedragon_doc.swf%3F1210"
+# 七天奇迹·复活神武月 (August 2014): its panels hold the screen with lockScreen / unlockScreen and play
+# films with ResScheduler.getRes (ResLater).
+mkdir -p "$W/activityres/activity140829/relivegodforcemoon"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename ResScheduler=ResLater \
+  --note "activity140829 relivegodforcemoon_as: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, ResScheduler -> ResLater (aola-revival)" \
+  "$(art activityres/activity140829/relivegodforcemoon/relivegodforcemoon_as.swf)" "$W/activityres/activity140829/relivegodforcemoon/relivegodforcemoon_as.swf%3F1210"
+# 深海秘境's activities (June 2014): their panels and games load with the later SimpleCustomLoader.loadSingleRes
+# (SimpleCLLoader), ask TipsManager.addMaterialTips (LaterTipsMgr) and call ShowBonusHelper.showBonus with one
+# argument or an empty list that must still call back (LaterBonusShow); 数字迷阵's panel asks the later
+# NewDialog.showCustomDialog (LaterDialog) and SocketClient.sendXtMsgAndCallBack (LaterSocket).
+mkdir -p "$W/activityres/activity140606/blackjump" "$W/activityres/activity140613/ballballxiaohei" "$W/activityres/activity140620/numbermaze"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140606 blackjumpmainpanel: SimpleCustomLoader -> SimpleCLLoader, TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140606/blackjump/blackjumpmainpanel.swf)" "$W/activityres/activity140606/blackjump/blackjumpmainpanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140606 blackjumpgame: SimpleCustomLoader -> SimpleCLLoader, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140606/blackjump/blackjumpgame.swf)" "$W/activityres/activity140606/blackjump/blackjumpgame.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140613 bbxh_main: TipsManager -> LaterTipsMgr, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140613/ballballxiaohei/bbxh_main.swf)" "$W/activityres/activity140613/ballballxiaohei/bbxh_main.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename NewDialog=LaterDialog --rename SocketClient=LaterSocket \
+  --note "activity140620 numbermazepanel: SimpleCustomLoader -> SimpleCLLoader, NewDialog -> LaterDialog, SocketClient -> LaterSocket (aola-revival)" \
+  "$(art activityres/activity140620/numbermaze/numbermazepanel.swf)" "$W/activityres/activity140620/numbermaze/numbermazepanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140620 numbermazegame: SimpleCustomLoader -> SimpleCLLoader, ShowBonusHelper -> LaterBonusShow (aola-revival)" \
+  "$(art activityres/activity140620/numbermaze/numbermazegame.swf)" "$W/activityres/activity140620/numbermaze/numbermazegame.swf%3F1210"
+# 天极之岛's 圣域剑地 and 圣域大乱斗 (May 2014): their panels load with the later loadSingleRes (SimpleCLLoader);
+# 圣域剑地 reads its entries with StringUtil.splitToIntArray (LaterStringUtil); the board holds the screen with
+# lockScreen / unlockScreen and clears its 亚比 icons with DisplayUtil.clearChildren (LaterDisplayUtil).
+mkdir -p "$W/activityres/activity140523/shengyujiandi" "$W/activityres/activity140530/holymelee"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename StringUtil=LaterStringUtil \
+  --note "activity140523 shengyujiandipanel: SimpleCustomLoader -> SimpleCLLoader, StringUtil -> LaterStringUtil (aola-revival)" \
+  "$(art activityres/activity140523/shengyujiandi/shengyujiandipanel.swf)" "$W/activityres/activity140523/shengyujiandi/shengyujiandipanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "activity140530 holymeleemain: SimpleCustomLoader -> SimpleCLLoader (aola-revival)" \
+  "$(art activityres/activity140530/holymelee/holymeleemain.swf)" "$W/activityres/activity140530/holymelee/holymeleemain.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename DisplayUtil=LaterDisplayUtil \
+  --note "activity140530 holymelee_richman: ProgressFullSprite.lockScreen -> show, unlockScreen -> close, DisplayUtil -> LaterDisplayUtil (aola-revival)" \
+  "$(art activityres/activity140530/holymelee/holymelee_richman.swf)" "$W/activityres/activity140530/holymelee/holymelee_richman.swf%3F1210"
 # 幻象格杀者 (September 2013): its panel holds the screen with lockScreen / unlockScreen, plays its
 # win film with ResScheduler.getRes (ResLater) and asks TipsManager.addMaterialTips (LaterTipsMgr).
 mkdir -p "$W/activityres/activity130912/casekill"

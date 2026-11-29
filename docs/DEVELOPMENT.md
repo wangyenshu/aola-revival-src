@@ -284,6 +284,9 @@ commands:
   `tools/data/game-sources.jsonl` lists them, and
   `tools/archive_additions.py --meta tools/data/archive …` to add them to
   the archive's indexes.
+- Files of activities not rebuilt are kept in `game/` for later with an
+  `added` beginning `保存 (not rebuilt`; the static build and the local
+  server leave them out until the activity is rebuilt and its rows say so.
 - Nothing in the front end may load from other sites, and the game must not
   use JavaScript `alert`, `confirm` or `prompt`.
 - A new server command is a handler registered with

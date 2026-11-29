@@ -40,7 +40,8 @@ package mmo.hellohelper.helloicon
     *
     * Not rebuilt: the weekly newbie gifts the HELLO handed out after task
     * 150 (hellohelper/newbiehelloiconres, which survives, opened
-    * onlinegiftpanel/newbieweeklygiftpanel, which does not).
+    * onlinegiftpanel/newbieweeklygiftpanel, of which only a copy of July 2013
+    * survives, kept in game/ but not served).
     */
    public class HelloIconService extends EventDispatcher implements IHelloIconService
    {

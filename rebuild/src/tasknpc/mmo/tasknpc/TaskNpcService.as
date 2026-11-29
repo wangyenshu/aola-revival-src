@@ -578,6 +578,15 @@ package mmo.tasknpc
          NpcTalkPanel.show(XML(hit[0].config[0]), npcId, iconId);
       }
 
+      /**
+       * REVIVAL: a talk of a speaker who is no NPC of the tables (a 亚比 the scene patches stand in a room
+       * for activities whose tiles are lost): its name and picture given.
+       */
+      public function showNpcPanelAs(xml:XML, name:String, picture:DisplayObject = null):void
+      {
+         NpcTalkPanel.showAs(xml, name, picture);
+      }
+
       public function showNpcPanelFreelyByXml(xml:XML, npcId:int, iconId:int = 1):void
       {
          NpcTalkPanel.show(xml, npcId, iconId);

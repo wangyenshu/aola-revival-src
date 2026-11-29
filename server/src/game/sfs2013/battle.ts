@@ -97,6 +97,8 @@ export function parseEffects(desc: string): SkillEffects {
 
 const STAT_LABEL: Record<StatKey, string> = { atk: "攻击", def: "防御", satk: "特攻", sdef: "特防", spd: "速度", acc: "命中", eva: "闪避", crit: "暴击" };
 const STAT_INDEX = { atk: 1, def: 2, satk: 3, sdef: 4, spd: 5 } as const;
+/** The foes given their Battle.foeEnter traits already. */
+const foeEntered = new WeakSet<Fighter>();
 /** The fighters given their bagUp points already (a fighter coming back keeps them). */
 const flatDone = new WeakSet<object>();
 const ALL_KEYS: StatKey[] = ["atk", "def", "satk", "sdef", "spd", "acc", "eva", "crit"];
@@ -332,12 +334,24 @@ export interface Battle {
     mineHeal?: number;
     /** 裂空菲洛's 转换空间: its stages raised every `every` rounds ("每4回合会转换空间，额外为自己提升属性"). */
     upEvery?: { every: number; stats: StatKey[]; delta: number; words: string };
+    /**
+     * 玄皇耀凌's 元素 (玄皇挑战, sihuang.ts): at each round's end, `chance` percent of the time, the field's
+     * element strikes the player's 亚比 out: 寒水 速度-2, 熔火 双防-1, 天雷 a fifth of its 体力; with
+     * several, the field turns to the next every `rotate` rounds ("每5回合转换一次战场状态").
+     */
+    element?: { kinds: ("寒水" | "熔火" | "天雷")[]; chance: number; rotate?: number };
+    /** 辉刃艾恩 (hrae.ts): the player's 亚比's stages lowered every `every` rounds ("每5回合降低对方的防御、特防等级1级"). */
+    downEvery?: { every: number; stats: StatKey[]; delta: number };
+    /** 辉刃艾恩's 浴火重生: once it came back (Fighter.revive used), this much 体力 back at each round's end. */
+    reviveHeal?: number;
   };
   /**
    * What each 亚比 of a side comes out with, the whole battle: stages (瞳灵's 战斗祝福: 背包亚比…等级+1),
    * or points added to its stats when `flat` (幻象格杀者's 迷魂幻境: 双攻+100).
    */
   bagUp?: { stats: StatKey[]; delta: number; flat?: boolean }[][];
+  /** An activity's foes' own traits, given each as it comes out (圣域大乱斗's 斗气, 冥水 … , holymelee.ts). */
+  foeEnter?: (f: Fighter, b: Battle) => string[];
   /**
    * A team battle (teambattle.ts): every fighter of both sides; mine and wild are pointed at the two
    * of each act. only: the fighters a round's start or end is worked for (the others' come in their
@@ -1260,6 +1274,10 @@ export class BattleEngine {
       else if (!flatDone.has(f)) for (const k of u.stats) if (k in STAT_INDEX) f.stats[STAT_INDEX[k as keyof typeof STAT_INDEX]] += u.delta;
     }
     if (b.bagUp?.[f.slot]?.some((u) => u.flat)) flatDone.add(f);
+    if (f.slot === 1 && b.foeEnter && f.pet.hp > 0 && !foeEntered.has(f)) {
+      foeEntered.add(f);
+      lines.push(...b.foeEnter(f, b));
+    }
     const own = fieldsOfTrait(speciesOf(this.t, f.pet.race)?.f);
     if (own.length) {
       this.makeField(b, own[0], f.slot, lines);
@@ -4008,7 +4026,23 @@ export class BattleEngine {
       if (se && round % se.every === 0 && b.mine.pet.hp > 0) {
         this.applyStatus(b.mine, se.statuses[Math.floor(this.rng() * se.statuses.length)], lineOf.get(b.mine)!);
       }
+      const el = b.boss.element;
+      if (el && el.kinds.length > 0 && b.mine.pet.hp > 0) {
+        const turn = el.rotate ? Math.floor((round - 1) / el.rotate) : 0;
+        const k = el.kinds[turn % el.kinds.length];
+        // The field turned (its first round): told.
+        if (el.rotate && el.kinds.length > 1 && (round - 1) % el.rotate === 0) lineOf.get(b.wild)!.push(`${foe}召唤了元素★${k}！`);
+        if (this.chance(el.chance)) {
+          const line = lineOf.get(b.mine)!;
+          if (k === "寒水") this.stage(b.mine, b.wild, ["spd"], -2, line);
+          else if (k === "熔火") this.stage(b.mine, b.wild, ["def", "sdef"], -1, line);
+          else lose(b.mine, b.mine.stats[0] / 5, `${petName(this.t, b.mine)}受到了天雷的惩罚！`);
+        }
+      }
       if (b.boss.mineHeal && b.mine.pet.hp > 0) gain(b.mine, b.boss.mineHeal, `${petName(this.t, b.mine)}恢复了体力！`);
+      const de = b.boss.downEvery;
+      if (de && round % de.every === 0 && b.mine.pet.hp > 0) this.stage(b.mine, b.wild, de.stats, de.delta, lineOf.get(b.mine)!);
+      if (b.boss.reviveHeal && b.wild.revive === false) gain(b.wild, b.boss.reviveHeal, `${foe}恢复了体力！`);
       const ue = b.boss.upEvery;
       if (ue && round % ue.every === 0) {
         lineOf.get(b.wild)!.push(`${foe}${ue.words}`);
@@ -5294,8 +5328,23 @@ export function installBattles(world: World, deps: BattleDeps): void {
   // level 5 + 2 * floor (at most 100), one stronger 亚比 in a BOSS厅; TOWER_FLOORS floors.
   const TOWER_FLOORS = 100;
   type TowerRec = { mf: number; cf: number; en: string[]; alive: boolean[]; chest: boolean };
-  const towerOf = (o: PetOwner, team = false): TowerRec =>
-    team ? ((o as { teamTower?: TowerRec }).teamTower ??= { mf: 1, cf: 1, en: [], alive: [], chest: false }) : ((o as { tower?: TowerRec }).tower ??= { mf: 1, cf: 1, en: [], alive: [], chest: false });
+  // The tunnel's record shares the player's `tower` with 念之塔's (thinktower.ts: its seals, 念 beaten,
+  // its chests): the fields of each are filled in when the other made it.
+  const towerOf = (o: PetOwner, team = false): TowerRec => {
+    const holder = o as { tower?: Partial<TowerRec>; teamTower?: Partial<TowerRec> };
+    const r = team ? (holder.teamTower ??= {}) : (holder.tower ??= {});
+    r.mf ??= 1;
+    r.cf ??= 1;
+    r.en ??= [];
+    r.alive ??= [];
+    r.chest ??= false;
+    return r as TowerRec;
+  };
+  /** A floor's 亚比 beaten: counted by floor (莫奈的强者之路's 试炼, hongming.ts: a win from 第5层 on). */
+  const floorWon = (o: PetOwner, f: number) => {
+    const w = ((o as { towerWins?: Record<string, number> }).towerWins ??= {});
+    w[String(f)] = (w[String(f)] ?? 0) + 1;
+  };
   /**
    * The tunnel a command is for: alone, the player's own; the team tunnel (TeamTowerExtension, "_t"),
    * the team's, kept with its leader (each member's commands go on the leader's floors).
@@ -5372,6 +5421,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       ctx.reply({ enId: i }, `56_5${sfx}`);
       const f = rec.cf;
       const coinsFor = (owner: PetOwner): Msg[] => {
+        floorWon(owner, f);
         const coins = 10 + 2 * f;
         (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
         return [
@@ -5397,6 +5447,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       await begin(ctx, race, towerLevel(f), false, (owner) => {
         const r = sfx ? rec : towerOf(owner);
         if (r.cf === f) r.alive[i] = false;
+        floorWon(owner, f);
         const coins = 10 + 2 * f;
         (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
         return [

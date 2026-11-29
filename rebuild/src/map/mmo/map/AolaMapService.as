@@ -59,6 +59,11 @@ package mmo.map
          btn_huanguang: ["map/galaxy6", "mmo.map.galaxy.Galaxy6"],
          btn_cloudstar: ["map/galaxy5", "mmo.map.galaxy.Galaxy5"]
       };
+      /**
+       * Patched places drawn as big as another of their galaxy (the name of its button): 终极神殿's icon
+       * of 幻灵之域's own map is small beside the 道馆 of the guide, so it takes 炼火道馆's height.
+       */
+      private static const SIZE_AS:Object = {btn_huanfinal: "btn_huanyan"};
       private static var _iconDomains:Object = {};
       private static var _patched:Dictionary = new Dictionary(true);
 
@@ -207,6 +212,15 @@ package mmo.map
             var old:Rectangle = pic != null ? label.union(pic.getBounds(b)) : label;
             if (pic != null) pic.visible = false;
             var k:Number = old.height / fresh.height;
+            var like:SimpleButton = SIZE_AS[b.name] ? b.parent.getChildByName(SIZE_AS[b.name]) as SimpleButton : null;
+            if (like != null && like.upState != null)
+            {
+               var li:int = like.parent.getChildIndex(like);
+               var likePic:DisplayObject = li > 0 ? like.parent.getChildAt(li - 1) : null;
+               var likeBox:Rectangle = like.upState.getBounds(b);
+               if (likePic != null) likeBox = likeBox.union(likePic.getBounds(b));
+               if (likeBox.height > 0) k = likeBox.height / fresh.height;
+            }
             var place:Function = function(st:DisplayObject):DisplayObject
             {
                if (st == null) return null;

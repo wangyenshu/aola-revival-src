@@ -16,6 +16,8 @@ const pm: PmData = {
     "10": { n: "朵朵兔", s: [65, 20, 55, 45, 70, 45], ev: [0, 0, 0, 0, 1, 0], t: [14, 14], bx: 64, xt: "0", c: ["0", "0"], evo: "", learn: [[0, 1016]] },
     "371": { n: "伊尼", s: [50, 50, 50, 50, 50, 50], ev: [1, 0, 0, 0, 0, 0], t: [0, 0], bx: 64, xt: "0", c: ["NA", "NA"], evo: "", learn: [[0, 1016]] },
     "372": { n: "功夫伊尼", s: [70, 90, 60, 50, 60, 70], ev: [0, 2, 0, 0, 0, 0], t: [0, 0], bx: 150, xt: "0", c: ["NA", "NA"], evo: "", learn: [[0, 1016]] },
+    "2105": { n: "小黑", s: [60, 60, 60, 60, 60, 60], ev: [0, 0, 0, 0, 0, 1], t: [8, 8], bx: 100, xt: "0", c: ["NA", "NA"], evo: "", learn: [[0, 1016]] },
+    "2117": { n: "球球小黑", s: [80, 80, 80, 80, 80, 80], ev: [0, 0, 0, 0, 0, 2], t: [8, 8], bx: 180, xt: "0", c: ["NA", "NA"], evo: "", learn: [[0, 1016]] },
   },
   skills: {
     "1016": { n: "噼啪乱击", p: 80, acc: 100, pp: 35, pri: 0, t: 0, k: 0, d: "给对方单体造成伤害" },
@@ -135,6 +137,11 @@ test("进化石 and 技能石 of the 2013 PetStoneData", () => {
   assert.equal(applyPetItem(t, owner(), 649, p).ok, true);
   assert.ok(p.learned!.includes(2226));
   assert.equal(applyPetItem(t, owner(), 649, p).ok, false);
+  // 球球小黑进化石 (June 2014, deepsea.ts): 小黑 into 球球小黑.
+  const xh = pet(2105, 30);
+  assert.equal(applyPetItem(t, owner(), 1342, pet(371, 30)).ok, false);
+  assert.equal(applyPetItem(t, owner(), 1342, xh).ok, true);
+  assert.equal(xh.race, 2117);
 });
 
 test("经验器 and 学习器 count wins; the battle doubles or triples with them", () => {
@@ -171,4 +178,14 @@ test("14_12 takes one item, tells the client, and refuses what it cannot use", a
   assert.equal(none.at(-1)![1].res, 0);
   const full = await run({ ii: 60, pi: 1 });
   assert.equal(o.pets![0].hp < statsOf(o.pets![0], t)[0] ? 1 : 0, full.at(-1)![1].res);
+});
+
+test("升级果 (815): one level, not past 100", () => {
+  const p = makePet(t, 1, 10, "d", 1);
+  p.exp = 5;
+  const r = applyPetItem(t, owner(), 815, p);
+  assert.equal(r.ok, true);
+  assert.equal(p.level, 11);
+  p.level = 100;
+  assert.equal(applyPetItem(t, owner(), 815, p).ok, false);
 });

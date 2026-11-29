@@ -4,6 +4,8 @@ package mmo.pm.service
    import mmo.interfaces.InitServiceEvent;
    import mmo.interfaces.pet.pm.data.PMCustomData;
    import mmo.interfaces.pet.pm.services.IPMService;
+   import mmo.interfaces.pet.pm.operation.IPMOperationData;
+   import mmo.interfaces.pet.pm.operation.LaterPMOperationData;
    import mmo.revival.RLog;
 
    /**
@@ -25,6 +27,10 @@ package mmo.pm.service
       /** The PMDataMap's own object: rows added later are found by getPM. */
       private var pmRows:Object = {};
       private static const BOSS_FORMS:Array = [41257, 41248, 41259, 41267];
+      /** The base numbers of each race (PMTables columns 4–9: 体力 … 速度), for getOperationPM. */
+      private var baseStats:Object = {};
+      /** The later IPMService's namespace: its getOperationPM is called in it. */
+      public namespace later = "mmo.interfaces.pet.pm.services:IPMService";
 
       public function PMService()
       {
@@ -38,7 +44,11 @@ package mmo.pm.service
          var att:Object = {};
          try
          {
-            for each (var p:Array in PMTables.pms) pmRows[p[0]] = PMTables.newPM(p);
+            for each (var p:Array in PMTables.pms)
+            {
+               pmRows[p[0]] = PMTables.newPM(p);
+               baseStats[p[0]] = [int(p[4]), int(p[5]), int(p[6]), int(p[7]), int(p[8]), int(p[9])];
+            }
             for each (var s:Array in PMTables.skills) skills[s[0]] = PMTables.newSkill(s);
             for (var t:String in PMTables.exp) exp[t] = PMTables.newExp(PMTables.exp[t] as Array);
             for (var a:String in PMTables.attDef) att[a] = PMTables.newAttDef(PMTables.attDef[a] as Array);
@@ -59,6 +69,15 @@ package mmo.pm.service
       public function get customData():PMCustomData
       {
          return _customData;
+      }
+
+      /**
+       * The later IPMService.getOperationPM (天启七星's 能量强化 panels: getRecommendAbility): the
+       * revival's LaterPMOperationData from the race's base numbers.
+       */
+      later function getOperationPM(race:int):IPMOperationData
+      {
+         return new LaterPMOperationData(baseStats[String(race)] as Array);
       }
 
       /**
@@ -86,6 +105,7 @@ package mmo.pm.service
          for each (var l:Array in learn || []) if (l != null && l.length > 1) parts.push(int(l[0]) + "-" + int(l[1]));
          r[29] = parts.join("#");
          pmRows[r[0]] = PMTables.newPM(r);
+         baseStats[r[0]] = stats ? stats.slice(0, 6) : [];
       }
    }
 }

@@ -320,6 +320,9 @@ each round in its field, by its chance, and not again while its state lasts.
 | 圣域 | What it does (its words) |
 | --- | --- |
 | 阳炎 | 每回合末，上古系和火系以外亚比均有25%概率烧伤. |
+| 灵木 | 木系 上场 双防 +1, each round's end some 体力 back. |
+| 炎火 | 火系 上场 命中 +1, each round's end 火系以外 20% 烧伤. |
+| 漩水 | each round's end 水系以外 速度 -1, 水系 速度 +1, "有一定概率" (its words: no BuffXML; RECONSTRUCTED 20%). |
 | 月华 | 上古系和冰系以外 25% 冰冻. |
 | 幻灵 | 幻灵家族 30% less damage, each round's end some 体力 back. |
 | 剑心 | 圣灵系 and 神兵系 30% 特攻 and 暴击 +1. |

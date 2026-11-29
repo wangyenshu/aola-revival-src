@@ -46,7 +46,6 @@ package mmo.play.scene
    import mmo.play.player.sceneplayer.ScenePetAvatar;
    import mmo.common.act_operation.SceneItemClickHandler;
    import mmo.loader.common.datastructures.ResourceObject;
-   import mmo.revival.RUI;
 
    /**
     * REVIVAL. Small fixes to scenes whose files are later copies, made when
@@ -220,6 +219,27 @@ package mmo.play.scene
                         });
                   });
                   break;
+               case "teambattleoutside":
+                  // 地盘争夺赛 (January 2013, 雷克战队's: activity130103/zillionaire2panel): what opened its panel
+                  // is lost: 雷克 stands in 太空港, where the 战队 were, and offers it in its talk (RECONSTRUCTED place).
+                  entryPet(info, 1373, 520, 420, "雷克", "我是雷克战队的队长雷克！敢不敢和我来一场地盘争夺赛？赢了我，我就做你的伙伴！",
+                     [["地盘争夺赛", function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity130103/zillionaire2panel", "mmo.activity130103.zillionaire2.Zillionaire2Panel",
+                           LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                     }]], "btnZillionaire2");
+                  break;
+               case "twinkingdom2":
+                  // 王城城郊 (a later copy) keeps the handler of 双生机甲 (January 2014) but wires it to nothing,
+                  // and names a class its panel does not have (MainPanel: its ChallengePanel): 炽天 stands there and
+                  // offers it in its talk.
+                  entryPet(info, 1902, 600, 430, "炽天", "我是双生之子——炽天！挑战我就能获得源之烙印，集齐50个就能兑换炽天亚比蛋哦！",
+                     [["双生机甲", function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity140116/twinmecha/twinmecha", "mmo.activity140116.twinmecha.ChallengePanel",
+                           LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                     }]], "btnTwinMecha");
+                  break;
                case "zodiac0":
                   // 太阳神殿 (the copy of 2024): its 天界之门 (scene/zodiac/transdoor, the panel of the
                   // twelve temples) is no longer wired to anything: on the hall's middle, where its
@@ -304,7 +324,8 @@ package mmo.play.scene
                   break;
                case "summerhotspring":
                   // 亚比成长计划 (activityres/activity121108/yabilevelup, November 2012): the 2020
-                  // scene has no way to it; a sign on the beach opens its main panel (RECONSTRUCTED).
+                  // scene has no way to it; 小幻 (its 小幻特训班's) stands on the beach and offers its main
+                  // panel in its talk (RECONSTRUCTED).
                   growSign(info);
                   break;
                case "yishuzhidu2":
@@ -389,6 +410,71 @@ package mmo.play.scene
                case "huanfinal":
                   finalTemple(info);
                   break;
+               case "holyarea4":
+                  // 荒之雪原's 辉刃艾恩！神兵合体！ (May 2014; its code loads it with the later loadSingleRes).
+                  takeOver(info, "btnHRAE", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140523/hrae/hrae", "mmo.activity140523.hrae.HuiRenAiEn");
+                  });
+                  break;
+               case "holyarea5":
+                  // 天极之岛's 圣域大乱斗 and 圣域剑地 (May 2014; the room's code asks the later SceneItemClickHandler's
+                  // showFirstMovieEndAndShowPanel for 圣域剑地).
+                  takeOver(info, "btnmelee", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140530/holymelee/holymeleemain", "mmo.activity140530.holymelee.main.HolyMeleeMain");
+                  });
+                  takeOver(info, "btnShengYuJianDi", function():void
+                  {
+                     var sy:SceneItemClickHandler = new SceneItemClickHandler("xntz_0523_aolatree", SocketClient.instance.myUserName);
+                     sy.setFirstMovieResInfo(new ResourceObject("activityres/activity140523/shengyujiandi/shengyujiandifirstclickmovie", "mmo.activity140523.shengyujiandi.movie.FirstClickMovie"));
+                     sy.setMovieEndPanelInfo(new ResourceObject("activityres/activity140523/shengyujiandi/shengyujiandipanel", "mmo.activity140523.shengyujiandi.panel.ShengYuJianDiMainPanel"));
+                     sy.execute();
+                  });
+                  break;
+               case "deepsea0":
+                  // 深海秘境 (June 2014): 小黑快跳 (the room's own code loads it with the later loader's loadSingleRes).
+                  takeOver(info, "btnBJ", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140606/blackjump/blackjumpmainpanel", "mmo.activity140606.blackjump.main.BJMainPanel");
+                  });
+                  break;
+               case "deepsea1":
+                  // 球球小黑奇妙冒险: its film the first time, then its panel (as the room's code has it).
+                  takeOver(info, "btnbbxh", function():void
+                  {
+                     var bb:SceneItemClickHandler = new SceneItemClickHandler("bbxh_0613", SocketClient.instance.myUserName);
+                     bb.setFirstMovieResInfo(new ResourceObject("activityres/activity140613/ballballxiaohei/bbxh_firstmovie", "mmo.activity140613.ballballxiaohei_res.movie.FirstMovie"));
+                     bb.setMovieEndPanelInfo(new ResourceObject("activityres/activity140613/ballballxiaohei/bbxh_main", "mmo.activity140613.ballballxiaohei.BBXH_Main"));
+                     bb.execute();
+                  });
+                  break;
+               case "deepsea2":
+                  // 骇客小黑数字迷阵.
+                  takeOver(info, "btnNumberMaze", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140620/numbermaze/numbermazepanel", "mmo.activity140620.numbermaze.panel.NumberMazeMainPanel");
+                  });
+                  break;
+               case "apocalypse8":
+                  // 苍凉之崖 (the copy of 2016 and after: its code opens 龙魂经验迷阵 and 复活神武月 from tiles
+                  // its init no longer makes).
+                  // 小辉斗 offers them in its talk.
+                  entryPet(info, 2223, 480, 420, "小辉斗", "龙皇的宝藏就藏在龙魂经验迷宫里！七天奇迹·复活神武月也开始了，快来看看吧！",
+                     [["龙魂经验迷宫", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity140815/dragonsoulexpmaze/dragonsoulexpmaze_as", "mmo.activity140815.dragonsoulexpmaze.DragonSoulExpMaze");
+                     }], ["复活神武月", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity140829/relivegodforcemoon/relivegodforcemoon_as", "mmo.activity140829.relivegodforcemoon.ReliveGodForceMoon");
+                     }]], "btnDragonMaze");
+                  break;
+               case "apocalypse5":
+               case "apocalypse7":
+               case "apocalypse10":
+               case "apocalypse12":
+                  sihuang(info);
+                  break;
                case "holysword0":
                   // 亚希国 (the copy of 2014) has no way out: its rooms of 2013 lead back to it (人鱼国 by
                   // its left, 国王的房间 from below its stairs). Doors RECONSTRUCTED: the plaza's left edge
@@ -448,9 +534,25 @@ package mmo.play.scene
                   });
                   break;
                case "xielunyan2":
-                  // 轰鸣道馆 (a copy of the 超系 era): its 雷霆万钧 神迹觉醒 and the 雷霆 and 万钧 beside it are of
-                  // that era: taken away.
-                  hide(info, ["btnTA", "btnleiting", "btnwanjun"]);
+                  // 轰鸣道馆 (a copy of the 超系 era): its 雷霆万钧 神迹觉醒 (btnTA) is of that era: taken away. The
+                  // 雷霆 and 万钧 beside it open 雷霆挑战 and 万钧挑战 (November 2013) as the room's own code
+                  // wires them (server hongming.ts). The copy keeps the handlers of 莫奈向前冲 and 莫奈的强者之路
+                  // but no picture for them: 莫奈 stands in the hall and offers them in its talk, opening them as
+                  // those handlers do.
+                  hide(info, ["btnTA"]);
+                  entryPet(info, 1828, 470, 470, "莫奈", "在莫奈向前冲里可以获得大量鸣之封印！战胜雷霆或万钧的分身，我就跟你走，一起变得更强吧！",
+                     [["莫奈的强者之路", function():void
+                     {
+                        if (inTeam("组队状态下不能进入莫奈的强者之路活动哦！")) return;
+                        var road:SceneItemClickHandler = new SceneItemClickHandler("themepark_act_20131128_mndqzzl", SocketClient.instance.myUserName);
+                        road.setFirstMovieResInfo(new ResourceObject("activityres/activity131128/molaistrongerroad/firstmovie", "mmo.activity131128.molaistrongerroad.FirstMovie"));
+                        road.setMovieEndPanelInfo(new ResourceObject("activityres/activity131128/molaistrongerroad/molaistrongerroad", "mmo.activity131128.molaistrongerroad.MolaiStrongerRoad"));
+                        road.execute();
+                     }], ["莫奈向前冲", function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity131128/monaigo/mainpanel", "mmo.activity131128.monaigo.DocClass",
+                           LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中", function(panel:*):void { panel.showPanel(); });
+                     }]], "btnMolaiRoad");
                   break;
                case "alliance":
                   // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
@@ -511,11 +613,15 @@ package mmo.play.scene
             npc.addNpcInteraction(int(m[0]), String(m[1]), String(m[2]));
             added.push([int(m[0]), String(m[2]), String(m[1])]);
          }
-         if (!listening)
-         {
-            listening = true;
-            TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_TASK_ACTION, onAction);
-         }
+         listen();
+      }
+
+      /** The choices of the talks (the NPCs' added choices, the entry 亚比's) are answered in onAction. */
+      private static function listen():void
+      {
+         if (listening) return;
+         listening = true;
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_TASK_ACTION, onAction);
       }
 
       private static function dropMenus():void
@@ -539,6 +645,14 @@ package mmo.play.scene
          var action:String = e.params ? String(e.params.action) : "";
          try
          {
+            if (action.indexOf("revival_entry:") == 0)
+            {
+               // A choice of an entryPet's talk: the activity it opens.
+               var open:Function = entries[int(action.substr(14))] as Function;
+               entries = [];
+               if (open != null) open();
+               return;
+            }
             if (action.indexOf("revival_panel:") == 0)
             {
                // "revival_panel:<file>|<class>": an era panel shown as the scenes show them.
@@ -650,27 +764,24 @@ package mmo.play.scene
 
       private static function growSign(info:SceneInfo):void
       {
-         var b:Sprite = RUI.button("亚比成长计划", function():void
-         {
-            ServiceContainer.instance.tryGetService("YabiLevelUpService", function(svc:*, o:Object = null):void
+         entryPet(info, 1292, 330, 430, "小幻", "小幻特训班开班啦！练成满级亚比就能领取奖励，想要成为亚比冲级王的话，千万别错过哦！",
+            [["亚比成长计划", function():void
             {
-               try
+               ServiceContainer.instance.tryGetService("YabiLevelUpService", function(svc:*, o:Object = null):void
                {
-                  if (svc == null) return;
-                  if (!growInited)
+                  try
                   {
-                     growInited = true;
-                     svc.init();
+                     if (svc == null) return;
+                     if (!growInited)
+                     {
+                        growInited = true;
+                        svc.init();
+                     }
+                     svc.showMainPanel();
                   }
-                  svc.showMainPanel();
-               }
-               catch (e:Error) { RLog.error("scene patch yabilevelup", e); }
-            });
-         }, 110, 30, 0x9FE07A, 0x3E9E2A, "btnYabiLevelUp");
-         b.x = 24;
-         b.y = 96;
-         b.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void { e.stopPropagation(); });
-         info.scene.addChild(b);
+                  catch (e:Error) { RLog.error("scene patch yabilevelup", e); }
+               });
+            }]], "btnYabiLevelUp");
       }
 
       /** The comic ends with its close button, or when the scene changes. */
@@ -824,12 +935,13 @@ package mmo.play.scene
        * 终极神殿 (a copy of 2017, without the 2012 room's activities): 幻极挑战, the entrance of the
        * 幻极 panels of December 2012 (activity121129/finalboss: its scene button btnfianlboss and its
        * entrance's code, an IResourceService of the 2012 scene, are lost; this does what the entrance
-       * did: 召唤 before 幻极 is called, else 挑战), and 签到得小幻 (“进入场景【终极神殿】，点击活动面板”).
+       * did: 召唤 before 幻极 is called, else 挑战), and 签到得小幻 (“进入场景【终极神殿】，点击活动面板”): 小幻
+       * stands in the hall and offers both in its talk.
        */
       private static function finalTemple(info:SceneInfo):void
       {
-         sign(info, "幻极挑战", 24, 96, showFinalBoss, "btnFinalBoss");
-         sign(info, "签到得小幻", 24, 136, showXiaoHuan, "btnXiaoHuanSign");
+         entryPet(info, 1292, 620, 430, "小幻", "这里是终极神殿！传说中的幻极就沉睡在这里，召唤它、挑战它吧！每天来这里签到，还能把我带回家哦！",
+            [["幻极挑战", showFinalBoss], ["签到得小幻", showXiaoHuan]], "btnFinalBoss");
          if (!finalListening)
          {
             finalListening = true;
@@ -839,6 +951,69 @@ package mmo.play.scene
       }
 
       private static var finalListening:Boolean;
+
+      /**
+       * 天启神界's 白皇殿, 龙皇殿, 雀皇殿 and 玄皇殿 (copies of 2016 and after, whose tiles of 2014 are gone): 天启四皇
+       * (activity140808/tianqisihuang, the hub of the four 皇 and their 究极灵兽) and the room's own 皇's
+       * challenge, 白皇挑战 (whitekingchallenge: its first film, then its panel, as the room's tile did),
+       * 龙皇挑战 (activity140822/dragonkingchallenge) or 雀皇紫辰 (activity140912/undeadbird) with 红莲羽朱雀's
+       * 究极进化 (rosefinchsuperevolutionfight) or 玄皇挑战 (activity140926/xhtz) with 断海流玄武's
+       * (superturtle). The room's 皇 stands in its hall and offers them in its talk (RECONSTRUCTED place and
+       * words).
+       */
+      private static function sihuang(info:SceneInfo):void
+      {
+         var hub:Array = ["天启四皇", function():void
+         {
+            Panel_Helper.loadResAndShow("activityres/activity140808/tianqisihuang/tianqisihuang", "mmo.activity140808.tianqisihuang.TianQiSiHuangDocClass");
+         }];
+         if (info.sceneName == "apocalypse5") entryPet(info, 2203, 640, 430, "白皇星焰", "我是白皇星焰，天启四皇之一！想要得到我的认可，就来白皇挑战吧！",
+            [["白皇挑战", function():void
+            {
+               var h:SceneItemClickHandler = new SceneItemClickHandler("bhjl_0808", SocketClient.instance.myUserName);
+               h.setFirstMovieResInfo(new ResourceObject("activityres/activity140808/whitekingchallenge/wkc_firstmovie", "mmo.activity140808.whitekingchallenge_res.movie.FirstMovie"));
+               h.setMovieEndPanelInfo(new ResourceObject("activityres/activity140808/whitekingchallenge/wkc_main", "mmo.activity140808.whitekingchallenge.WKC_Main"));
+               h.execute();
+            }], hub], "btnWhiteKing");
+         else if (info.sceneName == "apocalypse7")
+         {
+            entryPet(info, 2224, 640, 430, "龙皇辉斗", "我是龙皇辉斗，天启四皇之一！来接受龙皇挑战吧！青龙的究极进化，也在等着你！",
+               [["龙皇挑战", function():void
+               {
+                  Panel_Helper.loadResAndShow("activityres/activity140822/dragonkingchallenge/dragonkingchallenge", "mmo.activity140822.dragonkingchallenge.DragonKingMainPanel");
+               }], ["凌天霸青龙", function():void
+               {
+                  // 凌天霸青龙's 究极进化 (August 2014): shown by showPanelByData (it loads its art first), as
+                  // 天启四皇's 去获得 opens it.
+                  SimpleCustomLoader.loadSingleResource("activityres/activity140822/ultimatebluedragon/ultimatebluedragon_doc", "mmo.activity140822.ultimatebluedragon.panel.UBDragon_MainPanel", LoadingSpriteType.DIALOG, "请稍等……", function(p:*):void
+                  {
+                     p.showPanelByData({});
+                  });
+               }], hub], "btnDragonKing");
+         }
+         else if (info.sceneName == "apocalypse12")
+         {
+            entryPet(info, 2273, 640, 430, "玄皇耀凌", "我是玄皇耀凌，天启四皇之一！唤醒三大元素，来玄皇挑战吧！玄武的究极进化也在这里哦！",
+               [["玄皇挑战", function():void
+               {
+                  Panel_Helper.loadResAndShow("activityres/activity140926/xhtz/xhtz", "mmo.activity140926.xhtz.XhtzDocClass");
+               }], ["断海流玄武", function():void
+               {
+                  Panel_Helper.loadResAndShow("activityres/activity140926/superturtle/superturtlepanel", "mmo.activity140926.superturtle.ST_Main");
+               }], hub], "btnXuanHuang");
+         }
+         else
+         {
+            entryPet(info, 2259, 640, 430, "雀皇紫辰", "我是雀皇紫辰，天启四皇之一！解开四大封印来挑战我吧！朱雀的究极进化也在这里哦！",
+               [["雀皇紫辰", function():void
+               {
+                  Panel_Helper.loadResAndShow("activityres/activity140912/undeadbird/undeadbird", "mmo.activity140912.undeadbird.main.UnDeadBirdMain");
+               }], ["红莲羽朱雀", function():void
+               {
+                  Panel_Helper.loadResAndShow("activityres/activity140912/rosefinchsuperevolutionfight/rosefinchsuperevolutionfight_as", "mmo.activity140912.rosefinchsuperevolutionfight.RosefinchSuperEvolutionFight");
+               }], hub], "btnUnDeadBird");
+         }
+      }
 
       private static function showFinalBoss():void
       {
@@ -857,14 +1032,83 @@ package mmo.play.scene
          Panel_Helper.loadResAndShow("activityres/activity121115/xiaohuan/xiaohuan", "mmo.activity121115.xiaohuan.XiaoHuanPanel");
       }
 
-      /** A sign of the revival in a scene: a button that opens something (growSign's kind). */
-      private static function sign(info:SceneInfo, words:String, x:int, y:int, f:Function, name:String):void
+      /** The openers of the choices of the talk now shown (entryTalk), by number. */
+      private static var entries:Array = [];
+
+      /**
+       * A 亚比 standing in a room whose activities have lost their way in (the later copies of the rooms
+       * dropped their tiles, or what opened them is lost): clicked, it talks, and its talk's choices open
+       * them, as the NPCs' talks offer theirs. choices: [words of the choice, the opener]. RECONSTRUCTED:
+       * the 亚比 (the activity's own), its place and its words.
+       */
+      private static function entryPet(info:SceneInfo, race:int, x:Number, y:Number, name:String, words:String, choices:Array, id:String):void
       {
-         var b:Sprite = RUI.button(words, function():void { f(); }, 110, 30, 0xFFD56A, 0xF08A12, name);
-         b.x = x;
-         b.y = y;
-         b.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void { e.stopPropagation(); });
-         info.scene.addChild(b);
+         var scene:SceneBase = info.scene as SceneBase;
+         if (scene == null || scene.container == null) return;
+         try
+         {
+            var at:Point = standable(scene, x, y);
+            var pet:ScenePetAvatar = new ScenePetAvatar(race, at, function(e:MouseEvent):void { entryTalk(race, name, words, choices); }, false);
+            pet.name = id;
+            pet.x = at.x;
+            pet.y = at.y;
+            scene.container.addChild(pet);
+            TipsManager.getInstance().addTips(pet, name);
+         }
+         catch (e:Error) { RLog.error("entry " + id + " in " + info.sceneName, e); }
+      }
+
+      /** An entry 亚比's talk: its words, a choice for each of its activities, and 我再想想. */
+      public static function entryTalk(race:int, name:String, words:String, choices:Array):void
+      {
+         var npc:Object = npcService();
+         if (npc == null || !("showNpcPanelAs" in npc))
+         {
+            // No talk to be had (the NPC module not loaded): the first activity at once.
+            if (choices.length) (choices[0][1] as Function)();
+            return;
+         }
+         entries = [];
+         var xml:XML = <config><context/></config>;
+         xml.context.@str = words;
+         for each (var c:Array in choices)
+         {
+            var ch:XML = <choice/>;
+            ch.@str = String(c[0]);
+            ch.@action = "revival_entry:" + entries.length;
+            entries.push(c[1]);
+            xml.context.appendChild(ch);
+         }
+         xml.context.appendChild(<choice str="我再想想。"/>);
+         listen();
+         npc.showNpcPanelAs(xml, name, petPortrait(race));
+      }
+
+      /** The 亚比's picture (its large icon) for the talk's left, in a box of a fixed size. */
+      private static function petPortrait(race:int):Sprite
+      {
+         var box:Sprite = new Sprite();
+         box.graphics.beginFill(0, 0);
+         box.graphics.drawRect(0, 0, 128, 128);
+         box.graphics.endFill();
+         try
+         {
+            var icon:DisplayObject = RIcon.container(race, 2, true);
+            var fit:Function = function(e:* = null):void
+            {
+               var b:Rectangle = icon.getBounds(icon);
+               if (b.width <= 0 || b.height <= 0) return;
+               var k:Number = Math.min(120 / b.width, 120 / b.height);
+               icon.scaleX = icon.scaleY = k;
+               icon.x = 64 - (b.x + b.width / 2) * k;
+               icon.y = 128 - b.bottom * k;
+            };
+            icon.addEventListener("ON_ICON_LOADED", fit);
+            box.addChild(icon);
+            fit();
+         }
+         catch (e:Error) { RLog.error("entry portrait " + race, e); }
+         return box;
       }
 
       /** 踢馆！挑战 and the master's name, in the orange letters of the scenes' signs. */
@@ -902,12 +1146,11 @@ package mmo.play.scene
          // 加比家族, 光翼大决战).
          alliance: ["btncall", "btnAllianceReward", "btnAlliance", "btnRank", "btncombat", "btnFamily", "btngyfinal"],
          // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记,
-         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡夫's 学院地图;
-         // 卡牌达人馆's four; the 道馆's 副本, 排行榜, 兰丁的试炼 and 兑换).
+         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡牌达人馆's four;
+         // the 道馆's 副本, 排行榜, 兰丁的试炼 and 兑换).
          spacetimechallenge4: ["btnaolafb", "btnkingtower", "btnPotential"],
          blueaolatree: ["btndeploy"],
          princecollege: ["btnExchange", "btnShooter"],
-         magicclass: ["kafumap"], miyupavilion: ["kafumap"], miyuarena: ["kafumap"], princeroom: ["kafumap"], miyumagichall: ["kafumap"],
          kapaidaren: ["btnPublicize", "btnExchange", "btnaolakapai", "btnCleanCard"],
          // 蓝宝乐园's activities of January–March 2014 and 王者名人堂's 全国PK赛 ranking (May 2014).
          kingepic1: ["btnMonth", "btnSaleEgg", "btnWinterHolidayGiftBag", "btnComicCostume", "btnMagicPrayHouse"],
@@ -915,10 +1158,8 @@ package mmo.play.scene
          firetower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          woodtower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
-         apocsevenstar: ["mcbuttonview"],
-         deepsea0: ["btnBJ"], deepsea1: ["btnbbxh"], deepsea2: ["btnNumberMaze"], deepsea3: ["btnxlk"],
-         holyarea4: ["btnHRAE"],
-         holyarea5: ["btnmelee", "btnShengYuJianDi"],
+         // 夏洛克自我突破 (June 2014): its 修行 is a game no copy keeps (gameJumpJumpJump).
+         deepsea3: ["btnxlk"],
          // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).
          zodiac10: ["btnTrain"], zodiac11: ["btnTrain"], zodiac12: ["btnTrain"], zodiac13: ["btnTrain"]
       };

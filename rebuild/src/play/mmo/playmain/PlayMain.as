@@ -4,6 +4,8 @@ package mmo.playmain
    import flash.system.ApplicationDomain;
    import mmo.config.ConfigReader;
    import mmo.interfaces.IInitService;
+   import mmo.control.LaterClothes;
+   import mmo.control.LaterFurniture;
    import mmo.interfaces.ServiceContainer;
    import mmo.loader.CustomLoader;
    import mmo.loader.CustomLoaderEvent;
@@ -58,6 +60,10 @@ package mmo.playmain
          loader.close();
          loader = null;
          LoaderFacade.closeLoadPlay();
+         // REVIVAL: clothes of 2014 into the 2013 clothes tables before the services start (ClothesService
+         // makes its indexes of the tables as it is made, the first time it is asked for).
+         LaterClothes.install();
+         LaterFurniture.install();
          var names:Array = ConfigReader.instance.services;
          for each (var name:String in names)
          {

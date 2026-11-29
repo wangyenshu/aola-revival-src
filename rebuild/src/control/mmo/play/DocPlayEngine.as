@@ -77,6 +77,32 @@ package mmo.play
    import mmo.common.utils.tips.LaterTipsMgr;
    import mmo.common.bonus.LaterBonusShow;
    import mmo.interfaces.pet.data.IPetBattleEffDataService;
+   import mmo.interfaces.LaterServices;
+   import mmo.interfaces.pet.data.LaterPetBattleEff;
+   import mmo.interfaces.pet.pm.operation.Ability;
+   import mmo.interfaces.pet.pm.operation.IPMOperationData;
+   import mmo.interfaces.pet.pm.operation.LaterPMOperationData;
+   import mmo.play.activity.helper.NumsZone_Helper;
+   import mmo.play.activity.handler.money.MyItemHandler;
+   import mmo.util.component.artnumber.LaterArtNumber;
+   import mmo.common.rotate.RotateHelper;
+   import mmo.interfaces.buff.IBuffCache;
+   import mmo.interfaces.buff.LaterBuffCache;
+   import mmo.play.petfight.PetFight_HelpPanel;
+   import mmo.interfaces.pet.fight.PetFightStateEvent;
+   import mmo.interfaces.pet.petdict.IPetDictPanelService;
+   import mmo.play.activity.LotteryMovie;
+   import mmo.play.activity.helper.CheckCanBuy_Helper;
+   import mmo.play.activity.helper.RandomUtil;
+   import mmo.play.activity.helper.NickName_Helper;
+   import mmo.common.dialog.LaterDialog;
+   import mmo.framework.comm.LaterSocket;
+   import mmo.common.LaterDisplayUtil;
+   import mmo.interfaces.LaterHub;
+   import mmo.interfaces.game.LaterGameTable;
+   import mmo.interfaces.bossseason.IBossSeason;
+   import mmo.interfaces.corps.ICorpsService;
+   import mmo.interfaces.corps.ICorpsPanelService;
    import mmo.interfaces.IClosePanel;
    import mmo.common.act_operation.SceneItemClickHandler;
    import com.greensock.TimelineLite;
@@ -156,6 +182,27 @@ package mmo.play
          var r32:SchedulerBar_Helper, r33:ItemQuantity_Helper, r34:AntiAddition_Helper, r35:SelectPet_Helper, r36:PetFunctionShotCutHandler;
          var r37:OverRecurrentMovieClip, r38:UIUtil, r39:SimpleCdManager, r40:PlayMovieHelper, r41:DialogProxy;
          var r42:LaterStringUtil, r43:LaterLocalStore, r44:BitUtil, r45:MyXingBiHandler, r46:TimeText_Helper, r47:LaterBonusShow;
+         // 天启七星's (July–September 2014): later services, helpers and the 战斗力.
+         var r48:LaterServices, r49:LaterPetBattleEff, r50:Ability, r51:IPMOperationData, r52:LaterPMOperationData;
+         var r53:NumsZone_Helper, r54:MyItemHandler, r55:LaterArtNumber, r56:RotateHelper;
+         // 天启四皇's (August 2014): IBuffCache and its LaterBuffCache, the 挑战秘籍 panels.
+         var r57:IBuffCache, r58:LaterBuffCache, r59:PetFight_HelpPanel;
+         // 红莲羽朱雀's (September 2014): the later battle-status event and 图鉴 service its panels name.
+         var r60:PetFightStateEvent, r61:IPetDictPanelService;
+         // 断海流玄武's (September 2014): the 抽取 light and the check before a buy.
+         var r62:LotteryMovie, r63:CheckCanBuy_Helper;
+         // 龙魂经验迷宫's (August 2014): the 宝箱 placed at random.
+         var r64:RandomUtil;
+         // 复活神武月's (August 2014): the player's name on its 祈福 wall.
+         var r65:NickName_Helper;
+         // 骇客小黑数字迷阵's (June 2014): the later NewDialog and SocketClient it asks (all.sh renames).
+         var r66:LaterDialog, r67:LaterSocket;
+         // 圣域大乱斗's board (May 2014): the later DisplayUtil's clearChildren (all.sh renames).
+         var r68:LaterDisplayUtil;
+         // 雷霆挑战's and 万钧挑战's (November 2013): the later services their panels ask (all.sh renames).
+         var r69:LaterHub, r70:IBossSeason, r71:ICorpsService, r72:ICorpsPanelService;
+         // 莫奈向前冲's panel (November 2013): the later GameTable's id of its game (all.sh renames).
+         var r73:LaterGameTable;
       }
    }
 }

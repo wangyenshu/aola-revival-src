@@ -364,3 +364,48 @@ test("攻击全场 (千杀水翔) hits the user too; 自己以外的全场 and �
   e.act(b2, b2.mine, b2.wild, 10003);
   assert.equal(b2.mine.pet.hp, hp2, "自己以外的全场: not the user");
 });
+
+test("玄皇耀凌's 元素 (Battle.boss.element): each round 寒水 速度-2, 熔火 双防-1, 天雷 a fifth of the 体力; turned every 5 rounds", () => {
+  const e = new BattleEngine(tables, () => 0.5);
+  const b = e.start(1, "x", { id: 1, name: "a" }, makePet(tables, 1, 50, "d", 1), makePet(tables, 43, 50, "d"), true);
+  b.boss = { element: { kinds: ["寒水", "熔火", "天雷"], chance: 100, rotate: 5 } };
+  for (let r = 0; r < 5; r++) {
+    b.turn = r;
+    e.endOfTurn(b);
+  }
+  assert.equal(b.mine.stages.spd, -6, "速度 down 2 a round, to -6");
+  assert.equal(b.mine.stages.def, 0);
+  b.turn = 5;
+  e.endOfTurn(b);
+  assert.equal(b.mine.stages.def, -1, "熔火 from the 6th round");
+  assert.equal(b.mine.stages.sdef, -1);
+  const hp = (b.mine.pet.hp = b.mine.stats[0]);
+  b.turn = 10;
+  e.endOfTurn(b);
+  assert.equal(b.mine.pet.hp, hp - Math.floor(b.mine.stats[0] / 5), "天雷 from the 11th: a fifth");
+  // One 元素, now and then.
+  const e2 = new BattleEngine(tables, () => 0.9);
+  const b2 = e2.start(1, "x", { id: 1, name: "a" }, makePet(tables, 1, 50, "d", 1), makePet(tables, 43, 50, "d"), true);
+  b2.boss = { element: { kinds: ["寒水"], chance: 50 } };
+  e2.endOfTurn(b2);
+  assert.equal(b2.mine.stages.spd ?? 0, 0, "not this round");
+});
+
+test("辉刃艾恩's traits (Battle.boss): 双防-1 every 5 rounds; after its 浴火重生, 200 体力 back each round", () => {
+  const e = new BattleEngine(tables, () => 0.5);
+  const b = e.start(1, "x", { id: 1, name: "a" }, makePet(tables, 1, 50, "d", 1), makePet(tables, 43, 50, "d"), true);
+  b.boss = { downEvery: { every: 5, stats: ["def", "sdef"], delta: -1 }, reviveHeal: 200 };
+  b.wild.revive = true;
+  b.wild.pet.hp = 10;
+  for (let r = 0; r < 5; r++) {
+    b.turn = r;
+    e.endOfTurn(b);
+  }
+  assert.equal(b.mine.stages.def, -1, "at the 5th round");
+  assert.equal(b.mine.stages.sdef, -1);
+  assert.equal(b.wild.pet.hp, 10, "no 体力 back before its 重生");
+  b.wild.revive = false;
+  b.turn = 5;
+  e.endOfTurn(b);
+  assert.equal(b.wild.pet.hp, Math.min(b.wild.stats[0], 210));
+});

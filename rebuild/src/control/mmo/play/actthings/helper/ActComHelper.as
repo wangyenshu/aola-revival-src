@@ -8,6 +8,8 @@ package mmo.play.actthings.helper
    import flash.display.Sprite;
    import flash.events.Event;
    import flash.utils.getQualifiedClassName;
+   import mmo.common.DisplayUtil;
+   import mmo.common.utils.tips.TipsManager;
    import mmo.interfaces.task.TaskEvent;
    import mmo.interfaces.task.TaskEventDispatcher;
    import mmo.play.scene.SceneManager;
@@ -151,6 +153,23 @@ package mmo.play.actthings.helper
 
       public static function removeTips(c:DisplayObjectContainer, name:String, a:Boolean = true, b:Boolean = true):void
       {
+      }
+
+      /**
+       * RECONSTRUCTED (the later method is lost): the child at path greyed with its tip ("剩余抽取次数不足":
+       * 断海流玄武's 抽取 with none left; 究极青龙's 究极进化 before its 封印), or back to its colours without.
+       */
+      public static function refreshObj(c:DisplayObjectContainer, path:String, gray:Boolean, tip:String = null):void
+      {
+         var d:InteractiveObject = getChildNode(c, path) as InteractiveObject;
+         if (d == null) return;
+         TipsManager.getInstance().removeTips(d);
+         if (gray)
+         {
+            DisplayUtil.applyGray(d);
+            if (tip) TipsManager.getInstance().addTips(d, tip);
+         }
+         else DisplayUtil.clearFilters(d);
       }
 
       /**

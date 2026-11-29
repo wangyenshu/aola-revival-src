@@ -16,11 +16,15 @@
 //   files/index.json                    the list of game files the service worker answers from
 //
 // The two roots are merged as the old lookup searched them: build/rebuilt
-// first, then game/; a file the first root answers for is left out.
+// first, then game/; a file the first root answers for is left out. Files
+// game/ only keeps for later (FILES.jsonl "added": 保存 (not rebuilt …), the
+// activities not rebuilt) are not published: the game asks for some of their
+// paths (a 2013 button, a 周刊 page), and they would open panels whose server
+// is not there.
 // Files are hard-linked into dist/ where possible (--copy to copy them).
 
 import { build } from "esbuild";
-import { cpSync, existsSync, linkSync, copyFileSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, linkSync, copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -46,6 +50,20 @@ for (const r of roots) {
 }
 const excluded = new Set(a.exclude.split(",").filter(Boolean));
 const SKIP = new Set(["FILES.jsonl", "README.md"]);
+const keptOnly = keptFiles(path.resolve(a.game));
+
+/** game/'s files kept for later only (not served): FILES.jsonl rows whose "added" begins 保存 (not rebuilt. */
+function keptFiles(dir) {
+  const f = path.join(dir, "FILES.jsonl");
+  if (!existsSync(f)) return new Set();
+  const out = new Set();
+  for (const line of readFileSync(f, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    const r = JSON.parse(line);
+    if (String(r.added ?? "").startsWith("保存 (not rebuilt")) out.add(r.path);
+  }
+  return out;
+}
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -117,6 +135,7 @@ const perRoot = new Map();
 for (const r of roots) {
   for (const [rel, full] of walk(r)) {
     if (SKIP.has(rel)) continue;
+    if (r === path.resolve(a.game) && keptOnly.has(rel)) continue;
     const top = rel.split("/")[1];
     if (excluded.has(top)) continue;
     const p = withoutQuery(rel);
@@ -147,5 +166,6 @@ writeFileSync(path.join(files, "index.json"), JSON.stringify(listed));
 let total = 0;
 for (const [, full] of walk(out)) total += statSync(full).size;
 for (const r of roots) console.log(`${String(perRoot.get(r) ?? 0).padStart(6)} files from ${path.relative(root, r)}`);
+console.log(`${String(keptOnly.size).padStart(6)} files of game/ kept for later, not published`);
 console.log(`${String(listed.length).padStart(6)} game files, ${(bytes / 1e6).toFixed(1)} MB${linked ? " (hard-linked)" : ""}`);
 console.log(`dist: ${(total / 1e6).toFixed(1)} MB in ${path.relative(process.cwd(), out) || out}`);

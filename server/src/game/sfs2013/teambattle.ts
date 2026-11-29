@@ -85,7 +85,7 @@ export interface TeamSpec {
    * Teammates the game puts beside a player who comes alone (an activity's characters with their 亚比:
    * 友情的试炼's 伙伴, 幻光's 踢馆 alone): each a name and its 亚比; with them the player fights as a team.
    */
-  partners?: (t: PetTables, today: string) => { name: string; pets: { race: number; level: number }[] }[];
+  partners?: (t: PetTables, today: string) => { name: string; pets: { race: number; level: number; iv?: number[]; ev?: number[]; character?: string }[] }[];
 }
 
 export interface TeamFight {
@@ -674,7 +674,10 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
     }
     partners.forEach((pt, k) => {
       const pets = pt.pets.map((x, j) => {
-        const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), deps.today(), 9500 + 10 * k + j);
+        const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), deps.today(), 9500 + 10 * k + j, x.character);
+        // A 亚比 the player raised (天启七星's star beside him): its own 天赋 and 学习力.
+        if (x.iv) p.iv = x.iv.slice();
+        if (x.ev) p.ev = x.ev.slice();
         p.hp = statsOf(p, t)[0];
         return p;
       });

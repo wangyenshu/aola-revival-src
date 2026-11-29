@@ -5,8 +5,9 @@ package mmo.control
    /**
     * LATER: 战术卡 of later activities the January 2013 materialdata (PetCardData) lacks, added at
     * start so their name and picture show (petcard/view<id>): 幻象格杀者's 格杀之刃 (September 2013,
-    * server casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts). Their numbers are lost: they add
-    * nothing and are not worn (petcards.ts LATER_CARDS).
+    * server casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts), 雀皇紫辰's 星辉雀皇 金装
+    * (sihuang.ts: of the later four places and 雀皇紫辰's alone, numbers the 2013 cards cannot keep). Their
+    * numbers are lost or do not fit: they add nothing and are not worn (petcards.ts LATER_CARDS).
     */
    public class LaterCards
    {
@@ -27,7 +28,12 @@ package mmo.control
          [384, "艾恩皇家护靴", 0, 2, "艾恩的专属装备。"],
          [378, "艾恩皇家护符", 0, 2, "艾恩的专属装备。"],
          [382, "艾恩皇家护盾", 2, 2, "艾恩的专属装备。"],
-         [380, "艾恩皇家圣剑", 1, 2, "艾恩的专属装备。"]
+         [380, "艾恩皇家圣剑", 1, 2, "艾恩的专属装备。"],
+         // 雀皇紫辰's 史诗挑战 (September 2014, sihuang.ts): the 星辉雀皇 金装, a 封印's each.
+         [813, "星辉雀皇战靴", 0, 2, "雀皇紫辰的专属金装。"],
+         [805, "星辉雀皇护盾", 2, 2, "雀皇紫辰的专属金装。"],
+         [809, "星辉雀皇护符", 0, 2, "雀皇紫辰的专属金装。"],
+         [801, "星辉雀皇法杖", 1, 2, "雀皇紫辰的专属金装。"]
       ];
 
       public static function install():void

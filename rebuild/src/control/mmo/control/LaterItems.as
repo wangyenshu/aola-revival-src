@@ -2,6 +2,8 @@ package mmo.control
 {
    import flash.utils.getDefinitionByName;
    import mmo.interfaces.material.item.Item;
+   import mmo.interfaces.material.petstone.EvolutionStone;
+   import mmo.interfaces.material.petstone.SkillStone;
 
    /**
     * REVIVAL. Items of the activities after January 2013 that the January material table
@@ -23,6 +25,8 @@ package mmo.control
          // 星辉之城's 徽章 (March 2013; starshine.ts): their icons are item/view711 and view712.
          [711, "火纹徽章", 9, 0, 0, 50, 10, false, true, 9999, "可用来挑战火系大师，将小星诺进化成火星诺。"],
          [712, "水纹徽章", 9, 0, 0, 999, 10, false, false, 9999, "可用来挑战水星诺，将小星诺进化成水星诺。"],
+         // 升级果 (July 2013): 龙魂经验迷宫's 周六日 gift (August 2014; dragonmaze.ts), its icon item/view815.
+         [815, "升级果", 7, 0, 0, 999, 0, false, false, 9999, "使用后亚比等级提升1级"],
          // 亚希国's 圣剑之力 and 净化晶石 (June 2013; yaxi.ts): their icons are item/view808 and view812.
          [808, "圣剑之力", 9, 0, 0, 999, 10, false, true, 9999, "可用于开启圣剑守护者挑战。"],
          [812, "净化晶石", 9, 0, 0, 999, 10, false, true, 9999, "可用于净化命运钢琴的部件。"],
@@ -37,6 +41,12 @@ package mmo.control
          [899, "星焱碎片", 9, 0, 5, 999, 10, false, true, 9999, "集齐30个星焱碎片可以兑换天怒亚比蛋哦！"],
          [905, "瞳术封印", 9, 0, 1, 999, 10, false, true, 9999, "可以封印天怒和天煞，也可以获得战斗祝福，挑战瞳灵更轻松！"],
          [909, "星之水晶", 9, 0, 3, 999, 10, false, true, 9999, "可以封印星皇操控的星神，挑战星皇更容易！"],
+         // 轰鸣道馆's 鸣之封印 (1 星币; hongming.ts): 莫奈向前冲 gives it, 雷霆挑战 and 万钧挑战 spend it; its
+         // name and words as the later material data has them, its icon item/view924.
+         [924, "莫奈向前冲-鸣之封印", 9, 0, 1, 999, 10, false, true, 9999, "挑战雷霆、万钧的活动使用"],
+         // 双生机甲's 源之烙印 (January 2014, 4 星币; twinmecha.ts), its words as the later material data has
+         // them; its icon item/view1042.
+         [1042, "源之烙印", 9, 0, 4, 999, 10, false, true, 9999, "用于兑换炽天亚比蛋"],
          // 幻象格杀者's (September 2013; casekill.ts): 战胜5次 (or 60 星币), its icon item/view855.
          [855, "原界剥离技能石", 9, 0, 0, 999, 10, false, true, 9999, "战胜幻象格杀者5次获得的技能石。"],
          // 神兵小盾's six 元素 (July 2013; godice.ts): 1 星币 for 10 in its panel; their icons item/view818–823.
@@ -66,7 +76,60 @@ package mmo.control
          // view1287 and view1304.
          [1286, "冰原石", 9, 0, 8, 999, 10, false, true, 9999, "可兑换云空战骑亚比蛋的代币"],
          [1287, "冰原石碎片", 9, 0, 2, 999, 10, false, true, 9999, "可用于抽奖的代币"],
-         [1304, "雪冰晶", 9, 0, 0, 999, 10, false, true, 9999, "用于进入“镶嵌冰原石”"]
+         [1304, "雪冰晶", 9, 0, 0, 999, 10, false, true, 9999, "用于进入“镶嵌冰原石”"],
+         // 天启七星's (July–September 2014; apocstars.ts): each star's 星之力 (1 星币), the last four's 魂晶
+         // (3 星币) and the 技能石, as the later table has them; their icons item/view1400 … view1639.
+         [1400,"贪狼星之力",9,0,1,999,10,false,true,9999,"在“天启七星 贪狼”中培养贪狼的重要能量"],
+         [1401,"破釜沉舟",7,0,40,999,10,false,true,9999,"贪狼的专属技能石"],
+         [1402,"启•天枢",7,0,40,999,10,false,true,9999,"贪狼的专属技能石"],
+         [1412,"巨门星之力",9,0,1,999,10,false,true,9999,"在《天启七星 巨门》中培养巨门的重要能量"],
+         [1413,"万物皆空",7,0,40,999,10,false,true,9999,"巨门的专属技能石"],
+         [1414,"启•天璇",7,0,40,999,10,false,true,9999,"巨门的专属技能石"],
+         [1421,"禄存星之力",9,0,1,999,0,false,false,9999,"在《天启七星 禄存》中培养禄存的重要能量"],
+         [1422,"风驰电掣",7,0,40,999,0,false,false,9999,"禄存的专属技能石"],
+         [1423,"启·天玑",7,0,40,999,0,false,false,9999,"禄存的专属技能石"],
+         [1521,"文曲星之力",9,0,1,999,0,false,false,9999,"在天启七星·文曲中培养文曲的重要能量"],
+         [1522,"潜能魂晶",9,0,3,999,0,false,false,9999,"完成文曲潜能突破的珍贵能量"],
+         [1523,"北斗之法",7,0,30,999,0,false,false,9999,"文曲专属技能石"],
+         [1524,"启·天权",7,0,40,999,0,false,false,9999,"文曲专属技能石"],
+         [1525,"暗度陈仓",7,0,40,999,0,false,false,9999,"文曲专属技能石"],
+         [1553,"廉贞星之力",9,0,1,999,0,false,false,9999,"在天启七星·廉贞中培养廉贞的重要能量"],
+         [1554,"特防魂晶",9,0,3,999,0,false,false,9999,"完成廉贞潜能突破的珍贵能量"],
+         [1555,"北斗之芒",7,0,30,999,0,false,false,9999,"廉贞专属技能石"],
+         [1556,"启·玉衡",7,0,40,999,0,false,false,9999,"廉贞专属技能石"],
+         [1557,"厚积薄发",7,0,40,999,0,false,false,9999,"廉贞专属技能石"],
+         [1604,"北斗之雷",7,0,0,999,10,false,true,9999,"武曲专属技能石"],
+         [1605,"捕风捉影",7,0,0,999,10,false,true,9999,"武曲专属技能石"],
+         [1606,"启·开阳",7,0,0,999,10,false,true,9999,"武曲专属技能石"],
+         [1607,"体力魂晶",9,0,3,999,0,false,false,9999,"完成武曲潜能突破的珍贵能量"],
+         [1624,"武曲星之力",9,0,0,99,0,false,false,999,"在天启七星·武曲中培养武曲的重要能量"],
+         [1635,"瑶光星之力",9,0,1,999,0,false,false,9999,"在天启七星·瑶光中培养瑶光的重要能量"],
+         [1636,"神机魂晶",9,0,3,999,0,false,false,9999,"完成瑶光潜能突破的珍贵能量"],
+         [1637,"北斗之皇",7,0,30,999,0,false,false,9999,"瑶光专属技能石"],
+         [1638,"一骑当千",7,0,40,999,0,false,false,9999,"瑶光专属技能石"],
+         [1639,"启·无极",7,0,40,999,0,false,false,9999,"瑶光专属技能石"],
+         // 球球小黑奇妙冒险's first prize (June 2014; deepsea.ts): its icon item/view1342.
+         [1342,"球球小黑进化石",7,0,0,999,10,false,true,9999,"可以将小黑进化为球球小黑"],
+         // 圣域大乱斗's (May 2014; holymelee.ts): its 奖章 and three 道具; their icons item/view1322–1325.
+         [1322,"圣域奖章",9,0,2,999,10,false,true,9999,"可用于兑换《圣域大乱斗》活动的奖励。"],
+         [1323,"遥控骰子",9,0,5,999,10,false,true,9999,"《圣域大乱斗》活动中可以使用的道具，能够指定投掷的点数。"],
+         [1324,"圣域宝石",9,0,5,999,10,false,true,9999,"《圣域大乱斗》活动中可以使用的道具，能够指定全场的圣域。"],
+         [1325,"神圣祝福",9,0,5,999,10,false,true,9999,"《圣域大乱斗》活动中可以使用的道具，能够让下一场战斗获得强力祝福。"]
+      ];
+
+      /** The later PetStoneData's EvolutionStone (item, from, to), into the 2013 EVOLUTION_DATA (petitems.ts has the same). */
+      private static const EVOLUTIONS:Array = [[1342, 2105, 2117]];
+
+      /**
+       * 天启七星's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013
+       * PetStoneData's SKILL_DATA so the 亚比 bag's 道具 page teaches them (petitems.ts has the same).
+       */
+      private static const STONES:Array = [
+         [1401, 2156, 19152, 60], [1402, 2156, 19153, 60], [1413, 2173, 6262, 60], [1414, 2173, 6263, 60],
+         [1422, 2184, 12302, 60], [1423, 2184, 12303, 60], [1523, 2213, 14384, 60], [1524, 2213, 17332, 60],
+         [1525, 2213, 17331, 60], [1555, 2236, 14385, 60], [1556, 2236, 21082, 60], [1557, 2236, 21081, 60],
+         [1604, 2262, 14390, 60], [1605, 2262, 13320, 60], [1606, 2262, 13321, 60], [1637, 2278, 14393, 60],
+         [1638, 2278, 16373, 60], [1639, 2278, 16374, 60]
       ];
 
       public static function install():void
@@ -83,6 +146,28 @@ package mmo.control
          for each (var r:Array in ROWS)
          {
             data[String(r[0])] = new Item(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10]);
+         }
+         try
+         {
+            var stones:Object = Object(getDefinitionByName("mmo.materialdata.PetStoneData")).SKILL_DATA;
+            for each (var st:Array in STONES)
+            {
+               if (stones[String(st[0])] == null) stones[String(st[0])] = new SkillStone(st[0], st[1], st[2], st[3]);
+            }
+         }
+         catch (e2:Error)
+         {
+         }
+         try
+         {
+            var evos:Object = Object(getDefinitionByName("mmo.materialdata.PetStoneData")).EVOLUTION_DATA;
+            for each (var ev:Array in EVOLUTIONS)
+            {
+               if (evos[String(ev[0])] == null) evos[String(ev[0])] = new EvolutionStone(ev[0], ev[1], ev[2], 0);
+            }
+         }
+         catch (e3:Error)
+         {
          }
       }
    }

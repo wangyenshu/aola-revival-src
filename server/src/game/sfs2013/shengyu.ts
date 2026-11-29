@@ -56,6 +56,12 @@ const is = (t: [number, number], a: number) => t[0] === a || t[1] === a;
 export const FIELDS: Record<string, FieldRule> = {
   // 阳炎: 每回合末，上古系和火系以外亚比均有25%概率烧伤 (308 x 9, z 9,15; 187 rate 25).
   "1001": { end: (t) => (is(t, FIRE) || is(t, ANCIENT) ? undefined : { status: "烧伤", chance: 25 }) },
+  // 灵木: 木系 上场 双防 +1, each round's end some 体力 back (its words: no BuffXML; RECONSTRUCTED 50–100).
+  "1004": { enter: (t) => (is(t, WOOD) ? { stats: ["def", "sdef"], delta: 1 } : undefined), end: (t) => (is(t, WOOD) ? { heal: [50, 100] } : undefined) },
+  // 炎火: 火系 上场 命中 +1 (322 y 9; 199 0,0,0,0,0,1), each round's end 火系以外 20% 烧伤 (240; 187 rate 20).
+  "1005": { enter: (t) => (is(t, FIRE) ? { stats: ["acc"], delta: 1 } : undefined), end: (t) => (is(t, FIRE) ? undefined : { status: "烧伤", chance: 20 }) },
+  // 漩水: each round's end 水系以外 速度 -1, 水系 速度 +1, "有一定概率" (its words: no BuffXML; RECONSTRUCTED 20%).
+  "1006": { end: (t) => (is(t, WATER) ? { stats: ["spd"], delta: 1, chance: 20 } : { stats: ["spd"], delta: -1, chance: 20 }) },
   // 月华: 上古系和冰系以外 25% 冰冻.
   "1002": { end: (t) => (is(t, ICE) || is(t, ANCIENT) ? undefined : { status: "冰冻", chance: 25 }) },
   // 幻灵: 幻灵家族 30% less damage (328 y 0.3), each round's end some 体力 back (329 y "20,100").

@@ -11,6 +11,7 @@ package mmo.control
    import flash.events.NetStatusEvent;
    import flash.events.SecurityErrorEvent;
    import flash.external.ExternalInterface;
+   import flash.geom.Point;
    import flash.media.Video;
    import flash.net.NetConnection;
    import flash.net.NetStream;
@@ -93,6 +94,8 @@ package mmo.control
             ExternalInterface.addCallback("revivalTheatre", function(id:String):void
             {
                if (id == "close") { if (current != null) current.close(); return; }
+               // The page's video could not be had (not in the mirror).
+               if (id == "videomissing") { if (current != null && current.onPage) current.missing(); return; }
                open(id);
             });
          }
@@ -194,7 +197,7 @@ package mmo.control
          track.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void
          {
             e.stopPropagation();
-            if (ns == null || duration <= 0) return;
+            if ((ns == null && !onPage) || duration <= 0) return;
             dragging = true;
             stage.addEventListener(MouseEvent.MOUSE_MOVE, onDrag);
             stage.addEventListener(MouseEvent.MOUSE_UP, onDrop);
@@ -432,6 +435,11 @@ package mmo.control
             showPicture(f);
             return;
          }
+         if (/\.mp4$/i.test(String(f.url)))
+         {
+            pagePlay(f);
+            return;
+         }
          nc = new NetConnection();
          nc.connect(null);
          var stream:NetStream = ns = new NetStream(nc);
@@ -447,6 +455,34 @@ package mmo.control
          ns.addEventListener(IOErrorEvent.IO_ERROR, function(e:IOErrorEvent):void { if (ns == stream) missing(); });
          video.attachNetStream(ns);
          ns.play(String(f.url));
+         drawPlayIcon();
+      }
+
+      /** A video in the page's hands (4399's MP4s): played by an HTML video over the screen. */
+      private var onPage:Boolean;
+      private var pageTicks:int;
+
+      /**
+       * 4399's videos are MP4 (H.264), which Ruffle's NetStream does not play: the page shows them in a
+       * video of its own over this screen (web/theatre.js playVideo), with its own controls.
+       */
+      private function pagePlay(f:Object):void
+      {
+         var at:Point = box.localToGlobal(new Point(18, 56));
+         var ok:Boolean = false;
+         try
+         {
+            if (ExternalInterface.available) ok = Boolean(ExternalInterface.call("AolaTheatre.playVideo", String(f.url), at.x, at.y, SW, SH));
+         }
+         catch (e:Error) { RLog.error("theatre: page video", e); }
+         if (!ok)
+         {
+            missing();
+            return;
+         }
+         onPage = true;
+         idle.visible = false;
+         paused = false;
          drawPlayIcon();
       }
 
@@ -495,6 +531,13 @@ package mmo.control
       private function togglePlay():void
       {
          if (film != null && film.pic) return;
+         if (onPage)
+         {
+            try { ExternalInterface.call("AolaTheatre.toggleVideo"); } catch (e0:Error) {}
+            paused = !paused;
+            drawPlayIcon();
+            return;
+         }
          if (ns == null) { if (film != null) play(film); return; }
          if (ended)
          {
@@ -527,6 +570,12 @@ package mmo.control
          stage.removeEventListener(MouseEvent.MOUSE_MOVE, onDrag);
          stage.removeEventListener(MouseEvent.MOUSE_UP, onDrop);
          dragging = false;
+         if (onPage && duration > 0)
+         {
+            var to:Number = Math.max(0, Math.min(1, track.mouseX / TRACK));
+            try { ExternalInterface.call("AolaTheatre.seekVideo", to * duration); } catch (e0:Error) {}
+            return;
+         }
          if (ns == null || duration <= 0) return;
          // Not past what has come in (the file is read from its start).
          var f:Number = Math.min(Math.max(0, Math.min(1, track.mouseX / TRACK)), loadedPart());
@@ -538,11 +587,26 @@ package mmo.control
 
       private function loadedPart():Number
       {
+         if (onPage) return 1;
          return ns != null && ns.bytesTotal > 0 ? ns.bytesLoaded / ns.bytesTotal : 0;
       }
 
       private function tick(e:Event):void
       {
+         if (onPage)
+         {
+            // The page's video: its time, length and pause, as the page has them ("t,d,p"), five times a second.
+            if (dragging || ++pageTicks % 5 != 0) return;
+            var st:Array = [];
+            try { st = String(ExternalInterface.call("AolaTheatre.videoState") || "").split(","); } catch (e0:Error) {}
+            if (st.length < 3) return;
+            var pt:Number = Number(st[0]) || 0, pd:Number = Number(st[1]) || 0;
+            duration = pd;
+            if (paused != (st[2] == "1")) { paused = st[2] == "1"; drawPlayIcon(); }
+            drawProgress(pd > 0 ? Math.min(1, pt / pd) : 0, 1);
+            timeText.text = clock(pt) + " / " + clock(pd);
+            return;
+         }
          if (ns == null || dragging) return;
          var t:Number = ns.time;
          drawProgress(duration > 0 ? Math.min(1, t / duration) : 0, loadedPart());
@@ -568,7 +632,7 @@ package mmo.control
          var g:* = playIcon.graphics;
          g.clear();
          g.beginFill(0xFFFFFF);
-         if (ns != null && !paused)
+         if ((ns != null || onPage) && !paused)
          {
             g.drawRect(-6, -7, 4, 14);
             g.drawRect(2, -7, 4, 14);
@@ -597,6 +661,11 @@ package mmo.control
 
       private function stopStream():void
       {
+         if (onPage)
+         {
+            onPage = false;
+            try { ExternalInterface.call("AolaTheatre.stopVideo"); } catch (e2:Error) {}
+         }
          if (picture != null)
          {
             try { picture.close(); } catch (e0:Error) {}

@@ -63,6 +63,18 @@ import { installMeiZi, type MeiZiRec } from "./meizi.ts";
 import { GODICE_ITEM_ROWS, installGodice, type GodiceRec } from "./godice.ts";
 import { MACROSS_ITEM_ROWS, installMacross, type MacrossRec } from "./macross.ts";
 import { HOLYAREA_ITEM_ROWS, installHolyarea, type HolyareaRec } from "./holyarea.ts";
+import { APOC_ITEM_ROWS, installApocStars, type ApocStarRec } from "./apocstars.ts";
+import { installSihuang, type SihuangRec } from "./sihuang.ts";
+import { DSM_ITEM_ROWS, installDragonMaze, type DragonMazeRec } from "./dragonmaze.ts";
+import { installReliveMoon, type ReliveMoonRec } from "./relivemoon.ts";
+import { DEEPSEA_ITEM_ROWS, installDeepSea, type DeepSeaRec, type NumberMazeRow } from "./deepsea.ts";
+import { installHrae, type HraeRec } from "./hrae.ts";
+import { installShengYuJianDi, type ShengYuJianDiRec } from "./shengyujiandi.ts";
+import { HOLYMELEE_ITEM_ROWS, installHolyMelee, type HolyMeleeRec, type HolyMeleeRow } from "./holymelee.ts";
+import { HONGMING_ITEM_ROWS, hongMingGame, installHongMing, type HongMingRec } from "./hongming.ts";
+import { TWINMECHA_ITEM_ROWS, installTwinMecha, type TwinMechaRec } from "./twinmecha.ts";
+import { installDomain, type DomainRec } from "./domain.ts";
+import { installMagicClass, type MagicClassRec } from "./magicclass.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
 import { installClockStar } from "./clockstar.ts";
@@ -167,6 +179,28 @@ export interface UserRecord {
   godice?: GodiceRec;
   macross?: MacrossRec;
   holyarea?: HolyareaRec;
+  /** 天启七星 (July–September 2014): each star's 星阵 (apocstars.ts). */
+  apocStars?: Record<string, ApocStarRec>;
+  /** 天启四皇 (August–September 2014): its hub, 白皇挑战, 龙皇挑战 (sihuang.ts). */
+  sihuang?: SihuangRec;
+  /** 龙魂经验迷宫 (August 2014): dragonmaze.ts. */
+  dragonMaze?: DragonMazeRec;
+  /** 七天奇迹·复活神武月 (August–September 2014): relivemoon.ts. */
+  reliveMoon?: ReliveMoonRec;
+  deepSea?: DeepSeaRec;
+  hrae?: HraeRec;
+  shengYuJianDi?: ShengYuJianDiRec;
+  holyMelee?: HolyMeleeRec;
+  /** 轰鸣道馆 (hongming.ts): 雷霆挑战, 万钧挑战, 莫奈向前冲, 莫奈的强者之路. */
+  hongming?: HongMingRec;
+  /** 地盘争夺赛 (domain.ts, January 2013): the 宝箱 of the day, a 超级奖励 to be caught. */
+  domain?: DomainRec;
+  /** 密语魔法教室's 魔法脆脆多 (magicclass.ts, July 2013): the games of the day, the 密语魔法. */
+  magicClass?: MagicClassRec;
+  /** 双生王国's 双生机甲 (twinmecha.ts): the free tries used today. */
+  twinMecha?: TwinMechaRec;
+  /** 时空隧道's wins by floor (battle.ts; 莫奈的强者之路's 试炼). */
+  towerWins?: Record<string, number>;
   /** Messages left today on others' 留言板 (garden.ts). */
   boardDay?: { day: string; n: number };
   /** Friends and asks to be friends (social.ts), by player id. */
@@ -711,7 +745,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS);
         return m;
       }),
     {},
@@ -991,6 +1025,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     if (jifen) (rec.ttRabbit ??= { jifen: 0 }).jifen += jifen;
     // 列卡捕鸟: its 积分, shown on its end panel (jifen; outoflimit at the day's cap).
     const bird = game === EAT_BIRD_GAME ? eatBirdJifen(rec, points) : undefined;
+    // 莫奈的强者之路's 经验 试炼 of this game (hongming.ts).
+    hongMingGame(rec, game, points, emu.clock.today());
     await save(rec);
     if (coins > 0) ctx.reply({ score: rec.score }, "onScoreUpdated");
     ctx.reply(
@@ -1768,6 +1804,47 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
     givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust),
   });
+  // 天启神界's 天启七星 (July–September 2014: 贪狼 … 瑶光): apocstars.ts.
+  installApocStars(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  // 天启神界's 天启四皇 (August–September 2014: the hub, 白皇挑战, 龙皇挑战): sihuang.ts.
+  installSihuang(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
+  // 龙魂经验迷宫 (August 2014): dragonmaze.ts.
+  installDragonMaze(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  // 辉刃艾恩！神兵合体！ (May 2014, 荒之雪原): hrae.ts.
+  installHrae(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  // 天极之岛's 圣域剑地 and 圣域大乱斗 (May 2014; 圣域大乱斗's list kept for everyone under holymelee/board).
+  installShengYuJianDi(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 黑翼社's 轰鸣道馆 (November 2013): 雷霆挑战, 万钧挑战 (and 轰鸣之力, a team's), 莫奈向前冲, 莫奈的强者之路.
+  installHongMing(world, {
+    load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
+    teamOf: (name) => social?.teamOf(name),
+    givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust),
+  });
+  installHolyMelee(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    tables,
+    board: {
+      get: async () => (await emu.store.get<HolyMeleeRow[]>("holymelee/board")) ?? [],
+      update: (f) => updateShared<HolyMeleeRow[]>(emu, "holymelee/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 深海秘境's 小黑快跳, 球球小黑奇妙冒险 and 骇客小黑数字迷阵 (June 2014; 2048模式's list kept for everyone
+  // under numbermaze/board): deepsea.ts.
+  installDeepSea(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    board: {
+      get: async () => (await emu.store.get<NumberMazeRow[]>("numbermaze/board")) ?? [],
+      update: (f) => updateShared<NumberMazeRow[]>(emu, "numbermaze/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 七天奇迹·复活神武月 (August–September 2014): relivemoon.ts.
+  installReliveMoon(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // The world map's 功能 of places (神奇摇摇树, 骑士王座, 星愿气球, 爱心协会 …): areafuncs.ts.
   installAreaFuncs(world, {
     load: async (ctx) => (await me(ctx)) as UserRecord & AreaRec,
@@ -1785,6 +1862,12 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installExchanges(world, { load: me, save: (o) => save(o as UserRecord), tables, givePet: (o, race, level) => givePetTo(o as UserRecord, race, level) });
   // 朱雀神殿's 修炼台 (54e_1), 赤羽神功秘籍 (54e_5), 忍术修炼's 赤羽卷轴 and its 兑换 (57_8): redfeather.ts.
   installRedFeather(world, { load: me, save: (o) => save(o as UserRecord), tables });
+  // 地盘争夺赛 (January 2013; its game game/zillionaire2): domain.ts.
+  installDomain(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
+  // 密语魔法教室's 魔法脆脆多 (July 2013; its game game/magicccd): magicclass.ts.
+  installMagicClass(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
+  // 双生王国's 双生机甲 (January 2014; its 兑换 of 57_8): twinmecha.ts.
+  installTwinMecha(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
   installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables });
 
