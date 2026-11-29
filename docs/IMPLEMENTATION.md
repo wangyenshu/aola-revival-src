@@ -104,9 +104,7 @@ others) by opening the game's 百田大剧场 (`control/TheatrePanel`, which pla
 the surviving FLVs, and the videos of 奥拉星's site of 2012 and the 三周年 ones by category:
 `tools/theatre.py`, their list `tools/data/theatre-shipin.json`; their FLVs, of
 img2/img3.a0bi.com, kept in game/, are answered by the service worker as the game's hosts
-are; 4399's videos before 2012, `tools/data/theatre-4399.json` (--crawl-4399), MP4s of
-video2.yxhhdl.com kept in game/ the same way, which the panel asks the page to play in an HTML
-video over its screen: `AolaTheatre.playVideo`). `web/translate.js` is the page's 翻译画面: the game draws its
+are). `web/translate.js` is the page's 翻译画面: the game draws its
 screen for it (`control/ScreenSnapshot`, the callback `revivalSnapshot`: the stage at
 twice its size, grey, its thirds packed into the red, green and blue of one picture,
 zlib and base64), tesseract.js reads the Chinese (its worker, LSTM cores and chi_sim
@@ -230,7 +228,7 @@ repeat a value counts as the value).
 | `blackwing.ts` | 黑翼社's 瞳术道馆 and 纵星道馆 (November 2013): 挑战瞳灵 (瞳术封印's seals and blessing, 天怒 and 天煞 before 瞳灵, 131108EDC_*), 灵兽保卫战 (game/linthrowball's 奖励 and its wait, 131108EDG_*), 天怒挑战 (the drawn round and 法杖 as a boss trait, 星焱碎片, 131101RS_*), 天煞挑战 (its helpers beaten, then beside the player in a team's battle: addTeamFight "handler:131101SHC_f", 131101SHC_*), 疾星特训 (星仔 and its 等级, 天赋 and 学习力 特训, 131115Star_*), 开启六芒星阵 (rounds, time and 排行, 131122SAS_*) and 挑战星皇 (its four 星神 as traits, 131122SOC_*); the 黑翼勋章 |
 | `hongming.ts` | 黑翼社's 轰鸣道馆 (November 2013): 雷霆挑战 (its 图腾's seals taking 雷霆's 绝技 away, the 对战祝福 of 鸣之封印, 131129LTC_*), 轰鸣之力 (雷霆 and 万钧 against a team: addTeamFight "handler:131129LTC_ft", only with two of the team in the room), 万钧挑战 (131129WJC_*), 莫奈向前冲 (its game's 鸣之封印 and 晶币, the wait, 131129MNR_*) and 莫奈的强者之路 (the 分身, the 试炼 told by the panel, by a game's end (hongMingGame, from ScoreManager.increaseScore), by 时空隧道's wins by floor and the 守护者's wins counted since the 试炼 was drawn; 莫仔 or 莫奈 given, 131129MNC_*) |
 | `twinmecha.ts` | 双生王国's 双生机甲 (January 2014): the free tries and the 星币 ones (DoubleChallenge2_InformBuyResult), 炽天 by 难度, the 源之烙印 of a win or a loss (DoubleChallenge2_InformDrop), their purchase, and the 炽天亚比蛋 exchange (57_8 id 475, before it the other exchanges) |
-| `domain.ts` | 地盘争夺赛 (January 2013, game/zillionaire2): its 道具 bought, a won game's 宝箱 (a game begun long enough ago, ten a day) and the 超级奖励's catch fight (type 99 with no handler, the 亚比 catchable) |
+| `domain.ts` | 地盘争夺赛 (January 2013, game/zillionaire2): its 道具 bought, a won game's 宝箱 (a game begun long enough ago, ten a day) and the 超级奖励's catch fight (type 99, handler domainBattle, the 亚比 catchable) |
 | `casekill.ts` | 幻象格杀者 (September 2013, 幻象海底): the day's draws of its five 幻境, one chosen for 星币, each 幻境 as a boss trait or the bag's stats (statusEvery, mineHeal, bagUp), the 奖励 at 1, 3 and 5 wins or for 星币 (HolidayExtension Killer_1–4, fight handler killer0913) |
 | `godice.ts` | 神兵浮岛's 神兵合体 (July 2013): 神兵小盾 (元素, 小盾's level, its five foes, 130712Shield_*), 小盾进化 (神兵阵's 神兵之源, 圣盾's weakenings, the evolution, StShield_1–9), 小奇凌强战 (its game's wins, 130726Power_*) and 圣盾奇凌王合体 (水晶 from 收集水晶's game, 圣盾奇凌王's 攻击 and 防御, the 合体, 130726Fuse_*) |
 | `macross.ts` | 时空要塞's activities of April 2014: 裂空菲洛 (its 试炼, the first two team battles with a helper, the third's 转换空间 as a boss trait, skysplitfl0411-*), 菲洛的迷阵 (mazy.ts, StrongerFeiluo140404_*), 乐酷乐酷 (方块能量, its parts, 140404Cool_*), 暗影匣 (暗影流沙 and the 沙漏, 140425DarkSpirit_*), 帝夜奇纳 (its three 幻境, the first two team battles with a helper, KingNight140425_*) |

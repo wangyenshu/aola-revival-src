@@ -1357,13 +1357,7 @@ run pays 晶豆, as its end panel says.
   in game/ (about 3.3 GB, `tools/theatre.py --download`), never played from 百田's servers;
   and the 周年海报 of the 1st to 4th 周年 (zixun/245890.html) as pictures on the screen. The
   1st, 3rd and 4th 周年 films of that page (shipin/245799, 245802, 245803, of 2016) are on Youku
-  only and are not there. Under 4399video, 4399's 奥拉星 videos put up before 2012 (430 of v.4399pk.com/aolaxing:
-  4399's and the players' walkthroughs of quests, 副本, BOSS and 保卫战, from September 2010; 12 of them
-  put up again later and dated so on their pages): their list is `tools/data/theatre-4399.json`, and
-  `tools/theatre.py --download` keeps their MP4s in game/ (or, where 4399's host refuses it, MP4s
-  saved by hand under game/video2.yxhhdl.com/ are taken in when it runs); the theatre lists those
-  game/ has, played by the page in a video over its screen (Ruffle does not play MP4) with the
-  panel's ▶ and bar, never from 4399's servers.
+  only and are not there.
 - 翻译画面 under the game (not in the 2013 page): the Chinese on the screen read with
   tesseract.js on the page and shown translated over the game, into the language chosen
   beside it (English, 日本語, 한국어 …) by the browser's own translator (its Translator API,

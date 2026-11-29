@@ -388,6 +388,9 @@ async function passProblem(
   addr = "",
   tokens = true,
 ): Promise<string | null> {
+  // No password is never right: answered at once, nothing hashed and nothing counted (a request
+  // with none would otherwise cost nothing to send and still fill the lock's table).
+  if (!pass) return WRONG;
   const g = guardOf(emu);
   const key = `${name}\u0000${addr}`;
   if (g.locked(key)) return LOCKED;
@@ -1120,6 +1123,9 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       const op = openGiftBag(rec, Number(mi), qt, (t, id) => (t === "2" ? (tab["2"]?.[id]?.[3] ?? 9999) : 9999))!;
       return { amount: op.amounts.join("#"), got: op.got.join("、"), score: op.score };
     };
+    // Not for sale: no price in 晶币 (nor a buyback to reckon one by) and none in 星币 (quest and
+    // event things, the houses, eggs): given, never bought, as 61_4 has it.
+    if (unit <= 0 && rmb <= 0) return fail(-1);
     if (vipOnly && !rec.vip) return fail(-6);
     if ((owned[mi] ?? 0) + qt > Math.max(1, maxQ)) return fail(-4);
     if (unit <= 0 && rmb > 0) {

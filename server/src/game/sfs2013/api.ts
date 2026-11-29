@@ -14,9 +14,11 @@
 //   POST /__api/save/import {name, pass, save, from?}  -> {ok} or {ok: false, error, names?}
 //                                              (names: the 奥拉 of a file of several, to choose from)
 // A wrong password, or a name the server does not have (the same answer: accounts.ts WRONG), is
-// answered a second later (and counts towards the name's lock).
+// answered a second later (and counts towards the name's lock). An address makes API_BURST requests
+// at once, then one every API_REFILL_MS (429, API_TOO_FAST): each may cost a password's hash, and
+// changing the name tried does not get round it.
 
-import { WRONG } from "./accounts.ts";
+import { API_TOO_FAST, RateBucket, WRONG } from "./accounts.ts";
 import type { GameHost } from "./host.ts";
 import { SAVE_BODY_MAX } from "./saves.ts";
 
@@ -40,6 +42,9 @@ const later = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 /** A 形象 asked (game.ts LOOKS): a small whole number, else the first. */
 const lookOf = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 16 ? v : 0);
 
+/** The API's requests per address, a bucket for each server. */
+const buckets = new WeakMap<GameHost, RateBucket>();
+
 /** addr: the client's address, as its game connection gives it ("ws <ip>": the password lock's). */
 export async function handleApi(host: GameHost, pathname: string, method: string, body: string, addr = ""): Promise<ApiResult> {
   if (method === "OPTIONS") return { status: 204, body: {} };
@@ -47,6 +52,9 @@ export async function handleApi(host: GameHost, pathname: string, method: string
   if (method !== "POST" || !ROUTES.includes(pathname)) {
     return { status: 404, body: { ok: false, error: "not found" } };
   }
+  let bucket = buckets.get(host);
+  if (!bucket) buckets.set(host, (bucket = new RateBucket()));
+  if (!bucket.take(addr)) return { status: 429, body: { ok: false, error: API_TOO_FAST } };
   let p: { name?: unknown; pass?: unknown; to?: unknown; save?: unknown; from?: unknown; now?: unknown; look?: unknown };
   try {
     p = JSON.parse(body || "{}");

@@ -39,21 +39,6 @@ longer has (made 百田大剧场) is taken out of FILES.jsonl and game/ when thi
 The same page's posters of the 1st to 4th 周年 (1920 × 1080 JPGs of img2/img3.a0bi.com, put
 up in 2016) are shown by the theatre as pictures (category 周年海报).
 
-The videos of 4399's 奥拉星 pages (v.4399pk.com/aolaxing, 奥拉星视频攻略: the players' and 4399's
-walkthroughs of quests, 副本 and BOSS) put up before 2012 are on the list too, under 4399video.
---crawl-4399 makes their list (tools/data/theatre-4399.json: id, title, the day they were put up,
-the MP4 their player plays, the page) from the site's list pages, newest first, from the last back
-to the first page with a video of 2012 (each video's page has its day, html5_<id>.js its MP4);
---download keeps them in game/ under their original URLs too (the service worker answers their host
-from game/, as it does 百田's: web/config.js; the game never fetches them from 4399's servers).
-4399's video host (video2.yxhhdl.com) refuses some programs' requests (403, "denied by UA ACL"), so
---download may not get them; a video saved by other means under game/<its URL without https://>
-(game/video2.yxhhdl.com/vod-…/….mp4) is taken into FILES.jsonl and the theatre's list as it is the
-next time this runs, without --download:
-
-  tools/theatre.py --game game --crawl-4399   (their list again, from 4399's site)
-  tools/theatre.py --game game                (the videos put in game/ by hand, listed)
-
 Building never runs this (it downloads); the build only copies what it made.
 """
 from __future__ import annotations
@@ -83,15 +68,6 @@ LISTS = [("310", SITE + "310_{}shipinlist.html", "副本攻略"), ("340", SITE +
 SHIPIN_END = "2012-12-31"
 # Of the later videos, the 周年庆 films of zixun/245890.html (the 三周年 of July 2013).
 LATER_KEPT = {100022, 100470, 101801}
-
-# 4399's 奥拉星 videos: the list pages (1 is the site's first page), each video's page and its player's
-# script (html5_<id>.js, under v/v<id // 100000> from id 100000 on); those put up before this day.
-V4399 = "https://v.4399pk.com/aolaxing/"
-V4399_PAGE = V4399 + "list_page_{}.htm"
-V4399_JS = "https://video.5054399.com/{}/html5_{}.js"
-V4399_BEFORE = "2012-01-01"
-V4399_KIND = "4399video"
-V4399_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "theatre-4399.json")
 
 # id, title, original URL, where the client or the video site named it.
 POSTERS_PAGE = "http://aola.100bt.com/zixun/245890.html"
@@ -177,73 +153,10 @@ def crawl() -> list[dict]:
     return found
 
 
-def page_gbk(url: str) -> str:
-    """A page of 4399's site (GBK)."""
-    for _ in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return r.read().decode("gbk", "replace")
-        except OSError:
-            pass
-    return ""
-
-
-def crawl_4399() -> list[dict]:
-    """4399's 奥拉星 videos put up before V4399_BEFORE: from the last list page back.
-
-    A video put up again later shows that day on its page (幻影冰宫后续, of 2010, "2013-05-07"), but it
-    keeps its place on the list and its number: those of numbers no higher than the last video of
-    the time are kept too (4399 numbers its videos one after another)."""
-    first = page_gbk(V4399)
-    last = max([int(n) for n in re.findall(r"list_page_(\d+)\.htm", first)] or [1])
-    seen: dict[int, dict] = {}
-
-    def one(item: tuple[int, str]) -> dict | None:
-        vid, title = item
-        t = page_gbk(f"{V4399}video_{vid}.htm")
-        day = (re.search(r"发布时间：\s*(\d{4}-\d{2}-\d{2})", t) or [None, ""])[1]
-        if not day:
-            return None
-        folder = f"v/v{vid // 100000}" if vid >= 100000 else "v"
-        js = page(V4399_JS.format(folder, vid))
-        url = (re.search(r"var vurl='([^']+)'", js) or [None, ""])[1]
-        if not url:
-            return None
-        url = url.replace("http://", "https://")
-        own = (re.search(r"var title='([^']*)'", js) or [None, ""])[1]
-        return {"id": vid, "title": own or title, "uploaded": day, "kind": V4399_KIND, "urls": [url], "page": f"{V4399}video_{vid}.htm"}
-
-    with concurrent.futures.ThreadPoolExecutor(6) as ex:
-        n = last
-        while n >= 1:
-            t = page_gbk(V4399 if n == 1 else V4399_PAGE.format(n))
-            items = re.findall(r'href="/aolaxing/video_(\d+)\.htm"><img[^>]*/?><span class="tit">([^<]*)</span>', t)
-            got = [v for v in ex.map(one, [(int(i), html_text(tt)) for i, tt in items]) if v]
-            for v in got:
-                seen[v["id"]] = v
-            old = [v for v in got if v["uploaded"] < V4399_BEFORE]
-            print(f"  page {n}: {len(items)} videos, {len(old)} before {V4399_BEFORE}")
-            # Newest first: a page with none of the time, after one that had some, is past it.
-            if items and not old and any(v["uploaded"] < V4399_BEFORE for v in seen.values()):
-                break
-            n -= 1
-    cut = max([v["id"] for v in seen.values() if v["uploaded"] < V4399_BEFORE] or [0])
-    kept = [v for v in seen.values() if v["uploaded"] < V4399_BEFORE or v["id"] <= cut]
-    for v in kept:
-        if v["uploaded"] >= V4399_BEFORE:
-            v["again"] = v["uploaded"]
-    return sorted(kept, key=lambda v: (v["id"],))
-
-
-def html_text(s: str) -> str:
-    return s.replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">").strip()
-
-
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", required=True)
     ap.add_argument("--crawl", action="store_true", help="make tools/data/theatre-shipin.json again from 百田's site")
-    ap.add_argument("--crawl-4399", action="store_true", help="make tools/data/theatre-4399.json again from 4399's site")
     ap.add_argument("--download", action="store_true", help="keep the site's videos in game/ too")
     a = ap.parse_args(argv)
     if a.crawl:
@@ -252,12 +165,6 @@ def main(argv=None) -> None:
             json.dump(found, f, ensure_ascii=False, indent=0)
             f.write("\n")
         print(f"{len(found)} videos in {os.path.relpath(SHIPIN)}")
-    if a.crawl_4399:
-        found = crawl_4399()
-        with open(V4399_DATA, "w", encoding="utf-8") as f:
-            json.dump(found, f, ensure_ascii=False, indent=0)
-            f.write("\n")
-        print(f"{len(found)} videos in {os.path.relpath(V4399_DATA)}")
     files = os.path.join(a.game, "FILES.jsonl")
     rows = [json.loads(l) for l in open(files, encoding="utf-8")]
     known = {r["path"]: r for r in rows}
@@ -291,10 +198,6 @@ def main(argv=None) -> None:
                       "kind": "周年海报", "pic": "1", "where": POSTERS_PAGE})
     shipin = json.load(open(SHIPIN, encoding="utf-8")) if os.path.exists(SHIPIN) else []
     shipin = [v for v in shipin if v["uploaded"] <= SHIPIN_END or v["id"] in LATER_KEPT]
-    # 4399's videos, after 百田's (their ids are of another site: "x" before them in the theatre's).
-    v4399 = json.load(open(V4399_DATA, encoding="utf-8")) if os.path.exists(V4399_DATA) else []
-    v4399 = [dict(v, id=f"x{v['id']}") for v in v4399]
-    shipin = shipin + v4399
     # The theatre's videos the list no longer has: out of FILES.jsonl and game/.
     listed = {game_path(u) for _, _, u, _ in FILMS} | {game_path(u) for _, _, u in POSTERS} | {game_path(v["urls"][0]) for v in shipin}
     for rel in [r for r, row in known.items() if str(row.get("added", "")).startswith("百田大剧场: ") and r not in listed]:
@@ -319,7 +222,7 @@ def main(argv=None) -> None:
                 print(f"  {url}: {len(data)} bytes")
                 return {"path": rel, "size": len(data), "sha1": hashlib.sha1(data).hexdigest(),
                         "origin": "era" if lm and lm < ERA_END else "later", "lm": lm, "src": url, "added": "百田大剧场: " + v["title"]}
-            print(f"  {v['title']}: not on its site's CDN")
+            print(f"  {v['title']}: not on 百田's CDN")
             return None
 
         def have(v: dict) -> bool:
@@ -335,21 +238,11 @@ def main(argv=None) -> None:
                     known[row["path"]] = row
                 if i % 20 == 19:
                     write_files(files, known)  # kept as it goes: a download stopped half way goes on from there
-    # A video put in game/ by other means (4399's host refuses some programs): taken as it is.
-    for v in shipin:
-        rel = game_path(v["urls"][0])
-        dest = os.path.join(a.game, *rel.split("/"))
-        if rel not in known and os.path.isfile(dest) and os.path.getsize(dest) > 0:
-            data = open(dest, "rb").read()
-            known[rel] = {"path": rel, "size": len(data), "sha1": hashlib.sha1(data).hexdigest(), "origin": "later", "lm": "",
-                          "src": v["urls"][0], "added": "百田大剧场: " + v["title"]}
-            print(f"  {rel}: put in game/ by hand, listed")
     for v in shipin:
         # Only what game/ has: the page plays nothing from 百田's servers.
         if game_path(v["urls"][0]) not in known:
             continue
-        vid = v["id"] if str(v["id"]).startswith("x") else f"v{v['id']}"
-        films.append({"id": vid, "title": v["title"], "url": v["urls"][0], "uploaded": v["uploaded"], "origin": "site",
+        films.append({"id": f"v{v['id']}", "title": v["title"], "url": v["urls"][0], "uploaded": v["uploaded"], "origin": "site",
                       "kind": v["kind"], "where": v["page"]})
     write_files(files, known)
     os.makedirs(os.path.dirname(STATIC), exist_ok=True)
@@ -359,7 +252,7 @@ def main(argv=None) -> None:
     ET.indent(root, " ")
     with open(STATIC, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n')
-        f.write("<!-- The films of the 百田大剧场 (tools/theatre.py): the game's own FLVs, the videos of 奥拉星's site to 2013 and 4399's before 2012, played by control/TheatrePanel. -->\n")
+        f.write("<!-- The films of the 百田大剧场 (tools/theatre.py): the game's own FLVs and the videos of 奥拉星's site to 2013, played by control/TheatrePanel. -->\n")
         f.write(ET.tostring(root, encoding="unicode") + "\n")
     print(f"{len(films)} films in {os.path.relpath(STATIC)}")
 

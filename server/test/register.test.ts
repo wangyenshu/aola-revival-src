@@ -9,7 +9,21 @@ import { addrKey } from "../src/core/addr.ts";
 import { Emulator } from "../src/core/emulator.ts";
 import { MemoryRecorder } from "../src/core/recorder.ts";
 import { MemoryStore } from "../src/core/store.ts";
-import { hashPass, looksLikeToken, SignupGuard, SIGNUP_TOO_FAST, SIGNUP_TOO_MANY, WRONG } from "../src/game/sfs2013/accounts.ts";
+import {
+  API_BURST,
+  API_REFILL_MS,
+  API_TOO_FAST,
+  FAIL_WINDOW_MS,
+  GUARD_PRUNE_MS,
+  hashPass,
+  looksLikeToken,
+  PassGuard,
+  RateBucket,
+  SignupGuard,
+  SIGNUP_TOO_FAST,
+  SIGNUP_TOO_MANY,
+  WRONG,
+} from "../src/game/sfs2013/accounts.ts";
 import { handleApi } from "../src/game/sfs2013/api.ts";
 import { createGameHost } from "../src/game/sfs2013/host.ts";
 import { Up, clientPayload, encodeClientFrame, nextPacketNum } from "../src/game/sfs2013/protocol.ts";
@@ -98,6 +112,58 @@ test("a name the server does not have is answered as a wrong password, as late",
   // The rename and 改密码 alike.
   assert.equal(await host.rename("没有的", "别名", "x"), WRONG);
   assert.equal(await host.changePassword("没有的", "x", "new-secret"), WRONG);
+});
+
+test("the API: an address makes so many requests, then one every few seconds, whatever names it tries", async () => {
+  const { host } = shared();
+  const call = (addr: string, name: string) =>
+    handleApi(host, "/__api/forget", "POST", JSON.stringify({ name, token: "x" }), addr);
+  for (let i = 0; i < API_BURST; i++) assert.equal((await call("ws 203.0.113.9", `名${i}`)).status, 200);
+  const over = await call("ws 203.0.113.9", "又一个名字");
+  assert.equal(over.status, 429);
+  assert.equal(over.body.error, API_TOO_FAST);
+  assert.equal((await call("ws 198.51.100.7", "名0")).status, 200, "another address has its own");
+  assert.equal((await handleApi(host, "/__api/status", "GET", "", "ws 203.0.113.9")).status, 200, "the status is not counted");
+  // The bucket by itself: a token back every API_REFILL_MS, never more than API_BURST.
+  let t = 0;
+  const b = new RateBucket(() => t);
+  for (let i = 0; i < API_BURST; i++) assert.ok(b.take("a"));
+  assert.equal(b.take("a"), false);
+  t += API_REFILL_MS;
+  assert.ok(b.take("a"));
+  assert.equal(b.take("a"), false);
+  t += 100 * API_REFILL_MS;
+  for (let i = 0; i < API_BURST; i++) assert.ok(b.take("a"));
+  assert.equal(b.take("a"), false);
+});
+
+test("no password is wrong at once and not counted: it does not lock the name", async () => {
+  const { host } = shared();
+  assert.equal(await host.register("空密码", "secret-1"), null);
+  for (let i = 0; i < 8; i++) assert.equal((await host.remember("空密码", "", "ws 203.0.113.5")).error, WRONG);
+  const r = await host.remember("空密码", "secret-1", "ws 203.0.113.5");
+  assert.ok(r.token, "not locked");
+});
+
+test("passwords hashed a few at a time: many asked at once all come out right", async () => {
+  const recs = await Promise.all(Array.from({ length: 7 }, (_, i) => hashPass(`secret-${i}`, `salt-${i}`, 1000)));
+  for (let i = 0; i < 7; i++) assert.deepEqual(recs[i], await hashPass(`secret-${i}`, `salt-${i}`, 1000));
+});
+
+test("the password lock's table: bounded, and looked over at most once a minute", () => {
+  let t = 0;
+  const g = new PassGuard(() => t, 100);
+  for (let i = 0; i < 1000; i++) g.failed(`名${i}\u0000ws a`);
+  assert.equal(g.size, 100, "the oldest go");
+  // A name still being tried stays among the newest, its count kept.
+  for (let i = 0; i < 4; i++) g.failed("目标\u0000ws b");
+  for (let i = 0; i < 50; i++) g.failed(`又${i}\u0000ws a`);
+  g.failed("目标\u0000ws b");
+  assert.ok(g.locked("目标\u0000ws b"));
+  // Long after, the next try looks the table over and drops what is done with.
+  t += FAIL_WINDOW_MS + GUARD_PRUNE_MS + 60_000;
+  g.failed("新\u0000ws c");
+  assert.equal(g.size, 1);
 });
 
 test("记住密码: a token logs in instead of the password; 改密码 asks the password and ends the tokens", async () => {

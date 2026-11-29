@@ -15,7 +15,7 @@
 //
 // 足迹 (a shared server): another 奥拉 coming into a room of one's home (家园, 小屋, 动物园)
 // is a visit; 62_1's count is how many there have been, 62_3 the last VISITS_KEPT of them
-// (one each, the latest). Kept apart from the owner's record ("visits/<owner id>"), by ids,
+// (one each, the latest; one visitor counts once an hour). Kept apart from the owner's record ("visits/<owner id>"), by ids,
 // as friends are (names may change). What the era counted and showed is RECONSTRUCTED.
 
 import { plantsBackToStorage, type PlantOwner } from "./plants.ts";
@@ -90,6 +90,8 @@ export interface Visits {
 }
 
 export const VISITS_KEPT = 20;
+/** A visitor coming again within this long is not counted again (going out and in again). */
+export const VISIT_AGAIN_MS = 60 * 60 * 1000;
 /** The room of a home: "<owner>_<house id>_Home" (house/houseloader). */
 export const HOME_ROOM = /^(.+)_(-?\d+)_Home$/;
 
@@ -193,8 +195,11 @@ export function installHouse(world: World, deps: HouseDeps): void {
     const owner = await deps.find(ownerName);
     if (!owner || owner.id === visitor.id || !deps.visits) return;
     const v = (await deps.visits.get(owner.id)) ?? { count: 0, recent: [] };
-    v.count++;
-    v.recent = [[visitor.id, deps.now?.() ?? Date.now()] as [number, number], ...v.recent.filter(([id]) => id !== visitor.id)].slice(0, VISITS_KEPT);
+    const now = deps.now?.() ?? Date.now();
+    // One visit an hour from one visitor (RECONSTRUCTED): going out and in again is the same visit.
+    const last = v.recent.find(([id]) => id === visitor.id)?.[1];
+    if (last == null || now - last >= VISIT_AGAIN_MS) v.count++;
+    v.recent = [[visitor.id, now] as [number, number], ...v.recent.filter(([id]) => id !== visitor.id)].slice(0, VISITS_KEPT);
     await deps.visits.set(owner.id, v);
   };
   world.onJoinRoom?.((_s, p, room, from) => {

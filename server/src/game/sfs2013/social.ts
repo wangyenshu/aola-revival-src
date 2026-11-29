@@ -248,6 +248,13 @@ export function installSocial(world: World, deps: SocialDeps): { teamOf(name: st
     refusing.delete(p.name);
   });
 
+  // Into a room of a team's (server.ts roomOwner): a 副本's or 时空隧道's "<scene>@<key>", the team's
+  // key; a mod room "sandboxroom|<leader>|…", one of the team's (its leader when it was made).
+  world.mayJoin?.((p, room, owner) => {
+    const t = teamOf(p.name);
+    if (!t) return false;
+    return room.startsWith("sandboxroom|") ? t.members.includes(owner) : t.key === owner;
+  });
   world.xt("TeamExtension.revival_team", (ctx) => ctx.reply({ team: teamOf(ctx.player.name) ?? null }, "revival_team"));
   world.xt("TeamExtension.revival_team_make", (ctx) => {
     const me = ctx.player.name;

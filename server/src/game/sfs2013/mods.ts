@@ -255,6 +255,21 @@ export function installMods<R extends ModRec>(world: World, deps: ModDeps<R>): v
       if (typeof sp === "string") return reply({ res: 0, msg: sp });
       const owner = ownersOf(t).get(sp.id);
       if (owner !== undefined && owner !== mod) return reply({ res: 0, msg: `编号${sp.id}已被模组${owner}使用` });
+      // Its stats and skills are those of the player who made it known first (the mod id is only
+      // what a client says: another could give the same one). Another player of the same mod makes
+      // it known again as it is (his 亚比 of it come back); not otherwise.
+      const maker = makersOf(t).get(sp.id);
+      if (owner !== undefined && maker !== undefined && maker !== ctx.player.name) {
+        const cur = t.pm.species[String(sp.id)];
+        const same =
+          !!cur &&
+          cur.n === sp.name &&
+          JSON.stringify(cur.s) === JSON.stringify(sp.stats) &&
+          JSON.stringify(cur.t) === JSON.stringify(sp.attr) &&
+          cur.xt === sp.exp &&
+          JSON.stringify(cur.learn) === JSON.stringify(sp.learn);
+        if (!same) return reply({ res: 0, msg: `编号${sp.id}的亚比是别的奥拉加的，只有他能改。` });
+      }
       if (owner === undefined && ownersOf(t).size >= MOD_SPECIES_MAX) return reply({ res: 0, msg: "这个服务器上模组的亚比已经太多了。" });
       if (owner === undefined && [...ownersOf(t).values()].filter((m) => m === mod).length >= MOD_SPECIES_PER_MOD) return reply({ res: 0, msg: "这个模组的亚比已经太多了。" });
       // One player's, whatever mod ids he gives (else twenty made-up ids would fill the server's).

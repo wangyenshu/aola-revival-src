@@ -103,6 +103,27 @@ test("mods: a 亚比 of a mod is checked, made known, given; put aside while unk
   assert.equal(rec.modPets!.length, 0);
 });
 
+test("mods: a species is its first maker's: another player with the same mod id makes it known as it is, and cannot change it", async () => {
+  const t = tables();
+  const maker: ModRec = { id: 1, name: "做的人", pets: [], nextPetId: 0 };
+  const other: ModRec = { id: 2, name: "别人", pets: [], nextPetId: 0 };
+  const { call: byMaker } = setup(maker, t);
+  const { call: byOther } = setup(other, t);
+  assert.equal((await byMaker({ op: "species", mod: "bubblefrog", def: FROG })).res, 1);
+  // The same mod on another page: as it is, fine.
+  assert.equal((await byOther({ op: "species", mod: "bubblefrog", def: FROG })).res, 1);
+  // Changed by another player: refused, and nothing changed for anyone.
+  const strong = JSON.stringify({ ...JSON.parse(FROG), stats: [255, 255, 255, 255, 255, 255], skills: [[0, 1016], [1, 1016]] });
+  const r = await byOther({ op: "species", mod: "bubblefrog", def: strong });
+  assert.equal(r.res, 0);
+  assert.deepEqual(t.pm.species["900101"].s, [70, 60, 65, 80, 70, 75]);
+  // Its maker may change it.
+  assert.equal((await byMaker({ op: "species", mod: "bubblefrog", def: strong })).res, 1);
+  assert.deepEqual(t.pm.species["900101"].s, [255, 255, 255, 255, 255, 255]);
+  // And the other player's page, with the new one, makes it known as it now is.
+  assert.equal((await byOther({ op: "species", mod: "bubblefrog", def: strong })).res, 1);
+});
+
 test("mods: gifts go to the 仓库 when the bag is full", async () => {
   const rec: ModRec = { id: 1, name: "小奥拉", pets: Array.from({ length: BAG_MAX }, (_, i) => pet(i + 1, 1)), nextPetId: BAG_MAX };
   const { call } = setup(rec);

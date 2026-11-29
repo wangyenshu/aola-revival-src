@@ -223,6 +223,12 @@ invite.
   A wrong one is answered a second later, and five within ten minutes from
   one address lock the name there for a minute, whichever way they are tried
   (login, 改名字, 存档); the player from his own address is not locked out.
+  An empty one is wrong at once and not counted. One address makes 10 of the
+  API's requests at once, then one every 3 s (`accounts.ts API_BURST`,
+  `API_REFILL_MS`), whatever names it gives; the server hashes 2 passwords at
+  a time (the rest wait their turn, so the saves' file work is not held up);
+  the tables of these limits keep 50,000 keys at most, looked over once a
+  minute.
   There is no 忘记密码: an 奥拉 is a name and a password, nothing else.
   The accounts' work goes a name at a time (a login, 注册, rename or import
   of one name waits only for others of that name), so an import ending a game
@@ -250,7 +256,15 @@ invite.
   its own boss; the dark gym fights only its 命运玩偶, and its 命运 is not rolled
   again till its fight; an activity's try (and 关羽's 魂) is not spent on a
   fight that cannot start (one already on, no 亚比 with 体力); 酷跑 runs a role neither owned nor
-  rented as the first one; money stays within 0 … 9,999,999 (`money.ts`).
+  rented as the first one; money stays within 0 … 9,999,999 (`money.ts`);
+  the shop sells only what has a price (晶币 or 星币), never what is given
+  (quest and event things, houses, eggs); a 副本's or 时空隧道's room
+  (`<scene>@<name>`) and a 沙盒's are their owner's and his team's, a home
+  anyone's to visit, a room's variables its owner's, and the objects a team's
+  副本 passes are passed only in such rooms; every way into a room (a home's
+  `cmdCreateAndJoinRoom` too) counts to the joins of once a second, and a
+  visitor counts once an hour in a home's 足迹; a mod's 亚比 is the player's
+  who made it known first: another may make it known as it is, not change it.
 
 ## What works together
 

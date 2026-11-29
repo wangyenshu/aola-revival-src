@@ -193,7 +193,7 @@ test("组队: the leader invites, the member joins and follows the leader's room
 });
 
 test("a friend's home: 家园, 小屋 and 动物园, one 足迹 a visit", async () => {
-  const { a, b } = await twoPlayers();
+  const { a, b, host } = await twoPlayers();
   // B goes to A's garden, then his 小屋 and his 动物园 (rooms of one visit).
   b.xt("HouseExtension", "62_1", { un: "奥拉A" });
   await tick();
@@ -217,7 +217,7 @@ test("a friend's home: 家园, 小屋 and 动物园, one 足迹 a visit", async 
   assert.equal(got.find((o) => o._cmd === "62_1")?.count, 1);
   const visitors = got.find((o) => o._cmd === "62_3")!.visitors as Record<string, unknown>[];
   assert.deepEqual(visitors.map((v) => v.un), ["奥拉B"]);
-  // Out and back in: another visit, still one line for B.
+  // Out and back in at once: the same visit (one an hour), still one line for B.
   b.join("maintown1");
   await tick();
   b.xt("UserExtension", "cmdCreateAndJoinRoom", { room: "奥拉A_20000_Home" });
@@ -225,8 +225,20 @@ test("a friend's home: 家园, 小屋 and 动物园, one 足迹 a visit", async 
   a.xt("HouseExtension", "62_3", { userName: "奥拉A" });
   await tick();
   const again = a.xts().find((o) => o._cmd === "62_3")!;
-  assert.equal(again.count, 2);
+  assert.equal(again.count, 1);
   assert.equal((again.visitors as unknown[]).length, 1);
+  // An hour on (the visit's time moved back), out and in again: another visit.
+  const idA = (await host.emulator.store.get<{ id: number }>(`user/${encodeURIComponent("奥拉A")}`))!.id;
+  const kept = (await host.emulator.store.get<{ count: number; recent: [number, number][] }>(`visits/${idA}`))!;
+  kept.recent = kept.recent.map(([id, t]) => [id, t - 61 * 60 * 1000]);
+  await host.emulator.store.set(`visits/${idA}`, kept);
+  b.join("maintown1");
+  await tick();
+  b.xt("UserExtension", "cmdCreateAndJoinRoom", { room: "奥拉A_20000_Home" });
+  await tick();
+  a.xt("HouseExtension", "62_3", { userName: "奥拉A" });
+  await tick();
+  assert.equal(a.xts().find((o) => o._cmd === "62_3")!.count, 2);
 });
 
 test("the 家园's 留言板 and bar between two players; 我的荣誉", async () => {
@@ -546,6 +558,53 @@ test("a save without a password is not anyone's; records of players in the game 
 });
 
 /** A and B in a team, A the leader. */
+test("rooms of one's own: a 副本's and a 沙盒's are their owner's (and his team's); a home's variables are its owner's", async () => {
+  const { a, b, host } = await twoPlayers(true);
+  const joined = (c: Client) => {
+    const f = c.frames().filter((x) => x.handler === 0);
+    return f.some((x) => x.action === Down.joinOK) ? "ok" : f.some((x) => x.action === Down.joinKO) ? "ko" : "none";
+  };
+  const roomOf = (name: string) => [...host.world.rooms.values()].find((r) => [...r.members].some((m) => host.world.player(m)?.name === name))?.name;
+  const modRoom = `sandboxroom|${encodeURIComponent("奥拉A")}|mod|1|r1`;
+  for (const room of ["fbaixi1@奥拉A", "sandboxroom_奥拉A", modRoom]) {
+    b.join(room);
+    await tick();
+    assert.equal(joined(b), "ko", room);
+    assert.equal(roomOf("奥拉B"), "maintown1", "he stays where he was");
+  }
+  b.join("sandboxroom_奥拉B");
+  await tick();
+  assert.equal(joined(b), "ok", "his own 沙盒");
+  // In A's team: the team's rooms (its key; a mod room of one of its members).
+  await team(a, b);
+  for (const room of ["fbaixi1@奥拉A", modRoom]) {
+    b.join(room);
+    await tick();
+    assert.equal(joined(b), "ok", room);
+  }
+  // A home is anyone's to visit; its variables are its owner's only.
+  const rvar = (c: Client, value: string) =>
+    c.send(clientPayload(0, Up.SetRvars, 1).bool(false).i16(1).utf("furnitureAction").char("s").utf(value).bool(false).bool(false).body());
+  a.join("奥拉A_1_Home");
+  b.join("奥拉A_1_Home");
+  await tick();
+  a.frames();
+  b.frames();
+  rvar(b, "visitor");
+  await tick();
+  assert.equal(a.frames().some((f) => f.handler === 0 && f.action === Down.rVarsUpdate), false, "a visitor's is not taken");
+  rvar(a, "owner");
+  await tick();
+  assert.equal(b.frames().some((f) => f.handler === 0 && f.action === Down.rVarsUpdate), true, "the owner's is");
+  // A home's cmdCreateAndJoinRoom is a join as any: a few at once, then once a second.
+  await tick(1100);
+  b.frames();
+  for (let i = 0; i < 30; i++) b.xt("UserExtension", "cmdCreateAndJoinRoom", { room: i % 2 ? "奥拉A_1_Home" : "maintown1" });
+  await tick(50);
+  const oks = b.frames().filter((f) => f.handler === 0 && f.action === Down.joinOK).length;
+  assert.ok(oks <= 9, `${oks} joins at once`);
+});
+
 async function team(a: Client, b: Client) {
   a.xt("TeamExtension", "revival_team_invite", { name: "奥拉B" });
   await b.wait("revival_team_ask");
@@ -559,10 +618,20 @@ test("副本 and 时空隧道 in a team: the team's rooms, the leader takes it i
   await team(a, b);
   await tick();
   b.xts();
-  // The steps of the team's 副本 (TeamSynchronizedClient's sendObject) reach the others in the room.
+  // The steps of the team's 副本 (TeamSynchronizedClient's sendObject) reach the others in its room;
+  // in a scene nothing is passed on.
+  const step = () => a.send(clientPayload(0, Up.AsObj, 1).utf("<dataObj><var n='what' t='s'>fb_team_service</var></dataObj>").body());
   a.frames();
   b.frames();
-  a.send(clientPayload(0, Up.AsObj, 1).utf("<dataObj><var n='what' t='s'>fb_team_service</var></dataObj>").body());
+  step();
+  await tick();
+  assert.equal(b.frames().filter((f) => f.handler === 0 && f.action === Down.dataObj).length, 0, "not in a scene");
+  a.join("fbaixi9@奥拉A");
+  b.join("fbaixi9@奥拉A");
+  await tick();
+  a.frames();
+  b.frames();
+  step();
   await tick();
   assert.equal(b.frames().filter((f) => f.handler === 0 && f.action === Down.dataObj).length, 1);
   // The leader takes the team in: both have the run.

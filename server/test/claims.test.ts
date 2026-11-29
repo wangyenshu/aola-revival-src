@@ -177,6 +177,28 @@ test("动物捕捉: the first odds of a game a few times a day, however often a 
   assert.equal((await p.host.emulator.store.get<Record<string, any>>(key(p.name)))!.zooSure.n, 6);
 });
 
+test("the shop sells only what has a price: no 晶币 price and no 星币 price is not for sale", async () => {
+  const p = await fairPlayer("免费");
+  const before = (await p.rec()).score;
+  // 寒冰蓝色贝尔风 (clothes 62), 雪花夜景双层屋 (a house, furniture 107), 饺子蛋 (egg 488): price, buyback
+  // and 星币 all 0.
+  for (const [tp, mi, qt] of [[0, 62, 1], [1, 107, 1], [5, 488, 999]]) {
+    p.xt("MaterialExtension", "buyMaterial", { tp, mi, qt });
+    assert.equal((await p.wait("buyMaterial"))?.res, -1, `${tp}_${mi} is not for sale`);
+  }
+  p.xt("MaterialExtension", "61_4", { m: "0,62,1;5,488,1" });
+  assert.equal((await p.wait("61_4"))?.res, -1);
+  const rec = await p.rec();
+  assert.equal(rec.items["0"]?.["62"], undefined);
+  assert.equal(rec.items["1"]?.["107"], undefined);
+  assert.equal(rec.items["5"]?.["488"], undefined);
+  assert.equal(rec.score, before);
+  // A thing with a price is still sold: 光能石 (item 5) at 5 晶币.
+  p.xt("MaterialExtension", "buyMaterial", { tp: 2, mi: 5, qt: 2 });
+  assert.equal((await p.wait("buyMaterial"))?.res, 1);
+  assert.equal((await p.rec()).score, before - 10);
+});
+
 test("a client's names for keys: a game's name, a material type", async () => {
   const p = await fairPlayer();
   p.xt("ScoreManager", "increaseScore", { score: 0, gameName: "__proto__", level: 3 });

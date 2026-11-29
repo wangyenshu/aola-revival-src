@@ -150,6 +150,28 @@ interface Bucket {
 /** Rooms that go when their last member leaves: homes, 沙盒 rooms, a player's 副本 rooms. */
 const TEMP_ROOM = /_Home$|^sandboxroom[_|]|@/;
 
+/**
+ * Whose a room of the server's rules is: a 副本's or 时空隧道's "<scene>@<key>" (a player's name, or
+ * a team's key: its first leader's), a 沙盒's "sandboxroom_<name>", a team's mod room
+ * "sandboxroom|<leader>|mod|version|room", a home's "<owner>_<house>_Home"; a scene's is no one's
+ * (null). Only its owner sets its variables; its own (a home's: anyone's to visit) say who comes in.
+ */
+export function roomOwner(name: string): { owner: string; open: boolean } | null {
+  const home = /^(.+)_(-?\d+)_Home$/.exec(name);
+  if (home) return { owner: home[1], open: true };
+  if (name.startsWith("sandboxroom|")) {
+    try {
+      return { owner: decodeURIComponent(name.slice("sandboxroom|".length).split("|")[0]), open: false };
+    } catch {
+      return { owner: "", open: false };
+    }
+  }
+  if (name.startsWith("sandboxroom_")) return { owner: name.slice("sandboxroom_".length), open: false };
+  const at = name.indexOf("@");
+  if (at >= 0) return { owner: name.slice(at + 1), open: false };
+  return null;
+}
+
 const utf8 = new TextEncoder();
 /** The bytes variables take on the wire (their names and values as UTF-8). */
 function varBytes(vars: Iterable<SfsVar>): number {
@@ -214,6 +236,16 @@ export class World {
   /** Called when an 奥拉 has come into a room (from: the room it was in before, or ""). */
   onJoinRoom(hook: (s: Session, p: PlayerState, room: Room, from: string) => void): void {
     this.joinHooks.push(hook);
+  }
+
+  private readonly joinChecks: ((p: PlayerState, room: string, owner: string) => boolean)[] = [];
+
+  /**
+   * Who else may come into a room of one player's or team's (roomOwner, not open) than its owner:
+   * true if this player may (social.ts: the team's members into the team's rooms).
+   */
+  mayJoin(check: (p: PlayerState, room: string, owner: string) => boolean): void {
+    this.joinChecks.push(check);
   }
 
   private readonly chatHooks: ((s: Session, p: PlayerState, room: Room, message: string) => void)[] = [];
@@ -351,7 +383,6 @@ export class World {
       case "login":
         return this.login(s, msg.zone, msg.user, msg.pass, packetNum);
       case "joinRoom":
-        if (!this.allow(s, "joinRoom", RATES.joinRoom)) return;
         return this.join(s, msg.room, msg.isTemp);
       case "leaveRoom":
         this.leave(s);
@@ -403,9 +434,11 @@ export class World {
         return;
       }
       case "setRvars": {
-        // Only in a room the client made (a home's, a 沙盒's, a 副本's: temp rooms): a scene's
-        // variables are everyone's, and the 2013 client sets none there. Bounded in number and size.
-        if (!p?.room || !p.room.isTemp) return;
+        // Only in a room the client made (a home's, a 沙盒's, a 副本's: temp rooms), and by its owner
+        // (roomOwner; no 2013 module sets any: SocketClient's playFurnitureAction and
+        // setGamePlayerCount are called by nothing): a scene's variables are everyone's, and a
+        // visitor's would be shown to the owner as his own. Bounded in number and size.
+        if (!p?.room || !p.room.isTemp || roomOwner(p.room.name)?.owner !== p.name) return;
         const vars = msg.vars.filter((v) => v.name.length <= RVAR_MAX && String(v.value ?? "").length <= RVAR_MAX).slice(0, 50);
         for (const v of vars) {
           if (v.type === "x") p.room.vars.delete(v.name);
@@ -416,8 +449,10 @@ export class World {
       }
       case "asObj": {
         // An object to the others in the room (sendObject; the era's sendCustomCommand: the team's
-        // 副本 steps, TeamSynchronizedClient). Bounded in size and in number, as a chat line.
-        if (!p?.room || msg.xml.length > OBJ_MAX || !this.allow(s, "asObj", RATES.asObj)) return;
+        // 副本 steps, TeamSynchronizedClient, fbteam/fbteamservice). Only in the rooms clients make
+        // (a team's 副本, a 沙盒, a home: none of a scene's code sends or reads them); bounded in
+        // size and in number, as a chat line.
+        if (!p?.room || !p.room.isTemp || msg.xml.length > OBJ_MAX || !this.allow(s, "asObj", RATES.asObj)) return;
         this.sendRoom(p.room, S.dataObj(p.room.id, p.id, msg.xml), s);
         return;
       }
@@ -494,6 +529,16 @@ export class World {
     const p = this.player(s);
     if (!p) {
       s.sendBytes(S.joinKO("not logged in"));
+      return;
+    }
+    // Every way in counts (joinRoom, a home's cmdCreateAndJoinRoom): coming and going a few
+    // times a second would fill the others' screens (and a home's 足迹).
+    if (!this.allow(s, "joinRoom", RATES.joinRoom)) return;
+    // A room of one player's or team's (a 副本, a 沙盒): its owner's, and those the checks let in
+    // (his team). He stays where he was.
+    const own = roomOwner(name);
+    if (own && !own.open && own.owner !== p.name && !this.joinChecks.some((c) => c(p, name, own.owner))) {
+      s.sendBytes(S.joinKO("not your room"));
       return;
     }
     const from = p.room?.name ?? "";
