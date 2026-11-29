@@ -1,5 +1,5 @@
 {
-  "_about": "亚比 whose numbers the later table (the source of gen_pmdata.py) changed after 2013–14, as they were then: 种族值 (s: 体力, 攻击, 防御, 特攻, 特防, 速度), 属性 (t) and skills learnt (learn: [level, skill id]; the skills are rows of the same table). Sources: the 4399 pages of 2013–14 (the 伊乐 and 圣·天伊 skill tables by 阿丸, the 种族值 tables), as the user gave them. sk: the first 12 skill names, as the 图鉴's search table lists them (gen_pets.py). def, att: the 图鉴's 克制 and 被克制 属性 lists (the later table kept 伊乐's and 圣·天伊's 超光 ones; these are those of every other 光明+神秘 亚比). 雷帝神 320: 电系, its one skill 雷霆万钧 (13220, 麦斗司令's), as the user gave it; its lists those of the 电 亚比.",
+  "_about": "亚比 whose numbers the later table (the source of gen_pmdata.py) changed after 2013–14, as they were then: 种族值 (s: 体力, 攻击, 防御, 特攻, 特防, 速度), 属性 (t) and skills learnt (learn: [level, skill id]; the skills are rows of the same table). Sources: the 4399 pages of 2013–14 (the 伊乐 and 圣·天伊 skill tables by 阿丸, the 种族值 tables), as the user gave them. sk: the first 12 skill names, as the 图鉴's search table lists them (gen_pets.py). def, att: the 图鉴's 克制 and 被克制 属性 lists (the later table kept 伊乐's and 圣·天伊's 超光 ones; these are those of every other 光明+神秘 亚比). 雷帝神 320: 暗黑+电 (16, 12), its four skills 黑化冲击波 (17207), 暴雷 (13244), 病毒入侵 (17208) and 雷神护体 (13215), rows the table already has, as the user gave them (all from level 1); its lists those of the other 暗黑+电 亚比 (格洛, 魔洛). 组合机器人 334 (the 神奇的霹雳 story): its battle row's three skills and 心技体合一 (90001, tools/data/skills-added.json: the later table lacks it), as the user gave it; sk those four, not the 烈火鸟 line's the later search table gives it.",
   "1884": {
     "n": "伊乐",
     "s": [50, 92, 48, 30, 46, 79],
@@ -20,10 +20,15 @@
   },
   "320": {
     "n": "雷帝神",
-    "t": [12, 12],
-    "learn": [[0, 13220]],
-    "sk": ["雷霆万钧"],
-    "def": "2,10,22",
-    "att": "4,999"
+    "t": [16, 12],
+    "learn": [[0, 17207], [0, 13244], [0, 17208], [0, 13215]],
+    "sk": ["黑化冲击波", "暴雷", "病毒入侵", "雷神护体"],
+    "def": "2,7,10,13,21,22",
+    "att": "1,4,18,999"
+  },
+  "334": {
+    "n": "组合机器人",
+    "learn": [[0, 9202], [0, 9201], [0, 9008], [0, 90001]],
+    "sk": ["霹雳穿甲炮", "超导V型斩", "聚能粒子炮", "心技体合一"]
   }
 }

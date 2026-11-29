@@ -385,10 +385,10 @@ test("连续攻击N回合: the power grows each turn and starts again with the n
   assert.ok(boosted > plain * 2.5, "使用千军万马后威力大大提升 (and its 攻击+1)");
 });
 
-test("the quest opponents 邪恶霹雳, 组合机器人, 苹果智能炮, 风筝雷电射线 have the skills of their battle rows", () => {
+test("the quest opponents 邪恶霹雳, 组合机器人, 苹果智能炮, 风筝雷电射线 have the skills of their battle rows (组合机器人 心技体合一 too)", () => {
   const names = (race: number) => tables.pm.species[String(race)].learn.map(([, s]) => tables.pm.skills[String(s)].n);
   assert.deepEqual(names(332), ["霹雳穿甲炮", "雷神之怒", "聚能粒子炮", "燃烧的意志"]);
-  assert.deepEqual(names(334), ["霹雳穿甲炮", "超导V型斩", "聚能粒子炮"]);
+  assert.deepEqual(names(334), ["霹雳穿甲炮", "超导V型斩", "聚能粒子炮", "心技体合一"]);
   assert.deepEqual(names(360), ["激发力量", "噼啪乱击", "合击"]);
   assert.deepEqual(names(361), ["激发力量", "噼啪乱击", "合击"]);
   assert.equal(makePet(tables, 360, 30, "d").skills.length, 3);

@@ -243,6 +243,16 @@ export function normalisePet(p: PetRecord, t: PetTables): boolean {
     p.learned = [...new Set([...p.learned.filter((id) => t.pm.skills[String(id)]), ...(sp.learn.length ? allSkillsAt(sp, p.level) : [])])];
     changed = true;
   }
+  // Skills the tables keep (for other 亚比) that a species no longer learns: its corrected learnset's
+  // instead (RETIRED).
+  const retired = RETIRED[String(p.race)];
+  if (sp && retired && (p.skills.some((s) => retired.includes(s.id)) || p.learned?.some((id) => retired.includes(id)))) {
+    const kept = p.skills.filter((s) => !retired.includes(s.id));
+    p.skills = kept.length ? kept : skillsFor(t, p.race, p.level);
+    for (const s of skillsFor(t, p.race, p.level)) if (p.skills.length < 4 && !p.skills.some((k) => k.id === s.id)) p.skills.push(s);
+    p.learned = [...new Set([...(p.learned ?? []).filter((id) => !retired.includes(id)), ...allSkillsAt(sp, p.level), ...p.skills.map((s) => s.id)])];
+    changed = true;
+  }
   const max = statsOf(p, t)[0];
   if (p.hp > max) {
     p.hp = max;
@@ -250,6 +260,13 @@ export function normalisePet(p: PetRecord, t: PetTables): boolean {
   }
   return changed;
 }
+
+/**
+ * Skills a species had in this revival before its learnset was corrected (tools/data/pets-original.json),
+ * that the tables keep for other 亚比: 雷帝神 (320) learnt 麦斗司令's 雷霆万钧 (13220); it is 暗黑+电 with
+ * 黑化冲击波, 暴雷, 病毒入侵 and 雷神护体 alone.
+ */
+const RETIRED: Record<string, number[]> = { "320": [13220] };
 
 function sView(p: PetRecord, owner: Pick<PetOwner, "id">, t: PetTables) {
   const st = statsOf(p, t);

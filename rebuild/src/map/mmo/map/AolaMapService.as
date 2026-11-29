@@ -64,6 +64,15 @@ package mmo.map
        * of 幻灵之域's own map is small beside the 道馆 of the guide, so it takes 炼火道馆's height.
        */
       private static const SIZE_AS:Object = {btn_huanfinal: "btn_huanyan"};
+      /**
+       * 幻灵之域's list on the guide's first page (btn5's over state: a 道馆 emblem before each name)
+       * has none before 终极神殿, its last. Its emblem is galaxy6's (btn_huanfinal's picture), which is
+       * drawn as the list's are: the gold wing at (0, 0) and the head at (58, 160) twips with the same
+       * 3px glow; galaxy6 adds sparkles and a wide glow around it, left out here. It goes a row under
+       * 命运道馆's, at that one's scale: as big as the others.
+       */
+      private static const LIST_BTN:String = "btn5";
+      private static const LIST_ICON:Array = ["map/galaxy6", "mmo.map.galaxy.Galaxy6", "btn_huanfinal"];
       private static var _iconDomains:Object = {};
       private static var _patched:Dictionary = new Dictionary(true);
 
@@ -183,6 +192,7 @@ package mmo.map
       private static function patchAll(d:DisplayObject):void
       {
          if (d is SimpleButton) patch(d as SimpleButton);
+         if (d is SimpleButton && d.name == LIST_BTN) patchList(d as SimpleButton);
          var c:DisplayObjectContainer = d as DisplayObjectContainer;
          if (c == null) return;
          for (var i:int = 0; i < c.numChildren; i++) patchAll(c.getChildAt(i));
@@ -241,6 +251,80 @@ package mmo.map
          {
             RLog.error("map", "icon " + b.name + ": " + err.message);
          }
+      }
+
+      /**
+       * 幻灵之域's list (LIST_BTN): 终极神殿's emblem added inside its over and down states, once galaxy6
+       * is in (the states are kept: one moved into another sprite lost some of its parts).
+       */
+      private static function patchList(b:SimpleButton):void
+      {
+         if (_patched[b]) return;
+         var dom:ApplicationDomain = _iconDomains[LIST_ICON[0]] as ApplicationDomain;
+         if (dom == null || !dom.hasDefinition(LIST_ICON[1])) return;
+         try
+         {
+            if (!addEmblem(b.overState, dom)) return;
+            if (b.downState != b.overState) addEmblem(b.downState, dom);
+            _patched[b] = true;
+         }
+         catch (err:Error)
+         {
+            RLog.error("map", "list icon: " + err.message);
+         }
+      }
+
+      /**
+       * 终极神殿's emblem put in a state of the list: placed as 命运道馆's (the lowest emblem of the
+       * list's scale), one row lower (the step from 命运道馆's name to 终极神殿's, its last two names).
+       */
+      private static function addEmblem(state:DisplayObject, dom:ApplicationDomain):Boolean
+      {
+         var list:DisplayObjectContainer = state as DisplayObjectContainer;
+         if (list == null) return false;
+         var last:DisplayObject = null;
+         var above:DisplayObject = null;
+         var names:Array = [];
+         for (var i:int = 0; i < list.numChildren; i++)
+         {
+            var c:DisplayObject = list.getChildAt(i);
+            if (c is TextField) names.push(c);
+            else if (c is DisplayObjectContainer && Math.abs(c.scaleX - 0.25) < 0.01)
+            {
+               if (last == null || c.y > last.y) { above = last; last = c; }
+               else if (above == null || c.y > above.y) above = c;
+            }
+         }
+         if (last == null) return false;
+         names.sortOn("y", Array.NUMERIC | Array.DESCENDING);
+         var step:Number = names.length >= 2 ? names[0].y - names[1].y : (above != null ? last.y - above.y : 0);
+         if (step <= 0) return false;
+         var emblem:Sprite = galaxyEmblem(dom);
+         if (emblem == null) return false;
+         emblem.scaleX = last.scaleX;
+         emblem.scaleY = last.scaleY;
+         emblem.x = last.x;
+         emblem.y = last.y + step;
+         list.addChild(emblem);
+         return true;
+      }
+
+      /** galaxy6's 终极神殿 picture as the list draws its emblems: its last two parts, the wing and the head. */
+      private static function galaxyEmblem(dom:ApplicationDomain):Sprite
+      {
+         var page:DisplayObjectContainer = new (dom.getDefinition(LIST_ICON[1]) as Class)() as DisplayObjectContainer;
+         var nb:SimpleButton = page != null ? page.getChildByName(LIST_ICON[2]) as SimpleButton : null;
+         var up:DisplayObjectContainer = nb != null ? nb.upState as DisplayObjectContainer : null;
+         var pic:DisplayObjectContainer = up != null && up.numChildren > 0 ? up.getChildAt(0) as DisplayObjectContainer : null;
+         if (pic == null || pic.numChildren < 2) return null;
+         var head:DisplayObject = pic.getChildAt(pic.numChildren - 1);
+         var wing:DisplayObject = pic.getChildAt(pic.numChildren - 2);
+         if (!(wing is Shape) || !(head is DisplayObjectContainer)) return null;
+         var out:Sprite = new Sprite();
+         out.mouseEnabled = out.mouseChildren = false;
+         out.addChild(wing);
+         out.addChild(head);
+         return out;
       }
 
       private function onClick(e:MouseEvent):void

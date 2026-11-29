@@ -1,0 +1,4 @@
+{
+  "_about": "Skills of 2013 that the later table (the source of gen_pmdata.py) does not have, as the user gave them: rows of its form (n name, old, p and p1 power, acc, pp, pri, t 属性, k 0 physical / 1 special / 2 status, d its words, which the battle reads, r whom it is for: 0 the user). Their ids are the revival's own, from 90001: 百田's run to 36006. gen_pmdata.py --added-skills puts them in the table; a species' learnset names them through tools/data/pets-original.json. 心技体合一 90001: 组合机器人's (334, the 神奇的霹雳 story), 提升全属性一级 as the user gave it, in the table's words (上古血脉's); 机械 and 5 PP as its other three.",
+  "90001": {"n": "心技体合一", "old": "", "p": -1, "p1": -1, "acc": 100, "pp": 5, "pri": 0, "t": 8, "k": 2, "d": "提升自己全属性1级", "r": 0}
+}

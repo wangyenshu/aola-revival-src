@@ -40,6 +40,10 @@ or 30000 plus their number (pmDataMap2, 10332 …): those carry the skills they 
 Their own rows do not: 360 and 361 list none, and 332 and 334 the 16 of the 烈火鸟 line (whose
 numbers 332 copies too), so for these (--battle-skills) the skills are their battle rows', in
 the rows' order, all from level 1.
+
+Skills of 2013 the later table lacks (组合机器人's 心技体合一) are rows of tools/data/skills-added.json
+(--added-skills), ids from 90001; the 亚比 whose learnsets the user corrected (tools/data/
+pets-original.json, --original) name them.
 """
 from __future__ import annotations
 
@@ -94,6 +98,8 @@ def main(argv=None) -> None:
                     help="species whose skills are those of their battle rows (10000/20000/30000 + id)")
     ap.add_argument("--original", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-original.json"),
                     help="亚比 the later table changed, as they were in 2013–14 (\"\" for none)")
+    ap.add_argument("--added-skills", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "skills-added.json"),
+                    help="skills of 2013 the later table lacks, ids of the revival's own (90001 …) (\"\" for none)")
     ap.add_argument("--extra-skills", default="2257,2258,2259,14269,14270,14271,17221,17222,17223,17224,11244,"
                     "19152,19153,6262,6263,12302,12303,14384,17332,17331,14385,21082,21081,14390,13320,13321,14393,16373,16374",
                     help="skills taught outside the learnsets, kept too: the ten of 赤羽神功秘籍 (phoenixnew/"
@@ -208,6 +214,11 @@ def main(argv=None) -> None:
         elif cls == "PMExp":
             exp[key] = [int(num(x)) for x in p]
 
+    # Skills of 2013 the later table lacks (tools/data/skills-added.json: 组合机器人's 心技体合一), after its own.
+    for key, row in load_original(a.added_skills).items():
+        if key in skills:
+            raise SystemExit(f"added skill {key} is the table's {skills[key]['n']}")
+        skills[key] = row
     # 亚比 the later table changed (伊乐, 圣·天伊): their 2013–14 numbers (tools/data/pets-original.json).
     for key, orig in load_original(a.original).items():
         if key in species:

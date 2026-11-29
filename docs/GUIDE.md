@@ -219,7 +219,8 @@ Following and battles work for all 55:
   have the skills they fought with in their quests, from the tables' battle
   rows (10332 …): 332 邪恶霹雳 and 334 组合机器人, whose own rows carry the 烈火鸟
   line's 16 skills (copied with its numbers), and 360 苹果智能炮 and 361
-  风筝雷电射线, whose own rows list none.
+  风筝雷电射线, whose own rows list none. 组合机器人 also knows 心技体合一
+  (提升全属性一级), a skill the later tables lack (tools/data/skills-added.json).
 
 They cannot be caught in the wild or in the 副本 (the tables give them no
 catch rate), and the column 可学技能 counts the skills their line learns.
@@ -261,7 +262,7 @@ catch rate), and the column 可学技能 counts the skills their line learns.
 | 329 | 强袭SR | — | 达斯特军队的亚比，无法获得。 | 16 | 图鉴大图 |
 | 332 | 邪恶霹雳 | 比特区 | 多克特研制出的霹雳，在“神奇的霹雳”任务中出现过，无法获得。 | 4 | 图鉴大图 |
 | 333 | 钢铁科克 | — | 无法获得。 | 2 | 图鉴大图 |
-| 334 | 组合机器人 | 比特区 | 多克特组装出的机械人，在“神奇的霹雳”任务中出现过，无法获得。 | 3 | 图鉴大图 |
+| 334 | 组合机器人 | 比特区 | 多克特组装出的机械人，在“神奇的霹雳”任务中出现过，无法获得。 | 4 | 图鉴大图 |
 | 340 | 机械木乃伊 | 索里德区 | 奥拉战记——倒立金字塔里的亚比，无法获得。 | 4 | 图鉴大图 |
 | 360 | 苹果智能炮 | — | 发明岛的纽顿的亚比，无法获得。 | 3 | 图鉴大图 |
 | 361 | 风筝雷电射线 | — | 发明岛的弗朗科林的亚比，无法获得。 | 3 | 图鉴大图 |

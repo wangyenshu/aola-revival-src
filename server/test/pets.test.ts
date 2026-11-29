@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { installPets, makePet, type PetOwner, type PetTables } from "../src/game/sfs2013/pets.ts";
+import { BattleEngine } from "../src/game/sfs2013/battle.ts";
+import { installPets, makePet, normalisePet, type PetOwner, type PetTables } from "../src/game/sfs2013/pets.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
 
 const tables: PetTables = {
@@ -149,3 +151,52 @@ test("a 亚比 made at a high level knows every skill of its line up to it, and 
   assert.deepEqual(p.learned, [101, 102, 103, 104, 105, 106]);
   assert.deepEqual(p.skills.map((s) => s.id), [103, 104, 105, 106]);
 });
+
+test("雷帝神 is 暗黑+电 with 黑化冲击波, 暴雷, 病毒入侵 and 雷神护体 alone; a saved one drops 雷霆万钧", () => {
+  const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
+  const real: PetTables = {
+    species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),
+    pm: JSON.parse(readFileSync(new URL("pmdata.json", revival), "utf8")),
+  };
+  const FOUR = [17207, 13244, 17208, 13215];
+  assert.deepEqual(real.pm.species["320"].t, [16, 12], "暗黑 (16) and 电 (12)");
+  assert.deepEqual(real.pm.species["320"].learn.map(([, id]) => id), FOUR);
+  assert.deepEqual(FOUR.map((id) => real.pm.skills[String(id)].n), ["黑化冲击波", "暴雷", "病毒入侵", "雷神护体"]);
+  assert.equal(real.species["320"].a, 16);
+  assert.deepEqual(real.species["320"].sk, ["黑化冲击波", "暴雷", "病毒入侵", "雷神护体"], "the 图鉴's search");
+  const fresh = makePet(real, 320, 100, "d", 1);
+  assert.deepEqual(fresh.skills.map((s) => s.id), FOUR);
+  assert.deepEqual([...fresh.learned!].sort(), [...FOUR].sort());
+  // As the revival gave it before: 雷霆万钧 alone.
+  const old = makePet(real, 320, 60, "d", 2);
+  old.skills = [{ id: 13220, name: "雷霆万钧", pp: 5, max: 5 }];
+  old.learned = [13220];
+  assert.equal(normalisePet(old, real), true);
+  assert.deepEqual(old.skills.map((s) => s.id), FOUR);
+  assert.deepEqual([...old.learned].sort(), [...FOUR].sort());
+  assert.equal(normalisePet(old, real), false, "once");
+  // 雷霆万钧 stays 麦斗司令's.
+  const md = makePet(real, 522, 60, "d", 3);
+  assert.ok(md.learned!.includes(13220));
+  normalisePet(md, real);
+  assert.ok(md.learned!.includes(13220));
+});
+
+test("组合机器人 knows 心技体合一 (the revival's 90001): 提升全属性一级", () => {
+  const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
+  const real: PetTables = {
+    species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),
+    pm: JSON.parse(readFileSync(new URL("pmdata.json", revival), "utf8")),
+  };
+  assert.deepEqual(real.pm.species["334"].learn.map(([, id]) => id), [9202, 9201, 9008, 90001], "its battle row's three, and it");
+  assert.equal(real.pm.skills["90001"].n, "心技体合一");
+  assert.deepEqual(real.species["334"].sk, ["霹雳穿甲炮", "超导V型斩", "聚能粒子炮", "心技体合一"]);
+  const robot = makePet(real, 334, 30, "d", 1);
+  assert.deepEqual(robot.skills.map((s) => s.id), [9202, 9201, 9008, 90001]);
+  const e = new BattleEngine(real, () => 0.99);
+  const b = e.start(1, "x", { id: 1, name: "a" }, robot, makePet(real, 1, 30, "d", 2), true);
+  const before = { ...b.mine.stages };
+  e.act(b, b.mine, b.wild, 90001);
+  for (const k of ["atk", "def", "satk", "sdef", "spd"] as const) assert.equal(b.mine.stages[k], before[k] + 1, k);
+});
+

@@ -375,7 +375,7 @@ A 契约 mount's 契约技能 (满月血脉, 新月血脉) rolls the chances its
 
 ## 技能 (skills)
 
-Of the 3216 skills of the 亚比 to 2395 (the 3149 of their learnsets and 67 超奥义), 1497
+Of the 3217 skills of the 亚比 to 2395 (the 3150 of their learnsets and 67 超奥义), 1497
 roll something; the others do what they do every time. 0 keep words the engine has no rule for
 (marked 未读完); a chance in those words does not happen.
 
