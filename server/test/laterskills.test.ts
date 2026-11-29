@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BattleEngine } from "../src/game/sfs2013/battle.ts";
-import { makePet, type PetTables } from "../src/game/sfs2013/pets.ts";
+import { makePet, type PetTables, statsOf } from "../src/game/sfs2013/pets.ts";
 import { nameSkills, readSkill } from "../src/game/sfs2013/skilltext.ts";
 
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
@@ -19,10 +19,19 @@ const read = (d: string) => {
 };
 
 /** A battle against 兔小子 where every chance comes (rng 0) or none does (0.99). */
+/** A 亚比 the same every run: 坦率 (no 属性 up or down) and IVs of 15, not makePet's random ones, which
+ * could tip a blow's numbers (a heal past the full 体力 is cut). */
+function steady(race: number, level: number, id = 0) {
+  const p = makePet(tables, race, level, "d", id, "坦率");
+  p.iv = [15, 15, 15, 15, 15, 15];
+  p.hp = statsOf(p, tables)[0];
+  return p;
+}
+
 function fight(skill: string, rng = () => 0) {
   const e = new BattleEngine(tables, rng);
-  const mine = makePet(tables, 323, 100, "d", 1);
-  const wild = makePet(tables, 1, 60, "d");
+  const mine = steady(323, 100, 1);
+  const wild = steady(1, 60);
   mine.skills = [{ id: skillNamed(skill), name: skill, pp: 10, max: 10 }];
   wild.skills = [{ id: 1016, name: "噼啪乱击", pp: 30, max: 30 }];
   wild.hp = 99999;
@@ -150,8 +159,8 @@ test("every 超奥义 of the 亚比 to 2395 and their 超系 forms is read to th
 /** A battle of a 亚比 of that species against 兔小子, with that one skill. */
 function fightAs(race: number, skillId: number, rng = () => 0) {
   const e = new BattleEngine(tables, rng);
-  const mine = makePet(tables, race, 100, "d", 1);
-  const wild = makePet(tables, 1, 60, "d");
+  const mine = steady(race, 100, 1);
+  const wild = steady(1, 60);
   mine.skills = [{ id: skillId, name: tables.pm.skills[String(skillId)].n, pp: 10, max: 10 }];
   wild.skills = [{ id: 1016, name: "噼啪乱击", pp: 30, max: 30 }];
   wild.hp = 99999;

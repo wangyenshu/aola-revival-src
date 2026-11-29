@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BattleEngine, balOf } from "../src/game/sfs2013/battle.ts";
-import { makePet, type PetTables } from "../src/game/sfs2013/pets.ts";
+import { makePet, type PetTables, statsOf } from "../src/game/sfs2013/pets.ts";
 import { ALL_STATS, readSkill } from "../src/game/sfs2013/skilltext.ts";
 
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
@@ -31,12 +31,21 @@ test("全属性 is all eight: 攻击, 防御, 特攻, 特防, 速度, 命中, �
   assert.deepEqual(ALL_STATS, ["atk", "def", "satk", "sdef", "spd", "acc", "eva", "crit"]);
 });
 
+/** A 亚比 the same every run: 坦率 (no 属性 up or down) and IVs of 15, not makePet's random ones, which
+ * could tip a blow's numbers (a heal past the full 体力 is cut). */
+function steady(race: number, level: number, id = 0) {
+  const p = makePet(tables, race, level, "d", id, "坦率");
+  p.iv = [15, 15, 15, 15, 15, 15];
+  p.hp = statsOf(p, tables)[0];
+  return p;
+}
+
 /** 梅卡 Lv100 against a 小冰犬: the player's skill, the wild 亚比's 噼啪乱击. */
 function fight(skills: string[], seed = 3) {
   let s = seed;
   const e = new BattleEngine(tables, () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x80000000));
-  const mine = makePet(tables, 323, 100, "d", 1);
-  const wild = makePet(tables, 43, 60, "d");
+  const mine = steady(323, 100, 1);
+  const wild = steady(43, 60);
   mine.skills = skills.map((n) => ({ id: skillNamed(n), name: n, pp: 10, max: 10 }));
   wild.skills = [{ id: 1016, name: "噼啪乱击", pp: 30, max: 30 }];
   const b = e.start(1, "x", { id: 1, name: "a" }, mine, wild, true);
