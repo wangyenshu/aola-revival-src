@@ -848,12 +848,18 @@ test("亚比对战: 威吓 sends the other player's 亚比 back for another; 束
 });
 
 test("亚比对战: a 亚比 with no PP left does nothing that turn (no 挣扎); both are told", async () => {
-  const { a, b } = await twoPlayers(true);
-  // A: a 鱼龙, one skill of 5 PP; B: a 噬心黑龙 (Lv50) whose first skill is 昏暗 (no damage).
+  const { a, b, host } = await twoPlayers(true);
+  // A: a 鱼龙 (Lv5) with one skill of 5 PP; B: a 噬心黑龙 (Lv50) whose first skill is 昏暗 (no damage).
   a.xt("SundriesExtension", "revival_toolbox", { raceId: 403, level: 5 });
   b.xt("SundriesExtension", "revival_toolbox", { raceId: 2412, level: 50 });
   assert.ok(await a.wait("revival_toolbox"));
   assert.ok(await b.wait("revival_toolbox"));
+  // 如雨露千针 (单体, 5 PP), not its own 千杀水翔: that one hits the whole field, the 鱼龙 too, and
+  // on a bad roll it fell by its own hand on the 5th use, before any turn without PP.
+  const keyA = `user/${encodeURIComponent("奥拉A")}`;
+  const recA = (await host.emulator.store.get<{ pets: { skills: unknown[] }[] }>(keyA))!;
+  recA.pets[0].skills = [{ id: 11010, name: "", pp: 5, max: 5 }];
+  await host.emulator.store.set(keyA, recA);
   a.xt("PocketMonsterExtension", "revival_duel_invite", { name: "奥拉B" });
   await a.wait("revival_duel_invite");
   await b.wait("revival_duel_ask");
