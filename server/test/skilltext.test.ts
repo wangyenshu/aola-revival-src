@@ -43,14 +43,14 @@ function fight(skills: string[], seed = 3) {
   return { e, b, mine, wild, use: (i: number) => [...e.skillTurn(b, mine.skills[i].id), ...e.endOfTurn(b)] };
 }
 
-test("梅卡's 原· skills: half the foe's HP, 全属性 (all eight) +2, half the damage back, 冰冻", () => {
-  const f = fight(["原·流水灯", "原·水源之力"]);
+test("梅卡's 拉贝尔幻影 skills (流水灯, 水源之力, 似水流年): half the foe's HP, 全属性 (all eight) +2, half the damage back", () => {
+  const f = fight(["流水灯", "水源之力"]);
   const hp = f.wild.hp;
   f.use(0);
   assert.equal(f.wild.hp, hp - Math.floor(hp / 2));
   f.use(1);
   assert.equal(balOf(f.b.mine.stages), "2#2#2#2#2#2#2#2");
-  const g = fight(["原·似水流年"]);
+  const g = fight(["似水流年"]);
   g.mine.hp = 100;
   g.wild.level = 100;
   g.wild.hp = 5000;

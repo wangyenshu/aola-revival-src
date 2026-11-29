@@ -200,3 +200,36 @@ test("组合机器人 knows 心技体合一 (the revival's 90001): 提升全属�
   for (const k of ["atk", "def", "satk", "sdef", "spd"] as const) assert.equal(b.mine.stages[k], before[k] + 1, k);
 });
 
+test("梅卡 learns 拉贝尔幻影's 流水灯, 似水流年, 水源之力 and 拉贝尔的叹息; a saved one swaps its 原· four", () => {
+  const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
+  const real: PetTables = {
+    species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),
+    pm: JSON.parse(readFileSync(new URL("pmdata.json", revival), "utf8")),
+  };
+  const late = real.pm.species["323"].learn.filter(([lv]) => lv >= 45);
+  assert.deepEqual(late, [[45, 11206], [50, 11207], [55, 11204], [60, 11205]]);
+  assert.deepEqual(late.map(([, id]) => real.pm.skills[String(id)].n), ["流水灯", "似水流年", "水源之力", "拉贝尔的叹息"]);
+  const labeier = real.pm.species["999"].learn.map(([, id]) => id).sort();
+  assert.deepEqual(late.map(([, id]) => id).sort(), labeier, "拉贝尔幻影's four");
+  for (const id of [11902, 11903, 11904, 11905]) assert.equal(real.pm.skills[String(id)], undefined, `原· ${id} left the tables`);
+  assert.deepEqual(makePet(real, 323, 60, "d", 1).skills.map((s) => s.id), [11206, 11207, 11204, 11205]);
+  // As the revival gave it before: the 原· four, some PP used, in its own order.
+  const old = makePet(real, 323, 60, "d", 2);
+  old.skills = [
+    { id: 11902, name: "原·拉贝尔叹息", pp: 3, max: 10 },
+    { id: 11008, name: "混沌海流", pp: 10, max: 10 },
+    { id: 11904, name: "原·似水流年", pp: 10, max: 10 },
+    { id: 11905, name: "原·水源之力", pp: 0, max: 5 },
+  ];
+  old.learned = [11003, 1802, 11008, 11902, 11903, 11904, 11905];
+  assert.equal(normalisePet(old, real), true);
+  assert.deepEqual(old.skills.map((s) => [s.id, s.name, s.pp, s.max]), [
+    [11205, "拉贝尔的叹息", 3, 10],
+    [11008, "混沌海流", 10, 10],
+    [11207, "似水流年", 10, 10],
+    [11204, "水源之力", 0, 5],
+  ]);
+  assert.deepEqual([...old.learned!].sort(), [11003, 1802, 11008, 11205, 11206, 11207, 11204].sort());
+  assert.equal(normalisePet(old, real), false, "once");
+});
+

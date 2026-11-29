@@ -232,6 +232,18 @@ export function normalisePet(p: PetRecord, t: PetTables): boolean {
     changed = true;
   }
   const sp = speciesOf(t, p.race);
+  // Skills a corrected learnset swaps one for one (REPLACED): the same slot, its PP left as it was (at
+  // most the new one's), before the rows the tables dropped are looked for below.
+  const swap = REPLACED[String(p.race)];
+  if (sp && swap && (p.skills.some((s) => swap[String(s.id)]) || p.learned?.some((id) => swap[String(id)]))) {
+    p.skills = p.skills.map((s) => {
+      const to = swap[String(s.id)];
+      const row = to ? t.pm.skills[String(to)] : undefined;
+      return to && row ? { ...s, id: to, name: row.n, pp: Math.min(s.pp, row.pp), max: row.pp } : s;
+    });
+    p.learned = [...new Set((p.learned ?? []).map((id) => swap[String(id)] ?? id))];
+    changed = true;
+  }
   if (sp && p.skills.some((s) => !t.pm.skills[String(s.id)])) {
     p.skills = skillsFor(t, p.race, p.level);
     p.learned = p.skills.map((s) => s.id);
@@ -267,6 +279,15 @@ export function normalisePet(p: PetRecord, t: PetTables): boolean {
  * 黑化冲击波, 暴雷, 病毒入侵 and 雷神护体 alone.
  */
 const RETIRED: Record<string, number[]> = { "320": [13220] };
+
+/**
+ * Skills a species' corrected learnset swaps one for one (tools/data/pets-original.json): 梅卡 (323)
+ * learnt 原·流水灯, 原·似水流年, 原·水源之力 and 原·拉贝尔叹息; it learns 拉贝尔幻影's 流水灯, 似水流年,
+ * 水源之力 and 拉贝尔的叹息 at those levels, and the 原· rows left the tables.
+ */
+const REPLACED: Record<string, Record<string, number>> = {
+  "323": { "11903": 11206, "11904": 11207, "11905": 11204, "11902": 11205 },
+};
 
 function sView(p: PetRecord, owner: Pick<PetOwner, "id">, t: PetTables) {
   const st = statsOf(p, t);
