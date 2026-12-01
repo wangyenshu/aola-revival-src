@@ -14,7 +14,7 @@ package mmo.taskpanelnew
    {
       /** [place, [area ids]]: the areas each place's list shows, in order. */
       public static const PLACES:Array = [
-         ["奥拉星", [1, 2, 3, 4, 5, 9, 11]],
+         ["奥拉星", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11]],
          ["风暴星系", [16, 17, 20, 21, 22, 23]],
          ["六芒星系", [25, 26, 27, 28, 29, 30, 31]],
          ["诺亚星系", [32, 33, 34, 35, 36, 37, 38, 39]],
@@ -22,16 +22,17 @@ package mmo.taskpanelnew
          ["星辉之城", [48]],
          ["六龙星系", [53, 79, 80, 81, 82]],
          ["天启神界", [59, 60, 61]],
-         ["支线任务", [102, 103, 116, 117, 118, 121]],
+         ["支线任务", [102, 103, 116, 117, 118, 119, 121]],
          ["新手引导", [200]]
       ];
 
       /**
        * The areas' names (the later TaskOrder's AREA_NAME_AND_ID; the 幻龙星系's, 星辉之城's and the side quests'
-       * by their places; 艺术之都 (9) and 上古神殿 (300, under 其他任务) the revival's: tools/gen_tasks.py AREA_OF).
+       * by their places; 比特区 (6), 海文花园 (7) and 雷鸣大陆 (8), as the 2011 主线's order, 艺术之都 (9), 发明岛 (10), 奥拉大战 (12) and 上古神殿 (300, under 其他任务) the
+       * revival's: tools/gen_tasks.py AREA_OF, tools/data/task-supplement-2012.json).
        */
       public static const AREA_NAMES:Object = {
-         1: "艾夕区", 2: "索里德", 3: "思伍德", 4: "沃尔特", 5: "费尔区", 9: "艺术之都", 11: "宇宙风暴",
+         1: "艾夕区", 2: "索里德", 3: "思伍德", 4: "沃尔特", 5: "费尔区", 6: "比特区", 7: "海文花园", 8: "雷鸣大陆", 9: "艺术之都", 10: "发明岛", 11: "宇宙风暴", 12: "奥拉大战",
          16: "斗魂空间", 17: "巨人山脉", 20: "蔓藤峡谷", 21: "星云海洋", 22: "钻石岛", 23: "幽暗冥州",
          25: "美食之星", 26: "独角之星", 27: "童话之星", 28: "魔术之星", 29: "海枯之星", 30: "冰雪之星", 31: "六芒神殿",
          32: "雅克星", 33: "糖果星", 34: "风车谷", 35: "时钟之域", 36: "骑士王国", 37: "尖叫游乐园", 38: "音乐之都", 39: "白灵圣殿",
@@ -141,11 +142,36 @@ package mmo.taskpanelnew
             case 160: return [6000, 500, 40, 0];
             case 166: return [6000, 500, 50, 0];
             case 1411: case 1652: return [1500, 500, 30, 0];
+            // The quests of tools/data/task-supplement-2012.json (比特区 to 奥拉大战, the side quests).
+            case 372: case 382: case 437: case 450: case 906: return [2000, 1000, 40, 0];
+            case 401: case 486: case 499: return [2000, 1000, 50, 0];
+            case 418: case 507: return [2000, 1000, 160, 0];
+            case 392: return [1500, 3000, 100, 0];
+            case 412: return [1500, 2000, 80, 0];
+            case 469: return [1000, 1500, 80, 0];
+            case 480: return [1500, 1000, 80, 0];
+            case 590: case 598: case 615: case 625: case 729: case 737: case 759: case 769: case 775:
+            case 811: case 820: case 827: case 861: case 911: case 922: case 928: case 938: case 961: case 967: case 973:
+               return [3000, 1000, 40, 0];
+            case 640: return [3000, 1000, 0, 0];
+            case 650: case 794: case 977: return [4000, 2000, 60, 0];
+            case 868: case 948: return [4000, 2000, 40, 0];
+            case 893: return [3000, 2000, 60, 0];
+            case 287: case 237: return [2000, 800, 100, 0];
+            case 338: case 243: return [2000, 800, 80, 0];
+            case 368: return [3000, 800, 50, 0];
+            case 1140: return [1500, 1000, 30, 0];
+            case 582: return [3000, 500, 40, 0];
+            case 608: return [1000, 1500, 30, 0];
+            case 637: return [3000, 1500, 40, 0];
+            case 665: return [2000, 1500, 30, 0];
+            case 687: return [1500, 2000, 40, 0];
+            case 153: return [2000, 500, 100, 0];
             case 1068: case 1434: case 1446: case 1477: return [10000, 0, 50, 100];
             case 1986: case 3022: case 3049: case 3062: case 3079: case 3091: return [2500, 1500, 40, 0];
             case 3108: case 3121: case 3132: case 3148: case 3174: return [3000, 2000, 50, 0];
             case 3191: case 3208: case 3232: case 3252: return [5000, 3000, 50, 0];
-            case 135: case 140: case 150: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
+            case 135: case 140: case 150: case 840: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
          }
          return [5000, 3000, 80, 0];
       }

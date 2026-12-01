@@ -9,7 +9,9 @@
   "泰勒 (827) of the 亚比协会, 小南姐姐 (43) of the 图书馆, 鲁阿鲁 (23) of the 遗迹区域 (later artwork only; the later table has them as scene NPCs), and 司令官麦哲伦 (9) of the 指挥中心, not at the later table's 340,317 but at 600,330, where the rebuilt newbie quest (taskext/task135, MAGELLAN) puts him, so that he stands in one place whatever the quest.",
   "蓝宝石要塞: 军需官亨特 (142), 训练官卢卡斯 (148) (map), 骑士团卫兵 (145), 机械师马赫 (172) (newbie help; with 亨特 the era npcchallengeservice's ChallengeConfig challengers of bluesquare); 骑士团长亚瑟 is drawn by the scene itself (btnArthur). 乔布斯 (723) of the 银河商会 (map: 塞恩斯、乔布斯). The 道馆 masters 幻雷 833, 幻炎 831, 幻流 832, 幻冥 836, 幻光 835 (map). The later table has none of these: their spots are RECONSTRUCTED: open floor of the scenes as served, clear of their own buttons and exits (蓝宝石要塞 btnRMBCreator, btnArthur, the 星辉币 stall, 蓝钻兑换, et1/et2; the 道馆 btnRank and the drawn 踢馆 signs, 光明道馆 btnFriends), checked in the browser.",
   "上古使者 (312) of the 灵兽宫: the era npcchallengeservice ChallengeConfig has him there (temple6), and the scene answers the choices of his menu (knowinfo: AncientBeastiec_know); the later table has no temple6. Spot RECONSTRUCTED (the floor between the 白虎 and 朱雀 pillars).",
-  "萨鲁奇 (44) of 奥拉之树 (map): the later table's spot (60,380) is for the 2025 drawing; on the rebuilt scene's art (scene/aolatreefb) it is in the bushes by the stairs, so he stands on the platform's left by the road to 奥拉广场 (RECONSTRUCTED)."
+  "萨鲁奇 (44) of 奥拉之树 (map): the later table's spot (60,380) is for the 2025 drawing; on the rebuilt scene's art (scene/aolatreefb) it is in the bushes by the stairs, so he stands on the platform's left by the road to 奥拉广场 (RECONSTRUCTED).",
+  "火巨人 (79) of 费尔村落 (feier1), whom 炎蘑菇挡路 (taskext/task338, step 344) fights: the later table has no 79; he stands on the 炎蘑菇's nest on the right of the room, as 4399's video 炎蘑菇挡道 shows him (shown as a task NPC).",
+  "螃蟹三兄弟 (56) of the 回音海岸 (woerte1), whom 虾蟹不宁的沃尔特 (taskext/task237) fights: the later table has no 56; they stand (quarrelling, in a cloud of dust) left of the big shell, as 4399's video 虾蟹不宁的沃尔特 shows them (shown as a task NPC)."
  ],
  "scenes": {
   "aolatree": [
@@ -181,6 +183,22 @@
     715,
     315,
     0
+   ]
+  ],
+  "feier1": [
+   [
+    79,
+    1,
+    785,
+    380
+   ]
+  ],
+  "woerte1": [
+   [
+    56,
+    1,
+    275,
+    265
    ]
   ]
  }

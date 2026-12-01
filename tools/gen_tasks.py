@@ -70,6 +70,9 @@ LATER_QUESTS = {3412, 3421, 3430, 3439, 3448,
                 3744, 3761, 3782, 3802, 3811, 3821, 3840, 3849, 3877, 3885, 3895, 3901, 3915, 3931, 3940, 3953,
                 3966, 3975, 3988, 3997, 4006, 4014, 4022,
                 4289, 4297, 4306, 4314, 4327, 4335, 4343, 4351, 4359, 4366, 4374, 4382, 4392, 4401, 4410}
+# Quests whose steps are their scripts' and not conversations (欢乐越野: a 欢乐袜子 in a room for each step, two
+# talks in twenty steps): taken without the conversations asked of the others.
+SCRIPT_STEP_QUESTS = {840}
 # Rooms whose rows the later tconfig keeps commented out (<!--s nm="cloudstar2">…</s-->, a block of
 # rooms at a time): the
 # 幻龙星系 of the January 2013 map.
@@ -78,6 +81,10 @@ STARTERS_2012 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
 # Quests the later tables lost but for their panels (修普森曼 and 艾尔利克's of 2011): defines, starters,
 # scene table rows and conversations written by hand (RECONSTRUCTED; see its _doc).
 SUPPLEMENT_2011 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "task-supplement-2011.json")
+# The main quests of 异空间's areas (比特区 …, 2010–12), which the later tables lost but for their scripts and
+# panels: defines, starters, panel rows, scene table rows and conversations (RECONSTRUCTED but for the lines
+# 百田's walkthroughs show; see its _doc). Read as SUPPLEMENT_2011 is.
+SUPPLEMENT_2012 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "task-supplement-2012.json")
 # Tasks 2298 and 2314 (run by the later NewBaseTaskInitialler) name their
 # talks through their config's TASK_NPC_PANEL_DATA: this._nodeKey[2298].
 NODE_TALK = re.compile(r'(?:this\.)?(npcTaskTalkConfig|npcStarterTalkConfig)\[this\._nodeKey\[("?\w+"?)\]\]\s*=\s*(<(?:config|dialog)\b.*?</(?:config|dialog)>);', re.S)
@@ -160,12 +167,16 @@ def load_tables(ffdec: str, game: str, config: str, work: str) -> dict:
     if os.path.isfile(STARTERS_2012):
         for k, st in json.load(open(STARTERS_2012, encoding="utf-8"))["starters"].items():
             starters.setdefault(int(k), {f: st[f] for f in ("type", "ext", "pre", "online", "name", "line", "area")})
-    supplement = json.load(open(SUPPLEMENT_2011, encoding="utf-8")) if os.path.isfile(SUPPLEMENT_2011) else {}
-    for k, d in supplement.get("defines", {}).items():
-        defines.setdefault(int(k), (int(d[0]), d[1]))
-    for k, st in supplement.get("starters", {}).items():
-        starters.setdefault(int(k), {f: st[f] for f in ("type", "ext", "pre", "online", "name", "line", "area")})
-    te = list(supplement.get("te", []))
+    supplements = [json.load(open(f, encoding="utf-8")) for f in (SUPPLEMENT_2011, SUPPLEMENT_2012) if os.path.isfile(f)]
+    te = []
+    for supplement in supplements:
+        for k, d in supplement.get("defines", {}).items():
+            defines.setdefault(int(k), (int(d[0]), d[1]))
+        for k, st in supplement.get("starters", {}).items():
+            starters.setdefault(int(k), {f: st[f] for f in ("type", "ext", "pre", "online", "name", "line", "area")})
+        for k, row in supplement.get("panels", {}).items():
+            panels.setdefault(int(k), row)
+        te += supplement.get("te", [])
     for s in tconfig.iter("s"):
         for e in s.iter("te"):
             te.append({"scene": s.get("nm"), "file": e.get("file"), "cls": e.get("cls"),
@@ -179,10 +190,11 @@ def load_tables(ffdec: str, game: str, config: str, work: str) -> dict:
             if n.endswith(".as"):
                 for kind, key, xml in TALK.findall(open(os.path.join(d, n), encoding="utf-8").read()):
                     (talk if kind == "npcTaskTalkConfig" else start)[key] = xml
-    for key, xml in supplement.get("talk", {}).items():
-        talk.setdefault(key, xml)
-    for key, xml in supplement.get("start", {}).items():
-        start.setdefault(key, xml)
+    for supplement in supplements:
+        for key, xml in supplement.get("talk", {}).items():
+            talk.setdefault(key, xml)
+        for key, xml in supplement.get("start", {}).items():
+            start.setdefault(key, xml)
     # The scripts uploaded after 2013 keep their quests' conversations
     # themselves (Task<id>NpcPanelConfig, given to the NPC service when the
     # script loads); the tasknpc module's tables come first.
@@ -249,7 +261,7 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
             continue
         st = steps_of(t, task)
         talked = sum(1 for s in st if s in talk_steps)
-        if require_talk and (not st or talked < max(1, len(st) // 2)):
+        if require_talk and task not in SCRIPT_STEP_QUESTS and (not st or talked < max(1, len(st) // 2)):
             why_not[task] = "no conversations"
             continue
         if require_scripts:
@@ -288,9 +300,12 @@ def write(t: dict, chosen: list[int], out_gen: str, out_static: str) -> dict:
     # 1034); 165 (task 160's script) and 1548 (a step the later task tables dropped) come along.
     listed = {i for lst in scene_te.values() for e in lst for i in e["taskIds"] + e["starterIds"]}
 
+    # 0_0_<key>: a script's system talks by key (task499's showSystemPanel("aftersaveangel"), the 2012 supplement);
+    # 1_-<step>_hello: a script's HELLO talk by its number (task370's showHelloPanel(-370)).
     def ours(k: str) -> bool:
         i = int(k.split("_")[1])
-        return i in ids or i in listed or (i >= 10000 and i // 100 in step_ids)
+        return (i in ids or i in listed or (i >= 10000 and i // 100 in step_ids) or (i == 0 and k.startswith("0_0_"))
+                or (i < 0 and k.startswith("1_") and -i in ids))
 
     talk_keys = sorted(k for k in t["talk"] if ours(k))
     start_keys = sorted(k for k in t["start"] if ours(k))

@@ -25,6 +25,10 @@ package mmo.control
          // 星辉之城's 徽章 (March 2013; starshine.ts): their icons are item/view711 and view712.
          [711, "火纹徽章", 9, 0, 0, 50, 10, false, true, 9999, "可用来挑战火系大师，将小星诺进化成火星诺。"],
          [712, "水纹徽章", 9, 0, 0, 999, 10, false, false, 9999, "可用来挑战水星诺，将小星诺进化成水星诺。"],
+         // 前进吧！木星诺！'s 果实手套 and 奋起吧！冰星诺！'s 冰晶 (March 2013; xingnuo.ts): their icons are
+         // item/view717 and view728.
+         [717, "果实手套", 9, 0, 0, 999, 10, false, true, 9999, "用来参加“前进吧！木星诺！”活动，一个果实手套可以摘一次果实！"],
+         [728, "冰晶", 9, 0, 0, 300, 10, false, false, 9999, "可用来参加“奋起吧！冰星诺”活动。"],
          // 升级果 (July 2013): 龙魂经验迷宫's 周六日 gift (August 2014; dragonmaze.ts), its icon item/view815.
          [815, "升级果", 7, 0, 0, 999, 0, false, false, 9999, "使用后亚比等级提升1级"],
          // 亚希国's 圣剑之力 and 净化晶石 (June 2013; yaxi.ts): their icons are item/view808 and view812.

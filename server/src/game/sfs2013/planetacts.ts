@@ -54,6 +54,17 @@
 //   PeriodicActiveExtension 91_39 {n}        -> {res}   play with it: 1 one more, 2 played today, 3 three
 //                                                       eggs today
 //   PeriodicActiveExtension 91_40 {}         -> {res}   hatch it at 15: 飞天独角兽 (653)
+// 贝琪的滑翔翼油箱 (秘密基地's btnBeiqi, activityres/beiqipet; the box hidden once its egg is got):
+//   PeriodicActiveExtension beiqi-1 {}  -> {eg}        贝琪 got already
+//   PeriodicActiveExtension beiqi-2 {}  -> {oil, lt}   fuel added (0–5), seconds until the next may be
+//   PeriodicActiveExtension beiqi-3 {}  -> {ge}        add fuel ("每10分钟为滑翔翼油箱添加一次燃油"); the
+//                                                       fifth fills it ("添加5次燃油，油箱会满"): 贝琪 (896)
+// 我爱冰凌花 (暴雪冰山's btnBingling, activityres/getdoudoupanel; its 冰凌花花瓣 (483) "圣诞袜小兔系列亚比掉落"):
+//   PeriodicActiveExtension beanOwner1 {} -> {c}       冰凌花 open (0–2)
+//   PeriodicActiveExtension beanOwner2 {} -> {s, e}    5 花瓣 open one: s its prize (0 100 晶币, 1 200 晶币,
+//                                                       2 500 经验); e the third, 萝莉豆 (745), the three closed again
+// 小独角兽 (皇宫外城 and 独角兽密林, unicorn/littleunicorncatch: "每五分钟会出现一次", one minute each, at
+// the server's minutes 0, 5, 10 …): its fightWithTaskPet(651) is a 小独角兽 to catch then (addRobotCatch).
 //
 // The 2013 server is lost; RECONSTRUCTED here: the rewards the panels show as eggs (MaterialTypes
 // PET_EGG 102: 小石灵, 小黑黑, 小京京, 阿莫, 波波嘟, 卡索, 小独角兽) come as the 亚比 itself at
@@ -66,7 +77,8 @@
 import { takeWin } from "./wins.ts";
 import type { World, XtContext } from "./server.ts";
 import { followVar, type PetRecord, type PetTables } from "./pets.ts";
-import { gainExp } from "./battle.ts";
+import { addRobotCatch, gainExp } from "./battle.ts";
+import { sceneOfRoom } from "./server.ts";
 
 type Msg = [string, Record<string, unknown>];
 
@@ -84,6 +96,10 @@ export interface ActsRec {
   amo?: { state: number };
   /** 波波嘟 got on that day. */
   bobodu?: { day: string };
+  /** 贝琪的滑翔翼油箱: fuel added, when the next may be (ms), 贝琪 got. */
+  beiqi?: { oil: number; next: number; got?: boolean };
+  /** 我爱冰凌花: 冰凌花 open (0–2), 萝莉豆 given so far. */
+  bean?: { c: number; eggs?: number };
   /** 钓星星: the casts of the day. */
   fish?: { day: string; n: number };
   /** 仙林果实: days tended, the last day. */
@@ -138,9 +154,28 @@ export const SAGE_TREASURES = [458, 459, 460];
 /** 先哲独角兽的灵魂, the task 亚比 whose defeat brings a treasure. */
 export const SAGE_SOUL = 10655;
 export const SKY_LOVE = 15;
+/** 贝琪的滑翔翼油箱: "每10分钟为滑翔翼油箱添加一次燃油", "添加5次燃油，油箱会满". */
+export const BEIQI_WAIT_MS = 10 * 60 * 1000;
+export const BEIQI_FILLS = 5;
+/** 冰凌花花瓣 (483): five open one 冰凌花, three bring 萝莉豆. */
+export const PETAL = 483;
+export const PETALS_PER_FLOWER = 5;
+export const FLOWERS = 3;
+/** GetDoudouPanel's prizes s 0–2: 100 晶币, 200 晶币, 500 经验 (which one: RECONSTRUCTED, alike). */
+export const FLOWER_BONUS = [
+  { type: 100, num: 100 },
+  { type: 100, num: 200 },
+  { type: 101, num: 500 },
+];
+/** 小独角兽: shown at minutes 0, 5, 10 … of the server's clock for one minute (LittleUnicornCatch). */
+export const UNICORN_EVERY_MIN = 5;
+export const UNICORN_SHOWN_MIN = 1;
+export const UNICORN_ROOMS = ["unicornstar1", "unicornstar3"];
+/** Its level (RECONSTRUCTED: as the rares of 独角之星's rooms, 22–26). */
+export const UNICORN_LEVEL: [number, number] = [22, 26];
 export const SKY_PLAYS_PER_DAY = 3;
 /** The 亚比 the rewards bring (RECONSTRUCTED: the 亚比 at Lv1, see above). */
-export const REWARD_PET = { lock: 832, mora: 335, heart: 336, food: 1209, amo: 1247, bobodu: 1286, unicorn: 651 } as const;
+export const REWARD_PET = { lock: 832, mora: 335, heart: 336, food: 1209, amo: 1247, bobodu: 1286, unicorn: 651, beiqi: 896, bean: 745 } as const;
 /** AmoPanel.bonusArr: the bonuses it knows. */
 export const AMO_BONUS = [
   { type: 101, num: 200 },
@@ -167,6 +202,12 @@ export const FISH_CATCH: [number, number, number, number][] = [
  * 石苗龟战斗”, “和火刺球战斗获得扭蛋币”, “铠甲碎片可以通过打败皇宫外城和皇宫地牢的小玩具马系列亚比获得”).
  */
 export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
+  // 前进吧！木星诺！'s 果实手套 (717): "与星辉角斗场里的小星诺战斗可以获得果实手套" (xingnuo.ts); in every room of
+  // 星辉之城 with 小星诺.
+  starshinecity0: { 1465: [717, 1] },
+  starshinecity1: { 1465: [717, 1] },
+  starshinecity2: { 1465: [717, 1] },
+  starshinecity3: { 1465: [717, 1] },
   haikustar4: { 705: [MARBLE, 1], 706: [MARBLE, 2] },
   cloudstar4: { 1203: [HAMMER, 1] },
   mysticearth1: { 1245: [AMO_COIN, 1] },
@@ -192,6 +233,35 @@ export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
   msevenstar5: { 779: [489, 1] },
   msevenstar6: { 779: [489, 1] },
   bingxuestar4: { 751: [760, 1] },
+  // 奇怪的机械工厂's 磁铁块 (125, "生产材料，盼盼系列亚比掉落"; its step 432 takes three): 盼盼 of 机械废墟, 铁甲盼盼 of
+  // 机械工厂, 铁甲卫士 of 数码研究室 (one a win: RECONSTRUCTED).
+  // 小依舞的梦想's (quest 412) 冰冻萝卜 (55, "朵朵兔系列亚比掉落") and 人鱼之泪 (79, "乌拉系列亚比掉落"); its 微型火炉 (78,
+  // "小火炉系列亚比掉落") from 费尔区's 炎蘑菇 and 火丁, the 小火炉 line being no longer wild in 2013 (RECONSTRUCTED).
+  // Its 金块, 太阳果 and 数据流 are gathered in 索里德区, 思伍德区 and 比特区.
+  aixiscene2: { 10: [55, 1] },
+  aixiscene4: { 11: [55, 1] },
+  woerte1: { 67: [79, 1] },
+  woerte2: { 68: [79, 1] },
+  // 沃尔特的水怪！闪光的真相's 光片鱼 (59; its step 246 wants three): "与电击河豚或霹雳河豚对战获得" (its panel): the
+  // 霹雳河豚 of the 沉船遗迹, the 电击河豚 being no longer wild in 2013 (one a win: RECONSTRUCTED).
+  woerte4: { 18: [59, 1] },
+  feier1: { 13: [78, 1], 46: [78, 1] },
+  bite1: { 76: [125, 1] },
+  bite3: { 77: [125, 1] },
+  bite4: { 78: [125, 1] },
+  // 天空指针's 绒羽 (134; its step 460 takes three): "可以在毛毛球、绒绒、白古丁身上得到" (its walkthrough of February
+  // 2012): 毛毛球 of 天空大陆, 绒绒 and 白古丁 of 晨光大陆, 白古丁 of 永恒之瀑 (one a win: RECONSTRUCTED).
+  haiwen1: { 52: [134, 1] },
+  haiwen2: { 53: [134, 1], 54: [134, 1] },
+  haiwen5: { 54: [134, 1] },
+  // 大地符文's 夜明砂 (135) for the 明清之水: "夜明砂可以在小鼠蝠、尖翼蝠、黑蝠王身上获得" (彩虹预言者 in 4399's video
+  // 大地符文1; one a win: RECONSTRUCTED); its 永恒泉水 (133) is gathered in 永恒之瀑.
+  haiwen3: { 55: [135, 1], 56: [135, 1] },
+  haiwen4: { 57: [135, 1] },
+  // 我爱冰凌花's 冰凌花花瓣 (483): "与圣诞袜小兔系列场景怪战斗可以获得冰凌花花瓣" (GetDoudouPanel; one a win:
+  // RECONSTRUCTED), the 圣诞袜小兔 line of 怀特雪原 and 暴雪冰山.
+  bingxuestar1: { 732: [PETAL, 1], 733: [PETAL, 1] },
+  bingxuestar3: { 734: [PETAL, 1] },
   // 荒之雪原大冒险's 雪冰晶 (holyarea.ts): "雪冰晶可以通过击败朵朵兔获得" (one a win: RECONSTRUCTED), the 朵朵兔
   // of 荒之雪原.
   snowland: { 10: [1304, 1] },
@@ -247,6 +317,9 @@ async function payBonus(deps: PlanetActsDeps, o: ActsOwner, bn: { type: number; 
   }
   return out;
 }
+
+/** Whether 小独角兽 is out at that time (ms): its minute at 0, 5, 10 … and the one after, while it can be clicked. */
+export const unicornShown = (now: number): boolean => Math.floor(now / 60000) % UNICORN_EVERY_MIN <= UNICORN_SHOWN_MIN;
 
 export function installPlanetActs(world: World, deps: PlanetActsDeps): void {
   const rng = deps.rng ?? Math.random;
@@ -587,5 +660,59 @@ export function installPlanetActs(world: World, deps: PlanetActsDeps): void {
     await deps.save(o);
     send(ctx, msgs);
     ctx.reply({ res: true }, "91_40");
+  });
+
+  // ------------------------------------------------ 贝琪的滑翔翼油箱: beiqi-1, beiqi-2, beiqi-3
+  const beiqi = (o: ActsOwner) => (actsOf(o).beiqi ??= { oil: 0, next: 0 });
+  world.xt("PeriodicActiveExtension.beiqi-1", async (ctx) => {
+    ctx.reply({ eg: !!actsOf(await deps.load(ctx)).beiqi?.got }, "beiqi-1");
+  });
+  world.xt("PeriodicActiveExtension.beiqi-2", async (ctx) => {
+    const b = actsOf(await deps.load(ctx)).beiqi;
+    ctx.reply({ oil: b?.oil ?? 0, lt: b ? Math.ceil(Math.max(0, b.next - deps.now()) / 1000) : 0 }, "beiqi-2");
+  });
+  world.xt("PeriodicActiveExtension.beiqi-3", async (ctx) => {
+    const o = await deps.load(ctx);
+    const b = beiqi(o);
+    if (b.got || deps.now() < b.next) return ctx.reply({ ge: false }, "beiqi-3");
+    b.oil++;
+    b.next = deps.now() + BEIQI_WAIT_MS;
+    const ge = b.oil >= BEIQI_FILLS;
+    const msgs = ge ? await deps.givePet(o, REWARD_PET.beiqi, 1) : [];
+    if (ge) b.got = true;
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ ge }, "beiqi-3");
+  });
+
+  // ------------------------------------------------ 我爱冰凌花: beanOwner1, beanOwner2
+  world.xt("PeriodicActiveExtension.beanOwner1", async (ctx) => {
+    ctx.reply({ c: actsOf(await deps.load(ctx)).bean?.c ?? 0 }, "beanOwner1");
+  });
+  world.xt("PeriodicActiveExtension.beanOwner2", async (ctx) => {
+    const o = await deps.load(ctx);
+    // The panel asks only with five 花瓣; without, nothing opens (s -1: the panel shows no prize).
+    if (countOf(o, PETAL) < PETALS_PER_FLOWER) return ctx.reply({ s: -1, e: false }, "beanOwner2");
+    const bean = (actsOf(o).bean ??= { c: 0 });
+    const msgs = addItem(o, PETAL, -PETALS_PER_FLOWER);
+    const s = Math.floor(rng() * FLOWER_BONUS.length);
+    msgs.push(...(await payBonus(deps, o, [FLOWER_BONUS[s]])));
+    bean.c++;
+    const e = bean.c >= FLOWERS;
+    if (e) {
+      bean.c = 0;
+      bean.eggs = (bean.eggs ?? 0) + 1;
+      msgs.push(...(await deps.givePet(o, REWARD_PET.bean, 1)));
+    }
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ s, e }, "beanOwner2");
+  });
+
+  // ------------------------------------------------ 小独角兽: its minute in 皇宫外城 and 独角兽密林
+  addRobotCatch(world, REWARD_PET.unicorn, (ctx) => {
+    if (!UNICORN_ROOMS.includes(sceneOfRoom(ctx.player.room))) return undefined;
+    if (!unicornShown(deps.now())) return undefined;
+    return { level: UNICORN_LEVEL[0] + Math.floor(rng() * (UNICORN_LEVEL[1] - UNICORN_LEVEL[0] + 1)) };
   });
 }

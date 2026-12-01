@@ -4396,6 +4396,18 @@ export interface WildEntry {
   max: number;
   common: number;
   rate: number;
+  /**
+   * The hours (China time, [from, to)) a rare is met in, outside which the room does not list it
+   * (and it is not caught there): 托比 and 小磁狗 "每天14:00-18:00", 小星猴 "每天19点-20点" (their
+   * sceneres/rarepetpanel pages of 2012), 小鱼儿 from 19:00 (the later ScarePetAppearRules).
+   */
+  hours?: number[];
+}
+
+/** The room's wild 亚比 at this hour (China time): a rare with its hours only in them. */
+export function wildAt(list: WildEntry[], now: number): WildEntry[] {
+  const hour = new Date(now + 8 * 3600_000).getUTCHours();
+  return list.filter((w) => !w.hours || (hour >= w.hours[0] && hour < w.hours[1]));
 }
 
 export interface BattleDeps {
@@ -4456,6 +4468,13 @@ export function addActFight(world: World, type: number, spec: ActFightSpec): voi
   if (!m) ACT_FIGHTS.set(world, (m = new Map()));
   m.set(type, spec);
 }
+/**
+ * Wild 亚比 that run away after so many rounds: 泽秒 (913) of 雕刻时光沙滩, "进入与泽秒的战斗后就可以进行
+ * 捕捉了，不过，它五回合之后就会逃跑，要抓紧时间哦！" (the 泽家三兄弟 panel and 飞越时间海's 如何获得泽秒);
+ * 小磁狗 (337) of 钻石大街, "小磁狗 十分难捕捉呢，4回合就要跑哦" (百田's guide of 20 April 2012).
+ */
+export const WILD_FLEE: Record<number, number> = { 913: 5, 337: 4 };
+
 /** A 亚比 an activity lets the player catch (fightWithPetByRaceId, 54_2): its level, and its rounds before it runs away. */
 export type RobotCatchSpec = (ctx: XtContext, o: PetOwner) => Promise<{ level: number; flee?: number } | undefined> | { level: number; flee?: number } | undefined;
 const ROBOT_CATCHES = new WeakMap<World, Map<number, RobotCatchSpec>>();
@@ -4516,8 +4535,9 @@ export const GUARDIANS: [string, string][] = [
   ["11259", "100"], ["10884", "100"], ["10639", "100"], ["10493", "100"], ["10112,20112", "80,100"], ["10195,20195", "80,100"],
   ["10633", "100"], ["10665", "100"], ["10796,20796", "80,100"], ["10771,20771", "80,100"], ["11190", "100"], ["10819,20819", "80,100"],
   ["10995", "100"],
-  // 多古拉伯爵 (the 万圣节守护者 of October 2012, at 奥拉之树): two forms, levels RECONSTRUCTED.
-  ["11267,21267", "80,100"],
+  // 多古拉伯爵 (the 万圣节守护者 of October 2012, at 奥拉之树): Lv100, fought with his two 南瓜车车 at
+  // once (BOSS_TOGETHER), as its players remember it.
+  ["11267", "100"],
   // 猎空 (银河冠军擂台, August 2013, asked for by players): the later BossTimeHelper's forms and levels.
   ["31697,21697,11697", "60,80,100"],
   // 蓝羽灵者 (迷境花园, January 2013): three forms fought from its panel (RECONSTRUCTED levels).
@@ -4569,8 +4589,13 @@ export const isGuardian = (race: number): boolean => GUARDIAN_RACES.has(race);
 
 /**
  * Boss ids whose species is not id % 10000 (PetAssetsMap: 时间之神 10112 / 20112 are 114, not 112 小时).
+ * 终极麦斗王's team (BossTimeHelper "14523#11514#11516") is 麦斗王 (523), 猪阿饼 (514) and 猪阿酱 (516),
+ * as 百田's screenshot of the fight (March 2011) shows them: not 1514 战魂猛犸 and 1516 龙甲小兵, 亚比
+ * of the later tables.
  */
-const BOSS_SPECIES: Record<number, number> = { 10112: 114, 20112: 114 };
+const BOSS_SPECIES: Record<number, number> = { 10112: 114, 20112: 114, 14523: 523, 11514: 514, 11516: 516 };
+/** A 守护者's own name in battle where it is not its 亚比's (that screenshot's 终极麦斗王). */
+export const BOSS_NICKS: Record<number, string> = { 14523: "终极麦斗王" };
 
 /**
  * A boss's 亚比蛋 where its own line has none: 终极麦斗王's team (14523, then 猪阿饼 11514 and 猪阿酱
@@ -4612,9 +4637,28 @@ const BOSS_MARKS: Record<number, number> = { 11259: 1257, 31213: 1211, 11394: 13
 /**
  * The 守护者 a team fights together, all at once (组队挑战; the later TeamBossInteraction's scenes and
  * the 2013 pairs of BossTimeHelper): 雷纳瑞 and 魂斗鱼 (雷鸣悬崖), the two 浮云尊者 (艺术广场), the
- * 海洋守护者 伊泽 and 迦娜, 终极麦斗王 with 猪阿饼 and 猪阿酱. Alone, each is fought as before.
+ * 海洋守护者 伊泽 and 迦娜, 终极麦斗王 with 猪阿饼 and 猪阿酱. Alone, each is fought as before
+ * (but those of BOSS_TOGETHER, below).
  */
 export const TEAM_BOSSES: number[][] = [[10469, 10472], [10475, 20475], [11320, 11322], [14523, 11514, 11516]];
+
+/**
+ * The 守护者 that come all at once to whoever asks, a player alone too (teambattle.ts, its page with
+ * him by himself against them): 终极麦斗王 with 猪阿饼 and 猪阿酱 (百田's screenshot of March 2011:
+ * the three on one side; their levels are BossTimeHelper's), and 多古拉伯爵 with two 南瓜车车 at Lv100
+ * (as its players remember the fight). The one a click asks for, then the others of its side: a
+ * 守护者 of GUARDIANS, or [race, level].
+ */
+export const BOSS_TOGETHER: Record<number, (number | [number, number])[]> = {
+  14523: [11514, 11516],
+  11267: [[1263, 100], [1263, 100]],
+};
+
+/** The BOSS_TOGETHER side a 守护者 is of (the one asked for first), if any. */
+export function togetherLead(asked: number): number | undefined {
+  for (const [lead, rest] of Object.entries(BOSS_TOGETHER)) if (Number(lead) === asked || rest.includes(asked)) return Number(lead);
+  return undefined;
+}
 
 /** A 守护者's place in its row of GUARDIANS (its form: what its level and egg go by). */
 export function guardianIndex(race: number): number {
@@ -4635,6 +4679,32 @@ export function guardianLevel(race: number, index: number): number {
     if (at >= 0 && !anywhere) anywhere = ls[at] ?? ls[0];
   }
   return anywhere || Math.min(100, 20 + 5 * index);
+}
+
+/**
+ * 守护者 fought form after form, as the 2013 boss interactions counted: FestivalBossInteraction's
+ * index (a win over a form moves on to the next, a loss goes back to the first; a new one, from the
+ * first, in each scene), StoneBossPanel's and ShikarSkyBossPanel's currentFightIndex, the 终极麦斗王's
+ * pigs one after another. 54_16 fights a form after the first of its row (its place in the row, "#"
+ * pairs counted along, as the client names it) only right after a win over the form before it, in
+ * the same scene: the session keeps that win (GUARDIAN_RUN), spent when the next fight of the row
+ * starts. The client counted alone before: a request for 合金猛将's Lv100 form, or 多古拉伯爵's, was
+ * fought (and its egg given) without the forms before it.
+ */
+export const GUARDIAN_RUN = "battle.guardianRun";
+export interface GuardianRun {
+  /** The row of GUARDIANS (its races). */
+  row: string;
+  /** The place of the form that may now be fought. */
+  next: number;
+  /** The scene of the win. */
+  scene: string;
+}
+
+/** The row of GUARDIANS whose form at this place is this race (none: not a later form of a row). */
+export function guardianRow(race: number, index: number): string | undefined {
+  for (const [races] of GUARDIANS) if (races.split(/[#,]/).map(Number)[index] === race) return races;
+  return undefined;
 }
 
 /**
@@ -4688,7 +4758,7 @@ export function guardianSpecies(t: PetTables, asked: number): number {
 
 /**
  * The 亚比蛋 a win over this 守护者 form brings, else 0: the last form's, of its line or BOSS_EGGS;
- * none for 终极麦斗王's first two (麦斗王 and 战魂猛犸: the 麦斗猪蛋 comes with the last).
+ * none for 终极麦斗王's first two (麦斗王 and 猪阿饼: the 麦斗猪蛋 comes with the last).
  */
 export function guardianEgg(t: PetTables, asked: number, index: number, anyForm = false): number {
   if (asked in BOSS_EGGS) return BOSS_EGGS[asked];
@@ -4858,7 +4928,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     // goes for the wild 亚比 of the room by itself.
     const boosts = ((await deps.load(ctx)) as PetItemOwner).boosts;
     const auto = boosts?.autoOff ? 0 : (boosts?.auto ?? 0);
-    ctx.reply({ pms: (await deps.wild())[room] ?? [], ...(auto ? { auto } : {}) });
+    ctx.reply({ pms: wildAt((await deps.wild())[room] ?? [], deps.now?.() ?? Date.now()), ...(auto ? { auto } : {}) });
   });
 
   // revival_auto {on} (not of 2013): the 自动战斗仪 stopped (on 0: the battle screen's 停止自动战斗;
@@ -4995,7 +5065,43 @@ export function installBattles(world: World, deps: BattleDeps): void {
   const TASK_PET_RACES = new Set([230, 305]);
   // Task 亚比 with a level of their own: 念 (40461) and 邪念 (20605) of 念之大厅 (thinktowerofthink); a
   // player's letter in 奥拉周刊 54 fought 念 "80级时都那么难打", then 邪念 (RECONSTRUCTED: 邪念 at 90).
-  const TASK_PET_LEVELS: Record<number, number> = { 40461: 80, 20605: 90 };
+  // 机械星诺's 力量之门 (activity130314/burstrobot: fightWithTaskPet(11483), "背包等级：60级"): Lv60.
+  // 比特区's quests (tools/data/task-supplement-2012.json): the levels 百田's walkthroughs of February 2012 show
+  // (克林 Lv25, 铁甲盼盼 Lv45, 铁甲卫士 Lv50, 强袭SR Lv45, 邪恶霹雳 and 组合机器人 Lv50); their scripts' second
+  // argument (10) is not a level.
+  const TASK_PET_LEVELS: Record<number, number> = { 40461: 80, 20605: 90, 11483: 60,
+    10049: 25, 10077: 45, 10078: 50, 10329: 45, 10332: 50, 10334: 50, 20334: 50,
+    // 机甲勇士 (side quest 392, no walkthrough: RECONSTRUCTED), the lost one and the friendly match.
+    10123: 40, 20123: 45,
+    // 海文花园's quests: the walkthroughs' levels (帕丁's 黑蝠王 and 安吉儿's 白古丁 Lv25, 尖翼蝠 Lv40, the 斗篷人's
+    // four and 暗夜卡伦 Lv50; 彩羽贝拉 as 暗夜卡伦); the 飞行战士's 达达 and 哈鲁达's (30322, 40322) RECONSTRUCTED.
+    10057: 25, 10054: 25, 30322: 30, 40322: 35, 10056: 40, 20054: 50, 10030: 50, 20057: 50, 10126: 50, 10132: 50, 10129: 50,
+    // Its side quests: the 变色蜥蜴 and the 圆尾蝎 (RECONSTRUCTED).
+    20028: 30, 10124: 30,
+    // 雷鸣大陆's: the walkthroughs' levels (帕克 Lv60, 托尔索 Lv45, 霹雳星 Lv60, 巨人守卫 Lv65, 机械八爪鱼 and 电击八爪鱼
+    // Lv65, the 电击八爪鱼 that stands up again Lv70); 闪电球 and 菲莉's 利飞 RECONSTRUCTED.
+    10154: 30, 20304: 60, 10164: 45, 10156: 60, 10325: 65, 10307: 60, 10310: 65, 10311: 65, 20311: 70,
+    // 艺术之都's: 巴斯's 神杖执事 Lv45 (its walkthrough); the 数码魔方 that takes the 邀请函 RECONSTRUCTED (菲莉's 利飞
+    // fights at its 雷鸣大陆 level).
+    10168: 45, 10149: 40,
+    // 发明岛's: the walkthroughs' levels (苹果智能炮 Lv40, 风筝雷电射线 Lv45, 圣地亚哥 Lv40, 科克 Lv50, 雷帝神 Lv80).
+    10360: 40, 10361: 45, 10204: 40, 10319: 50, 10320: 80,
+    // 奥拉大战's: the 达斯特 soldiers at Lv40 (the scripts ask for it: fightWithTaskPet(10322, 40)); 哈鲁达's 30301 RECONSTRUCTED.
+    10322: 40, 30301: 60,
+    // The 达斯特要塞's last four, as 4399's videos show them: 菲莉's SR战士 Lv35, 古力德's 电击八爪鱼 Lv40, 多克特's 科克 Lv45,
+    // the 雷帝神 分身 of the 要塞核心 Lv100.
+    20328: 35, 30311: 40, 20319: 45, 20320: 100,
+    // 思伍德's side quest 傀儡之线: the 芭比鹿 Lv30 (its video).
+    10147: 30,
+    // 费尔区's side quests of 2011 (4399's videos): 摩格 Lv50 (摩格的三个愿望), the 火巨人 Lv50 (炎蘑菇挡路; the 炎蘑菇
+    // are fought at the levels their scripts ask, 30, 40, 50).
+    10066: 50, 10048: 50,
+    // 索里德's 夜眼风魔 Lv30 (恐怖！遭遇沙漠中的夜眼风魔); 沃尔特's 螃蟹三兄弟 Lv50 (虾蟹不宁的沃尔特).
+    10081: 30, 10073: 50, 10074: 50, 10075: 50,
+    // 雷鸣大陆's side quests (4399's videos): 法拉帝 Lv70 (闷闷不乐的法拉帝), 雷云狮 and 闪电星 Lv50 (谁动了法拉帝的电池装置).
+    10162: 70, 10153: 50, 10155: 50,
+    // 费尔区's 我的伙伴烈焰鸟: 菲莉's SR战士 Lv40 (百田's walkthrough 15901).
+    10328: 40 };
   /** An activity's team fight (addTeamFight): the team's battle, or alone the first foe; false: none such. */
   const teamFight = async (ctx: XtContext, key: string, answer54_22: boolean): Promise<boolean> => {
     const f = TEAM_FIGHTS.get(world)?.get(key);
@@ -5051,13 +5157,16 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const level = TASK_PET_LEVELS[id] ?? (asked > 0 ? await fairCap(asked) : top + 2 * (Math.floor(id / 10000) - 1));
       // The last one beaten is kept: 朱雀神殿's 修炼台 asks for its 赤羽武士 (20737) first (redfeather.ts).
       const taskWin: Battle["onWin"] = (w) => ((w as TaskPetOwner).taskPetWon = id, onWin(w));
-      return void (await begin(ctx, id % 10000, Math.max(1, Math.min(100, level)), false, taskWin, id));
+      // A task 亚比 that is a species of its own (黑化之魂 10418, tools/data/pets-added.json): fought as
+      // itself, its own name and battle sprite; the others as their species.
+      const race = speciesOf(await deps.tables(), id) ? id : id % 10000;
+      return void (await begin(ctx, race, Math.max(1, Math.min(100, level)), false, taskWin, id));
     }
     // A wild 亚比 of this room: at the room's levels (the client's level is not taken), and
     // catchable. Any other species (a scene's or quest's fightWithPetByRaceId, at its level) is
     // fought but not caught: a client not the 2013 one could otherwise ask for any species at
     // Lv1 and catch it.
-    const entry = ((await deps.wild())[sceneOfRoom(ctx.player.room)] ?? []).find((w) => w.raceId === id);
+    const entry = wildAt((await deps.wild())[sceneOfRoom(ctx.player.room)] ?? [], deps.now?.() ?? Date.now()).find((w) => w.raceId === id);
     const rng = deps.rng ?? Math.random;
     const level = entry ? entry.min + Math.floor(rng() * (entry.max - entry.min + 1)) : asked > 0 ? await fairCap(asked) : 5;
     // The items some rooms' wild 亚比 drop for the planets' activities (planetacts.ts WILD_DROPS).
@@ -5068,7 +5177,10 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const team = await teams.begin(ctx, { foes: (n) => Array.from({ length: n }, (_, i) => ({ race: id, level: i ? levelOf() : Math.max(1, Math.min(100, level)) })), asked: id, onWin: (o) => [...onWin(o), ...wildDrop(o as ActsOwner, room, id)] });
       if (team) return;
     }
-    await begin(ctx, id, Math.max(1, Math.min(100, level)), !!entry, (o) => [...onWin(o), ...(entry ? wildDrop(o as ActsOwner, room, id) : [])]);
+    // A wild 亚比 that runs away after so many rounds (WILD_FLEE: 泽秒).
+    const flee = entry ? WILD_FLEE[id] : undefined;
+    await begin(ctx, id, Math.max(1, Math.min(100, level)), !!entry, (o) => [...onWin(o), ...(entry ? wildDrop(o as ActsOwner, room, id) : [])],
+      undefined, undefined, undefined, undefined, flee ? (b) => void (b.flee = flee) : undefined);
   });
 
   // NPC challenge (the era npcchallenge/npcchallengeservice, PetFightTypes.FIGHT_IN_NPCCHALLENGE 14):
@@ -5765,6 +5877,21 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const before = nameOf(t, guardianSpecies(t, STAR_HUNT[at - 1][0]));
       if (!wins[before]) return ctx.reply({ msg: `星际寻宝要按顺序挑战哦，先去战胜${before}吧！` }, "2303");
     }
+    // All at once, alone or in a team (BOSS_TOGETHER): the team battle's page.
+    const lead = togetherLead(asked);
+    if (lead !== undefined) {
+      const side = [lead, ...BOSS_TOGETHER[lead]];
+      const bosses = side.filter((x): x is number => typeof x === "number");
+      return void (await teams.begin(ctx, {
+        foes: side.map((x) =>
+          typeof x === "number" ? { race: guardianSpecies(t, x), level: guardianLevel(x, guardianIndex(x)), asked: x, nick: BOSS_NICKS[x] } : { race: x[0], level: x[1] },
+        ),
+        asked: lead,
+        boss: lead,
+        solo: true,
+        onWin: (o) => bosses.flatMap((id) => bossWin(t, id, guardianIndex(id), true)(o)),
+      }));
+    }
     // 组队挑战 (teambattle.ts): the 守护者 a team fights together, all of them at once.
     const group = TEAM_BOSSES.find((g) => g.includes(asked));
     if (await teams.inTeam(ctx)) {
@@ -5777,7 +5904,21 @@ export function installBattles(world: World, deps: BattleDeps): void {
         onWin: (o) => group.flatMap((id) => bossWin(t2, id, guardianIndex(id), true)(o)),
       }));
     }
-    await begin(ctx, guardianSpecies(t, asked), guardianLevel(asked, index), false, bossWin(t, asked, index), asked);
+    // Form after form (GUARDIAN_RUN): a later form only right after the win over the one before.
+    const data = (ctx.session as { data?: Record<string, unknown> } | undefined)?.data;
+    const scene = sceneOfRoom(ctx.player.room);
+    const row = guardianRow(asked, index);
+    const run = data?.[GUARDIAN_RUN] as GuardianRun | undefined;
+    if (row && index > 0 && !(run && run.row === row && run.next === index && run.scene === scene)) {
+      return ctx.reply({ msg: `要从头开始，一口气连续战胜${nameOf(t, guardianSpecies(t, asked))}才行哦！` }, "2303");
+    }
+    const won = bossWin(t, asked, index);
+    const forms = row ? row.split(/[#,]/).length : 0;
+    const onWin: NonNullable<Battle["onWin"]> = (o) => {
+      if (data && row && index + 1 < forms) data[GUARDIAN_RUN] = { row, next: index + 1, scene } satisfies GuardianRun;
+      return won(o);
+    };
+    if ((await begin(ctx, guardianSpecies(t, asked), guardianLevel(asked, index), false, onWin, asked)) && data) delete data[GUARDIAN_RUN];
   });
 
   /**

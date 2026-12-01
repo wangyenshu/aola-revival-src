@@ -98,6 +98,8 @@ def main(argv=None) -> None:
                     help="species whose skills are those of their battle rows (10000/20000/30000 + id)")
     ap.add_argument("--original", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-original.json"),
                     help="亚比 the later table changed, as they were in 2013–14 (\"\" for none)")
+    ap.add_argument("--added-pets", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-added.json"),
+                    help="亚比 of 2013 the later table lacks (黑化之魂 10418): their species rows (\"\" for none)")
     ap.add_argument("--added-skills", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "skills-added.json"),
                     help="skills of 2013 the later table lacks, ids of the revival's own (90001 …) (\"\" for none)")
     ap.add_argument("--extra-skills", default="2257,2258,2259,14269,14270,14271,17221,17222,17223,17224,11244,"
@@ -223,6 +225,11 @@ def main(argv=None) -> None:
     for key, orig in load_original(a.original).items():
         if key in species:
             species[key].update({k: v for k, v in orig.items() if k in ("s", "t", "learn")})
+    # 亚比 of 2013 the later table lacks (tools/data/pets-added.json: 黑化之魂), as written there.
+    for key, row in load_original(a.added_pets).items():
+        if key in species:
+            raise SystemExit(f"added 亚比 {key} is the table's {species[key]['n']}")
+        species[key] = row["pm"]
     used = {str(s) for sp in species.values() for _, s in sp["learn"]} | {str(sp["ao"]) for sp in species.values() if "ao" in sp}
     used |= {x for x in a.extra_skills.split(",") if x}
     # The skills a kept skill sets off by name (触发技能X: 万里雪飘, 不朽圣体 …), and theirs in turn:

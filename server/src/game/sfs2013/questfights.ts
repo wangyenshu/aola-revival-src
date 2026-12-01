@@ -106,6 +106,15 @@ export const TYPE_21_FIGHTS: { quest: number; race: number; level: number }[] = 
   { quest: 1995, race: 10699, level: 100 },
 ];
 
+/**
+ * 许愿星's 真实的考验 (task507, step 520: startFight(27) when the black figure of 永恒之瀑 is clicked): "对手是
+ * 你的首宠，技能却跟你的配招不一样的，注意，这场战斗是不能更换亚比的" (its walkthrough of February 2012). The
+ * player's first 亚比 that can fight, alone, against one of its own kind at its level (its own skills of
+ * that level); the end names that species, which the script compares with the player's 亚比.
+ */
+export const FIGHT_WITH_MYSELF = 27;
+export const MYSELF_STEP = 520;
+
 export const NOT_NOW = "这个挑战现在还不能进行哦！";
 
 /** The level a quest's team fights at: the player's strongest 亚比's (at least 5), the boss two more. */
@@ -132,6 +141,12 @@ export function installQuestFights(world: World): void {
   addActFight(world, FIGHT_TYPE_48, (ctx, o) => {
     const n = Number(ctx.params.id) | 0;
     return teamFight(o, Object.hasOwn(TYPE_48_TEAMS, n) ? TYPE_48_TEAMS[n] : undefined);
+  });
+  addActFight(world, FIGHT_WITH_MYSELF, (_ctx, o) => {
+    if (!isDoing(o as TaskOwner, MYSELF_STEP)) return NOT_NOW;
+    const me = (o.pets ?? []).find((p) => p.hp > 0);
+    if (!me) return NOT_NOW;
+    return { race: me.race, level: me.level, asked: me.race, solo: "你的亚比倒下了……最难战胜的就是你自己！" };
   });
   addActFight(world, FIGHT_TYPE_21, (ctx, o) => {
     const race = Number(ctx.params.r) | 0;

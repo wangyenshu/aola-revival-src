@@ -4,9 +4,11 @@ package mmo.play.scene
    import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
    import flash.display.MovieClip;
+   import flash.display.Shape;
    import flash.display.SimpleButton;
    import flash.display.Sprite;
    import flash.events.Event;
+   import flash.filters.BlurFilter;
    import flash.filters.DropShadowFilter;
    import flash.filters.GlowFilter;
    import flash.events.MouseEvent;
@@ -18,6 +20,8 @@ package mmo.play.scene
    import flash.text.TextField;
    import flash.text.TextFormat;
    import flash.system.ApplicationDomain;
+   import flash.utils.getQualifiedClassName;
+   import flash.utils.getTimer;
    import mmo.common.ProgressFullSprite;
    import mmo.common.shareobject.LocalStore;
    import mmo.common.dialog.NewDialog;
@@ -36,6 +40,14 @@ package mmo.play.scene
    import mmo.interfaces.pet.peticon.PetIconEvent;
    import mmo.interfaces.pet.peticon.PetIconType;
    import mmo.interfaces.resource.ResourceServiceEvent;
+   import mmo.interfaces.ServiceNames;
+   import mmo.interfaces.shoot.IShootService;
+   import mmo.interfaces.shoot.ShootServiceEvent;
+   import mmo.interfaces.shoot.data.ShootInfo;
+   import mmo.interfaces.shoot.data.ShootTargetTypes;
+   import mmo.interfaces.shoot.data.TargetInfo;
+   import mmo.interfaces.task.ITaskNpcService;
+   import mmo.interfaces.task.ITaskService;
    import mmo.interfaces.task.TaskEvent;
    import mmo.interfaces.task.TaskEventDispatcher;
    import mmo.loader.layer.LayerManager;
@@ -43,7 +55,9 @@ package mmo.play.scene
    import mmo.play.activity.helper.Panel_Helper;
    import mmo.revival.RIcon;
    import mmo.revival.RLog;
+   import mmo.play.player.PlayerManager;
    import mmo.play.player.sceneplayer.ScenePetAvatar;
+   import mmo.play.scene.helper.cilckandhit.ClickAndHitEvent;
    import mmo.common.act_operation.SceneItemClickHandler;
    import mmo.loader.common.datastructures.ResourceObject;
 
@@ -198,11 +212,28 @@ package mmo.play.scene
             // The later areas' rooms: their tiles of later years.
             if (LATER_AREA_ROOM.test(String(info.sceneName)) && LATER_PROMOS[info.sceneName]) hide(info, LATER_PROMOS[info.sceneName]);
             if (ACTIVITY_SOON[info.sceneName]) for each (var sn:String in ACTIVITY_SOON[info.sceneName]) takeOver(info, sn, soon);
+            holyPower(info);
             switch (String(info.sceneName))
             {
+               case "siwude1":
+                  meteorVine(info);
+                  break;
+               case "haiwen1":
+                  rainbowFlower(info);
+                  break;
+               case "yishuzhidu4":
+                  artistHouse(info);
+                  break;
+               case "aolafight2":
+                  seaBase();
+                  break;
+               case "aolafight8":
+                  fortressMaze(info);
+                  break;
                case "furnitureshop":
                case "clothesshop":
                case "plantpark":
+                  if (info.sceneName == "furnitureshop") shopThings(info);
                   lift(info);
                   break;
                case "twinkingdom1":
@@ -274,17 +305,74 @@ package mmo.play.scene
                   });
                   break;
                case "starshinecity1":
-                  // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), 数码星诺 by the room's pink crystals.
+                  // 星之崖 (a copy of 2026): 逆袭吧！数码星诺 (March 2013), 数码星诺 by the room's pink crystals; and
+                  // 圣灵星诺 (March 2013, xingnuo.ts), whose handlers the room keeps (onClickShlxnchzh) but whose
+                  // place it lost: on the tile at the left (RECONSTRUCTED place).
                   nuoNpc(info, 1471, 700, 480, "逆袭吧！数码星诺", function():void
                   {
                      nuoActivity(null, null, null, "activityres/activity130307/datastar/mainpanel", "mmo.activity130307.datastar.MainPanel", false);
                   });
+                  nuoNpc(info, 1473, 210, 400, "圣灵星诺", showHolyNuo);
+                  break;
+               case "starshinecity2":
+                  // 星辉角斗场 (a copy of 2024): 前进吧！木星诺！ and 机械星诺 (March 2013, xingnuo.ts), whose panels
+                  // send one here to catch 小星诺; the room's later copy has no way to them: 木星诺 by the gate on
+                  // the left, 机械星诺 by the one on the right (RECONSTRUCTED places). The panels show their own
+                  // stories the first time.
+                  // 木星诺's story the first time (its panel's own key, ACT130315_WOODNUO_CLICKED, as the panel's
+                  // LocalStore.allowStore is not there: all.sh).
+                  nuoNpc(info, 1481, 220, 370, "前进吧！木星诺！", function():void
+                  {
+                     nuoActivity("ACT130315_WOODNUO_CLICKED", "activityres/activity130314/woodnuo/woodnuostory", "mmo.activity130314.woodnuo.WoodNuoStory",
+                        "activityres/activity130314/woodnuo/woodnuomainpanel", "mmo.activity130314.woodnuo.WoodNuoMainPanel", true);
+                  });
+                  nuoNpc(info, 1483, 690, 360, "机械星诺", function():void
+                  {
+                     if (inTeam("组队状态下不能参加此活动！")) return;
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130314/burstrobot/burstrobotmainpanel", "mmo.activity130314.burstrobot.BurstRobotMainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍等...", function(panel:*):void { panel.showPanel(); });
+                  });
+                  break;
+               case "starshinecity3":
+                  // 星辉圣殿 (a copy of 2025): 摇滚吧！电星诺！ and 奋起吧！冰星诺！ (March 2013, xingnuo.ts); the room
+                  // keeps their handlers (onClickBtnEl, onClickIceStar) but not their places: 电星诺 by the tower,
+                  // 冰星诺 on the ring's right (RECONSTRUCTED places).
+                  nuoNpc(info, 1491, 420, 320, "摇滚吧！电星诺！", showElectricNuo);
+                  nuoNpc(info, 1493, 790, 370, "奋起吧！冰星诺！", function():void
+                  {
+                     if (inTeam("组队状态不能参加“奋起吧！冰星诺！”哦！")) return;
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130321/icestar/entrance", "mmo.activity130321.icestar.Entrance",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  });
+                  break;
+               case "starshinecity4":
+                  // 日月星殿 (a copy of 2024): 星诺守护 (March 2013, xingnuo.ts), the room's handler kept but not its
+                  // place: 太阳星诺 under the sun and 月亮星诺 under the moon (RECONSTRUCTED places).
+                  nuoNpc(info, 1501, 180, 330, "星诺守护", showTutelary);
+                  nuoNpc(info, 1503, 780, 330, "星诺守护", showTutelary);
+                  break;
+               case "giantcordillera1":
+                  bearOfYini(info);
+                  break;
+               case "aixiscene5":
+                  crystalMine(info);
                   break;
                case "temple2":
                case "temple3":
                   // 日月之境 and 木石之境 (later copies) keep their first door (et1) hidden and
                   // without a target: in 2013 it led back to 崩坏的上古神殿.
                   door(info, "et1", "temple1", "from" + info.sceneName, "崩坏的上古神殿");
+                  break;
+               case "arenaexterior":
+                  // 堡垒外沿: the 黑星堡垒 stands where 达斯特要塞 stood (奥拉大战, June 2011: 奥拉大战遗址 is the same
+                  // platform before the fortress). The 2013 config left 达斯特要塞's galaxy and its entrance out:
+                  // the walkway off the platform's right leads to it (RECONSTRUCTED way).
+                  spot(info, new Rectangle(840, 300, 120, 110), "aolafight1", "toAolafight", "达斯特要塞");
+                  break;
+               case "aolafight1":
+                  // 奥拉大战遗址 was left by the world map (达斯特要塞's galaxy): back to 堡垒外沿 by the walkway on the left.
+                  spot(info, new Rectangle(0, 300, 110, 140), "arenaexterior", "fromAolafight", "堡垒外沿");
+                  fortressGate(info);
                   break;
                case "bluesquare":
                   // 骑士团长亚瑟 (btnArthur): the later scene opens a later vip/viparthur; he
@@ -382,6 +470,40 @@ package mmo.play.scene
                   // on the right, 实战特训场 (whose 2011 scene leads back here as fromactualcombat).
                   spot(info, new Rectangle(395, 395, 170, 90), "yabistudy", "fromyabitrain", "亚比研究中心");
                   spot(info, new Rectangle(880, 235, 80, 100), "actualcombat", "default", "实战特训场");
+                  break;
+               case "unicornstar1":
+                  // 小独角兽 (unicorn/littleunicorncatch, every five minutes) comes out in 皇宫外城 300 to
+                  // the left of where it does in 独角兽密林: behind the January 2013 room's big leaf in
+                  // front, where it is hidden and cannot be clicked. It comes out on the stairs instead
+                  // (RECONSTRUCTED place), its film and itself as they are added.
+                  info.scene.addEventListener(Event.ADDED, function(e:Event):void
+                  {
+                     var lu:DisplayObject = e.target as DisplayObject;
+                     if (lu == null || !/::(LittleUnicorn|AppearMovie)$/.test(getQualifiedClassName(lu))) return;
+                     lu.x = 20;
+                     lu.y = 30;
+                  });
+                  break;
+               case "bingxuestar3":
+                  // 暴雪冰山 (2011) keeps its 冰凌花 (btnBingling) and the code that opens 我爱冰凌花
+                  // (onShowGetDoudouPanel: activityres/getdoudoupanel), but the January 2013 scene
+                  // no longer ties the two: 萝莉豆 ("按照“我爱冰凌花”指示可获得") is given there again
+                  // (server planetacts.ts beanOwner1/2; the 冰凌花花瓣 of the 圣诞袜小兔 line).
+                  var bingling:Array = [];
+                  findAll(info.scene, "btnBingling", 5, bingling);
+                  // (The room's picture is drawn over it, where the 2011 room had it on top: brought up.)
+                  for each (var bl:InteractiveObject in bingling)
+                  {
+                     if (bl.parent) bl.parent.setChildIndex(bl, bl.parent.numChildren - 1);
+                     TipsManager.getInstance().addTips(bl, "我爱冰凌花");
+                  }
+                  takeOver(info, "btnBingling", function():void
+                  {
+                     ResScheduler.getResource("activityres/getdoudoupanel", function(panel:*):void
+                     {
+                        ModalDialogManager.getInstance().addModalDialog(panel as DisplayObject, AlignType.NONE, PanelEffect.NONE, true, 51, 23, true);
+                     }, "mmo.getdoudou.GetDoudouPanel");
+                  });
                   break;
                case "woerte3":
                   // 沃尔特海底 3 (a copy of 2015): its onJoinRoom first puts the player in the
@@ -686,6 +808,8 @@ package mmo.play.scene
             }
             switch (action)
             {
+               case "765_OpenDoor": hexagonLock(); break;
+               case "loadGame": seaGame(); break;
                case "revival_historycomic": showHistoryComic(); break;
                case "revival_heroking": heroKingSignUp(); break;
                case "revival_vipgift":
@@ -699,7 +823,13 @@ package mmo.play.scene
          catch (err:Error) { RLog.error("scene patch action " + action, err); }
       }
 
-      /** 骑士团长亚瑟's talk (his words are lost: RECONSTRUCTED). */
+      /** The quest steps 亚瑟 (147) answers at his button in 蓝宝石要塞 (talk keys 147_<step>_bluesquare). */
+      private static const ARTHUR_STEPS:Array = [940, 946, 949, 951, 976, 978, 987];
+
+      /**
+       * 骑士团长亚瑟's talk: his greeting of January 2012 (4399's video 奥拉大决战); its button is the revival's weekly
+       * 蓝宝石礼包 (the video's is the 蓝宝石邀请奖励 of the time).
+       */
       private static function showHandBook(no:String, page:int = 0):void
       {
          ServiceContainer.instance.tryGetService("HandBookService", function(svc:*, o:Object = null):void
@@ -720,8 +850,18 @@ package mmo.play.scene
       {
          var npc:Object = npcService();
          if (npc == null) return;
+         // 奥拉星反击战, 潜入达斯特要塞, 扑朔迷离的地图 and 奥拉大决战 report to him here: while such a step is being done, its talk.
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         for each (var step:int in ARTHUR_STEPS)
+         {
+            if (ts != null && ts.isUserTaskDoing(step))
+            {
+               npc.showNpcPanel(147, step, "bluesquare");
+               return;
+            }
+         }
          npc.showNpcPanelFreelyByXml(<config>
-               <context npcId="147" str="我是蓝宝石骑士团的团长亚瑟。蓝宝石骑士们，每周都可以在这里领取一份蓝宝石礼包！">
+               <context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！">
                   <choice str="我要领取蓝宝石礼包！" action="revival_vipgift"/>
                </context>
             </config>, 147);
@@ -938,10 +1078,450 @@ package mmo.play.scene
        * did: 召唤 before 幻极 is called, else 挑战), and 签到得小幻 (“进入场景【终极神殿】，点击活动面板”): 小幻
        * stands in the hall and offers both in its talk.
        */
+      /**
+       * 部落林地's 蔓藤 for 许愿星 (task507): 帕丁 asks for "思伍德区部落林地树上的蔓藤3根" (step 514; its walkthrough
+       * of February 2012 shows the tree's vines with "这些蔓藤好像有点奇怪哦！"). The room of 2012 has lost them:
+       * while the step is being done, the vines over the path at the left (RECONSTRUCTED place) give the three
+       * 流星雨蔓藤 (161) at a click, as the quest scripts hand out their things (14_6, once while none are held).
+       */
+      private static function meteorVine(info:SceneInfo):void
+      {
+         var scene:SceneBase = info.scene as SceneBase;
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         if (scene == null || ts == null || !ts.isUserTaskDoing(514)) return;
+         var vine:Sprite = new Sprite();
+         vine.name = "meteorVine";
+         vine.graphics.beginFill(0xFFFFFF, 0.01);
+         vine.graphics.drawEllipse(-45, -60, 90, 120);
+         vine.graphics.endFill();
+         vine.x = 105;
+         vine.y = 150;
+         vine.buttonMode = true;
+         TipsManager.getInstance().addTips(vine, "这些蔓藤好像有点奇怪哦！");
+         vine.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            if (!ts.isUserTaskDoing(514)) return;
+            SocketClient.instance.sendXtMessage("MaterialExtension", "14_6", {ii: 161, qt: 3});
+            NewDialog.showSucceedMessage("你从树上取下了3根流星雨蔓藤！");
+         });
+         scene.container.addChild(vine);
+      }
+
+      /**
+       * 天空大陆's 七色花 (haiwen1): the room of August 2012 takes the 彩虹预言者 (117) away when it opens and no
+       * longer wires its flower (HaiWen1.initRainbow is never called), so nothing called her back; the quests of
+       * 海文花园 ask for her (天空指针: "记得要用七色花才能呼唤出彩虹预言者！"). As initRainbow did: a click on the
+       * flower plays it and the two prisms after it, then she stands at 265,405.
+       */
+      private static function rainbowFlower(info:SceneInfo):void
+      {
+         var scene:SceneBase = info.scene as SceneBase;
+         var bg:DisplayObjectContainer = scene ? scene.backGround as DisplayObjectContainer : null;
+         var flower:MovieClip = bg ? bg.getChildByName("flower") as MovieClip : null;
+         if (flower == null) return;
+         flower.buttonMode = true;
+         var played:Boolean = false;
+         var then:Function = function(mc:MovieClip, next:Function):void
+         {
+            if (mc == null) { next(); return; }
+            mc.addFrameScript(mc.totalFrames - 1, function():void { mc.stop(); mc.addFrameScript(mc.totalFrames - 1, null); next(); });
+            mc.gotoAndPlay(2);
+         };
+         flower.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            if (played) return;
+            played = true;
+            then(flower, function():void
+            {
+               then(bg.getChildByName("prism1") as MovieClip, function():void
+               {
+                  then(bg.getChildByName("prism2") as MovieClip, function():void
+                  {
+                     var npc:Object = npcService();
+                     if (npc != null) npc.addNpcToScene(117, 1, 0, 265, 405);
+                  });
+               });
+            });
+         });
+      }
+
+      /**
+       * 名画家小屋 (yishuzhidu4) and 意想不到的相遇 (759): the room of December 2012 lost what the quest of February
+       * 2012 did there. The quest's script (taskext/task759) still lays out the 螺丝起 on the toolbox (208; "工具箱上
+       * 有把螺丝起" in its walkthrough) in Task763Initialler.initFindScene, but that initialler's init is empty; and
+       * the room's 小屋密室 button now leads straight in, its 六芒星之锁 (HexagonGame, still in the room's file) no
+       * longer shown, so 巴斯's "765_OpenDoor" opens nothing and Task765Initialler waits for "numGameSucc" in vain.
+       * As initFindScene: while 763 is being done the 螺丝起 lies at 830,405 and a click picks it up (14_6, as its
+       * GatherClient.collectItem); "765_OpenDoor" shows the lock, and solving it sends "numGameSucc".
+       */
+      private static function artistHouse(info:SceneInfo):void
+      {
+         listen();
+         if (!houseListening)
+         {
+            houseListening = true;
+            TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_ADD, function(e:TaskEvent):void
+            {
+               try
+               {
+                  if (e.params && e.params.t && int(e.params.t.taskId) == 763) screwdriver(true);
+               }
+               catch (err:Error) { RLog.error("scene patch screwdriver", err); }
+            });
+         }
+         screwdriver();
+      }
+
+      private static var houseListening:Boolean;
+
+      /** added: the step was just added (the task service may not count it as being done yet). */
+      private static function screwdriver(added:Boolean = false):void
+      {
+         var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
+         var scene:SceneBase = info ? info.scene as SceneBase : null;
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         if (scene == null || ts == null || info.sceneName != "yishuzhidu4" || !(added || ts.isUserTaskDoing(763))) return;
+         if (scene.foreGround.getChildByName("item_208") != null) return;
+         var cls:String = "mmo.task759.Screwdriver";
+         var item:Sprite = null;
+         try
+         {
+            if (ApplicationDomain.currentDomain.hasDefinition(cls)) item = new (ApplicationDomain.currentDomain.getDefinition(cls) as Class)() as Sprite;
+         }
+         catch (e0:Error) {}
+         if (item == null)
+         {
+            item = new Sprite();
+            item.graphics.beginFill(0xFFFFFF, 0.01);
+            item.graphics.drawEllipse(-30, -20, 60, 40);
+            item.graphics.endFill();
+         }
+         item.name = "item_208";
+         item.x = 830;
+         item.y = 405;
+         item.buttonMode = true;
+         TipsManager.getInstance().addTips(item, "螺丝起");
+         item.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            e.stopImmediatePropagation();
+            if (item.parent) item.parent.removeChild(item);
+            SocketClient.instance.sendXtMessage("MaterialExtension", "14_6", {ii: 208, qt: 1});
+            NewDialog.showSucceedMessage("你在工具箱上找到了一把螺丝起！");
+         });
+         scene.foreGround.addChild(item);
+         RLog.log("scene patch: 螺丝起 laid out" + (getQualifiedClassName(item).indexOf("Screwdriver") >= 0 ? "" : " (as a hotspot)"));
+      }
+
+      /**
+       * 初入艺术之都 (729) in the 家具店: its script lays the WELCOME横幅 (task729 hengfu2) at 750,380, inside the button
+       * of the room's lift of December 2012 (btnLadder, 702–919 across the stage), and the 电子屏风 (pingfeng2) at
+       * 500,450, under the 彩虹泡泡珠 table, which take the clicks. While the step is being done they lie on free
+       * floor nearby (650,380 and 440,380).
+       */
+      private static function shopThings(info:SceneInfo):void
+      {
+         var scene:SceneBase = info.scene as SceneBase;
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         if (scene == null || ts == null || !ts.isUserTaskDoing(745)) return;
+         var until:int = getTimer() + 15000;
+         var moved:int = 0;
+         var look:Function = function(e:Event):void
+         {
+            var c:DisplayObjectContainer = scene.container as DisplayObjectContainer;
+            var done:Boolean = getTimer() > until || SceneManager.getInstance().loadedSceneInfo != info;
+            for (var i:int = 0; !done && c != null && i < c.numChildren; i++)
+            {
+               var d:DisplayObject = c.getChildAt(i);
+               var cn:String = getQualifiedClassName(d);
+               if (cn.indexOf("hengfu2") >= 0 && d.x > 700) d.x = 650;
+               else if (cn.indexOf("pingfeng2") >= 0 && d.y > 420) { d.x = 440; d.y = 380; }
+               else continue;
+               moved++;
+            }
+            if (moved >= 2) done = true;
+            if (done) scene.removeEventListener(Event.ENTER_FRAME, look);
+         };
+         scene.addEventListener(Event.ENTER_FRAME, look);
+      }
+
+      /**
+       * 达斯特要塞 (aolafight1, the 奥拉大战纪念馆 of December 2012) and 成为特别行动侦察队 (928): step 930's script
+       * (Task930Initialler) shoots at the room's gate (backGround "mcgate") while the 哨岗's lights sweep, then asks
+       * for the password; the room of December 2012 has no such gate, and the script stops at it (#1009). While 930
+       * is being done a gate stands over the room's way to 要塞一层 (et2, 810,215; the script's own mask covers
+       * 780–930 × 210–410), named so the script finds it.
+       */
+      private static function fortressGate(info:SceneInfo):void
+      {
+         var scene:SceneBase = info.scene as SceneBase;
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         if (scene == null || ts == null || !ts.isUserTaskDoing(930)) return;
+         var bg:DisplayObjectContainer = scene.backGround as DisplayObjectContainer;
+         if (bg == null || bg.getChildByName("mcgate") != null) return;
+         var gate:MovieClip = new MovieClip();
+         gate.name = "mcgate";
+         gate.graphics.lineStyle(3, 0xFF4040, 0.8);
+         gate.graphics.beginFill(0xFF2020, 0.18);
+         gate.graphics.drawRoundRect(0, 0, 130, 190, 18, 18);
+         gate.graphics.endFill();
+         gate.x = 790;
+         gate.y = 215;
+         TipsManager.getInstance().addTips(gate, "要塞大门");
+         bg.addChild(gate);
+      }
+
+      /**
+       * 达斯特要塞 (aolafight2) and 奥拉星反击战 (938): step 942's script (Task938Aolafight2Initialler) takes the room's
+       * door (Aolafight2.GetDoor()) for a MovieClip, but the room of December 2012 (the 奥拉大战纪念馆) gives a
+       * SimpleButton; its init stops there (#1009) before it listens for "loadGame" and the game's "pigboatwin". As
+       * the script: "loadGame" opens 海底大作战 (gamePigBoat) while 942 is being done, and winning it ends the step.
+       */
+      private static function seaBase():void
+      {
+         listen();
+         if (seaListening) return;
+         seaListening = true;
+         TaskEventDispatcher.instance.addEventListener("pigboatwin", function(e:Event):void
+         {
+            var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+            if (ts != null && ts.isUserTaskDoing(942)) TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_CLIENT_STEP, {taskId: 942}));
+         });
+      }
+
+      private static var seaListening:Boolean;
+
+      /**
+       * 达斯特要塞's 要塞迷宫 (aolafight8) and 奥拉大决战 (977): while 989 is being done, five right exits in a row lead on
+       * to the 要塞核心 (aolafight10), and after each of the first four 菲莉 stands in the way as 芭芭拉, 贝鲁特, 维克 and
+       * 小南 (the room's own talks BaBaLaTalk … XiaoNanTalk; 4399's video 奥拉大决战, January 2012); a wrong exit leads to
+       * 要塞迷宫B (aolafight9), and the count starts again. The room of December 2012 goes on after one right exit
+       * (Aolafight8.handleEnterEntracnce), its four talks left unused. The right exit is the one whose sign (tip1,
+       * tip2) shows the clockwise 数码字符圈, frame 2, as the room's initRightEntranceNo draws it.
+       */
+      private static const MAZE_RIGHT:int = 5;
+      private static const MAZE_TALKS:Array = [[35, "BaBaLaTalk"], [11, "BeiluteTalk"], [13, "WeikeTalk"], [43, "XiaoNanTalk"]];
+      private static var mazeCount:int;
+
+      private static function fortressMaze(info:SceneInfo):void
+      {
+         var bg:MovieClip = Object(info.scene).background as MovieClip;
+         if (bg == null) return;
+         mazeCount = 0;
+         mazeExit(bg, 1);
+         mazeExit(bg, 2);
+      }
+
+      private static function mazeExit(bg:MovieClip, n:int):void
+      {
+         // By the room's own names (Aolafight8.background.et1 …): the room's art has a second et1 below the one
+         // it uses, which getChildByName would find first.
+         var et:MovieClip = Object(bg)["et" + n] as MovieClip;
+         if (et == null) return;
+         // Before the room's own handler (priority 0), which it stops while the quest's maze is being walked.
+         et.addEventListener(ClickAndHitEvent.ON_CLICK_AND_HIT, function(e:Event):void
+         {
+            var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+            if (ts == null || !ts.isUserTaskDoing(989)) return;
+            e.stopImmediatePropagation();
+            var tip:MovieClip = Object(bg)["tip" + n] as MovieClip;
+            if (tip == null || tip.currentFrame != 2)
+            {
+               mazeCount = 0;
+               SceneManager.getInstance().loadScene("aolafight9");
+               return;
+            }
+            if (++mazeCount >= MAZE_RIGHT)
+            {
+               mazeCount = 0;
+               SceneManager.getInstance().loadScene("aolafight10");
+               return;
+            }
+            PlayerManager.getInstance().myPlayer.jumpTo(400, 400);
+            var right:int = Math.random() < 0.5 ? 1 : 2;
+            var tip1:MovieClip = Object(bg).tip1 as MovieClip;
+            var tip2:MovieClip = Object(bg).tip2 as MovieClip;
+            if (tip1 != null) tip1.gotoAndStop(right == 1 ? 2 : 1);
+            if (tip2 != null) tip2.gotoAndStop(right == 1 ? 1 : 2);
+            var t:Array = MAZE_TALKS[mazeCount - 1] as Array;
+            var npc:ITaskNpcService = ServiceContainer.getService(ServiceNames.TaskNpcService) as ITaskNpcService;
+            if (npc != null) npc.showNpcPanel(t[0], 989, t[1]);
+         }, false, 10);
+      }
+
+      private static function seaGame():void
+      {
+         var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         if (info == null || info.sceneName != "aolafight2" || ts == null || !ts.isUserTaskDoing(942)) return;
+         var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+         if (team != null && team.getMyTeam() != null)
+         {
+            NewDialog.showMessage("组队状态不能进入该场景！");
+            return;
+         }
+         SceneManager.getInstance().loadGame("gamePigBoat");
+      }
+
+      /**
+       * 巨人山脚's 伊尼 (371): the room (a later copy) keeps its bear (background.bear, 170 frames,
+       * s1 … s170 with their drop) and its LovePetBearAppearHandler, which brings the bear out every
+       * five minutes and, the bear clicked, starts the fight (FIGHT_WITH_RARE__PET {raceId: 371,
+       * level: 20}), but no longer starts the handler: started here ("巨人山脚 每隔五分钟可以遇到它",
+       * 百田's guide of April 2012), stopped as the room is left. 伊尼 is not among the room's
+       * wild 亚比 (tools/data/wildpets-extra.json).
+       */
+      private static function bearOfYini(info:SceneInfo):void
+      {
+         var cls:String = "mmo.scene.giantcordillera.LovePetBearAppearHandler";
+         var dom:ApplicationDomain = null;
+         try
+         {
+            var doc:* = Object(info).doc;
+            if (doc != null && doc.loaderInfo != null && doc.loaderInfo.applicationDomain.hasDefinition(cls)) dom = doc.loaderInfo.applicationDomain;
+         }
+         catch (e0:Error) {}
+         if (dom == null && ApplicationDomain.currentDomain.hasDefinition(cls)) dom = ApplicationDomain.currentDomain;
+         var bear:MovieClip = find(info.scene, "bear", 3) as MovieClip;
+         if (dom == null || bear == null)
+         {
+            RLog.stub("giantcordillera1 伊尼's bear");
+            return;
+         }
+         var handler:* = new (dom.getDefinition(cls) as Class)(bear);
+         handler.startBearApearTimer();
+         var leave:Function = function(e:Event):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+            try { handler.stopBearApearTimer(); } catch (e1:Error) {}
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+      }
+
+      /**
+       * 水晶矿洞 (aixiscene5) in 神秘的水晶矿洞 (582): its 炎冰灯 have gone out ("水晶矿洞中的炎冰灯突然间全部灭掉了",
+       * 查德: "矿洞里面的炎冰灯需要利用你的光能脉冲才能点燃"). The room of March 2012 has its two lamps lit and no
+       * darkness, and the quest's script only answers what lighting them did: "140_583_showMovie" (the
+       * footprints) and "141_586_showMovie" (雪雾怪 comes out). RECONSTRUCTED after 4399's video of the quest
+       * (神秘的水晶矿洞): the room is dark but where the player comes in; at 583 the right lamp, hit with the
+       * 光能射线 (card 1), lights the right of the room and the footprints show; at 586 the left one lights
+       * the rest and brings 雪雾怪 out. The lit parts and the lamps are where the video and the room have them.
+       */
+      private static function crystalMine(info:SceneInfo):void
+      {
+         var ts:ITaskService = ServiceContainer.getService(ServiceNames.TaskService) as ITaskService;
+         var shoot:IShootService = ServiceContainer.getService(IShootService) as IShootService;
+         if (ts == null || shoot == null || info.scene == null) return;
+         var stage:int = ts.isUserTaskDoing(583) ? 1 : (ts.isUserTaskDoing(584) || ts.isUserTaskDoing(585) || ts.isUserTaskDoing(586)) ? 2 : 0;
+         if (stage == 0) return;
+         var scene:Sprite = info.scene as Sprite;
+         var dark:Shape;
+         var lamp:Sprite = new Sprite();
+         // (A new shape each time: a filtered shape drawn again is not shown again under Ruffle.)
+         var darken:Function = function(n:int):void
+         {
+            var at:int = dark != null && dark.parent == scene ? scene.getChildIndex(dark) : scene.numChildren;
+            if (dark != null && dark.parent != null) dark.parent.removeChild(dark);
+            dark = null;
+            if (n == 0) return;
+            dark = new Shape();
+            dark.graphics.beginFill(0x000000, 0.95);
+            dark.graphics.drawRect(-200, -200, 1400, 1000);
+            // (The ellipse drawn in the same fill is a hole in it.)
+            if (n == 1) dark.graphics.drawEllipse(790 - 200, 290 - 175, 400, 350);
+            else dark.graphics.drawEllipse(640 - 440, 330 - 310, 880, 620);
+            dark.graphics.endFill();
+            dark.filters = [new BlurFilter(80, 80, 2)];
+            scene.addChildAt(dark, Math.min(at, scene.numChildren));
+         };
+         darken(stage);
+         var lampAt:Point = stage == 1 ? new Point(880, 130) : new Point(598, 127);
+         var step:int = stage == 1 ? 583 : 586;
+         var target:TargetInfo;
+         lamp.graphics.beginFill(0xFFFFFF, 0);
+         lamp.graphics.drawRect(-35, -45, 70, 90);
+         lamp.graphics.endFill();
+         lamp.name = "lamp";
+         TipsManager.getInstance().addTips(lamp, "炎冰灯");
+         var onBump:Function = function(e:ShootServiceEvent):void
+         {
+            var si:ShootInfo = e.params.shootInfo as ShootInfo;
+            if (e.params.targetInfo != target || si == null || si.from != SocketClient.instance.myUserName || si.cardId != 1) return;
+            if (!ts.isUserTaskDoing(step)) return;
+            shoot.removeEventListener(ShootServiceEvent.onBump, onBump);
+            shoot.removeTarget(ShootTargetTypes.Others, "lamp" + step);
+            if (lamp.parent != null) lamp.parent.removeChild(lamp);
+            darken(step == 583 ? 2 : 0);
+            TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_TASK_ACTION, {action: step == 583 ? "140_583_showMovie" : "141_586_showMovie"}));
+         };
+         // At 584 and 585 the right of the room stays lit; the left lamp is to be hit only at 586.
+         var arm:Function = function():void
+         {
+            if (lamp.parent != null || !ts.isUserTaskDoing(step)) return;
+            lamp.x = lampAt.x;
+            lamp.y = lampAt.y;
+            target = new TargetInfo(lamp, "lamp" + step, ShootTargetTypes.Others, lampAt);
+            scene.addChild(lamp);
+            shoot.registerDefaultTarget(target);
+            shoot.addEventListener(ShootServiceEvent.onBump, onBump);
+         };
+         arm();
+         // 586 reached in the room (飞天犬 gone): its lamp then.
+         var onStep:Function = function(e:TaskEvent):void
+         {
+            if (step == 583 && !ts.isUserTaskDoing(583) && lamp.parent == null)
+            {
+               step = 586;
+               lampAt = new Point(598, 127);
+            }
+            arm();
+         };
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_FINISH, onStep);
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_ADD, onStep);
+         var leave:Function = function(e:Event):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+            TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, onStep);
+            TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_ADD, onStep);
+            shoot.removeEventListener(ShootServiceEvent.onBump, onBump);
+            shoot.removeTarget(ShootTargetTypes.Others, "lamp583");
+            shoot.removeTarget(ShootTargetTypes.Others, "lamp586");
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+      }
+
+      /** 名画家小屋's 六芒星之锁 (the room's HexagonGame): solved, it sends "numGameSucc" for 759's script. */
+      private static function hexagonLock():void
+      {
+         var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
+         if (info == null || info.sceneName != "yishuzhidu4" || info.scene == null) return;
+         var cls:String = "mmo.scene.yishuzhidu.game.HexagonGame";
+         var dom:ApplicationDomain = ApplicationDomain.currentDomain;
+         try
+         {
+            var doc:* = Object(info).doc;
+            if (doc != null && doc.loaderInfo != null && doc.loaderInfo.applicationDomain.hasDefinition(cls)) dom = doc.loaderInfo.applicationDomain;
+         }
+         catch (e0:Error) {}
+         if (!dom.hasDefinition(cls))
+         {
+            RLog.stub("yishuzhidu4 HexagonGame");
+            return;
+         }
+         var game:* = new (dom.getDefinition(cls) as Class)();
+         game.addEventListener("onGameSucc", function(e:Event):void
+         {
+            try { game.dispose(); } catch (e1:Error) {}
+            CommonEventDispatcher.instance.dispatchEvent(new Event("numGameSucc"));
+         });
+         game.showPanel();
+      }
+
       private static function finalTemple(info:SceneInfo):void
       {
-         entryPet(info, 1292, 620, 430, "小幻", "这里是终极神殿！传说中的幻极就沉睡在这里，召唤它、挑战它吧！每天来这里签到，还能把我带回家哦！",
-            [["幻极挑战", showFinalBoss], ["签到得小幻", showXiaoHuan]], "btnFinalBoss");
+         // 幻极 and 小幻 stand in the hall, each the way into its own (RECONSTRUCTED places), without
+         // words: a click on 幻极 opens 幻极挑战 (its summon until it is called), one on 小幻 签到得小幻.
+         scenePet(info, 1328, FINAL_BOSS_AT[0], FINAL_BOSS_AT[1], "幻极", showFinalBoss, "btnFinalBoss");
+         scenePet(info, 1292, 330, 420, "小幻", showXiaoHuan, "btnXiaoHuanSign");
          if (!finalListening)
          {
             finalListening = true;
@@ -951,6 +1531,8 @@ package mmo.play.scene
       }
 
       private static var finalListening:Boolean;
+      /** Where 幻极 stands in 终极神殿 (huanfinal). */
+      private static const FINAL_BOSS_AT:Array = [470, 335];
 
       /**
        * 天启神界's 白皇殿, 龙皇殿, 雀皇殿 and 玄皇殿 (copies of 2016 and after, whose tiles of 2014 are gone): 天启四皇
@@ -1043,12 +1625,18 @@ package mmo.play.scene
        */
       private static function entryPet(info:SceneInfo, race:int, x:Number, y:Number, name:String, words:String, choices:Array, id:String):void
       {
+         scenePet(info, race, x, y, name, function():void { entryTalk(race, name, words, choices); }, id);
+      }
+
+      /** A 亚比 standing in a room under its name (id its name in the scene): a click calls open. */
+      private static function scenePet(info:SceneInfo, race:int, x:Number, y:Number, name:String, open:Function, id:String):void
+      {
          var scene:SceneBase = info.scene as SceneBase;
          if (scene == null || scene.container == null) return;
          try
          {
             var at:Point = standable(scene, x, y);
-            var pet:ScenePetAvatar = new ScenePetAvatar(race, at, function(e:MouseEvent):void { entryTalk(race, name, words, choices); }, false);
+            var pet:ScenePetAvatar = new ScenePetAvatar(race, at, function(e:MouseEvent):void { open(); }, false);
             pet.name = id;
             pet.x = at.x;
             pet.y = at.y;
@@ -1236,7 +1824,8 @@ package mmo.play.scene
       private static const ARRIVALS:Object = {
          msevenstar1: {from3to1: [120, 430], from2to1: [740, 390]},
          holysword0: {fromHolySword1: [150, 420], fromHolySword3: [640, 270]},
-         yabitrain: {fromyabistudy: [480, 380], fromactualcombat: [890, 300]}
+         yabitrain: {fromyabistudy: [480, 380], fromactualcombat: [890, 300]},
+         arenaexterior: {fromAolafight: [800, 380]}
       };
 
       public static function arrival(sceneName:String, key:String):Point
@@ -1358,6 +1947,67 @@ package mmo.play.scene
                if (e.target.name == "btnClose") main();
             });
          });
+      }
+
+      /** 圣灵星诺 as 星之崖 opened it (StarShineCity1.onClickShlxnchzh): its film the first time, then its panel. */
+      private static function showHolyNuo():void
+      {
+         var key:String = "btnShlxnchzh_firstlog_0308";
+         var main:Function = function():void
+         {
+            SimpleCustomLoader.loadSingleResource("activityres/activity130307/shlxnchzh/shlxnchzh", "mmo.activity130307.shlxnchzh.ShlxnchzhMainPanel",
+               LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+         };
+         var seen:Boolean = true;
+         try { seen = Boolean(LocalStore.getValue(key + SocketClient.instance.myUserName)); } catch (e:Error) {}
+         if (seen)
+         {
+            main();
+            return;
+         }
+         try { LocalStore.setValue(key + SocketClient.instance.myUserName, true); } catch (e2:Error) {}
+         SimpleCustomLoader.loadSingleResource("activityres/activity130307/shlxnchzh/shlxnchzh_cartoon", "mmo.activity130307.shlxnchzhcartoon.Cartoon",
+            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(cartoon:*):void { cartoon.showPanelByData({callback: main, obj: null}); });
+      }
+
+      /** 电星诺 as 星辉圣殿 opened it (StarShineCity3.onClickBtnEl): its story the first time, then its panel. */
+      private static function showElectricNuo():void
+      {
+         if (inTeam("组队状态不能参加“摇滚吧！电星诺！”哦！")) return;
+         var main:Function = function():void
+         {
+            SimpleCustomLoader.loadSingleResource("activityres/activity130321/dianxingnuo/electricity_main", "mmo.activity130321.dianxingnuo.ElectricMain",
+               LoadingSpriteType.DIALOG, "加载中……", function(panel:*):void { panel.showPanel(); });
+         };
+         var seen:Boolean = true;
+         try { seen = Boolean(LocalStore.getValue("ELECTRIC_OPEN")); } catch (e:Error) {}
+         if (seen)
+         {
+            main();
+            return;
+         }
+         try { LocalStore.setValue("ELECTRIC_OPEN", true); } catch (e2:Error) {}
+         SimpleCustomLoader.loadSingleResource("activityres/activity130321/dianxingnuo/electricity_story", "mmo.activity130321.dianxingnuo.ElectricStory",
+            LoadingSpriteType.DIALOG, "加载中……", function(story:*):void { story.showPanelByData({fuc: main}); });
+      }
+
+      /** 星诺守护 as 日月星殿 opened it (StarShineCity4: its main panel, which plays its own film the first time). */
+      private static function showTutelary():void
+      {
+         SimpleCustomLoader.loadSingleResource("activityres/activity130328/xingnuotutelary/xingnuotutelarymainpanel", "mmo.activity130328.xingnuotutelary.XingNuoTutelaryMainPanel",
+            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanel(); });
+      }
+
+      /**
+       * 圣灵星诺's 圣灵力量 (activity130307/shlxnchzh: LeaveConfirmPanel sends the player to 机械废墟 or 发明港口
+       * with Shlxnchzh_effectIndex in the room's SceneExtInfo): that room plays its game, the IResourceService
+       * shlxnchzh_sceneres (the later scene list that named it is lost).
+       */
+      private static function holyPower(info:SceneInfo):void
+      {
+         var ext:SceneExtInfo = info.extInfo as SceneExtInfo;
+         if (ext == null || !ext.hadUsed("Shlxnchzh_effectIndex")) return;
+         roomRes("activityres/activity130307/shlxnchzh/shlxnchzh_sceneres", "mmo.activity130307.shlxnchzhres.ShlxnchzhResDocClass", "shlxnchzh");
       }
 
       /** In a team: its words shown (the activities that may not be played in one). */

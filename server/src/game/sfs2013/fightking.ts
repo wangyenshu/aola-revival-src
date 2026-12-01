@@ -44,6 +44,7 @@ import { addActFight, type Battle, type Msg } from "./battle.ts";
 import type { PetOwner, PetRecord } from "./pets.ts";
 import type { World, XtContext } from "./server.ts";
 import { eggNow } from "./sevenstar.ts";
+import { isDoing, QUEST_EGG_BAGS, type TaskOwner } from "./tasks.ts";
 
 export const WAR_SOUL = 509;
 export const ORDERS_PER_DAY = 5;
@@ -384,6 +385,16 @@ export function installFightKing(world: World, deps: WushenDeps): void {
     const o = await deps.me(ctx);
     const bag = GIFT_BAGS[id];
     const r = recOf(o);
+    // A quest's 亚比蛋 (tasks.ts QUEST_EGG_BAGS), once, while its step is being done.
+    const quest = QUEST_EGG_BAGS[id];
+    if (quest) {
+      if ((r.bags ?? []).includes(id) || !isDoing(o as TaskOwner, quest.step)) return ctx.reply({ res: 0 }, "68_5");
+      (r.bags ??= []).push(id);
+      const eggs = (((o as { items?: Record<string, Record<string, number>> }).items ??= {})["5"] ??= {});
+      eggs[String(quest.egg)] = (eggs[String(quest.egg)] ?? 0) + 1;
+      await deps.save(o);
+      return ctx.reply({ res: 1 }, "68_5");
+    }
     if (!bag || (r.bags ?? []).includes(id)) return ctx.reply({ res: 0 }, "68_5");
     (r.bags ??= []).push(id);
     o.score = (o.score ?? 0) + bag.score;

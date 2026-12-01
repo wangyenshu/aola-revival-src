@@ -24,8 +24,12 @@ package mmo.task140
     * 亚比研究中心 for 142/144, to HELLO学院 for 146/147; starlandcopy and
     * toolshopcopy: to 米娜 for 143); 米娜's "买亚比球就来找我吧！" and the
     * catching hint are from the screenshots of the December 2011
-    * walkthrough; the rest of the words are RECONSTRUCTED. Era film:
-    * task152res_hellouse0–2 (what the HELLO can do).
+    * walkthrough; HELLO's words about the experience it hands out are those
+    * of 4399's video 奥拉新手&勇气勋章 (video_5527, the newbie quest of 2011,
+    * where HELLO says them as it is given); 贝鲁特 greets with his own line of
+    * the 2013 data (task/tasknpcdefine) and the quest's button; where no
+    * screenshot or video shows a line, HELLO says the task panel's text with
+    * 好的。 Era film: task152res_hellouse0–2 (what the HELLO can do).
     *
     *   142  亚比研究中心 (yabistudy, standing in for yabistudycopy): 贝鲁特
     *   143  道具店 copy: buy 5 普通亚比球 from 米娜
@@ -67,11 +71,10 @@ package mmo.task140
          {
             case 142:
                if (s == "yabistudy") beirut("142", <config>
-                     <context npcId="11" iconId="1" str="哈！你就是#username#吧！欢迎来到亚比研究中心！">
-                        <choice str="贝鲁特博士好！">
-                           <context npcId="11" iconId="1" str="想要拥有更多的亚比伙伴，就要学会捕捉亚比。捕捉亚比要用到亚比球。"/>
-                           <context npcId="11" iconId="1" str="你先去流星购物街的道具店，找米娜买5个亚比球吧！">
-                              <choice str="好的，我这就去！" taskId="142" nextScene="starlandcopy"/>
+                     <context npcId="11" iconId="1" str="亚比的潜力无穷大，只有方法得当，可以引发奇迹。">
+                        <choice str="贝鲁特博士的指导">
+                           <context npcId="1" str="到流星购物街，找道具店的米娜，购买5个亚比球吧！">
+                              <choice str="好的。" taskId="142" nextScene="starlandcopy"/>
                            </context>
                         </choice>
                      </context>
@@ -83,8 +86,7 @@ package mmo.task140
                   var mina:int = s == "toolshopcopy" ? 301 : 3;
                   var x:XML = <config>
                         <context npcId="301" str="买亚比球就来找我吧！">
-                           <choice str="我要买5个亚比球！" action="t143_buy"/>
-                           <choice str="我再看看。"/>
+                           <choice str="好的。" action="t143_buy"/>
                         </context>
                      </config>;
                   x.context.@npcId = mina;
@@ -93,11 +95,10 @@ package mmo.task140
                break;
             case 144:
                if (s == "yabistudy") beirut("144", <config>
-                     <context npcId="11" iconId="1" str="亚比球都买回来了吗？很好！现在我来教你捕捉亚比的技巧。">
-                        <choice str="请博士指教！">
-                           <context npcId="11" iconId="1" str="在战斗中，先削弱对方亚比的体力。对方亚比的体力越少，捕捉就越容易成功！"/>
-                           <context npcId="11" iconId="1" str="然后点击「捕捉」，选好亚比球扔出去就可以啦！">
-                              <choice str="我记住了！" taskId="144"/>
+                     <context npcId="11" iconId="1" str="亚比的潜力无穷大，只有方法得当，可以引发奇迹。">
+                        <choice str="贝鲁特博士的指导">
+                           <context npcId="1" str="到异空间的艾夕区捕捉一只朵朵兔吧！如果实在捉不到，就请教一下贝鲁特吧！">
+                              <choice str="好的。" taskId="144"/>
                            </context>
                         </choice>
                      </context>
@@ -105,15 +106,15 @@ package mmo.task140
                break;
             case 145:
                if (s == "yabistudy") beirut("145", <config>
-                     <context npcId="11" iconId="1" str="学会捕捉亚比，就要去实践一下了！到异空间艾夕区的冰河瀑布，捉一只朵朵兔试试吧！">
-                        <choice str="出发！" nextScene="aixiscene2"/>
+                     <context npcId="1" str="到异空间的艾夕区捕捉一只朵朵兔吧！如果实在捉不到，就请教一下贝鲁特吧！">
+                        <choice str="好的。" nextScene="aixiscene2"/>
                      </context>
                   </config>);
                else if (s == "aixiscene2")
                {
                   sayOnce("145hint", 1, <config>
                         <context npcId="1" str="朵朵兔很容易捕捉，扔扔亚比球就可以！点它一下就能开始战斗，先打掉它一些体力再捕捉吧。">
-                           <choice str="知道了！"/>
+                           <choice str="好的。"/>
                         </context>
                      </config>);
                   pointAtDuoduotu(20);
@@ -121,25 +122,24 @@ package mmo.task140
                break;
             case 146:
                if (s == "helloschoolcopy" || s == "helloschool") prof("146", s, <config>
-                     <context npcId="300" str="你就是#username#吧？我是HELLO学院的院长普伦博士。">
-                        <choice str="普伦博士好！">
-                           <context npcId="300" str="HELLO是奥拉星上一种特殊的生物，以奥拉能量晶石为食。它们在HELLO学院学习以后，能帮助奥拉人照顾和训练亚比。"/>
-                           <context npcId="300" str="这只HELLO以后就跟着你啦，它会是你的小管家和生活小帮手！">
-                              <choice str="谢谢普伦博士！" action="t146_hello"/>
-                           </context>
-                        </choice>
+                     <context npcId="1" str="去科学院的HELLO学院看看普伦博士想要教给你些什么吧！">
+                        <choice str="好的。" action="t146_hello"/>
                      </context>
                   </config>);
-               else if (s == "aixiscene2") sayOnce("146go", 11, <config>
-                     <context npcId="11" iconId="1" str="干得好，你已经学会捕捉亚比了！去科学院的HELLO学院看看普伦博士想要教给你些什么吧！">
-                        <choice str="好的！" nextScene="sciencecopy"/>
+               else if (s == "aixiscene2") sayOnce("146go", 1, <config>
+                     <context npcId="1" str="去科学院的HELLO学院看看普伦博士想要教给你些什么吧！">
+                        <choice str="好的。" nextScene="sciencecopy"/>
                      </context>
                   </config>);
                break;
             case 147:
                if (s == "helloschoolcopy" || s == "helloschool") prof("147", s, <config>
-                     <context npcId="300" str="对了，HELLO还会帮你把战斗中获得的经验分配给亚比哦！">
-                        <choice str="真的吗？快教教我！" action="t147_comic"/>
+                     <context npcId="1" str="主人，我们获得了很多奖励和经验哦！经验可以使亚比变得更加强大。">
+                        <choice str="原来亚比是依靠经验来成长的呀！">
+                           <context npcId="1" str="对！快按照箭头指示，点击我来给亚比分配经验吧！">
+                              <choice str="好！我来试试看是不是真的这么厉害！" action="t147_comic"/>
+                           </context>
+                        </choice>
                      </context>
                   </config>);
                break;
@@ -157,7 +157,8 @@ package mmo.task140
       private function prof(key:String, s:String, xml:XML):void
       {
          var id:int = s == "helloschoolcopy" ? 300 : 14;
-         for each (var c:XML in xml..context) c.@npcId = id;
+         // 普伦博士's own lines take his id; HELLO's (npcId 1) stay.
+         for each (var c:XML in xml..context) if (String(c.@npcId) != "1") c.@npcId = id;
          setTalk(id, xml);
          delay(600, function():void { sayOnce(key, id, xml); });
       }
@@ -178,13 +179,11 @@ package mmo.task140
                var id:int = scene == "helloschoolcopy" ? 300 : 14;
                RComic.play("taskres/task152res_hellouse" + c, "mmo.task152.HelloUseMc" + c, function():void
                {
-                  var x:XML = <config>
-                        <context npcId="300" str="学会了吗？好了，快去指挥中心向司令官麦哲伦报告吧！">
-                           <choice str="是！" taskId="147" nextScene="maintown2"/>
+                  say(id, <config>
+                        <context npcId="1" str="主人，你已经学会给亚比分配经验咯！我们快去找司令官麦哲伦复命吧！">
+                           <choice str="好啊！！我们出发咯！" taskId="147" nextScene="maintown2"/>
                         </context>
-                     </config>;
-                  x.context.@npcId = id;
-                  say(id, x);
+                     </config>);
                });
                break;
          }
@@ -207,13 +206,11 @@ package mmo.task140
          var mina:int = scene == "toolshopcopy" ? 301 : 3;
          var done:Function = function():void
          {
-            var x:XML = <config>
-                  <context npcId="301" str="5个亚比球收好啦！快回亚比研究中心找贝鲁特博士吧！">
-                     <choice str="谢谢米娜！" taskId="143" nextScene="sciencecopy"/>
+            say(mina, <config>
+                  <context npcId="1" str="买完亚比球，就去亚比研究中心找贝鲁特吧！">
+                     <choice str="好的。" taskId="143" nextScene="sciencecopy"/>
                   </context>
-               </config>;
-            x.context.@npcId = mina;
-            say(mina, x);
+               </config>);
          };
          if (ballsOwned() >= 5)
          {

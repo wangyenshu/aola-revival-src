@@ -259,12 +259,13 @@ package mmo.tasknpc
       {
          var n:XML = node;
          if (n == null) { finish(null); return; }
-         if (String(n.@str) == "")
+         if (String(n.@str) == "" && n.choice.length() == 0)
          {
-            // A context without words only carries an action (2013: isNoTalk).
-            var a:String = String(n.@action);
-            finish(null);
-            if (a) action(a);
+            // A context without words or answers only carries on (2013: isNoTalk): its action, and its
+            // taskId (a step done without words: 4399's video 摧毁雷霆光罩, after the films of running
+            // away). One with answers is shown with them (2011's quest talks: 猫王艾维斯's in 4399's video
+            // 沙漠中的夜眼风魔).
+            finish(n);
             return;
          }
          if (String(n.@npcId) != "") npcId = int(n.@npcId);
@@ -332,11 +333,9 @@ package mmo.tasknpc
          var nested:XMLList = c.context;
          if (nested.length() > 0)
          {
-            if (String(nested[0].@str) == "")
+            if (String(nested[0].@str) == "" && nested[0].choice.length() == 0)
             {
-               var silent:String = String(nested[0].@action);
-               finish(null);
-               if (silent) action(silent);
+               finish(nested[0]);
                fireChoice(c);
                return;
             }

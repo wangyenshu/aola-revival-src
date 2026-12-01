@@ -24,7 +24,8 @@ form from a little below the level it evolves at, a rare one a little higher.
 Written (百田's data, so into the rebuilt root and rebuild/gen, not git):
 
   <rebuilt>/www.9aola.com/revival/wildpets.json
-      {"<scene>": [{"raceId", "min", "max", "common" (0 rare), "rate" (% for rares)}]}
+      {"<scene>": [{"raceId", "min", "max", "common" (0 rare), "rate" (% for rares),
+                    "hours" (optional: [from, to), the China hours a rare is met in)}]}
   <gen>/wildpet/mmo/wildpet/WildPetLocationMap.as      scene -> [Point x4]
   <gen>/petfight/mmo/petfightnew/BackgroundMap.as      scene -> [class, file]
 
@@ -208,7 +209,10 @@ def main(argv=None) -> None:
         extra = json.load(open(a.extra, encoding="utf-8"))["rooms"]
         for room, d in extra.items():
             for e in d.get("pets", []):
-                wild.setdefault(room, {})[str(e["raceId"])] = {k: int(e[k]) for k in ("raceId", "min", "max", "common", "rate")}
+                w = {k: int(e[k]) for k in ("raceId", "min", "max", "common", "rate")}
+                if e.get("hours"):
+                    w["hours"] = [int(h) for h in e["hours"]]  # a rare met in those hours only (China time)
+                wild.setdefault(room, {})[str(e["raceId"])] = w
             if d.get("points"):
                 points[room] = [(int(x), int(y)) for x, y in d["points"]]
             keep.add(room)

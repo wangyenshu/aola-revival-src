@@ -11,7 +11,10 @@ package mmo.task150
     * server). The walkthrough of December 2011 ends here: "最后，回到指挥中心向
     * 司令官麦哲伦汇报，新手任务就完成了。真正的探险正等待着我". The era comic
     * task147res_reword0–2 (version 130117) is the ceremony that ends it: 麦哲伦
-    * gives the 奥拉勇士勋章. The words are RECONSTRUCTED.
+    * gives the 奥拉勇士勋章. 麦哲伦 greets as he did in January 2012 (4399's
+    * video 奥拉大决战) with the quest's button; HELLO's way back and 麦哲伦's
+    * last words are those of 4399's video 奥拉新手&勇气勋章 (video_5527, the
+    * newbie quest of 2011, which ends the same way: 艾夕区's 辉之碎片, then off).
     *
     *   152  指挥中心: report to 麦哲伦; the ceremony; 任务完成
     */
@@ -30,8 +33,8 @@ package mmo.task150
          if (scene == "maintown2")
          {
             var x:XML = <config>
-                  <context npcId="9" iconId="1" str="#username#，你回来了！看来你已经学到了不少本领。">
-                     <choice str="报告司令官，我已经准备好了！" action="t152_ceremony"/>
+                  <context npcId="9" iconId="1" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。">
+                     <choice str="新手任务" action="t152_ceremony"/>
                   </context>
                </config>;
             addNpc(MAGELLAN[0], MAGELLAN[1], MAGELLAN[2], MAGELLAN[3]);
@@ -39,8 +42,8 @@ package mmo.task150
             delay(600, function():void { sayOnce("152", 9, x); });
          }
          else sayOnce("152go", 1, <config>
-               <context npcId="1" str="司令官麦哲伦在指挥中心等你的报告呢！">
-                  <choice str="回指挥中心" nextScene="maintown2"/>
+               <context npcId="1" str="主人，快按照箭头的提示，点击地图，到达飞船上的指挥中心吧！">
+                  <choice str="好的！" nextScene="maintown2"/>
                </context>
             </config>);
       }
@@ -59,8 +62,12 @@ package mmo.task150
          RComic.play("taskres/task147res_reword" + c, "mmo.task147.RewordMc" + c, function():void
          {
             say(9, <config>
-                  <context npcId="9" iconId="1" str="从今天起，你就是奥拉星的小勇士了！HELLO会帮你把奖励的经验分给亚比。真正的探险正等待着你！">
-                     <choice str="是！司令官！" action="t152_end"/>
+                  <context npcId="9" iconId="1" str="传送核心发现艾夕区有辉之碎片的能量反应，相信你一定会有所发现的！">
+                     <choice str="我一定会找回我们的辉之碎片！">
+                        <context npcId="9" iconId="1" str="接下来的征程，就要靠自己勇敢去探索了！勇士，出发吧！">
+                           <choice str="我一定会时刻锻炼自己！成为合格的奥拉勇士！" action="t152_end"/>
+                        </context>
+                     </choice>
                   </context>
                </config>);
          });

@@ -123,8 +123,9 @@ package mmo.dailyactivity
          ["dreamhouse", "年兽", 10493, "Boss10493", 480, 320, "film", "BossMovie10493", 242, "dreamhouseTeamboss", "std", "10493:100"],
          // 多古拉伯爵, the 万圣节守护者 of 2012: its card of the 守护者 calendar (dailyactivitybossres/boss1266,
          // 24 October 2012) names 挑战地点 奥拉之树, 10月26日—11月1日. Its picture in the scene is lost: it
-         // stands dressed as its 亚比; forms and levels RECONSTRUCTED (its boss rows 11267 and 21267).
-         ["aolatree", "多古拉伯爵", 11267, "Boss11267", 700, 350, "ask", null, 0, null, "one", "11267:80,21267:100"],
+         // stands dressed as its 亚比. Lv100, with its two 南瓜车车 (Lv100) all at once, as its players
+         // remember the fight (the server's BOSS_TOGETHER).
+         ["aolatree", "多古拉伯爵", 11267, "Boss11267", 700, 350, "ask", null, 0, null, "one", "11267:100"],
          // 奥弗, the 万圣节守护者 of 2013: its card (dailyactivitybossres/boss1786, 23 October 2013) names
          // 挑战地点 主题公园, 全天. Its picture in the scene is lost: dressed as its 亚比, on the park's
          // empty platform of pillars; forms and levels RECONSTRUCTED (its boss rows 11786 and 21786).
@@ -151,7 +152,7 @@ package mmo.dailyactivity
          // then 野绿战魂 (no place named), fought one after another (the server's STAR_HUNT); dressed as
          // their 亚比. 夜眼风魔 stood in 风暴之眼, as players remember; the other rooms of each area and the
          // spots are RECONSTRUCTED (in 奇迹冰殿, by the tree, on the shore, 火山山口, 雷鸣山丘, 机械废墟,
-         // 天空大陆, 暮光禁地).
+         // 天空大陆 (off 卡卡's spot, 寻找音符's), 暮光禁地).
          ["aixiscene4", "伊莎女王", 10039, "Boss10039", 560, 300, "ask", null, 0, null, "one", "10039:20"],
          ["siwude4", "蓝鹰斗士", 10084, "Boss10084", 440, 430, "ask", null, 0, null, "one", "10084:30"],
          ["woerte1", "歌拉迪", 10075, "Boss10075", 520, 330, "ask", null, 0, null, "one", "10075:40"],
@@ -159,7 +160,7 @@ package mmo.dailyactivity
          ["leiming3", "法拉帝", 10162, "Boss10162", 560, 380, "ask", null, 0, null, "one", "10162:60"],
          ["suolide3", "夜眼风魔", 10081, "Boss10081", 540, 290, "ask", null, 0, null, "one", "10081:65"],
          ["bite1", "机甲勇士", 10123, "Boss10123", 600, 340, "ask", null, 0, null, "one", "10123:70"],
-         ["haiwen1", "暗夜卡伦和彩羽贝拉", 10132, "Boss10132", 540, 420, "ask", null, 0, null, "pair", "10132:75,10129:75"],
+         ["haiwen1", "暗夜卡伦和彩羽贝拉", 10132, "Boss10132", 770, 420, "ask", null, 0, null, "pair", "10132:75,10129:75"],
          ["haiwen4", "野绿战魂", 10701, "Boss10701", 640, 470, "ask", null, 0, null, "one", "10701:80"],
          ["whitenight1", "蓝羽灵者", 31394, "Boss31394", 757, 456, "garden", "dailyactivity/dailyboss31394|mmo.dailyactivity.GardenPanel", 882, "boss", "garden", "31394:60,21394:80,11394:100"]
       ];
@@ -175,6 +176,16 @@ package mmo.dailyactivity
       /** Bosses whose picture dailyactivity/dailyboss<file> is lost (they stand dressed as their 亚比): not asked for. */
       private static const NO_PICTURE:Object = {"10884": true, "11190": true, "10995": true, "11267": true, "10039": true, "10084": true, "10075": true,
          "10066": true, "10162": true, "10081": true, "10123": true, "10132": true, "10701": true};
+
+      /**
+       * 星际寻宝's bosses standing where their own NPC does, there with its quests (摩格, 75, in 火山山口,
+       * 摩格的三个愿望's; 伊莎女王, 201; 夜眼风魔, 34; 机甲勇士, 98): one of each in the room, the NPC, his
+       * talk offering the challenge (TaskNpcService.standFor). [boss -> NPC]
+       */
+      private static const STAND_INS:Object = {"10066": 75, "10039": 201, "10081": 34, "10123": 98};
+
+      /** The choices given to NPCs standing in for bosses in this room: [npc, action]. */
+      private var standIns:Array = [];
 
       private var shown:Array = [];
       /** The boss last clicked: the talks' 挑战 fight it. */
@@ -235,6 +246,7 @@ package mmo.dailyactivity
          catch (pe:Error) { RLog.error("planet activities", pe); }
          for each (var b:Object in bossesOf(String(info.sceneName)))
          {
+            if (STAND_INS[b.file] != null && standIn(b, int(STAND_INS[b.file]))) continue;
             // The book of 黑夜童心 lies on the table: the boss's picture (the same book, which
             // opens and lets 童心 out) goes over the scene, as the later module put it
             // (foreGround). The scene's own book stays where it is under it, so the book is
@@ -261,6 +273,25 @@ package mmo.dailyactivity
                if (b.kind == "clock") keepSceneItem(b, info.scene, "eess");
             }
          }
+      }
+
+      /** The boss's NPC stands for it, with the challenge in his talk (STAND_INS). */
+      private function standIn(b:Object, npc:int):Boolean
+      {
+         var ns:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
+         if (ns == null) return false;
+         try
+         {
+            ns.addNpcInteraction(npc, "【星际寻宝】挑战" + b.name, "standin_boss" + b.file);
+            standIns.push([npc, "standin_boss" + b.file]);
+            Object(ns).standFor(npc);
+         }
+         catch (e:Error)
+         {
+            RLog.error("stand-in " + b.name, e);
+            return false;
+         }
+         return true;
       }
 
       /** A pair's figures (its name "A和B", one form each), side by side; b.hits: each. */
@@ -521,6 +552,9 @@ package mmo.dailyactivity
             catch (e:Error) {}
          }
          shown = [];
+         var ns:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
+         for each (var si:Array in standIns) if (ns != null) try { Object(ns).removeNpcInteraction(int(si[0]), String(si[1])); } catch (re:Error) {}
+         standIns = [];
          if (!fighting) active = null;
          SocketClient.instance.removeEventListener("2303", onBattleJoined);
          panelShown = null;
@@ -942,7 +976,22 @@ package mmo.dailyactivity
 
       private function onAction(e:TaskEvent):void
       {
-         if (active == null || e.params == null) return;
+         if (e.params == null) return;
+         var said:String = String(e.params.action || "");
+         if (said.indexOf("standin_boss") == 0)
+         {
+            // A stand-in NPC's choice: its boss.
+            var here:* = SceneManager.getInstance().loadedSceneInfo;
+            for each (var sb:Object in here ? bossesOf(String(here.sceneName)) : [])
+            {
+               if ("standin_boss" + sb.file != said) continue;
+               active = sb;
+               fight();
+               return;
+            }
+            return;
+         }
+         if (active == null) return;
          // The bosses with a panel of their own (友人契约书, 岩波斗魂者) fight from it: their
          // talks' nextFight is the panel's, not a second fight from here.
          if (active.kind == "panel" || active.kind == "stone") return;
@@ -973,14 +1022,17 @@ package mmo.dailyactivity
          active.asked = int(f.race);
          // 组队挑战 (the later TeamBossInteraction's fightWithTeamBoss): a team fights the 守护者 that
          // come together all at once (雷纳瑞 and 魂斗鱼, the two 浮云尊者, 伊泽 and 迦娜, 终极麦斗王 and his
-         // pigs): the battle's end is the last form's.
-         teamFight = inTeam() && TEAM_BOSSES.indexOf("," + f.race + ",") >= 0;
+         // pigs): the battle's end is the last form's. 终极麦斗王's and 多古拉伯爵's come all at once to a
+         // player alone too (TOGETHER: the server's BOSS_TOGETHER), on the team battle's page.
+         teamFight = TOGETHER.indexOf("," + f.race + ",") >= 0 || (inTeam() && TEAM_BOSSES.indexOf("," + f.race + ",") >= 0);
          if (teamFight) ipf.fightWithTeamBoss(String(f.race), int(f.index));
          else ipf.fightWithBoss(String(f.race), int(f.index));
       }
 
       /** The 守护者 a team fights together (the server's battle.ts TEAM_BOSSES). */
       private static const TEAM_BOSSES:String = ",10469,10472,10475,20475,11320,11322,14523,11514,11516,";
+      /** The 守护者 that come with their side all at once, whoever asks (the server's BOSS_TOGETHER). */
+      private static const TOGETHER:String = ",14523,11267,";
       private var teamFight:Boolean;
 
       private static function inTeam():Boolean
@@ -1002,10 +1054,10 @@ package mmo.dailyactivity
          var b:Object = active;
          var last:Boolean = b.form >= b.forms.length - 1 || teamFight;
          var key:String;
-         if (e.isWin && !last && (b.talks == "pig" || b.talks == "pair"))
+         if (e.isWin && !last && b.talks == "pair")
          {
-            // 终极麦斗王 and his two pigs were one team (BossTimeHelper "14523#11514#11516"):
-            // the next comes on at once, without words in between (星际寻宝's pair, 连战两个, too).
+            // 星际寻宝's pair (连战两个): the next comes on at once, without words in between.
+            // (终极麦斗王 and his two pigs, BossTimeHelper "14523#11514#11516", come all at once.)
             b.form = b.form + 1;
             var t:Timer = new Timer(1200, 1);
             t.addEventListener(TimerEvent.TIMER, function(te:TimerEvent):void { if (active == b) fight(); });
@@ -1047,6 +1099,17 @@ package mmo.dailyactivity
          {
             key = after(b, "lose");
             b.form = 0;
+         }
+         // A boss asked plainly (its talks lost: 多古拉伯爵, 奥弗) has no words between its forms: it
+         // asks at once whether to fight on, as the others' talks offer the next fight. Its forms go
+         // in a row (the server's GUARDIAN_RUN): a no leaves the next for a later click in the room;
+         // a loss or another room starts them again.
+         if (key == null && e.isWin && !last && b.kind == "ask")
+         {
+            var on:* = NewDialog.getCofirmDialog(b.name + "还没有被真正打败，要一口气接着挑战吗？");
+            on.addEventListener(ModalDialogEvent.OK, function(ev:*):void { if (active == b) fight(); });
+            on.show();
+            return;
          }
          var ns:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
          if (ns != null && key != null) ns.showNpcPanelFreely(key, int(b.npc));

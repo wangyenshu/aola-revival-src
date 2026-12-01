@@ -12,6 +12,7 @@ package mmo.fbteam.common
    import mmo.interfaces.IDispose;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.fb.FbEvent;
+   import mmo.interfaces.fb.IFbService;
    import mmo.interfaces.pet.fight.IWildPet;
    import mmo.interfaces.pet.fight.PetFightEvent;
    import mmo.play.scene.SceneManager;
@@ -147,6 +148,10 @@ package mmo.fbteam.common
             this.hasCurrentWildPet = false;
             delete this.allPetLoc[SceneManager.getInstance().loadedSceneInfo.sceneName];
             this.dispatchEvent(new FbEvent(FbEvent.ON_KILL_ALL_MONSTER,{}));
+            // REBUILT: the 2011 quest scripts of the 副本 (变异库斯特's task369 in 通幽小路) listen on IFbService, whose
+            // wanderers these rooms now keep: they hear it there too.
+            var fbs:EventDispatcher = ServiceContainer.getService(IFbService) as EventDispatcher;
+            if (fbs != null) fbs.dispatchEvent(new FbEvent(FbEvent.ON_KILL_ALL_MONSTER,{}));
          }
       }
       

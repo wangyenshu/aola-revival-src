@@ -90,6 +90,20 @@ mkdir -p "$W/activityres/activity130509/luode"
 python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe \
   --note "activity130509 luode: LocalStore.allowStore -> compileMe (aola-revival)" \
   "$(art activityres/activity130509/luode/main.swf)" "$W/activityres/activity130509/luode/main.swf%3F1210"
+# 木星诺's and 冰星诺's panels (activity130314/woodnuo, activity130321/icestar: copies of 2014–15) ask
+# LocalStore.allowStore as well: compileMe (their first-time story and films are not shown by
+# themselves; 星辉角斗场's 木星诺 plays its story first, ScenePatches). 冰星诺's heals before its fights
+# with recureAllPet(callback, true): the true dropped.
+mkdir -p "$W/activityres/activity130314/woodnuo" "$W/activityres/activity130321/icestar"
+python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe \
+  --note "activity130314 woodnuo: LocalStore.allowStore -> compileMe (aola-revival)" \
+  "$(art activityres/activity130314/woodnuo/woodnuomainpanel.swf)" "$W/activityres/activity130314/woodnuo/woodnuomainpanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe \
+  --note "activity130321 icestar entrance: LocalStore.allowStore -> compileMe (aola-revival)" \
+  "$(art activityres/activity130321/icestar/entrance.swf)" "$W/activityres/activity130321/icestar/entrance.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename allowStore=compileMe --drop-arg recureAllPet:2=2 \
+  --note "activity130321 icestar mainpanel: LocalStore.allowStore -> compileMe, recureAllPet's second argument dropped (aola-revival)" \
+  "$(art activityres/activity130321/icestar/mainpanel.swf)" "$W/activityres/activity130321/icestar/mainpanel.swf%3F1210"
 # 吃货斑比's panel (activity130502/banbi/eat) holds the screen while a 美食币 drops with the later
 # ProgressFullSprite.lockScreen / unlockScreen, which the 2013 class lacks: show / close.
 mkdir -p "$W/activityres/activity130502/banbi/eat"

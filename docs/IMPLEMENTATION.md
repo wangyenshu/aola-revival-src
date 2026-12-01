@@ -203,21 +203,22 @@ repeat a value counts as the value).
 | --- | --- |
 | `game.ts` | login replies, the player record, inventory, buying and selling, money, the 工具箱, riding, quest items |
 | `pets.ts`, `pmdata.ts` | 亚比: creation, stats, skills, experience, evolution, the bag and the 仓库 |
-| `battle.ts` | battles: wild 亚比, task 亚比, bosses, NPC challenges, 黑星堡垒, 时空隧道, 副本 fights, the 沙盒 |
+| `battle.ts` | battles: wild 亚比, task 亚比, bosses (a 守护者's forms in a row: `GUARDIAN_RUN`), NPC challenges, 黑星堡垒, 时空隧道, 副本 fights, the 沙盒 |
 | `tasks.ts` | quest progress, steps the server finishes itself, rewards |
 | `questfights.ts` | the quests' fights with a character's team (54_22 types 17, 48, 21) |
-| `clockstar.ts` | 时钟大殿's three clocks and 泽时进化 |
+| `clockstar.ts` | 时钟大殿's three clocks and 泽时进化; 泽分进化 of 飞越时间海 (54e_1 noted, the game's score, 1000 or more, evolves) |
 | `house.ts`, `plants.ts`, `zoo.ts`, `eggs.ts` | the 小屋, the 植树盆, the 动物园 and 生态园 games, the 亚比孵化器 |
 | `shoot.ts` | 射击 cards and effects (a card's effect worn by oneself, 64_6: 命运玩偶's 厄运) |
 | `minigames.ts`, `parkour.ts` | mini game scores, 斑比向前冲, 极限轰炸, 酷跑星世界, the bonus later copies of games ask of later activities (none) |
 | `fb.ts` | the 四大副本 |
 | `gyms.ts` | the 道馆 |
 | `fatedoll.ts` | 命运玩偶 of the 命运道馆: the doll's turns and prizes, the 命运 and what their 好运 pay (the dolls' fights in `battle.ts`, shots through `shoot.ts`, 表情 through the world's chat hook) |
-| `planetacts.ts`, `areafuncs.ts` | the planets' activities, the functions of the places |
+| `planetacts.ts`, `areafuncs.ts` | the planets' activities, the functions of the places; 贝琪的滑翔翼油箱 (beiqi-1–3), 我爱冰凌花 (beanOwner1/2), 小独角兽's minute (addRobotCatch 651 in unicornstar1/3) |
 | `sevenstar.ts`, `kingbosses.ts`, `fightking.ts` | 黑暗三连星 and 魔将挑战; 修罗, 凯撒 and 召唤奇灵王; 武神大陆 (their fights through `54_22` and `addActFight`) |
 | `wnking.ts` | 狼王再现 and 夜王回归 (February 2013): the 分身's fights, the 光之星 / 幽之星, 召唤狼王 / 召唤夜王, the 终极试炼 |
 | `laterquests.ts` | 天启之心's quests' 光明 / 黑暗 scale (141010Task) and the later clothes their last one asks for (not given) |
 | `starshine.ts` | 星辉之城's trials of March 2013: 燃烧吧！火星诺, 战斗吧！水星诺, 逆袭吧！数码星诺 (their 徽章 and 数码点, the fights, a 小星诺 into its 星诺, the second round) |
+| `xingnuo.ts` | 星辉之城's other 星诺 of March 2013, HolidayExtension: 圣灵星诺 (20130308_SLN*), 前进吧！木星诺！ (20130315_WN*), 机械星诺 (20130315_EN*, its 防御之门 the 54_22 handler 20130315_ENGINNUO, its 力量之门 task pet 11483), 摇滚吧！电星诺！ (130322EXN_*, handler 130322EXN), 奋起吧！冰星诺！ (130322IXN_*, handler 130322IXN: the six 迷阵's guardians, then 冰星诺), 星诺守护 (GodOfXingNuo_*, handler GodOfXingNuo: 太阳星诺, 月亮星诺); a 小星诺 of Lv30 into the line's 小诺 at Lv1 (clockstar.ts evolveAtOne). Their NPCs: ScenePatches (starshinecity1–4) |
 | `zodiac.ts` | 天界十二宫: the 天神 of each month (MemberExtension 11_12 / 11_13, a 蓝宝石's), 雷神的试炼 (MA-1228), the seven temples' 试炼 (the 天神 against the first 亚比 alone, three a week; a win raises a 天赋) |
 | `yaxi.ts` | 亚希国: 剑圣太白 (太白之剑's 伤害挑战 and its 圣剑之力, the challenge opened with 20, 剑圣太白 and its egg: 130621TaiBai) 人鱼国亲卫队 (体力, its game, the ranks, 居里公主: 20130614_HF), 贝克多芬 (命运钢琴's game, 净化晶石, the six parts: Beethoven_) and 音弗欢乐颂 (the game's 音符, the 乐谱, 音弗 caught once a day: 130614note) |
 | `majicorsair.ts` | 麻吉号: 斑比 (its egg; 吃货斑比's 美食币 and 套餐, 假面斑比's 营救 and 赞美, 狂暴斑比's fight; the evolutions, free or for 星币: BanBi_), and the bosses: 战武罗德's two 分身 and the three 刀 (their levels in the fight: 130510roder), 钢炮奥斯卡 and its weapons (130517Franky), 旋风桑吉's five tries a day and its 秒杀 after round 15 (SangJi, `Battle.deadline`) |
@@ -229,6 +230,7 @@ repeat a value counts as the value).
 | `hongming.ts` | 黑翼社's 轰鸣道馆 (November 2013): 雷霆挑战 (its 图腾's seals taking 雷霆's 绝技 away, the 对战祝福 of 鸣之封印, 131129LTC_*), 轰鸣之力 (雷霆 and 万钧 against a team: addTeamFight "handler:131129LTC_ft", only with two of the team in the room), 万钧挑战 (131129WJC_*), 莫奈向前冲 (its game's 鸣之封印 and 晶币, the wait, 131129MNR_*) and 莫奈的强者之路 (the 分身, the 试炼 told by the panel, by a game's end (hongMingGame, from ScoreManager.increaseScore), by 时空隧道's wins by floor and the 守护者's wins counted since the 试炼 was drawn; 莫仔 or 莫奈 given, 131129MNC_*) |
 | `twinmecha.ts` | 双生王国's 双生机甲 (January 2014): the free tries and the 星币 ones (DoubleChallenge2_InformBuyResult), 炽天 by 难度, the 源之烙印 of a win or a loss (DoubleChallenge2_InformDrop), their purchase, and the 炽天亚比蛋 exchange (57_8 id 475, before it the other exchanges) |
 | `domain.ts` | 地盘争夺赛 (January 2013, game/zillionaire2): its 道具 bought, a won game's 宝箱 (a game begun long enough ago, ten a day) and the 超级奖励's catch fight (type 99, handler domainBattle, the 亚比 catchable) |
+| `aolafight.ts` | 达斯特要塞's rooms (奥拉大战, June 2011: scene/aolafight1–10), SundriesExtension 70_15–70_20: 奥拉大战遗址's film once, the 拼图游戏 and 实验室用品 (1000 and 2000 经验, once a day; the 实验室用品 shut while 扑朔迷离的地图's 974–976 use the cupboard), 珠宝室遗址's five 金块 (200 晶币 each, each day). RECONSTRUCTED: the daily limits. |
 | `casekill.ts` | 幻象格杀者 (September 2013, 幻象海底): the day's draws of its five 幻境, one chosen for 星币, each 幻境 as a boss trait or the bag's stats (statusEvery, mineHeal, bagUp), the 奖励 at 1, 3 and 5 wins or for 星币 (HolidayExtension Killer_1–4, fight handler killer0913) |
 | `godice.ts` | 神兵浮岛's 神兵合体 (July 2013): 神兵小盾 (元素, 小盾's level, its five foes, 130712Shield_*), 小盾进化 (神兵阵's 神兵之源, 圣盾's weakenings, the evolution, StShield_1–9), 小奇凌强战 (its game's wins, 130726Power_*) and 圣盾奇凌王合体 (水晶 from 收集水晶's game, 圣盾奇凌王's 攻击 and 防御, the 合体, 130726Fuse_*) |
 | `macross.ts` | 时空要塞's activities of April 2014: 裂空菲洛 (its 试炼, the first two team battles with a helper, the third's 转换空间 as a boss trait, skysplitfl0411-*), 菲洛的迷阵 (mazy.ts, StrongerFeiluo140404_*), 乐酷乐酷 (方块能量, its parts, 140404Cool_*), 暗影匣 (暗影流沙 and the 沙漏, 140425DarkSpirit_*), 帝夜奇纳 (its three 幻境, the first two team battles with a helper, KingNight140425_*) |
@@ -496,13 +498,13 @@ rebuilt classes match.
 
 | Class | Purpose |
 | --- | --- |
-| `SceneManager` | loads scenes and mini games, joins the scene's server room, keeps the scene history, dispatches the scene events; stand-ins for scenes that cannot run (`STAND_INS`, `BattleZoneHub`: the 战斗星域 rooms, and the 幻灵之域 道馆 for their way out to the later 训练师广场) |
+| `SceneManager` | loads scenes and mini games, joins the scene's server room, keeps the scene history, dispatches the scene events (SCENE_RENDER too, which task977's 要塞核心 film waits for); stand-ins for scenes that cannot run (`STAND_INS`, `BattleZoneHub`: the 战斗星域 rooms, and the 幻灵之域 道馆 for their way out to the later 训练师广场) |
 | `SceneBase`, `AbstractScene`, `DocSceneBase` | the scene API the 2012–13 scenes use: layers (`background`, `obstruction`, `overlap`, `foreground`, `topground`), entry points, entrances, walk targets, wide scenes that scroll (never past their art: config.xml's width of a room whose later art is narrower, 服装店's 1475 for its 960, is cut to the art) |
 | `BigSceneBase`, `FBSceneBase`, `FlipSceneBase` | wide scenes, 副本 rooms, upside-down scenes |
 | `PathGrid` | A* on a 10 px grid of the obstruction layer, 8 neighbours, no corner cutting, the path pulled tight |
 | `Movable`, `PlayerBase`, `Player`, `ScenePlayer`, `PlayerManager` | players in the scene: walking, depth sorting, avatars, names (a scene's own figure, not a player in the room, shows none), the following 亚比; `Movable` (empty) is there because the 2012 modules that extend the scene's players name it among their classes' ancestors |
 | `MouseControlStrategy`, `ClickAndHitHelper` | click to walk; walk up to a target, then act |
-| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, NPC menus, buttons whose later handler is missing, a room's lost list of resource services (命运道馆's 命运玩偶, activity121122/fate/fatedoll; 荒之雪原's 副本's, activity140523/adventureofsnowland/snowland: started with the room, disposed as it is left); later copies' buttons for later activities hidden (试炼平台's 勇者之路, 炫光森林's 炫光武器) or sent where they went in 2012 (挑战平台's 魔方迷宫: the room cubemansion) |
+| `ScenePatches` | fixes to later scenes, applied when a scene is shown: doors moved back or drawn where later copies lost them, the 要塞迷宫's (aolafight8) five right exits of 2012 with 菲莉's four disguises while 奥拉大决战's 989 is being done, NPC menus, buttons whose later handler is missing, a room's lost list of resource services (命运道馆's 命运玩偶, activity121122/fate/fatedoll; 荒之雪原's 副本's, activity140523/adventureofsnowland/snowland: started with the room, disposed as it is left); later copies' buttons for later activities hidden (试炼平台's 勇者之路, 炫光森林's 炫光武器) or sent where they went in 2012 (挑战平台's 魔方迷宫: the room cubemansion); 巨人山脚's bear of 伊尼 started again (`bearOfYini`); 水晶矿洞's darkness and 炎冰灯 for 神秘的水晶矿洞 (`crystalMine`, RECONSTRUCTED: shoot targets for the 光能射线 that send the script's `140_583_showMovie` and `141_586_showMovie`) |
 | `PetFunctionShortcut`, `KMPlayer`, `SceneLoad_Helper`, `FunCallInfo` | main-domain classes of the lost 2013 play.swf that era and later modules name: the activities' panels' 背包, 治疗 and 仓库 (the 道馆, 玩偶迷阵, 幻极's summon), 乐乐快跑's 剧情 film (a film with none of its page buttons, 球球小黑's 准备开始, plays to its end and closes), quest 724's way to 崩坏的上古神殿 |
 
 The namespace `mmo.play.scene.revival` holds the members the revival adds
@@ -519,7 +521,7 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `play`, `login` | the boot modules |
 | `shared` | code compiled into several modules: `mmo.revival.*` (logging, JSON, base64, UI drawing, `RDef`, `RMaterialView`: a material's picture as it loads), the mod API `mmo.revival.mod` |
 | `scenes` | rebuilt scenes: 奥拉广场 and 流星购物街 (`starland`), 主题公园, 亚比研究中心, 奥拉之树, 生态园, 十字大道, 图书馆, 欢乐岛, 烈焰洞穴 (`feier4`), 崩坏的上古神殿 (`temple1`), 道具店, 奇草树林, the 沙盒 room |
-| `tasknpc`, `taskservice`, `taskdefines`, `taskextmanager`, `taskpanelnew`, `tasktransport`, `taskext` | NPCs, conversations and the quest engine; the newbie quest's scripts; the 任务 panel drawn as the 2013 one (最新探索 / 奥拉历险, places, areas and quests: `QuestBook`; a few quests filed by the revival: 挑战玄武 under 其他任务, 赤火斗士的意志 and 赤火剑的力量 in 费尔区, 纯白之翼的信念 in 奥拉星's 艺术之都, tools/gen_tasks.py `AREA_OF`); a quest whose picture is lost (the 引导's, 挑战玄武's) says so and its GO goes to the room whose script starts it |
+| `tasknpc`, `taskservice`, `taskdefines`, `taskextmanager`, `taskpanelnew`, `tasktransport`, `taskext` | NPCs, conversations and the quest engine; the newbie quest's scripts; the 任务 panel drawn as the 2013 one (最新探索 / 奥拉历险, places, areas and quests: `QuestBook`; a few quests filed by the revival: 挑战玄武 under 其他任务, 赤火斗士的意志 and 赤火剑的力量 in 费尔区, 纯白之翼的信念 in 奥拉星's 艺术之都, tools/gen_tasks.py `AREA_OF`); a quest whose picture is lost (the 引导's, 挑战玄武's) says so and its GO goes to the room whose script starts it; its 任务奖励 (`QuestBook.reward`) mirrors the server's `QUEST_REWARDS` and `STORY_REWARD` (a test compares them); `NpcTalkPanel` skips a context without words only when it has no answers either (2013's isNoTalk), and such a context still does what it carries (its action, its taskId: a step done without words, as after 摧毁雷霆光罩's films of running away) |
 | `pet`, `petpackage`, `newpetpackage`, `petwarehouse`, `petfollow`, `petride`, `peteggservice`, `pethatchegg`, `petskillmes`, `pmservice`, `petfight`, `wildpet`, `peticonservice`, `peticonfill` | 亚比 data, the 亚比 tables (PMService), the bag (and the "PetPackage" service that opens it), the 仓库, following, riding, eggs, the battle screen and battle entry, wild 亚比, 亚比 pictures |
 | `dailyactivity` | the 守护者 and event bosses, the planets' activities (a boss whose picture is lost stands as its 亚比's scene clothes, 1.8 times a player: `BossAvatar`) |
 | `shikarsky` | 猎空's 守护者之战 panel (dailyactivity/bosspanel/shikarskybosspanel, August 2013), on its art |
@@ -649,11 +651,14 @@ the 2013 libraries do not have. They are handled in these ways:
   rebuilt battle screen passes to `FIGHT_END`); 人鱼国 and 幻象海底 swim with the later
   `IMoveStateService.flyWithSuperClothes` / `cancalFlyWithSuperClothes`, and call `fly` / `walk`
   (their rooms ask `IRideService.getMyRidePetId` for -1 when no 坐骑 is ridden, as the rebuilt
-  RideService answers); 战武罗德's panel asks `LocalStore.allowStore` too (`compileMe`). And
+  RideService answers); 战武罗德's panel asks `LocalStore.allowStore` too (`compileMe`), and so do
+  木星诺's panel and 冰星诺's entrance and main panel (木星诺's story is played the first time by
+  星辉角斗场's NPC instead, under the panel's own key). And
   `abc_rename.py --drop-arg` takes a constant last argument out of the calls of a method (the push
   a nop, the call one argument fewer, the same length): 数码星诺's and 欢乐颂's panels heal with the
   later `IPetDataService.recureAllPet(callback, true)`, which the 2013 method (one argument) refused,
-  and so does 小心！桃乐丝！'s game (activity130418/bewaretaolesi) before 桃乐丝's fight.
+  and so do 小心！桃乐丝！'s game (activity130418/bewaretaolesi) before 桃乐丝's fight and 冰星诺's
+  main panel before its 迷阵's fights.
   `abc_rename.py --nop-seq` makes nops of a run of instructions (the same length): 圣盾奇凌王合体's
   panel shows the player's buffs with the later service `IBuffCache`, which the 2013
   `ServiceContainer` cannot give (its constructor threw).
@@ -702,10 +707,12 @@ The modules and the emulator read tables generated once from the decompiled
 | --- | --- | --- |
 | `rebuild/gen/tasknpc/` | `gen_npc_data.py` | NPC placement per scene, named conversations |
 | `rebuild/gen/taskdata/`, `tasknpc/TaskTalkData.as`, `rebuild/static/…/revival/tasks.json` | `gen_tasks.py` | quest definitions, starters, steps, conversations, the scene table of quest scripts |
+| `tools/data/task-supplement-2011.json`, `task-supplement-2012.json` | by hand; `2012` by `tools/task_supplement_2012.py` | quests no later table keeps: 修普森曼 and 艾尔利克's (2011), 比特区's, 海文花园's, 雷鸣大陆's, 艺术之都's and 发明岛's quests, 奥拉大战's (2010–12, to 奥拉大决战), 思伍德's 傀儡之线 and the side quests of 2011–12 (摩格的三个愿望, 炎蘑菇挡路, 恐怖！遭遇沙漠中的夜眼风魔, 虾蟹不宁的沃尔特, 沃尔特的水怪！闪光的真相, 变异库斯特, 神秘的水晶矿洞, 电击小拳仔历险记, 闷闷不乐的法拉帝, 谁动了法拉帝的电池装置, 我的伙伴烈焰鸟, the daily 欢乐越野, and 2013's 寻找音符; a wild 亚比 a step asks for is a `101` step on its species, counted by the 54_2 win): defines, starters, panel rows, scene rows, conversations (`real_lines`: word for word from 百田's screenshots and 4399's walkthrough videos; `panel_lines`: a lost line given as its task panel's step text, with an OK button; `default_lines`: a report to an NPC no video shows, as the NPC's own line of the 2013 data and the quest's button; no line made up; a script's system talks by key as `0_0_<key>`, which the rebuilt `TaskNpcService.showSystemPanel` looks up, and a script's HELLO talk by its number as `1_-<step>_hello`, which `showHelloPanel` looks up); the things their steps hand out and take back are the server's `tasks.ts` `STEP_GIFTS`, what a step gives as its script shows it `STEP_REWARDS` (欢乐越野's socks; given with the quest rewards, by `onFinish`), and a quest done once a day starts again the next (`DAILY_QUESTS`, `renewDaily` at the task list and at a start); `gen_tasks.py` takes a quest whose steps are its script's without the conversations it asks of the others (`SCRIPT_STEP_QUESTS`); the task NPCs their talks name stand where the later table puts them once `gen_npc_data.py` is run again (its `--talks` filter) |
 | `rebuild/gen/petdict/`, `revival/pets.json` | `gen_pets.py` | the 亚比 dictionary and species data: the 图鉴 rows to 2395 and the 超系 forms of those (`--top 2395 --pmdata`), and the later 亚比 of `tools/data/pets-later.json` (圣·帝伊, 星魔 …: their rows and skills from the later table, their files later copies in game/) |
 | `rebuild/gen/petdict/`, `revival/pets.json` (after `gen_pmdata.py`) | `dict_forms.py` | the 图鉴 rows of the 97 亚比 that only fight (究极 forms, 图腾, 星石, bosses' forms; not 斗魂星云棒 246, a copy of 245): name, 身高, 体重 from the later pet table, 克制 lists of their 亚比 or of their 属性, 获得方式 由X究极变身而成。 or 无法获得。 |
 | `tools/data/pets-original.json` | (by hand) | 亚比 the later table changed, as they were in 2013–14 (伊乐 1884, 圣·天伊 1896: 种族值, 光明+神秘, learnsets, the 图鉴's 克制 and 被克制 lists; from the 4399 tables of the time; 雷帝神 320: 暗黑+电, 黑化冲击波, 暴雷, 病毒入侵 and 雷神护体, 格洛's 克制 lists; 组合机器人 334: its battle row's three skills and 心技体合一; 梅卡 323: 拉贝尔幻影's 流水灯, 似水流年, 水源之力 and 拉贝尔的叹息 for the later table's four 原· skills, which left the tables): `gen_pmdata.py --original` and `gen_pets.py` put them in place of the later rows; a saved 亚比 that learnt a skill the tables no longer have gets its learnset's instead, a saved 雷帝神 drops 雷霆万钧 (麦斗司令's, which the tables keep: pets.ts RETIRED), and a saved 梅卡 swaps its 原· four one for one, slot and PP kept (REPLACED) |
 | `tools/data/skills-added.json` | (by hand) | skills of 2013 the later table lacks, ids of the revival's own from 90001 (百田's run to 36006): 组合机器人's 心技体合一 (90001, 提升自己全属性1级, 机械, 5 PP); `gen_pmdata.py --added-skills` puts them after the table's own |
+| `tools/data/pets-added.json` | (by hand) | 亚比 of 2013 the later tables lack, with the rows the generators write (gen_pmdata.py --added-pets: the species row of revival/pmdata.json; gen_pets.py: its revival/pets.json row and its 图鉴 line): 黑化之魂 (10418), the boss of the quest 黑化之魂 (step 1302 fights fightWithTaskPet(10418)); its pictures are the era peticon/peticon10418, its battle sprite the CDN's fightassets/pet10418 (enemy side only: the player's side is it turned round, as for the other fight-only 亚比); its numbers, skills, size and 克制 lists 山脉之魂's (RECONSTRUCTED). A task 亚比 with a species of its own is fought as itself (battle.ts 54_2); the 图鉴's marks (petdic.ts 54_5) reach its number, as the panel reads a mark at the 亚比's number (a card without one is drawn blank); the icon service (LaterPetIcon.OWN) gives it its own pictures, not 山脉之魂's. |
 | `revival/pmdata.json` | `gen_pmdata.py` | battle data: base stats, skills (with whom each is for, `r`, the later SkillRange), learnsets, attribute chart, experience curves; with `--upto 2395` every species of the later table to 2395, the 超系 and 究极 forms of those, the 究极 table at each line's top 等级 and the 圣域 rows (PMWeather: 圣域技能, 圣域, 特性); the skills taught outside the learnsets (`--extra-skills`: 赤羽神功秘籍's, 洛水神掌, 天启七星's 18 技能石) |
 | `rebuild/gen/petfollow/` | `gen_petclothes.py` | the walking figures (scene clothes) of the 亚比 the 2013 tables lack (`RPetClothes`: for the 亚比 that follow, the 守护者, the wild 亚比 and the 亚比 a scene puts; play.swf and the wild 亚比 module are built with it as GEN2) |
 | `rebuild/gen/wildpet/`, `revival/wildpets.json` | `gen_wildpets.py`, `map_pets.py` | wild 亚比 per room, levels, battle backgrounds |
@@ -739,7 +746,9 @@ during a battle and remembers the music switch.
 `task/tasknpc` places NPCs per scene (`SceneNpcData`), draws them from
 `tasknpc/npc<id>`, and opens conversations with choices, actions and scene
 changes. Scene NPCs are always shown; task NPCs only while a quest has a
-conversation for them. Names and greetings come from the later
+conversation for them, or while a quest's script has put them in the room (`addNpcToScene`; they stay,
+as in the later client, until it takes them out or the room is left: 谁动了法拉帝的电池装置's 法拉帝
+beside the 碎屑). Names and greetings come from the later
 `task/tasknpcdefine` data. A conversation opens under a message box already open, or, while the
 fighting layer is the one shown, on its top (a later panel kept there opens it: 烈魄's 剑之试炼).
 
@@ -941,7 +950,25 @@ on the game's server any more, nor the 超系 portraits (`pet/degeneratorsuperpo
 Wild 亚比 (`pet/wildpetservice`) walk in 126 rooms; the list per room comes
 from the November 2012 world map and the later location table, and for the
 story rooms of 风暴星系, 星辉城池, 炫光森林 and 荒之雪原's 副本 from `tools/data/wildpets-extra.json` (its sources per
-亚比); a wild 亚比 after the 2013 tables (小星诺) wears its later walking figure. The
+亚比); a wild 亚比 after the 2013 tables (小星诺) wears its later walking figure. The rares an
+activity gives (its `not_wild`: 小黑黑, 白京京, 小独角兽, 萝莉豆, 小石灵, 小白吐, 贝琪, 泽分, 泽时, 列卡,
+卡索, 阿莫, 波波嘟) are never met wild, whatever the November 2012 map names; the generator's
+inputs (the later wildpetservice and petfightnew sources) are not in the repository, so
+`revival/wildpets.json` was cut by the same rule by hand. A rare may carry `hours` ([from, to),
+China time): the server lists it in its room (54_7) and catches it (54_2) only then (`battle.ts`
+`wildAt`: 托比 and 小磁狗 14–18, 小星猴 and 小鱼儿 19–20). The rebuilt module brings some rares out
+in their own way, as the later module's `ScarePetManager`, `ScarePetAppearRules` and
+`ScarePetLocationsMap` (the `game/` copy of `pet/wildpetservice`) have it for 风暴星系: 巨人山顶's
+`FightEndStrategy` (托比 at (583, 326) after a battle won), 章鱼海湾's `RareFishStrategy` (蓝小布
+only at the last place), and 水帘洞's `timersMap` (19:00–19:14, looked at every five seconds:
+`ScarePetEvent.SCAREPETGENERATOR {RaceId: 362}` for the room's own `LittleFish`, which asks
+`PetExtension2.54e_3 {type: 0}` -> `{canFight}` and sends `54e_4` as it starts the fight: once
+a day in `dailyFights`); 水上都市, 流沙区域 and 原始林地 are told (`{RaceId}` 256, 282, 259) at every
+quarter of an hour, in its first seconds, and when a place's roll picks their rare, which is never placed. 小星猴 (禁闭之门) is RECONSTRUCTED there too (ten 生肖 characters on the
+foreground, 19:00–20:00). The rooms that bring their rare out themselves have it at rate 0: 巨人山脚
+(its bear and `LovePetBearAppearHandler`, which the later copy of the room no longer starts:
+`ScenePatches.bearOfYini` does) and 星云宝地 (its `Raining`, then `fish_pet` and the free talk
+`rain_free_talk`). The
 following 亚比 wears its walking figure (`PetClothesMap` → `skin/a0<id>`)
 or, without one, its large picture, and the 亚比装扮 it wears: the follow variable's dress
 field ("30002;30003") added to its clothes. The pieces are the 2013 ClothesData's PetClothes
@@ -1026,6 +1053,10 @@ decompiled code compiled against the 2013 libraries (`rebuild/src/shikarsky`), o
 `ScenePatches` on 光翼联盟's 联盟守护者 stand; it fights 11852 with `fightWithTaskPet` (`54_2`),
 which the server fights as the 守护者 it is (its egg with the first win, its mark 1850 in
 `54_19`'s list for the panel's 已战胜).
+A boss dressed as its 亚比 in a room where its own NPC stands (星际寻宝's 摩格, 伊莎女王, 夜眼风魔
+and 机甲勇士: `STAND_INS`) is not placed: the NPC stands for it (`TaskNpcService.standFor`, as the
+room's table places him, unless a quest's script has taken him away), and his talk offers the
+challenge (`addNpcInteraction`, shown with his quests' 【任务】 choices).
 
 The 念之塔 (黑暗念之塔) is the seals' scenes of 2011–12 (`scene/thinktowerof*`)
 with `thinktower/thinktowerservice` (the later module's code compiled
@@ -1067,7 +1098,10 @@ compiled against the 2013 interfaces, and the choose panel is rebuilt on its
 2016 art. A run goes through the later `FBLoaderService` and `FBTeamService`
 as a team of one; the rooms' own scripts run as they did. The server
 (`fb.ts`, FBExtension `fb_1` to `fb_9`, fights through `54_17`) keeps the
-rooms' 亚比 and fights, the modes, the entries a day and the rating.
+rooms' 亚比 and fights, the modes, the entries a day and the rating. Two
+events the 2011 quest scripts of 幻影冰宫 wait for are given by them (REBUILT): a room cleared of its
+wanderers is told on `IFbService` too (`FbWildPetManager`), and 冰霜断崖's 变异库斯特 gone is
+`fbaixi4_boss_go_away_end` (`FBAixi4_4BossDisappear`), as 变异库斯特 (368) wants.
 
 ### Mini games
 

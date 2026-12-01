@@ -55,3 +55,13 @@ test("task1427 names no team (念's); 大地迷城 sends type 48 {id: 2}; 魔法
   assert.equal(h3.get(await h3.call("PetExtension.54_22", { type: 21, r: "10001", l: "100" }), "54_22")!.res, false, "another 亚比");
   assert.equal(h3.get(await h3.call("PetExtension.54_22", { type: 21, r: "10699", l: "1" }), "54_22")!.res, true);
 });
+
+test("许愿星's 真实的考验 (54_22 type 27): the player's first 亚比 against its own kind, only at step 520", async () => {
+  const h = harness();
+  assert.equal(h.get(await h.call("PetExtension.54_22", { type: 27 }), "54_22")!.res, false, "not before the step");
+  skipTo(h.o, 520, 1);
+  const out = await h.call("PetExtension.54_22", { type: 27 });
+  assert.equal(h.get(out, "54_22")!.res, true);
+  const views = JSON.stringify(out);
+  assert.ok(views.includes('"r":1300') || views.includes('"raceId":1300') || views.includes("1300"), "a 1300 on the other side");
+});

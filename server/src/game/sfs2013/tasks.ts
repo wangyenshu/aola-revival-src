@@ -93,7 +93,15 @@ export const STEP_BEAT_PET = 101;
 export const STEP_RULES: Record<number, { type: number; param: string }> = {};
 
 /** Is this a 道具 some quest step waits for (what a quest's script may hand out: 14_8, 14_6)? */
+/**
+ * 道具 a quest's script hands out (GatherClient.collectItem) for a later script to look for, with no step waiting
+ * for it: 再遇菲莉's 夜光镜 (293), picked up in 菲莉基地 (aolafight5), which 拯救机械八爪鱼 (970) asks for at the 宝箱;
+ * 摩格的三个愿望's 火炉零件 (118), picked up in the 火山山脚, whose script then says its step (291) is done.
+ */
+export const QUEST_PICKUPS = new Set([293, 118]);
+
 export function isQuestItem(id: number): boolean {
+  if (QUEST_PICKUPS.has(id)) return true;
   for (const rule of Object.values(STEP_RULES)) {
     if (rule.type !== STEP_ITEMS) continue;
     for (const x of (rule.param.split("|")[1] ?? "").split(",")) if (Number(x.split(":")[0]) === id) return true;
@@ -126,6 +134,7 @@ export function stepsByItems(rec: ItemOwner, now: number): TaskResult & { taken:
     out.changes.push(...r.changes);
     if (r.score !== undefined) out.score = r.score;
     if (r.finished) (out.finished ??= []).push(...r.finished);
+    if (r.items) (out.items ??= []).push(...r.items);
   }
   return out;
 }
@@ -144,6 +153,7 @@ const REWARDERS = new WeakMap<World, NonNullable<TaskDeps["onFinish"]>>();
 export function settleTasks(world: World | undefined, rec: TaskOwner, r: TaskResult, now: number): TaskReply[] {
   const changes = [...r.changes];
   const taken: [number, number][] = [];
+  const handed: [number, number][] = [...(r.items ?? [])];
   const finished = [...(r.finished ?? [])];
   let score = r.score;
   for (let i = 0; i < 8; i++) {
@@ -151,11 +161,13 @@ export function settleTasks(world: World | undefined, rec: TaskOwner, r: TaskRes
     if (!more.changes.length) break;
     changes.push(...more.changes);
     taken.push(...more.taken);
+    handed.push(...(more.items ?? []));
     finished.push(...(more.finished ?? []));
     if (more.score !== undefined) score = more.score;
   }
   const out: TaskReply[] = [];
   for (const [ii, n] of taken) out.push(["onAmountUpdated", { amount: `2_${ii}_0_${-n}` }]);
+  for (const [ii, n] of handed) out.push(["onAmountUpdated", { amount: `2_${ii}_0_${n}` }]);
   for (const c of changes) out.push(["10-1", { t: c.t, ty: c.ty }]);
   if (score !== undefined) out.push(["onScoreUpdated", { score }]);
   const give = world ? REWARDERS.get(world) : undefined;
@@ -181,6 +193,7 @@ export function stepsByPetWin(rec: TaskOwner, pet: number, now: number): TaskRes
     out.changes.push(...f.changes);
     if (f.score !== undefined) out.score = f.score;
     if (f.finished) (out.finished ??= []).push(...f.finished);
+    if (f.items) (out.items ??= []).push(...f.items);
   }
   return out;
 }
@@ -233,6 +246,77 @@ export interface TaskResult {
   robotExp?: number;
   /** Tasks this finished (for rewards beside the score: TaskDeps.onFinish). */
   finished?: number[];
+  /** 道具 a finished step handed out (+) or took back (-): STEP_GIFTS. */
+  items?: [number, number][];
+}
+
+/**
+ * 道具 a step hands out or takes back when it finishes (RECONSTRUCTED): the 2010–12 quests' things the
+ * scripts only show ("1 个 白银圣杯 已经放入你的个人信息卡"), their server being lost. 海文花园: 安吉儿的信 (140)
+ * from 安吉儿 to 帕丁, 白银圣杯 (141) until the 天空指针 is made, 帕丁的手帕 (142) for 安吉儿, the two halves
+ * of the 古书 (150, 151) put together (149) until the key mends it, the 流星雨地图 (163) until the 流星雨.
+ */
+export const STEP_GIFTS: Record<number, [number, number][]> = {
+  443: [[140, 1]], 444: [[140, -1]],
+  457: [[141, 1]], 465: [[141, -1]],
+  462: [[142, 1]], 463: [[142, -1]],
+  467: [[150, 1]], 493: [[151, 1]], 494: [[150, -1], [151, -1], [149, 1]], 518: [[149, -1]],
+  510: [[163, 1]], 516: [[163, -1]],
+  // 雷鸣大陆: the three 磁力数码版 (183–185) until they open the 雷霆光罩; the detector's 小齿轮, 火线 and 螺母
+  // (186–188), picked up in their rooms (step 642 keeps them), go into it at 643.
+  623: [[183, 1]], 627: [[184, 1]], 633: [[185, 1]], 634: [[183, -1], [184, -1], [185, -1]],
+  643: [[186, -1], [187, -1], [188, -1]],
+  // 艺术之都: the WELCOME横幅, 神奇摄像机 and 电子屏风 (201–203), found in the 家具店 (step 745 keeps them), set up in
+  // the 艺术馆 at 733; the 螺丝起 (208) from the toolbox opens the wall's little door at 764.
+  733: [[201, -1], [202, -1], [203, -1]], 764: [[208, -1]],
+  // 沃尔特的水怪！闪光的真相: three 光片鱼 (59) handed to 雷米 for his 望远镜 (110), which the script wants at 247 (its
+  // panel there shows "1 个 望远镜").
+  264: [[59, -3], [110, 1]],
+};
+
+/**
+ * What a step gives when it finishes, as its script shows it (the 2011–12 server is lost): 欢乐越野's 欢乐袜子
+ * (taskext/task840: the 道具 of each panel, its 经验 for the first 亚比, 晶币, the 乐字帽子 once, five 雪花射击卡,
+ * and 贝鲁特's question a day of 坐骑体验).
+ */
+export const STEP_REWARDS: Record<number, QuestReward> = {
+  841: { items: { "2": { 30: 1 } } },
+  842: { petExp: 100, items: { "2": { 222: 1 } } },
+  843: { items: { "2": { 31: 1, 223: 3 } } },
+  845: { petExp: 1000, items: { "2": { 225: 2 } } },
+  846: { items: { "2": { 112: 1 } } },
+  847: { items: { "2": { 162: 10 } } },
+  848: { items: { "2": { 88: 5, 222: 1 } } },
+  849: { items: { "2": { 67: 1 } } },
+  850: { petExp: 2000, items: { "2": { 224: 5 } } },
+  851: { items: { "2": { 61: 2 } } },
+  852: { items: { "2": { 222: 3 } } },
+  853: { items: { "2": { 68: 1 } } },
+  854: { items: { "4": { 22: 5 } } },
+  855: { petExp: 3000, items: { "2": { 225: 5 } } },
+  856: { score: 2000, items: { "0": { 468: 1 } } },
+  857: { items: { "2": { 222: 5 } } },
+  858: { items: { "2": { 178: 2 } } },
+  859: { items: { "2": { 224: 4, 225: 4 } } },
+  860: { rideDays: 1 },
+};
+
+/** Quests to be done once a day: finished on an earlier day (China time), they can start again (欢乐越野). */
+export const DAILY_QUESTS = new Set([840]);
+
+/** The daily quests finished before today start afresh (their steps forgotten). */
+export function renewDaily(rec: TaskOwner, now: number): boolean {
+  const b = rec.tasks;
+  if (!b) return false;
+  let changed = false;
+  for (const q of DAILY_QUESTS) {
+    const r = b[q];
+    if (r?.st !== 1 || chinaDay(r.fd) === chinaDay(now)) continue;
+    delete b[q];
+    for (const s of TASK_DEFS[q]?.steps ?? []) delete b[s];
+    changed = true;
+  }
+  return changed;
 }
 
 export interface QuestReward {
@@ -245,6 +329,10 @@ export interface QuestReward {
   items?: Record<string, Record<string, number>>;
   /** A 亚比 for a 蓝宝骑士. */
   vipPet?: number;
+  /** A 亚比 for everyone (the end panel's 亚比 ×1), at Lv1. */
+  pet?: number;
+  /** Days of riding for one who is no 蓝宝骑士 (坐骑体验). */
+  rideDays?: number;
 }
 
 /** 流星碎片, the third thing of every 任务奖励. */
@@ -269,6 +357,83 @@ export const QUEST_REWARDS: Record<number, QuestReward> = {
   1411: reward(1500, 500, 30),
   1652: reward(1500, 500, 30),
   1416: { vipPet: 228 },
+  // 比特区 (tools/data/task-supplement-2012.json): their end panels' 任务奖励; 混乱的数码城 also the 数码机械套装
+  // (ClothesSuit 37, 270–274), the 数码塔's 工作服 its walkthrough finds in the box behind the 数码塔守卫 (given
+  // with the quest's end: RECONSTRUCTED); 神奇的霹雳's 数码徽章 is not in the 2013 tables.
+  372: reward(2000, 1000, 40),
+  382: { ...reward(2000, 1000, 40), items: { "2": { [METEOR]: 40 }, "0": { 270: 1, 271: 1, 272: 1, 273: 1, 274: 1 } } },
+  401: reward(2000, 1000, 50),
+  418: reward(2000, 1000, 160),
+  // 比特区's side quests: 机甲勇士 gives 机甲勇士 (its end panel's 亚比 ×1).
+  392: { ...reward(1500, 3000, 100), pet: 123 },
+  412: reward(1500, 2000, 80),
+  // 海文花园: their end panels' 任务奖励 (许愿星's 天空徽章, of its walkthrough, is not in the 2013 tables).
+  437: reward(2000, 1000, 40),
+  450: reward(2000, 1000, 40),
+  486: reward(2000, 1000, 50),
+  499: reward(2000, 1000, 50),
+  507: reward(2000, 1000, 160),
+  469: reward(1000, 1500, 80),
+  480: reward(1500, 1000, 80),
+  // 雷鸣大陆: their end panels' 任务奖励 (执着的托尔索's shows no 流星碎片). 终结雷霆光罩 shows 雷鸣托尔索的亚比蛋,
+  // which the 2013 egg data lacks: its line's first form, 托雷 (163), comes at Lv1 (RECONSTRUCTED); its 雷鸣徽章 is
+  // not in the 2013 tables.
+  590: reward(3000, 1000, 40),
+  598: reward(3000, 1000, 40),
+  615: reward(3000, 1000, 40),
+  625: reward(3000, 1000, 40),
+  640: { petExp: 3000, score: 1000 },
+  650: { ...reward(4000, 2000, 60), pet: 163 },
+  // 艺术之都: their end panels' 任务奖励 (斗智斗勇保名画's 艺术徽章, of its walkthrough, is not in the 2013 tables).
+  729: reward(3000, 1000, 40),
+  737: reward(3000, 1000, 40),
+  759: reward(3000, 1000, 40),
+  769: reward(3000, 1000, 40),
+  775: reward(3000, 1000, 40),
+  794: reward(4000, 2000, 60),
+  // 发明岛: their end panels' 任务奖励 (寻找武器基地's 发明徽章, of its walkthrough, is not in the 2013 tables).
+  811: reward(3000, 1000, 40),
+  820: reward(3000, 1000, 40),
+  827: reward(3000, 1000, 40),
+  861: reward(3000, 1000, 40),
+  868: reward(4000, 2000, 40),
+  893: reward(3000, 2000, 60),
+  // 奥拉大战 (no walkthrough): their end panels' 任务奖励 (奥拉星反击战's 神秘礼品 is not named: not given).
+  911: reward(3000, 1000, 40),
+  922: reward(3000, 1000, 40),
+  928: reward(3000, 1000, 40),
+  938: reward(3000, 1000, 40),
+  948: reward(4000, 2000, 40),
+  961: reward(3000, 1000, 40),
+  967: reward(3000, 1000, 40),
+  973: reward(3000, 1000, 40),
+  977: reward(4000, 2000, 60),
+  // 思伍德's side quest 傀儡之线.
+  906: reward(2000, 1000, 40),
+  // 异空间's side quests of 2011 (tools/data/task-supplement-2012.json): 摩格的三个愿望 shows 摩格的亚比蛋, given as
+  // 摩格 (66) at Lv1 as 终结雷霆光罩's egg is.
+  287: { ...reward(2000, 800, 100), pet: 66 },
+  338: reward(2000, 800, 80),
+  // 索里德's and 沃尔特's: 夜眼风魔的亚比蛋 and 可拉蟹的亚比蛋, given as the 亚比 at Lv1 too.
+  153: { ...reward(2000, 500, 100), pet: 81 },
+  237: { ...reward(2000, 800, 100), pet: 73 },
+  // 沃尔特的水怪！闪光的真相.
+  243: reward(2000, 800, 80),
+  // 艾夕区's 变异库斯特, in 幻影冰宫.
+  368: reward(3000, 800, 50),
+  // 星光游乐园's 寻找音符 (卡卡鸭).
+  1140: reward(1500, 1000, 30),
+  // 艾夕区's 神秘的水晶矿洞.
+  582: reward(3000, 500, 40),
+  // 雷鸣大陆's 电击小拳仔历险记, 闷闷不乐的法拉帝 (its 法拉帝亚比蛋, the video's 扁扁亚比蛋: the line's first form,
+  // 扁扁 (160), at Lv1 as 摩格's is) and 谁动了法拉帝的电池装置.
+  608: reward(1000, 1500, 30),
+  637: { ...reward(3000, 1500, 40), pet: 160 },
+  665: reward(2000, 1500, 30),
+  // 费尔区's 我的伙伴烈焰鸟.
+  687: reward(1500, 2000, 40),
+  // 哈米乐园's 欢乐越野: its end panel shows no 任务奖励 (its 欢乐袜子 give theirs: STEP_REWARDS).
+  840: {},
   ...Object.fromEntries([1068, 1434, 1446, 1477].map((q) => [q, reward(10000, 0, 50, 100)])),
   ...Object.fromEntries([1986, 3022, 3049, 3062, 3079, 3091].map((q) => [q, reward(2500, 1500, 40)])),
   ...Object.fromEntries([3108, 3121, 3132, 3148, 3174].map((q) => [q, reward(3000, 2000, 50)])),
@@ -279,9 +444,17 @@ export const STORY_REWARD = reward(5000, 3000, 80);
 /** Story quests without an end panel (it is lost): nothing shown, nothing given. */
 const NO_END_PANEL = new Set([1321, 3330, 3332, 3336, 3338]);
 
+/**
+ * Quest 亚比蛋 a script asks for as a 礼包 (GiftBagClient 68_5 {id}) once its fight is won, while its step is
+ * being done: 许愿星's choice (task507), 暗夜卡伦 beaten (bag 63) brings a 贝拉亚比蛋 (127), 彩羽贝拉 (64) a
+ * 卡伦亚比蛋 (130), as its walkthrough shows. Each once.
+ */
+export const QUEST_EGG_BAGS: Record<number, { step: number; egg: number }> = { 63: { step: 519, egg: 127 }, 64: { step: 519, egg: 130 } };
+
 /** What finishing quest `task` gives (the newbie quest's is its bonus, TASK_DEFS). */
 export function questReward(task: number): QuestReward | undefined {
   if (QUEST_REWARDS[task]) return QUEST_REWARDS[task];
+  if (STEP_REWARDS[task]) return STEP_REWARDS[task];
   if (!TASK_DEFS[task] || TASK_DEFS[task].bonus || [NEWBIE_TASK, 140, 150].includes(task) || NO_END_PANEL.has(task)) return undefined;
   return STORY_REWARD;
 }
@@ -331,6 +504,15 @@ export function finishStep(rec: TaskOwner, step: number, now: number): TaskResul
   const b = book(rec);
   b[step] = { ...b[step], st: 1, fd: now };
   out.changes.push({ t: view(step, b[step]), ty: TaskUpdate.FINISH });
+  if (STEP_REWARDS[step]) out.finished = [step];
+  for (const [id, n] of STEP_GIFTS[step] ?? []) {
+    const bag = (((rec as ItemOwner).items ??= {})["2"] ??= {});
+    const before = bag[id] ?? 0;
+    const after = Math.max(0, before + n);
+    if (after) bag[id] = after;
+    else delete bag[id];
+    if (after !== before) (out.items ??= []).push([id, after - before]);
+  }
   const def = TASK_DEFS[parent];
   const next = def.steps[def.steps.indexOf(step) + 1];
   if (next !== undefined) {
@@ -339,7 +521,7 @@ export function finishStep(rec: TaskOwner, step: number, now: number): TaskResul
     return out;
   }
   b[parent] = { ...b[parent], st: 1, fd: now };
-  out.finished = [parent];
+  (out.finished ??= []).push(parent);
   if (def.bonus?.score) {
     rec.score = (rec.score ?? 0) + def.bonus.score;
     out.score = rec.score;
@@ -467,6 +649,7 @@ export function installTasks(world: World, deps: TaskDeps): void {
 
   world.xt("TaskExtension.10-0", async (ctx) => {
     const rec = await load(ctx);
+    if (renewDaily(rec, deps.now())) await deps.save(rec);
     if (isNewPlayer(rec)) {
       if (deps.standalone) finishNewbie(rec, deps.now());
       else startTask(rec, NEWBIE_TASK, deps.now());
@@ -476,6 +659,7 @@ export function installTasks(world: World, deps: TaskDeps): void {
   });
   world.xt("TaskExtension.10-3", async (ctx) => {
     const rec = await load(ctx);
+    renewDaily(rec, deps.now());
     const r = startTask(rec, Number(ctx.params.ti), deps.now());
     const out = settleTasks(world, rec, r, deps.now());
     if (out.length) await deps.save(rec);

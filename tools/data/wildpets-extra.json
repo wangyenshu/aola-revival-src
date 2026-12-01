@@ -9,7 +9,19 @@
   "(first forms 16-20, second forms 24-28, rares 22-26). Forms only the later dictionary names are left out."
  ],
  "not_wild": {
-  "712": "白京京: raised from a 小京京 at 白京京之心 (海枯之海), not met wild, though the November 2012 map names it among 海枯之星's rares"
+  "335": "小黑黑: 达黑黑's 猜弹珠 in 海枯之山 (\"在海枯之山与玩游戏胜利可获得\"; rarepets/raredaheihei), not met wild, though the November 2012 map names it among 海枯之星's rares",
+  "651": "小独角兽: shown in 皇宫外城 and 独角兽密林 every five minutes for one (\"每五分钟会出现一次，通过战斗捕获\"; unicorn/littleunicorncatch, planetacts.ts), not among their wild 亚比, though the 图鉴's text put it in 皇宫外城's",
+  "712": "白京京: raised from a 小京京 at 白京京之心 (海枯之海), not met wild, though the November 2012 map names it among 海枯之星's rares",
+  "745": "萝莉豆: 我爱冰凌花 in 暴雪冰山 (\"按照“我爱冰凌花”指示可获得\"; activityres/getdoudoupanel), not met wild, though the November 2012 map names it among 冰雪之星's rares",
+  "832": "小石灵: 巨锁石灵的机关 in 族长之帐 (\"解开巨锁石灵的机关可获得\"), not met wild, though the November 2012 map names it among 雅克星's rares",
+  "846": "小白吐: 小白吐获得 (\"打布布兔收集糖果兑换可获得\"), not met wild, though the November 2012 map names it among 糖果星's rares (糖糖, \"也可在糖果星的糖果工厂捕捉到\", stays)",
+  "896": "贝琪: 贝琪的滑翔翼油箱 in 秘密基地 (\"在风车谷帮滑翔翼的油箱加满燃油可获得\"; activityres/beiqipet), not met wild, though the November 2012 map names it among 风车谷's rares",
+  "914": "泽分: 泽秒 evolved in 飞越时间海's 进化泽分模式 (泽家三兄弟: 如何获得泽分), not met wild, though the later table puts it among 雕刻时光沙滩's (clockstar1) rares",
+  "915": "泽时: 泽秒 evolved at 时钟大殿's 时光灵球 once its three clocks are fixed (如何获得泽时; clockstar.ts zb-3), not met wild, though the later table puts it among 时钟大殿's (clockstar3) rares",
+  "1201": "列卡: 列卡捕鸟 in 星芒小镇 (列卡获得), not met wild, though the November 2012 map names it among 云端王国's rares; the 图鉴 names no room",
+  "1209": "卡索: 粗心的卡索 in 索尔石城, not met wild, though the November 2012 map names it among 云端王国's rares; the 图鉴 names no room",
+  "1247": "阿莫: 阿莫扭蛋机 in 迷城河畔, not met wild, though the November 2012 map names it among 大地迷城's rares",
+  "1286": "波波嘟: 钓星星的波波嘟 in 幻之结界, not met wild, though the November 2012 map names it among 海洋幻境's rares"
  },
  "rooms": {
   "giantcordillera1": {
@@ -34,13 +46,13 @@
      "min": 20,
      "max": 20,
      "common": 0,
-     "rate": 5,
+     "rate": 0,
      "levels": "scene code (20)",
      "source": [
       "scene giantcordillera1 LovePetBearAppearHandler: startFight(FIGHT_WITH_RARE__PET,{raceId:371,level:20}) every 5 min (not wired in the 2016 copy)",
       "aola.100bt.com/fenbu/21607.html (2012-04-20: 巨人山脚 每隔五分钟可以遇到它)"
      ],
-     "note": "its scene's own appearance code is lost (later copy): a rare of the room instead"
+     "note": "the room's own: its bear (background.bear, LovePetBearAppearHandler) comes out every five minutes and starts the fight when clicked; the later copy no longer starts the handler, rebuild ScenePatches does. Not placed as a wild 亚比"
     }
    ]
   },
@@ -82,8 +94,14 @@
      "source": [
       "era sceneres/rarepetpanel/tuobi.swf (2012-06-21): 每天14:00-18:00挑战巨人山顶的小犀系列亚比就有机会遇见我",
       "aola.100bt.com/fenbu/4695.html (2012-04-21)",
-      "arrow giantcordillera5_rp379; later ScarePetManager FightEndStrategy"
-     ]
+      "arrow giantcordillera5_rp379; later ScarePetManager FightEndStrategy",
+      "百田's guide aola.100bt.com/fenbu/4695.html (2012-04-21): 每天14点—18点，与巨人山脉的【巨人山顶】的野生亚比战斗可遇见"
+     ],
+     "hours": [
+      14,
+      18
+     ],
+     "note": "only listed from 14:00 to 18:00; besides its slot among the wild ones, it comes out at (583,326) after a battle won (later FightEndStrategy; rebuild WildPetService)"
     }
    ]
   },
@@ -200,7 +218,8 @@
      "source": [
       "aola.100bt.com/fenbu/4842.html (2012-04-24: 在星云海洋的【章鱼海湾】与野生亚比战斗，就有机会遇见它)",
       "arrow starsea1_rp537; later RareFishStrategy PET_ID 537, 14-18h"
-     ]
+     ],
+     "note": "RareFishStrategy's layout (rebuild WildPetService): 绵绵鱼, 星云鱼, 绵绵鱼 at the first three points, 蓝小布 at its rate at the last, else a 星云鱼; the later client's 14-18h test is left out, as its 如何获得蓝小布 (StarSea1HowPanel) and the guide name no hours"
     }
    ],
    "points": [
@@ -287,14 +306,15 @@
      "min": 10,
      "max": 10,
      "common": 0,
-     "rate": 5,
+     "rate": 0,
      "levels": "scene code (10)",
      "source": [
       "scene starsea3 StarSea3: startFight(FIGHT_WITH_RARE__PET,{raceId:567,level:10}) after task 喜欢雨的亚比",
       "aola.100bt.com/fenbu/4812.html (2012-04-24)",
-      "PetDictionaryData 获得方式/scene field"
+      "PetDictionaryData 获得方式/scene field",
+      "the room's 如何获得小雨滴 (HowPanel): 在星云宝地找到结晶剂和水雾，再点击两朵云，我就出现！"
      ],
-     "note": "its scene's own appearance code is lost (later copy): a rare of the room instead"
+     "note": "the room's own: its rain (Raining: 结晶剂, 水雾, the two clouds) brings it out (fish_pet), and its talk (FreeTalkData rain_free_talk) starts the fight; not placed as a wild 亚比"
     }
    ]
   },
@@ -339,7 +359,12 @@
       "era sceneres/rarepetpanel/xcigou.swf (2012-07-19): 每天14点-18点，挑战钻石大街的冰糖系列亚比就有机会遇见我",
       "aola.100bt.com/fenbu/4656.html (2012-04-20: 4回合就要跑)",
       "arrow diamondisland2_rp337; later ScarePetLocationsMap (450,450)"
-     ]
+     ],
+     "hours": [
+      14,
+      18
+     ],
+     "note": "only listed from 14:00 to 18:00; runs away after four rounds (server battle.ts WILD_FLEE)"
     }
    ]
   },
@@ -422,7 +447,11 @@
       "news.4399.com/aolaxing/wenda/201104-01-91675.html (2011-04-01: 每天晚上7点…水帘洞)",
       "aola.100bt.com/fenbu/4680.html (2012-04-20)"
      ],
-     "note": "no wild ones: the level of the scene's own fight (startPKWithRobot)"
+     "note": "no wild ones: the room's own LittleFish (scarePetAppearMC), told to come out from 19:00 to 19:14 (later ScarePetAppearRules timersMap; rebuild WildPetService) and once a day (server 54e_3/54e_4)",
+     "hours": [
+      19,
+      20
+     ]
     }
    ]
   },
@@ -458,9 +487,14 @@
      "source": [
       "era sceneres/rarepetpanel/xxinghou.swf (2012-07-19): 每天19点-20点，去斗魂空间的禁闭之门，找齐生肖文字，打破梅卡的封印",
       "aola.100bt.com/fenbu/4758.html (2012-04-21)",
-      "the 2016 scene copy lacks the letters code"
+      "the 2016 scene copy lacks the letters code",
+      "百田's guide aola.100bt.com/fenbu/4758.html (2012-04-21): 每晚7点—8点 … 首先要点击地上的字哦，一共10个"
      ],
-     "note": "no wild ones: the level of the scene's own fight (startPKWithRobot)"
+     "note": "no wild ones: the room's letters and 梅卡's seal are lost (2016 copy); RECONSTRUCTED in rebuild WildPetService (ten 生肖 characters from 19:00 to 20:00, then 小星猴 by the crystal); the levels are this entry's",
+     "hours": [
+      19,
+      20
+     ]
     }
    ]
   },
@@ -626,5 +660,110 @@
     }
    ]
   }
+ },
+ "starshinecity1": {
+  "points": [
+   [
+    430,
+    320
+   ],
+   [
+    520,
+    380
+   ],
+   [
+    380,
+    420
+   ],
+   [
+    560,
+    300
+   ]
+  ],
+  "pets": [
+   {
+    "raceId": 1465,
+    "name": "小星诺",
+    "min": 10,
+    "max": 14,
+    "common": 1,
+    "rate": 0,
+    "levels": "RECONSTRUCTED (as 星辉城池's)",
+    "source": [
+     "圣灵星诺's panel (activity130307/shlxnchzh): \"如果你还没有小星诺，快去星之崖捕捉它！\"",
+     "points: RECONSTRUCTED, on the room's floor (the later WildPetLocationMap has none for it)"
+    ]
+   }
+  ]
+ },
+ "starshinecity2": {
+  "points": [
+   [
+    330,
+    400
+   ],
+   [
+    580,
+    400
+   ],
+   [
+    460,
+    450
+   ],
+   [
+    300,
+    330
+   ]
+  ],
+  "pets": [
+   {
+    "raceId": 1465,
+    "name": "小星诺",
+    "min": 10,
+    "max": 14,
+    "common": 1,
+    "rate": 0,
+    "levels": "RECONSTRUCTED (as 星辉城池's)",
+    "source": [
+     "木星诺's and 机械星诺's panels (activity130314): \"快去星辉角斗场捕捉它！\"; their 捕捉小星诺 GO loads starshinecity2",
+     "points: RECONSTRUCTED, on the room's floor (the later WildPetLocationMap has none for it)"
+    ]
+   }
+  ]
+ },
+ "starshinecity3": {
+  "points": [
+   [
+    300,
+    400
+   ],
+   [
+    520,
+    440
+   ],
+   [
+    720,
+    420
+   ],
+   [
+    640,
+    330
+   ]
+  ],
+  "pets": [
+   {
+    "raceId": 1465,
+    "name": "小星诺",
+    "min": 10,
+    "max": 14,
+    "common": 1,
+    "rate": 0,
+    "levels": "RECONSTRUCTED (as 星辉城池's)",
+    "source": [
+     "电星诺's and 冰星诺's panels (activity130321): \"快去星辉圣殿捕捉它！\"",
+     "points: RECONSTRUCTED, on the room's floor (the later WildPetLocationMap has none for it)"
+    ]
+   }
+  ]
  }
 }

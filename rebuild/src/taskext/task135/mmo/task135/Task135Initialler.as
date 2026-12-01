@@ -12,8 +12,11 @@ package mmo.task135
     * later story). This follows the official walkthrough of 19 December
     * 2011 (renwugonglue/3073) and the task panel taskpanel/tp135 ("奥拉星出现
     * 紧急情况，司令官麦哲伦命你急速前往指挥中心"); 麦哲伦's line about the 奥拉之辉
-    * and its two answers are those of the walkthrough's screenshot, the rest
-    * of the words are RECONSTRUCTED. Era films: task150res_newbiefightstart
+    * and its two answers are those of the walkthrough's screenshot. His words
+    * before the fight are those of 4399's video 奥拉新手&勇气勋章 (video_5527,
+    * the newbie quest of 2011, whose first part is the same: the attack, the
+    * first 亚比, the fight); where no screenshot or video shows a line, HELLO
+    * says the task panel's text with 好的。 Era films: task150res_newbiefightstart
     * (the VS before the fight), task136res_openbook0–2 (the story of the
     * 奥拉之辉), task146res_heroinfo (the three heroes), task138res_haludainfo
     * (哈鲁达). Not used: task138res_groupfight, where 哈鲁达's 达鲁 knocks the
@@ -31,6 +34,12 @@ package mmo.task135
       private static const MAGELLAN:Array = [9, 1, 600, 330];
       private static const DADA:int = 322;
       private var fighting:Boolean;
+      /** 麦哲伦's word before the fight (the video), in the 机械废墟 too and again after a lost fight. */
+      private static const FIGHT:XML = <config>
+            <context npcId="9" iconId="1" str="勇士，出战吧！">
+               <choice str="我一定会胜利！" action="t138_fight"/>
+            </context>
+         </config>;
 
       public function Task135Initialler()
       {
@@ -50,20 +59,24 @@ package mmo.task135
          {
             case 136:
                if (s == "maintown2") magellan("136", <config>
-                     <context npcId="9" iconId="1" str="#username#，你终于来了！达斯特军团突然袭击了我们的奥拉飞船，情况十分紧急！">
-                        <choice str="司令官，我能帮上什么忙？" taskId="136"/>
+                     <context npcId="9" iconId="1" str="奥拉小勇士#username#，我们的飞船在前往艾夕区的途中遇到可恶的达斯特人突袭，他们一定是要阻止我们找回辉之碎片，现在我派你作为先锋出战！">
+                        <choice str="达斯特人？">
+                           <context npcId="9" iconId="1" str="达斯特人一直想抢夺我们的奥拉之辉，是宇宙中的邪恶势力！">
+                              <choice str="放心吧！司令官！我一定会出色地完成任务！" taskId="136"/>
+                           </context>
+                        </choice>
                      </context>
                   </config>);
                else sayOnce("136go", 1, <config>
-                     <context npcId="1" str="#username#，欢迎来到奥拉星！不好了，达斯特军团正在攻打我们的奥拉飞船！司令官麦哲伦命你急速前往指挥中心！">
-                        <choice str="马上出发！" nextScene="maintown2"/>
+                     <context npcId="1" str="恭喜你，你已经踏上了奥拉星的探险旅程！奥拉星出现紧急情况，司令官麦哲伦命你急速前往指挥中心。">
+                        <choice str="好的。" nextScene="maintown2"/>
                      </context>
                   </config>);
                break;
             case 137:
                if (s == "maintown2") magellan("137", <config>
-                     <context npcId="9" iconId="1" str="战斗离不开亚比伙伴。现在情况紧急，你先选一只初始亚比出战吧！吉拉、滴滴和兔小子没有谁强谁弱之分，选你最喜欢的就好。">
-                        <choice str="我来选一只亚比！" action="t137_choose"/>
+                     <context npcId="9" iconId="1" str="很好！那就选择一只亚比随你出战吧！">
+                        <choice str="好的！" action="t137_choose"/>
                      </context>
                   </config>);
                else backTo("137go");
@@ -71,15 +84,11 @@ package mmo.task135
             case 138:
                if (s == "junglecopy")
                {
-                  sayHere("138fight", 1, <config>
-                     <context npcId="1" str="达斯特的士兵就在这里！战斗中点击技能就可以出招，威力越大，伤害越大。对方的体力消失，你就胜利了！">
-                        <choice str="上吧！" action="t138_fight"/>
-                     </context>
-                  </config>);
+                  sayHere("138fight", 9, FIGHT);
                }
                else if (s == "maintown2") magellan("138", <config>
-                     <context npcId="9" iconId="1" str="好样的！达斯特军团的先头部队就在机械废墟，带上你的亚比，把他们赶走！">
-                        <choice str="交给我吧！" nextScene="junglecopy"/>
+                     <context npcId="9" iconId="1" str="勇士，出战吧！">
+                        <choice str="我一定会胜利！" nextScene="junglecopy"/>
                      </context>
                   </config>);
                else backTo("138go");
@@ -87,8 +96,8 @@ package mmo.task135
             case 139:
                if (s == "maintown2") magellan("139", talk139());
                else sayOnce("139go", 1, <config>
-                     <context npcId="1" str="达斯特被打退了！快回指挥中心向司令官麦哲伦报告吧！">
-                        <choice str="回指挥中心" nextScene="maintown2"/>
+                     <context npcId="1" str="恭喜你，你已经踏上了奥拉星的探险旅程！奥拉星出现紧急情况，司令官麦哲伦命你急速前往指挥中心。">
+                        <choice str="好的。" nextScene="maintown2"/>
                      </context>
                   </config>);
                break;
@@ -101,9 +110,8 @@ package mmo.task135
                <context npcId="9" iconId="1" str="干得漂亮，#username#！可惜，奥拉之辉已经破碎成了辉之碎片，散落到了异空间中，三英雄也下落不明。">
                   <choice str="这究竟是怎么回事呢？" action="t139_history"/>
                   <choice str="我已经了解奥拉之辉的历史了。">
-                     <context npcId="9" iconId="1" str="要找回散落在异空间各处的辉之碎片可不是容易的事情，你首先要学好各方面的知识。"/>
-                     <context npcId="9" iconId="1" str="贝鲁特是研究亚比的高手，去科学院的亚比研究中心，向贝鲁特请教一下关于亚比的知识吧！">
-                        <choice str="是！司令官！" taskId="139" nextScene="sciencecopy"/>
+                     <context npcId="1" str="去亚比研究中心拜访一下博学多才的贝鲁特吧！">
+                        <choice str="好的。" taskId="139" nextScene="sciencecopy"/>
                      </context>
                   </choice>
                </context>
@@ -126,8 +134,8 @@ package mmo.task135
       private function backTo(key:String):void
       {
          sayOnce(key, 1, <config>
-               <context npcId="1" str="司令官麦哲伦还在指挥中心等你呢！">
-                  <choice str="回指挥中心" nextScene="maintown2"/>
+               <context npcId="1" str="恭喜你，你已经踏上了奥拉星的探险旅程！奥拉星出现紧急情况，司令官麦哲伦命你急速前往指挥中心。">
+                  <choice str="好的。" nextScene="maintown2"/>
                </context>
             </config>);
       }
@@ -182,11 +190,7 @@ package mmo.task135
          }
          // The 亚比 get their strength back for another go.
          SocketClient.instance.sendXtMessage("PocketMonsterExtension", "revival_heal", {});
-         say(1, <config>
-               <context npcId="1" str="别灰心！你的亚比已经恢复了体力，再试一次吧！">
-                  <choice str="再来一次！" action="t138_fight"/>
-               </context>
-            </config>);
+         say(9, FIGHT);
       }
    }
 }

@@ -19,11 +19,11 @@ were reconstructed; [IMPLEMENTATION.md](IMPLEMENTATION.md) explains how.
 | --- | --- |
 | Places | 57 places of the November 2012 world map; the 334 rooms of the 2013 `config.xml` (副本 rooms included), 30 rooms of the 2011–12 story quests and 121 rooms of the areas of 2013–14 (天界十二宫 to 天启神界, 光翼联盟) and 18 more rooms of 2013–14 (王者之域, 神宠殿堂, 王子密语学院, 万王之殿 …) |
 | NPCs | 460 NPCs placed in 203 rooms; every NPC the 2012 world map names for its place |
-| Quests | the newbie quest and 225 quests (story arcs of 2010–2014, side quests, guide quests) |
+| Quests | the newbie quest and 229 quests (story arcs of 2010–2014, side quests, guide quests) |
 | Bosses | 42 entries of 守护者 and event bosses, 11 NPC challenges, the 道馆 masters, 黑星堡垒, 时空隧道, the 四大副本 bosses |
 | 四大副本 | 幻影冰宫, 倒立金字塔, 蚁族王朝, 恐龙博物馆, three modes each |
 | Mini games | 85 of the 87 game rooms of the 2013 config |
-| 亚比 | 2,447 species in the 图鉴 (1–2395, the 73 超系 forms of those, 11 of the 超系 era after them: 圣·帝伊, 星魔 and 亚诺, 弑神者兰斯洛 and 勇者兰斯洛, 神·幻尊星瞬, 蓝宝神将, 卧龙诸葛, 鬼才司马, 神威吕布, 龙胆赵云; and the 97 that only fight: 究极 forms, 图腾, 星石, bosses' forms); battles, catching, skills, evolution, eggs, following, riding |
+| 亚比 | 2,448 species in the 图鉴 (1–2395, the 73 超系 forms of those, 11 of the 超系 era after them: 圣·帝伊, 星魔 and 亚诺, 弑神者兰斯洛 and 勇者兰斯洛, 神·幻尊星瞬, 蓝宝神将, 卧龙诸葛, 鬼才司马, 神威吕布, 龙胆赵云; and the 97 that only fight: 究极 forms, 图腾, 星石, bosses' forms; and 黑化之魂 10418, the boss of the quest 黑化之魂, which the later tables lack); battles, catching, skills, evolution, eggs, following, riding |
 | Added by the revival | the 工具箱 and the 沙盒 with its mods ([GUIDE.md](GUIDE.md)); a mod played or exported as a game of its own ([MODDING.md](MODDING.md)) |
 
 ## Places and NPCs
@@ -393,6 +393,8 @@ The 功能 the 2012 world map lists for each place:
 | 大地迷城 | 挑战友人契约书 | 可用 |
 | 糖果星 | 小白吐获得、守护者超T兔 | 可用 |
 | 时钟之域 | 泽时进化 (时钟大殿) | 可用 (each of the three 钟 calls a 通灵巫师, Lv30, 45, 60; once all are mended a 泽秒 first in the bag becomes 泽时 at Lv1, and the 钟 can be mended again) |
+| 时钟之域 | 泽分进化 (飞越时间海's 进化泽分模式) | 可用 (a 泽秒 first in the bag; a game finished in time is rolled on its score: from 1000 a chance growing with it, 3000 sure (the game's help; patch_scripts.py flygame puts the roll back in the later copy); won, the 泽秒 becomes 泽分 at Lv1, 学习力 cleared, once the score has reached the server, 1000 at least) |
+| 时钟之域 | 泽秒 (雕刻时光沙滩) | 可用 (a rare of the beach, to be caught; it runs away after its fifth round; 泽分 and 泽时 are not met wild) |
 | 糖果星 | 糖糖获得 | 可用 (大战TT兔: each game gives 1 + 2 + … 积分 for the 关 passed; 20 积分 for 糖糖, once) |
 | 云端王国 | 列卡获得 | 可用 (列卡捕鸟 in 星芒小镇: a game's points bring 积分, one for 50 points, at most 10 a game and 30 a day; 30 积分 for 列卡, once a day) |
 | 骑士王国 | 骑士王座 | 可用 |
@@ -412,8 +414,8 @@ The 功能 the 2012 world map lists for each place:
 | 光明道馆 | 踢馆！挑战幻光 | 可用 (幻光 Lv100 in a team's battle, the leader taking his team in, or alone; a win brings 幻光进化石 with 灵光 or 幻光 in the team, else by chance; the 名人榜 of the first ten. RECONSTRUCTED: 幻光's level, the odds) |
 | 光明道馆 | 友情的试炼 | 可用 (six fights in a row, 幻光, 幻冥, 幻雷, 幻炎, 幻流, then 幻光 and 幻冥, with up to two 伙伴 beside the first 亚比: 芭芭拉 always, 小南 2 星币, 贝鲁特, 泰勒, 维克 4 星币, 拉贝尔 15 星币 a chance; the run's time and best; its 奖励 by the fights won, 1000 经验 to 灵光 Lv70 for all six. RECONSTRUCTED: the 伙伴's 亚比, the rounds, the last 奖励 (the copy's is a 超系 亚比)) |
 | 光明道馆 | 我的伙伴我做主 | 部分 (its panel opens empty; its mini game plays and pays 晶币; the 积分 and the 幻光 bought for 10000 of them are not kept) |
-| 终极神殿 | 幻极挑战 | 可用 (from 小幻's talk in the hall, as 签到得小幻; 召唤 with one of each of the five masters' lines in the bag, then 幻极 at Lv100; its first win, or 200 星币 once, brings 灵极. The 2012 summon and win films are lost: a short stand-in says what happened) |
-| 终极神殿 | 签到得小幻 | 可用 (one sign a day, seven in all; the 2nd, 5th and 7th bring a 小幻 亚比蛋) |
+| 终极神殿 | 幻极挑战 | 可用 (a click on 幻极, who stands in the hall before the throne; 召唤 with one of each of the five masters' lines in the bag, then 幻极 at Lv100; its first win, or 200 星币 once, brings 灵极. The 2012 summon and win films are lost: a short stand-in says what happened) |
+| 终极神殿 | 签到得小幻 | 可用 (a click on 小幻 in the hall, without words; one sign a day, seven in all; the 2nd, 5th and 7th bring a 小幻 亚比蛋) |
 | 终极神殿 | 终极试炼塔 | 不可用 (its panel is lost) |
 | 黑星堡垒 | 驯服暗黑系亚比 | 可用 (蓝宝卫兵 on each floor; the floor's bosses drop the materials) |
 | 幻影冰宫、倒立金字塔、蚁族王朝、恐龙博物馆 | 奥拉战记奖励兑换 | 可用 (the door's guard, or 馆长阿提斯特 in 博物馆大厅; see [四大副本](#四大副本)) |
@@ -437,6 +439,9 @@ and name the 2012 master instead of its 超系 form.
 | 粗心的卡索 | 索尔石城 (云端王国) | 卡索 |
 | 阿莫扭蛋机 | 大地迷城 | 阿莫 |
 | 钓星星的波波嘟 | 海洋幻境 | 波波嘟 |
+| 贝琪的滑翔翼油箱 (fuel once every 10 minutes; the fifth fills it) | 秘密基地 (风车谷: the box by the glider) | 贝琪 |
+| 我爱冰凌花 (5 冰凌花花瓣, of the 圣诞袜小兔 line, open a 冰凌花 for 100 or 200 晶币 or 500 经验; the third brings 萝莉豆, and the three close again) | 暴雪冰山 (冰雪之星: the golden 冰凌花) | 萝莉豆 |
+| 小独角兽 (out for a minute every five, at the server's minutes 0, 5, 10 …; in 皇宫外城 on the stairs: RECONSTRUCTED place, the January 2013 room's leaf hid it) | 皇宫外城, 独角兽密林 (独角之星) | 小独角兽 Lv22–26, to catch |
 | 黑暗三连星 (鲁曼, 纳兹, 塞娅; 星魂法阵 for 星币) | 黑暗星穴 | 30 星魂 for the boss's egg (鲁迪, 纳德, 塞西) |
 | 魔将挑战 (魔洛 Lv100, five tries a day; or 160 星币) | 深渊之门 | 格洛's egg |
 | 修罗, 凯撒 (Lv100, then Lv120; the day's 15-minute 光之 / 暗之祝福; or 200 星币) | 奇灵神树 (修罗 offers them) | 伊修's, 阿凯's egg |
@@ -449,6 +454,12 @@ and name the 2012 master instead of its 超系 form.
 | 燃烧吧！火星诺 (March 2013: the five 火系大师 for 3–20 火纹徽章, six a day and the 特训 game's; or 5–40 星币 each; a second round) | 星辉城池 (火星诺 by the fire bowl) | a 小星诺 of Lv30 or more becomes 火星诺 |
 | 战斗吧！水星诺 (the five 超强水星诺 for 3–20 水纹徽章, six a day and one a 水之魔法阵; or 星币; a second round) | 星辉城池 (水星诺 by the blue lens) | a 小星诺 becomes 水星诺 |
 | 逆袭吧！数码星诺 (four 星诺 for 1–4 数码点, 32 to evolve; 3000 经验 at 6; a second round) | 星之崖 (数码星诺 by the pink crystals) | a 小星诺 becomes 数码星诺 |
+| 圣灵星诺 (March 2013: one 圣灵力量 a day, found in 机械废墟 or 发明港口 by the scene's game; 12 to evolve) | 星之崖 (圣灵星诺 on the left) | a 小星诺 of Lv30 or more becomes 圣灵小诺 |
+| 前进吧！木星诺！ (its story the first time; 5 果实手套 a day, 打工 for more; four fruits of a kind: 888 晶币, 1888 经验, the 保卫果实 game (1 果实力量) or 木星诺 Lv60 (2); 10 to evolve, 10 星币 a 果实力量; a second round) | 星辉角斗场 (木星诺 on the left) | a 小星诺 becomes 木小诺 |
+| 机械星诺 (爆发值 0–60 from the 试炼之门, ten tries a day, 5 minutes apart or 1 星币 a minute: 闪避 +3, 防御 (the first 亚比 stands five rounds) +5, 力量 (机械星诺 Lv60) +7; 3000 经验 at 10; a second round) | 星辉角斗场 (机械星诺 on the right) | a 小星诺 becomes 机械小诺 |
+| 摇滚吧！电星诺！ (人气 0–100: 曲目 drawn, eight a day, played in the dance game for 7–13 人气 or 5 星币; 电星诺 Lv20, 40 and 60 at 20, 50 and 100; a second round) | 星辉圣殿 (电星诺 in the middle) | a 小星诺 becomes 电小诺 |
+| 奋起吧！冰星诺！ (冰晶: 8 a day, the 冰宫冒险 game's, or 1 星币 each; six 迷阵 for 8 冰晶 each, their guardians Lv30–55, or 2–20 星币; then 冰星诺 Lv60) | 星辉圣殿 (冰星诺 on the right) | a 小星诺 becomes 冰小诺 |
+| 星诺守护 (with four kinds of 星诺 (小诺 or 星诺) among your 亚比: 太阳星诺 and 月亮星诺 Lv100; or 199 星币 each) | 日月星殿 (the two gods) | 太阳小诺's, 月亮小诺's egg |
 | 天界十二宫's 天神 (December 2012 – December 2013: a 蓝宝石 takes each month's 天神 once; each temple's 天神 button opens its own: 雷神•托尔 from 响雷神殿's 雷神的试炼, 圣古之神•苏恩克 from its panel (December 2013, the only one kept), the others from a panel of the revival with the 天神's picture and the kept panel's words) | 响雷神殿, the twelve temples | each 天神's egg |
 | 雷神的试炼 (catch 托尔's 雷光球: 250 经验 each, 10000 at most; three a week) | 响雷神殿 | 经验 for the first 亚比 |
 | The twelve temples' 试炼 (火神•洛基, 怒涛之神•欧比, 森罗之神•维达尔, 数码之神•玛尔斯, 格斗之神•伊格斯, 毁灭之神•霍尔德, 光明之神•巴尔德: the first 亚比 alone against the 天神 Lv60, three a week, ten minutes apart) | 火云神殿 to 光明神殿 | 1–3 天赋 (攻击, 特防, 体力 or 速度, as each temple trains) |
@@ -520,8 +531,39 @@ and name the 2012 master instead of its 超系 form.
 | 武神战争: 黄巾军旗 (黄巾战魂 from 恶人山道's 黄巾小兵; 注入 to make a 黄巾小兵 张角 or 张梁), 关羽, 赵云, 张飞, 诸葛亮, 吕布, 刘备, 将军令 (five a day), 将军榜 | 武神大陆 | the generals' eggs |
 
 The wild 亚比 of these planets drop the items the activities need (弹珠,
-大力锤, 扭蛋币, 铠甲碎片, 糖果, 骑士卡, 黄巾战魂, 魔法币). The eggs of the activities go into the
-亚比孵化器. The 四大灵兽's guide (挑战攻略 in 寒冰王座's way, 赤羽神功's room) shows each beast and
+大力锤, 扭蛋币, 铠甲碎片, 糖果, 骑士卡, 黄巾战魂, 魔法币, 冰凌花花瓣).
+
+The rare 亚比 of 六芒星系, 诺亚星系 and 幻龙星系 follow their 2012–13 rules. Met in a fight, at
+5% each time the room's 亚比 come back ("挑战…就有机会遇见我哦", the rare panels): 丑小鸭 (丑小鸭世界),
+小海兽 (观星海岸), 摩么卡 (魔术广场), 亚伦 (风车城), 泽秒 (雕刻时光沙滩; it runs after five rounds),
+小布 (尖叫游乐园), 糖糖 (糖果工厂, "也可在糖果星的糖果工厂捕捉到"), 路比 (时代广场: its 教路比唱歌 is
+not in the January 2013 files). Got only from their activities, not met wild, though the
+November 2012 map names them among the rares: 小黑黑, 白京京 (小京京), 小石灵, 小白吐, 贝琪, 萝莉豆,
+列卡, 卡索, 阿莫, 波波嘟, 泽分 and 泽时; 小独角兽 at its minute. The eggs of the activities go into the
+亚比孵化器.
+
+The rare 亚比 of 风暴星系 come as their rooms and their 2012 rare panels have them (their levels and
+chances in [CHANCES.md](CHANCES.md); the hours are China time):
+
+| 稀有亚比 | 房间 | 怎样遇见 |
+| --- | --- | --- |
+| 托比 | 巨人山顶 | 每天14:00-18:00 only: among the room's 亚比 at 5%, and after a battle won there it comes out in the middle of the room at 6% (the later FightEndStrategy) |
+| 小磁狗 | 钻石大街 | 每天14点-18点 only, among the room's 亚比 at 5%; it runs away after its fourth round ("4回合就要跑") |
+| 月鸟 | 奇迹谷底 | among the room's 亚比 at 5% |
+| 蓝小布 | 章鱼海湾 | at the last of the room's four places at 5% (绵绵鱼, 星云鱼, 绵绵鱼 at the others: the later RareFishStrategy) |
+| 伊尼 | 巨人山脚 | the room's bear: every five minutes in the room it rolls by on its ball; clicked, it drops and the fight starts (Lv20) |
+| 小雨滴 | 星云宝地 | the room's rain: 结晶剂 and 水雾 found, the two clouds clicked and then the two things, it comes out in the water; its talk starts the fight (Lv10) |
+| 小鱼儿 | 水帘洞 | from 19:00 to 19:14 the room's ball comes out on the vine; clicked twice it falls into the water and 小鱼儿 comes up (ten minutes); once a day (Lv10) |
+| 原子 | 虚无长廊 | once 遇见小宇宙 is done: the letters O, P, E, N; three times a day |
+| 小星猴 | 禁闭之门 | RECONSTRUCTED (the room's code of 2012 is lost): from 19:00 to 20:00 ten 生肖 characters lie about the room where its rare panel shows them; clicked all, 梅卡's seal in the crystal breaks and 小星猴 comes out below it |
+
+Out of their hours 托比, 小磁狗, 小鱼儿 and 小星猴 are not listed in their rooms, and are fought but
+not caught there.
+
+异空间's three rares whose rooms bring them out themselves are no longer placed among the wild 亚比: at
+every quarter of an hour, and when a place's roll at the rare's 5% picks it, the room brings it out in its
+own way (its code of 2012): 水上都市's 水冻宝宝 from the water, 流沙区域's 沙克 from its sand hole (the 秤砣
+beside it), 原始林地's 木羊羊 by the flower; each stays three minutes, and may slip away instead of fighting. The 四大灵兽's guide (挑战攻略 in 寒冰王座's way, 赤羽神功's room) shows each beast and
 where it is challenged.
 
 ## Quests
@@ -543,9 +585,15 @@ Tasks 135, 140 and 150, after the official walkthrough of December 2011:
 | 146–147 | HELLO学院 | 普伦博士 gives the HELLO, the film of what a HELLO does |
 | 152 | 指挥中心 | the ceremony; 2000 晶币 and HELLO experience |
 
+Its words: where 4399's video 奥拉新手&勇气勋章 (the newbie quest of 2011, video_5527) shows the same moment,
+word for word (麦哲伦 on the 达斯特's attack, the first 亚比, the fight; the HELLO on experience after the first
+fight and the film of how it is shared out; 麦哲伦's last words of the ceremony); elsewhere HELLO says the task
+panel's text with 好的。, 贝鲁特 greets with his own line of the 2013 data and the quest's button, and 麦哲伦 with his
+greeting of 2012.
+
 ### Story, side and guide quests
 
-After the newbie quest the task panel offers these 225 quests. It lists them all as the 2013
+After the newbie quest the task panel offers these 265 quests. It lists them all as the 2013
 panel did: 最新探索 the quests that can start and those being done, 奥拉历险 every quest by place
 and area (each marked new, 进行中, 已完成 or locked while the one before is not done); a quest's
 own pictures, 现在GO就去 and its 任务奖励 on the right (the panel is drawn: its art is lost). Each runs its
@@ -584,6 +632,12 @@ game.
 | 2 | 寻找辉之碎片 | 辉之碎片 | 主线 | — |
 | 8 | 无法解开的封印 | 辉之碎片 | 主线 | 2 |
 | 21 | 冰与火之力 | 辉之碎片 | 主线 | 8 |
+| 368 | 变异库斯特 | 艾夕区 | 支线 | 150 |
+| 582 | 神秘的水晶矿洞 | 艾夕区 | 支线 | 150 |
+| 608 | 电击小拳仔历险记 | 雷鸣大陆 | 支线 | 150 |
+| 637 | 闷闷不乐的法拉帝 | 雷鸣大陆 | 支线 | 150 |
+| 665 | 谁动了法拉帝的电池装置 | 雷鸣大陆 | 支线 | 637 |
+| 687 | 我的伙伴烈焰鸟 | 费尔区 | 支线 | 346 |
 | 56 | 猫王子的请求 | 猫王子与沙都 | 主线 | 150 |
 | 59 | 干涸的河床 | 猫王子与沙都 | 主线 | 56 |
 | 65 | 神秘的象形符号 | 猫王子与沙都 | 主线 | 59 |
@@ -591,19 +645,67 @@ game.
 | 76 | 王之考验的由来 | 猫王子与沙都 | 主线 | 88 |
 | 81 | 沙都的守护神 | 猫王子与沙都 | 支线 | 76 |
 | 88 | 鲁阿鲁的花之情结 | 猫王子与沙都 | 主线 | 71 |
+| 153 | 恐怖！遭遇沙漠中的夜眼风魔 | 索里德 | 支线 | 150 |
 | 160 | 思伍德区的辉之碎片 | 思伍德 | 主线 | 150 |
 | 166 | 多克特的实验 | 思伍德 | 主线 | 160 |
 | 178 | 扭扭军团登场 | 思伍德 | 支线 | 194 |
 | 189 | 卡波的升云炮 | 思伍德 | 主线 | 166 |
 | 194 | 终极进化的木木鸟 | 思伍德 | 主线 | 189 |
-| 219 | 闪光泡泡珠的争夺 | 思伍德 | 主线 | 150 |
-| 228 | 可恶的达斯特黑市 | 思伍德 | 主线 | 219 |
-| 241 | 勇敢前进 | 思伍德 | 主线 | 228 |
-| 250 | 正义与善良 | 思伍德 | 主线 | 241 |
+| 906 | 傀儡之线 | 思伍德 | 支线 | 150 |
+| 219 | 闪光泡泡珠的争夺 | 沃尔特 | 主线 | 150 |
+| 228 | 可恶的达斯特黑市 | 沃尔特 | 主线 | 219 |
+| 241 | 勇敢前进 | 沃尔特 | 主线 | 228 |
+| 250 | 正义与善良 | 沃尔特 | 主线 | 241 |
+| 237 | 虾蟹不宁的沃尔特 | 沃尔特 | 支线 | 150 |
+| 243 | 沃尔特的水怪！闪光的真相 | 沃尔特 | 支线 | 150 |
+| 1140 | 寻找音符 | 星光游乐园 | 支线 | 150 |
+| 840 | 欢乐越野 | 哈米乐园 | 支线 (每日一次) | 150 |
 | 267 | 我要等待烈焰鸟 | 烈焰鸟 | 主线 | 150 |
 | 280 | 火山山脚的谜题 | 烈焰鸟 | 主线 | 267 |
 | 333 | 奇迹般的烈焰鸟 | 烈焰鸟 | 主线 | 280 |
+| 287 | 摩格的三个愿望 | 费尔区 | 支线 | 150 |
+| 338 | 炎蘑菇挡路 | 费尔区 | 支线 | 150 |
 | 346 | 苏醒的千年传说 | 烈焰鸟 | 主线 | 333 |
+| 372 | 废墟中的机器人 | 比特区 | 主线 | 150 |
+| 382 | 混乱的数码城 | 比特区 | 主线 | 372 |
+| 392 | 机甲勇士 | 比特区 | 支线 | 382 |
+| 401 | 奇怪的机械工厂 | 比特区 | 主线 | 382 |
+| 412 | 小依舞的梦想 | 比特区 | 支线 | 382 |
+| 418 | 神奇的霹雳 | 比特区 | 主线 | 401 |
+| 437 | 天空与大地的传说 | 海文花园 | 主线 | 150 |
+| 450 | 天空指针 | 海文花园 | 主线 | 437 |
+| 469 | 隐藏的变色蜥蜴 | 海文花园 | 支线 | 150 |
+| 480 | 毛毛球找伙伴 | 海文花园 | 支线 | 150 |
+| 486 | 大地符文 | 海文花园 | 主线 | 450 |
+| 499 | 长老的愤怒 | 海文花园 | 主线 | 486 |
+| 507 | 许愿星 | 海文花园 | 主线 | 499 |
+| 590 | 无敌的神秘机器 | 雷鸣大陆 | 主线 | 150 |
+| 598 | 从天而降的来客 | 雷鸣大陆 | 主线 | 590 |
+| 615 | 摧毁雷霆光罩 | 雷鸣大陆 | 主线 | 598 |
+| 625 | 争分夺秒的营救 | 雷鸣大陆 | 主线 | 615 |
+| 640 | 执着的托尔索 | 雷鸣大陆 | 主线 | 625 |
+| 650 | 终结雷霆光罩 | 雷鸣大陆 | 主线 | 640 |
+| 729 | 初入艺术之都 | 艺术之都 | 主线 | 150 |
+| 737 | 名画的神秘失踪 | 艺术之都 | 主线 | 729 |
+| 759 | 意想不到的相遇 | 艺术之都 | 主线 | 737 |
+| 769 | 突然现身的黑影 | 艺术之都 | 主线 | 759 |
+| 775 | 最危险即最安全 | 艺术之都 | 主线 | 769 |
+| 794 | 斗智斗勇保名画 | 艺术之都 | 主线 | 775 |
+| 811 | 初入发明岛 | 发明岛 | 主线 | 150 |
+| 820 | 放风筝的人 | 发明岛 | 主线 | 811 |
+| 827 | 热火朝天的赛前准备 | 发明岛 | 主线 | 820 |
+| 861 | 谜之老头 | 发明岛 | 主线 | 827 |
+| 868 | 暴风雨般的连战 | 发明岛 | 主线 | 861 |
+| 893 | 寻找武器基地 | 发明岛 | 主线 | 868 |
+| 911 | 突如其来的袭击 | 奥拉大战 | 主线 | 893 |
+| 922 | 成为特别行动突击队 | 奥拉大战 | 主线 | 911 |
+| 928 | 成为特别行动侦察队 | 奥拉大战 | 主线 | 911 |
+| 938 | 奥拉星反击战 | 奥拉大战 | 主线 | 922, 928 |
+| 948 | 潜入达斯特要塞 | 奥拉大战 | 主线 | 938 |
+| 961 | 再遇菲莉 | 奥拉大战 | 主线 | 948 |
+| 967 | 拯救机械八爪鱼 | 奥拉大战 | 主线 | 961 |
+| 973 | 扑朔迷离的地图 | 奥拉大战 | 主线 | 967 |
+| 977 | 奥拉大决战 | 奥拉大战 | 主线 | 973 |
 | 698 | 谜之小翼鸟事件 | 谜之小翼鸟 | 支线 | 194 |
 | 724 | 宇宙风暴-上古神殿 | 上古神殿 | 主线 | 150 |
 | 749 | 大妖之怒-上古神殿 | 上古神殿 | 主线 | 724 |
@@ -807,8 +909,168 @@ game.
 | 4401 | 光与影的英雄 | 天启之心 | 主线 | 4392 |
 | 4410 | 再见！西泽尔！ | 天启之心 | 主线 | 4401 |
 
-Not available: 神奇的霹雳 (418) and the first 奥拉大战 (911–977, January 2011),
-whose definitions and conversations are lost; and the story quests of 麻吉号 (May 2013, from
+比特区's four main quests of 2010–12 (废墟中的机器人, 混乱的数码城, 奇怪的机械工厂, 神奇的霹雳: 372–431), which
+the January 2013 client no longer offered, are back: their scripts survive (372 and 401 of February 2012, 382
+and 418 as their 2015 uploads), with their task panels (each step's words, the 任务奖励), but no table of any
+year keeps their steps or conversations. Their conversations are word for word those of 4399's walkthrough videos
+of 2011 (v.4399pk.com/aolaxing: 机甲勇士, 混乱的数码城，比特区任务, 奇怪的机械工厂 (1)–(3)) and of 百田's walkthrough
+screenshots of 27 February 2012 (tools/data/task-supplement-2012.json, real_lines); the 2011 robot was hit by the
+光能脉冲 the player fired at 机甲勇士's chip, the scripts of December 2012 start it with a click, and the 2011
+奇怪的机械工厂 ran on to 诺贝尔 and the 组装机器人, which the later scripts give to 神奇的霹雳. A step no video or
+screenshot shows (神奇的霹雳 after the 组装机器人, the lost fights' retries) says its task panel's own words, with an
+OK button (panel_lines); 麦哲伦 greets as in 2012 (小奥拉，你们就是我的家人……) and offers the quest, and the reports to
+普伦博士 and 诺贝尔 no video shows are their own lines of the 2013 data with the quest's button (default_lines). The task 亚比
+are at the walkthroughs' levels (克林 Lv25 … 邪恶霹雳, 组合机器人 Lv50); 混乱的数码城 also gives the 数码机械套装 (the
+数码塔's 工作服), and 奇怪的机械工厂 asks three 磁铁块 (from the 盼盼 line of 比特区) for 普伦博士's 磁力聚合器. 神奇的霹雳's
+数码徽章 is not in the 2013 tables and is not given. Their area, 比特区, is the 2011 主线's sixth. Its two side quests
+(支线, after 混乱的数码城) are back the same way, their words those of 4399's videos 机甲勇士 and 小依舞的梦想. In 机甲勇士
+a black chip has taken over 机甲勇士 (98): the player beats it (Lv40), 贝鲁特 takes the chip out at the 亚比研究中心,
+the player shoots it down in 机械废墟, then beats 机甲勇士 once more (Lv45) and it comes along as the player's own
+亚比 (Lv1). In 小依舞的梦想 奥斯卡 asks for six things before he teaches 小依舞 to dance (索里德区's 金块, 比特区's 数据流,
+沃尔特区's 乌可拉的人鱼之泪, 费尔区's 摩格的微型火炉, 艾夕区's 寒冰玉兔的冰冻萝卜 and 思伍德区's 太阳果, as he says;
+which 亚比 drop them is RECONSTRUCTED), then 小依舞's dance game in 奥拉广场.
+
+思伍德's side quest 傀儡之线 (906, December 2012's taskext/task906 and its panel; after the newbie quest) is back the
+same way, its words those of 4399's video 奥拉星傀儡之线: in 原始林地 芭比鹿 attacks 木羊羊, the player beats it (Lv30),
+finds it has no shadow and a 傀儡之线 on it, and 木羊羊 breaks the thread with 多克特's remote (the script's word game).
+Its start is not in the video: 木羊羊's own line of the 2013 data (为什么我总是嘴馋……) and the quest's button.
+
+Six side quests of 2011 that the 2013 tables lack but whose scripts (`taskext`) and panels are in the 2013 files
+are back the same way, their words those of 4399's videos: 摩格的三个愿望 (287, 费尔区's 火山山口: the shaking 火炉
+turns into 摩格 when clicked; a wild 埃拉多夫 beaten, the 火炉零件 found in the 火山山脚, then 摩格 himself, Lv50; he
+gives 摩格), 炎蘑菇挡路 (338: the 炎蘑菇 fight three times, Lv30, 40, 50, then tell why; the 火巨人 who took their nest
+in 费尔村落 is beaten, Lv50), 恐怖！遭遇沙漠中的夜眼风魔 (153, from 猫王艾维斯 in 索里德: the 风暴之眼's sand storm, the
+player knocked out by its eyes and back in the 城镇, the 光能射线 against the rays, 夜眼风魔 beaten, Lv30, and talked
+round; it gives 夜眼风魔), 虾蟹不宁的沃尔特 (237, from 拉布 in 沃尔特's 水下广场: the 螃蟹三兄弟 of the 回音海岸 fought
+one after the other, Lv50, until they stop asking who is first; it gives 可拉蟹) and 沃尔特的水怪！闪光的真相 (243, the
+light on the 回音海岸's sea clicked: the 水怪 shot with the 光能脉冲, three 光片鱼 won from the 沉船遗迹's 霹雳河豚 and
+handed to 雷米 in the 水上都市 for his 望远镜, the 水怪 seen through it to be a shoal of 光片鱼, and the 闪光河豚 that
+comes to eat them beaten; the name is the quest's button in the video) and 变异库斯特 (368, in 幻影冰宫: in 通幽小路
+a 受伤的村民 calls for help; once the room's 亚比 are beaten he tells of the 库斯特 and runs off, which starts it, and
+in 冰霜断崖 HELLO warns before the 副本's 变异库斯特, the quest done when it has gone; the 2011 events its script waits
+for, the room cleared and the 库斯特 gone, are given by the later 副本 modules: FbWildPetManager, FBAixi4_4BossDisappear).
+So is 寻找音符 (1140, of 2013, which the later tables lost but whose script and panels are in the 2013
+files: 星光游乐园's 卡卡 clicked, the film of the notes flying, and the notes found with him in 冰雕广场,
+天空大陆 and the 上古神殿, where the 串音符 is played and he flies home; its words are 4399's video
+卡卡鸭来啦！, every line), and 神秘的水晶矿洞 (582, of 2011–12: 查德 in 寒冰矿场 tells of the 水晶矿洞 gone dark;
+there the right 炎冰灯 lit with the 光能射线 shows the footprints to 飞天犬, who fights, then tells of a strange
+亚比; the left lamp brings out 雪雾怪, whose 幻象 come back however often they are beaten (Lv35); 查德 tells of
+the 冰冻射线, which freezes the true one, beaten at Lv40; every line is 4399's video 神秘的水晶矿洞. The room of
+March 2012 has its lamps lit: its darkness and the two lamps to hit are RECONSTRUCTED after the video), and
+电击小拳仔历险记 (608: in 雷鸣海滨 电击小拳仔 sets off for 索里德; in 遗迹区域 斯多恩 chases 半沙拳手, and 电击小拳仔
+beats him in a battle the player picks his skills in; 半沙拳手, cross at the help, waits in 风暴之眼, loses the same
+way and they part friends; the name and every line are 4399's video 奥拉星电击小拳仔历险记), 闷闷不乐的法拉帝 (637: in
+雷鸣平原 法拉帝, whose new machine broke as soon as it was made, takes the visitors for the ones who broke it and
+fights (Lv70), then says sorry; its 扁扁亚比蛋 brings 扁扁 at Lv1; every line is 4399's video of that name but the
+button before the fight, too blurred there to read) and 谁动了法拉帝的电池装置 (665, after it: the machine's parts
+keep vanishing; footprints lead to 雷云狮 in 雷鸣山丘, who fights (Lv50) and owns only to the 闪电棒棒糖; the 碎屑 he
+saw are found one by one in 雷鸣平原, the earth under the machine is dug, and out comes 闪电星 (Lv50), who had
+buried the parts with his 星星紫菜 hoping they would grow; the machine is put together; every line is 4399's
+video of that name). 我的伙伴烈焰鸟 (687, after 苏醒的千年传说: in 火山山口 an egg hatches into 赤火鸟, which is
+taken to the 烈焰洞穴 and goes to hide with the small 亚比 there; found in 火山山脚 (火丁, 小火炉 and 炎蘑菇 fight
+when found instead), 菲莉's SR战士 (Lv40) is beaten for it, its mother lets it stay if it is trained, the
+training, the 达斯特 attack and its evolution, then the ride against the 达斯特 ships, its own game; the lines of
+百田's walkthrough screenshots, the others its task panel's). 欢乐越野 (840, of 2011–12) is a daily treasure hunt: 哈米 in 星星广场 starts it, and each
+of its twenty steps is a 欢乐袜子 in a room its last one's panel hints at (冰雪广场, 火山山口, the 图书馆 and ten
+朵朵兔 beaten, the 战斗擂台, the 坐骑 trainer's question, a 太阳果 for the sock beside 杜克, …), 彩虹预言者 in 天空大陆
+(called with the 七色花), and 贝鲁特's question; each sock gives what its panel shows (体力糖, 雪球, 亚比球, 流星碎片,
+天赋重组药剂, 经验, 晶币, the 乐字帽子 once, five 雪花射击卡) and the last a day of riding. Once done, it starts again
+the next day. Lines no video shows (拉布's, the
+螃蟹三兄弟's first words, which the video's title covers) are the task panels' texts; a talk whose first words are
+empty, as 猫王艾维斯's are in the video, shows only its answers. The 任务奖励 the task panel shows for every quest is
+what its end panel shows and the server gives.
+
+海文花园's five main quests (天空与大地的传说, 天空指针, 大地符文, 长老的愤怒, 许愿星: 437–522) are back the same
+way, from their scripts of February 2012 (in game/), their panels and 百田's walkthroughs of 27 February 2012
+(15909, 15910, 15911, 15913, 15915); their conversations are word for word those of 4399's ten videos of them
+(天空和大地的传说1 … 大地符文之许愿星), the few lines no video shows (a 毛毛球 beaten for 天空指针, the 斗篷人's third
+亚比, the 古书's answer to 大地一族) being the panels' texts. 大地符文's five questions are the video's (彩虹预言者
+appears in 天空大陆, not 流星购物街, among the answers), and a wrong answer closes the rune, as there. Their area is the 2011 主线's seventh, listed in 奥拉历险 under 奥拉星
+with 比特区. 437 starts at the 彩虹预言者 of 天空大陆, after the newbie quest: a click on the 七色花 calls her
+(the room of August 2012 takes her away and no longer wires its flower; the revival plays the flower and its
+prisms as the room's own code did, then she stands by them). The things
+the scripts show going into the bag are given and taken back by the server (安吉儿的信, 白银圣杯, 帕丁的手帕, the
+two halves of the 古书 and the 古书, the 流星雨地图). 天空指针 asks three 绒羽 (from 毛毛球, 绒绒 and 白古丁 of
+海文花园); 许愿星 asks, for 帕丁's 流星雨, 30 电火石, 30 炎冰 and three 流星雨蔓藤, which the vines over the path
+of 部落林地 give at a click while that step is being done (the room of 2012 lost them: RECONSTRUCTED). Its choice
+in 永恒之瀑 is fought against 暗夜卡伦 or 彩羽贝拉 (Lv50) and brings a 贝拉 or a 卡伦亚比蛋; its 真实的考验 is the
+player's first 亚比 alone against one of its own kind at its level. 大地符文 follows its 2012 script: the 2010
+walkthrough's materials and the three 守护者 of the rune are not asked (the script finishes those steps by
+itself), only its questions; the 夜明砂 彩虹预言者 asks for drops from 小鼠蝠, 尖翼蝠 and 黑蝠王. 许愿星's 天空徽章 is
+not in the 2013 tables and is not given. The side quests 隐藏的变色蜥蜴 (469) speaks the words of 4399's video 寻找变色蜥蜴;
+毛毛球找伙伴 (480), of which no video or walkthrough is left, the NPCs' own lines of the 2013 data and the panels'
+texts.
+Its two side quests are back too: 隐藏的变色蜥蜴 (the 变色蜥蜴 of 晨光大陆 hides three times, then fights; its
+walkthrough of March 2012 gives its two lines) and 毛毛球找伙伴 (with 毛毛球 through 暮光大陆, 暮光禁地, where the
+圆尾蝎 is beaten, and 永恒之瀑, where 小鼠蝠 becomes its partner; no walkthrough: its words follow its panels).
+雷鸣大陆's six main quests (无敌的神秘机器, 从天而降的来客, 摧毁雷霆光罩, 争分夺秒的营救, 执着的托尔索, 终结雷霆光罩:
+590–662) are back the same way, from their scripts (in game/), panels and walkthroughs of 27 February 2012
+(15916–15922); their conversations are those of 4399's walkthrough videos of October 2012 (无敌的神秘机器, 从天而降的来客,
+摧毁雷霆光罩 with 争分夺秒的营救, 执着的托尔索, 终结雷霆光罩), word for word, from 590's start to the 辉之碎片 of 660; only
+a few lines no video shows are the panels' texts (a 研究员ET clicked while the 零件 are looked for, or before the
+detector is mended). After the films of 托尔索's, 古尔德's and 古力德's running away the video shows no words: those talks
+carry the quest on without any (a context with neither words nor answers, NpcTalkPanel). Where a fight or the
+找不同 game is lost, the line that started it comes again. 590 starts at 研究员ET of 雷鸣海滨, after the
+newbie quest. The things their steps ask for are the videos': 研究员ET's 20 S金属, 1 S合金 and 3 磁铁块,
+贝鲁特's 3 雪盐, 1 永恒泉水 and 3 阳光果 for 托尔索, the detector's 小齿轮, 火线 and 螺母 picked up in three rooms;
+the mirror's 20 电磁石, 8 电离粒子 and 1 雷磁石. The three 磁力数码版 are given as
+they are won and used to open the 雷霆光罩. Fights at the walkthroughs' levels (帕克 Lv60, 托尔索 Lv45, 霹雳星
+Lv60, 巨人守卫 Lv65, the 八爪鱼 Lv65 and Lv70). 终结雷霆光罩's end panel shows 雷鸣托尔索的亚比蛋, which the 2013
+egg data lacks: its line's first form, 托雷, comes at Lv1 instead (RECONSTRUCTED); its 雷鸣徽章 is not given.
+艺术之都's six main quests (初入艺术之都, 名画的神秘失踪, 意想不到的相遇, 突然现身的黑影, 最危险即最安全,
+斗智斗勇保名画: 729–804) are back the same way, from their scripts, panels and walkthroughs of 28 February 2012
+(15924–15932); their conversations are those of 4399's walkthrough videos (新区艺术之都的辉之碎片任务攻略, 意想不到的相遇
+with 突然现身的黑影, 最危险即最安全 with 斗智斗勇保名画), word for word, from the 馆长's first words in the 艺术馆 to 维克's
+at the 传送核心. A few lines no video shows are the panels' texts (a step's NPC clicked again while things are looked
+for), 巴斯's first talk of 意想不到的相遇 his own line of the 2013 data. The video's game asked 巴斯 for 15 普鲁士蓝 and,
+for the 合金空管, 1 S合金 and 15 电火石; the panels of December 2012 count 5 普鲁士蓝 and 5 S金属 (as the walkthrough of
+February 2012 did), and so do the steps and 巴斯's line (the walkthrough's). 729 starts at 馆长阿提斯特 of 艺术广场, after
+the newbie quest. The 艺术馆's WELCOME横幅, 神奇摄像机 and 电子屏风 are picked up in the 家具店 (the scripts of
+December 2012 put all three there, where the walkthrough found them in three shops; the 横幅 and the 屏风 lie
+beside the room's lift button and 彩虹泡泡珠 table of December 2012, which took their clicks) and set up at 733. Fights
+at the walkthrough's level for 巴斯's 神杖执事 (Lv45); the 数码魔方 (Lv40) RECONSTRUCTED, 菲莉's 利飞 as in 雷鸣大陆. The
+名画家小屋 of December 2012 had lost two things 意想不到的相遇 does there: its script's 螺丝起 on the toolbox (an empty
+init) and the room's 六芒星之锁 (its 小屋密室 button now leads straight in); both are back as they were
+(ScenePatches.artistHouse). 斗智斗勇保名画's 艺术徽章 is not given (not in the 2013 tables).
+发明岛's six main quests (初入发明岛, 放风筝的人, 热火朝天的赛前准备, 谜之老头, 暴风雨般的连战, 寻找武器基地: 811–901)
+close 异空间's story the same way, from their scripts, panels and walkthroughs of 28 February 2012 (15939–15956);
+their conversations are those of 4399's walkthrough videos (新区发明岛的辉之碎片任务 of December 2011 for 初入发明岛 and
+放风筝的人, 发明家联盟大赛2, 暴风雨般的连战, 寻找武器基地), word for word, from the man asleep under the tree to 麦哲伦's
+thanks. A few lines no video shows are the panels' texts (a step's NPC clicked again while things are gathered or
+measured); two lines the videos' blur hides (one of 多克特's in 暴风雨般的连战, one of HELLO's before a film) are left
+out, and steps that follow a film without words are done as the film ends, as in the videos. 811 starts at the man
+asleep under 发明港口's tree, after the newbie quest. 研究员ET's 零件 asks for the walkthrough's 8 电离粒子, 1 雷磁石 and
+4 数据流; 弗朗科林's kite, for which the walkthrough gathered 15 电磁石 and a 雷磁石, needs in the scripts of December 2012
+only the 零件 the apple knocked off. Fights at the walkthroughs' levels (苹果智能炮 Lv40, 风筝雷电射线 Lv45, 圣地亚哥 Lv40,
+科克 Lv50, the 黑王子's 雷帝神 Lv80, whose step ends win or lose: the video runs from it). 寻找武器基地's 发明徽章 is
+not given (not in the 2013 tables).
+奥拉大战 (突如其来的袭击, 成为特别行动突击队, 成为特别行动侦察队, 奥拉星反击战, 潜入达斯特要塞, 再遇菲莉, 拯救机械八爪鱼,
+扑朔迷离的地图, 奥拉大决战: 911–995) follows 发明岛 through 达斯特要塞 (aolafight1–10) to the 要塞核心. 奥拉星反击战 from
+the 水下要塞 on, 潜入达斯特要塞 from 可帕斯基地 on and the four after it say word for word what 4399's walkthrough videos
+show (奥拉星反击战, 14 January 2012; 潜入达斯特要塞，再遇菲莉; 拯救机械八爪鱼，扑朔迷离的地图; 奥拉大决战), and their steps
+no video shows (菲莉's lines in her 衣帽间, under the video's subtitles) their task panels' own words with an OK button.
+菲莉's SR战士 (Lv35), 古力德's 电击八爪鱼 (Lv40), 多克特's 科克 (Lv45) and the 雷帝神 分身 (Lv100) are at the videos' levels;
+the 夜光镜 picked up in 菲莉基地 opens 古力德's 宝箱; 实验室遗址's 实验室用品 is the quest's cupboard while 扑朔迷离的地图 is
+being done (its daily game stays shut); in the 要塞迷宫 five right exits in a row lead to the 要塞核心, 菲莉 standing in
+the way as 芭芭拉, 贝鲁特, 维克 and 小南 after the first four, as in the video (the room of December 2012 goes on after
+one: ScenePatches). 麦哲伦's 奥拉勋章 is not given (not in the 2013 tables); 麦哲伦 and 亚瑟 greet as in 2012 (小奥拉，你们就是我的家人…… or
+去探索吧！去实现自己的梦想吧！……; 光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！) and offer the quest.
+突如其来的袭击 and 成为特别行动突击队 say word for word what 4399's video 突如其来的袭击和突击队任务 shows: the 黑王子's letter,
+the round of 异空间 (欧巴爷爷 and the 黑达战士, 猫王艾维斯, 村长希普, 雷米 and the 达斯特侦查兵), 极速俱乐部's 巨炮 and its three
+tests (哈德, 罗伯特, 机械师马赫), the 誓师大会, the 突击队's 贝尔风, map and four 侦察机 and the timed defence beside the
+侦察队员. 麦哲伦's order names 思伍德's 酋长卡托尔 as the video's does, while the round goes to 费尔's 希普, as there. What the
+video does not show is the panels' words with an OK button and, where an NPC is called on, the NPC's own line of the
+2013 data and the quest's button: the six calls on 奥拉星 of December 2012 (913, which the video's version did not have;
+麦哲伦's order to 异空间 is given when the player is back, before the films of the plan), the 突击队's gate, 麦哲伦's answer
+when the 突击队 reports (under the uploader's caption), and the whole of 成为特别行动侦察队 (no video). The mission panel of
+taskext/task934 signs up for the 突击队 or the 侦察队 (奥拉星反击战 starts once both are done). The quests' names are their
+panels'; they are listed as 奥拉大战 (area 12, the revival's). 奥拉星反击战's 神秘礼品 is not given (the panel does not name it).
+达斯特要塞's rooms of December 2012 are the 奥拉大战纪念馆, built after the war: three things the scripts need are
+back (ScenePatches): the 侦察队's gate at the room's way to 要塞一层 (aolafight1), 海底大作战 (gamePigBoat) and its win for
+step 942 (the script stops at the 纪念馆's door, a button where it wants a clip), and 亚瑟's talks at his button in 蓝宝石要塞
+for the steps he answers.
+
+Not available: the story quests of 麻吉号 (May 2013, from
 3542), 亚希国 (June 2013, from 3598) and 加比星 (2014): their scripts survive, but the later
 tables no longer define them (their steps, starts and conversations).
 
@@ -819,8 +1081,10 @@ tables no longer define them (their steps, starts and conversations).
 Each boss stands in its room as its own picture (or dressed as its 亚比 where
 the picture is lost, the 亚比 after the 2013 tables in their later clothes), under its name, and
 wakes, talks and fights as in the later client. A
-click offers the fight; the forms are fought in order, a loss starts again
-from the first, and beating the last form gives the 亚比蛋 of the boss's
+click offers the fight; the forms are fought in order, one right after the other in the room
+(the server holds to it: a later form only after the win over the one before; a loss, running
+away or another room starts again from the first; 奥弗, whose talks are lost, asks
+after a won form whether to fight on), and beating the last form gives the 亚比蛋 of the boss's
 line (every boss but 终极麦斗王's first two; 猪猪超人, 年兽, 极速威锋, 赤魔导士, 翡冷翠 and
 猎空 with the eggs of the February and August 2013 egg tables). Only the boss itself takes
 clicks (天女若希 on her bed: she, not the bed; 神龟's 海螺, not the ripple over the turtle
@@ -853,7 +1117,7 @@ estimates.
 | 浮云尊者 | 艺术广场 `yishuzhidu1` | 20475 浮云尊者 Lv100 |
 | 童心 | 童心小屋 `fairytalestar1` | 30682 黑夜童心 Lv88，10682 黑夜童心 Lv100 |
 | 神龟 | 海枯之海 `haikustar2` | 10715 远古灵龟 Lv80，20715 远古灵龟 Lv100 |
-| 终极麦斗王 | 环宇核心 `fightspace2` | 14523 #4523 Lv100，11514 #1514 Lv80，11516 #1516 Lv80 |
+| 终极麦斗王 | 环宇核心 `fightspace2` | 14523 终极麦斗王 (麦斗王) Lv100，11514 猪阿饼 Lv80，11516 猪阿酱 Lv80, all at once |
 | 暴雪山神 | 虚幻之春 `bingxuestar4` | 10757 暴雪山神 Lv80，20757 暴雪山神 Lv100 |
 | 神罗麦提 | 玛雅山 `yakestar4` | 10840 神罗麦提 Lv80，20840 神罗麦提 Lv100 |
 | 超T兔 | 糖果工厂 `candystar3` | 10865 超T兔 Lv80，20865 超T兔 Lv100 |
@@ -876,7 +1140,7 @@ estimates.
 | 影刃 | 地府 `hell` | 10195 影刃 Lv80，20195 影刃 Lv100 |
 | 鬼王 | 地府 `hell` | 11190 鬼王 Lv100 |
 | 蓝羽灵者 | 迷境花园 `whitenight1` | 31394 蓝羽灵者 Lv60，21394 蓝羽灵者 Lv80，11394 蓝羽灵者 Lv100 |
-| 多古拉伯爵 | 奥拉之树 `aolatree` | 11267 多古拉伯爵 Lv80，21267 多古拉伯爵 Lv100 |
+| 多古拉伯爵 | 奥拉之树 `aolatree` | 11267 多古拉伯爵 Lv100 with two 南瓜车车 Lv100, all at once |
 | 猎空 | 挑战平台 `spacetimechallenge3` | 31697 猎空 Lv60，21697 猎空 Lv80，11697 猎空 Lv100 |
 | 奥弗 | 主题公园 `themepark` | 11786 奥弗 Lv80，21786 奥弗 Lv100 |
 | 赫提 | 光翼联盟 `alliance` (联盟守护者) | 11852 赫提 Lv100 |
@@ -884,7 +1148,13 @@ estimates.
 In a team (联机模式, docs/MULTIPLAYER.md) the leader fights 雷纳瑞 and 魂斗鱼, the two
 浮云尊者, 伊泽 and 迦娜, and 终极麦斗王 with his two pigs all at once with the whole team
 (each player gets what each brings: the 亚比蛋 of every 守护者 of the group, 牧雷 and 小魂鱼,
-two 浮云娃娃, 小伊 and 小迦; of 终极麦斗王's, the 麦斗猪蛋 only); the other 守护者 refuse a team.
+two 浮云娃娃, 小伊 and 小迦; of 终极麦斗王's, the 麦斗猪蛋 only); the other 守护者 refuse a team
+(but 多古拉伯爵, below). Two of them come with their side all at once whoever asks, a player alone too,
+on the team battle's page (his 亚比 against all three): 终极麦斗王 with 猪阿饼 and 猪阿酱, as
+百田's screenshot of the fight (March 2011) shows the three on one side, and 多古拉伯爵 with his
+two 南瓜车车 (Lv100), as its players remember the fight. (终极麦斗王's 猪阿饼 and 猪阿酱 are the
+pigs, not the later 战魂猛犸 and 龙甲小兵 of the same numbers; the levels are BossTimeHelper's,
+where the screenshot of 2011 has all three at Lv100.)
 
 The event bosses of 2011–12 (主题公园's eight, 年兽, 时间之神, 影刃 and 鬼王,
 友人契约书, 多古拉伯爵 the 万圣节守护者 of October 2012 at 奥拉之树) stand where their
@@ -904,7 +1174,8 @@ dressed as its 亚比 on the park's empty platform; its egg hatches 奥森. 赫�
 火山山口, 法拉帝 (Lv60) at 雷鸣山丘, 夜眼风魔 (Lv65) at 风暴之眼, 机甲勇士 (Lv70) at 机械废墟,
 暗夜卡伦 and 彩羽贝拉 (Lv75, the second coming on as soon as the first is beaten) at 天空大陆, and
 野绿战魂 (Lv80) at 暮光禁地, dressed as their 亚比 and named plainly (not as 守护者), are fought
-one after another; each win brings 晶币 (200 to 800) and a 亚比蛋 (法拉帝 扁扁's). The rooms (but
+one after another (where the boss's own NPC stands in the room, 摩格 in 火山山口, 伊莎女王 in 奇迹冰殿,
+夜眼风魔 and 机甲勇士, the NPC stands for it, one of each, his talk offering 【星际寻宝】挑战…); each win brings 晶币 (200 to 800) and a 亚比蛋 (法拉帝 扁扁's). The rooms (but
 夜眼风魔's 风暴之眼, as players remember it), the spots, 歌拉迪's, 法拉帝's and 野绿战魂's levels and the 晶币 are estimates.
 
 木面侠's picture in 原始林地 (asleep among flowers, waking, then standing) is the copy of 2016,
@@ -1038,6 +1309,7 @@ upload or a later copy. Not every game was played to its end in testing.
 | 吉拉狮跳火圈（后期文件里是波鲁跳火圈：菲尔区的火圈，开始面板 `game/jumpfireringstartpanel` 缺失，重建） | `gameJumpFireRing` | `game/jumpfirering` | 后期文件 |
 | 环保小卫士 | `gameRecycleGame` | `game/recyclegame` | 后期文件 |
 | 奥拉大战达斯特 | `gameAolaVsDaserte` | `game/aolavsdaserte` | 缺失 |
+| 海底大作战（陆军战斗遗址的电梯旁，`game/pigboatpanel` 开始面板） | `gamePigBoat` | `game/pigboat` | 2013 年或更早 |
 | 小星猴走钢丝 | `gameRopedancer` | `game/ropedancer` | 2013 年或更早 |
 | 滴滴快回家 | `gameDidiGoHome` | `game/didigohome` | 后期文件 |
 | 兔小子拔萝卜（后期文件里是喵仔拔萝卜：思伍德区的萝卜，开始面板 `scene/siwude6_res` 后期文件） | `gamerabbit` | `game/rabbitgame` | 后期文件 |
@@ -1220,8 +1492,8 @@ run pays 晶豆, as its end panel says.
   added up to 1651 (飞天ET, 狼王迪洛斯, 赤翼魔龙王, 噬月武神, 黑炎龙, 圣龙战车, 星际旋风, 苍炎战神,
   风暴流星), or of the 28 it added up to 2395 and the 超系 forms (凌月战神, 格里芬, 光速黑蝠,
   帝皇真龙, 上古星龙, 烈阳火凤 …),
-  for 蓝宝骑士: the rider sits on it, which walks and stands with its own movements, as
-  others see it too.
+  for 蓝宝骑士 (and for a day after 欢乐越野's last step, its 坐骑体验): the rider sits on it, which walks
+  and stands with its own movements, as others see it too.
 - The 亚比孵化器 in the 家园: 亚比蛋 from bosses and from the 收费亚比蛋商品册. The eggs of the
   activities of September 2012 to February 2013 (修罗亚比蛋, 赵云亚比蛋, 波塞冬亚比蛋 …), in no egg
   table that survives, are named after the boss each grows into, as their panels name them.
@@ -1368,6 +1640,12 @@ run pays 晶豆, as its end panel says.
   to the 亚比 following you (none following, it says so).
 - The 生态园 games 动物保卫战, 天空保卫战 and 海底保卫战, with their progress.
 - 战斗星域's rooms (试炼平台, 挑战平台, 亚比精英赛场, 时空隧道, 堡垒外沿).
+- 达斯特要塞 (奥拉大战, June 2011: 奥拉大战遗址 to 要塞核心遗址, the ten rooms scene/aolafight1–10),
+  which the January 2013 config had left without its entrance, its core and its galaxy: from
+  堡垒外沿 by the walkway on the platform's right, and back by the walkway on 奥拉大战遗址's left
+  (RECONSTRUCTED way). 奥拉大战遗址's film the first time; the 纪念碑 panels; 可帕斯基地遗址's 拼图游戏
+  and 实验室遗址's 实验室用品 (1000 and 2000 经验 for the first 亚比, once a day); 珠宝室遗址's five
+  金块 (200 晶币 each, back each day); the elevators; 陆军战斗遗址's 海底大作战 (game/pigboat).
 
 - 新建奥拉, before the game, in either mode: 我的形象, the 酷蓝 boy or the 粉雪 girl (as 2013's
   user/selectavatar; their big pictures drawn from the skinview files), and the name; in
@@ -1391,7 +1669,7 @@ run pays 晶豆, as its end panel says.
 - The other activities of the areas of 2013–14 (天启神界's 冰魄灵白虎, whose challenge panels are lost, 守护白皇宫殿; 深海秘境's 夏洛克自我突破, whose 修行 game (gameJumpJumpJump) is lost …): their panels are in game/ (every file of theirs
   the CDN still serves), their server is not rebuilt yet; their tiles say 这个功能还在修复中. 轰鸣道馆's copy
   shows 雷霆万钧 神迹觉醒 of the 超系 era: it is taken away; the 兵团 that 雷霆挑战's 轰鸣之力 panel offers
-  (邀请伙伴, 加入兵团, 队伍部署) is of the later years: a team is made with the bar's 组队. 星辉城池's wild 亚比 is 小星诺; 时空要塞 has none. 天界十二宫's temples 9–12 (奥秘,
+  (邀请伙伴, 加入兵团, 队伍部署) is of the later years: a team is made with the bar's 组队. 星辉城池's wild 亚比 is 小星诺, and 星之崖's, 星辉角斗场's and 星辉圣殿's (星辉之城 of March 2013: RECONSTRUCTED, as the 星诺 panels' 捕捉小星诺 GO sends there); a 小星诺 beaten in any of them gives a 果实手套 ("与星辉角斗场里的小星诺战斗可以获得果实手套"); 时空要塞 has none. 天界十二宫's temples 9–12 (奥秘,
   极空, 冰封, 圣古) gave 蓝宝石 a weekly gift box of their 天神's 装备, of the 亚比装备 of mid-2013 the January 2013
   client lacks: their 赠礼 stay closed, and 剑圣太白's 专属神装 (战术卡 of a fourth place, 太白's alone) too. The
   天神 panel's 2014 年费 tile and its 秘籍 (ImperialSecretHelper, of 2014) open nothing. 光石之阵's 兑换 of

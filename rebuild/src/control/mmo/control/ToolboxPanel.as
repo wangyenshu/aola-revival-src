@@ -111,7 +111,7 @@ package mmo.control
          t.x = 30;
          t.y = 272;
          box.addChild(t);
-         raceIn = RUI.input(56, "1", "0-9", 4, "toolboxRace");
+         raceIn = RUI.input(56, "1", "0-9", 5, "toolboxRace");
          raceIn.x = 148;
          raceIn.y = 270;
          raceIn.addEventListener(Event.CHANGE, showName);

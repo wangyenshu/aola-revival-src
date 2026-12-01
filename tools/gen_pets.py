@@ -124,6 +124,12 @@ def main(argv=None) -> None:
     for k, o in originals.items():
         if k.isdigit() and int(k) in dict_lines:
             dict_lines[int(k)] = with_lists(dict_lines[int(k)], o)
+    # 亚比 of 2013 the later tables lack (tools/data/pets-added.json: 黑化之魂), their 图鉴 lines as written there.
+    added_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pets-added.json")
+    added = {k: v for k, v in (json.load(open(added_path, encoding="utf-8")) if os.path.exists(added_path) else {}).items() if k.isdigit()}
+    for k, o in added.items():
+        dict_lines[int(k)] = "new PetDictionaryDataItem(" + ",".join(json.dumps(x, ensure_ascii=False) for x in o["dict"]) + ")"
+    keep = sorted(set(keep) | {int(k) for k in added})
     pkg = os.path.join(a.gen, "mmo", "pet", "petdictionarydata")
     os.makedirs(pkg, exist_ok=True)
     rows = ",\n".join(f'         "{i}":{dict_lines[i]}' for i in keep)
@@ -157,6 +163,8 @@ def main(argv=None) -> None:
                 pets[k]["a"] = o["t"][0]
             if "sk" in o:
                 pets[k]["sk"] = o["sk"][:12]
+    for k, o in added.items():
+        pets[k] = o["pets"]
     os.makedirs(os.path.dirname(a.json), exist_ok=True)
     json.dump(pets, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(keep)} species of {len(dict_lines)} -> {pkg}, {a.json}")

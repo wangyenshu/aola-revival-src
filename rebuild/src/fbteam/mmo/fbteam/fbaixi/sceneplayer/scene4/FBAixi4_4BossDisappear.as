@@ -1,5 +1,7 @@
 package mmo.fbteam.fbaixi.sceneplayer.scene4
 {
+   import flash.events.Event;
+   import mmo.common.eventdispatcher.CommonEventDispatcher;
    import flash.display.MovieClip;
    import mmo.common.DisplayUtil;
    import mmo.fbteam.auto.IScenePlayerStep;
@@ -36,6 +38,8 @@ package mmo.fbteam.fbaixi.sceneplayer.scene4
       private function onGoAwayEnd() : void
       {
          DisplayUtil.stopAndRemove(this.bossGoAwayMovie);
+         // REBUILT: the 2011 冰霜断崖 said so when the 变异库斯特 had gone (变异库斯特's task370 waits for it).
+         CommonEventDispatcher.instance.dispatchEvent(new Event("fbaixi4_boss_go_away_end"));
          this.movieFinish();
       }
       

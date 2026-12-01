@@ -104,6 +104,7 @@ package mmo.tasknpc
          }
          view.x = x;
          view.y = y;
+         if (away) view.visible = view.mouseEnabled = view.mouseChildren = false;
          layer.addChild(view);
          PlayerManager.getInstance().sortDepths();
          ClickAndHitHelper.instance.registerTarget(view, true, 100);
@@ -163,6 +164,14 @@ package mmo.tasknpc
 
       private var mark:Sprite;
       private var wantMark:Boolean;
+      /** Kept out of sight (TaskNpcService.oneOfEach); told before the picture is in, it holds for it. */
+      private var away:Boolean;
+
+      public function setAway(on:Boolean):void
+      {
+         away = on;
+         if (view != null) view.visible = view.mouseEnabled = view.mouseChildren = !on;
+      }
 
       /**
        * The yellow "?" over an NPC who has something to say for a task (as

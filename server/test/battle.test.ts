@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BattleEngine, award, catchChance, installBattles, parseEffects, type Msg } from "../src/game/sfs2013/battle.ts";
+import { BattleEngine, WILD_FLEE, award, catchChance, installBattles, parseEffects, type Msg } from "../src/game/sfs2013/battle.ts";
 import { catchLevel, skillsAt, type PmData } from "../src/game/sfs2013/pmdata.ts";
 import { makePet, statsOf, type PetOwner, type PetTables } from "../src/game/sfs2013/pets.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
@@ -143,7 +143,11 @@ test("the 朵朵兔 (捕获度 0) is caught at any HP; easy 亚比 earlier than 
   assert.equal(catchHpLimit(tables, 1), 0.2);
 });
 
-function harness(rng: () => number) {
+function harness(
+  rng: () => number,
+  wild: Record<string, { raceId: number; min: number; max: number; common: number; rate: number; hours?: number[] }[]> = { aixiscene1: [{ raceId: 43, min: 3, max: 3, common: 1, rate: 0 }] },
+  now?: () => number,
+) {
   const handlers = new Map<string, XtHandler>();
   const world = { xt: (k: string, h: XtHandler) => (handlers.set(k, h), world), setUserVars: () => {} } as unknown as World;
   const owner: PetOwner & { items: Record<string, Record<string, number>> } = { id: 10001, name: "小奥拉", items: { "2": { "32": 2, "30": 1 } } };
@@ -153,14 +157,17 @@ function harness(rng: () => number) {
     load: async () => owner,
     save: async () => {},
     tables: async () => tables,
-    wild: async () => ({ aixiscene1: [{ raceId: 43, min: 3, max: 3, common: 1, rate: 0 }] }),
+    wild: async () => wild,
     today: () => "2013-01-25",
     rng,
+    now,
   });
+  const session = { data: {} };
   const call = async (key: string, params: Record<string, unknown> = {}) => {
     const out: Msg[] = [];
     const ctx = {
       params,
+      session,
       player: { name: owner.name, room: { name: "aixiscene1" } },
       reply: (o: Record<string, unknown>, cmd = key.split(".")[1]) => out.push([cmd, o]),
     } as unknown as XtContext;
@@ -190,6 +197,87 @@ test("a wild battle from the scene to the win", async () => {
   assert.ok(owner.pets![0].exp > 0 || owner.pets![0].level > 12);
   // Over: further commands are refused.
   assert.equal((await call("PocketMonsterExtension.1401", { skillId: 1016 }))[0][0], "2414");
+});
+
+test("泽秒 met wild runs away after its fifth round (WILD_FLEE: 五回合之后就会逃跑)", async () => {
+  assert.equal(WILD_FLEE[913], 5);
+  // This file's table has no 泽秒: one for this test, with 43's numbers.
+  const species = pm.species as Record<string, unknown>;
+  species["913"] = { ...(species["43"] as object), n: "泽秒" };
+  try {
+    const { owner, call } = harness(() => 0.3, { aixiscene1: [{ raceId: 913, min: 1, max: 1, common: 0, rate: 5 }] });
+    owner.pets = [makePet(tables, 1, 60, "d", 1)];
+    const start = await call("PetExtension.54_2", { raceId: 913, level: -1, sw: true, id: -1 });
+    assert.equal((start[0][1] as { ch: boolean }).ch, true, "to be caught");
+    const ends: Msg[] = [];
+    for (let round = 1; round <= 5; round++) {
+      const out = await call("PocketMonsterExtension.1406", { isAuto: true });
+      const end = out.find(([c]) => c === "2403");
+      if (round < 5) assert.equal(end, undefined, `still there after round ${round}`);
+      else if (end) ends.push(end);
+    }
+    assert.equal(ends.length, 1, "gone after the fifth");
+    assert.equal(ends[0][1].isWin, false);
+    assert.match(String(ends[0][1].desc), /泽秒逃走了/);
+  } finally {
+    delete species["913"];
+  }
+});
+
+test("a rare with hours (托比, 小磁狗: 每天14:00-18:00) is listed and caught only in them, China time", async () => {
+  assert.equal(WILD_FLEE[337], 4, "小磁狗: 4回合就要跑");
+  const room = { aixiscene1: [{ raceId: 43, min: 3, max: 3, common: 1, rate: 0 }, { raceId: 10, min: 4, max: 4, common: 0, rate: 5, hours: [14, 18] }] };
+  // 15:30 and 18:00 China time (07:30 and 10:00 UTC).
+  const at = (h: number, m: number) => () => Date.UTC(2013, 0, 25, h - 8, m);
+  const day = harness(() => 0.3, room, at(15, 30));
+  const listed = (await day.call("PetExtension.54_7"))[0][1] as { pms: { raceId: number }[] };
+  assert.deepEqual(listed.pms.map((w) => w.raceId), [43, 10]);
+  const caught = await day.call("PetExtension.54_2", { raceId: 10, level: -1, sw: true, id: -1 });
+  assert.equal((caught[0][1] as { ch: boolean }).ch, true);
+  const late = harness(() => 0.3, room, at(18, 0));
+  const later = (await late.call("PetExtension.54_7"))[0][1] as { pms: { raceId: number }[] };
+  assert.deepEqual(later.pms.map((w) => w.raceId), [43]);
+  const fought = await late.call("PetExtension.54_2", { raceId: 10, level: -1, sw: true, id: -1 });
+  assert.equal((fought[0][1] as { ch: boolean }).ch, false, "fought but not caught out of its hours");
+});
+
+test("a 守护者's forms in a row (GUARDIAN_RUN): a later form only right after the win over the one before; a loss starts again", async () => {
+  // This file's table has no 合金猛将 (102: 10102, 10102, 20102 at Lv60, 80, 100): a weak one, for this test.
+  const species = pm.species as Record<string, unknown>;
+  species["102"] = { ...(species["43"] as object), n: "合金猛将", s: [1, 1, 1, 1, 1, 1] };
+  try {
+    const { owner, call } = harness(() => 0.3);
+    owner.pets = [makePet(tables, 1, 100, "d", 1)];
+    owner.pets[0].skills = [{ id: 1016, name: "噼啪乱击", pp: 35, max: 35 }];
+    const ask = async (raceId: number, index: number) => (await call("PetExtension.54_16", { raceId, index }))[0];
+    const refused = (m: Msg) => m[0] === "2303" && /一口气连续战胜合金猛将/.test(String(m[1].msg));
+    const started = (m: Msg) => m[0] === "2303" && Array.isArray(m[1].pmmList);
+    const win = async () => {
+      for (let i = 0; i < 20; i++) {
+        const end = (await call("PocketMonsterExtension.1401", { skillId: 1016, tarSId: 1 })).find(([c]) => c === "2403");
+        if (end) return end[1].isWin === true;
+      }
+      return false;
+    };
+    assert.ok(refused(await ask(20102, 2)), "the Lv100 form first: refused");
+    assert.ok(refused(await ask(10102, 1)), "the Lv80 form first: refused");
+    assert.ok(started(await ask(10102, 0)), "the first form");
+    assert.ok(await win());
+    assert.ok(refused(await ask(20102, 2)), "the third before the second");
+    // The second, run away from: the row starts again.
+    assert.ok(started(await ask(10102, 1)), "the second, after the first");
+    assert.ok((await call("PocketMonsterExtension.1404")).some(([c, b]) => c === "2414" && b.isEscape), "run away");
+    assert.ok(refused(await ask(10102, 1)), "spent");
+    assert.ok(refused(await ask(20102, 2)));
+    // Three in a row: the last fought; then the row starts again.
+    for (const [race, index] of [[10102, 0], [10102, 1], [20102, 2]]) {
+      assert.ok(started(await ask(race, index)), `form ${index}`);
+      assert.ok(await win(), `form ${index} won`);
+    }
+    assert.ok(refused(await ask(10102, 1)), "done: from the first again");
+  } finally {
+    delete species["102"];
+  }
 });
 
 test("standby (1406, the turn's time ran out with no skill that has uses left): the 亚比 waits, the wild 亚比 acts", async () => {

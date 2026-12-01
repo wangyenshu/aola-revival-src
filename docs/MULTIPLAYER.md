@@ -319,7 +319,9 @@ invite.
   alone). The 守护者 a team fights together come all at once: 雷纳瑞 and 魂斗鱼 (雷鸣悬崖),
   the two 浮云尊者 (艺术广场), the 海洋守护者 伊泽 and 迦娜, and 终极麦斗王 with 猪阿饼 and
   猪阿酱 (the later TeamBossInteraction's); alone, each is fought as before, and the
-  other 守护者 refuse a team (组队状态不能与boss对战！, the later client's words). A
+  other 守护者 refuse a team (组队状态不能与boss对战！, the later client's words). 终极麦斗王
+  with his pigs and 多古拉伯爵 with his two 南瓜车车 come all at once whoever asks: a team
+  together, a player alone on this page by himself. A
   skill is chosen first, then whom it is for, as the later game asked it: a skill for
   one foe or for one teammate waits for a click on one (a sword cursor over the foes, a
   shield over your side, the 亚比 under it glowing) when more than one stands that it

@@ -4,7 +4,8 @@
 // can fight, and the other side has as many: a wild 亚比 of the room (and a 副本's 小怪, a 时空隧道
 // floor's 亚比) is there once for each player, two or three of it; the 守护者 a team fights together
 // come all at once (battle.ts TEAM_BOSSES: 雷纳瑞 and 魂斗鱼, the two 浮云尊者, 伊泽 and 迦娜,
-// 终极麦斗王 with his two pigs). The later client's own rules are kept: a member's page cannot run
+// 终极麦斗王 with his two pigs; he and 多古拉伯爵 with his two 南瓜车车 come all at once to a player
+// alone as well, who fights them by himself on this page). The later client's own rules are kept: a member's page cannot run
 // away (only the leader's, for all: FightController.canEscape), and the other fights of the game
 // refuse a team (组队状态不能与boss对战！ …).
 //
@@ -66,6 +67,8 @@ export interface TeamFoe {
   level: number;
   /** The id it was asked by (a 守护者: variant * 10000 + species). */
   asked?: number;
+  /** Its name in the battle, if not its 亚比's (终极麦斗王). */
+  nick?: string;
 }
 
 export interface TeamSpec {
@@ -86,6 +89,11 @@ export interface TeamSpec {
    * 友情的试炼's 伙伴, 幻光's 踢馆 alone): each a name and its 亚比; with them the player fights as a team.
    */
   partners?: (t: PetTables, today: string) => { name: string; pets: { race: number; level: number; iv?: number[]; ev?: number[]; character?: string }[] }[];
+  /**
+   * Foes that come all together whoever asks (终极麦斗王 with 猪阿饼 and 猪阿酱, 多古拉伯爵 with his two
+   * 南瓜车车): a player alone fights them on this page too, by himself against all of them.
+   */
+  solo?: boolean;
 }
 
 export interface TeamFight {
@@ -643,8 +651,8 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
     const own = deps.teamOf(ctx.player.name);
     const alone = !own || own.members.length < 2;
     const partners = alone && spec.partners ? spec.partners(await deps.tables(), deps.today()) : [];
-    const team = bots > 0 || partners.length ? { leader: ctx.player.name, members: [ctx.player.name] } : own;
-    if (!team || (team.members.length < 2 && !bots && !partners.length)) return false;
+    const team = bots > 0 || partners.length || (alone && spec.solo) ? { leader: ctx.player.name, members: [ctx.player.name] } : own;
+    if (!team || (team.members.length < 2 && !bots && !partners.length && !spec.solo)) return false;
     const refuse = (msg: string) => (ctx.reply({ msg }, "2303"), true);
     if (team.leader !== ctx.player.name) return refuse("只有队长才能带领队伍战斗哦！");
     const room = ctx.player.room?.name;
@@ -683,7 +691,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       });
       if (pets.length) here.push({ name: pt.name, session: { closed: true } as Session, owner: { id: -(10 + k), name: pt.name, pets } });
     });
-    if (here.length < 2) return false;
+    if (here.length < (spec.solo ? 1 : 2)) return false;
     const e = engine(t);
     const today = deps.today();
     const foeList = (typeof spec.foes === "function" ? spec.foes(here.length) : spec.foes).slice(0, 3);
@@ -695,6 +703,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
     const foes = foeList.map((x, k) => {
       // Ids of their own (a 超奥义 is once a battle for each).
       const p = makePet(t, x.race, Math.max(1, Math.min(100, x.level)), today, 9900 + k);
+      if (x.nick) p.nick = x.nick;
       p.hp = statsOf(p, t)[0];
       return fighter(1, p, 0, t);
     });
@@ -716,11 +725,11 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
       for (const msg of e.arrivals(canon)) all(tf, e, came, msg);
     }
     canon.only = undefined;
-    const foeNames = [...new Set(foes.map((f) => nameOf(t, f.pet.race)))].join("、");
+    const foeNames = [...new Set(foes.map((f) => f.pet.nick || nameOf(t, f.pet.race)))].join("、");
     members.forEach((m, i) => {
       sendTo(tf, i, [
         ["2303", { esc: m.name === team.leader, sw: true, ch: false, cd: 1, team: { n: members.length, foes: foes.length, lead: team.leader }, pmmList: viewsFor(tf, i, e) }],
-        ["2401", { id: canon.id, type: 0, pt: 0, bs: "", srt: 0, scene: canon.room, boss: spec.boss ?? spec.asked, team: true, desc: `队伍和${foeNames}的战斗开始了！` }],
+        ["2401", { id: canon.id, type: 0, pt: 0, bs: "", srt: 0, scene: canon.room, boss: spec.boss ?? spec.asked, team: true, desc: `${members.length > 1 ? "队伍" : "你"}和${foeNames}的战斗开始了！` }],
         ...came[i],
       ]);
     });

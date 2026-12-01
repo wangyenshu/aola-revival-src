@@ -1,0 +1,145 @@
+{
+ "_about": "亚比 of 2013 the later tables lack, with their rows as the generators write them (gen_pmdata.py --added-pets: pm, the species row of revival/pmdata.json; gen_pets.py: pets, its row of revival/pets.json, and dict, its 图鉴 line, PetDictionaryDataItem's arguments). 黑化之魂 10418: the boss of quest 1294 黑化之魂 (巨人山脉, step 1302 fights it as fightWithTaskPet(10418)), the 山脉之魂 (418) gone dark; its own pictures are era files (peticon/peticon10418, 9 June 2011) and its battle sprite is the CDN's fightassets/pet10418 (enemy side only, pet10418_1). The game never let a player have it. Its numbers, skills, size and 克制 lists are 山脉之魂's (RECONSTRUCTED: the 2013 server's boss row is lost); its 图鉴 words are the quest's own (\"山脉之魂心情越来越黑暗。终于，可怕的事情发生了，山脉之魂彻底黑化了，巨人山脉也被念侵蚀了。\").",
+ "10418": {
+  "pm": {
+   "n": "黑化之魂",
+   "s": [
+    100,
+    130,
+    120,
+    50,
+    80,
+    90
+   ],
+   "ev": [
+    0,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "t": [
+    5,
+    5
+   ],
+   "bx": 208,
+   "xt": "3",
+   "c": [
+    "NA",
+    "NA"
+   ],
+   "evo": "",
+   "learn": [
+    [
+     0,
+     1017
+    ],
+    [
+     4,
+     6002
+    ],
+    [
+     8,
+     6011
+    ],
+    [
+     12,
+     1119
+    ],
+    [
+     16,
+     6003
+    ],
+    [
+     20,
+     6004
+    ],
+    [
+     24,
+     1128
+    ],
+    [
+     28,
+     6001
+    ],
+    [
+     32,
+     6005
+    ],
+    [
+     36,
+     9014
+    ],
+    [
+     40,
+     9215
+    ],
+    [
+     44,
+     6216
+    ],
+    [
+     48,
+     6006
+    ],
+    [
+     52,
+     6217
+    ],
+    [
+     56,
+     6218
+    ],
+    [
+     60,
+     6008
+    ]
+   ]
+  },
+  "pets": {
+   "n": "黑化之魂",
+   "a": 5,
+   "e": 0,
+   "next": 0,
+   "sk": [
+    "背摔",
+    "石轮回旋击",
+    "岩斩时光",
+    "元素庇护",
+    "飞石雨",
+    "石锁",
+    "诱惑",
+    "石弹连环",
+    "岩崩巨喝",
+    "铜墙铁壁",
+    "装甲壁垒",
+    "山脉之气"
+   ]
+  },
+  "dict": [
+   "10418",
+   "黑化之魂",
+   "194",
+   "176",
+   "2,9,14",
+   "1,4,8,10,11,999",
+   "-",
+   "0",
+   "0",
+   "巨人山脉",
+   "巨人山脉的山脉之魂黑化而成，无法获得。",
+   "—",
+   "山脉之魂的心情越来越黑暗，终于彻底黑化，巨人山脉也被念侵蚀了。",
+   "—",
+   "1",
+   "0",
+   "0",
+   "0",
+   "-1",
+   "",
+   "-1",
+   ""
+  ]
+ }
+}

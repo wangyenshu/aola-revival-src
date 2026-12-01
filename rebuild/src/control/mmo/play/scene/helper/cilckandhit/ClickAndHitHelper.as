@@ -46,6 +46,12 @@ package mmo.play.scene.helper.cilckandhit
          target.addEventListener(MouseEvent.MOUSE_DOWN, swallow);
       }
 
+      /** Is this registered (a scene acts on it when clicked)? */
+      public function isTarget(target:Object):Boolean
+      {
+         return target != null && targets[target] != null;
+      }
+
       public function remove(target:InteractiveObject):void
       {
          if (target == null) return;

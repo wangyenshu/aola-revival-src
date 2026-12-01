@@ -55,6 +55,16 @@ package mmo.tasknpc
       private static var _instance:TaskNpcService;
       private var npcs:Object = {};
       private var interactions:Object = {};
+      /** NPCs of the room standing for an activity's boss of the same name (standFor), this room only. */
+      private var standing:Object = {};
+      /** NPCs a script took out of the room (removeNpcFromScene): a stand-in does not bring them back. */
+      private var hidden:Object = {};
+      /**
+       * NPCs a script put in the room (addNpcToScene, addSeveralNpcToScene), this room only: they stay when the
+       * tasks change, as a quest's NPC its script brings in stays though no talk of the step is his (谁动了法拉帝的
+       * 电池装置's 法拉帝, task665's Task673Initialler, beside the 碎屑 of the step before), until it takes them out.
+       */
+      private var placed:Object = {};
       private var bubbleTimer:Timer;
       private var defineReady:Boolean;
 
@@ -108,6 +118,9 @@ package mmo.tasknpc
       private function onSceneUnload(e:SceneManagerEvent):void
       {
          taskTalks = {};
+         standing = {};
+         hidden = {};
+         placed = {};
          clearNpcs();
          NpcTalkPanel.closeCurrent();
       }
@@ -133,14 +146,11 @@ package mmo.tasknpc
        * carrierBearLearnSkillTalk_13). 泰勒's later line announces the second
        * 最强亚比训练师大赛 of 12 June (2013); the first was his in the winter of
        * 2012/13 (era task panel tp3159: 原来泰勒要举行最强训练师大赛): his line
-       * without the date and the 第二届. 麦哲伦's later line (达斯特……每年都会与你们有交集呢)
-       * looks back over the years of the story; his 2012 greeting is lost, so he
-       * says what the era 新手指南 says of him (guide/npcguideres, March 2011: 在司令官麦哲伦
-       * 那里，你可以接到许多有关奥拉星故事的任务).
+       * without the date and the 第二届. 麦哲伦 says his own line of the 2013 data
+       * (达斯特……每年都会与你们有交集呢): no greeting is made up for him.
        */
       private static const ERA_TALK:Object = {
-         9: ["小奥拉，在我这里，你可以接到许多有关奥拉星故事的任务。"],
-         13: ["嗯，最近收到的挑战信越来越多啦！不过难不倒我异星使者维克的。"],
+         13:["嗯，最近收到的挑战信越来越多啦！不过难不倒我异星使者维克的。"],
          827: ["最强亚比训练师大赛开始啦，记得准时参加！"]
       };
 
@@ -181,10 +191,10 @@ package mmo.tasknpc
          for each (var row:Array in list)
          {
             // Task NPCs come with their tasks; the hosts of their rooms are always there.
-            if (row[4] != 0 && !isResident(row[0], scene) && taskTalksOf(row[0], scene).length == 0) continue;
-            addNpcToScene(row[0], row[1], -1, row[2], row[3]);
+            if (row[4] != 0 && !isResident(row[0], scene) && taskTalksOf(row[0], scene).length == 0 && !standing[row[0]]) continue;
+            place(row[0], row[1], row[2], row[3]);
          }
-         for each (var host:Array in (HOSTS[scene] as Array) || []) addNpcToScene(host[0], host[1], -1, host[2], host[3]);
+         for each (var host:Array in (HOSTS[scene] as Array) || []) place(host[0], host[1], host[2], host[3]);
          oneOfEach(scene);
          TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_INITED_NPC, {sceneName: info.sceneName}));
       }
@@ -198,9 +208,9 @@ package mmo.tasknpc
          for each (var row:Array in (SceneNpcData.SCENES[scene] as Array) || [])
          {
             if (row[4] == 0 || isResident(row[0], scene)) continue;
-            var has:Boolean = taskTalksOf(row[0], scene).length > 0;
-            if (has && npcs[row[0]] == null) addNpcToScene(row[0], row[1], -1, row[2], row[3]);
-            else if (!has && npcs[row[0]] != null && taskTalks[row[0]] == null) removeNpcFromScene(row[0]);
+            var has:Boolean = taskTalksOf(row[0], scene).length > 0 || (standing[row[0]] && !hidden[row[0]]);
+            if (has && npcs[row[0]] == null && !hidden[row[0]]) place(row[0], row[1], row[2], row[3]);
+            else if (!has && npcs[row[0]] != null && taskTalks[row[0]] == null && !placed[row[0]]) dropNpc(row[0]);
          }
          oneOfEach(scene);
          for (var k:String in npcs) Npc(npcs[k]).setTaskMark(hasTaskTalk(int(k)));
@@ -210,22 +220,33 @@ package mmo.tasknpc
        * One person stands once in a room: the later table has some twice under two ids, a host
        * of the room (always there) and a task NPC (with a quest's talk): 吉蒂 15 and 2 in 艾希区.
        * While the task NPC is there the host of the same name steps aside (its quest talks are
-       * the task NPC's own), and comes back when it goes.
+       * the task NPC's own), and comes back when it goes. Until the player's tasks are known
+       * (TaskService.ready, the first room of a login) such a host keeps aside too, as its task NPC
+       * may come with them: it is shown, if at all, once they are (ON_GET_TASKS), not shown and
+       * then taken away. The host is told before its picture is in (Npc.setAway): it was let be
+       * while it had none, and stood there till the next change of tasks.
        */
       private function oneOfEach(scene:String):void
       {
          var rows:Array = (SceneNpcData.SCENES[scene] as Array) || [];
+         var known:Boolean = tasksKnown();
          var taskNames:Object = {};
-         for each (var r:Array in rows) if (r[4] != 0 && npcs[r[0]] != null) taskNames[npcName(r[0])] = true;
+         for each (var r:Array in rows)
+            if (r[4] != 0 && (npcs[r[0]] != null || !known)) taskNames[npcName(r[0])] = true;
          for each (var h:Array in rows)
          {
             if (h[4] != 0) continue;
             var host:Npc = npcs[h[0]] as Npc;
-            if (host == null || host.view == null) continue;
-            var away:Boolean = taskNames[npcName(h[0])] == true && npcName(h[0]) != "";
-            host.view.visible = !away;
-            host.view.mouseEnabled = host.view.mouseChildren = !away;
+            if (host == null) continue;
+            host.setAway(taskNames[npcName(h[0])] == true && npcName(h[0]) != "");
          }
+      }
+
+      /** The player's tasks have come (TaskService.ready), so which task NPCs stand is known. */
+      private static function tasksKnown():Boolean
+      {
+         var ts:ITaskService = taskService();
+         return ts != null && !(Object(ts).hasOwnProperty("ready") && !Object(ts).ready);
       }
 
       /**
@@ -264,9 +285,38 @@ package mmo.tasknpc
          return a != null && a.indexOf(npcId) >= 0;
       }
 
+      /**
+       * REBUILT: the NPC of the room stands for an activity's boss of the same name, whose picture is lost
+       * (星际寻宝's 摩格 in 火山山口 beside 摩格 himself, there with his quests): one of each, the boss's
+       * challenge a choice of his talk (addNpcInteraction; DailyActivityService). He comes as the room's
+       * table places him, unless a quest's script has taken him away for now (摩格的三个愿望's 火炉).
+       */
+      public function standFor(npcId:int):void
+      {
+         standing[npcId] = true;
+         if (npcs[npcId] != null || hidden[npcId]) return;
+         var info:Object = SceneManager.getInstance().loadedSceneInfo;
+         if (info == null) return;
+         for each (var row:Array in (SceneNpcData.SCENES[npcScene(info.sceneName)] as Array) || [])
+         {
+            if (row[0] != npcId) continue;
+            place(row[0], row[1], row[2], row[3]);
+            oneOfEach(npcScene(info.sceneName));
+            return;
+         }
+      }
+
       public function addNpcToScene(npcId:int, viewId:int, taskId:int, x:int, y:int):void
       {
-         removeNpcFromScene(npcId);
+         placed[npcId] = true;
+         place(npcId, viewId, x, y);
+      }
+
+      /** An NPC in the room, as its table, a stand-in or a script puts it. */
+      private function place(npcId:int, viewId:int, x:int, y:int):void
+      {
+         delete hidden[npcId];
+         dropNpc(npcId);
          var npc:Npc = new Npc(npcId, viewId, x, y, onNpcClick);
          npcs[npcId] = npc;
          npc.load();
@@ -291,7 +341,7 @@ package mmo.tasknpc
             {
                if (row[0] == id)
                {
-                  addNpcToScene(row[0], row[1], -1, row[2], row[3]);
+                  place(row[0], row[1], row[2], row[3]);
                   return;
                }
             }
@@ -304,6 +354,13 @@ package mmo.tasknpc
       }
 
       public function removeNpcFromScene(npcId:int):void
+      {
+         hidden[npcId] = true;
+         delete placed[npcId];
+         dropNpc(npcId);
+      }
+
+      private function dropNpc(npcId:int):void
       {
          var npc:Npc = npcs[npcId] as Npc;
          if (npc == null) return;
@@ -323,7 +380,7 @@ package mmo.tasknpc
          if (npc == null) return;
          var x:int = at ? at.x : npc.x;
          var y:int = at ? at.y : npc.y;
-         addNpcToScene(npcId, viewId, -1, x, y);
+         place(npcId, viewId, x, y);
       }
 
       public function getSceneNpcInfo(scene:String):Array
@@ -377,14 +434,16 @@ package mmo.tasknpc
          }
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
          var list:Array = info ? taskTalksOf(npc.id, npcScene(info.sceneName)) : [];
-         if (list.length == 1)
+         var extra:Array = (interactions[npc.id] as Array) || [];
+         if (list.length == 1 && extra.length == 0)
          {
             NpcTalkPanel.show(list[0].xml, npc.id);
             return;
          }
-         if (list.length > 1)
+         if (list.length > 1 || (list.length == 1 && extra.length > 0))
          {
-            // Several tasks with this NPC: name them, as the later panel does.
+            // Several tasks with this NPC, or a task and the choices a room gave him: name them, as the
+            // later panel does.
             var lines:Array = defaultTalk(npc.id);
             var menu:XML = <config><context/></config>;
             menu.context.@npcId = npc.id;
@@ -395,6 +454,13 @@ package mmo.tasknpc
                c.@str = "【任务】" + o.name;
                for each (var ctx:XML in XML(o.xml).context) c.appendChild(ctx.copy());
                menu.context.appendChild(c);
+            }
+            for each (var it:Object in extra)
+            {
+               var e:XML = <choice/>;
+               e.@str = it.text;
+               e.@action = it.action;
+               menu.context.appendChild(e);
             }
             NpcTalkPanel.show(menu, npc.id);
             return;
@@ -608,11 +674,25 @@ package mmo.tasknpc
 
       public function showHelloPanel(id:int):void
       {
+         // REBUILT: a 2011 script's HELLO talk by its number (变异库斯特's -370 in 冰霜断崖): the supplement keeps it as
+         // 1_<id>_hello; the others are the HELLO's own.
+         if (taskTalkConfig["1_" + id + "_hello"] is XML)
+         {
+            NpcTalkPanel.show(taskTalkConfig["1_" + id + "_hello"] as XML, 1);
+            return;
+         }
          showNpcPanel(1, -1, "hello");
       }
 
       public function showSystemPanel(o:*):void
       {
+         // REBUILT: a 2012 script names a system talk by its key (task499's "aftersaveangel", "fightfail_1"):
+         // the supplement keeps it as 0_0_<key>.
+         if (o is String && taskTalkConfig["0_0_" + o] is XML)
+         {
+            NpcTalkPanel.show(taskTalkConfig["0_0_" + o] as XML, 0);
+            return;
+         }
          if (o is XML) NpcTalkPanel.show(o as XML, 0);
          else if (o is String) NpcTalkPanel.show(XML("<config><context str=\"" + String(o).replace(/"/g, "&quot;") + "\"/></config>"), 0);
       }

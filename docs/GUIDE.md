@@ -225,6 +225,12 @@ Following and battles work for all 55:
 They cannot be caught in the wild or in the 副本 (the tables give them no
 catch rate), and the column 可学技能 counts the skills their line learns.
 
+黑化之魂 (10418), the 山脉之魂 gone dark that the quest 黑化之魂 (巨人山脉) fights,
+is in the 图鉴 as well (无法获得), though the later tables lack it: it has 山脉之魂's
+numbers and skills, its own pictures and battle sprite, fights on either side (its
+sprite turned round on yours) and follows as its large picture. 领取亚比 gives it by
+its number, 10418.
+
 | 编号 | 亚比 | 地区 | 图鉴里的获得方式 | 可学技能 | 跟随形象 |
 | --- | --- | --- | --- | --: | --- |
 | 118 | 骑士战马 | — | 无法获得。 | 1 | 图鉴大图 |

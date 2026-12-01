@@ -484,9 +484,12 @@ package mmo.play.scene
          }
          busy = false;
          RLog.log("scene: entered " + info.sceneName + " at " + loc.x + "," + loc.y);
-         safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_INITED, {sceneName: info.sceneName}));
-         safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_OPENED, {sceneName: info.sceneName}));
-         safeDispatch(new SceneManagerEvent(SceneManagerEvent.TASK_SCENE_INITED, {sceneName: info.sceneName}));
+         // SceneInfo too: the 2012 quest scripts read params.SceneInfo.sceneName (task437 … task507's arrows).
+         safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_INITED, {sceneName: info.sceneName, SceneInfo: info}));
+         safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_OPENED, {sceneName: info.sceneName, SceneInfo: info}));
+         safeDispatch(new SceneManagerEvent(SceneManagerEvent.TASK_SCENE_INITED, {sceneName: info.sceneName, SceneInfo: info}));
+         // The scene is drawn: SCENE_RENDER, which the 2012 scripts wait for (task977, task356).
+         safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_RENDER, {sceneName: info.sceneName, SceneInfo: info}));
          ScenePatches.apply(info);
       }
 
@@ -498,9 +501,10 @@ package mmo.play.scene
        * after SCENE_INITED, yet many scripts (海枯之星, 六芒前殿 …) listen for
        * SCENE_INITED in their init() to put their NPCs into the scene; the
        * later engine started them during the scene's build. While a script
-       * starts, the listeners it adds for SCENE_INITED, SCENE_OPENED and
-       * TASK_SCENE_INITED are noted; releaseSceneInited calls just those, as if
-       * the scene had begun after them (no other listener hears it again).
+       * starts, the listeners it adds for SCENE_INITED, SCENE_OPENED,
+       * TASK_SCENE_INITED and SCENE_RENDER (奥拉大决战's 要塞核心 film, task977) are
+       * noted; releaseSceneInited calls just those, as if the scene had begun
+       * after them (no other listener hears it again).
        */
       public function catchSceneInited():void
       {
@@ -522,7 +526,8 @@ package mmo.play.scene
       override public function addEventListener(type:String, listener:Function, useCapture:Boolean = false, priority:int = 0, useWeakReference:Boolean = false):void
       {
          super.addEventListener(type, listener, useCapture, priority, useWeakReference);
-         if (caught != null && (type == SceneManagerEvent.SCENE_INITED || type == SceneManagerEvent.SCENE_OPENED || type == SceneManagerEvent.TASK_SCENE_INITED))
+         if (caught != null && (type == SceneManagerEvent.SCENE_INITED || type == SceneManagerEvent.SCENE_OPENED || type == SceneManagerEvent.TASK_SCENE_INITED
+               || type == SceneManagerEvent.SCENE_RENDER))
             caught.push([type, listener]);
       }
 

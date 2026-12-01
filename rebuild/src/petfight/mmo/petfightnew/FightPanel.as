@@ -2475,7 +2475,8 @@ package mmo.petfightnew
                playFilm(hpFilm(), function():void
                {
                   turn++;
-                  CommonEventDispatcher.instance.dispatchEvent(new PetFightEvent(PetFightEvent.NEXT_TURN, {turn: turn}));
+                  // turnCount as well, as the later panels read it (机械星诺's 防御之门: "再坚持X个回合").
+                  CommonEventDispatcher.instance.dispatchEvent(new PetFightEvent(PetFightEvent.NEXT_TURN, {turn: turn, turnCount: turn}));
                   addLog("<font color='#B7DCFF'>第" + turn + "回合</font>");
                   newTurnClock();
                   setCommands(hpOf(me) > 0);

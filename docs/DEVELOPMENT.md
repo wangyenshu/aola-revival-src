@@ -340,6 +340,7 @@ of each file explains its inputs.
 | `gen_stubs.py` | the stand-in services (`rebuild/gen/stubs`) |
 | `gen_npc_data.py` | NPC placement and named conversations |
 | `gen_tasks.py` | the quest tables and conversations, `revival/tasks.json` |
+| `task_supplement_2012.py` | `data/task-supplement-2012.json`: the 异空间 main quests no later table keeps (比特区 …), for `gen_tasks.py` |
 | `gen_pets.py` | the 亚比 dictionary and species data |
 | `gen_pmdata.py` | battle data (`revival/pmdata.json`) |
 | `gen_wildpets.py` | wild 亚比 per room |

@@ -36,7 +36,9 @@ export function dicTop(t: PetTables): number {
     top = 0;
     for (const k of Object.keys(t.species)) {
       const n = Number(k);
-      if (n < 10000 && n > top) top = n;
+      // 黑化之魂 (10418, tools/data/pets-added.json) as well: the panel reads a species' mark at its
+      // number (PetDicPanelData._petStatus[id - 1]), and a card without one is drawn blank.
+      if (n < 900001 && n > top) top = n;
     }
     tops.set(t.species, top);
   }

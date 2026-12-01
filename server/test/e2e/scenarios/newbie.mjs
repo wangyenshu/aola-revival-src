@@ -85,6 +85,7 @@ export default async function newbie(h) {
     h.log(`battle ${name}: ${replies("2403") > ended ? "over" : "still on"} after ${n} moves`);
     // 知道了 (a caught 亚比), then the result panel.
     for (const [x, y] of [
+      [504, 381], // the experience panel's 知道了
       [500, 411],
       [500, 343],
       [500, 280],
@@ -94,12 +95,12 @@ export default async function newbie(h) {
     }
   };
 
-  // 136: the HELLO sends the new player to the 指挥中心; 麦哲伦 tells of the attack.
+  // 136: the HELLO sends the new player to the 指挥中心 (the panel's words); 麦哲伦 tells of the attack (the 2011 video's words).
   await say(/指挥中心/, [0], "136go", 120);
   await scene("maintown2");
-  await say(/终于来了/, [0], "136");
+  await say(/前往艾夕区的途中/, [0, 0], "136");
   // 137: the first 亚比.
-  await say(/初始亚比/, [0], "137");
+  await say(/选择一只亚比随你出战/, [0], "137");
   await h.sleep(2500);
   await h.shot("137-starters");
   await h.click(500, 316);
@@ -114,34 +115,37 @@ export default async function newbie(h) {
     return later(from);
   }
   // 138: the 机械废墟 and the fight with 达达.
-  await say(/机械废墟/, [0], "138");
+  await say(/勇士，出战吧/, [0], "138");
   await scene("junglecopy");
-  await say(/达斯特的士兵/, [0], "138fight");
+  await say(/勇士，出战吧/, [0], "138fight");
   for (let tries = 0; tries < 3; tries++) {
     await fight("dada");
     const next = await h.until(
       async () => {
         const t = await talk();
-        return /达斯特被打退/.test(t) ? "won" : /再试一次/.test(t) ? "again" : "";
+        return /急速前往指挥中心|奥拉之辉已经破碎/.test(t) ? "won" : /勇士，出战吧/.test(t) ? "again" : "";
       },
       undefined,
       40,
     );
     h.log(`after the fight: ${next}`);
     if (next !== "again") break;
-    await say(/再试一次/, [0], "138again");
+    await say(/勇士，出战吧/, [0], "138again");
   }
   // 139: back to 麦哲伦; the story of the 奥拉之辉, then off to 贝鲁特.
   await step(139);
-  await say(/回指挥中心向司令官/, [0], "139go");
-  await scene("maintown2");
+  // The result panel's clicks may already have taken HELLO's 好的。 (back to the 指挥中心).
+  if (!/奥拉之辉已经破碎/.test(await talk())) {
+    await say(/急速前往指挥中心|奥拉之辉已经破碎/, [], "139go");
+    if (/急速前往指挥中心/.test(await talk())) await h.revival("talk", "0");
+    await scene("maintown2");
+  }
   await say(/奥拉之辉已经破碎/, [0], "139");
   await comic("openbook");
   await comic("heroinfo");
   await comic("haluda");
   await say(/奥拉之辉已经破碎/, [1], "139again");
-  await say(/学好各方面的知识/, [0], "139b");
-  await say(/贝鲁特是研究亚比的高手/, [0], "139c");
+  await say(/博学多才的贝鲁特/, [0], "139b");
   await scene("sciencecopy");
   await step(142);
   return later(142);
@@ -152,10 +156,10 @@ export default async function newbie(h) {
       await h.click(955, 48);
       await h.sleep(2500);
       await h.shot("taskpanel");
-      await h.click(885, 70); // its ✕
+      await h.click(866, 73); // its ✕
       // 142: 贝鲁特 in the 亚比研究中心.
       await goto("yabistudycopy", "yabistudy");
-      await say(/欢迎来到亚比研究中心/, [0, 0, 0], "142");
+      await say(/亚比的潜力无穷大/, [0, 0], "142");
       await scene("starlandcopy");
     }
     if (from <= 143) {
@@ -173,7 +177,7 @@ export default async function newbie(h) {
         h.log(await h.hook("layers", "2"));
       }
       await h.click(500, 329); // 确定 under 购买成功
-      if (!(await h.until(talk, /亚比球收好啦/, 8))) {
+      if (!(await h.until(talk, /买完亚比球/, 8))) {
         h.log("143: no buying panel answer; the dev server gives the balls");
         await h.click(564, 365); // 取消
         await h.revival("give", "32");
@@ -181,11 +185,11 @@ export default async function newbie(h) {
         await clickNpc(h, "301");
         await say(/买亚比球就来找我/, [0], "143retry");
       }
-      await say(/亚比球收好啦/, [0], "143done");
+      await say(/买完亚比球/, [0], "143done");
       await scene("sciencecopy");
       // 144: catching, taught by 贝鲁特.
       await goto("yabistudycopy", "yabistudy");
-      await say(/亚比球都买回来/, [0, 0, 0], "144");
+      await say(/亚比的潜力无穷大/, [0, 0], "144");
     }
     if (from <= 145) {
       if (from === 145) {
@@ -193,7 +197,7 @@ export default async function newbie(h) {
         await goto("yabistudycopy", "yabistudy");
       }
       // 145: catch a 朵朵兔 at the 冰河瀑布.
-      await say(/冰河瀑布/, [0], "145");
+      await say(/捕捉一只朵朵兔/, [0], "145");
       await scene("aixiscene2");
       await say(/朵朵兔很容易捕捉/, [0], "145hint");
       await h.sleep(3000);
@@ -220,19 +224,20 @@ export default async function newbie(h) {
     }
     if (from <= 147) {
       await goto("helloschoolcopy");
-      await say(/我是HELLO学院的院长/, [0, 0, 0], "146");
+      await say(/普伦博士想要教给你/, [0], "146");
       // 147: what the HELLO can do; back to 麦哲伦.
-      await say(/分配给亚比/, [0], "147");
+      await say(/获得了很多奖励和经验/, [0, 0], "147");
       await comic("hellouse");
-      await say(/快去指挥中心向司令官麦哲伦报告/, [0], "147done");
+      await say(/快去找司令官麦哲伦复命/, [0], "147done");
       await scene("maintown2");
     }
     if (from === 152) await goto("maintown2");
     // 152: the ceremony.
     await step(152);
-    await say(/你回来了/, [0], "152");
+    await say(/最珍视的存在/, [0], "152");
     await comic("reword");
-    await say(/小勇士/, [], "152end");
+    await say(/艾夕区有辉之碎片/, [0], "152end");
+    await h.sleep(800);
     await h.revival("talk", "0");
     await h.sleep(3000);
     await h.shot("end");

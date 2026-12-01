@@ -10,6 +10,14 @@ package mmo.tasknpc
    {
       public static function fill(talk:Object, starts:Object):void
       {
+         talk["0_0_1_154_suolide4"] = <config><context npcId="1" str="主人~~~，主人~~~。"><choice str="啊，头好痛！难道我被怪物吃掉了吗？"><context npcId="1" str="主人，你终于清醒过来了呀。"><choice str="到底发生了什么事？"><context npcId="1" str="主人，你受到怪物眼睛释放的一种特定频率的射线的影响，昏迷了一段时间。"><choice str="原来如此，但那怪物为什么没有吃掉我呢？"><context npcId="1" str="我也不清楚，不过是那怪物将主人送回到新世界的呢。"><choice str="是怪物送我回来的？HELLO，有办法可以隔绝射线的影响么？"><context npcId="1" str="用&lt;font color='#FF6600'&gt;光能脉冲&lt;/font&gt;应该就可以改变射线的频率，中和掉射线的影响了。主人。"><choice str="哦，光能脉冲可以中和射线的影响。" taskId="154"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["0_0_1_155_suolide3"] = <config><context npcId="1" str="主人，小心射线！"><choice str="我没事，这次没有再受到射线的影响了。" taskId="155"><context npcId="1" str="夜眼风魔非常的强大，你准备好与他进行战斗了么？"><choice str="准备好了。" action="ReadyToFight"/><choice str="还没准备好。"/></context></choice></context></config>;
+         talk["0_0_aftersaveangel"] = <config><context npcId="1" str="主人，快灭火，救出帕丁和安吉儿。"><choice str="看我冰冻射线的厉害。" action="readytoshoot"/></context></config>;
+         talk["0_0_fightFailDialog"] = <config><context npcId="1" str="夜眼风魔非常的强大，你准备好与他进行战斗了么？"><choice str="准备好了。" action="ReadyToFight"/><choice str="还没准备好。"/></context></config>;
+         talk["0_0_fightfail_1"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet1"/></context></config>;
+         talk["0_0_fightfail_2"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet2"/></context></config>;
+         talk["0_0_fightfail_3"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet3"/></context></config>;
+         talk["0_0_fightfail_4"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet4"/></context></config>;
          talk["0_2291_AftershowChiefTalk"] = <config>
 					<context npcId="1" str="主人，HELLO觉得我们可以在找纯净能源的同时帮助修罗寻找黑暗能量。">
 						<choice type="0" str="这倒是个好主意。" action="finish_2291"/>
@@ -2350,6 +2358,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["104_413_bite2"] = <config><context npcId="104" str="小依舞要学会跳芭蕾舞，在闪耀的舞台上尽情旋转，把最美的舞姿带给我的观众！"><choice str="原来你想学跳舞啊。"><context npcId="104" str="可是……可是……这是不可能的了，我这么笨，怎么学也学不会！"/><context npcId="1" str="小依舞，你可别灰心哦！我们奥拉星上可是有星际著名的艺人奥斯卡，他跳舞可厉害了！"><choice str="对呀！我们可以去请他教你。"><context npcId="104" str="真的吗？真的可以吗？太好了！小依舞的跳舞梦想可以实现了！"/><context npcId="1" str="主人！我们带小依舞去流星大陆的星际舞台找奥斯卡吧！"><choice str="好呀！出发咯！" action="412_changeview" taskId="413"/></context></choice></context></choice></context></config>;
          talk["1051_3747_afterHeiPaoZhuaYaBi"] = <config>
 					<context npcId="1051" iconId="1" str="所有的优秀亚比，我们都能抓到。所谓的精灵王，自然是我的啦！"/>
 					<context npcId="1048" iconId="2" str="看来他想要抓住所有可能是精灵王的亚比。"/>
@@ -3502,6 +3511,11 @@ package mmo.tasknpc
 						<choice str="啊？卡皮特说什么？？" action="play_3908_FuYuan"/>
 					</context>
 				</config>;
+         talk["108_404_bite3"] = <config><context npcId="108" str="SR军团是不可战胜的。"><choice str="那可要好好看我怎么战胜你们了！" action="buildUpTask404"/></context></config>;
+         talk["108_404_bite3Second"] = <config><context npcId="108" str="SR军团不可战胜。"><choice str="看我打败你。" action="buildUpTask404"/><choice str="我们战略性撤退吧！"><context npcId="1" str="主人，这个SR战士非常古怪，你看它竟然可以自己重新组装起来。"/><context npcId="91" str="霹雳感应到这里有强大的磁场。"/><context npcId="1" str="不如我们去请教一下HELLO学院的普伦博士吧！"><choice str="好，我们现在就去找普伦博士。" taskId="404"/></context></choice></context></config>;
+         talk["108_404_failFightWithSRSolder"] = <config><context npcId="108" str="SR军团不可战胜。"><choice str="看我打败你。" action="buildUpTask404"/><choice str="我准备一下。"/></context></config>;
+         talk["108_407_bite3"] = <config><context npcId="108" str="SR军团不可战胜。"><choice str="看我打败你。" action="buildUpTask407"/><choice str="我准备一下。"/></context></config>;
+         talk["108_420_bite4"] = <config><context npcId="1" str="主人！太可怕啦！突然出现这么大的一个SR！"><choice str="别怕别怕，看我轻松打败它！" action="420_fight"/></context></config>;
          talk["1090_3819_newheroking3"] = <config>
 					<context npcId="1090" iconId="1" str="主人，充分利用电脑呀！ "/>
 					<context npcId="1090" iconId="1" str="刚才，我就是根据你发出的信号才找到这里来的！">
@@ -3868,6 +3882,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["109_423_bite2"] = <config><context npcId="1" str="主人，霹雳逃跑了。"><choice str="不用怕！看我打败它们。" action="423_fight"/></context></config>;
          talk["10_1236_library"] = <config>
 					<context npcId="10" iconId="2" str="哦！你们居然找到了这个！太棒了！"/>
 					<context npcId="1" iconId="7" str="这是不是藏宝图？神秘的高科技力量？还是唤醒魔神的咒语？"/>
@@ -3887,6 +3902,7 @@ package mmo.tasknpc
 						<choice type="0" str="现在，我对接下来的旅行更加充满期待了呢！" taskId="1236"/>
 					</context>
 				</config>;
+         talk["10_913_library"] = <config><context npcId="10" str="书是人类进步的——电梯！"><choice str="突如其来的袭击" action="913_noticLibrary"/></context></config>;
          talk["1105_3849_newheroking5"] = <config>
 					<context npcId="1105" iconId="1" str="我绝不允许你们，伤害阿飞！！！！">
 						<choice str="炎•阳进化成了炎王！" starterId="3849"/>
@@ -4099,6 +4115,8 @@ package mmo.tasknpc
 						<choice str="千万不能冲动，看，路西法出来了！" taskId="4009"/>
 					</context>
 				</config>;
+         talk["110_424_bite2"] = <config><context npcId="110" str="是！"><choice str="不会让你们得逞的！" action="424_fight"/></context></config>;
+         talk["110_427_bite2"] = <config><context npcId="1" str="霹雳！我们一定会打败SR军团！你是我们最好的朋友。"><choice str="达斯特军团，看我打败你们！" action="427_fight"/></context></config>;
          talk["1111_3854_afterKaPiTe"] = <config>
 					<context npcId="1111" iconId="2" str="不行啊，时间不多了。"/>
 					<context npcId="1082" iconId="23" str="这样子，炎•阳还是赢不了的！"/>
@@ -4302,6 +4320,13 @@ package mmo.tasknpc
 						<choice str="神武月竟然真的是卡皮特的师父！" action="play_3919_ShenWuYue"/>
 					</context>
 				</config>;
+         talk["112_470_haiwen2"] = <config><context npcId="112" str="你是不是要和我赌呀？哎呀呀！又有宝贝送上门咯！"><choice str="那我还真要和你赌一赌！"><context npcId="112" str="很简单，我们来玩捉迷藏，我藏，你来找我。"><choice str="你确定就这么简单？"><context npcId="112" str="哎呀呀，你可别说得太自信。说是打赌，可是要愿赌服输的。"><choice str="没问题，赢了怎么样？"><context npcId="112" str="先说你赢了吧，你赢了当然有奖励啦！"/><context npcId="112" str="要是输了的话，哎呀呀，你可要输送我晶币。"/><context npcId="112" str="我会躲藏三次，找到了就进行下一次，直到三次都找到才算赢。"><choice str="这么简单，那开始吧！" action="112_470_haiwen2_disappear" taskId="470"/></context></choice></context></choice></context></choice></context></config>;
+         talk["112_471_haiwen2_found"] = <config><context npcId="112" str="哎呀呀，居然被你找到了，嘿嘿，进行第二次捉迷藏吧！"><choice str="我会很快找到你的！" action="112_471_haiwen2_disappear" taskId="471"/></context></config>;
+         talk["112_472_haiwen2_found"] = <config><context npcId="112" str="哎呀呀，居然又被你找到了，嘿嘿，进行第三次捉迷藏吧！"><choice str="我会很快找到你的！" action="112_472_haiwen2_disappear" taskId="472"/></context></config>;
+         talk["112_473_haiwen2_found"] = <config><context npcId="112" str="哎呀呀，居然你还是能找到我，怎么可能！"><choice str="你不会是要耍赖吧。" action="112_473_haiwen2_fight" taskId="473"/></context></config>;
+         talk["112_474_haiwen2"] = <config><context npcId="112" str="我不相信，我要和你大战一场！"><choice str="还真的耍赖了。" action="112_474_haiwen2_fightstart"/></context></config>;
+         talk["112_474_haiwen2_fail"] = <config><context npcId="112" str="我不相信，我要和你大战一场！"><choice str="还真的耍赖了。" action="112_474_haiwen2_fightstart"/></context></config>;
+         talk["112_474_haiwen2_success"] = <config><context npcId="112" str="哼哼，我居然失败了，捉迷藏输给了你，打仗也输给你，我居然真的失败了！"><choice str="哈哈，其实你隐藏得很好啦，不要气馁哦。" taskId="474"/></context></config>;
          talk["1130_3916_newheroking8"] = <config>
 					<context npcId="1130" iconId="1" str="对，那只亚比是我，以前的我。"/>
 					<context npcId="1130" iconId="1" str="这里，就是我们以前的家，无尽空间实验室！"/>
@@ -4345,6 +4370,9 @@ package mmo.tasknpc
 						<choice str="啊？等等，这么快就挑好啦？！" action="play_3923_ZhuaZou"/>
 					</context>
 				</config>;
+         talk["113_482_haiwen3"] = <config><context npcId="113" str="我想要找到一个知心的伙伴，陪我一同去旅行。"/></config>;
+         talk["113_483_haiwen4"] = <config><context npcId="113" str="我想要找到一个知心的伙伴，陪我一同去旅行。"/><context npcId="1" str="带毛毛球到暮光禁地看看吧。"><choice str="好的。" taskId="483"/></context></config>;
+         talk["113_485_haiwen5"] = <config><context npcId="113" str="我想要找到一个知心的伙伴，陪我一同去旅行。"><choice str="好的。" action="485_appear"/></context></config>;
          talk["1142_4003_newheroking15"] = <config>
 					<context npcId="1142" iconId="1" str="我们以为黑暗桥梁被龙族封印后，就不会再打开。"/>
 					<context npcId="1148" iconId="1" str="谁知，星盘显示，即将开启黑暗桥梁的人，就混在新英雄王大赛里！"/>
@@ -4398,6 +4426,8 @@ package mmo.tasknpc
 						<choice str="战斗？" action="play_3958_JuLongHeGuangLong"/>
 					</context>
 				</config>;
+         talk["114_481_continue2"] = <config><context npcId="114" str="毛毛球最喜欢吃蒲公英，而我最喜欢收集蒲公英给毛毛球。"/><context npcId="1" str="带毛毛球到暮光大陆看看吧。"><choice str="好的。" taskId="481"/></context></config>;
+         talk["114_485_continue2"] = <config><context npcId="114" str="毛毛球最喜欢吃蒲公英，而我最喜欢收集蒲公英给毛毛球。"><choice str="好的。" taskId="485"/></context></config>;
          talk["1153_3968_afterLingFengShiJianDie"] = <config>
 					<context npcId="1153" iconId="1" str="伙伴？！我，我可没把你们当伙伴！">
 						<choice str="可恶！白知道你做的一切吗？">
@@ -4537,6 +4567,7 @@ package mmo.tasknpc
 						<choice str="好样的！相信自己！" action="play_4020_JinHuaQianZhao"/>
 					</context>
 				</config>;
+         talk["115_482_haiwen3"] = <config><context npcId="115" str="我喜欢打赌，我喜欢捉迷藏，不过我最喜欢的还是金灿灿的宝贝。"/><context npcId="1" str="带毛毛球到暮光禁地看看吧。"><choice str="好的。" taskId="482"/></context></config>;
          talk["1161_3980_afterduoduoluodebangzhu"] = <config>
 					<context npcId="1161" iconId="1" str="他们偷走了光的力量，还让比赛中止，你们竟然还帮助他们？"/>
 					<context npcId="1109" iconId="22" str="这是我们自己的事，总之，现在你不能伤害白白组合！"/>
@@ -4668,6 +4699,11 @@ package mmo.tasknpc
 						<choice str="你们已经不能继续作恶了！" action="play_4027_HeiYuanShouShouShiCanJu"/>
 					</context>
 				</config>;
+         talk["116_484_haiwen4"] = <config><context npcId="116" str="我可是决斗的高手。"><choice str="毛毛球找伙伴" action="484_fight"/></context></config>;
+         talk["116_484_lose"] = <config><context npcId="116" str="我可是决斗的高手。"><choice str="毛毛球找伙伴" action="484_fight"/></context></config>;
+         talk["116_484_win"] = <config><context npcId="1" str="带毛毛球到永恒之瀑看看吧。"><choice str="好的。"/></context></config>;
+         talk["116_601_lose"] = <config><context npcId="19" str="我知道你其实很害怕，你现在逃跑还来得及的，我可帕斯绝不追究。"><choice str="抢我台词……逃跑的应该是你吧！" action="601_fight"/></context></config>;
+         talk["116_601_win"] = <config><context npcId="19" str="愚不可及，赢了只是一时的侥幸，秒杀你是随时的事情。"/><context npcId="66" str="真可恶！就让你先得意得意吧，以为我菲莉那么好对付，你可就想错了！更厉害的还在后头呢！"><choice str="如果我没估计错，你们是时间逃跑了啊。" action="601_escape" taskId="601"/></context></config>;
          talk["1170_4002_afterHeiYiSheDeGuoQu"] = <config>
 					<context npcId="1170" iconId="1" str="而这件恐怖的秘密武器，就是一只吸收了大量能量的亚比——路，西，法！">
 						<choice str="就是眼前的这个黑影？！！" taskId="4002"/>
@@ -4759,6 +4795,50 @@ package mmo.tasknpc
 					<choice str="伊乐，小心啊！" action="play_4397_JieJiePoSui"/>
 				</context>
 			</config>;
+         talk["117_438_haiwen1"] = <config><context npcId="117" str="呜呜……我好担心他们，原本是两个好朋友。"><choice str="我还没弄清楚状况。" action="438_waitingForFight"/></context></config>;
+         talk["117_451_haiwen1"] = <config><context npcId="117" str="让我猜猜，嗯…你们应该是想问关于诅咒的事情吧！"/><context npcId="117" str="回家去找吧！哈哈！回家去找着线索就对了。"><choice str="这算什么预言嘛。"><context npcId="117" str="当然啦！我妈妈说，当预言者呢，就是要高深莫测，要不怎么算是预言者呢？是吧？"><choice str="……"><context npcId="117" str="唉…算啦！算啦！我这个人最心软啦！既然你们如此为难，我告诉你关于天空指针的事情吧。"/><context npcId="119" str="天空指针？"/><context npcId="117" str="据说，天空一族有一个十分神奇的&lt;font color='#FF6600'&gt;天空指针&lt;/font&gt;，天空一族的族人用它来指引天空一族人民的行动。"/><context npcId="117" str="当暮光大陆发生颠倒的时候，天空一族的部落首领用天空指针做出了指示。"/><context npcId="117" str="说什么由于有两个部族的存在，才使得天神发怒，大地颠倒。"/><context npcId="117" str="天空一族认为是大地一族触怒了天神，所以从此跟大地一族势不两立。"><choice str="这算什么理由嘛。"><context npcId="119" str="这个天空指针一定有问题，我们去调查一下吧！"><choice str="好。"><context npcId="117" str="天空一族对你们大地一族那么仇恨，你去了会很危险的，回暮光大陆吧，说不定有新发现哟！"/><context npcId="1" str="主人，就让我们去晨光大陆，帕丁回暮光大陆调查吧。"/><context npcId="119" str="既然这样，我回暮光大陆找线索。你去&lt;font color='#FF6600'&gt;晨光大陆找安吉儿&lt;/font&gt;问问看吧！"><choice str="好，我现在去晨光大陆找安吉儿。" taskId="451"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["117_456_haiwen1"] = <config><context npcId="117" str="呀！天空指针坏掉了？这下可不好了。"/><context npcId="117" str="不对！嘻嘻……其实，对我也没有什么不好啦！跟我没有太大关系啦！"/><context npcId="1" str="可是没有天空指针就无法重现天空一族的指示，就无法解开诅咒了。"/><context npcId="117" str="还是跟我没有什么关系耶！"><choice str="你忍心看着两个小伙伴分离吗？"><context npcId="1" str="是啊！是啊！最好朋友间的决斗是多么残忍的事情啊！HELLO都看不过去了。"/><context npcId="117" str="呜呜……你们说得这么惨，人家受不了啦！帮你们就是了。"><choice str="真的？"><context npcId="117" str="哈哈！我可是无所不知，无所不能哦！其实天空指针是可以制造出来的。"/><context npcId="1" str="太好喽！HELLO就知道，你是个好人。"/><context npcId="1" str="不，你是个好神仙。"/><context npcId="117" str="别拍马屁了，快去&lt;font color='#FF6600'&gt;暮光大陆&lt;/font&gt;找到大地一族的&lt;font color='#FF6600'&gt;白银圣杯&lt;/font&gt;吧！"><choice str="白银圣杯？"><context npcId="117" str="如果你不知道的话就去问问帕丁吧，一切都还在我预料之中。"/><context npcId="1" str="真不知道你讲得是真的还是假的，为什么恢复天空指针需要大地一族的圣杯呢？"/><context npcId="117" str="天机不可泄露！今天话说得太多了，你们快去找圣杯吧！"><choice str="嗯，还是快去问问帕丁关于圣杯的事情吧。" taskId="456"/></context></choice></context></choice></context></choice></context></config>;
+         talk["117_458_haiwen1"] = <config><context npcId="117" str="呀！想不到他真的把白银圣杯给你了！"><choice str="是啊！有什么惊奇的？"><context npcId="117" str="你不知道吗？这杯子是大地一族的圣物。"/><context npcId="117" str="而帕丁作为大地一族的继承人竟然拿杯子去修复仇敌的圣物，这触犯了他们一族的禁忌呀！"><choice str="这么严重！"><context npcId="117" str="嗯！是呀！帕丁一定是下了极大的决心，你们要好好努力，解开诅咒啊！"><choice str="我们会的。"><context npcId="117" str="你们去搜集&lt;font color='#FF6600'&gt;3根绒羽&lt;/font&gt;吧！绒羽可以在&lt;font color='#FF6600'&gt;毛毛球、绒绒和白古丁&lt;/font&gt;身上获得。"><choice str="好！我们这就去找绒羽。" taskId="458"/></context></choice></context></choice></context></choice></context></config>;
+         talk["117_459_haiwen1"] = <config><context npcId="1" str="打败一只毛毛球，拿到白色羽毛吧。"><choice str="好的。"/></context></config>;
+         talk["117_461_haiwen1"] = <config><context npcId="117" str="呀！想不到你这么快就搜集齐了。"/><context npcId="117" str="这绒羽是用来做天空指针的指针用的，只有天空一族的巧手才能编织出指针。"/><context npcId="117" str="可是安吉儿不一定会帮你们的。你去碰碰运气吧！"/><context npcId="1" str="安吉儿这么善良，为什么不帮我们呢？HELLO觉得很奇怪。"/></config>;
+         talk["117_464_haiwen1"] = <config><context npcId="117" str="呀！我叫你去弄什么来的？"><choice str="是指针。"><context npcId="117" str="哦！对，指针，美丽的指针！哈哈！其实我记得的，真的，跟你开个玩笑。"/><context npcId="117" str="现在，只需要一样物品就可以重新制作出天空指针啦！"><choice str="什么物品？"><context npcId="117" str="云彩！"><choice str="云彩？"><context npcId="117" str="对！就是&lt;font color='#FF6600'&gt;云彩&lt;/font&gt;。首先把云彩切割下来。"/><context npcId="117" str="然后把云彩放入白银圣杯中凝结成水滴，再放上绒羽指针，就能重现天空指针啦！"><choice str="好！我知道了。" taskId="464"/></context></choice></context></choice></context></choice></context></config>;
+         talk["117_465_haiwen1"] = <config><context npcId="117" str="" action="465_ShootTips"/></config>;
+         talk["117_465_pointerAppear"] = <config><context npcId="117" str="呀！天空指针终于重现啦！快点开指针，重现预言吧！"><choice str="好！" action="465_ShowAugurAppearMovie"/></context></config>;
+         talk["117_466_haiwen1"] = <config><context npcId="117" str="呀！天空一族的预言再次重现了。"/><context npcId="117" str="难道安吉儿与帕丁注定是天生的死敌吗？"><choice str="不！一定是预言被误读了。"><context npcId="1" str="主人，你看！天空指针又有变化了。"><choice str="什么？" action="halfOfBookApper"/></context></choice></context></config>;
+         talk["117_468_haiwen1"] = <config><context npcId="117" str="呀！你好厉害！这就是传说中能够解开许愿星秘密的古书吧！"/><context npcId="117" str="想不到，古书竟然藏在天空指针之中，而且需要雷电的力量才能够打开。"><choice str="可是怎么只有半本？"><context npcId="117" str="嘻嘻……另外半本书籍应该在大地一族的帕丁手中呀！"><choice str="你怎么知道？"><context npcId="117" str="唉！许愿星应该是存在的吧？不知道你们能不能找到许愿星呢？"/><context npcId="1" str="主人，我们去暮光大陆找帕丁吧！"><choice str="好！我们出发！" taskId="468"/></context></choice></context></choice></context></config>;
+         talk["117_481_haiwen1"] = <config><context npcId="117" str="(*^__^*) 嘻嘻……我知道你的过去和未来，不过，我可不会轻易告诉你哦！"><choice str="毛毛球找伙伴" action="480_appear"/></context></config>;
+         talk["117_490_haiwen1"] = <config><context npcId="117" str="呀！难以擦去的灰尘，大地一族的符文禁制？嗯……"><choice str="怎么样？难道没有办法吗？"><context npcId="117" str="办法是有啊！不过有点困难。"/><context npcId="119" str="有什么困难，我们一定会克服的。"/><context npcId="117" str="有一个办法，可以擦去大地符文上的灰尘，但是……"/><context npcId="119" str="但是什么嘛！你就不要吞吞吐吐了，有什么话直说好了。"/><context npcId="117" str="擦去这种有禁制的灰尘需要一种叫做“明清之水”的溶剂，然后用绒羽浸蘸“明清之水”就可以擦去灰尘。"><choice str="那只要找到这几样东西就可以啦！"><context npcId="117" str="事情没有这么简单啦！你们先找到合成“明清之水”所需的&lt;font color='#FF6600'&gt;永恒泉水&lt;/font&gt;和&lt;font color='#FF6600'&gt;夜明砂&lt;/font&gt;，以及浸蘸溶剂所需的&lt;font color='#FF6600'&gt;绒羽&lt;/font&gt;吧！"/><context npcId="117" str="&lt;font color='#FF6600'&gt;永恒泉水&lt;/font&gt;可以在&lt;font color='#FF6600'&gt;永恒之瀑&lt;/font&gt;采集到，&lt;font color='#FF6600'&gt;夜明砂&lt;/font&gt;可以在&lt;font color='#FF6600'&gt;小鼠蝠、尖翼蝠、黑蝠王&lt;/font&gt;身上获得，&lt;font color='#FF6600'&gt;绒羽&lt;/font&gt;可以在&lt;font color='#FF6600'&gt;毛毛球、绒绒、白古丁&lt;/font&gt;身上获得。"><choice str="好！我这就去搜集。" taskId="490"/></context></choice></context></choice></context></config>;
+         talk["117_491_haiwen1"] = <config><context npcId="117" str="呀！太好了！你们搜集到了合成“明清之水”所需要的材料。"/><context npcId="117" str="不过，你知道吗？我一直担心的是……"/><context npcId="117" str="嗯，其实，只有天空一族才知道“明清之水”的合成方法。"/><context npcId="117" str="而且，“明清之水”是绝对禁止给天空一族以外的人使用的，触犯禁忌是会受到天空一族大长老的严重处罚的。"><choice str="安吉儿会帮助我们的。"><context npcId="119" str="不，如果找安吉儿帮忙的话，会连累她的。"/><context npcId="1" str="可是那要怎么样才能够合成出“明清之水”，符文与古书的秘密不是解不开了吗？"><choice str="……" action="angelAppear"/></context></choice></context></config>;
+         talk["117_500_haiwen1"] = <config><context npcId="117" str="呀！又来打扰我睡觉，预言者是要休息的呀，要不怎么帮你们预言呢。"/><context npcId="119" str="对不起，我们是有急事才来找你的。我们找到了古书，可是还是无法打开它。"/><context npcId="1" str="古书中间有个大大的缺口，HELLO怀疑古书是不是坏了。"/><context npcId="117" str="呀！中间的缺口？让我看看。"/><context npcId="117" str="古书不是坏了，而是，缺少了一样东西。"/><context npcId="119" str="缺少了一样东西？"/><context npcId="117" str="对！少了&lt;font color='#FF6600'&gt;开启古书的钥匙&lt;/font&gt;。应该是能够匹配古书中间缺口的钥匙。"/><context npcId="119" str="那我们到哪里去寻找钥匙呢？"/><context npcId="117" str="呀！我想不到呀！真是的，怎么会呢？怎么会预言不到古书的位置呢？"><choice str="难道说古书不存在？"><context npcId="117" str="有可能是不存在，也有可能是受到了某种力量的影响。"/><context npcId="119" str="钥匙一定是存在的，虽然大地一族的历史中没有记载，但是，既然有人造出了古书，就一定有他存在的意义。"/><context npcId="1" str="大地一族的历史中没有记载，说不定天空一族的有啊！"><choice str="对！我们去问问安吉儿吧！"><context npcId="119" str="我们大地一族无法进入天空一族的领地，我先回暮光大陆了。"><choice str="好！我先去找安吉儿。" action="500_changeview" taskId="500"/></context></choice></context></choice></context></config>;
+         talk["117_511_haiwen1"] = <config><context npcId="117" str="呀！是要问我有关拼图的事情吗？"/><context npcId="1" str="是呀！是呀！"/><context npcId="117" str="嗯……这幅地图，好像是属于大地一族的耶！"/><context npcId="117" str="不过这地图的年代好像也很久远呢。"><choice str="你知道这幅地图是做什么用的吗？"><context npcId="117" str="不知道！你去问问帕丁吧，他是大地一族的继承人，他应该知道的。"><choice str="那我就去问问帕丁。" taskId="511"/></context></choice></context></config>;
+         talk["117_856_haiwen1"] = <config><context npcId="117" str="(*^__^*) 嘻嘻……我知道你的过去和未来，不过，我可不会轻易告诉你哦！"><choice str="欢乐越野" action="panel856"/></context></config>;
+         talk["118_453_haiwen1"] = <config><context npcId="1" str="你们是谁？"/><context npcId="118" str="主人告诉我们，让我们绝不能说“我们是达斯特军团”。"><choice str="看服装就知道。" taskId="453"><context npcId="118" str="既然身份暴露了，那你们也走不了了。"><choice str="看我的厉害。" action="FightWithFlyingSolder"/></context></choice></context></config>;
+         talk["118_454_failFightWithFlyingSolder"] = <config><context npcId="118" str="既然身份暴露了，那你们也走不了了。"><choice str="看我的厉害。" action="FightWithFlyingSolder"/></context></config>;
+         talk["118_454_haiwen1"] = <config><context npcId="118" str="既然身份暴露了，那你们也走不了了。"><choice str="看我的厉害。" action="FightWithFlyingSolder"/></context></config>;
+         talk["118_454_successFightWithFlyingSolder"] = <config><context npcId="1" str="主人，那个黑影已经跑得无影无踪了。"><choice str="我们问问安吉儿，看看天空指针怎么样了。" taskId="454"/></context></config>;
+         talk["118_943_aolafight3"] = <config><context npcId="8" str="你怎么又追上来了！黑达战士，保护我！"/><context npcId="118" str="是，哈鲁达大人！" action="movie943"/></config>;
+         talk["119_439_haiwen1"] = <config><context npcId="1" str="主人！我相信你！"><choice str="命运的枷锁需要我们来打破！" action="439_fight"/></context></config>;
+         talk["119_442_haiwen1"] = <config><context npcId="119" str="安吉儿走了吗？她怎么样了？有没有受伤？伤得重不重？"><choice str="她没有什么事，她回晨光大陆了。"><context npcId="119" str="哦！她没事，太好了！"><choice str="你们不是敌人吗？"><context npcId="119" str="唉……海文的诅咒，为什么会有诅咒呢？为什么诅咒会降临在海文花园呢？"/><context npcId="119" str="哦！不好意思，忘记谢谢你了。"><choice str="不用客气。"><context npcId="119" str="不过，至少现在不用战斗了，海文花园会有短暂的安宁吗？"><choice str="只要你努力，一定可以的。"><context npcId="119" str="你说得对，我要努力解开诅咒，改变自己的命运。"/><context npcId="119" str="我不想再和安吉儿战斗，我一定会找出解决问题的方法的。"><choice str="要加油哦！" action="442_partingDisappear"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["119_444_haiwen3"] = <config><context npcId="119" str="#username#，感谢你阻止了我和安吉儿的战斗，不然，不知道会有什么后果。"><choice str="举手之劳啦！这是安吉儿给你的信。"><context npcId="119" str="快跟我来，我们一起去&lt;font color='#FF6600'&gt;天空大陆&lt;/font&gt;。快来吧！"><choice str="天空大陆？"><context npcId="119" str="对！天空大陆，这是我和安吉儿的秘密。想见到绚烂彩虹映出的图案吗？快走吧！"><choice str="好！这就去天空大陆。" taskId="444"/></context></choice></context></choice></context></config>;
+         talk["119_445_haiwen1"] = <config><context npcId="119" str="哈哈！我好高兴！你知道吗？你知道安吉儿说什么吗？"/><context npcId="119" str="我现在知道，什么海文诅咒，什么天空与大地两族的战争，这些都不重要。"><choice str="那什么才重要呢？"><context npcId="119" str="是友情！是美好的回忆！是约定好便万年不变的誓言。"/><context npcId="119" str="是那句“我们要做一辈子的好朋友哦！”。"><choice str="安吉儿的信中究竟写了什么？"><context npcId="119" str="这是我和安吉儿共同的回忆，信是用特殊的材料制作的，在彩虹的映照下，就会出现特别的影像。"/><context npcId="119" str="你&lt;font color='#FF6600'&gt;把信放在彩虹下&lt;/font&gt;试试看吧！"><choice str="好的。" taskId="445"/></context></choice></context></choice></context></config>;
+         talk["119_446_haiwen1"] = <config><context npcId="119" str="你&lt;font color='#FF6600'&gt;把信放在彩虹下&lt;/font&gt;试试看吧！"><choice str="好的。"/></context></config>;
+         talk["119_457_haiwen3"] = <config><context npcId="119" str="天空指针坏了！？那安吉儿一定非常担心吧！唉……我知道她一定会阻止我的。"/><context npcId="1" str="是啊！安吉儿确实是十分担心你呢。不过我们来是问有关白银圣杯的事情的。"/><context npcId="119" str="哦！白银圣杯，你们怎么知道关于白银圣杯的事情？"/><context npcId="1" str="天机不可泄露！"/><context npcId="119" str="……"/><context npcId="119" str="圣杯就在我这里，圣杯都会交给大地一族的继任者保管的。可是……"><choice str="可是什么？"><context npcId="119" str="唉……算了，圣杯，你们，拿去吧！"/><context npcId="119" str="发生什么事的话，让我来承担好了……"><choice str="这下可以还原天空指针了。"><context npcId="119" str="如果安吉儿不同意还原天空指针的话，就再回来找我吧。"/><context npcId="1" str="你真奇怪啊！安吉儿怎么会不同意呢？HELLO想不通啊！"><choice str="我们还是先去找预言者恢复指针吧！" taskId="457"/></context></choice></context></choice></context></config>;
+         talk["119_462_haiwen3"] = <config><context npcId="119" str="安吉儿果然不愿意帮忙。"/><context npcId="119" str="那是因为你不了解她啊！为了不让我遭受更严酷的诅咒，她甘愿自己受委屈。"/><context npcId="119" str="你拿着这块手帕去找安吉儿，她一定会帮助你们的。"><choice str="好！我这就去找安吉儿。" taskId="462"/></context></config>;
+         talk["119_487_haiwen3"] = <config><context npcId="119" str="你们也知道了关于古书和许愿星的事情了吗？"><choice str="嗯，这本古书很有可能和许愿星有关。"><context npcId="119" str="我查阅了很多关于大地一族的历史与传说，并且进入了大地一族的禁地。"/><context npcId="119" str="在大地一族的禁地中，我发现了古老的大地符文。"><choice str="古老的大地符文？"><context npcId="119" str="是的，但是符文由强大的亚比守护，受到守护亚比的阻止，关于许愿星的调查也因此停滞了。"><choice str="让我来帮助你吧！"><context npcId="119" str="好！就让我们一起闯入暮光禁地，解开符文的秘密吧！"><choice str="我们出发！" taskId="487"/></context></choice></context></choice></context></choice></context></config>;
+         talk["119_488_successFithgWithBat"] = <config><context npcId="119" str="#username#，现在我们可以开启大地符文了。"><choice str="好！现在就开启大地符文。" taskId="488"/></context></config>;
+         talk["119_489_haiwen4"] = <config><context npcId="119" str="打开大地符文看看吧！"/></config>;
+         talk["119_492_haiwen4"] = <config><context npcId="1" str="在安吉儿的帮助下，终于得到了“明清之水”，快去暮光禁地解开大地符文的禁制吧！"><choice str="好的。" action="492_OpenSeal"/></context></config>;
+         talk["119_494_afterConbinition"] = <config><context npcId="119" str="怎么？古书没有反应？"><choice str="是啊！古书中间有一个缺口。"><context npcId="119" str="费了好大的功夫，难道这是一本坏掉的书吗？"/><context npcId="1" str="这本古书还是有古怪，我们去问问&lt;font color='#FF6600'&gt;彩虹预言者&lt;/font&gt;吧！"><choice str="好！我们去找彩虹预言者。" action="removeBooks" taskId="494"/></context></choice></context></config>;
+         talk["119_494_haiwen4"] = <config><context npcId="119" str="这就是古书的另外一半，快把古书的两个部分合在一起吧！"/><context npcId="1" str="是啊！主人，把古书合到一起的话，说不定，许愿星就会出现啦！"><choice str="我这就把古书合并到一起。" action="combinetheBooks"/></context></config>;
+         talk["119_512_haiwen3"] = <config><context npcId="119" str="啊！这，这是……"/><context npcId="1" str="难道这幅地图很重要吗？"/><context npcId="119" str="是啊！太好了！这是我一直在找的东西呀！"><choice str="这是你一直在找的东西？" taskId="512"/></context></config>;
+         talk["119_514_haiwen3"] = <config><context npcId="119" str="嗯，对！#username#，你能帮我一个忙吗？"><choice str="当然可以啦！"><context npcId="119" str="你帮我搜集30个费尔区的&lt;font color='#FF6600'&gt;电火石&lt;/font&gt;、30个&lt;font color='#FF6600'&gt;炎冰&lt;/font&gt;、思伍德区部落林地树上的&lt;font color='#FF6600'&gt;蔓藤&lt;/font&gt;3根。"/><context npcId="1" str="你要这么多东西做什么用呢？"/><context npcId="119" str="到时，我一定会给你一个惊喜的。"><choice str="那我出发了。"/></context></choice></context></config>;
+         talk["119_515_haiwen3"] = <config><context npcId="119" str="谢谢你，#username#。这下，安吉儿可以看到流星雨了。"><choice str="流星雨，真的吗？"><context npcId="119" str="嗯，是流星雨。这幅图并不是什么地图，而是流星雨的制造图。"/><context npcId="1" str="流星雨的制造图？"/><context npcId="119" str="是啊！大地一族的传说中，这幅图跟海文花园的宝藏有关，许多人在寻找。"/><context npcId="119" str="这幅图上记载了制造流星雨的方法，利用你的材料，加上大地一族的力量。"/><context npcId="119" str="相信安吉儿很快就可以看到流星雨了。"><choice str="安吉儿？"><context npcId="119" str="嗯，是啊！安吉儿住在晨光大陆，那里没有黑夜，见不到流星雨。"/><context npcId="119" str="而且，由于天空一族与大地一族的仇恨，安吉儿无法来到暮光大陆，更是无法见到。"><choice str="让我来帮助你吧！"><context npcId="119" str="谢谢你们！你们能帮我把安吉儿叫到永恒之瀑吗？"><choice str="没问题！"><context npcId="119" str="嗯……"/><context npcId="1" str="有什么问题吗？"/><context npcId="119" str="嗯……不要对她说流星雨的事情哦！"><choice str="我明白！"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["119_516_afterAll"] = <config><context npcId="119" str="难道传说中的宝藏真的存在？那幅图中真的有秘密吗？"/><context npcId="120" str="宝藏和秘密，难道是许愿星即将出现了吗？"><choice str="让我去看看。" taskId="516"/></context></config>;
+         talk["119_516_afterPadiingAppear"] = <config><context npcId="119" str="赶上了，哈哈！还好，赶上了。"/><context npcId="120" str="帕丁，你看！是流星啊！帕丁！那是你跟我讲过的流星啊！"/><context npcId="1" str="帕丁，你怎么弄得这么脏啊！"/><context npcId="119" str="哈哈！没有关系的。"/><context npcId="120" str="是你制造了美丽的流星雨吗？"/><context npcId="1" str="是啊！是啊！还是帕丁让我们去找你的呢。"/><context npcId="119" str="终于又见到安吉儿的笑容了。"><choice str="看样帕丁一定吃了不少苦。"><context npcId="119" str="哈哈！没关系的。安吉儿，你看，流星雨真的要来啦！"><choice str="真的？" action="starShower2"/></context></choice></context></config>;
+         talk["119_516_afterStarShower"] = <config><context npcId="119" str="安吉儿，快许下心愿吧！人们说，当遇到流星时，许下心愿，愿望就能成真。"/><context npcId="119" str="只不过这个流星雨是我制造的……"/><context npcId="120" str="不！要是帕丁的话……愿望一定可以实现的。"><choice str="对！一定可以实现的。" action="vowingUnderStarShower"/></context></config>;
+         talk["119_517_afterOldBookAppear"] = <config><context npcId="119" str="这是古书的钥匙。"><choice str="原来钥匙在永恒之瀑的后面。"><context npcId="1" str="难怪彩虹预言者感觉不到钥匙的存在。"/><context npcId="119" str="我们快点将古书复原吧！"><choice str="好！我这就将古书复原。" taskId="517"/></context></choice></context></config>;
+         talk["119_520_afterRainbowAppear"] = <config><context npcId="119" str="啊！是彩虹预言者。"/><context npcId="120" str="竟然是彩虹预言者呀！"/><context npcId="1" str="怎么回事？HELLO有点晕了。"><choice str="……我也有点晕了。"><context npcId="117" str="我还没有晕哦！我所有的事情都想起来啦！"><choice str="所有的事情？"><context npcId="117" str="嗯，是啊！关于海文花园的诅咒，关于天空一族与大地一族的传说。"><choice str="到底是怎么回事？"><context npcId="117" str="我终于恢复了我的记忆与力量啦！指引海文花园的天空与大地两族合并是我的使命。"/><context npcId="117" str="海文花园的种族本来就只有一个，因为人们心中的相互猜疑与不信任，原本的种族分裂成了天空与大地两个种族。"/><context npcId="117" str="为了让两个种族重归于好，每一代的预言者都在不断努力。"/><context npcId="117" str="直到今天，我遇到了你们，真是太好了！"><choice str="你是说海文花园的诅咒解开了吗？"><context npcId="117" str="不算是诅咒吧！应该是预言。海文花园只能存在一个种族。"/><context npcId="117" str="其实指的并不是一个种族吞并一个种族，而是两个种族的合并，重归于好啊！"/><context npcId="119" str="那为什么暮光大陆会颠倒？"/><context npcId="117" str="呀！那是因为海文花园在异空间中的特殊位置啊！"/><context npcId="117" str="随着海文花园在异空间中位置的变化，海文花园的暮光大陆就会周期性地颠倒呢。"/><context npcId="1" str="那许愿星呢？HELLO的零食呢？"/><context npcId="117" str="这个…这个……"/><context npcId="1" str="哇！！！不要啊！HELLO的愿望泡汤啦！"/><context npcId="117" str="许愿星代表的是希望，代表的是希望与相信的力量。"/><context npcId="117" str="心存希望，并不懈地为之努力，就算是没有许愿星愿望也会成真的！"/><context npcId="117" str="如果没有你们对许愿星的相信以及不懈追求，海文花园还是会被笼罩在诅咒之中吧！"/><context npcId="1" str="那HELLO呢？HELLO的愿望还是要泡汤啦！"><choice str="我的愿望也落空了。"><context npcId="117" str="你帮助帕丁和安吉儿，解开海文花园的诅咒，你们不开心吗？"/><context npcId="117" str="许愿星我倒是没有，不过，奇怪的星星倒是有一颗，送给你们吧！"><choice str="哇！辉之碎片。" action="huizhisuipianAppear"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["119_524_haiwen3"] = <config><context npcId="119" str="什么？安吉儿不见了？"/><context npcId="1" str="是啊！不但安吉儿不见了，而且，那条手帕也无缘无故碎裂掉了。"/><context npcId="119" str="手帕也碎裂掉了吗？不好！安吉儿一定是出事了，我要去救她。"><choice str="先冷静一下，安吉儿有可能去哪呢？"><context npcId="119" str="如果安吉儿不在晨光大陆，那她很有可能去了永恒之瀑。"/><context npcId="119" str="在大地与天空一族的传说中，都出现过&lt;font color='#FF6600'&gt;永恒之瀑&lt;/font&gt;，传说，那里有强大的力量。"><choice str="那我们赶快前往永恒之瀑吧！" taskId="524"/></context></choice></context></config>;
          talk["11_1396_afterMovie"] = <config>
 					<context npcId='11' str="我觉得问题是出在融合的过程中，小小鸟与犀牛的融合已经有久远的传统，但是月月鸟的融合却没有这样的先例。"/>
 					<context npcId='11' str="一般的融合需要特定的材料，否则就会产生一定的排斥反应，也许找到合适的材料，融入大鹏鸟的身体之中，大鹏鸟就会好转。">
@@ -4932,6 +5012,14 @@ package mmo.tasknpc
 				</config>;
          talk["11_1656_yabistudy"] = <config><context npcId="11" str="这是修普森曼的蛋！它需要纯白之翼的信念才能孵化。"><choice str="什么是纯白之翼的信念？" taskId="1656"/></context></config>;
          talk["11_1657_yabistudy"] = <config><context npcId="11" str="只有蓝宝骑士才能传承修普森曼的信念，让它的蛋孵化。"><choice str="我能做到吗？" action="isMember1657"/></context></config>;
+         talk["11_378_yabistudy"] = <config><context npcId="11" str="看到你来，我就知道你有事要找我帮忙，有什么事你说吧！"/><context npcId="1" str="我们想要抓依灵，可是数码灯坏掉了，我们见不到依灵。"/><context npcId="11" str="像我这样的智者，修灯虽然是有点大材小用，不过我还是帮你一下吧。"><choice str="谢谢！"><context npcId="11" str="这个数码灯应该可以把化作数据流的亚比依灵显现出来，而且，应该有一个灯柱是安装这盏灯的。"/><context npcId="1" str="你太厉害了。"/><context npcId="11" str="像我这样的智者，是不需要语言来称赞的。数码灯修好了，你拿去吧。"><choice str="谢谢！去安装数码灯喽！" taskId="378"/></context></choice></context></config>;
+         talk["11_396_aftermovie1"] = <config><context npcId="11" str="竟然有人利用邪恶的病毒芯片来对付亚比，这种事情我绝对不能容忍。"/><context npcId="1" str="HELLO也绝对不允许有人对亚比做这种邪恶的事情。"><choice str="一定是达斯特人做得坏事。"><context npcId="1" str="主人，不好！你看，那块黑色的芯片。"><choice str="芯片飞起来了。" action="396_core_dis"/></context></choice></context></config>;
+         talk["11_396_aftermovie2"] = <config><context npcId="11" str="快，销毁那块芯片，不然肯定会有更多的亚比受害。"/><context npcId="1" str="那块芯片好像朝着比特区飞去了。"/><context npcId="98" str="让我去销毁那块邪恶的芯片。"><choice str="我们一起去。" action="396_jjys_dis" taskId="396"/></context></config>;
+         talk["11_396_yabistudy"] = <config><context npcId="11" str="稀有的机械系亚比！？"/><context npcId="11" str="虽然不是可以经常见到，但我一点都不感觉惊讶。"/><context npcId="1" str="机甲战士的思维出现了混乱，你帮帮它吧！"><choice str="哇！治疗已经开始了。" action="396_core_ap"/></context></config>;
+         talk["11_605_yabistudy"] = <config><context npcId="11" str="我的能力，是与生俱来的。"><choice str="从天而降的来客"><context npcId="11" str="我早就知道你会过来。"><choice str="你难道还会预测未来？"><context npcId="11" str="没有什么是我贝鲁特做不到的。"><choice str="贝鲁特，快帮忙治疗托尔索吧，它受伤了！" action="605_appear"/></context></choice></context></choice></context></config>;
+         talk["11_606_yabistudy"] = <config><context npcId="11" str="我相信自己是最聪明的！"><choice str="从天而降的来客"><context npcId="11" str="收集&lt;font color='#FF6600'&gt;3个艾夕区的雪盐、1个海文花园的永恒泉水和3个思伍德区的阳光果&lt;/font&gt;来给我。"><choice str="好吧！"/></context></choice></context></config>;
+         talk["11_607_yabistudy"] = <config><context npcId="11" str="我想……没有我解决不了的问题。"><choice str="从天而降的来客"><context npcId="11" str="已经收集好了所需的药材吗？"><choice str="是的，药材已经收集完了。"><context npcId="11" str="托尔索的恢复需要一点时间，请你耐心等待。"><choice str="好的。" action="607_curMovie"/></context></choice></context></choice></context></config>;
+         talk["11_616_yabistudy"] = <config><context npcId="11" str="我想……没有我解决不了的问题。"><choice str="摧毁雷霆光罩"><context npcId="11" str="你来的正是时候，托尔索已经基本康复了。"><choice str="太好了！可以带它回雷鸣大陆了！"><context npcId="11" str="可是你来的也不是时候，托尔索已经自己回去了。"/><context npcId="1" str="不是吧！主人！那我们也赶紧去&lt;font color='#FF6600'&gt;雷鸣大陆&lt;/font&gt;吧。"><choice str="赶紧赶紧……" action="616_showTransport" taskId="616"/></context></choice></context></choice></context></config>;
          talk["11_702_yabistudy"] = <config>
 				  <context npcId="11" str="#username#，一看到你来找我，我就知道又有什么特别麻烦的事情啦。">
 					<choice str="还真是特别麻烦，不是你解决不了呢。">
@@ -4956,6 +5044,30 @@ package mmo.tasknpc
 					</choice>
 				  </context>
 				</config>;
+         talk["11_860_yabistudy"] = <config><context npcId="11" str="我的能力，是与生俱来的。"><choice str="欢乐越野" action="panel860"/></context></config>;
+         talk["11_913_yabistudy"] = <config><context npcId="11" str="亚比的潜力无穷大，只有方法得当，可以引发奇迹。"><choice str="突如其来的袭击" action="913_noticYabistudy"/></context></config>;
+         talk["11_989_BeiluteTalk"] = <config><context npcId="11" str="智慧的闪光告诉我，只有马上离开这里，才是明智的选择。"><choice str="听智者的话总是没有错的。" action="leave"/><choice str="少来这一套，菲莉，我早就看穿你了！" action="BeiluteMovie"/></context></config>;
+         talk["120_440_haiwen1"] = <config><context npcId="120" str="这是背负了天空与大地两族的命运之争，这是我们背负的命运。"><choice str="命运的枷锁需要我们来打破！" action="440_fight"/></context></config>;
+         talk["120_441_haiwen1"] = <config><context npcId="120" str="感谢你！你是天空之神派来的使者吗？"><choice str="使者？我只是来寻找辉之碎片的。"><context npcId="120" str="辉之碎片？那一定是十分神奇的东西，只是，不知道它能不能解开海文的诅咒。"><choice str="海文的诅咒，那是什么？"><context npcId="120" str="我和帕丁曾经是最要好的伙伴，如今却变成了不共戴天的仇敌。"/><context npcId="120" str="现在战斗暂时平息了，不过安吉儿希望永远没有战斗。"/><context npcId="120" str="#username#，谢谢你！我没事了，你可以去看看&lt;font color='#FF6600'&gt;帕丁&lt;/font&gt;怎么样了。"/><context npcId="120" str="你也不要再留在这块诅咒之地了，这是不祥之地。"><choice str="那我去看看帕丁。" action="441_angleDisappear" taskId="441"/></context></choice></context></choice></context></config>;
+         talk["120_443_haiwen2"] = <config><context npcId="120" str="#username#，原来是你。真是感谢你的帮助，请问，有什么事情吗？"><choice str="我是想问问有关海文的诅咒。"><context npcId="120" str="海文的诅咒…其实，变化是不久前刚刚开始的，暮光大陆不知道由于什么原因，整个颠倒了过来。"/><context npcId="120" str="你知道吗？当整个大陆颠倒时，是多么的可怕。"/><context npcId="120" str="当时，大长老拿出了&lt;font color='#FF6600'&gt;天空指针&lt;/font&gt;，为族人指引方向，天空指针给出了指示，说“海文花园只能存在一个种族”。"><choice str="一个种族？"><context npcId="120" str="是呀！一个种族。当时颠倒是从暮光大陆开始的，所以大家都认为是暮光大陆的上的大地一族给人们带来了灾难。"/><context npcId="120" str="其实，我最不想和帕丁战斗了，帕丁，帕丁他是我最好的朋友啊！"><choice str="难怪他那么担心你。"><context npcId="120" str="真的吗？他真的还是那么关心我吗？"><choice str="是啊！当你受伤时，他非常担心你呢。"><context npcId="120" str="原来是这样。"/><context npcId="120" str="非常不好意思，请问你能帮我一个忙吗？能帮我带&lt;font color='#FF6600'&gt;一封信&lt;/font&gt;给帕丁吗？"><choice str="没问题。"><context npcId="120" str="帕丁住在&lt;font color='#FF6600'&gt;暮光大陆&lt;/font&gt;。这封信对我十分重要。希望你能帮我送到。"><choice str="包在我身上。" taskId="443"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["120_452_AfterBlackShadow"] = <config><context npcId="120" str="天空指针！不好，天空指针坏掉了。"/><context npcId="1" str="主人，黑影朝着天空大陆的方向逃跑了。"><choice str="快追！" taskId="452"/></context></config>;
+         talk["120_452_haiwen2"] = <config><context npcId="120" str="谢谢你，#username#，不过，请问，帕丁真的要解开海文的诅咒吗？"><choice str="是啊！帕丁真是很有勇气呢。"><context npcId="120" str="不行！"/><context npcId="120" str="不行！不行！不行！绝对不行！"><choice str="为什么？"><context npcId="120" str="想要解开海文花园诅咒的人，会受到更严酷的诅咒。这样做，很危险。"><choice str="可是，帕丁下了很大的决心呢。"><context npcId="120" str="拜托了！请你劝劝帕丁，请他不要这么做。"><choice str="……哈哈！解开诅咒的任务交给我好了。"><context npcId="120" str="你？可是，你也会受到诅咒的啊！不行，这样绝对不行的。"/><context npcId="1" str="可不要小看我家主人哦！我家主人是非常厉害的。"><choice str="是啊！我可是打败过你们两个呢。"><context npcId="120" str="可是……"><choice str="咦，那个黑影是谁？" action="BlackShadow"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["120_455_haiwen2"] = <config><context npcId="120" str="想不到，天空指针竟然被人破坏了，他们究竟是什么人呢？"><choice str="哼！可恶的达斯特军团。"><context npcId="1" str="是啊！达斯特军团是宇宙中的黑恶势力，他们到处搞破坏呢。"/><context npcId="120" str="不过，这样也好，这样的话……"/><context npcId="120" str="帕丁就不需要再为解开诅咒而努力了。帕丁也就不会受到更为严酷的诅咒了。"/><context npcId="1" str="可是这样，天空与大地两族就不能重归于好了，你们也不能再相见了啊！"><choice str="是啊！你真的不希望解开诅咒了吗？"><context npcId="1" str="放心好了，我和我们家主人一定能够想出办法来的。"><choice str="我们去找彩虹预言者想想办法吧！"><context npcId="120" str="你们一定要小心，如果有什么危险的话，就放弃吧……"><choice str="我们绝对不会放弃的。" taskId="455"/></context></choice></context></choice></context></choice></context></config>;
+         talk["120_461_haiwen2"] = <config><context npcId="120" str="什么？帕丁竟然拿出了白银圣杯！"><choice str="是啊！听说这是有很大风险的。"><context npcId="120" str="不！不行！我是不会帮你们编织指针的，你们还是快把白银圣杯还给帕丁吧。"/><context npcId="1" str="HELLO越来越不明白了。"/><context npcId="1" str="帕丁那么坚定，你却……推三阻四的，哼！HELLO讨厌你。"/><context npcId="120" str="我……你们尽管讨厌我好了。"><choice str="其实不能怪安吉儿的。"><context npcId="1" str="主人，安吉儿怎么了？HELLO越来越糊涂了。"><choice str="很难解释。"><context npcId="1" str="主人，帕丁说过，如果安吉儿不愿意，我们就再去找&lt;font color='#FF6600'&gt;帕丁&lt;/font&gt;吧！"><choice str="好！我们去找帕丁吧！" taskId="461"/></context></choice></context></choice></context></choice></context></config>;
+         talk["120_463_afterHankerchiefAppear"] = <config><context npcId="120" str="我明白帕丁的决心了。我会和大家一起，解开海文花园的诅咒。"/><context npcId="1" str="太好了，让HELLO也一起努力吧！"/><context npcId="120" str="让绒羽变成美丽的指针吧！"><choice str="哇！" action="beautifulPointer"/></context></config>;
+         talk["120_463_faterBeautifulPointer"] = <config><context npcId="120" str="现在你们可以去找&lt;font color='#FF6600'&gt;彩虹预言者&lt;/font&gt;恢复天空指针了。"><choice str="谢谢你！我们这就去找彩虹预言者。" taskId="463"/></context></config>;
+         talk["120_463_haiwen2"] = <config><context npcId="120" str="这…这是我的手帕。"><choice str="你的手帕？" action="hankerchiefAppear"/></context></config>;
+         talk["120_491_afterWater"] = <config><context npcId="120" str="“明清之水”制作完成了，你们快去解开大地符文的禁制吧！"/><context npcId="119" str="安吉儿，如果大长老要为难你，就来找我。"><choice str="我们快去解开符文禁制吧！" taskId="491"/></context></config>;
+         talk["120_491_angelHelp"] = <config><context npcId="120" str="不要担心，我来帮你们合成“明清之水”。"/><context npcId="119" str="安吉儿你怎么来了？"/><context npcId="120" str="我不能总是让你们冒风险，如果有诅咒的话，我们要一起面对。"/><context npcId="119" str="不！这么做的话，你一定会受到大长老的惩罚的。我绝对不能让你这么做。"/><context npcId="120" str="没有关系的，只要不让大长老知道就好了。"/><context npcId="120" str="而且如果解开海文花园的诅咒，长老就不会怪罪我了，我们不是要一起打破海文花园的诅咒吗？"/><context npcId="119" str="可是……"/><context npcId="120" str="嘻嘻…帕丁可不是这么犹豫不决的人哦！快把永恒泉水和夜明砂拿来吧！"><choice str="永恒泉水和夜明砂在这里。" action="combineWater"/></context></config>;
+         talk["120_515_haiwen2"] = <config><context npcId="120" str="你们找到古书的钥匙了吗？帕丁怎么样，帕丁那儿有没有消息。"><choice str="大家都没有线索。"><context npcId="120" str="不要紧！我们一定可以的，一定可以解开海文花园的诅咒的。"/><context npcId="120" str="那我们一定可以克服更多的困难。"/><context npcId="1" str="我们一定可以找到钥匙，找到许愿星的！"><choice str="我们一起到永恒之瀑去找帕丁商量吧！"><context npcId="120" str="那我们一起前往永恒之瀑吧。"><choice str="好！" taskId="515"/></context></choice></context></choice></context></config>;
+         talk["120_516_afterStarShower1"] = <config><context npcId="120" str="是…是流星呀！"/><context npcId="1" str="是啊！是美丽的流星。"><choice str="嗯，是流星。" action="pading"/></context></config>;
+         talk["120_516_haiwen5"] = <config><context npcId="120" str="帕丁呢？"/><context npcId="1" str="帕丁应该马上就来了吧！"><choice str="你们看！" action="StarShower1"/></context></config>;
+         talk["122_488_failFightWithBat"] = <config><context npcId="122" str="这里是大地一族的禁地，我们守护着大地符文，想要开启符文的话就打败我们吧！"><choice str="好！就让我来打败你们。" action="fightWithBat"/><choice str="我先准备一下。"/></context></config>;
+         talk["122_488_fightWithBat"] = <config><context npcId="122" str="打败我们三个你就可以开启符文了。"><choice str="看我打败你们。" action="fightWithBat"/></context></config>;
+         talk["122_488_haiwen4"] = <config><context npcId="122" str="这里是大地一族的禁地，我们守护着大地符文，想要开启符文的话就打败我们吧！"><choice str="好！就让我来打败你们。" action="fightWithBat"/><choice str="我先准备一下。"/></context></config>;
+         talk["125_502_exam1"] = <config><context npcId="125" str="彩虹预言者出现的地点是？"><choice str="流星大陆。"/><choice str="暮光大陆。"/><choice str="天空大陆。"><context npcId="125" str="海文花园中哪个地方是颠倒的？"><choice str="暮光大陆。" action="exam1Right"/><choice str="晨光大陆。"/><choice str="天空大陆。"/><choice str="以上全部。"/></context></choice><choice str="晨光大陆。"/></context></config>;
+         talk["125_502_exam2"] = <config><context npcId="125" str="天空一族长老用来预言灾难到来的物品是什么？"><choice str="空气指针。"/><choice str="黑暗指针。"/><choice str="天空指针。"><context npcId="125" str="天空一族与大地一族战争来源是什么？"><choice str="奥拉星的诅咒。"/><choice str="彩虹预言者的诅咒。"/><choice str="天空大陆的诅咒。"/><choice str="海文花园的诅咒。" action="exam2Right"/></context></choice><choice str="光明指针。"/></context></config>;
+         talk["125_502_exam3"] = <config><context npcId="125" str="大地一族继承者的名字叫什么？"><choice str="阿拉丁。"/><choice str="帕丁。" action="exam3Right"/><choice str="奥博丁。"/><choice str="斯伯丁。"/></context></config>;
          talk["127_1288_giantcordillera5"] = <config name="127_1288_giantcordillera5">
 					<context npcId="127" iconId="4" str="阿风，你现在所做的每件事，都是坏事。"></context>
 					<context npcId="127" iconId="4" str="你必须跟我走！不能再留在那个家伙的身边！"></context>
@@ -6080,6 +6192,22 @@ package mmo.tasknpc
 						<choice str="天启英灵怎么看上去有点怪怪的…" action="play_4404_WuRangJiYin"/>
 					</context>
 				</config>;
+         talk["138_525_haiwen5"] = <config><context npcId="138" str="安吉儿，你帮助了我们的仇敌，触犯了天空一族的禁忌。"/><context npcId="138" str="安吉儿，你让天空指针破损，使得天空一族蒙羞，天神愤怒。"/><context npcId="138" str="说出那半本古书的下落吧！我会请求天神宽恕你。"/><context npcId="120" str="不！就让天神来惩罚我吧！就让海文花园的诅咒降临到我的身上吧！"/><context npcId="120" str="如果用我的牺牲可以换来天空一族的安宁，我愿意承担一切。"/><context npcId="119" str="不！海文花园的诅咒不是你造成的，你是为了帮助我才会受到惩罚。"/><context npcId="119" str="我绝不容许你受到伤害！"><choice str="对！我们绝对不会让你伤害安吉儿的。"><context npcId="138" str="大地一族的人居然敢来放肆。"/><context npcId="138" str="不过，安吉儿，我给你一个机会，只要你说出那半本古书的下落，我就请求天神宽恕你。"/><context npcId="120" str="我不会说的，就让天神来惩罚我吧。"/><context npcId="138" str="这么倔强！气死我啦！放火呀！！！"><choice str="我们要阻止他！" action="525_saveangel"/></context></choice></context></config>;
+         talk["138_526_afterbeckon"] = <config><context npcId="138" str="哈哈哈！海文花园的的神秘力量果然强大。这下到了我扬眉吐气的时候啦！"><choice str="我不会怕你的。" action="readytofightpets"/></context></config>;
+         talk["138_526_haiwen5"] = <config><context npcId="138" str="你们竟然敢破坏天空一族的祭祀，触犯天神。"/><context npcId="138" str="天空一族的子民啊！惩罚这些邪恶的外来者吧！"><choice str="你才是最邪恶的！" action="526_beckonyabi"/></context></config>;
+         talk["138_527_talk1"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet1"/></context></config>;
+         talk["138_527_talk2"] = <config><context npcId="138" str="哈哈！打败白古丁算什么，我大长老还有更厉害的亚比在等待你。"><choice str="我才不怕。" action="readytofight_pet2"/></context></config>;
+         talk["138_527_talk3"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet3"/></context></config>;
+         talk["138_527_talk4"] = <config><context npcId="138" str="嗯……这么多的亚比都被你打败了，我要出必杀啦！出来吧！蝎子王！"><choice str="你这种邪恶的人是不会得逞的。" action="readytofight_pet4"/></context></config>;
+         talk["139_518_afterOldBookRepaired"] = <config><context npcId="139" str="想要解开海文花园的诅咒的话，先接受你自己的考验吧！"/><context npcId="139" str="在永恒之瀑，你要面对的是你真实的自己。" taskId="518"/></config>;
+         talk["139_519_afterChoiceAndFighting"] = <config><context npcId="139" str="也许你真的可以解开海文花园的诅咒也说不定。哈哈！看看你的朋友们吧！"><choice str="帕丁和安吉儿……" action="stepIntoWaterfall"/></context></config>;
+         talk["139_519_afterStepIntoWaterfall"] = <config><context npcId="139" str="他们已经进入了永恒之瀑，接受真正的考验。"><choice str="真正的考验？"><context npcId="139" str="是的，只有敢于在永恒之瀑中战胜你自己训练出的亚比，才能通过考验。"/><context npcId="139" str="只有战胜自己，超越自己的人才能够解开海文花园的诅咒。"/><context npcId="139" str="进入永恒之瀑，面对自我，接受真实的考验吧！"><choice str="我知道了，谢谢。" taskId="519"/></context></choice></context></config>;
+         talk["139_519_chooseAngel"] = <config><context npcId="139" str="哈哈！那你就来战胜大地一族，见识一下海文花园的诅咒吧！"><choice str="……可是我不得不选啊！" action="fightingMotherEarth"/></context></config>;
+         talk["139_519_choosePading"] = <config><context npcId="1" str="谁会是最终的胜利者呢？选择的机会只有一次，你给予古书的答案是什么呢？"><choice str="好的。" action="fightingHeaven"/></context></config>;
+         talk["139_519_fightWithCaiyuFail"] = <config><context npcId="1" str="谁会是最终的胜利者呢？选择的机会只有一次，你给予古书的答案是什么呢？"><choice str="好的。" action="fightingHeaven"/></context></config>;
+         talk["139_519_fightWithKalunFail"] = <config><context npcId="139" str="哈哈！那你就来战胜大地一族，见识一下海文花园的诅咒吧！"><choice str="……可是我不得不选啊！" action="fightingMotherEarth"/></context></config>;
+         talk["139_519_haiwen5"] = <config><context npcId="139" str="天空与大地一族的战争，你认为谁将会是最终的胜利者呢？"/><context npcId="139" str="谁会是最终的胜利者？"/><context npcId="139" str="对！记住，要慎重，你的选择机会只有一次。"><choice str="安吉儿的天空一族会胜利。" action="chooseAngel"/><choice str="帕丁的大地一族会胜利。" action="choosePading"/><choice str="好纠结啊！我还没想好呢。"/></context></config>;
+         talk["139_520_fightWithMyselfFail"] = <config><context npcId="139" str="哈哈哈！我就是你，你就是我，你能打败我吗？你能打败你自己吗？"><choice str="我一定会超越自己的。"/></context></config>;
          talk["13_1424_mantenxiagu3"] = <config>
 					<context npcId='13' str="太好了，你已经收集到露珠了，我会和哈德一起拖住拉贝尔。你要尽可能地削弱黑化巨翅金鹏的力量，巨翅金鹏才有可能恢复正常。">
 						<choice type='0' str="嗯，我会加油的。" action="task1424movie"/>
@@ -6136,6 +6264,73 @@ package mmo.tasknpc
 						<choice type="0" str="好！我这就去找司令官。" taskId="199" action="199_gotoMaintown2"/>
 					</context>
 				</dialog>;
+         talk["13_521_clickAola"] = <config><context npcId="1" str="辉之碎片融合成功了，快向司令官麦哲伦报告吧！"><choice str="好的。" taskId="521"/></context></config>;
+         talk["13_801_afterfuse"] = <config><context npcId="13" str="什么？！你说你在艺术之都碰上了弗洛拉？！这是真的吗？！"/><context npcId="13" str="真是感谢上苍，弗洛拉还活着，这真是太让人激动了！"><choice str="是啊，我开始的时候也不敢相信呢！"><context npcId="13" str="这真是太好了，快把这个好消息告诉司令官麦哲伦吧！"><choice str="向指挥中心出发吧！" taskId="801"/></context></choice></context></config>;
+         talk["13_913_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="突如其来的袭击" action="913_noticMaintown1"/></context></config>;
+         talk["13_989_WeikeTalk"] = <config><context npcId="13" str="恭喜你又成功破解了一层迷宫。"/><context npcId="13" str="糟糕，达斯特军团攻来了！我掩护你，快撤！"><choice str="好，你要多加小心！" action="leave"/><choice str="菲莉，你不要小看我的勇气！" action="WeikeMovie"/></context></config>;
+         talk["140_584_aixiscene5"] = <config><context npcId="140" str="谁？竟然打扰我享用最美味的凉拌星星豆！"><choice str="对不起，我不是故意的。" taskId="584" action="140_584_showDialog"/></context></config>;
+         talk["140_585_aixiscene5"] = <config><context npcId="140" str="最讨厌的就是在人家吃东西的时候被打扰了，一定要好好教训一下你！"><choice str="真不是故意的啦！" action="140_585_fight"/></context></config>;
+         talk["140_585_fightFailTalk"] = <config><context npcId="140" str="最讨厌的就是在人家吃东西的时候被打扰了，一定要好好教训一下你！"><choice str="真不是故意的啦！" action="140_585_fight"/></context></config>;
+         talk["140_585_fightWinTalk"] = <config><context npcId="140" str="不仅打扰别人吃东西还欺负人，我…我……"><choice str="我不是故意的，我一定要过去。"><context npcId="1" str="是呀！我们只是想要调查一下到底冰洞里出了什么状况，为什么矿工全部都逃跑了。"/><context npcId="140" str="这样啊！我说怎么最近老有人来打扰我吃东西。"/><context npcId="1" str="那你为什么在这儿吃东西呢？"/><context npcId="140" str="有只奇怪的亚比跟我说这儿有很多我最爱吃的凉拌星星豆，我来一看，哇塞！真的耶！"/><context npcId="140" str="听你这么说，我也觉得有点奇怪。"/><context npcId="1" str="一定就是那只亚比捣乱的。"><choice str="我们快去找它。" taskId="585" action="140_585_npcDisppear"/></context></choice></context></config>;
+         talk["141_586_npcTalk"] = <config><context npcId="141" str="哈哈！想不到你们竟然找到这里来了！挺厉害的嘛！"/><context npcId="1" str="水晶矿洞里的恶作剧都是你弄出来的？"/><context npcId="141" str="哈哈！是啊！是啊！"/><context npcId="1" str="你为什么要这么做？"/><context npcId="141" str="好玩呀！多好玩呀！飞天狗可真笨，只要拿凉拌星星豆就骗到它了。"/><context npcId="141" str="哈哈！太有意思了。"><choice str="居然还不知错！"><context npcId="141" str="有能力你就打败我呀！来呀！来呀！哈哈！"><choice str="我一定要打败你！" taskId="586"/></context></choice></context></config>;
+         talk["141_587_aixiscene5"] = <config><context npcId="141" str="" action="141_587_Fight"/></config>;
+         talk["141_587_fightFail"] = <config><context npcId="1" str="这个叫雪雾怪的亚比不仅恶作剧，而且十分猖狂，快打败它吧！"><choice str="好的。"/></context></config>;
+         talk["141_587_fightWin"] = <config><context npcId="141" str="真笨啊！真笨啊！打了半天，还不知道那个是我的幻象。"><choice str="看我把所有的幻象都打败！" action="141_587_fightNext"/></context></config>;
+         talk["141_589_fightFail"] = <config><context npcId="1" str="快用冰冻射线将雪雾怪的真身分辨出来吧！"><choice str="好的。"/></context></config>;
+         talk["141_589_fightWin"] = <config><context npcId="141" str="呀！我只是恶作剧而已，你们千万不要把我关起来啊！"><choice str="态度变得真快……你保证以后不恶作剧了？"><context npcId="141" str="嗯，嗯，我保证！对不起！"><choice str="这下艾夕区的居民可以安心挖矿了。" taskId="589"/></context></choice></context></config>;
+         talk["143_587_aixiscene5"] = <config><context npcId="143" str="" action="143_587_Fight"/></config>;
+         talk["144_587_aixiscene5"] = <config><context npcId="144" str="" action="144_587_Fight"/></config>;
+         talk["147_940_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉星反击战" action="movie940"/></context></config>;
+         talk["147_946_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉星反击战"><context npcId="147" str="#username#，干得好！你出色的表现对战斗的顺利开展起了重要作用。"/><context npcId="147" str="目前达斯特要塞仍然十分危险，不可轻入，请随时待命，等待我的进一步指示。"><choice str="遵命！" taskId="946"/></context></choice></context></config>;
+         talk["147_949_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="潜入达斯特要塞"><context npcId="1" str="一段时间过去了，不知道达斯特要塞通行卡修复完成了吗？"><choice str="好的。" taskId="949"/></context></choice></context></config>;
+         talk["147_951_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="潜入达斯特要塞"><context npcId="1" str="快用电梯进入达斯特要塞执行任务吧！"><choice str="好的。" taskId="951"/></context></choice></context></config>;
+         talk["147_952_aolafight4"] = <config><context npcId="1" str="好诡异的地方啊！HELLO有预感，这里一定藏有不可告人的秘密！"/><context npcId="1" str="主人，千万不可以放过任何一个线索。"><choice str="没错，任何蛛丝马迹都不能放过！" taskId="952"/></context></config>;
+         talk["147_976_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="扑朔迷离的地图"><context npcId="147" str="我明白了。达斯特要塞果然没有我们想象得这么简单。"/><context npcId="147" str="#username#，你这次汇报的情报非常重要。请随时待命，等待我的进一步指示。"><choice str="是，总指挥！" taskId="976"/></context></choice></context></config>;
+         talk["147_978_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉大决战"><context npcId="147" str="作战会议正在进行，请随时待命，等待我的进一步指示。"><choice str="是，总指挥。" taskId="978"/></context></choice></context></config>;
+         talk["147_987_afterMovie987"] = <config><context npcId="147" str="狡猾的达斯特人！"><choice str="总指挥，请派我前往达斯特要塞吧！"><context npcId="147" str="好！#username#，这项任务就交给你了！"/><context npcId="147" str="请务必将受困的蓝宝骑士平安救出，一举击退达斯特军团！"><choice str="遵命！" taskId="987"/></context></choice></context></config>;
+         talk["147_987_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉大决战" action="movie987"/></context></config>;
+         talk["149_591_leiming1"] = <config><context npcId="149" str="电死我了！你你你……快帮帮我呀！"/><context npcId="1" str="哈哈！原来是被电系的小亚比欺负呀！主人我们帮帮他吧！"><choice str="别怕别怕，我来救你！" action="fightWithLightening" taskId="591"/></context></config>;
+         talk["149_592_fail"] = <config><context npcId="1" str="哈哈！原来是被电系的小亚比欺负呀！主人我们帮帮他吧！"><choice str="别怕别怕，我来救你！" action="fightWithLightening"/></context></config>;
+         talk["149_592_fightWin"] = <config><context npcId="149" str="哟呵呵！看你还敢不敢来电我！"><choice str="它也不过是一时调皮呀。"><context npcId="149" str="嗯？……哼哈哈，辉之碎片呀！没听说过。"/><context npcId="149" str="既然你是这么响当当的一个大英雄，帮帮帅帅的我一个小小的忙吧？"><choice str="我最乐于助人了！说吧！有什么事？"><context npcId="149" str="嘿哟哟！就知道你是个乐于助人的大英雄了。我这点小小的事情可难不倒你的！"/><context npcId="149" str="我可是鼎鼎大名的研究员ET！"><choice str="ET？外星人？英语老师？英文字母？"><context npcId="149" str="什么呀！真是没常识！是电系亚比研究员！"><choice str="原来这是常识呀。"><context npcId="149" str="我现在正在研究创造一个非常神秘的华丽丽的机器——&lt;font color='#FF6600'&gt;雷霆光罩&lt;/font&gt;！"/><context npcId="149" str="静悄悄地告诉你，那可是相当厉害的！"><choice str="哦？这么神奇？用来做什么的？"><context npcId="149" str="是用来……拯救全宇宙的！"><choice str="哇塞！全宇宙！！！"><context npcId="149" str="呃……它可以……可以无限扩展亚比的能力，可以让亚比四级进化！五级进化！六级进化！七级……总之就是响当当的非常非常的厉害就对了！"><choice str="哇塞！如果我告诉贝鲁特这个消息，他一定会超级高兴的！"><context npcId="149" str="嘿哟哟！没错没错！我们快点一起努力制造这个无敌的机器出来吧！"><choice str="嗯嗯！那我能帮上什么忙呢？"><context npcId="149" str="嗯……让我想想……你帮我收集&lt;font color='#FF6600'&gt;20块比特区的S金属、1块比特区的S合金、3块比特区铁甲盼盼或铁甲卫士的磁铁块&lt;/font&gt;。"/><context npcId="149" str="哟呵呵！大概就这样吧，我想对你这个响当当的大英雄来说那是一点点的难度都没有啊！"><choice str="既然你这样说，我也只能心甘情愿去找啦！" action="592_showArrow" taskId="592"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["149_592_leiming1"] = <config><context npcId="1" str="哈哈！原来是被电系的小亚比欺负呀！主人我们帮帮他吧！"><choice str="别怕别怕，我来救你！" action="fightWithLightening"/></context></config>;
+         talk["149_593_leiming3"] = <config><context npcId="1" str="研究员ET似乎还有求于你，去雷鸣山丘看看吧。"><choice str="好的。"/></context></config>;
+         talk["149_594_leiming3"] = <config><context npcId="149" str="酷帅帅的我就知道，你一定能很快找齐这些材料的！"><choice str="小意思啦……我经常要帮别人收集很多材料的。"><context npcId="149" str="嘿哟哟，我的神秘机器就要华丽丽地出现啦！"/><context npcId="149" str="女士们！先生们！拭目以待吧！"><choice str="哇！在哪里？在哪里？" action="makingMachine" taskId="594"/></context></choice></context></config>;
+         talk["149_595_leiming3"] = <config><context npcId="149" str="真是讨厌厌，这些零件真不听话！气死我了！"/><context npcId="149" str="哎哟哟，我不能生气，生气会容易变老的，我美丽的……帅气的容颜啊！"><choice str="这……就是传说中的超级无敌的机器？"><context npcId="1" str="主人！好像就是几块破铜烂铁哦！我们遇上笨笨的研究员了。" action="595_nextTalk" taskId="595"/></choice></context></config>;
+         talk["149_596_afterRe"] = <config><context npcId="149" str="哟呵呵！我就知道这点小事对你来说太容易啦，所以不如顺便帮我把电线也理一理吧！"><choice str="电线啊……好吧。" action="powerLine" taskId="596"/></context></config>;
+         talk["149_596_leiming3"] = <config><context npcId="149" str="嘿哟哟！这个差那么一点点就是宇宙无敌的雷霆光罩了，快快帮我组装起来吧！"><choice str="为什么又是我！好像你才是研究员吧！"><context npcId="149" str="考验你是否能拯救全宇宙的时刻来到了！你可是响当当的大英雄，还不快点华丽丽地把它组装起来！"><choice str="这……好吧！我只能义不容辞地组装它了！" action="buildupMachine"/></context></choice></context></config>;
+         talk["149_597_afterLine"] = <config><context npcId="149" str="嘿哟哟！真厉害！"/><context npcId="149" str="嘿哟哟！我的无敌的雷霆光罩要启动啦！"><choice str="终于可以启动了啊。" action="task590Finished" taskId="597"/></context></config>;
+         talk["149_597_leiming3"] = <config><context npcId="149" str="哟呵呵！我就知道这点小事对你来说太容易啦，所以不如顺便帮我把电线也理一理吧！"><choice str="电线啊……好吧。" action="powerLine"/></context></config>;
+         talk["149_599_leiming3"] = <config><context npcId="149" str="雷霆光罩启动！"><choice str="哇塞！" action="599_thunder"/></context></config>;
+         talk["149_619_leiming3"] = <config><context npcId="149" str="这里经常有落雷，很可怕的，不宜久留，你们还是请尽快离开。"/><context npcId="1" str="主人，又是那个研究员ET！一定是达斯特的菲莉来阻止我们去救托尔索！"/><context npcId="149" str="为了你们的生命安全，请马上离开此地。"><choice str="你以为我会上第二次当吗？" taskId="619"/></context></config>;
+         talk["149_620_fightFail"] = <config><context npcId="149" str="我是为了你们的生命着想，快离开吧！"><choice str="我这次才不会上当！" action="task619_fightWithET"/><choice str="让我再考虑一下。"/></context></config>;
+         talk["149_620_fightSuccess"] = <config><context npcId="149" str="为你好居然来打我！！"><choice str="别说这么好听，你这个骗子！"><context npcId="149" str="我好言相劝，为什么你们要大打出手！"><choice str="我可不会再相信你的谎话！"><context npcId="149" str="我什么时候骗了你们！我可是第一次见到你们！"/><context npcId="149" str="我可是千辛万苦刚从达斯特人那里逃出来的！莫名其妙就又被你们欺负！"><choice str="不会吧？！难道这个是真的？！"><context npcId="149" str="如假包换！"/><context npcId="1" str="主人！看起来他不像在骗我们，讲话也不像菲莉。"><choice str="这……原来我们刚刚才这么鲁莽？！" action="task620_nextStep" taskId="620"/></context></choice></context></choice></context></choice></context></config>;
+         talk["149_620_leiming3"] = <config><context npcId="149" str="我是为了你们的生命着想，快离开吧！"><choice str="我这次才不会上当！" action="task619_fightWithET"/><choice str="让我再考虑一下。"/></context></config>;
+         talk["149_621_leiming3"] = <config><context npcId="149" str="你们这么匆匆忙忙的，要去干嘛？"><choice str="托尔索被达斯特人抓走了，我们要去救它！"><context npcId="149" str="托尔索！托尔索竟然被他们抓走了！拜托你，请务必救回托尔索啊！"><choice str="好的！我一定会救回它！" action="621_showArrow" taskId="621"/></context></choice></context></config>;
+         talk["149_629_leiming3"] = <config><context npcId="149" str="你仔细看看，我可是如假包换的研究员ET。"><choice str="我会拿放大镜看清楚你们的。" action="629_game"/></context></config>;
+         talk["149_636_leiming3"] = <config><context npcId="149" str="什么事情这么慌张呀？"/><context npcId="1" str="托尔索他跳下悬崖不见啦！"/><context npcId="149" str="天哪！让我探测看看。"/><context npcId="149" str="……"/><context npcId="149" str="小奥拉，你别紧张，我会继续追踪托尔索的踪迹，&lt;font color='#FF6600'&gt;如果有信息会第一时间通知你的&lt;/font&gt;！"><choice str="好的！谢谢你！" taskId="636"/></context></config>;
+         talk["149_641_MovieEnd"] = <config><context npcId="149" str="哎！还是老样子，毫无反应啊！"/><context npcId="1" str="HELLO发现了一个奇怪的地方！"><choice str="奇怪的地方？哪里？"><context npcId="1" str="主人你看！这个探测器的开关灯不亮呢！"><choice str="什么？！该不会是……坏的吧？！"><context npcId="149" str="我对不起大家！我对不起全世界！"/><context npcId="1" str="HELLO表示压力很大啊！"/><context npcId="1" str="不过HELLO也很高兴！也许这表示托尔索还好好的呢！"><choice str="对！只要修好它就能找到托尔索了！"><context npcId="149" str="嗯……这是探测器的设计图，也许对修复探测器有帮助。"/><context npcId="1" str="咦，主人，现在的探测器比设计图上的探测器好像少了几个零件。"><choice str="确实！这几个零件会在哪里呢？"><context npcId="149" str="你们可以在&lt;font color='#FF6600'&gt;雷鸣海滨、雷鸣平原和雷鸣山丘&lt;/font&gt;三个地方找找，也许能找得到。"><choice str="好！我这就去！" action="642_showFindPanel" taskId="641"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["149_641_leiming3"] = <config><context npcId="149" str="我知道，你们是来询问托尔索的事情吧？"><choice str="是啊，有托尔索的消息了吗？"><context npcId="149" str="哎！不知道为什么，电系亚比探测器始终没能探测到托尔索的踪迹。"><choice str="难道……托尔索该不会……"><context npcId="149" str="托尔索应该平安无事，虽然科学仪器没有告诉我答案，但是我的第六感能感觉到。"><choice str="…………"><context npcId="1" str="HELLO不信托尔索不见了，HELLO要帮忙一起观察探测器！"><choice str="是啊，不如大家一起研究一下吧。"><context npcId="149" str="嗯，说的不错！那我们再研究研究吧。"><choice str="好的" action="moviestart"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["149_642_leiming3"] = <config><context npcId="1" str="根据探测器的设计图纸看看探测器究竟丢失了什么零件。去雷鸣海滨、雷鸣平原、雷鸣山丘寻找吧。"><choice str="好的。" action="642_showFindPanel"/></context></config>;
+         talk["149_643_MovieEnd2"] = <config><context npcId="149" str="看！有反应了！托尔索就在雷鸣悬崖那里呢！"/><context npcId="1" str="主人！我们快过去&lt;font color='#FF6600'&gt;雷鸣悬崖&lt;/font&gt;吧！"><choice str="好！我们立刻出发！" action="643_showArrow" taskId="643"/></context></config>;
+         talk["149_643_leiming3"] = <config><context npcId="1" str="找到了丢失的零件，快去雷鸣山丘找研究员ET修复探测器吧。"><choice str="好的。" action="643_showMakeUpPanel"/></context></config>;
+         talk["149_645_leiming3"] = <config><context npcId="149" str="是你们！找到托尔索了吗？"><choice str="托尔索已经找到了，可是还有个问题。"><context npcId="149" str="什么问题？"/><context npcId="1" str="可怜的托尔索，已经拿雷霆光罩没辙了！"><choice str="托尔索要破坏雷霆光罩一定有它的理由！"><context npcId="149" str="我也感觉到雷霆光罩是个非常危险的机器！一定要摧毁才行！"><choice str="莫非你已经想到方法了？"><context npcId="149" str="咳咳！没有调查就没有发言权，我要去现场研究研究。"><choice str="好！我也去一起看！" action="645_showArrow" taskId="645"/></context></choice></context></choice></context></choice></context></config>;
+         talk["149_646_leiming4"] = <config><context npcId="149" str="根据我多年的经验判断，现在的雷霆光罩已经不是原来的雷霆光罩了！"/><context npcId="149" str="想要直接破坏它是不可能的！"><choice str="那该怎么办？难道没有办法了吗？"><context npcId="149" str="或许我们可以试着破坏它的控制台！"><choice str="这个可以试试！"><context npcId="149" str="但是这个很危险，你愿意冒险尝试吗？"><choice str="只要能阻止达斯特的阴谋，我什么都不怕！" taskId="646"/></context></choice></context></choice></context></config>;
+         talk["149_647_leiming4"] = <config><context npcId="149" str="根据我的智慧判断，也许能够破坏雷霆光罩的，只有雷霆光罩本身了！"/><context npcId="1" str="自己破坏自己？HELLO不明白……"><choice str="是啊，雷霆光罩并不会自己摧毁自己啊。"><context npcId="149" str="对了！镜子！我们可以利用镜子的反射！"><choice str="镜子？"><context npcId="149" str="普通的镜子能够反射光，如果我们能够做出一个特殊的镜子……"/><context npcId="149" str="哈哈！如果能做出一个反射电能的镜子，利用雷霆光罩放射的电能，再反射给雷霆光罩，就能够摧毁它了！"/><context npcId="1" str="哇！听起来好棒！"><choice str="可是这种镜子要怎么才能做出来呢？"><context npcId="149" str="你去帮我采集&lt;font color='#FF6600'&gt;雷鸣大陆的20个电磁石，8个电离粒子，1个雷磁石&lt;/font&gt;，这些是必要的材料，它们都可以在雷鸣大陆采集到哦！"><choice str="好！我这就去！" taskId="647"/></context></choice></context></choice></context></choice></context></config>;
+         talk["149_648_leiming4"] = <config><context npcId="149" str="你去帮我采集&lt;font color='#FF6600'&gt;雷鸣大陆的20个电磁石，8个电离粒子，1个雷磁石&lt;/font&gt;，这些是必要的材料，它们都可以在雷鸣大陆采集到哦！"><choice str="好！我这就去！"/></context></config>;
+         talk["149_649_MovieEnd3"] = <config><context npcId="149" str="太好了！终于完成了！"><choice str="接下来要做什么？"><context npcId="149" str="接下来就是见证奇迹的时刻！"/><context npcId="149" str="让我们来试着破坏雷霆光罩吧！"><choice str="好！我等很久了！" taskId="649"/></context></choice></context></config>;
+         talk["149_649_leiming4"] = <config><context npcId="149" str="已经采集好了所需的材料吗？"><choice str="嗯，已经采集好了。"><context npcId="149" str="很好！可以准备制作电光反射镜了！"><choice str="电光反射镜？！那是什么？！"><context npcId="149" str="是我刚刚想出来的这个道具的名字，怎么样，不错吧！"><choice str="名字挺威风的。" action="moviestart3"/></context></choice></context></choice></context></config>;
+         talk["149_651_leiming4"] = <config><context npcId="149" str="终于做好了这面电光反射镜！"/><context npcId="1" str="可是要怎么才能让这面镜子去摧毁雷霆光罩呢？"><choice str="我也不明白。"><context npcId="149" str="当雷霆光罩发动攻击时，电光反射镜会感应到能量自动移到攻击方向。"/><context npcId="149" str="这样攻击就能被反弹回去！从而达到摧毁它的控制台的目的！"/><context npcId="149" str="嗯……不过怎么才能使雷霆光罩产生电能攻击呢？"/><context npcId="150" str="@#￥……%"/><context npcId="150" str="！@#￥@……%"/><context npcId="1" str="太好了！托尔索说它可以帮助我们！"/><context npcId="149" str="嗯，大家一定要努力，争取一次成功！"><choice str="对！不能再让雷霆光罩继续存在！" action="651_destroy"/></context></choice></context></config>;
+         talk["149_655_leiming4"] = <config><context npcId="1" str="主人，HELLO刚才突然想到了一件事情！"><choice str="什么事？"><context npcId="1" str="雷霆光罩一下红色，一下蓝色。HELLO觉得，如果能使雷霆光罩显示的颜色混乱，它的系统是不是就会坏掉呢？！"><choice str="听起来是个好主意！不过要怎么样才能做到让它颜色混乱呢？"><context npcId="1" str="也许需要使用有颜色的攻击！"><choice str="啊~我知道了！那就来试试吧！" action="655_showShootAlter"/></context></choice></context></choice></context></config>;
+         talk["149_660_leiming4"] = <config><context npcId="149" str="谢谢你们为雷鸣大陆做出的一切贡献！"><choice str="不用谢！不过我们都还没找到辉之碎片，怎么办呢？"><context npcId="149" str="辉之碎片，我好像有听过，在很久很久以前……"/><context npcId="1" str="主人！HELLO突然感觉到，雷霆光罩中似乎有辉之碎片的气息！"><choice str="真的假的？"><context npcId="1" str="HELLO可是寻找辉之碎片的专家呀！"/><context npcId="149" str="这次让我们来帮助你们取出辉之碎片吧！"><choice str="真的吗？太感谢了！" action="660_appear"/></context></choice></context></choice></context></config>;
+         talk["149_836_aftersolve"] = <config><context npcId="149" str="难道？？已经算出来了！！真的吗？"><choice str="科学界可没有诺贝尔办不到的事情哦。"><context npcId="149" str="嗯，零件材料需要&lt;font color='#FF6600'&gt;雷鸣大陆的8个电离粒子和1个雷磁石，比特区的4个数据流&lt;/font&gt;作为材料。"/><context npcId="90" str="材料的采集就交给你了，#username#，早去早回啊。"><choice str="我？怎么又是我？好吧，我去就我去吧。" action="836_showNextTalk" taskId="836"/></context></choice></context></config>;
+         talk["149_838_aftermix"] = <config><context npcId="149" str="好开心，开心得都要掉眼泪了！"><choice str="这下大家都能如期参加比赛啦！" taskId="838"/></context></config>;
+         talk["149_862_afteroldman"] = <config><context npcId="149" str="身为一个科学家，那个老头怎么都不忍心浪费这么好的设计图，于是决定把它送给我，希望我能制造出这个武器。"><choice str="原来是这样。" action="862End" taskId="862"/></context></config>;
+         talk["149_862_afterweapon"] = <config><context npcId="149" str="没想到做出来以后这么酷，实在是不枉费我的一番心血啊。"><choice str="这么棒的设计你是怎么想出来的？"><context npcId="149" str="不是，是我在路边偶然遇见的一个老头送给我的。"><choice str="一个老头？" action="862_oldmanshow"/></context></choice></context></config>;
+         talk["149_862_inventisland3"] = <config><context npcId="149" str="有了这些零件，我现在就能把这武器给做出来了。"><choice str="我很想看看这武器到底长什么样！" action="862_weaponshow"/></context></config>;
+         talk["149_863_inventisland3"] = <config><context npcId="149" str="现在武器制造成功了，也算是没有辜负那人对我的期望。"/><context npcId="1" str="HELLO总觉得事情怪怪的，好像整件事情散发着一股不祥的气息。"><choice str="能不能把那张图纸给我们大家看一看？" action="863_papershow"/></context></config>;
+         talk["149_867_inventisland3"] = <config><context npcId="149" str="太好了，这样就可以开始制作那几个麻烦的零件了。" action="867_showNextTalk" taskId="867"/></config>;
+         talk["149_897_afterwave"] = <config><context npcId="149" str="我的亚比智能探索器告诉我，发明中心的下方，有智能亚比的存在！"><choice str="真的假的？" action="gotoweapon"/></context></config>;
+         talk["149_897_inventisland4"] = <config><context npcId="149" str="你们来的正好，我刚发现了一件重要的事情！"><choice str="什么事情？" action="wave"/></context></config>;
          talk["14_1217_helloschool"] = <config name="14_1217_helloschool">
 					<context npcId="14" iconId="5" str="#username#，奥拉星的英雄，是什么风把你们吹来了？">
 						<choice str="司令官派我调查巨人山脉。">
@@ -6167,6 +6362,39 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["14_405_helloschool"] = <config><context npcId="14" str="哦！快让我看看你的小HELLO，是不是出什么问题了？"><choice str="奇怪的机械工厂" taskId="405"/></context></config>;
+         talk["14_432_helloschool"] = <config><context npcId="14" str="我在研制一种神奇的武器。不过现在需要三块磁铁块，然后我就可以做一个神奇的武器给你了。"><choice str="到哪里去找磁铁块呢?"/></context></config>;
+         talk["14_913_helloschool"] = <config><context npcId="14" str="哦！快让我看看你的小HELLO，是不是出什么问题了？"><choice str="突如其来的袭击" action="913_noticHelloschool"/></context></config>;
+         talk["150_602_leiming3"] = <config><context npcId="1" str="笨主人！说过多少次了，HELLO能听懂所有亚比的语言，HELLO来帮你。"/><context npcId="1" str="咦？啊？诶？"><choice str="HELLO你怎么了？" action="602_finish" taskId="602"/></context></config>;
+         talk["150_603_leiming3"] = <config><context npcId="1" str="主人小心，它……它打过来了！"><choice str="不是吧！"><context npcId="1" str="主人小心啊！托尔索可是很厉害的！"><choice str="你主人我也是很厉害的！" action="603_fight"/></context></choice></context></config>;
+         talk["150_604_leiming3"] = <config><context npcId="150" str="……%&amp;……￥#@%&amp;*…………"/><context npcId="1" str="嗯！哦！原来如此！"><choice str="到底怎么回事？"><context npcId="1" str="托尔索其实是守护雷鸣大陆的亚比，但是这些年来电系亚比经常无故消失，让托尔索警惕心非常的高。"/><context npcId="1" str="刚才看到我们与达斯特人站在一起，以为我们也是坏人呢。"><choice str="刚才的事非常抱歉……但是我们是好人，请相信我们！"><context npcId="1" str="我们从是奥拉星来的，我们来寻找辉之碎片和三英雄！"/><context npcId="1" str="看，这是我们一路上获得的英雄勋章。"/><context npcId="150" str="……%&amp;……￥#@%&amp;*…………"/><context npcId="1" str="主人，托尔索肯相信我们了！"><choice str="太好了！"><context npcId="1" str="主人，托尔索受伤了，我们带它去&lt;font color='#FF6600'&gt;亚比研究中心贝鲁特&lt;/font&gt;那里吧。"><choice str="好的！" action="604_showTransport" taskId="604"/></context></choice></context></choice></context></choice></context></config>;
+         talk["150_617_leiming1"] = <config><context npcId="150" str="……%&amp;￥%……"><choice str="HELLO，快来听听托尔索又在说什么。"><context npcId="1" str="耶，亚比高级翻译——HELLO又出场了！"/><context npcId="1" str="一定要保护雷鸣大陆的亚比们……"/><context npcId="1" str="托尔索，等等啊！"><choice str="托尔索怎么了，我们赶紧跟过去瞧瞧。" action="task617_RunAway"/></context></choice></context></config>;
+         talk["150_618_afterAppear"] = <config><context npcId="1" str="主人！托尔索受伤了！"><choice str="可恶！雷霆光罩把吸收了托尔索的电能放射了出来！"><context npcId="54" str="你们真聪明啊，这么快就看出我这个雷霆光罩是个好宝贝啊！不枉费我花了那么多钱去建造它啊！"/><context npcId="50" str="表哥实在是英明！！"><choice str="你们两兄弟又会干出什么好事！"><context npcId="54" str="那可是天大的好事！让你抢先体验我这个超级无敌的坐骑——机械八爪鱼的威力！"/><context npcId="50" str="这可是我表哥最得意的力作！"><choice str="什么破铜烂铁！"><context npcId="54" str="哼！就让你见识见识！把那只托尔索给我抓走！"><choice str="什么！！" action="task618_RunAway"/></context></choice></context></choice></context></choice></context></config>;
+         talk["150_618_afterAttack"] = <config><context npcId="1" str="主人快看，雷霆光罩把托尔索的电能攻击都吸收了！托尔索的电能快消耗完了！"><choice str="不行！这样下去托尔索会有危险！" action="task618_Appear"/></context></config>;
+         talk["150_618_leiming2"] = <config><context npcId="150" str="%￥……%……"/><context npcId="1" str="主人！托尔索说雷霆光罩会吸收尽电系亚比的电能，亚比们会有生命的危险！"/><context npcId="1" str="所以我们一定要摧毁雷霆光罩，才能拯救雷鸣大陆的亚比！"><choice str="嗯！我们一起来帮助托尔索！" action="task618_Attack"/></context></config>;
+         talk["150_644_leiming4"] = <config><context npcId="1" str="主人！我们找到托尔索啦！HELLO高兴得都快哭了！"><choice str="……托尔索，你怎么躲在这里啊？"><context npcId="150" str="#@￥#……"/><context npcId="150" str="￥……%……"/><context npcId="1" str="托尔索说，跳下悬崖后，它没能追上达斯特人，但是心里总有隐隐的不安，于是回到了雷鸣悬崖，果然当晚，达斯特人又回来了！"/><context npcId="1" str="古力德古尔德从飞船上下来，古尔德还抱着雷霆光罩，偷偷摸摸地走过去把雷霆光罩放在了雷鸣悬崖上，然后两兄弟又上了飞船飞走了。"/><context npcId="1" str="托尔索本来想趁着这个机会破坏雷霆光罩，谁知道雷霆光罩一天不见，厉害了很多，怎么也打不坏了。"><choice str="托尔索，你是好样的！但是只靠力气，恐怕战胜不了这个机器！"><context npcId="1" str="可恶的达斯特人，一定又对雷霆光罩做了什么手脚！"><choice str="一定是这样！"><context npcId="1" str="HELLO觉得也许我们可以找研究员ET帮忙！他那么厉害，一定会有办法对付这台机器的！"><choice str="好，那我们就去找研究员ET！" action="644_showArrow" taskId="644"/></context></choice></context></choice></context></choice></context></config>;
+         talk["151_609_leiming1"] = <config><context npcId="151" str="背上背包，大步向前，男子汉就是要在冒险的旅途中展现魅力！"><choice str="咦？你要去哪冒险呀？"/></context></config>;
+         talk["151_610_suolide1"] = <config><context npcId="151" str="终于来到我向往已久的地方了！"/><context npcId="151" str="伴随着呼喊声，有什么正向这里奔跑过来了，男子汉电击小拳仔好激动！"/><context npcId="1" str="主人快看，又有黑影从那个门里面跑出来了！"><choice str="原来喜欢躲猫猫的不止猫王了……"><context npcId="151" str="根据我的推测，正有人被欺负，男子汉这时要挺身而出。"/><context npcId="152" str="斯多恩你为什么要追着我不放啊！"/><context npcId="25" str="半沙拳手你别跑！"><choice str="让我来协助你吧。" action="let_me_help_you"/></context></choice></context></config>;
+         talk["151_611_fightwin"] = <config><context npcId="151" str="男子汉是不会失败的。"><choice str="没错！" action="610_monster_leave"/></context></config>;
+         talk["151_611_suolide1"] = <config><context npcId="151" str="男子汉电击小拳仔可以一展身手了！"><choice str="我们一起来战胜它。" action="611_lets_fight"/><choice str="我们再准备一下吧。"/></context></config>;
+         talk["151_612_suolide1"] = <config><context npcId="152" str="你是谁？居然在这里多管闲事！"/><context npcId="152" str="谁让你出手了！难道你以为我打不过刚才那个家伙？"/><context npcId="151" str="被追赶的当然是弱者，我只是遵守了我的道义！"/><context npcId="152" str="居然说我是弱者！你敢跟我比一比吗？"/><context npcId="152" str="好，那我在风暴之眼等着你！"/><context npcId="1" str="还真是好心没好报……"><choice str="看样子只能迎接挑战了。" action="612_monster_leave"/></context></config>;
+         talk["151_613_fightwin"] = <config><context npcId="151" str="信心是胜利的最大法宝！"><choice str="我支持你！" taskId="613"/></context></config>;
+         talk["151_613_suolide3"] = <config><context npcId="151" str="我们来看看谁才是铁铮铮的男子汉吧！"/></config>;
+         talk["152_613_suolide3"] = <config><context npcId="152" str="你终于来了！我等你很久了！"/><context npcId="151" str="我可不怕挑战！"><choice str="我们一起来战胜它。" action="613_lets_fight"/><choice str="我们再准备一下吧。"/></context></config>;
+         talk["152_614_suolide3"] = <config><context npcId="152" str="我……我居然输了……"/><context npcId="151" str="别难过，一时的输赢并不能说明实力的高低！"/><context npcId="152" str="你是个好人……不，是个堂堂正正的男子汉！"/><context npcId="151" str="终于有人承认我是男子汉了！"><choice str="别告诉我这是你第一次听到别人夸你是男子汉……"><context npcId="152" str="我们真是不打不相识，你这个朋友，我交定了！"/><context npcId="151" str="男子汉最爱交朋友了！以后我们就是好朋友！"/><context npcId="1" str="和解的还真快……"/><context npcId="151" str="我还会来索里德找你挑战的！现在我得回家了，男子汉不能让家里太担心！"/><context npcId="152" str="我会等着你来的！"><choice str="真是美好的结局啊！" action="614_end"/></context></choice></context></config>;
+         talk["154_638_fightFail"] = <config><context npcId="1" str="好心好意来道喜，结果却莫名其妙的要挨打，只好接招了。"><choice str="好的。"/></context></config>;
+         talk["154_638_leiming2"] = <config><context npcId="154" str="哼！废话少说！接招吧！"><choice str="好的。" action="fightWithFaladi"/></context></config>;
+         talk["154_639_leiming2"] = <config><context npcId="154" str="你们这些坏蛋，弄坏了我好不容易做出来的机器，我不会原谅你们的！"/><context npcId="1" str="什么？弄坏你的机器？"><choice str="看来这里面一定有什么误会。"><context npcId="154" str="我花了几年的心血才做出来的机器……才做好就坏了……"/><context npcId="1" str="什么？！居然有人弄坏你花了这么长时间才做出来的东西！"/><context npcId="1" str="真是太让人气愤了！这种人无法原谅！"><choice str="没错！糟蹋别人的心血是不对的！"><context npcId="154" str="难道……难道不是你们?"><choice str="我们可不会做出这样的事情。"><context npcId="154" str="认真想一想，我也觉得应该不是你们弄坏的，我相信你们！"/><context npcId="154" str="也许是我不小心弄坏的……"/><context npcId="154" str="之前错怪了你，对你大打出手，我要认真地向你道歉！"/><context npcId="1" str="哈哈！我的主人可是很宽宏大量的呀！"/><context npcId="1" str="我作为双方代表，表示和解成功！"><choice str="终于解开了误会！这真是太好了！" action="timeLimit"/></context></choice></context></choice></context></choice></context></config>;
+         talk["154_670_leiming2"] = <config><context npcId="154" str="你们找到雷云狮那家伙了吗?"><choice str="雷云狮只是过来采闪电棒棒糖的……我们错怪它了。"><context npcId="154" str="不是雷云狮吗?"/><context npcId="154" str="看来的我的零件是找不到了。"><choice str="不，我们获得了新的线索哦！"><context npcId="1" str="对啊对啊！雷云狮说这里有奇怪的碎屑，让我们回来看看。"/><context npcId="154" str="这么说找回零件还是有希望的！我们从&lt;font color='#FF6600'&gt;海边&lt;/font&gt;开始把碎屑一个个地找出来吧。"><choice str="对！一起来找那些碎屑吧！" taskId="670"/></context></choice></context></choice></context></config>;
+         talk["154_673_afterfinish"] = <config><context npcId="154" str="太开心了！我的电磁装置终于完成了！谢谢你们！"><choice str="能帮助你我也很开心呢！" taskId="673"/></context></config>;
+         talk["155_636_leiming3"] = <config><context npcId="155" str="什么事情这么慌张呀？"/><context npcId="1" str="托尔索他跳下悬崖不见啦！"/><context npcId="155" str="天哪！让我探测看看。"/><context npcId="155" str="……"/><context npcId="155" str="小奥拉，你别紧张，我会继续追踪托尔索的踪迹，&lt;font color='#FF6600'&gt;如果有信息会第一时间通知你的&lt;/font&gt;！"><choice str="好的！谢谢你！" taskId="636"/></context></config>;
+         talk["157_667_leiming3"] = <config><context npcId="157" str="今天天气好晴朗！到处都有棒棒糖！"/><context npcId="157" str="呀！陌生的人们，你们好啊！"><choice str="我们可是认得你！"><context npcId="157" str="是吗？一定是因为我上次得了“第一届雷鸣大陆吃棒棒糖比赛”的冠军所以出名了！"/><context npcId="1" str="哼！还在这里装糊涂！快点把法拉帝的机器零件交出来！"/><context npcId="157" str="咳咳！你们好像是在对我进行某种人身攻击啊！"><choice str="交出零件吧，我们会原谅你的！"><context npcId="157" str="什么零件？！别把我说得像个小偷！"><choice str="知错不改可不是好孩子！" taskId="667" action="668_readytofightlion"/></context></choice></context></choice></context></config>;
+         talk["157_668_fightlionfail"] = <config><context npcId="1" str="雷云狮居然不承认自己偷了法拉帝的机器零件，看样子要教训教训它！"><choice str="好的。"/></context></config>;
+         talk["157_668_leiming3"] = <config><context npcId="157" str="什么零件？！别把我说得像个小偷！"><choice str="知错不改可不是好孩子！" action="668_readytofightlion"/></context></config>;
+         talk["157_669_leiming3"] = <config><context npcId="157" str="你们！你们冤枉我是小偷，还打我！"><choice str="我们只是想让你把法拉帝的机器零件还回来。"><context npcId="157" str="什么零件！我根本不知道！"/><context npcId="1" str="你！你！我们在法拉帝那里发现了你的脚印，还想抵赖！"><choice str="对！我们有证据的！"><context npcId="157" str="什么嘛！法拉帝周围可是有好多好多的闪电棒棒糖的！"/><context npcId="157" str="它不吃，难道我还不能过去采几根来吃吗？！"/><context npcId="1" str="啊？！不是吧？！你只是去采棒棒糖的？！"><choice str="难道我们错怪好人了？"><context npcId="157" str="哼！早就说过不是我了！"/><context npcId="157" str="不过我去采棒棒糖的时候有发现一些奇怪的碎屑！也许和这件事有关！"/><context npcId="1" str="主人！那我们赶紧回&lt;font color='#FF6600'&gt;雷鸣平原&lt;/font&gt;找出那些碎屑吧！"><choice str="好！我们回去重新观察现场！" taskId="669"/></context></choice></context></choice></context></choice></context></config>;
+         talk["158_672_fightstarfail"] = <config><context npcId="1" str="面对着为了保护自己的食物不顾一切打过来的闪电星，只好应战了！"><choice str="好的。"/></context></config>;
+         talk["158_672_leiming2"] = <config><context npcId="158" str="不许抢我的星星紫菜！我揍你哦！"><choice str="我没想要这个……哎哟！别电我！我生气啦！" action="672_readytofightstar"/></context></config>;
+         talk["158_673_leiming2"] = <config><context npcId="158" str="就算输了我也绝对不把星星紫菜让给你们!"><choice str="我们根本没想要你的紫菜啊！"><context npcId="158" str="真的吗？那我可以把这些吃的带回去了吧?"/><context npcId="154" str="等等！为什么这堆星星紫菜会出现在这里?"/><context npcId="154" str="闪电星，为什么你又这么及时的出现了呢?"><choice str="的确，这些都不像是偶然。"><context npcId="154" str="零件、星星紫菜、还有你！闪电星，能告诉我到底怎么回事吗?"><choice str="哇，法拉帝突然变得好严肃！"><context npcId="158" str="听说法拉帝的电磁装置可以让一点点的星星紫菜变成好多好多的星星紫菜！那它的零件一定也有这种魔力！"/><context npcId="158" str="于是我就拿了几个零件回去和星星紫菜埋在一起！"/><context npcId="158" str="然后又想到，这里有个这么大的机器，一定能比零件变得更多！于是在这里也埋了一堆！"><choice str="还真是天真又美好的希望啊……"><context npcId="154" str="哈哈！原来这台机器给你带来了这么美好的希望！不过，我的机器可没有你所希望的那些功能呢。"><choice str="还是把零件还回来吧，没准法拉帝能为你研究出一个你想要的机器呢！"><context npcId="158" str="唔……"/><context npcId="158" str="好吧，这就算是我和法拉帝之间的约定吧！一定要做出我想要的机器哦！"/><context npcId="154" str="这个想法不错！我也想试试！"><choice str="好主意。" action="673_finishmechine"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
          talk["16_57_suolide1"] = <dialog>
 					<context str="盖布？！盖布是我们对伟大的英雄统称，是索里德人民的指引者。">	</context>
 					<context str="按照传统，每一位想要成为王的人都需要找到一位盖布来引导他找到四块分别代表&lt;font color='#FF6600'&gt;&lt;b&gt;爱心&lt;/b&gt;&lt;/font&gt;、&lt;font color='#FF6600'&gt;&lt;b&gt;智慧&lt;/b&gt;&lt;/font&gt;、&lt;font color='#FF6600'&gt;&lt;b&gt;环保&lt;/b&gt;&lt;/font&gt;和&lt;font color='#FF6600'&gt;&lt;b&gt;正义&lt;/b&gt;&lt;/font&gt;的石板，来证明其王的资质。">
@@ -6305,6 +6533,16 @@ package mmo.tasknpc
          talk["16_94_suolide1"] = <config>
 					<context str="索里德是一片神奇美丽的地方，我最爱索里德了。"/>
 				</config>;
+         talk["171_688_feier3"] = <config><context npcId="171" str="%&amp;%E%*&amp;……"><choice str="乖！以后你就跟着我吧！"><context npcId="1" str="我们把它送到烈焰洞穴那儿去吧！那儿的温度高。"><choice str="好！我们一起去烈焰洞穴吧！" taskId="688"/></context></choice></context></config>;
+         talk["171_689_feier4"] = <config><context npcId="1" str="把小烈焰鸟送回烈焰洞穴吧！"><choice str="好的。" action="689_showGatherMovie"/></context></config>;
+         talk["171_690_feier2Bird"] = <config><context npcId="1" str="快把赤火鸟找出来吧！小心它的伙伴哦！他们对你不是很友好呢！"><choice str="好的。" action="690_showFeiliMovie"/></context></config>;
+         talk["171_692_feier2"] = <config><context npcId="1" str="快和赤火鸟一起展开飞行训练吧！"><choice str="好的。" action="692_showTraningMovie"/></context></config>;
+         talk["171_692_feier2SixthTalk"] = <config><context npcId="1" str="快和赤火鸟一起展开飞行训练吧！"><choice str="好的。" action="692_showEvolutionMovie"/></context></config>;
+         talk["171_692_feier2secondTalk"] = <config><context npcId="171" str="%&amp;%E%*&amp;……%&amp;%E%*&amp;……"><choice str="飞得又不好！你高兴个啥？" action="692_showTraningMovie"/></context></config>;
+         talk["171_692_feier2thirdTalk"] = <config><context npcId="1" str="快和赤火鸟一起展开飞行训练吧！"><choice str="好的。" action="692_showFlyMovie"/></context></config>;
+         talk["172_920_checkMinTargetLose"] = <config><context npcId="172" str="我相信，正确的坐标偏差应该在1千亿光年分之一左右。"><choice str="我已经做好了充分准备，我们开始吧！" action="920_tastMinTarget"/></context></config>;
+         talk["172_920_checkMinTargetSucceed"] = <config><context npcId="172" str="好样的！不愧为奥拉勇士，你一定担负起保卫奥拉星的重任！"><choice str="太好了！我这就去向司令官汇报！" taskId="920"/></context></config>;
+         talk["172_920_nextTalk2"] = <config><context npcId="172" str="马上就要进入模拟攻击达斯特要塞阶段了。"/><context npcId="172" str="精细的微调与瞄准是能够成功摧毁达斯特军团的关键。"/><context npcId="172" str="在异空间中，小小的偏离很可能导致这场战争的失败。"/><context npcId="172" str="你可以利用我设置的这套模拟瞄准系统进行实战微调。"/><context npcId="172" str="我相信，正确的坐标偏差应该在1千亿光年分之一左右。"><choice str="我已经做好了充分准备，我们开始吧！" action="920_tastMinTarget"/></context></config>;
          talk["173_699_siwude6"] = <config>
 					<context action="t698McShoot"/>
 				</config>;
@@ -6439,6 +6677,15 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["176_907_nextTalk"] = <config><context npcId="222" str="一个也不能放走！！"><choice str="……好可怕的眼神。"><context npcId="176" str="芭比鹿已经不认识我了！"><choice str="不认识你？这是怎么一回事啊？" action="908_startTalk" taskId="907"/></context></choice></context></config>;
+         talk["176_907_siwude3"] = <config><context npcId="1" str="主人，芭比鹿怎么了，居然在攻击木羊羊？！"><choice str="该不会是木羊羊又偷了人家的吃的吧。"><context npcId="1" str="照木羊羊那么贪吃的习惯来说很有可能……"/><context npcId="1" str="可是HELLO觉得芭比鹿的攻击太凶狠了。"><choice str="说的也是。"><context npcId="1" str="咳咳！芭比鹿，HELLO觉得，就算木羊羊偷了你的吃的，你这也下手太重了哦！" action="906_nextTalk"/></choice></context></choice></context></config>;
+         talk["176_909_nextTalk"] = <config><context npcId="176" str="我发现了，今天的芭比鹿居然没有影子！！"/><context npcId="176" str="究、究竟，发生了什么事情？！"><choice str="这……居然没有影子……" action="909_thoughtReturn"/></context></config>;
+         talk["176_909_nextTalk2"] = <config><context npcId="176" str="我要帮助芭比鹿，我想，只要能帮芭比鹿找回影子，一定能让它恢复原样的。"><choice str="那是什么？！木羊羊小心！" action="909_attack"/></context></config>;
+         talk["176_909_nextTalk3"] = <config><context npcId="1" str="主人，HELLO怀疑芭比鹿的异变跟这几根黑线有关系！"><choice str="按照逻辑来说，这样的解释是最正确的了。"><context npcId="176" str="不管那是什么东西，我都绝对不会放弃芭比鹿的！"><choice str="嗯，木羊羊好样的。" taskId="909"/></context></choice></context></config>;
+         talk["176_910_siwude3"] = <config><context npcId="176" str="芭比鹿，芭比鹿，你醒醒啊！"><choice str="哎，完全叫不醒啊。"><context npcId="1" str="主人，芭比鹿身上好像有个什么东西。"><choice str="在哪里？啊，我看到了。" action="910_findProblem" taskId="910"/></context></choice></context></config>;
+         talk["176_960_nextTalk2"] = <config><context npcId="1" str="主人，木羊羊爆发出的力量很可怕啊。"><choice str="因为木羊羊的特攻能力很强呀。"><context npcId="1" str="这么说来，木羊羊的特攻能力可是很高的，是亚比中数一数二的呢。"><choice str="没错。"><context npcId="222" str="咦，你们怎么了，木羊羊，你怎么哭了？"><choice str="看来芭比鹿什么都不记得了。"><context npcId="1" str="（对芭比鹿仔细讲了事情的经过）"/><context npcId="222" str="木羊羊，谢谢你！"/><context npcId="222" str="也谢谢你们，奥拉星的小英雄！"><choice str="小事而已！"><context npcId="176" str="#username#，下次来思伍德一定要找我，我就住在原始林地的蘑菇小屋里哦！"/><context npcId="222" str="但是这家伙很贪玩，不是什么时候都在家的，能不能碰到它就看你的运气了。"><choice str="好，我知道了。" taskId="960"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["176_960_siwude3"] = <config><context npcId="1" str="傀儡之线？傀儡，是指受别人操控，自己没法控制自己的意思吧。"><choice str="没错，看来多克特又发明了一个麻烦的东西。"><context npcId="176" str="救芭比鹿的秘密一定就在这个遥控器里！"><choice str="我来看看怎么使用。" action="910_game"/></context></choice></context></config>;
+         talk["17_158_suolide4"] = <config><context npcId="17" str=""><choice str="风暴停止了，制造风暴的是一只叫做夜眼风魔的亚比。"><context npcId="17" str="夜眼风魔？哦，我想起来了，我小的时候见过一只长着六个眼睛的亚比。"/><context npcId="1" str="是啊！主人被它打败后不但没有受到伤害，还被送到了新世界。"/><context npcId="17" str="这么说，最近许多迷路的村民神奇地回到城镇，也应该是夜眼风魔所为。"/><context npcId="1" str="外表冷酷，内心善良，夜眼风魔真有趣呀！我们去劝他和居民重归于好吧！"><choice str="好的，我们这就去找夜眼风魔。" taskId="158"/></context></choice></context></config>;
          talk["17_66_suolide4"] = <dialog>
 				  <context str="不错，不错。你已经找到第一块石板了。"/>
 				  <context str="这里有一块&lt;font color='#FF6600'&gt;&lt;b&gt;羊皮卷轴&lt;/b&gt;&lt;/font&gt;，你可以按照羊皮纸的指示，在&lt;font color='#FF6600'&gt;&lt;b&gt;流沙区域&lt;/b&gt;&lt;/font&gt;寻找第二块石板。"/>
@@ -6483,6 +6730,7 @@ package mmo.tasknpc
 						<choice type="0" str="谢谢您，猫王！" action="showed_geted"/>
 					</context>
 				</dialog>;
+         talk["17_916_suolide4"] = <config><context npcId="17" str="如果达斯特人敢进犯索里德，我一定会率领索里德人民如当年英雄般打得他们落花流水！"/><context npcId="1" str="你们能够在英雄的指引下打败法老王，也一定能抵御达斯特人的入侵。"><choice str="时间紧急！我要去通知费尔区的希普村长了。" action="916_jumpFeier1" taskId="916"/></context></config>;
          talk["182_1597_talkContinue"] = <config>
 					<context npcId="182" iconId="7" str="这里有一只十分强大的炎魔，它可以吞噬这里的火焰，然后变得更加强大。"/>
 					<context npcId="182" iconId="7" str="小心，它又要出来了。">
@@ -6697,6 +6945,66 @@ package mmo.tasknpc
 						<choice str="赤月？黑影？这些……" taskId="792"/>
 					</context>
 				</config>;
+         talk["184_740_yishuzhidu1"] = <config><context npcId="184" str="遵纪守法是每个公民应尽的责任。你们是要报案，还是要寻求保护？"/><context npcId="1" str="警探你好，我们是帮馆长阿提斯特来送邀请函给你的。"/><context npcId="1" str="几天后将在艺术馆举行展览会，会展出很多名画呢。"><choice str="希望能邀请到你出席。"><context npcId="184" str="既然你们诚心诚意地邀请了，那我会认认真真考虑的。"><choice str="太好了！" taskId="740"/></context></choice></context></config>;
+         talk["184_741_Police"] = <config><context npcId="185" str="调查吧，随便调查吧！"/><context npcId="184" str="我需要在馆内进行线索的查找，希望你们能够配合。"><choice str="我们也要来帮忙！" taskId="741"/></context></config>;
+         talk["184_742_yishuzhidu2"] = <config><context npcId="1" str="名画失窃，让我们看看摄像机有没有拍下什么线索。"><choice str="好的。"/></context></config>;
+         talk["184_743_yishuzhidu3"] = <config><context npcId="186" str="呜哇~哇哦~"><choice str="不好意思打扰一下。"><context npcId="186" str="哟嚯~啦啦~"/><context npcId="186" str="什么事情啊，别打扰我作画。"/><context npcId="184" str="艺术馆内有一副名画失踪了，就在这个小时之内。"/><context npcId="186" str="什么？居然有这种事情，我能帮什么忙吗？"/><context npcId="184" str="艺术馆里找到证据证明偷走名画的小偷往这个方向跑了，请问你有没有看到可疑的犯人。"/><context npcId="186" str="我一直都在作画，没有看到什么可疑人物。"/><context npcId="1" str="怎么可能，明明摄像机都拍到他了。"><choice str="这明显是在说谎啊。"><context npcId="184" str="那请问你有没有不在场证明，能说明你没有去过艺术馆呢？"/><context npcId="186" str="基德的管家巴斯之前一直都在旁边欣赏我的画，几分钟前才离开，他可以证明。"/><context npcId="1" str="这怎么可能！米高肯定离开过这里的。"><choice str="看来还要去调查一下那位管家巴斯。" taskId="743"/></context></choice></context></choice></context></config>;
+         talk["184_744_yishuzhidu3"] = <config><context npcId="1" str="米高居然有不在场证明，看来还要去找管家调查一下。"><choice str="好的。"/></context></config>;
+         talk["184_777_yishuzhidu5"] = <config><context npcId="184" str="哇~满屋都是图纸，满屋都是图纸啊！"><choice str="…………"><context npcId="184" str="你们是怎么找到这个宝贝密室的？"><choice str="运气好啊，随便找找就找到了。"><context npcId="184" str="我觉得我必须要严肃地告诉你们一些事情。"><choice str="好吧，你说说看。"><context npcId="184" str="我觉得这些图纸不能再这样放在这个小屋密室了，必须马上转移！"/><context npcId="1" str="转移？！转移到哪里去啊？"/><context npcId="184" str="当然是艺术馆啦！这还用说！"><choice str="可是艺术馆不是更危险吗，才刚刚被小偷光临了。"><context npcId="184" str="这你就不懂了吧！你要知道，最危险的地方就是最安全的地方呀！"/><context npcId="184" str="正是因为艺术馆刚刚被偷，所以暂时才不会有人再去艺术馆偷东西呀！"/><context npcId="1" str="好像还真有那么点道理。"><choice str="不过我们还是先去问问管家的意见吧。" action="777_GoToAskMovie" taskId="777"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["184_793_aftermovie793"] = <config><context npcId="184" str="屋里屋外都搜了个遍，怎么就是没有发现我要的东西呢。"/><context npcId="1" str="哇，好敬业的警探！这么长时间都在一丝不苟地找线索呢！"><choice str="警探先生，请问你发现了什么吗？"><context npcId="184" str="听说这小屋迷雾重重，最近还发现了什么惊天秘密。"/><context npcId="184" str="如果能找出线索，比如说特殊的图纸啊，说不定就能加薪！说不定还能升职！"><choice str="…………"><context npcId="184" str="但是现在看来太困难了。"><choice str="其实我们前不久确实发现了一个密室。"><context npcId="184" str="真的吗？快带我去看看。"><choice str="走，去密室吧！" action="793_GoToHouseMovie"/></context></choice></context></choice></context></choice></context></config>;
+         talk["184_795_yishuzhidu4"] = <config><context npcId="1" str="完成管家巴斯交代的任务，把东西送到馆长阿提斯特的手上去吧。"><choice str="好的。"/></context></config>;
+         talk["184_866_inventisland4"] = <config><context npcId="1" str="我们是来找星际警队的队长寻求帮助的。"/><context npcId="184" str="不好意思，队长现在外出，暂时无法回来。"><choice str="不会吧，这么不凑巧。"><context npcId="184" str="队长回来后我会告诉他曾经有人来找他的。"><choice str="好的，谢谢。" taskId="866"/></context></choice></context></config>;
+         talk["184_869_inventisland4"] = <config><context npcId="184" str="队长欢迎回来！"><choice str="来的真是时候。" action="movie870_1"/></context></config>;
+         talk["184_871_inventisland4"] = <config><context npcId="184" str="请你注意你说话的态度，不然我就以“人身攻击”罪逮捕你！"><choice str="哈？你搞清楚，到底是谁攻击谁啊？！" action="goto872" taskId="871"/></context></config>;
+         talk["184_872_failed"] = <config><context npcId="184" str="看来你并无悔改之意，只好将你拿下了。"><choice str="休想。" action="fight872"/><choice str="等等，我再想一下。"/></context></config>;
+         talk["184_872_inventisland4"] = <config><context npcId="184" str="看来你并无悔改之意，只好将你拿下了。"><choice str="休想。" action="fight872"/><choice str="等等，我再想一下。"/></context></config>;
+         talk["185_730_yishuzhidu2"] = <config><context npcId="185" str="第六感！我的第六感告诉我，一定有什么在暗中窥视着我们。"><choice str="请问你到底怎么了……"><context npcId="185" str="马上就要开展览会了，可是艺术馆还完全没布置好啊。"/><context npcId="1" str="原来是这样！HELLO还以为有什么不详的事情发生了呢。"><choice str="大白天的别吓唬人啊。"><context npcId="185" str="能请你们为我这个伟大的艺术家做件事吗？"><choice str="说吧，我最热心了。"><context npcId="185" str="那就请你们帮我布置一下会场吧。"><choice str="行，小菜一碟。" action="goto731" taskId="730"/></context></choice></context></choice></context></choice></context></config>;
+         talk["185_731_panelok"] = <config><context npcId="185" str="现在的年轻人还真不错。"><choice str="那还用说。" action="goto732" taskId="731"/></context></config>;
+         talk["185_731_yishuzhidu2"] = <config><context npcId="185" str="请利用给出的东西去布置艺术馆吧。"><choice str="好的。" action="showpanel"/></context></config>;
+         talk["185_732_yishuzhidu2"] = <config><context npcId="185" str="那不如你再帮我一个忙吧。"><choice str="没问题，今天我高兴。"><context npcId="185" str="听说&lt;font color='#FF6600'&gt;流星大陆的潮流前线、家具店和道具店&lt;/font&gt;那里的东西都很不错，请为我找来横幅、摄像机和电子屏风吧。"><choice str="我这就去。" taskId="732"/></context></choice></context></config>;
+         talk["185_733_yishuzhidu2"] = <config><context npcId="185" str="没想到你还挺能干的，这么快就找来了这些好东西。"><choice str="哈哈，哪里哪里。" action="movie733"/></context></config>;
+         talk["185_733_zhaoji"] = <config><context npcId="185" str="嗯~嗯~嗯~我的直觉告诉我，有什么糟糕的东西正在暗中进行着。"><choice str="又怎么了？"><context npcId="185" str="我找不到本来随身带着的邀请函了！"/><context npcId="1" str="这下真是不妙。还是赶紧找找吧。"><choice str="可是去哪里找呢？"><context npcId="185" str="我一直都在艺术馆内，邀请函肯定就掉落&lt;font color='#FF6600'&gt;在艺术馆内的某个地方&lt;/font&gt;。"><choice str="好，一定要找出来。" taskId="733"/></context></choice></context></choice></context></config>;
+         talk["185_734_yishuzhidu2"] = <config><context npcId="185" str="我一直都在艺术馆内，邀请函肯定就掉落&lt;font color='#FF6600'&gt;在艺术馆内的某个地方&lt;/font&gt;。"><choice str="好，一定要找出来。"/></context></config>;
+         talk["185_736_yishuzhidu2"] = <config><context npcId="185" str="太好了，找回了邀请函。"><choice str="好啦，我还有事，先走啦。"><context npcId="1" str="今天怎么这么多事情要帮忙啊。"><choice str="只能好人做到底啦。"><context npcId="185" str="因为马上就要举行展览会啦，可是我都还没有送完邀请函。能不能拜托你帮忙把剩下的邀请函送出去呢？"><choice str="好吧，都要送给哪些人呢？"><context npcId="185" str="需要送给&lt;font color='#FF6600'&gt;艺术广场的星际警探、艺术长廊的疯画家米高、名画家小屋的基德&lt;/font&gt;。"/><context npcId="185" str="请务必&lt;font color='#FF6600'&gt;先去送给基德&lt;/font&gt;，他可是名画家的后代，&lt;font color='#FF6600'&gt;基德在名画家小屋哦&lt;/font&gt;。"><choice str="好的！交给我吧！" action="736_show_talk" taskId="736"/></context></choice></context></choice></context></choice></context></config>;
+         talk["185_741_yishuzhidu2"] = <config><context npcId="185" str="我的预感、我的预感得到了证明。"/><context npcId="185" str="有一股邪恶的力量靠近了艺术之都！它的魔爪伸向了伟大的艺术！"/><context npcId="1" str="馆长！馆长！你怎么了？！中邪了吗？！"><choice str="看起来似乎发生了不好的事情。"><context npcId="185" str="魔爪觊觎着艺术的财富！我身为馆长，到底要怎么办才好？"><choice str="馆长你冷静一点，到底出了什么事？"><context npcId="185" str="就在刚才，馆内最有名的画被盗了！"/><context npcId="1" str="这可太糟糕了！立刻报警啊，快点报警！"><choice str="对，有困难找警察啊。"><context npcId="185" str="我已经报警了。可是暗中活动的那些东西，不会就此打住的。"><choice str="暗中活动的东西到底是什么呢？" action="policetrunup"/></context></choice></context></choice></context></choice></context></config>;
+         talk["185_745_yishuzhidu2"] = <config><context npcId="185" str="听说&lt;font color='#FF6600'&gt;流星大陆的潮流前线、家具店和道具店&lt;/font&gt;那里的东西都很不错，请为我找来横幅、摄像机和电子屏风吧。"><choice str="我这就去。"/></context></config>;
+         talk["185_796_yishuzhidu2"] = <config><context npcId="185" str="辛苦你了，年轻人！这年头这么有责任感的孩子不多了！"><choice str="呵呵~呵呵~哪里哪里。" action="796_suddenlydark"/></context></config>;
+         talk["185_800_aftergo"] = <config><context npcId="185" str="一场恶战结束了！名画也回来了！展览会能如期开幕了！我的馆长之位也能保住了！"><choice str="这可是太好了！"><context npcId="188" str="其实这幅名画是先父的作品，这次画能回来，真是太感谢了！"><choice str="哈哈哈~这是我们该做的！"><context npcId="194" str="可是这幅画看起来很不一般，基德，你能告诉我们画里的秘密吗？"/><context npcId="1" str="什么？！弗洛拉，你不是说你知道这幅画的秘密吗？"><choice str="笨蛋HELLO，那是弗洛拉骗菲莉的啦。"><context npcId="188" str="哈哈！其实这幅画并没有什么秘密。"/><context npcId="188" str="这幅画之所以看起来这么有灵性，是因为当年先父画它的时候将一块灵石嵌入在内。"><choice str="灵石？" action="800_shinepieceappear"/></context></choice></context></choice></context></choice></context></config>;
+         talk["186_743_yishuzhidu3"] = <config><context npcId="186" str="呜哇~哇哦~"><choice str="不好意思打扰一下。"><context npcId="186" str="哟嚯~啦啦~"/><context npcId="186" str="什么事情啊，别打扰我作画。"/><context npcId="184" str="艺术馆内有一副名画失踪了，就在这个小时之内。"/><context npcId="186" str="什么？居然有这种事情，我能帮什么忙吗？"/><context npcId="184" str="艺术馆里找到证据证明偷走名画的小偷往这个方向跑了，请问你有没有看到可疑的犯人。"/><context npcId="186" str="我一直都在作画，没有看到什么可疑人物。"/><context npcId="1" str="怎么可能，明明摄像机都拍到他了。"><choice str="这明显是在说谎啊。"><context npcId="184" str="那请问你有没有不在场证明，能说明你没有去过艺术馆呢？"/><context npcId="186" str="基德的管家巴斯之前一直都在旁边欣赏我的画，几分钟前才离开，他可以证明。"/><context npcId="1" str="这怎么可能！米高肯定离开过这里的。"><choice str="看来还要去调查一下那位管家巴斯。" taskId="743"/></context></choice></context></choice></context></config>;
+         talk["186_785_yishuzhidu3"] = <config><context npcId="186" str="哇哦~新的作品产生啦！"/><context npcId="186" str="你们来的正好，我现在灵感如火山一般喷发着，不如画一幅画送你们吧！"><choice str="哇，哈哈，感激不尽啊，那你能不能也帮我们一个小小的忙呢？"><context npcId="186" str="你们尽管说！只要我能做到！"><choice str="能不能借一点隐形颜料给我们呢？"><context npcId="186" str="这个容易呀！你知道吗，红光、绿光再加上蓝光，三种光重叠的时候，就能够得到白光。"/><context npcId="186" str="所以只要将红、绿、蓝三种颜色重叠，就能得到隐形颜料了。"><choice str="我明白了。" action="showColor" taskId="785"/></context></choice></context></choice></context></config>;
+         talk["186_803_yishuzhidu3"] = <config><context npcId="186" str="所以只要将红、绿、蓝三种颜色重叠，就能得到隐形颜料了。"><choice str="我明白了。" action="showColor"/></context></config>;
+         talk["187_738_afteropendoor"] = <config><context npcId="187" str="您好，请问有何贵干？"/><context npcId="1" str="啊，我们是来代替馆长阿提斯特送邀请函的。"><choice str="几天后的展览会，希望基德先生能够出席。"><context npcId="187" str="我家少爷现在不在家，就由我转交给他吧。"><choice str="嗯……这样也好。"><context npcId="187" str="那就这样吧，再见。"><choice str="……再见。" action="187_closedoor"/></context></choice></context></choice></context></config>;
+         talk["187_744_yishuzhidu31"] = <config><context npcId="187" str="您好，再次见面，请问又有何贵干？"/><context npcId="1" str="我们是来问点事情的。"><choice str="对，事情有些敏感，还请不要介意。"><context npcId="184" str="请问刚才的一个小时，你都做了些什么，去了什么地方？"/><context npcId="187" str="因为少爷不在家，所以下午闲得无聊，去艺术长廊欣赏了米高先生的画。"/><context npcId="1" str="两个人说的一样呢，那应该不会是假的啦。"><choice str="那摄像机的录像怎么解释呢？"><context npcId="184" str="可否让我们进屋调查一下。"/><context npcId="187" str="作为仆人的我是没有资格让陌生人进屋的。"/><context npcId="187" str="少爷去外面游玩几天，很快就会回来了。"/><context npcId="184" str="好，到时候请务必通知我们。"><choice str="希望到时候能够进屋调查。" taskId="744"/></context></choice></context></choice></context></config>;
+         talk["187_760_afterfirstshoot"] = <config><context npcId="187" str="这野蛮的东西，居然对这么名贵而古老的房子动粗，实在让人火大！"/><context npcId="1" str="主人你看，这不是前段时间我们刚见过的科克吗？"><choice str="对，就是多克特的亚比。"><context npcId="187" str="你们不要再叙旧了，赶紧来帮忙吧。"><choice str="愿意效劳！" action="760_kekeshoothouse"/></context></choice></context></config>;
+         talk["187_760_yishuzhidu3"] = <config><context npcId="187" str="少爷什么时候才能长大啊。"><choice str="意想不到的相遇" action="760_AttackedHouseMovie"/></context></config>;
+         talk["187_763_yishuzhidu4"] = <config><context npcId="1" str="和管家巴斯一起进入名画家小屋，寻找线索吧。"><choice str="好的。"/></context></config>;
+         talk["187_764_yishuzhidu4"] = <config><context npcId="187" str="没想到真的还有个门，门里面到底是什么呢？"><choice str="快点打开门不就知道了吗？" taskId="764"/></context></config>;
+         talk["187_765_yishuzhidu4"] = <config><context npcId="194" str="难道不能打开这扇门吗？"/><context npcId="187" str="我刚试过了，不行。也许要先破解六芒星之锁。"><choice str="六芒星之锁？"><context npcId="187" str="是的。只有六芒星之锁能被开启，才能打开房门。"><choice str="只好试一试了。" action="765_OpenDoor"/></context></choice></context></config>;
+         talk["187_770_yishuzhidu5_aftermovie770"] = <config><context npcId="1" str="主人，HELLO刚才好像看到有什么东西从窗口飘了过去。"><choice str="我怎么没看到？"><context npcId="1" str="真的，就刚才，一闪而过了。"><choice str="难道达斯特人已经来了吗？"><context npcId="187" str="是少爷回来了！太好了！"/><context npcId="1" str="基德没被达斯特人抓真是太好了！"><choice str="是啊。"><context npcId="194" str="我们也到小屋里面去会会基德吧。"><choice str="好的！" action="770_GoBackHouseMovie" taskId="770"/></context></choice></context></choice></context></choice></context></config>;
+         talk["187_772_yishuzhidu4"] = <config><context npcId="187" str="拿不拿画是我家少爷的自由，不需要外人多嘴！"/><context npcId="194" str="看来有时候武力是解决事情的必要方法。"><choice str="这种角色，让我来吧。"><context npcId="194" str="好，交给你了，#username#。"><choice str="小菜一碟！"><context npcId="187" str="我劝你最好别插手少爷的事情。"><choice str="这次我非插手不可。" action="fightwithchamberlain"/><choice str="我先准备一下。"/></context></choice></context></choice></context></config>;
+         talk["187_776_yishuzhidu4"] = <config><context npcId="187" str="#username#，不知怎么回事，弗洛拉到现在也没消息。"><choice str="都已经过去这么长时间了……"><context npcId="187" str="不过今天倒是有一位不速之客。"/><context npcId="1" str="谁？难道又是达斯特人！"><choice str="有我在，怕什么！"><context npcId="187" str="各位别紧张，是上次过来调查案件的那位警探。"><choice str="原来是他！他怎么来了？"><context npcId="187" str="说是要调查取证，喏~他进屋来了。"><choice str="是吗。" action="movie793" taskId="776"/></context></choice></context></choice></context></choice></context></config>;
+         talk["187_778_yishuzhidu4"] = <config><context npcId="187" str="警探已经调查完了密室小屋吗？有没有找到什么线索。"><choice str="线索倒是没发现，不过警探说他有一个提议。"><context npcId="184" str="我希望你能够配合警方，将图纸转移到艺术馆，防止图纸被敌人偷走。"/><context npcId="187" str="警探先生是觉得艺术馆刚刚出事，所以暂时不会有人对艺术馆下手吗？"/><context npcId="184" str="正是这样！"><choice str="哇，管家好聪明。"><context npcId="187" str="这件事情稍后再说吧，现在我要马上出门一趟了。"><choice str="咦？难道出事了？"><context npcId="187" str="刚刚收拾屋子时发现少爷的颜料用完了，我得去采集一些做颜料的素材。"><choice str="这点小事就让我代劳吧！"><context npcId="187" str="那真是太感谢了，请帮忙采集5个普鲁士蓝吧。"><choice str="没问题！" taskId="778"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["187_779_yishuzhidu4"] = <config><context npcId="1" str="快帮管家巴斯采集5个普鲁士蓝吧，可在艺术广场和艺术长廊采集到哦。"><choice str="好的。"/></context></config>;
+         talk["187_780_yishuzhidu4"] = <config><context npcId="187" str="没想到这么快就把素材收集好了。"><choice str="小意思。"><context npcId="187" str="我刚刚仔细想过了，觉得警探的建议可以采纳。"/><context npcId="184" str="那太好了，那我们现在就去把图纸打包起来运过去吧！"/><context npcId="187" str="但是……"/><context npcId="1" str="是还有什么顾虑吗？"/><context npcId="187" str="这些图纸都是无价之宝，必须经过严格的密封才能运出去。"><choice str="这倒也是。" taskId="780"/></context></choice></context></config>;
+         talk["187_781_yishuzhidu4"] = <config><context npcId="1" str="去采集制作合金空管所需的材料吧，S金属可在比特区的机械废墟采集到哦。"><choice str="好的。"/></context></config>;
+         talk["187_782_yishuzhidu4"] = <config><context npcId="187" str="听说合金空管是保护图纸的最好道具，不知你能不能帮忙做一个合金空管。"><choice str="愿意效劳。"><context npcId="1" str="去采集制作合金空管所需的材料吧，S金属可在比特区的机械废墟采集到哦。"><choice str="好的。" taskId="782"/></context></choice></context></config>;
+         talk["187_783_yishuzhidu4"] = <config><context npcId="187" str="太好了！有了这些上等材料，就可以做出最好的合金空管了。"><choice str="总算没白辛苦一场。"><context npcId="187" str="有了这些材料就可以去找&lt;font color='#FF6600'&gt;费尔区的村长希普&lt;/font&gt;制作合金空管了。"><choice str="交给我吧！"/></context></choice></context></config>;
+         talk["187_784_yishuzhidu4"] = <config><context npcId="187" str="太好了，这样那些珍贵的图纸就能够得到完美的保护了。"><choice str="那现在就把图纸装进空管运去艺术馆吧。"><context npcId="187" str="可是这样不是太显眼了吗？"><choice str="那怎么办？"><context npcId="187" str="听说疯画家米高有一种神奇的隐形颜料，如果能够把这种颜料涂到合金空管上的话，就可以将保密工作做到最好了。"><choice str="哇，这么神！我这就去找疯画家米高。" action="784_AddArrow" taskId="784"/></context></choice></context></choice></context></config>;
+         talk["187_786_yishuzhidu4"] = <config><context npcId="187" str="欢迎来到名画家小屋，希望你们能在这里找到你们想要的东西。"/><context npcId="194" str="到&lt;font color='#FF6600'&gt;工具箱&lt;/font&gt;处找找看吧，画家也许会留下什么线索。"><choice str="我这就去。" taskId="786"/></context></config>;
+         talk["187_795_aftergettrunk"] = <config><context npcId="187" str="图纸就拜托你和警探先生了，请务必安全送达，亲手交给馆长阿提斯特。"><choice str="交给我你就放心吧！" taskId="795"/></context></config>;
+         talk["187_795_yishuzhidu4"] = <config><context npcId="187" str="不错不错！有了这些东西，图纸一定可以顺利到达艺术馆。"><choice str="功夫没白费啊！" action="795_takeouttrunk"/></context></config>;
+         talk["187_797_aftercomes"] = <config><context npcId="187" str="少爷？！你把我家少爷怎么了？！"/><context npcId="66" str="你们别着急呀，我只是请他去我家做客了而已嘛！"><choice str="你到底想怎么样？！"><context npcId="66" str="只是觉得我们可以做笔交易。我可以放基德回来，不过你们也得放我走。"><choice str="…………"><context npcId="194" str="好！我们答应你！"><choice str="弗洛拉都说好了，我也没什么反对的。" action="797_boycomeback"/></context></choice></context></choice></context></config>;
+         talk["187_863_aftercomes"] = <config><context npcId="187" str="出大事了！出大事了！"><choice str="怎么了？"><context npcId="187" str="密室里的图纸，在一夜之间全部消失不见了！"><choice str="什么？！怎么会这样？！"><context npcId="187" str="这确实让人匪夷所思。咦？！这张图纸……"/><context npcId="187" str="图纸？！图纸怎么会在这里？！这是谁的图纸？！" taskId="863"/></choice></context></choice></context></config>;
+         talk["187_864_inventisland3"] = <config><context npcId="187" str="原来是你偷的图纸，看我教训你这个小子！"><choice str="等等！等等！我觉得中间有误会！"><context npcId="1" str="主人，不行啊，管家巴斯太生气了，完全听不到我们讲话了。"><choice str="只好帮研究员ET接下这场战斗了。" action="864_fightnpc"/></context></choice></context></config>;
+         talk["187_864_npcfail"] = <config><context npcId="187" str="原来是你偷的图纸，看我教训你这个小子！"><choice str="等等！等等！我觉得中间有误会！"><context npcId="1" str="主人，不行啊，管家巴斯太生气了，完全听不到我们讲话了。"><choice str="只好帮研究员ET接下这场战斗了。" action="864_fightnpc"/></context></choice></context></config>;
+         talk["187_865_afterremember"] = <config><context npcId="187" str="话说这个老头，好像我外出时也碰到了呀，那时候就觉得他举止奇怪。"><choice str="难道是某个明星？？！！"><context npcId="187" str="让我想想……"/><context npcId="1" str="啊！HELLO知道了！那个老头很可能是多克特！"><choice str="没错！这个可能性很大！"><context npcId="90" str="达斯特人的出现绝对不会是偶然，绝对是有预谋的。"/><context npcId="90" str="听说这届的发明家联盟大赛请了星际警队维持治安，我觉得可以向星际警队寻求帮助。"/><context npcId="90" str="星际警队的队长就在发明中心。"><choice str="好，那我们就去找星际警队的队长。" action="865_findheader" taskId="865"/></context></choice></context></choice></context></config>;
+         talk["187_865_inventisland3"] = <config><context npcId="187" str="奥拉星的小英雄为什么要包庇偷图纸的犯人？！"><choice str="这里面有误会，你冷静下来听我说。"><context npcId="187" str="好，我就给你个机会。"/><context npcId="1" str="其实研究员ET手上的这张图纸是他从别人那里得来的。"><choice str="对，是一个老头送给他的。"><context npcId="187" str="老头？什么老头？"/><context npcId="149" str="让我回忆一下……"><choice str="我们很想知道是怎样的老头哦！" action="865_remembernpc"/></context></choice></context></choice></context></config>;
+         talk["188_771_yishuzhidu4"] = <config><context npcId="188" str="亲爱的管家，我终于回来了，可把我累死了。"/><context npcId="187" str="少爷，您这次出去这么长时间，是在令人担心。"/><context npcId="187" str="即使是这样，出门的时候也该给身为管家的我打声招呼。"/><context npcId="188" str="好吧，下次我一定会注意的。"><choice str="感觉两人关系挺不错的。"><context npcId="188" str="怎么家里突然来了这么多客人。"/><context npcId="187" str="之前有亚比莫名地袭击小屋，是他们击退了亚比，所以我擅自做主让他们进屋了。"/><context npcId="187" str="还请主人原谅。"/><context npcId="188" str="这种事情你可以做主的。"/><context npcId="194" str="你好，基德。我们正想找你谈谈。"/><context npcId="188" str="谈什么？我现在正准备出门呢！"><choice str="出门？不是才回来吗？"><context npcId="188" str="我准备带着我的画，去各处游历。"/><context npcId="194" str="不行，这里的画你不能带走！" action="goto772" taskId="771"/></choice></context></choice></context></config>;
+         talk["188_773_yishuzhidu4"] = <config><context npcId="188" str="你们凭什么插手我的事，画是我的，我爱带去哪就带去哪。"/><context npcId="194" str="这可不行，你并没有对画的所有权。"/><context npcId="188" str="我没有？难道你有？"/><context npcId="194" str="我自然是没有。可是，你菲莉，更加没有。"><choice str="什么？这家伙竟然是菲莉。" action="movie773_1"/></context></config>;
+         talk["188_797_aftercomeback"] = <config><context npcId="188" str="那天我本来打算回家，得知艺术馆要举办展览会，就打算过来看看。"/><context npcId="188" str="没想到还没进门，就看到有个像米高的家伙从窗台跳下来，还拖着一幅画。"/><context npcId="188" str="结果我被她发现，为了不让风声泄露，就把我抓了起来！"><choice str="原来这才是米高出现在录像里的原因！" action="Task797End" taskId="797"/></context></config>;
+         talk["189_735_failed"] = <config><context npcId="189" str="就不给你就不给你！"><choice str="那我可对你不客气啦！" action="fightfight"/><choice str="让我准备一下。"/></context></config>;
+         talk["189_735_win"] = <config><context npcId="189" str="抢我东西的人最讨厌啦！"/><context npcId="1" str="明明抢东西的人是你！"><choice str="这次就放过你吧。" action="movieescape"/></context></config>;
+         talk["189_735_yishuzhidu1"] = <config><context npcId="1" str="快把邀请函还给我们！"/><context npcId="189" str="就不给你就不给你！"><choice str="那我可对你不客气啦！" action="fightfight"/><choice str="让我准备一下。"/></context></config>;
          talk["194_1424_mantenxiagu3"] = <config>
 					<context npcId='194' str="你要尽可能地削弱黑化巨翅金鹏的力量，巨翅金鹏才有可能恢复正常。">
 					</context>
@@ -6758,6 +7066,17 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["194_761_yishuzhidu3"] = <config><context npcId="194" str="您就是名画家小屋的管家巴斯吧！"/><context npcId="187" str="没错！非常感谢您出手帮助了我们！"/><context npcId="194" str="没想到邪恶势力已经这么快到达了这里，是我晚来一步。"/><context npcId="187" str="老爷精心保留下来的小屋差点就让他们毁了！"><choice str="那个……我说……"><context npcId="194" str="不过那可是达斯特人的亚比。达斯特人为什么要特意对一所房子进行攻击，你有没有想过？"/><context npcId="187" str="也许是想要房间里世代流传的名画吧。"><choice str="我说……你们……"><context npcId="194" str="看来你虽然身为管家，却对周围的事情一无所知。"/><context npcId="187" str="这么说来，少爷最近行为奇怪，也许确实有什么瞒着我。"><choice str="你们到底要无视我多久啊……"><context npcId="194" str="是谁一直在后面小声说话？"><choice str="是……是我。"><context npcId="194" str="你？咦？哦！这不是#username#吗？"><choice str="哇，好感动！你居然认识我？"><context npcId="194" str="当然了！我在异空间进行调查的时候，已经听闻你的小英雄事迹了。"><choice str="哇塞，我也已经是英雄级别的人物了吗？"><context npcId="194" str="没错，你已经是奥拉星的英雄了！要继续加油哦！"><choice str="没问题！绝对没问题！" taskId="761"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["194_762_yishuzhidu3"] = <config><context npcId="187" str="原来你们都是奥拉星的英雄！那我想有些事也就不必再隐瞒了。"/><context npcId="187" str="其实少爷这次外出的时间已经很长了，我觉得非常地不安。"/><context npcId="187" str="少爷未归，偏偏房子又被袭击，我想事情也许并不简单。"/><context npcId="194" str="也许我们的要求有点过分，不过我们想进屋查看一下情况。"/><context npcId="194" str="屋内也许有什么重要线索，也许这些线索可以解释这一系列奇怪的情况。"/><context npcId="194" str="当然，如果实在不行，我们也不强求您。"/><context npcId="187" str="…………"/><context npcId="187" str="好吧，你们随我来。"/><context npcId="1" str="哇，弗洛拉好厉害，之前管家都不让我们进去呢。"><choice str="要不怎么是弗洛拉呢！" taskId="762"/></context></config>;
+         talk["194_764_yishuzhidu4"] = <config><context npcId="194" str="找到了什么吗？"><choice str="刚在小屋内找到螺丝起。"><context npcId="194" str="这能说明什么呢？"/><context npcId="187" str="让我看看……"/><context npcId="187" str="我好像有点明白了……"><choice str="你想到什么了吗？" action="764_follownpc"/></context></choice></context></config>;
+         talk["194_765_afteropendoor"] = <config><context npcId="194" str="真是神奇！让我们进去看看里面有什么吧。"><choice str="我已经迫不及待了。" action="765_GoIntoDoor" taskId="765"/></context></config>;
+         talk["194_766_yishuzhidu5"] = <config><context npcId="194" str="真不愧是艺术世家，里面这么多精致的画！"/><context npcId="187" str="少爷已经是第五代传人了。"><choice str="哇，已经有这么悠久的历史啦。"><context npcId="194" str="虽然这个密室看起来一切都正常，但是总觉得有些不自然的地方。"><choice str="确实，我也有这样的感觉呢。"><context npcId="194" str="原来如此……我明白了。"/><context npcId="194" str="请问管家，为什么只有这些画要单独拿出来，放在这么隐秘的密室呢？"><choice str="确实挺奇怪的。"><context npcId="187" str="的确有着无法解释的地方，其实我以前并不知道有这个密室，这次也让身为管家的我非常震惊。"><choice str="连管家都不知道，看来事情非同小可。"><context npcId="194" str="不如先把墙上的画拿下来，看看是不是有什么被藏在了画框里吧。"><choice str="好，我这就来。" taskId="766"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["194_767_yishuzhidu5"] = <config><context npcId="194" str="不如先把墙上的画拿下来，看看是不是有什么被藏在了画框里吧。"><choice str="好，我这就来。" action="play_movie_767_getpaint"/></context></config>;
+         talk["194_768_yishuzhidu5"] = <config><context npcId="194" str="其实当年奥拉大战后我一直没能回到奥拉星，是因为发现达斯特军团一直在研究高智能大型杀伤性武器，所以决定暗中调查。"/><context npcId="194" str="达斯特一直都想称霸宇宙，他们为了达到目的绝对会不择手段。"/><context npcId="194" str="现在根据在密室的这些图纸看来，之前多克特的亚比过来攻击这间小屋绝对不是偶然，他们的目的一定是这间房子的图纸！"/><context npcId="194" str="这样想来，没准基德现在已经危险了！"><choice str="是啊，如果抓住了基德，很多事情都很方便了。"><context npcId="187" str="少爷多日未归，难道真的被抓去了……"/><context npcId="194" str="事到如今，必须赶紧找到基德！"><choice str="说得没错！" taskId="768"/></context></choice></context></config>;
+         talk["194_770_yishuzhidu5"] = <config><context npcId="194" str="虽然说当务之急是找到基德，但是现在没有任何线索，不好贸然行动。"><choice str="那该怎么办？"><context npcId="194" str="这里有这么多的武器设计图在，相信达斯特人一定会再来的。"/><context npcId="194" str="当达斯特人再来之时，就是我们采取行动的时候了。"><choice str="这是个好办法。" action="movie770"/></context></choice></context></config>;
+         talk["194_774_yishuzhidu4"] = <config><context npcId="194" str="可是我之前并没有在达斯特的大将里面发现身手这么好的人。"/><context npcId="1" str="HELLO也觉得之前没有碰到这么厉害的人，可帕斯他们速度可没这么快。"><choice str="说的也是呢！"><context npcId="194" str="看来事情比我想象中的还要复杂，绝对不能掉以轻心啊。"/><context npcId="187" str="我为我之前的鲁莽道歉。"/><context npcId="194" str="你身为管家，自然有管家的职责，那并不是你的错。"/><context npcId="187" str="请放心，今后我一定会小心行事的。"/><context npcId="194" str="#username#，现在我必须离开这去调查一些事情，希望在这期间你能帮助我保护好这间小屋。"><choice str="没问题！包在我身上吧！"><context npcId="194" str="达斯特人可能会随时出现，一定要保持高度警惕。"/><context npcId="194" str="我会回来把一些情报交给管家巴斯，所以要记得跟他多沟通。"><choice str="我会的！你放心吧！" action="774_FuLuoLaLeaveMovie" taskId="774"/></context></choice></context></choice></context></config>;
+         talk["194_898_inventisland5"] = <config><context npcId="194" str="怎么会这样……"/><context npcId="94" str="居然晚了一步，可恶啊！"/><context npcId="1" str="主人，看来达斯特人早我们一步到了武器基地，把武器都转移了……"><choice str="看来是这样。"><context npcId="194" str="看来那天黑王子回发明岛一定是为了搬走这些武器！"/><context npcId="194" str="兰丁，现在追踪黑王子才是首要任务，达斯特人拿到这么一大批武器，不知会干出什么事情来！"/><context npcId="94" str="不会再让他继续威风下去的！"><choice str="我也要跟你们一起去！"><context npcId="194" str="#username#，你有你的使命！"/><context npcId="194" str="你必须赶紧回奥拉星通知司令官，告诉他达斯特人随时有可能来攻打奥拉星，抢夺奥拉之辉，必须开始全员戒备，准备随时迎接战斗！"><choice str="好！我知道了！" action="reaport" taskId="898"/></context></choice></context></choice></context></config>;
+         talk["194_991_aolafight10"] = <config><context npcId="194" str="#username#，对方实力不弱，小心了！"/><context npcId="94" str="就让达斯特人见识一下奥拉星的实力吧！"><choice str="我已经准备好了，来吧！" action="movie991"/></context></config>;
          talk["19_2102_bingxuestar2"] = <config>
 					<context npcId="19" iconId="1" str="你以为有兰丁在我就会怕吗？">
 						<choice type="3" str="哼，对付你，还用不着我们的英雄出手。" action="2101_fight"/>
@@ -6785,6 +7104,11 @@ package mmo.tasknpc
 						<choice str="该死的凯撒，别跑！" action="2218_Movie7"/>
 					</context>
 				</config>;
+         talk["19_601_leiming3"] = <config><context npcId="19" str="我知道你其实很害怕，你现在逃跑还来得及的，我可帕斯绝不追究。"><choice str="抢我台词……逃跑的应该是你吧！" action="601_fight"/></context></config>;
+         talk["19_626_leiming1"] = <config><context npcId="19" str="看来你还真是个固执愚蠢的人啊，现在遇到我应该懂得逃跑了吧。"><choice str="应该逃跑的是你吧！" action="626_finish" taskId="626"/></context></config>;
+         talk["19_627_leiming1"] = <config><context npcId="19" str="我可没打算跟你这样的小鬼纠缠下去，走开！"><choice str="哼！想逃走！除非你留下磁力数码板！"><context npcId="19" str="哼！一定是古力德古尔德那两兄弟，这么轻易就把这么重要的机密给泄露了！尽给我找麻烦！"><choice str="把磁力数码板交出来吧！"><context npcId="19" str="你会为你的无理要求付出代价的。"><choice str="谁付出代价还不知道呢！" action="627_fight"/><choice str="我准备一下就和你打！"/></context></choice></context></choice></context></config>;
+         talk["19_627_lose"] = <config><context npcId="19" str="你会为你的无理要求付出代价的。"><choice str="谁付出代价还不知道呢！" action="627_fight"/><choice str="我准备一下就和你打！"/></context></config>;
+         talk["19_627_win"] = <config><context npcId="19" str="要不是我事务繁多，我才不会输给你这个小鬼！"><choice str="借口！" action="627_leave"/></context></config>;
          talk["19_93_fightLose"] = <config>
 					<context str="想要打败我可帕斯，再练个100年吧。">
 						<choice type="0" str="我才不会就这么被打败。"/>
@@ -6813,6 +7137,11 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["19_954_TalkAfterAlter"] = <config><context npcId="1" str="太好了，咒语被解掉了！"/><context npcId="19" str="小鬼，不要太得意忘形了！"><choice str="这个声音！？难道是……" action="954_npcAppear"/></context></config>;
+         talk["19_955_aolafight4"] = <config><context npcId="19" str="想通过这里？先接受我的怒火吧！"><choice str="谁怕谁啊！" action="955_fight"/><choice str="我先准备一下。"/></context></config>;
+         talk["19_955_loseInFight"] = <config><context npcId="19" str="想通过这里？先接受我的怒火吧！"><choice str="谁怕谁啊！" action="955_fight"/><choice str="我先准备一下。"/></context></config>;
+         talk["19_955_winInFight"] = <config><context npcId="1" str="再来几次都一样是要失败的。"><choice str="真是不堪一击。"><context npcId="1" str="主人，我们继续寻找线索吧，或许狮身人面像会知道些什么。"><choice str="也许从狮身人面像那里能问到线索。" taskId="955"/></context></choice></context></config>;
+         talk["1_-370_hello"] = <config><context npcId="1" str="主人！不要大意！这里散发着很强的力量！应该是有野兽在附近。"><choice str="我才不会害怕，来吧！"/></context></config>;
          talk["1_1029_secondTalk"] = <config>
 					<context str="怎么办？主人！战无炎已经完全不记得神武月了。">
 						<choice str="能够控制战无炎的人一定就在附近。">
@@ -9947,6 +10276,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_244_seemonster"] = <config><context npcId="1" str="用光能脉冲射击水怪！"><choice str="好的。" taskId="244"/></context></config>;
          talk["1_2456_secondtalk"] = <config>
 					<context npcId="1" iconId="11" str="主人，亚伦被通灵巫师抓走了！怎么办呀？"/>
 					<context npcId="1" iconId="11" str="刚才它们是不是还说了要把亚伦献给神明之类的话，亚伦是不是会没命啊？！">
@@ -10014,6 +10344,10 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_247_eatfish"] = <config><context npcId="1" str="主人，闪光河豚要欺负可爱的光片鱼了，我们快救光片鱼吧！"><choice str="好啊！我们来打败闪光河豚！" action="247_aftereatfish"/></context></config>;
+         talk["1_247_lose"] = <config><context npcId="1" str="主人，闪光河豚要欺负可爱的光片鱼了，我们快救光片鱼吧！"><choice str="好啊！我们来打败闪光河豚！" action="247_aftereatfish"/></context></config>;
+         talk["1_247_seefish"] = <config><context npcId="1" str="原来不是水怪！是一群美丽的光片鱼！"><choice str="是呀！刚才吓死我们了！"><context npcId="1" str="费了好大力气得到的望远镜，望到的只是光片鱼！"><choice str="没关系啦！我们也得知了水怪的真相呀！" action="247_afterseefish"/></context></choice></context></config>;
+         talk["1_247_win"] = <config><context npcId="1" str="好极了！我们成功击退了闪光河豚！"><choice str="是啊！你瞧光片鱼们多开心啊！" taskId="247"/></context></config>;
          talk["1_24_aixiscene4_2"] = <config name="1_24_aixiscene4_2">
 					<context npcId="1" iconId="7" str="太好了！这下子，可以汇聚极热的能量了，不过极冷的能量在哪呢？"></context>
 					<context npcId="2" str="极冷的话……">
@@ -10360,6 +10694,7 @@ package mmo.tasknpc
 						</choice>				
 					</context>
 				</config>;
+         talk["1_266_afraidmonster"] = <config><context npcId="1" str="到沃尔特区询问当地人，如何打败闪光水怪。"><choice str="好的。" taskId="266"/></context></config>;
          talk["1_2687_AfterKnightStrengthMovie"] = <config>
 					<context npcId="1" iconId="33" str="主人，罗……罗格竟然是紫渊，难怪当时HELLO觉得它很熟悉。">
 						<choice str="嗯，太令人震惊了。">
@@ -11000,6 +11335,7 @@ package mmo.tasknpc
 						<choice type="0" str="好！我们去指挥中心吧。" taskId="351"/>
 					</context>
 				</config>;
+         talk["1_373_HelloSay"] = <config><context npcId="1" str="哇！主人，你看，你把它弄坏啦！这个可怜的机器人被你一不小心就……"><choice str="我不是故意的。"><context npcId="92" str="……什么叫一不小心就？我还没有挂掉，请不用担心。"/><context npcId="92" str="我只是被雷劈了一下而已，不小心被主人扔了出来。"/><context npcId="1" str="主人，它好可怜！你叫什么名字？"/><context npcId="92" str="我才不可怜！我很快乐！"/><context npcId="92" str="我叫迈克尔杰克逊麦当娜LADYGAGA成龙李连杰甄子丹小南绯雪芭芭拉。"><choice str="……你的名字真长。"><context npcId="92" str="哪里哪里，我的名字不是一般的长。"><choice str="你也知道啊！"><context npcId="92" str="我也知道啊！"><choice str="不如我给你起个名字吧！"><context npcId="92" str="好啊！如果不是太难听的话，我想我可以勉强接受的。"><choice str="你都喜欢些什么？"><context npcId="92" str="我喜欢迈克尔杰克逊，跳霹雳舞，还被雷劈过。"><choice str="不如你叫霹克逊吧？"><context npcId="92" str="果然是比较逊的名字，我喜欢比较威猛，比较帅的，比较受女孩子喜欢的。"><choice str="那你叫“霹雳”好了。"><context npcId="92" str="“霹雳”，哈哈！我就叫霹雳了。"><choice str="让我帮你恢复原状吧。"><context npcId="1" str="主人小心！你看那边有什么东西过来了。"><choice str="什么？" action="rubbishAppear"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
          talk["1_3745_afterNewHeroKingCompete"] = <config>
 					<context npcId="1" iconId="1" str="听起来好厉害啊！"/>
 					<context npcId="1047" iconId="1" str="参赛必须要你和你的亚比伙伴一起组队哦！所以你要找到自己的精灵王哦！"/>
@@ -11065,6 +11401,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_379_onClickPole"] = <config><context npcId="1" str="主人，你看，依灵出现了，快捉住他们吧！"/><context npcId="91" str="捉住依灵！咦？奇怪的钟声。咦？霹雳的思维有点混乱！呀！我想大概是数码钟出问题了。"/><context npcId="91" str="捉住依灵，霹雳知道，只要依灵跟随在身边，就可以进入大门了。"><choice str="好！马上捉一只依灵。" taskId="379"/></context></config>;
          talk["1_3818_afterNuoDongDeHaiCao"] = <config>
 					<context npcId="1" iconId="1" str="两，两只卡皮特！"/>
 					<context npcId="1089" iconId="4" str="是，是的，电脑显示，海底有，有亚比的复制品！">
@@ -11072,11 +11409,107 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_383_touchwatch"] = <config><context npcId="1" str="主人，你看霹雳它手舞足蹈胡言乱语的，好像脑子坏掉了啊！"><choice str="一定是受了数码钟的影响。"><context npcId="1" str="主人，你看，有亚比来袭击我们了。"><choice str="看我来打败他们。" taskId="383"/></context></choice></context></config>;
+         talk["1_384_lost"] = <config><context npcId="1" str="打败守卫数码钟的亚比吧！"><choice str="好的。" action="384_fight"/></context></config>;
+         talk["1_384_manymadyabi"] = <config><context npcId="1" str="主人，不好，看来这些亚比也都受了数码钟的影响。快想想办法吧。"><choice str="看来数码钟有古怪。"><context npcId="1" str="你看数码钟明明应该指示的是3点，但时针却不在3的位置上，而是在3偏4的位置。"><choice str="好！我这就把数码钟的时针调正。" taskId="384"/></context></choice></context></config>;
+         talk["1_385_afterdance"] = <config><context npcId="91" str="谁？谁走了？谁来进攻我们？不怕！有我霹雳在，霹雳会保护你们的！"><choice str="你……" taskId="385"/></context></config>;
+         talk["1_385_naturalwatch"] = <config><context npcId="1" str="主人，你看，亚比们恢复了正常，都退走了。"><choice str="是啊！" action="385_pilidance"/></context></config>;
+         talk["1_386_backtothefuture"] = <config><context npcId="94" str="这个全息图像的时间有限，我只能简短地跟你叙述了。"><choice str="什么？怎么回事？"><context npcId="94" str="你好！现在，数码城应该还是处于混乱状态。"/><context npcId="94" str="其实，数码城所有的亚比都与这数码钟有关。"/><context npcId="94" str="不过，由于未知的原因，数码钟的异常导致数码城陷入混乱的状态。"/><context npcId="94" str="数码城有一个天才少年诺贝尔，我相信以他的力量一定可以解决数码城混乱的问题。所以我将辉之碎片的钥匙交给了他。"/><context npcId="94" str="我相信你，一定可以找到诺贝尔，解决数码城的问题，并帮助奥拉星重新寻回辉之碎片的。"><choice str="我会的。可是……"><context npcId="91" str="刚才的人哪里去了？"/><context npcId="1" str="那是图像，不是真人。"/><context npcId="91" str="霹雳也要变成酷酷的图像。"><choice str="……事不宜迟！我们快进数码塔找诺贝尔吧。" taskId="386"/></context></choice></context></choice></context></config>;
+         talk["1_386_timeback"] = <config><context npcId="1" str="主人你看！数码钟又有变化了。"><choice str="不好！" action="386_timenormal"/></context></config>;
+         talk["1_387_touchdoor"] = <config><context npcId="95" str="你不是在数码塔工作的机器人，数码工厂有严重辐射，不得进入。"><choice str="我要进去找诺贝尔。"><context npcId="95" str="你不是在数码塔工作的机器人，无机器人套装，你无法进入数码塔。"/><context npcId="1" str="主人，你看，他们俩旁边的箱子里就有套装。"/><context npcId="91" str="我是机器人，我要进去。"/><context npcId="95" str="你不是在数码塔工作的机器人，不准进入。"><choice str="打败你们就能进去了。" taskId="387"/></context></choice></context></config>;
+         talk["1_388_lost"] = <config><context npcId="1" str="快打败守卫，进入数码塔吧。"><choice str="好的。" action="388_fight"/></context></config>;
+         talk["1_388_win"] = <config><context npcId="95" str="打败了我们，你们也无法通过机械工厂的。"/><context npcId="1" str="主人，快打开箱子，穿上套装，进入数码塔吧。"><choice str="好的。" action="388_ShowArrowTips" taskId="388"/></context></config>;
+         talk["1_398_aftershootcore"] = <config><context npcId="1" str="太好了，芯片终于被销毁了。"><choice str="好的。" taskId="398"/></context></config>;
+         talk["1_402_HelloSay"] = <config><context npcId="91" str="保护霹雳！霹雳好害怕！"/><context npcId="1" str="有鬼呀！主人，HELLO好害怕啊！"/><context npcId="91" str="霹……霹霹…霹雳也好怕！怕得霹雳牙齿都发颤了，虽然霹雳没有牙齿。"><choice str="看我用光能脉冲对付它！" taskId="402"/></context></config>;
+         talk["1_403_HelloSay"] = <config><context npcId="1" str="原来是手下败将SR军团。"/><context npcId="108" str="SR军团是不可战胜的。"><choice str="那可要好好看我怎么战胜你们了！" taskId="403"/></context></config>;
+         talk["1_404_HelloSay"] = <config><context npcId="1" str="主人，不好！你看那个SR战士。"><choice str="什么？！" action="buildUpSRSolder"/></context></config>;
+         talk["1_407_HelloSay"] = <config><context npcId="1" str="快乘机械工厂的电梯去数码塔顶部找诺贝尔吧！"><choice str="好的。" action="407_ShowArrowTips" taskId="407"/></context></config>;
+         talk["1_408_OnClickElevator"] = <config><context npcId="1" str="主人，这电梯好像需要一组密码才能够解开。"/><context npcId="91" str="MACHINE？上面的数字好像可以从1变换到26，是不是对应字母表上的字母位置呢？"><choice str="不知道啊，只能试试看了。" taskId="408"/></context></config>;
+         talk["1_417_loss"] = <config><context npcId="104" str="为什么？为什么我还是做不到？难道我真的没有天分？"><choice str="小依舞，别忘了你的梦想，要继续努力！"/></context></config>;
+         talk["1_417_secceed"] = <config><context npcId="104" str="无论付出多少，我都要努力实现我跳芭蕾舞的梦想！"><choice str="小依舞的梦想" action="417_dance"/></context></config>;
+         talk["1_420_lost"] = <config><context npcId="1" str="打败强袭SR战士。"><choice str="好的。" action="420_fight"/></context></config>;
+         talk["1_423_afterSuperRobert"] = <config><context npcId="46" str="看看吧！这就是芯片的力量。机器人，摧毁比特吧！"/><context npcId="110" str="是！"><choice str="不会让你们得逞的！" taskId="423"/></context></config>;
+         talk["1_423_lost"] = <config><context npcId="1" str="原来竟然是达斯特人破坏了比特的安宁，快到数码城打败邪恶霹雳吧！"><choice str="好的。" action="423_fight"/></context></config>;
+         talk["1_423_win"] = <config><context npcId="46" str="看来这些机器人还没有开发完全，哈哈，不过，不要怕，先激发出你们的潜力吧！"><choice str="你要做什么？" action="423_superRobert"/></context></config>;
+         talk["1_424_afterRescueOfPili"] = <config><context npcId="91" str="你…你快走，这里有霹雳！霹雳来挡住组装机器人。"><choice str="不行！你打不过它的。"><context npcId="91" str="霹雳相信你一定有办法赶回来救霹雳的，走吧！霹雳很高兴！霹雳有朋友了！"><choice str="不！我决不能抛弃你！"><context npcId="91" str="霹雳跟你在一起！很高兴！走吧！不然霹雳不会认同你这个伙伴的。快，想办法，来救霹雳。"/><context npcId="1" str="主人！你现在打不过组装机器人的。我们快去找诺贝尔想办法吧！"><choice str="霹雳！坚持住！我会来救你的！" taskId="424"/></context></choice></context></choice></context></config>;
+         talk["1_424_lost"] = <config><context npcId="1" str="不好！主人，机器人太强大了，它发狂了。主人，小心！"><choice str="啊！不好！" action="424_rescueOfPili"/></context></config>;
+         talk["1_426_afterClickClock"] = <config><context npcId="1" str="霹雳！霹雳！可恶的达斯特，可恶的机器人……"><choice str="霹雳……" action="426_memoryOfPili"/></context></config>;
+         talk["1_426_afterMemoryOfPili"] = <config><context npcId="1" str="霹雳！我们一定会打败SR军团！你是我们最好的朋友。"><choice str="达斯特军团，看我打败你们！" taskId="426"/></context></config>;
+         talk["1_427_afterDefeatSuperRobert"] = <config><context npcId="1" str="终于打败组装机器人了，可是，霹雳它…"><choice str="霹雳…"><context npcId="1" str="呜呜…HELLO，HELLO好想念霹雳。"><choice str="我也是……" action="427_ShowNextPanel" taskId="427"/></context></choice></context></config>;
+         talk["1_427_lost"] = <config><context npcId="1" str="霹雳竟然被……快到数码城打败达斯特军团！打败组装机器人吧！"><choice str="好的。" action="427_fight"/></context></config>;
+         talk["1_428_afterPiliDance"] = <config><context npcId="90" str="我相信你们一定会再相见的，这是钥匙，辉之碎片藏在数码钟里面，快去开启它吧！"><choice str="霹雳，再见！去取辉之碎片了！" taskId="428"/></context></config>;
+         talk["1_429_afterFragmentAppear"] = <config><context npcId="1" str="又找到了一片辉之碎片，快去传送核心融合奥拉之辉吧！"><choice str="好的。" taskId="429"/></context></config>;
+         talk["1_430_afterFragmentMovie"] = <config><context npcId="1" str="辉之碎片融合成功了，快向司令官麦哲伦报告吧！"><choice str="好的。" taskId="430"/></context></config>;
+         talk["1_438_afterBeginFight"] = <config><context npcId="119" str="战斗是无法避免的，感谢你的帮助，可是，这…诅咒无法避免的。"/><context npcId="120" str="这是背负了天空与大地两族的命运之争，这是我们背负的命运。"><choice str="我不相信诅咒。"><context npcId="1" str="对！HELLO也不相信。"><choice str="如果有诅咒的话就让我来终结吧！"><context npcId="1" str="主人！我相信你！"><choice str="命运的枷锁需要我们来打破！" taskId="438" action="439_fight"/></context></choice></context></choice></context></config>;
+         talk["1_438_afterWaitingForFight"] = <config><context npcId="1" str="主人，不好！快！赶快阻止他们，不然他们会两败俱伤的。"><choice str="看我来阻止他们！" action="438_beginFight"/></context></config>;
+         talk["1_439_lost"] = <config><context npcId="1" str="主人！我相信你！"><choice str="命运的枷锁需要我们来打破！" action="439_fight"/></context></config>;
+         talk["1_439_win"] = <config><context npcId="120" str="这是背负了天空与大地两族的命运之争，这是我们背负的命运。"><choice str="命运的枷锁需要我们来打破！" action="440_fight"/></context></config>;
+         talk["1_440_lost"] = <config><context npcId="120" str="这是背负了天空与大地两族的命运之争，这是我们背负的命运。"><choice str="命运的枷锁需要我们来打破！" action="440_fight"/></context></config>;
+         talk["1_440_win"] = <config><context npcId="117" str="太好了，果然被我猜中了，一定会有一位来自于异星球的勇士，解开诅咒，阻止这场天空与大地之战。"><choice str="你的预言也太后知后觉了……"><context npcId="117" str="嘻嘻…后知后觉也比没知觉的要好啊！太好了！战斗终于停止了。"/><context npcId="117" str="不知道他们两个刚才有没有受伤。"><choice str="让我看看他们两个吧！" action="440_ShowNextTalk"/></context></choice></context></config>;
+         talk["1_442_afterPartingDisappear"] = <config><context npcId="1" str="他们究竟是怎么回事呢？"/><context npcId="117" str="呀！你还不知道吗？你到了暮光大陆你就会发现，那里的天空和陆地是颠倒的哦！"/><context npcId="117" str="天空与陆地颠倒，天空与大地两族的长老都认为这是灾难即将要到来。"/><context npcId="117" str="因此海文花园中流传着这样的诅咒，也就是“海文花园的种族只有一个”。"/><context npcId="117" str="自此，天空与大地一族开始势不两立，开始发生了争斗。"><choice str="一定是有人误解了预言。"><context npcId="117" str="也许只有传说中的许愿星能够解开海文花园的诅咒吧！可是许愿星真的存在吗？"><choice str="许愿星是什么？"><context npcId="117" str="传说海文花园存在着一颗&lt;font color='#FF6600'&gt;许愿星&lt;/font&gt;，许愿星可以为得到它的人实现一个愿望。"/><context npcId="1" str="HELLO也要许愿星，HELLO要有吃不完的零食。"/><context npcId="117" str="嗯，可是从来没有人见过许愿星呢。希望你可以见到哦！"><choice str="如果见不到的话，就由我来解开诅咒吧！"><context npcId="117" str="呀！希望你能成功哟！"/><context npcId="117" str="我要回去休息了，有事情找我的时候就让七色花绽放出美丽的彩虹吧！"><choice str="七色花绽放出的美丽彩虹？" taskId="442"/></context></choice></context></choice></context></choice></context></config>;
+         talk["1_446_afterMemoryMovie"] = <config><context npcId="119" str="我们要做一辈子的好朋友哦！我知道安吉儿和我的战斗也是被迫的。"/><context npcId="119" str="我一定要解开海文花园的诅咒，我一定要改变我们的命运。"><choice str="太好了，我会全力帮助你们的！"><context npcId="119" str="谢谢你！可是我对于诅咒的事情知道的也不是很多。该怎么办呢？"/><context npcId="1" str="找&lt;font color='#FF6600'&gt;彩虹预言者&lt;/font&gt;啊！既然她是预言者，说不定她会知道什么呢。"><choice str="好，我们问问她吧！" taskId="446"/></context></choice></context></config>;
+         talk["1_471_haiwen2"] = <config><context npcId="1" str="快找找变色蜥蜴藏哪里了。"><choice str="好的。"/></context></config>;
+         talk["1_472_haiwen2"] = <config><context npcId="1" str="快找找变色蜥蜴藏哪里了。"><choice str="好的。"/></context></config>;
+         talk["1_473_haiwen2"] = <config><context npcId="1" str="快找找变色蜥蜴藏哪里了。"><choice str="好的。"/></context></config>;
+         talk["1_481_continue"] = <config><context npcId="113" str="我想要找到一个知心的伙伴，陪我一同去旅行。"><choice str="好的。" action="481_mouse"/></context></config>;
+         talk["1_485_continue"] = <config><context npcId="1" str="带毛毛球到永恒之瀑看看吧。"><choice str="好的。" action="485_fly"/></context></config>;
+         talk["1_489_haiwen3"] = <config><context npcId="1" str="主人，这符文上的文字好像被厚厚的尘土盖住了。"/><context npcId="119" str="不像是简单的尘土，这个符文上像是有大地一族的禁制。"/><context npcId="1" str="那我们该怎么办呢？"/><context npcId="119" str="我们去问问&lt;font color='#FF6600'&gt;彩虹预言者&lt;/font&gt;吧，说不定她会知道些什么。"><choice str="好，我们这就去找彩虹预言者。" taskId="489"/></context></config>;
+         talk["1_492_haiwen4"] = <config><context npcId="1" str="大地符文终于重新开启了，主人，快解开符文的秘密吧！"><choice str="好！" taskId="492"/></context></config>;
+         talk["1_493_haiwen4"] = <config><context npcId="1" str="哇！主人，古书终于出现了。快看！另外半本古书出现了啊！"><choice str="古书终于出现了。" taskId="493"/></context></config>;
+         talk["1_501_handkerchiefcon1"] = <config><context npcId="1" str="咦？安吉儿怎么不见了？这是帕丁交给安吉儿的手帕呀！"><choice str="是啊！安吉儿呢？"><context npcId="1" str="说不定安吉儿也像帕丁一样去打听有关许愿星的下落了呢。"><choice str="可是为什么会留下这么重要的手帕呢？"><context npcId="1" str="手帕很重要吗？HELLO不是很明白，手帕与安吉儿的消失有关系吗？"><choice str="唉…不跟你解释了，我们等安吉儿回来再说吧！"><context npcId="1" str="咦？怎么安吉儿还没有回来？"><choice str="是啊！" action="501_handkerchiefbroken"/></context></choice></context></choice></context></choice></context></config>;
+         talk["1_501_handkerchiefcon2"] = <config><context npcId="1" str="啊！主人！安吉儿的手帕怎么突然就碎裂了？"><choice str="我有不详的预感。"><context npcId="1" str="对啊！这块手帕上附有神奇的力量，怎么说坏就坏了呢？"/><context npcId="1" str="主人，HELLO很担心安吉儿啊！而且安吉儿到底去了哪呢？"><choice str="我们快去找帕丁想想办法。" action="501_ShowArrowTips" taskId="501"/></context></choice></context></config>;
+         talk["1_508_Afterhaluda"] = <config><context npcId="1" str="主人，哈鲁达好像在寻找着什么，我们也找找看吧。"><choice str="我们也找找看有什么东西。" taskId="508"/></context></config>;
+         talk["1_509_Hello"] = <config><context npcId="1" str="主人，哈鲁达在找的一定就是这个了。"><choice str="是一张地图？"><context npcId="1" str="嗯……可是地图怎么这么混乱呢？这是一幅拼图啊！"/><context npcId="1" str="哈鲁达要这个拼图有什么用呢？主人，不如我们把拼图拼好吧！"><choice str="好！我们把拼图拼好。" taskId="509"/></context></choice></context></config>;
+         talk["1_510_AfterMaping"] = <config><context npcId="1" str="呀！地图上画的好像是流星雨呢！"/><context npcId="1" str="哈鲁达要这个拼图有什么用呢？"><choice str="嗯，我也猜不出来。"><context npcId="1" str="不如我们去问问&lt;font color='#FF6600'&gt;彩虹预言者&lt;/font&gt;吧？"><choice str="好！我们去找彩虹预言者。" taskId="510"/></context></choice></context></config>;
+         talk["1_516_inVowing"] = <config><context npcId="1" str="主人，你快看！你看！"><choice str="看什么？"><context npcId="1" str="那瀑布的后面，有光芒啊！"><choice str="瀑布？" action="lightFromWaterfall"/></context></choice></context></config>;
+         talk["1_520_afterHuizhisuipian"] = <config><context npcId="1" str="HELLO总算没白来，终于找到辉之碎片了。"><choice str="我们去传送核心融合辉之碎片吧！" taskId="520"/></context></config>;
+         talk["1_527_fact"] = <config><context npcId="1" str="主人，原来是哈鲁达。是大坏蛋哈鲁达在这里捣乱！"><choice str="又是哈鲁达来捣乱。" action="factcomeout"/></context></config>;
+         talk["1_528_afterescape"] = <config><context npcId="119" str="安吉儿你怎么样？有没有受伤？"/><context npcId="120" str="我没事。你知道吗？你刚才扑进火堆来是多么的危险。"/><context npcId="119" str="现在不是好好的吗？我是你的守护者，保护你是我的职责。"/><context npcId="120" str="帕丁，谢谢你！"/><context npcId="119" str="这都是我这个守护者应该做的啊！不过还是没有古书钥匙的线索。"/><context npcId="120" str="不要紧，我们一定能够找到钥匙的。"/><context npcId="1" str="我们三个人不如分开找看看吧！可能很快就有线索喔！"/><context npcId="119" str="好主意！我回暮光大陆。"/><context npcId="120" str="我回晨光大陆。HELLO，你真聪明！"/><context npcId="1" str="不要夸我，HELLO会不好意思的。"><choice str="那我跟HELLO去天空大陆喽！" action="task499end"/></context></config>;
+         talk["1_583_aixiscene5"] = <config><context npcId="1" str="主人，地上有一排排脚印耶！我们快跟上去吧！"><choice str="好！我们顺着脚印跟上去。" taskId="583"/></context></config>;
+         talk["1_586_aixiscene5"] = <config><context npcId="1" str="继续在水晶矿洞中探索吧！"><choice str="好的。"/></context></config>;
+         talk["1_587_helloTalk"] = <config><context npcId="1" str="主人，这个雪雾怪太奇怪了，怎么都打不完，不如我们去问问查德大叔该怎么办吧！"><choice str="那我们去问问寒冰矿场的查德大叔吧！" taskId="587"/></context></config>;
+         talk["1_589_aixiscene5"] = <config><context npcId="1" str="快用冰冻射线将雪雾怪的真身分辨出来吧！"><choice str="好的。"/></context></config>;
+         talk["1_599_change"] = <config><context npcId="66" str="啊哈哈，托尔索我就带走啦！我要让雷霆光罩吸收它的电能！成为无敌的武器！"><choice str="我……我简直……这家伙居然是达斯特的菲莉！" action="599_finish" taskId="599"/></context></config>;
+         talk["1_599_jump"] = <config><context npcId="149" str="哟呵呵！果然把你吸引过来了！太好了！这回功劳可就是我一个人的了！"/><context npcId="1" str="难道是传说中的托尔索？电系中非常强大的亚比？？！！"><choice str="这……这是怎么回事？" action="599_change"/></context></config>;
+         talk["1_599_thunder"] = <config><context npcId="1" str="主人快看，它会吸收闪电！"><choice str="哇塞”居然还有这么神奇的能力，这个雷霆光罩简直太威武了！"><context npcId="149" str="只有我华丽丽的智慧才能做得到这么华丽丽的事情。"><choice str="我怎么突然觉得这个语气怪怪的……有点耳熟……" action="599_jump"/></context></choice></context></config>;
+         talk["1_600_appear"] = <config><context npcId="66" str="哟呵呵，你可不是我菲莉的对手！"/><context npcId="66" str="没有长进的你怎么可能打败已经名扬宇宙的达斯特最美丽的外交大将菲莉？"><choice str="我倒想看看你还有什么把戏！"><context npcId="66" str="哟哟哟，看好了！全宇宙第一超人气激爆天团——雷“暴”乐“团”！华丽丽登场！"><choice str="……什么乱七八糟的东西……"><context npcId="66" str="哎呀呀！怎么才你一个人？我华丽丽的雷暴乐团呢？"/><context npcId="19" str="嗯，美丽的外交部长菲莉，乐团人气暴涨，其他成员通告排满，没空来了。"/><context npcId="66" str="哟呵呵，没关系，一个人就能轻松对付你这个傻兮兮的小虎子了！"><choice str="手下败将！" action="600_finish" taskId="600"/></context></choice></context></choice></context></config>;
+         talk["1_601_lastTalk"] = <config><context npcId="150" str="#￥%…………"><choice str="这……它在说什么呢？" action="601_nextTalk"/></context></config>;
+         talk["1_603_lose"] = <config><context npcId="1" str="主人小心，它……它打过来了！"><choice str="不是吧！"/></context></config>;
+         talk["1_603_win"] = <config><context npcId="1" str="呼……托尔索看起来冷静一些了。"><choice str="接下来就看HELLO你的了！" action="603_finish"/></context></config>;
+         talk["1_605_appear"] = <config><context npcId="11" str="这不是托尔索吗？这么珍贵的亚比，居然让你们碰上了！"/><context npcId="1" str="原来你没有预测到托尔索的到来啊。"/><context npcId="11" str="我只是想告诉你们托尔索的珍贵罢了。"/><context npcId="11" str="发生了什么？怎么受了这么严重的伤呢？"><choice str="啊……这个……难道没办法治好吗？"><context npcId="11" str="像我这样的智者，怎么可能会让这种情况出现！"><choice str="那应该怎么办？"><context npcId="11" str="你们去收集一些药物材料给我吧，我需要&lt;font color='#FF6600'&gt;3个艾夕区的雪盐、1个海文花园的永恒泉水和3个思伍德区的阳光果&lt;/font&gt;来进行治疗。"><choice str="好，我这就去！" taskId="605"/></context></choice></context></choice></context></config>;
+         talk["1_617_nextTalk"] = <config><context npcId="1" str="" action="617_showArrow" taskId="617"/></config>;
+         talk["1_618_lastTalk"] = <config><context npcId="1" str="" action="618_showArrow" taskId="618"/></config>;
+         talk["1_624_lastTalk"] = <config><context npcId="1" str="" taskId="624"/></config>;
+         talk["1_627_leave"] = <config><context npcId="1" str="可帕斯朝雷鸣山丘跑过去了！"><choice str="我们追！说不定能找到菲莉！" action="627_showArrow" taskId="627"/></context></config>;
+         talk["1_628_begin"] = <config><context npcId="1" str="天哪！主人！HELLO一定眼花了，HELLO居然看到了两个研究员ET。"><choice str="这是怎么回事？"><context npcId="155" str="我是真的！"/><context npcId="149" str="你仔细看看，我跟这个冒牌货可不一样！"/><context npcId="155" str="你仔细看看，我可是绝对的真品！"><choice str="我会仔细看的。" action="628_finish" taskId="628"/></context></choice></context></config>;
+         talk["1_629_gamelose"] = <config><context npcId="149" str="你仔细看看，我可是如假包换的研究员ET。"><choice str="我会拿放大镜看清楚你们的。" action="629_game"/></context></config>;
+         talk["1_630_leave"] = <config><context npcId="1" str="HELLO觉得逃跑是雷暴乐团的专利。"/><context npcId="155" str="这伙人阴险狡诈，不知接下来还有什么坏主意。"/><context npcId="1" str="对！我们赶紧去&lt;font color='#FF6600'&gt;雷鸣平原&lt;/font&gt;追上菲莉！"><choice str="说的对！" action="630_showArrow" taskId="630"/></context></config>;
+         talk["1_631_lose"] = <config><context npcId="66" str="哼！死缠烂打的小鬼，看我华丽丽地打败你！"><choice str="那就来试试看吧。" action="631_fight"/><choice str="等我喘口气。"/></context></config>;
+         talk["1_633_find"] = <config><context npcId="66" str="哼！居然被你们找到了！"><choice str="我可不认为这种事能难倒我。" action="633_leave"/></context></config>;
+         talk["1_633_leave"] = <config><context npcId="1" str="主人，三块磁力数码板都拿到了，我们赶紧去&lt;font color='#FF6600'&gt;雷鸣悬崖&lt;/font&gt;救托尔索吧。"><choice str="好！我们这就去救托尔索！" action="633_showArrow" taskId="633"/></context></config>;
+         talk["1_635_leave"] = <config><context npcId="1" str="哎呀！主人！托尔索跳下悬崖不见了！"><choice str="天啊，它还受伤着呢，怎么办？"><context npcId="1" str="主人！我们先去找&lt;font color='#FF6600'&gt;研究员ET&lt;/font&gt;，或许他能帮助我们。"><choice str="好的，我们去找研究员ET。" action="635_showArrow" taskId="635"/></context></choice></context></config>;
+         talk["1_635_movie"] = <config><context npcId="66" str="闪亮亮的主唱，菲莉小姐！"/><context npcId="19" str="一流鼓手，可帕斯大将！"/><context npcId="54" str="千里挑一的贝司手，古力德富豪！"/><context npcId="50" str="当~当~当~当~铛铛登场啦！"/><context npcId="1" str="托尔索已经被我们救出来了，别想再伤害它！"><choice str="我会誓死保护托尔索的！"><context npcId="66" str="都是你们，慢腾腾的，才让这次行动又失败了！"/><context npcId="66" str="不过雷霆光罩我们就收下了！"/><context npcId="19" str="古力德泄露军事机密，回去必定严惩！"/><context npcId="54" str="这次的功劳又没了，回去记得把飞船的油钱还我！"/><context npcId="50" str="我们会再回来的！"><choice str="别跑！" action="635_leave"/></context></choice></context></config>;
          talk["1_63_AfterShoot"] = <dialog>
 					<context str="水源恢复啰，快回去把这消息告诉淘吉吉吧。" npcId="1" iconId="1">
 						<choice type="0" str="好！现在就去通知淘吉吉。" action="62_ShowArrowTips"/>
 					</context>
 				</dialog>;
+         talk["1_643_nextTalk"] = <config><context npcId="149" str="太好了，终于找齐丢失的零件了！"/><context npcId="1" str="好想马上见到托尔索哦！赶快启动探测器吧！"><choice str="哇！好期待！好兴奋！" action="643_showMovie"/></context></config>;
+         talk["1_651_destroy"] = <config><context npcId="1" str="太好了！我们做到了！"/><context npcId="149" str="看来我的科学实验成功了！"><choice str="呼~终于可以松一口气了！"><context npcId="1" str="主人不好！雷霆光罩变得好奇怪！"><choice str="什么？！" action="651_appear" taskId="651"/></context></choice></context></config>;
+         talk["1_652_shut"] = <config><context npcId="149" str="托尔索！"/><context npcId="1" str="主人！快救救托尔索！"><choice str="可恶！雷暴乐团，快点把托尔索给我放了！" taskId="652"/></context></config>;
+         talk["1_653_lose"] = <config><context npcId="54" str="嘿嘿嘿~想让我们放托尔索，先打败我的得意之作——机械八爪鱼吧！"><choice str="打就打！" action="653_fight"/></context></config>;
+         talk["1_654_hurt"] = <config><context npcId="1" str="托尔索！托尔索！你振作一点！"/><context npcId="66" str="哼哼哼！雷霆光罩吸收电能的速度加倍，托尔索恐怕是不行了，啊哈哈~！怎么样，是不是很完美的计划！"><choice str="居然敢伤害我们的朋友！我不会放过你的！" action="654_nextTalk" taskId="654"/></context></config>;
+         talk["1_655_evolution"] = <config><context npcId="54" str="给多克特的研究经费总算是没白费！我的电击八爪鱼终于诞生了！"><choice str="电击八爪鱼又怎么样！" action="655_finish" taskId="655"/></context></config>;
+         talk["1_655_success"] = <config><context npcId="1" str="太好了！主人！我们成功了！"><choice str="谢谢你HELLO！你真是太聪明了！"><context npcId="1" str="(*^__^*) 嘻嘻……咦？怎么回事？HELLO好像又听到了什么声音！"><choice str="我好像也听到了……莫非……"><context npcId="1" str="啊啊！真是不敢相信！雷霆光罩它又复活了！"><choice str="还真是台难缠的机器！"><context npcId="1" str="不好！它要发出电能攻击了！"><choice str="糟糕！快使用电光反射镜！" action="655_evolution"/></context></choice></context></choice></context></choice></context></config>;
+         talk["1_656_lose"] = <config><context npcId="54" str="让你尝尝电击八爪鱼的厉害！"><choice str="我才不怕！" action="656_fight"/><choice str="让我再准备一下。"/></context></config>;
+         talk["1_657_down"] = <config><context npcId="1" str="糟糕！电击八爪鱼又站了起来！"><choice str="可是它的样子有点奇怪！"><context npcId="54" str="不错！还算对主人有点忠心！"/><context npcId="1" str="HELLO觉得电击八爪鱼有点可怜……"><choice str="可惜跟错了主人！" taskId="657"/></context></choice></context></config>;
+         talk["1_659_help"] = <config><context npcId="54" str="真没用！这么简单就被雷鸣托尔索打倒了！"/><context npcId="66" str="真讨厌！又要灰溜溜地逃走了！人家不喜欢这样！"/><context npcId="19" str="今天就先放过你们！不过我们不会善罢甘休的！"/><context npcId="54" str="我们会再回来的！"><choice str="你们还是赶紧逃跑吧！" action="659_leave"/></context></config>;
+         talk["1_659_leave"] = <config><context npcId="149" str="一场恶战终于结束了！邪恶的力量终于离开了雷鸣大陆。"><choice str="邪恶的事物终究是要失败的！" taskId="659"/></context></config>;
+         talk["1_660_appear"] = <config><context npcId="1" str="太棒了！又找到一片辉之碎片了！"><choice str="我们去传送核心融合辉之碎片吧！" action="660_showTransport" taskId="660"/></context></config>;
+         talk["1_661_maintown1"] = <config><context npcId="1" str="辉之碎片融合成功了，快向司令官麦哲伦报告吧！"><choice str="好的。" action="661_showTransport" taskId="661"/></context></config>;
+         talk["1_671_afterdig"] = <config><context npcId="1" str="吓死HELLO了！你、你、你从哪里冒出来的？！"/><context npcId="158" str="不许抢我的星星紫菜！我揍你哦！"><choice str="我没想要这个……哎哟！别电我！我生气啦！" taskId="671" action="672_readytofightstar"/></context></config>;
+         talk["1_671_afterfind"] = <config><context npcId="1" str="这些碎屑好奇怪哦！好像还有电的焦味！"/><context npcId="154" str="我曾经在哪里见过这个！让我想想……"/><context npcId="1" str="咦，怎么感觉电磁装置底下的土松松的?"><choice str="真奇怪，只有这里土是松的呢！"><context npcId="1" str="难道土里面有什么东西吗?"/><context npcId="1" str="主人，我们把土挖开来看看吧！"><choice str="好！" action="671_readytodig"/></context></choice></context></config>;
+         talk["1_689_feier4SecondTalk"] = <config><context npcId="1" str="主人！它说要跟你捉迷藏啊！"><choice str="不行！这种小孩子的玩意！" taskId="689" action="689_showGoOutMovie"/></context></config>;
          talk["1_68_AfterCollect"] = <config>
 	 				<context str="好不容易找齐了五个象形符号，这次这幅图又是什么呀？" npcId="16" viewId="1">
 					  	<choice str="看起来好像是藏宝图耶。">
@@ -11087,6 +11520,13 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_691_birdTalk"] = <config><context npcId="1" str="菲莉要抢走赤火鸟，快打败她吧！"><choice str="好的。" action="691_showBirdMotherMovie"/></context></config>;
+         talk["1_691_secondTalk"] = <config><context npcId="1" str="咦？小烈焰鸟好像不愿意走！说自己长大了，想要和我们在一起呀！"><choice str="唉……没白养它啊！"><context npcId="1" str="如果你能训练好小烈焰鸟的话……"><choice str="行行行！看我把小烈焰鸟训练成第一飞行高手！" taskId="691" action="691_showFlyMovie"/></context></choice></context></config>;
+         talk["1_692_feier2FirthTalk"] = <config><context npcId="1" str="快和赤火鸟一起展开飞行训练吧！"><choice str="好的。" action="692_showCatchMovie"/></context></config>;
+         talk["1_692_feier2FourthTalk"] = <config><context npcId="1" str="快和赤火鸟一起展开飞行训练吧！"><choice str="好的。" action="692_showAirshipMovie"/></context></config>;
+         talk["1_692_feier2SeventhTalk"] = <config><context npcId="1" str="哇！赤火鸟进化啦！主人！它让你骑上去，用赤火鸟的烈焰，打败达斯特人！"><choice str="赤火鸟！好样的！我们一起打败达斯特人！" taskId="692"/></context></config>;
+         talk["1_693_feier2"] = <config><context npcId="1" str="骑上烈焰鸟！一起打败达斯特人吧！"><choice str="好的。" action="693_showMotherMovie"/></context></config>;
+         talk["1_693_feier2SecondTalk"] = <config><context npcId="1" str="骑上烈焰鸟！一起打败达斯特人吧！"><choice str="好的。" taskId="693"/></context></config>;
          talk["1_726_realface"] = <config>
 					<context npcId="1" str="不好了！主人！两个人好像在决斗！">
 						<choice str="让我把他们两个分开！" action="727_fight" taskId="726">
@@ -11130,6 +11570,15 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_734_gogo"] = <config><context npcId="1" str="主人，邀请函被那只亚比给叼走啦，我们去艺术广场追上它！！"><choice str="我们追！" taskId="734"/></context></config>;
+         talk["1_735_movieescape"] = <config><context npcId="1" str="" taskId="735"/></config>;
+         talk["1_738_afterclosedoor"] = <config><context npcId="1" str="感觉好冷漠哦。"><choice str="是啊……"><context npcId="1" str="本来还想趁机进入感受一下名画家家里的艺术气息呢。"><choice str="算啦，我们还有两封邀请函要送呢。"><context npcId="1" str="嗯，接下来是艺术长廊的疯画家米高。"><choice str="出发咯！" taskId="738"/></context></choice></context></choice></context></config>;
+         talk["1_739_afterhelpmichael"] = <config><context npcId="1" str="居然从那么高的树上跳下来，太乱来了。"><choice str="什么事情这么高兴啊？"><context npcId="186" str="我刚在树上认认真真、仔仔细细地观察了小鸟破壳而出的全过程，真是太过瘾了。"/><context npcId="186" str="结果准备下来的时候却发现动不了了，哈哈哈哈！"><choice str="看来你的心情确实特别好。"><context npcId="186" str="哇哦~那是什么？"><choice str="是馆长阿提斯特让我们转交给你的，希望你能出席几天后的展览会。"><context npcId="186" str="哇，展览会，我一定会去的。"><choice str="期待你的到来。" taskId="739"/></context></choice></context></choice></context></choice></context></config>;
+         talk["1_739_seemichael"] = <config><context npcId="1" str="主人，有个人挂在树上了呢。"/><context npcId="186" str="这么明显的事情你们就不用说出来啦。"/><context npcId="186" str="你们真是让我火大，我可是人称疯画家的米高，小心我的米粉揍你哦！"/><context npcId="1" str="呀~居然是我们要找的人，那还是赶紧让他下来吧。"><choice str="好吧，那就帮他一次吧。" action="186_readyhelpmichael"/></context></config>;
+         talk["1_742_afterclickvidicon"] = <config><context npcId="1" str="主人，摄像机内也许记录了些什么线索。"><choice str="对，我们看看摄像机的录影吧。" action="1_beginwatchvideo"/></context></config>;
+         talk["1_742_afterfindkey"] = <config><context npcId="1" str="这是……艺术长廊的那棵树的树须，这下疯画家米高的嫌疑更大了啊。"><choice str="是啊，但是我们必须找到关键的证据。" action="1_findmorekey"/></context></config>;
+         talk["1_742_afterfindmorekey"] = <config><context npcId="1" str="主人，这里有脚印！"><choice str="这是条重要线索！如果能找到脚印的主人就好了！"><context npcId="184" str="这边可是能够去往艺术长廊方向的呢，说不定犯人已经往艺术长廊那边逃走了。"/><context npcId="1" str="那我们不如赶紧去艺术长廊那边调查一下吧。"/><context npcId="184" str="犯人从这么高的窗台跳下去，一定是走得很匆忙，说不定还没藏好画，我们要抓紧时间。"/><context npcId="1" str="HELLO觉得，有勇气从这么高的地方跳下去的也只有米高了……之前他不是还从树上跳了下来么？"><choice str="哎……希望不是他吧。" taskId="742"/></context></choice></context></config>;
+         talk["1_742_aftervideo"] = <config><context npcId="1" str="这不是疯画家米高吗？难道……难道名画丢失跟他有关？"><choice str="目前还不能完全肯定，再在艺术馆内找找别的线索吧。" action="1_findotherkey"/></context></config>;
          talk["1_751_temple2_petpetBubbleEnd"] = <config>
 					<context str="主人！赤月与炎风有危险了，我们快帮帮他们。">
 						<choice str="嗯！我来挡住它。" taskId="751" action="751_temple2_petpetBubbleEnd"/>
@@ -11150,6 +11599,11 @@ package mmo.tasknpc
 						<choice str="不！它在引导赤月走向邪恶。" action="753_temple2_boyondsound2"/>
 					</context>
 				</config>;
+         talk["1_760_aftercomes"] = <config><context npcId="1" str="主人！主人！我看到了不可思议的人啊！"><choice str="难以置信！实在是太不可思议了！" taskId="760"/></context></config>;
+         talk["1_760_aftershoothouse"] = <config><context npcId="1" str="唉，主人，科克手中那门炮太厉害了，根本没法接近它啊。"><choice str="是啊，只要能把它手中的炮给夺走就好办多了！"><context npcId="187" str="老爷留下来的屋子不能就这样被毁了！"><choice str="看来只能拼了啊！"><context npcId="1" str="主人，不好，房顶有人！"><choice str="不好！难道是多克特来了？！" action="760_someonecomes"/></context></choice></context></choice></context></config>;
+         talk["1_767_afteropenframe"] = <config><context npcId="1" str="画还是那张画，并没什么特殊的东西呀。"><choice str="难道是我们猜错了？"><context npcId="1" str="哎哟，不小心撞到了一个东西。"><choice str="HELLO你没事吧。" action="767_magiclight"/></context></choice></context></config>;
+         talk["1_767_aftershowpicture"] = <config><context npcId="1" str="哎呀，真是不敢相信自己的眼睛。"/><context npcId="194" str="原来这才是这些画的真相。"><choice str="好可怕，这么多武器设计图。" taskId="767"/></context></config>;
+         talk["1_773_yishuzhidu4_aftermovie773_3"] = <config><context npcId="1" str="刚才的神秘黑影好像从来没见过，速度太快了，HELLO都没看清他的模样。"><choice str="居然同时还把菲莉带走了，太厉害了。"><context npcId="194" str="那个黑影……究竟会是谁呢？"><choice str="可能是达斯特里面的谁吧。" action="goto774" taskId="773"/></context></choice></context></config>;
          talk["1_789_temple2_1helloTalk"] = <config>
 					<context npcId="1" str="主人，他们好像商量着要去偷糖。">
 						<choice str="好像很好吃的样子。">
@@ -11197,11 +11651,16 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_793_afterGoToHouseMovie"] = <config><context npcId="1" str="" taskId="793"/></config>;
+         talk["1_796_aftercatch"] = <config><context npcId="1" str="主人快看，是弗洛拉！"><choice str="弗洛拉，你抓错人了吧，这是警探先生啊！"><context npcId="194" str="这位可不是先生，这可是位小姐！"/><context npcId="1" str="HELLO怎么看他都是“性别为男”啊！"><choice str="就是啊就是啊"><context npcId="194" str="你们都被骗了，这位可是我们打过多次交道的菲莉！"/><context npcId="1" str="什、什么，居然是菲莉！"><choice str="真是难以置信！" action="796_mantowoman"/></context></choice></context></choice></context></config>;
+         talk["1_796_afterdark"] = <config><context npcId="1" str="咦，这是怎么回事？为什么警探先生被捉了呢？"><choice str="我也很迷惑，搞不清状况啊。" action="796_supergirlcomes"/></context></config>;
          talk["1_79_end"] = <dialog>
 					<context npcId="1" str="主人！奥拉之辉已经成功融合了，我们快去向&lt;font color='#FF6600'&gt;&lt;b&gt;司令官&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;报告吧！">
 						<choice str="好！我们前往指挥中心吧！" taskId="79"></choice>
 					</context>
 				</dialog>;
+         talk["1_800_afterclick"] = <config><context npcId="1" str="让HELLO仔细看看……"/><context npcId="1" str="嗯……如果没有感觉错的话，这幅画里有着辉之碎片的气息。"><choice str="什么？！辉之碎片居然在这幅画里。"><context npcId="188" str="辉之碎片？那是什么？"/><context npcId="194" str="如果可以的话，能将这幅画里的辉之碎片交给我们吗？"/><context npcId="188" str="嗯……我想没关系，父亲会体谅我的。"><choice str="太好了！"><context npcId="1" str="太好了，又找到了一片辉之碎片。"><choice str="我们这就回去融合它！弗洛拉，跟我们一起回奥拉星吧。"><context npcId="194" str="不，你们先回去吧，我还有很多事情需要去调查。告诉星球上的人们，我一切安好。"><choice str="好吧，希望你的调查一切顺利。" taskId="800"/></context></choice></context></choice></context></choice></context></config>;
+         talk["1_803_colorok"] = <config><context npcId="1" str="颜料制作好了，赶快交给管家巴斯吧。"><choice str="好的。" action="removecolor" taskId="803"/></context></config>;
          talk["1_807_blackAppear"] = <config>
 					<context npcId="1" str="主人！我们不能让那个黑影带走炎风！">	
 						<choice str="我们快追！" taskId="807">
@@ -11275,12 +11734,49 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["1_813_aftermovie813_2"] = <config><context npcId="1" str="HELLO怎么觉得这个故事有点耳熟。"/><context npcId="205" str="哈哈！误会解开了，心情很舒畅！我叫纽顿，是一名科学家，很高兴认识你们，你们从哪里来，到哪里去啊？"><choice str="我们从奥拉星来的，来这里寻找辉之碎片。" action="goto814" taskId="813"/></context></config>;
+         talk["1_821_afterflying"] = <config><context npcId="1" str="真是太悲剧了！"><choice str="我也这么觉得。"><context npcId="1" str="风筝？是说他身边这个东西吧。"><choice str="别担心，风筝就在你旁边呢。" action="821_Task821End" taskId="821"/></context></choice></context></config>;
+         talk["1_824_secondTalk"] = <config><context npcId="1" str="" action="824_showGuide" taskId="824"/></config>;
+         talk["1_835_aftercomes"] = <config><context npcId="1" str="主人，诺贝尔不是武器方面的专家吗，他可能会有办法！"><choice str="对，要不我们去找找诺贝尔吧。"><context npcId="207" str="对，之前我的远程瞄准器也是诺贝尔修好的，这家伙很厉害的！"/><context npcId="149" str="那太好了，我们快去找他吧。"><choice str="好，就一起过去吧。" action="835_findnuo" taskId="835"/></context></choice></context></config>;
+         talk["1_836_knownessnpc"] = <config><context npcId="1" str="哇，这么多公式！！诺贝尔的脑子要开始高速运转了。"><choice str="！&amp;……*……&amp;%￥￥！#%@！完全看不懂。" action="836_endsolve"/></context></config>;
          talk["1_83_hellotips"] = <dialog>
 		        <context str="到了新世界了，让我们拍照吧。">
 		           <choice type="0" str="开始拍照" action="1_83_suolide1_picture"/>
 		           <choice type="1" str="下次再拍"/>
 		        </context>
 		    </dialog>;
+         talk["1_863_knowpaper"] = <config><context npcId="1" str="……这是怎么回事？为什么那里的图纸会出现在这里？" action="863_npccomes"/></config>;
+         talk["1_874_aftermovie874_1"] = <config><context npcId="1" str="这下可糟糕了，没有它们你们就不能参加这次的大赛了！"><choice str="赶紧去找找吧！"><context npcId="46" str="哈哈哈！不用那么麻烦了，我知道那些武器在哪。"><choice str="这是什么意思？" action="movie874_2"/></context></choice></context></config>;
+         talk["1_874_aftermovie874_2"] = <config><context npcId="46" str="你们现在赤手空拳，没有从我这夺回武器的能耐哦！"><choice str="你……！！" action="movie874_3"/></context></config>;
+         talk["1_880_aftermovie880_1"] = <config><context npcId="1" str="主人！主人！这是兰丁诶！！"><choice str="是、是啊！" action="movie880_2"/></context></config>;
+         talk["1_880_aftermovie880_3"] = <config><context npcId="1" str="主人，HELLO觉得这个人一定不简单！"><choice str="我也是这样想的。" action="goto881" taskId="880"/></context></config>;
+         talk["1_881_thirdTalk"] = <config><context npcId="1" str="" action="881_showGuide" taskId="881"/></config>;
+         talk["1_897_aftergotoweapon"] = <config><context npcId="1" str="HELLO觉得，发明中心内一定存在着一个秘密通道。"><choice str="弗洛拉你觉得呢？"><context npcId="194" str="频繁的地震和雷电……智能亚比……"/><context npcId="94" str="地底的震动……信号塔……武器制造基地……"><choice str="想到了什么吗？"><context npcId="1" str="喂~！等等我们啊！主人，我们也赶紧跟过去吧！"><choice str="你不说我也正想这么做呢！" action="gotoweapon2" taskId="897"/></context></choice></context></choice></context></config>;
+         talk["1_924_enemy1failure"] = <config><context npcId="21" str="发现敌情！请一号侦察机注意！发现敌情！请一号侦察机注意！"/><context npcId="1" str="主人！快打败他们，为侦查部队争取突破时间。"><choice str="迅速消灭他们！" action="gotofight"/></context></config>;
+         talk["1_924_enemy1win"] = <config><context npcId="1" str="侦察机一处的黑达战士已经被消灭，我们继续前进吧！"><choice str="争分夺秒，夺取胜利！"/></context></config>;
+         talk["1_924_enemy2failure"] = <config><context npcId="59" str="发现敌情！请二号侦察机注意！发现敌情！请二号侦察机注意！"/><context npcId="1" str="主人！我们已经攻入二号侦察机，请迅速歼灭敌人。"><choice str="看我的厉害！" action="gotofight"/></context></config>;
+         talk["1_924_enemy2win"] = <config><context npcId="1" str="侦察机二处的黑达战士已经被消灭，我们继续前进吧！"><choice str="让我们一鼓作气，消灭敌人！"/></context></config>;
+         talk["1_924_enemy3failure"] = <config><context npcId="59" str="发现敌情！请三号侦察机注意！发现敌情！请三号侦察机注意！"/><context npcId="1" str="主人！我们已经攻入三号侦察机，胜利就在眼前啦！"><choice str="我们冲锋吧！" action="gotofight"/></context></config>;
+         talk["1_924_enemy3win"] = <config><context npcId="1" str="我们已经取得了要塞外围突击战的胜利，现在我们就去与特别行动侦察队汇合！"><choice str="我们向达斯特要塞一层前进。"/></context></config>;
+         talk["1_924_enemy4failure"] = <config><context npcId="1" str="主人！我们已经攻入四号侦察机，胜利就在眼前啦！"><choice str="让我们继续努力，消灭敌人！" action="gotofight"/></context></config>;
+         talk["1_924_enemy4win"] = <config><context npcId="1" str="我们已经取得了要塞外围突击战的胜利，现在我们就去与特别行动侦察队汇合！"><choice str="我们向达斯特要塞一层前进。" action="924showmovie" taskId="924"/></context></config>;
+         talk["1_925_aolafight1"] = <config><context npcId="1" str="通过外围，进入达斯特要塞一层。"><choice str="好的。"/></context></config>;
+         talk["1_940_aftermovie940"] = <config><context npcId="1" str="有了红外线扫描仪，再也没有什么可以阻挡我们了！"><choice str="好的。" taskId="940"/></context></config>;
+         talk["1_941_afterShowPath"] = <config><context npcId="1" str="突破达斯特水下要塞！前进吧！"><choice str="好的。" taskId="941"/></context></config>;
+         talk["1_947_aftermovie947"] = <config><context npcId="1" str="咦？哈鲁达好像掉了什么东西在地上……"/><context npcId="1" str="这……这是可以打开电梯的通行卡啊！"><choice str="任务目标达成，到蓝宝石要塞向指挥官亚瑟汇报！" action="endmovie947" taskId="947"/></context></config>;
+         talk["1_962_aolafight5"] = <config><context npcId="1" str="主人，我们被激光屏风挡着过不去，怎么办？"><choice str="看来，我要想办法破解掉这个激光屏风才行。"/></context></config>;
+         talk["1_964_afterfeilileave"] = <config><context npcId="1" str="糟了，HELLO还真的找不到出口在哪里……"><choice str="不可能，我们再找找。" taskId="964"/></context></config>;
+         talk["1_968_helloTalk"] = <config><context npcId="1" str="主人小心！千万不可以被这些电击碰到了！"><choice str="看我的厉害！"/></context></config>;
+         talk["1_970_helloTalk"] = <config><context npcId="1" str="看来要找到另外一半的机关锁才行。"><choice str="哇……另外一半会在哪呢？"/></context></config>;
+         talk["1_974_afterFindMenu"] = <config><context npcId="1" str="主人，找到了一张奇怪的图纸！"><choice str="打开看看！"><context npcId="1" str="哇，主人，我们发达了！这是达斯特要塞的机关图纸！"><choice str="人品大爆发了。"><context npcId="1" str="原来，通道就在柜子的后面！不如我们把柜子移开吧！"><choice str="这个建议很不错！" action="974_mysticDoor" taskId="974"/></context></choice></context></choice></context></config>;
+         talk["1_974_aolafight7"] = <config><context npcId="1" str="根据派利的地图，这里应该有通往要塞第三层的入口。"><choice str="这个柜子散发着诡异的气息，可是又无法让人抓住那诡异的感觉。"><context npcId="1" str="主人，你再耐心找找看，说不定柜子里面有线索。"><choice str="翻柜子是个好办法！" action="974_findMenuList"/></context></choice></context></config>;
+         talk["1_976_afterFightDuoTe"] = <config><context npcId="1" str="主人，你实在是太厉害了。我们快进去吧！"><choice str="好！"/></context></config>;
+         talk["1_976_afterGotoAnotherScene"] = <config><context npcId="1" str="不是应该到第三层的吗，为什么会回到这里？"><choice str="我也不知道，先回到蓝宝石要塞向指挥官亚瑟汇报吧。"/></context></config>;
+         talk["1_990_afterMovie990_1"] = <config><context npcId="1" str="主人，他们似乎势均力敌啊！"><choice str="别松懈！后面的那个黑影都还没有动手呢！" action="movie990_2"/></context></config>;
+         talk["1_992_afterMovie992_1"] = <config><context npcId="1" str="这是怎么回事？！"/><context npcId="210" str="你们逃不掉的！"/><context npcId="210" str="这场战争如同一盘棋，一切都在我的掌控当中！"/><context npcId="210" str="你们将和要塞一起，灰——飞——烟——灭！"/><context npcId="236" str="黑王子殿下，我们走！"/><context npcId="94" str="你！"><choice str="别跑！" action="movie992_2"/></context></config>;
+         talk["1_992_afterMovie992_3"] = <config><context npcId="1" str="能挡下兰丁的攻击，看来也只有拉贝尔了……"><choice str="拉贝尔……" action="goto993" taskId="992"/></context></config>;
+         talk["1_993_afterMovie993_2"] = <config><context npcId="1" str="HELLO看到了，那是机械八爪鱼！"/><context npcId="229" str="我一定会救你们出去的！"><choice str="谢谢你！谢谢你！" action="movie993_3"/></context></config>;
+         talk["1_993_afterMovie993_4"] = <config><context npcId="1" str="主人，我们也快点离开吧！"><choice str="好，我们走！" taskId="993"/></context></config>;
          talk["1_9_aixiscene2_1"] = <config name="1_9_aixiscene2_1">
 					<context npcId="1" str="主人，加油啊！还差一点就要完成了！">
 						<choice str="好的，休息一下，马上继续。"></choice>
@@ -11311,6 +11807,31 @@ package mmo.tasknpc
 						<choice type="0" str="我知道了"></choice>
 					</context>
 				</config>;
+         talk["204_813_inventisland1"] = <config><context npcId="1" str="听说人如果晕倒了，掐他的人中就能够让他醒过来。"><choice str="好办法，我试试。" action="movie813_1"/></context></config>;
+         talk["205_813_aftermovie813_1"] = <config><context npcId="205" str="你们干嘛掐我脸，知不知道这样很疼啊！"/><context npcId="1" str="没办法，谁让你自己晕倒了呢。"><choice str="我们可是救你来着！"><context npcId="205" str="真的？我晕倒了？让我回想一下……"><choice str="…………" action="movie813_2"/></context></choice></context></config>;
+         talk["205_814_inventisland1"] = <config><context npcId="205" str="不过我正在设计一个很牛的武器哦，想不想参与呀？"><choice str="好像有点意思啊。"><context npcId="205" str="在刚才回忆的瞬间，我发现即使是一个苹果，也是有很大威力的。"/><context npcId="205" str="如果制造出一个能发射苹果的炮弹，就能让苹果的威力加倍！"><choice str="没错。"><context npcId="205" str="怎么样，有没有兴趣跟我合作，制造出一个宇宙无敌的苹果智能炮。"><choice str="听名字怎么感觉怪怪的……"><context npcId="205" str="像这种充满创意又绿色环保的武器，一定能获得今年的宇宙首届发明家联盟赛的冠军！"/><context npcId="205" str="像这种一举成名的好机会，还犹豫什么呢！"><choice str="话都说到这个份上了，只好勉为其难地答应了。" action="goto815" taskId="814"/></context></choice></context></choice></context></choice></context></config>;
+         talk["205_815_afterpickuppane1"] = <config><context npcId="205" str="这么快就摘到五个啦，好厉害！不过，树上还有三个呢。"><choice str="哪里？我怎么没看到。"><context npcId="205" str="被树叶和树枝遮住了，很难摘到呢，不如你去实验室借点工具，把最后三个也摘下来吧。"/><context npcId="205" str="穿过发明城就能到达实验室了哦！"><choice str="那我去了！" action="removeApple" taskId="815"/></context></choice></context></config>;
+         talk["205_815_inventisland1"] = <config><context npcId="205" str="要的就是这句话！现在就行动吧！"><choice str="要怎么做呢？"><context npcId="205" str="原料是最重要的，先去摘点苹果来吧！"><choice str="没问题！"><context npcId="205" str="点击苹果树就可以摘苹果了哦，你要加油呀！"><choice str="交给我吧！" action="pickapple"/></context></choice></context></choice></context></config>;
+         talk["205_818_afterapple"] = <config><context npcId="205" str="苹果总算是凑够数了，接下来就可以开始制作炮身了。"><choice str="赶快开始吧。" action="goto819" taskId="818"/></context></config>;
+         talk["205_818_inventisland1"] = <config><context npcId="205" str="太好了，有了这把剪刀，&lt;font color='#FF6600'&gt;摘那些被枝叶挡住的苹果&lt;/font&gt;就完全不是问题了。"><choice str="没错！" action="showSS"/></context></config>;
+         talk["205_819_aftermovie819_1"] = <config><context npcId="205" str="费了九牛二虎之力，终于搞好了这门苹果智能炮。"><choice str="你确定这门炮没问题吗？"><context npcId="205" str="你不相信我的能力么？"/><context npcId="205" str="好，那就让你见识一下苹果智能炮的威力吧！"><choice str="总觉得很危险啊。" action="movie819_2"/></context></choice></context></config>;
+         talk["205_819_aftermovie819_2"] = <config><context npcId="205" str="好像闯祸了啊，怎么办？"><choice str="早就说过了叫你小心嘛！"><context npcId="205" str="我本来还对自己的武器很有信心的。"><choice str="还是赶快去看看那人受伤了没吧。" action="819_showArrow" taskId="819"/></context></choice></context></config>;
+         talk["205_819_inventisland1"] = <config><context npcId="205" str="嗯，这边要这样装，那边要那样摆……"/><context npcId="205" str="哦不对不对，放错了位置，咦，到底要怎么弄才好呢？"><choice str="你到底会不会啊？" action="movie819_1"/></context></config>;
+         talk["206_821_inventisland2"] = <config><context npcId="206" str="啊，头好晕，眼睛里看到的都是星星……"><choice str="你、你还好吧……"><context npcId="206" str="我、我本来正在老老实实放风筝……"><choice str="放风筝？" action="821_flyingkite"/></context></choice></context></config>;
+         talk["207_822_inventisland2"] = <config><context npcId="205" str="对、对不起，那个苹果是我的武器发射出来的，没想到居然打中了人……"/><context npcId="206" str="那个苹果是你的武器发射出来的么，很厉害啊，能打这么远！"/><context npcId="205" str="是啊，很厉害吧！我想用这个武器赢得比赛冠军啊！"/><context npcId="1" str="这人真大方，被苹果砸了不仅没生气，还夸纽顿的武器厉害！"><choice str="科学家什么的，果然不是靠常理能够明白的人啊！"><context npcId="206" str="我叫弗朗科林，也是来参加这次发明家联盟大赛的人。"/><context npcId="207" str="本来以为自己做的东西已经很厉害了呢，没想到碰上对手了。"><choice str="对手？是指纽顿吗？"><context npcId="205" str="被人这样夸奖还真是有点害羞啊。"><choice str="…………" action="822_showNextTalk" taskId="822"/></context></choice></context></choice></context></config>;
+         talk["207_823_inventisland2"] = <config><context npcId="1" str="主人，你说那只风筝是用来干嘛的呀？"><choice str="不知道呢。"><context npcId="207" str="这可不是一只普通的风筝，这可是我想用来参加比赛的武器。"><choice str="武器？！还真没看出来。"><context npcId="207" str="这可是我充满创意的脑袋才能想出来的点子。"/><context npcId="207" str="我想利用这只特殊的风筝发明一种叫“风筝雷电射线”的东西。"/><context npcId="207" str="这种射线，杀伤力很强的哦！远程攻击威力一定非常强大！"><choice str="哇，听起来好有意思啊！"><context npcId="207" str="可是现在风筝坏了，比赛又马上要开始了，真怕修不好风筝，错过了比赛啊！"><choice str="没关系啊，我来帮助你！"><context npcId="207" str="真的吗？真是求之不得啊！"><choice str="反正我也正闲着，而且你的想法听起来这么有意思，很吸引我啊！"><context npcId="1" str="去发明城帮弗朗科林修复风筝吧。"><choice str="好的。" action="823_showCatch"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["207_824_inventisland2"] = <config><context npcId="207" str="这下有百分之五十的希望能够赶上比赛了！"><choice str="啥？我这么辛苦才只有百分之五十的希望？"><context npcId="207" str="因为风筝上的远程瞄准器被苹果砸坏了啊，这可是瞄准目标的必备道具啊！"><choice str="这下可怎么办呢？"><context npcId="207" str="听说最近发明岛请来了一位比特区的计算天才，也许他能够帮我修好远程扫描器。"><choice str="比特区的计算天才？是诺贝尔吗？"><context npcId="207" str="对，就是他！&lt;font color='#FF6600'&gt;去实验室&lt;/font&gt;找诺贝尔帮忙吧！"><choice str="嘿~我和他老熟人了，这种小事轻松搞定的啦！"><context npcId="205" str="这样我也能安心回发明港口继续研究我的武器了，后会有期！"><choice str="嗯，我会再去看你的。" action="824_showMovie"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["207_829_inventisland2"] = <config><context npcId="207" str="哎！看样子是要赶不上这次的发明大赛了……"/><context npcId="1" str="主人，弗朗科林好像很郁闷啊，赶快把东西拿给他让他高兴一下吧。"><choice str="喂！弗朗科林，看，这是什么？"><context npcId="207" str="啊，远程瞄准器！是我的远程瞄准器！"/><context npcId="207" str="太感谢你们了啊！在我快要绝望的时候给我带来了希望！"><choice str="小事啦，都是浮云，何足挂齿啊！"><context npcId="207" str="只要有远程瞄准器，我的武器就有希望了！"/><context npcId="207" str="到时候拿下了第一名，一定第一个告诉你！"><choice str="哈哈哈！好啊！其实我想说……拿到再说啊！" action="829_findniu" taskId="829"/></context></choice></context></choice></context></config>;
+         talk["207_833_aftershowkite"] = <config><context npcId="207" str="嘿嘿！它可不是普通的风筝！"><choice str="怎么看，都是一只非常普通的风筝啊！" taskId="833"/></context></config>;
+         talk["207_833_inventisland2"] = <config><context npcId="207" str="哈哈哈，小奥拉，你来的真是时候，我的武器正好大功告成了！"><choice str="就是这只风筝吗？！" action="833_kiteshow"/></context></config>;
+         talk["207_834_inventisland2"] = <config><context npcId="207" str="你可别小瞧它！来比试一下就知道它有多厉害了！"><choice str="嘿嘿！比就比！" action="834_fightkite"/></context></config>;
+         talk["207_834_kitefail"] = <config><context npcId="207" str="你可别小瞧它！来比试一下就知道它有多厉害了！"><choice str="嘿嘿！比就比！" action="834_fightkite"/></context></config>;
+         talk["207_835_inventisland2"] = <config><context npcId="207" str="会输给你证明这武器还远远不行啊，看来还得继续加强它！"><choice str="期待下次跟你的武器的比试哦。" action="835_etcomes"/></context></config>;
+         talk["207_896_inventisland2"] = <config><context npcId="207" str="哎呀，我又被雷击中了，怎么最近几天老被雷劈啊。"><choice str="你、你还好吧。"><context npcId="207" str="我怕是不行了，赶紧帮我叫救护车吧……"/><context npcId="1" str="弗朗科林你坚持住！HELLO、HELLO去帮你叫救护车！！"><choice str="对！对！快叫救护车！"><context npcId="207" str="我跟你们开玩笑呢，哈哈，我怎么可能这么轻易就被打倒。"><choice str="可是雷确实劈到你了啊……"><context npcId="207" str="我穿了一件隐形衣！可以绝缘电，更可以绝缘雷哦！"><choice str="（松了一口气）没事就好！"><context npcId="207" str="不过最近这几天落雷频繁，气象观测仪的精准程度大打折扣，各种信号也非常混乱啊！"><choice str="怎么会有这种事？"><context npcId="207" str="凭借着我直觉、经验和理性分析综合看来，发明岛很有可能在某个地方建有类似信号发射塔一样的东西！"><choice str="可是目前我们并没有看到这种东西存在于发明岛上。"><context npcId="207" str="就落雷的方向来看，很有可能在发明中心附近。"><choice str="好，那我们去发明中心看看吧。" action="gotoinventisland4" taskId="896"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["209_870_inventisland4"] = <config><context npcId="184" str="报告……报告队长，这些人说想要寻求帮助。"/><context npcId="209" str="哦？什么事？"/><context npcId="1" str="是这样的……"/><context npcId="1" str="（把小屋图纸失窃，管家巴斯和研究员ET遇到怪老头的事情向警探队长讲了一遍。）"/><context npcId="209" str="我以为是什么大事，这种不足挂齿的事情就别来麻烦警队了，我们可不是保姆。"><choice str="居然说是小事？！"><context npcId="1" str="名画家小屋的图纸可都是非常重要的武器设计图，这可不是小事！"><choice str="对，绝对不能掉以轻心！"><context npcId="209" str="我可没这闲工夫，你们请便吧！"><choice str="什么？！" action="movie870_2"/></context></choice></context></choice></context></config>;
+         talk["209_878_inventisland4"] = <config><context npcId="209" str="你们闹够了没有？"><choice str="不把武器夺回来我誓不罢休。"><context npcId="209" str="看来不得不用暴力让你冷静一下了。"><choice str="哼，没想到警队竟然是站在达斯特人一边的！" action="fight878"/><choice str="我准备一下再打。"/></context></choice></context></config>;
+         talk["209_880_aftermovie880_2"] = <config><context npcId="209" str="哼，没想到你竟然能够勉强跟我打成平手！"/><context npcId="94" str="我可不会承认跟你打成平手！"/><context npcId="209" str="哼，我可没心思跟你在这纠缠！"><choice str="这、这人不是警探队长！" action="movie880_3"/></context></config>;
+         talk["209_880_inventisland4"] = <config><context npcId="1" str="HELLO觉得这只亚比拥有着巨大的能量！"/><context npcId="1" str="主人，这里太危险了，先离开吧！"><choice str="可恶啊！太不甘心了！" action="movie880_1"/></context></config>;
          talk["20_61_suolide2"] = <dialog>
 					<context str="我们的猫王子最有爱心了！"/>
 				</dialog>;
@@ -11328,6 +11849,17 @@ package mmo.tasknpc
 						<choice type="0" str="好，让我们到新世界寻找猫王。" action="64_GoNewWorldMovie"/>
 					</context>
 				</dialog>;
+         talk["210_992_aolafight10"] = <config><context npcId="210" str="与我为敌？" action="fightWithLeiShen"/></config>;
+         talk["211_830_aftershowapple"] = <config><context npcId="211" str="我的超级无敌砸晕你苹果智能炮终于做好啦，当然开心啦！"><choice str="好……长的名字。你确定它是智能的？？不会乱扔苹果了？？" taskId="830"/></context></config>;
+         talk["211_830_inventisland1"] = <config><context npcId="211" str="你终于来了，我等你等到苹果又掉了。"><choice str="什么事啊，你看起来那么开心。" action="830_appleshow"/></context></config>;
+         talk["211_831_applefail"] = <config><context npcId="211" str="你真是太了解我了，就是帮我砸晕你啊！怎么样，你不敢？"><choice str="咳咳……这个谁砸晕谁还说不定吧。" action="831_fightapple"/></context></config>;
+         talk["211_831_inventisland1"] = <config><context npcId="211" str="不会不会，绝对不会，我保证这次一定是个能砸晕你的大炮！"><choice str="谢啦谢啦！砸晕我就不必了，浪费苹果很大罪的。"><context npcId="211" str="你真是太了解我了，就是帮我砸晕你啊！怎么样，你不敢？"><choice str="咳咳……这个谁砸晕谁还说不定吧。" action="831_fightapple"/></context></choice></context></config>;
+         talk["211_832_inventisland1"] = <config><context npcId="211" str="没想到……。"/><context npcId="211" str="被砸晕的竟然是我！！！！！！"><choice str="输了我不要紧，不要输了你自己。"><context npcId="211" str="高人！果然是高人才能说出这么高深的话。"><choice str="这个……很高深吗？"><context npcId="211" str="对！我不能输了自己，我可是想要夺冠的，这种程度可不行，我要为了胜利全身心投入！"/><context npcId="211" str="对了，不知弗朗科林的武器做得怎么样了，你能帮我去看看吗？"><choice str="你不说我也正想去看呢！" action="832_findagain" taskId="832"/></context></choice></context></choice></context></config>;
+         talk["211_894_afterearthquake"] = <config><context npcId="1" str="啊，又掉了一个苹果！"><choice str="这几个数字能说明什么呢？"><context npcId="211" str="发明岛的地质观察史里面有很多年的观察记录，我曾经仔细研读过。"/><context npcId="211" str="从记录看来，发明岛的地质情况非常稳定，频繁的地震对于发明岛来说是不寻常的异变。"><choice str="原来如此。"><context npcId="1" str="HELLO明白了，发明岛很有可能地质有变！"/><context npcId="211" str="答对了！既然你们天分这么高，不如就奖励你们一个任务吧。"><choice str="好……吧，我就勉强一下自己吧。" action="goto895" taskId="894"/></context></choice></context></choice></context></config>;
+         talk["211_894_inventisland1"] = <config><context npcId="211" str="你们知道吗，其实我以前也经常在这颗苹果树下发呆的。"><choice str="这种事情我们怎么会知道……"><context npcId="211" str="但是以前从来都没被苹果砸过。"><choice str="…………"><context npcId="211" str="由于发明岛处于异空间的边缘位置，所以很少遭受宇宙风暴等各种灾难性因素的袭击。"/><context npcId="211" str="岛上无论是气候还是地质，一直以来都非常的稳定，可是最近似乎开始有了异变……"><choice str="什么异变？"><context npcId="211" str="异变就是——苹果树最近开始频繁地掉苹果！"><choice str="啊？这什么意思？"><context npcId="211" str="啊哈~！考虑到你们对于科学的理解能力有限，我打算演示一个实验，以最简单的方式让你们快速地理解深奥的科学！"><choice str="好吧……" action="earthquake"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["211_895_inventisland1"] = <config><context npcId="211" str="帮我到下面这三个地方去测量一下地震的数值。"><choice str="哪三个地方？" action="measure" taskId="895"/></context></config>;
+         talk["211_900_inventisland1"] = <config><context npcId="1" str="纽顿希望你能帮他去发明城的几个制定场景中测量数值。"><choice str="好的。" action="measure"/></context></config>;
+         talk["211_901_inventisland1"] = <config><context npcId="211" str="根据数值看来，我预料的果然没错！"><choice str="什么？"><context npcId="211" str="我怀疑发明岛最近建造了地下城！"><choice str="这可是重大发现！谢谢你，纽顿！"><context npcId="1" str="主人，我们再去弗朗科林那里看看他有没有什么发现吧！"><choice str="好的！" action="gotoinventisland2" taskId="901"/></context></choice></context></choice></context></config>;
          talk["213_3330_aixiscene1"] = <config>
 								<context str="(*^__^*) 我想要一个主人，你愿意当我的主人吗？">
 									<choice str="当然愿意，看我用亚比球收了你！" starterId="3330" action="3330_fight"/>
@@ -11345,6 +11877,10 @@ package mmo.tasknpc
 						<choice str="嗯！让我们一起去冒险吧！" taskId="3331"/>
 					</context>
 				</config>;
+         talk["218_931_aftermission"] = <config><context npcId="1" str="返回指挥中心，将收集到的数据交给司令官麦哲伦。"><choice str="好的。" action="931_goaway"/></context></config>;
+         talk["218_931_aolafight2"] = <config><context npcId="218" str="我们要突破达斯特要塞的防御，粉碎达斯特人的进攻，为奥拉星的和平与荣誉而战。"><choice str="成为特别行动侦察队" action="931_missionstart"/></context></config>;
+         talk["219_926_aolafight2"] = <config><context npcId="219" str="看来你们已经突击成功，请帮助我们抵挡来犯的黑达战士。"><choice str="交给我们突击部队吧！" action="926_showMovie"/></context></config>;
+         talk["219_926_timeend"] = <config><context npcId="1" str="突击任务完成，到指挥中心向司令官报告！"><choice str="好的。" action="926showmovie1" taskId="926"/></context></config>;
          talk["21_270_failFightWithBlackSolder"] = <config>
                   <context npcId="21" str="奉长官命令，华丽丽地将你打败了！"/>
                   <context npcId="77" iconId="1" str="哎哟哟，就这种程度，居然可以打败多克特和古力德，你运气还真好。">
@@ -11384,12 +11920,39 @@ package mmo.tasknpc
 						<choice type="1" str="我准备一下再来战斗。"/>
 					</context>
 				</dialog>;
+         talk["21_924_enemy1"] = <config><context npcId="21" str="发现敌情！请一号侦察机注意！发现敌情！请一号侦察机注意！"/><context npcId="1" str="主人！快打败他们，为侦查部队争取突破时间。"><choice str="迅速消灭他们！" action="gotofight"/></context></config>;
+         talk["21_924_enemy2"] = <config><context npcId="59" str="发现敌情！请二号侦察机注意！发现敌情！请二号侦察机注意！"/><context npcId="1" str="主人！我们已经攻入二号侦察机，请迅速歼灭敌人。"><choice str="看我的厉害！" action="gotofight"/></context></config>;
+         talk["21_924_enemy3"] = <config><context npcId="59" str="发现敌情！请三号侦察机注意！发现敌情！请三号侦察机注意！"/><context npcId="1" str="主人！我们已经攻入三号侦察机，胜利就在眼前啦！"><choice str="我们冲锋吧！" action="gotofight"/></context></config>;
+         talk["21_924_enemy4"] = <config><context npcId="1" str="主人！我们已经攻入四号侦察机，胜利就在眼前啦！"><choice str="让我们继续努力，消灭敌人！" action="gotofight"/></context></config>;
+         talk["222_908_fightLose"] = <config><context npcId="1" str="主人小心，芭比鹿冲过来了！"><choice str="看我制服它。" action="908_fight"/></context></config>;
+         talk["222_908_siwude3"] = <config><context npcId="1" str="主人小心，芭比鹿冲过来了！"><choice str="看我制服它。" action="908_fight"/></context></config>;
+         talk["222_909_siwude3"] = <config><context npcId="176" str="昨天芭比鹿还说要带我去爬山的，今天芭比鹿居然不认识我了。"><choice str="到底发生了什么事情？"><context npcId="1" str="主人，你刚才有没有注意到，芭比鹿有些不一样。"><choice str="这还用说，一看眼睛就知道了。"><context npcId="1" str="HELLO要说的不是芭比鹿的眼睛，除了眼睛，芭比鹿还有个让人觉得奇怪的地方……" action="909_petDizzy"/></choice></context></choice></context></config>;
+         talk["226_953_aolafight4"] = <config><context npcId="226" str="是谁在打扰我！"/><context npcId="1" str="哇，好可怕！"/><context npcId="226" str="你这个小不点没有资格和我说话！"><choice str="对不起……"><context npcId="226" str="如果你能解开我的咒语，我就接受你的道歉。不然，就等着接受来自远古的怒火吧！"><choice str="你说吧，我一定能解开的。" action="953_movieOfShowWord"/></context></choice></context></config>;
+         talk["226_953_talkAfterMovie"] = <config><context npcId="1" str="永恒的温暖，到底是在暗示什么东西呢？"><choice str="好的。" taskId="953"/></context></config>;
+         talk["226_954_aolafight4"] = <config><context npcId="1" str="永恒的温暖，到底是在暗示什么东西呢？"/></config>;
+         talk["226_956_aolafight4"] = <config><context npcId="226" str="嗯，你想知道继续前进的方法？"><choice str="是啊，请问你能告诉我吗？"><context npcId="226" str="可是，我现在根本没有精神思考你的问题啊。"><choice str="发生什么事了？"><context npcId="226" str="都怪我隔壁那个家伙，整天神经兮兮地嘀嘀咕咕。我都已经好几百年没好好睡过一觉了。"/><context npcId="1" str="HELLO深深地同情你！"/><context npcId="226" str="小鬼，如果你能帮我解决这个问题，我就告诉你离开这里的办法吧。"><choice str="没问题，交给我吧！" taskId="956"/></context></choice></context></choice></context></config>;
+         talk["226_959_aolafight4"] = <config><context npcId="226" str="萨赫麦特找回名字，我终于可以安心地睡上一觉了。"/><context npcId="226" str="是兑现诺言的时候了，#username#，将我和萨赫麦特移开，秘道之门将会为你开启！"><choice str="明白！" action="959_alter"/></context></config>;
+         talk["226_959_talkAfterAlter"] = <config><context npcId="1" str="主人，我们继续前进吧！"><choice str="进入下一个地方咯！" taskId="959"/></context></config>;
+         talk["227_957_aolafight4"] = <config><context npcId="227" str="唉，好烦呀！"><choice str="请问……"><context npcId="227" str="谁能告诉我，生命到底是什么？我的生存意义又是什么？"><choice str="好……好深奥的问题啊！"><context npcId="1" str="他真的只是一座雕像而不是一位哲学家吗？"><choice str="打扰了，请问你在思考着什么吗？"><context npcId="227" str="……"/><context npcId="1" str="你有听见我们的话吗？！"/><context npcId="227" str="啊！不好意思，我一直在思考着一个深奥的问题。"><choice str="深奥的问题？"><context npcId="227" str="我忘记自己叫什么名字了。"/><context npcId="1" str="……"><choice str="就让我来帮你找回名字吧。" action="957_nextTalk" taskId="957"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["227_958_aolafight4"] = <config><context npcId="1" str="查找史书上的线索吧。"><choice str="好的。" action="958_alter"/></context></config>;
+         talk["227_958_talkAfterAlter"] = <config><context npcId="1" str="HELLO和主人成功地找到了你的名字哦！"><choice str="没错！你的名字叫做萨赫麦特！"><context npcId="227" str="我不再迷茫了，谢谢你，奥拉小勇士！"><choice str="区区小事，何足挂齿！哈哈哈！"><context npcId="1" str="主人，我们快将这个好消息告诉狮身人面像吧！"><choice str="没错！它一定会很高兴的！" taskId="958"/></context></choice></context></choice></context></config>;
+         talk["229_969_aolafight6"] = <config><context npcId="1" str="咦，机械八爪鱼为什么会被关在这里？"/><context npcId="229" str="救救我……"><choice str="你不是古力德的手下吗？怎么会被关起来？"><context npcId="229" str="古力德大人最近为了研制新型武器耗费大量资金，资金已经开始出现短缺……"/><context npcId="229" str="听说最近沃尔特黑市交易稀缺机械八爪鱼，古力德大人说，他要将我卖给黑市商人赚大钱……说是要回本……"><choice str="古力德实在是太可恶了！我要好好地教训他！"><context npcId="229" str="只有解开宝箱的机关，才能找到他。"><choice str="我一定可以救你出来！" taskId="969"/></context></choice></context></choice></context></config>;
+         talk["229_972_fishTalk"] = <config><context npcId="229" str="谢谢你们。我想，我该回到古力德大人身边了……"><choice str="等等！"><context npcId="229" str="怎么了？"/><context npcId="229" str="你现在回去的话，古力德一定不会放过你的。"><choice str="对啊，离开达斯特人吧！"><context npcId="229" str="可是……我一直都在达斯特……"><choice str="你是一只善良的八爪鱼，达斯特军团到处作恶，你为什么还要帮他们呢？"><context npcId="229" str="我……"><choice str="不如，成为我们的新伙伴吧！"><context npcId="1" str="加入奥拉星吧，我们一定可以快乐地生活在一起的。"/><context npcId="229" str="谢谢你们。可是……可是……"><choice str="哎，我懂的！你自己决定吧！"><context npcId="229" str="我会记住的。这是我无意中获得达斯特要塞的地图，就送给你们吧。" action="972_showMovie"/></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["231_971_aolafight6"] = <config><context npcId="231" str="你们这些讨厌的小东西，我要让你们做1000个月的免费劳工！"><choice str="做梦！" action="971_fight"/><choice str="让我再考虑一下。"/></context></config>;
+         talk["231_971_fightFail"] = <config><context npcId="231" str="你们这些讨厌的小东西，我要让你们做1000个月的免费劳工！"><choice str="做梦！" action="971_fight"/><choice str="让我再考虑一下。"/></context></config>;
+         talk["231_971_fightWin"] = <config><context npcId="1" str="古力德，快把机械八爪鱼放了！不然我绝不饶你！" action="971_showMovie"/></config>;
+         talk["232_965_aolafight5"] = <config><context npcId="232" str="我是世界上最神奇的镜子！只要你能回答出我的问题，我就能实现你的愿望。"><choice str="好，我来试试。" action="stickproblem"/></context></config>;
+         talk["232_966_aolafight5"] = <config><context npcId="232" str="果然聪明，那就让我来实现你的愿望吧！噼哩啪啦哞！"><choice str="哇，通道出现了！" action="showroad" taskId="966"/></context></config>;
          talk["233_1613_youanmingzhou4"] = <config>
 					<context npcId="233" str="我说过了，在这月亮之殿中，没有人可以赢得了我。">
 						<choice type="0" str="不需要战胜，只要拖延时间就好了。" action="1613_fightFuyun"/>
 						<choice type="0" str="我还没有准备好。"/>
 					</context>
 				</config>;
+         talk["235_993_afterMovie993_1"] = <config><context npcId="235" str="报告团长，我们被大火包围了！"/><context npcId="1" str="再这样下去，我们都会困死在这里！"><choice str="咦，那是谁！" action="movie993_2"/></context></config>;
+         talk["238_989_LanbaoTalk2"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
+         talk["238_989_YeluTalk"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
+         talk["238_989_YeluTalk2"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
          talk["23_82_suolide1"] = <dialog>
 				<context str="绿洲、沙暴、曼珠沙华、守护神，我怎么什么都记不起来了？" npcId="23">
 				    <choice type="0" str="看来鲁阿鲁的记忆出现了一些问题，我应该帮助他一下。">
@@ -11449,6 +12012,10 @@ package mmo.tasknpc
 						<choice str="耶！拿到三块石板啦！" action="23_92_suolide1"/>
 					</context>
 				</config>;
+         talk["240_990_afterMovie990_2"] = <config><context npcId="240" str="拉贝尔的位置，就交给我吧！"><choice str="总指挥！"><context npcId="240" str="为了守护奥拉星，我以蓝宝骑士团的荣誉起誓，不将达斯特军团赶出奥拉星，誓不罢休！" action="movie990_3"/></choice></context></config>;
+         talk["240_990_afterMovie990_3"] = <config><context npcId="240" str="神武月，你到底在犹豫什么？！"/><context npcId="127" str="我……我不能……"/><context npcId="210" str="懦夫。"/><context npcId="240" str="黑王子，收回你的话！"><choice str="总指挥，我愿意主动请战！"><context npcId="240" str="好，#username#！让他们知道，我们奥拉星只有勇士，没有懦夫！"><choice str="遵命！" action="goto991" taskId="990"/></context></choice></context></config>;
+         talk["240_993_aolafight10"] = <config><context npcId="240" str="真想不到，拉贝尔居然会在达斯特要塞出现。"/><context npcId="240" str="这个情报非常重要，我们必须马上离开这里，向总司令汇报。"/><context npcId="1" str="可是到处都是浓烟，HELLO什么都看不到了！"/><context npcId="240" str="大家不要慌！这种情况下，更加需要保持冷静。"/><context npcId="240" str="根据我的观察，这次爆炸似乎和电子线路有关。"><choice str="请交给我去处理吧！" action="ShowWirePanel"/></context></config>;
+         talk["240_994_aolafight1"] = <config><context npcId="240" str="全靠机械八爪鱼，我们才能顺利撤出达斯特要塞。"><choice str="无论如何，我们都要治好它！"><context npcId="240" str="它的伤很重，我要马上带它回蓝宝石要塞接受治疗。"/><context npcId="240" str="#username#，请你代我向司令官麦哲伦汇报这次战役的详情吧。"><choice str="是！" taskId="994"/></context></choice></context></config>;
          talk["244_1030_temple3"] = <config>
 					<context str="不错！知道来找我。">
 						<choice str="拉贝尔！？">
@@ -12259,6 +12826,15 @@ package mmo.tasknpc
 						<choice type="0" str="啊哈哈，一般的厉害啦。" action="1105_changeState"/>
 					</context>
 				</config>;
+         talk["265_1141_amusementpark"] = <config><context npcId="265" str="嘎嘎嘎，你好，请问你知道哪里能找到美妙的音符吗？"/><context npcId="1" str="音符啊？HELLO得好好想想，主人，你知道哪里有音符吗？"><choice str="这还真把我难倒了，不过，你要找音符干什么呢？"><context npcId="265" str="因为，音符是这个世界上最美妙的东西了。"/><context npcId="265" str="美妙的音符，可以让花瞬间开放，可以让哭泣的孩子立刻绽放笑容，可以让迷路的人马上找到方向。"><choice str="说得这么神，看来不帮你都不行了。"><context npcId="265" str="我刚从星光游乐园找到了♪，想去别的地方找找看，你能陪我一起去吗？"><choice str="可是……可是我好像还有点事啊。"><context npcId="265" str="嘎~~~~那怎么办，我太容易迷路了。我在来星光游乐园的路上已经迷路了999回了，最后还是一个叫“燕尾怪盗”的亚比直接带着我飞了过来。"/><context npcId="1" str="主人，我们就帮帮它嘛！HELLO都不忍心丢下它的！"><choice str="（一咬牙）好吧，你要去哪里，我陪你去！"><context npcId="265" str="嘎嘎，听说冰雪的世界里，能够收集到冰花开放的声音，去那里看看吧。"/><context npcId="1" str="冰雪的世界，就是艾夕区吧。"><choice str="走，去看看。" taskId="1141"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["265_1142_aixiscene1"] = <config><context npcId="1" str="陪小鸭子找到它心目中的音符吧。"><choice str="好的。"/></context></config>;
+         talk["265_1142_found"] = <config><context npcId="265" str="就是这个。嘎嘎嘎嘎，好开心，这么珍贵的冰花的声音很难得。"><choice str="你开心就好。接下来要去哪里寻找音符呢？"><context npcId="265" str="嘎嘎，听说云彩的国度里，有云彩的呼吸声。"/><context npcId="1" str="云彩的国度呀？HELLO如果没猜错的话，应该是海文花园吧。"><choice str="向海文花园进发！" taskId="1142"/></context></choice></context></config>;
+         talk["265_1143_found"] = <config><context npcId="265" str="嘎嘎嘎嘎，这是我向往很久的云彩的呼吸声耶！"><choice str="我真是太厉害了，这都能找到。"><context npcId="1" str="主人千万别骄傲哦，骄傲容易让人退步的。"><choice str="好，继续保持我深沉的形象。"><context npcId="265" str="嘎嘎，听说有金色月亮倒影的地方，能找到月亮的耳语声呢。"/><context npcId="1" str="金色月亮倒影的地方？哎呀，这可难住HELLO了，让HELLO好好想想。"/><context npcId="1" str="主人，HELLO知道了，是上古神殿！"><choice str="聪明！去上古神殿咯！" taskId="1143"/></context></choice></context></choice></context></config>;
+         talk["265_1143_haiwen1"] = <config><context npcId="1" str="陪小鸭子找到它心目中的音符吧。"><choice str="好的。"/></context></config>;
+         talk["265_1144_found"] = <config><context npcId="265" str="嘎嘎嘎嘎，月亮的耳语声！真的被我找到了！"/><context npcId="265" str="#username#，你是我的英雄。"><choice str="哎呀，别这么说，我会不好意思的哈哈哈！" taskId="1144"><context npcId="265" str="世界上最美妙的音符都在这里了，可以演奏出最美妙的音乐了。"><choice str="这……怎么演奏？"><context npcId="265" str="只要把它们按照顺序排好就行了呀！"><choice str="我来试试。" action="1146_playmusic"/></context></choice></context></choice></context></config>;
+         talk["265_1144_temple1"] = <config><context npcId="1" str="陪小鸭子找到它心目中的音符吧。"><choice str="好的。"/></context></config>;
+         talk["265_1146_duckgohome"] = <config><context npcId="265" str="谢谢你，让我拥有了世界上最美好的东西。"><choice str="嘿嘿，能听到这么美妙的声音，我也很开心呢！"><context npcId="265" str="我得回家去了，出来太久了，再不回去就不认识回家的路了。"><choice str="…………连回家的路都会忘吗？"><context npcId="265" str="可是我永远都不会忘记这美妙的音符的。"/><context npcId="265" str="当然，还有你，#username# o(∩_∩)o"><choice str="我也不会忘记你的，我们后会有期呀！" action="1146_duckgohome"/></context></choice></context></choice></context></config>;
+         talk["265_1146_temple1"] = <config><context npcId="265" str="世界上最美妙的音符都在这里了，可以演奏出最美妙的音乐了。"><choice str="这……怎么演奏？"><context npcId="265" str="只要把它们按照顺序排好就行了呀！"><choice str="我来试试。" action="1146_playmusic"/></context></choice></context></config>;
          talk["267_1116_1116talk2"] = <config>
 					<context str="哈哈！多谢你帮忙，这根假斗魂星云棒应该支撑得住这水帘洞。">
 						<choice str="小事一桩！刚才真是虚惊一场。">
@@ -12294,6 +12870,10 @@ package mmo.tasknpc
 					<context npcId='26' str="我们会齐心合力，战胜你的。">
 					</context>
 				</config>;
+         talk["26_913_fastclub"] = <config><context npcId="26" str="我是属于星际时代的骑士！"><choice str="突如其来的袭击" action="913_noticFastclub"/></context></config>;
+         talk["26_920_checkGunLose"] = <config><context npcId="26" str="奥拉光年号炮身的调试工作就交给你了。你有信心完成吗？"><choice str="交给我吧！" action="920_testGun"/></context></config>;
+         talk["26_920_checkGunSucceed"] = <config><context npcId="26" str="好的开始是成功的一半！"><choice str="我会继续努力！" action="920_jumpNext1"/></context></config>;
+         talk["26_920_fastclub"] = <config><context npcId="26" str="哦？协助我们完成奥拉光年号？太好啦！这下巨炮有望准时完工了！"/><context npcId="26" str="奥拉光年号炮身的调试工作就交给你了。你有信心完成吗？"><choice str="交给我吧！" action="920_testGun"/></context></config>;
          talk["270_1157_waterhole"] = <config name="270_1157_waterhole">
 					<context npcId="270" str="好你个妖怪，敢光天化日，调戏良家小鱼！">
 						<choice str="我才不怕你呢。" action="270_1157_waterhole_fight"></choice>
@@ -13727,6 +14307,9 @@ package mmo.tasknpc
 						<choice type='0' str="要看你有没有这个本事啦！" action="task1432gotofight"/>
 					</context>
 				</config>;
+         talk["34_156_suolide3"] = <config><context npcId="1" str="夜眼风魔非常的强大，你准备好与他进行战斗了么？"><choice str="准备好了。" action="ReadyToFight"/><choice str="还没准备好。"/></context></config>;
+         talk["34_157_suolide3"] = <config><context npcId="34" str="一不小心，让你钻了空子，下次一定好好教训你。"><choice str="怎么会呢？你肯定是个善良的亚比。"><context npcId="34" str="你太天真了。要是你没有打败我，我早就将你吃了。"><choice str="但是你并没有吃掉我啊，请你以后也不要刮龙卷风暴了。"><context npcId="34" str="哼！既然败给你，我也没什么好说的，下次我要全力打倒你，名正言顺地制造我的沙漠风暴。"><choice str="哈哈，那你可要加油喽！" taskId="157"/></context></choice></context></choice></context></config>;
+         talk["34_159_suolide3"] = <config><context npcId="34" str="你又来干什么？"><choice str="劝你和村民重归于好呀！我知道你很善良，救过很多人。"><context npcId="34" str="你你……你可不要到处乱说，我可是既邪恶又恐怖的夜眼风魔。"><choice str="原来你还会害羞呢。"><context npcId="34" str="这样吧！我送你一个亚比蛋，不过，我不会回村子。我会继续照顾好村民的，你不要把我的事到处讲。"><choice str="谢谢你的馈赠，我会保守我们间的秘密的。" taskId="159"/></context></choice></context></choice></context></config>;
          talk["350_1424_mantenxiagu3"] = <config>
 					<context npcId='350' str="我要统治蔓藤峡谷。"/>
 				</config>;
@@ -14210,6 +14793,8 @@ package mmo.tasknpc
 						<choice str="快告诉我吧！" action="3338_showMovie"/>
 					</context>
 				</config>;
+         talk["35_913_starland"] = <config><context npcId="35" str="我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！"><choice str="突如其来的袭击" action="913_noticStarland"/></context></config>;
+         talk["35_989_BaBaLaTalk"] = <config><context npcId="35" str="小奥拉，你成功地通过了一层哦！"/><context npcId="35" str="不过，这里很危险，你还是快点离开吧，我一定会帮你保守秘密的！"><choice str="听你的，我现在就离开！" action="leave"/><choice str="胡说，芭芭拉怎么可能会保守秘密，你一定是假的！" action="BaBalaMovie"/></context></config>;
          talk["366_1509_diamondisland2"] = <config>
 					<context npcId='366' iconId="2" str="快、快点把吃的都、都交出来，否则、否则我对你不、不客气了！">
 						<choice type='0' str="光天化日，拦路抢劫，还有没有王法！">
@@ -15913,6 +16498,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["43_989_XiaoNanTalk"] = <config><context npcId="43" str="#username#做得好，真不愧是奥拉小勇士。"/><context npcId="43" str="你已经尽力了，接下来的事情就交给其他蓝宝骑士吧。"><choice str="嗯，我要回去好好休息。" action="leave"/><choice str="菲莉，你根本就模仿不出小南姐姐的温柔！" action="XiaonanMovie"/></context></config>;
          talk["440_1844_siwude1"] = <config>
 					<context npcId="402" iconId="2" str="你们也是来看木面仔和蓝鹰斗士比赛的吗？">
 						<choice str="噢，原来这里有比赛啊，难怪这么热闹。">
@@ -17632,11 +18218,24 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["46_422_afterPiliEscape"] = <config><context npcId="1" str="主人，霹雳逃跑了。"><choice str="不用怕！看我打败它们。" taskId="422"/></context></config>;
+         talk["46_422_afterRobertAttack"] = <config><context npcId="91" str="哇！好多霹雳呀！好多霹雳！霹雳快跑之霹雳隐身术。"><choice str="霹雳……" action="422_piliEscape"/></context></config>;
+         talk["46_422_bite2"] = <config><context npcId="46" str="哈哈哈！小奥拉，我们又见面了。不小心被你发现了，哈哈哈……"><choice str="一直以来的数码混乱都是你造成的？"><context npcId="46" str="当然不只是我，哈哈！我们达斯特军团如此庞大的势力，怎么会就我一个人？"><choice str="这次不会让你再得逞了。"><context npcId="46" str="哈哈！强大的芯片已经到手了，就暂且试一下这新研制出的机器人吧。"><choice str="看你有什么花样。" action="422_robertAttack"/></context></choice></context></choice></context></config>;
          talk["46_704_siwude5"] = <config>
 					<context str="我看你就是个只会喊口号的小孩子，还是乖乖回家去吧。">
 						<choice str="可恶！就让你看看正义勇士的实力吧！" action="t698Fight2"/>//与多克特对战
 					</context>
 				</config>;
+         talk["46_870_aftermovie870_2"] = <config><context npcId="46" str="呀，好久不见，我多克特又来了！"><choice str="你出现绝对没好事！"><context npcId="46" str="生气了？哈哈，果然只是个小毛孩，稍微挑衅一下就暴走了！"><choice str="你这混蛋！！是想找架打吗？" action="goto871" taskId="870"/></context></choice></context></config>;
+         talk["46_873_failed"] = <config><context npcId="46" str="哟，小毛孩，你训练的亚比很厉害嘛，敢不敢跟我的亚比打一场？"><choice str="来打啊，谁怕谁！" action="fight873"/><choice str="给我点时间准备一下。"/></context></config>;
+         talk["46_873_inventisland4"] = <config><context npcId="46" str="哟，小毛孩，你训练的亚比很厉害嘛，敢不敢跟我的亚比打一场？"><choice str="来打啊，谁怕谁！" action="fight873"/><choice str="给我点时间准备一下。"/></context></config>;
+         talk["46_874_aftermovie874_3"] = <config><context npcId="46" str="怎么，害怕得不敢动了吗？"/><context npcId="1" str="主人，我们先撤退到实验室去找诺贝尔，他既然说有办法，那就一定有办法。"><choice str="说的没错。" action="End874" taskId="874"/></context></config>;
+         talk["46_874_inventisland4"] = <config><context npcId="46" str="我居然会输给一个小毛孩，人生真是无常啊！"><choice str="正义必胜！" action="movie874_1"/></context></config>;
+         talk["46_877_inventisland4"] = <config><context npcId="46" str="我的武器！我的武器怎么都突然就坏了！！"/><context npcId="1" str="嘿嘿，主人，看来多克特完全不知道发生了什么啊，诺贝尔的武器真不错。"><choice str="诺贝尔太厉害了。"><context npcId="46" str="哼，一定是你们暗中做了什么手脚！"><choice str="做了也不告诉你。" action="goto878" taskId="877"/></context></choice></context></config>;
+         talk["46_975_afterMysticDoor"] = <config><context npcId="46" str="你们这群家伙！在别人的地盘还这么不老实！"><choice str="本来想静悄悄地通过的，看来还是免不了一场恶战啊！" taskId="975"/></context></config>;
+         talk["46_976_aolafight7"] = <config><context npcId="46" str="你这个不知好歹的小孩，快把东西交出来！"><choice str="让你见识我的实力吧！" action="976_fightDuoTe"/><choice str="先让我准备一下。"/></context></config>;
+         talk["46_976_loseInFightDuoTe"] = <config><context npcId="46" str="你这个不知好歹的小孩，快把东西交出来！"><choice str="让你见识我的实力吧！" action="976_fightDuoTe"/><choice str="先让我准备一下。"/></context></config>;
+         talk["46_976_winInFightDuoTe"] = <config><context npcId="46" str="以后不会放过你的！"><choice str="彼此彼此！" action="976_duoTeRunAway"/></context></config>;
          talk["470_1938_AfterSwanComeMovie"] = <config>
 					<context npcId="470" str="嘎嘎！哎呀！以前习惯当鸭子了，现在叫起来还是“嘎啊嘎的”。"/>
 					<context npcId="462" iconId="3" str="我可遇上大麻烦了，就是之前的坏蛋，它们要毁灭童话之星。"/>
@@ -18251,6 +18850,9 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</dialog>;
+         talk["48_245_woerte2"] = <config><context npcId="48" str="只有不要钱的东西，没有不好吃的东西！"><choice str="沃尔特的水怪！闪光的真相"><context npcId="1" str="与电击河豚或霹雳河豚对战获得三个光片鱼后，交付给雷米。"><choice str="好的。" taskId="245"/></context></choice></context></config>;
+         talk["48_246_woerte2"] = <config><context npcId="48" str="只有不要钱的东西，没有不好吃的东西！"><choice str="沃尔特的水怪！闪光的真相"><context npcId="1" str="与电击河豚或霹雳河豚对战获得三个光片鱼后，交付给雷米。"><choice str="好的。"/></context></choice></context></config>;
+         talk["48_264_woerte2"] = <config><context npcId="48" str="只有不要钱的东西，没有不好吃的东西！"><choice str="沃尔特的水怪！闪光的真相"><context npcId="48" str="这么快就收集到了！看在你这么英勇的份上，我就悄悄告诉你我的绝技吧！其实就是我的超级无敌望远镜！！！"><choice str="不是吧，你确定就是这个望远镜？"><context npcId="48" str="小勇士，你居然用怀疑的眼神看着我，你去试试就知道了啊！不管用不要钱！"><choice str="好吧，我就相信你吧。" taskId="264"/></context></choice></context></choice></context></config>;
          talk["48_284_aftersomeonecome"] = <config>
 					<context npcId="66" iconId="1" str="嘿哟哟，看见达斯特最美丽的大将菲莉，是不是觉得，我真的很美？">
 						<choice type="0" str="你来这里有什么目的？">
@@ -18299,6 +18901,9 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["48_918_fightLose"] = <config><context npcId="59" str="我们达斯特军团马上就要攻占奥拉星，统治异空间了，快把钱交出来，也许还能保住一条小命。"><choice str="你还是为自己多想想吧！" action="918_fight"/><choice str="雷米，交钱吧，我帮不了你了。"/></context></config>;
+         talk["48_918_fightWin"] = <config><context npcId="59" str="敢跟达斯特军团作对，你等着瞧！"><choice str="我会登上达斯特要塞，把你们打回老巢。"><context npcId="48" str="太谢谢你了，#username#，虽然我平常是个小气的商人，但是我决定从我的私房钱中拿出一点送给你当做报酬。"><choice str="……记得要通知好沃尔特的居民。"><context npcId="1" str="主人，司令官下达的任务已经完成，我们要到指挥中心向司令官报告。"><choice str="我们回指挥中心报告！" action="918_jumpMainTown2" taskId="918"/></context></choice></context></choice></context></config>;
+         talk["48_918_woerte2"] = <config><context npcId="48" str="只有不要钱的东西，没有不好吃的东西！"><choice str="突如其来的袭击"><context npcId="48" str="#username#，你来啦！快帮帮我吧！达斯特人敲诈我啊！"/><context npcId="59" str="你，少管闲事，今天我就是要敲诈它了。"/><context npcId="59" str="我们达斯特军团马上就要攻占奥拉星，统治异空间了，快把钱交出来，也许还能保住一条小命。"><choice str="你还是为自己多想想吧！" action="918_fight"/><choice str="雷米，交钱吧，我帮不了你了。"/></context></choice></context></config>;
          talk["491_2004_magicstar3"] = <config>
 					<context npcId="491" iconId="1" str="#username#，谢谢你的帮助，才让我保住了妈妈留下的东西。">
 						<choice str="这是我应该做的。">
@@ -19081,6 +19686,7 @@ package mmo.tasknpc
 						<choice str="我准备一下就来。"/>
 					</context>
 				</dialog>;
+         talk["50_653_leiming4"] = <config><context npcId="54" str="嘿嘿嘿~想让我们放托尔索，先打败我的得意之作——机械八爪鱼吧！"><choice str="打就打！" action="653_fight"/></context></config>;
          talk["517_2065_haikustar1"] = <config>
 					<context npcId="517" iconId="1" str="是你们唤醒了我？"/>
 					<context npcId="86" iconId="1" str="好强的压迫感！这只亚比身上，竟然蕴藏着如此强大的能量！">
@@ -20738,6 +21344,14 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["54_622_leiming4"] = <config><context npcId="54" str="多么神奇的机器啊！！哈哈哈哈！快快吸收托尔索的电能吧！"/><context npcId="1" str="主人！托尔索被他们关在雷霆光罩里面了！"><choice str="快放了它！" action="task622_nextStep" taskId="622"/></context></config>;
+         talk["54_623_fightFail"] = <config><context npcId="54" str="你别做白日梦了，或许把你身上的钱财都给我，强大的古力德大人可以考虑放过你，哈哈哈哈哈！"><choice str="你才在做白日梦！我是不会放过你的！" action="fightWithGulide"/><choice str="让你再得意一下，等会来收拾你！"/></context></config>;
+         talk["54_623_leiming4"] = <config><context npcId="54" str="只要吸尽托尔索的电能，就能制造出无敌的雷霆光罩武器！我们称霸宇宙的梦想就指日可待了啊！"><choice str="哼！我！绝对不会让你们得逞！"><context npcId="54" str="你别做白日梦了，或许把你身上的钱财都给我，强大的古力德大人可以考虑放过你，哈哈哈哈哈！"><choice str="你才在做白日梦！我是不会放过你的！" action="fightWithGulide"/><choice str="让你再得意一下，等会来收拾你！"/></context></choice></context></config>;
+         talk["54_624_leiming4"] = <config><context npcId="54" str="你竟然抢夺了我花了那么多钱买回来的磁力数码板！你给我记住，我不会轻易放过你！"><choice str="你也给我记住！我也不会放过你！"><context npcId="50" str="哼！可恶！表哥我们别理他！只要我们不告诉他磁力数码板可以打开雷霆光罩的机关，他也不能怎么样啊！"/><context npcId="54" str="哈哈哈！真聪明！而且还有另外两块在&lt;font color='#FF6600'&gt;可帕斯和菲莉&lt;/font&gt;那里，就算拿到我的那一块，他还是不能打开雷霆光罩啊！哈哈哈哈哈！"/><context npcId="1" str="主人！原来还有两块在可帕斯和菲莉那里。"><choice str="我们去夺回来！"><context npcId="50" str="糟糕！我们好像说漏嘴了！表哥我们快走吧！我们可千万不能告诉他&lt;font color='#FF6600'&gt;可帕斯在雷鸣海滨&lt;/font&gt;啊！"/><context npcId="54" str="……笨蛋！你怎么又说出来了！我们快走！"><choice str="看样子逃跑时间又到了。" action="task624_RunAway"/></context></choice></context></choice></context></config>;
+         talk["54_656_leiming4"] = <config><context npcId="54" str="你们这些自不量力的小鬼，等着输了以后哭鼻子回家吧！"><choice str="哼！我今天就代替托尔索教训你们！"><context npcId="54" str="让你尝尝电击八爪鱼的厉害！"><choice str="我才不怕！" action="656_fight"/><choice str="让我再准备一下。"/></context></choice></context></config>;
+         talk["54_657_leiming4"] = <config><context npcId="54" str="不中用的东西！居然连个小孩子都打不过！"><choice str="别小瞧人了！"><context npcId="50" str="表哥，等我们回去就叫多克特把研究经费全部要回来！"/><context npcId="54" str="没错！"/><context npcId="54" str="吵吵嚷嚷的！谁在那里乱叫啊！" action="657_down"/></choice></context></config>;
+         talk["54_658_leiming4"] = <config><context npcId="54" str="电击八爪鱼！快点把他们都消灭掉！"><choice str="休想！" action="658_fight"/></context></config>;
+         talk["54_659_leiming4"] = <config><context npcId="54" str="我的电击八爪鱼可是一等一的厉害！"><choice str="怎么可能？！电击八爪鱼怎么会突然变得这么强？！" action="659_help"/></context></config>;
          talk["556_221602_hexagrampalace3"] = <config>
 					<context npcId="556" iconId="1" str="你还有点实力嘛，看来不能太小看你了！">
 						<choice str="放马过来吧！" action="2210_Fight3"/>
@@ -20941,6 +21555,15 @@ package mmo.tasknpc
 						<choice str="是黑王子！什么时候出现的！" action="play_4390_HeiHuangZiXiangShen"/>
 					</context>
 				</config>;
+         talk["56_238_woerte1"] = <config><context npcId="1" str="去挑战螃蟹三兄弟，为它们分出高下吧！"><choice str="让你们试试我的厉害吧！" taskId="238" action="239_fighting1"/><choice str="我准备准备再来挑战你们！" taskId="238"/></context></config>;
+         talk["56_239_onBadFighting1"] = <config><context npcId="1" str="去挑战螃蟹三兄弟，为它们分出高下吧！"><choice str="让你们试试我的厉害吧！" action="239_fighting1"/><choice str="我准备准备再来挑战你们！"/></context></config>;
+         talk["56_239_onBadFighting2"] = <config><context npcId="56" str="居然打败老三！换我上！" iconId="2"><choice str="来吧" action="239_fighting2"/></context></config>;
+         talk["56_239_onBadFighting3"] = <config><context npcId="56" str="居然打败了老二和老三！我来挑战你！" iconId="3"><choice str="来吧" action="239_fighting3"/></context></config>;
+         talk["56_239_onGoodFighting1"] = <config><context npcId="56" str="居然打败老三！换我上！" iconId="2"><choice str="来吧" action="239_fighting2"/></context></config>;
+         talk["56_239_onGoodFighting2"] = <config><context npcId="56" str="居然打败了老二和老三！我来挑战你！" iconId="3"><choice str="来吧" action="239_fighting3"/></context></config>;
+         talk["56_239_onGoodFighting3"] = <config><context npcId="56" str="嚓嚓嚓！我们居然被打败了！ 可是你还是没有分出我们谁是第一啊！" iconId="3"><choice str="什么嘛！很明显了，我第一！"><context npcId="56" str="嚓！好像有道理。" iconId="1"/><context npcId="56" str="嚓嚓！三弟好像说的有道理。" iconId="2"/><context npcId="56" str="嚓嚓嚓！难道我们不用比第一了吗？" iconId="3"><choice str="你们为什么一定要比第一啊？"><context npcId="56" str="嚓！对啊！我们为什么争呢？" iconId="1"/><context npcId="56" str="嚓嚓！好像当年有个人问了我们一句什么话？" iconId="2"/><context npcId="56" str="嚓嚓嚓！对对对！他问我们：“你们三兄弟谁最强？”" iconId="3"/><context npcId="56" str="所以我们就开始比第一了。" iconId="1"><choice str="……你们不用争了，我才是第一！"><context npcId="56" str="嚓！大哥、二哥，那我们怎么办？" iconId="1"/><context npcId="56" str="嚓嚓！回去好好练过再来和他打！" iconId="2"/><context npcId="56" str="嚓嚓嚓！我们三兄弟合力！一定能打败你这个“第一”！" iconId="3"><choice str="打败我之前，可要好好守护沃尔特！"><context npcId="56" str="嚓！我OK！" iconId="1"/><context npcId="56" str="嚓嚓！没问题！" iconId="2"/><context npcId="56" str="嚓嚓嚓！等着瞧！" iconId="3"><choice str="这三只螃蟹还真逗！" taskId="239"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["56_239_woerte1"] = <config><context npcId="1" str="去挑战螃蟹三兄弟，为它们分出高下吧！"><choice str="让你们试试我的厉害吧！" action="239_fighting1"/><choice str="我准备准备再来挑战你们！"/></context></config>;
+         talk["56_240_woerte1"] = <config><context npcId="56" str="嚓嚓！我们是螃蟹三兄弟！" iconId="2"><choice str="虾蟹不宁的沃尔特" taskId="240"/></context></config>;
          talk["581_2293_nextTalk"] = <config>
 					<context npcId="581" iconId="3" str="不把我父亲放了，我是不会罢休的。"/>
 					<context npcId="583" str="我劝你还老老实实的回去，要不然，我们打扁你。">
@@ -24460,6 +25083,31 @@ package mmo.tasknpc
 					<context npcId="66" str="就算把烈焰鸟送给你，你也解不开这个蓝闪闪的冰冻网！">
 					</context>
 				</config>;
+         talk["66_600_leiming3"] = <config><context npcId="66" str="傻兮兮的，是不是觉得我菲莉的易容术比以前更厉害了？只是你怎么没什么长进呀？"><choice str="我是不会就这样让你离开的！" action="600_appear"/></context></config>;
+         talk["66_630_leiming3"] = <config><context npcId="66" str="真讨厌！我那么完美的易容术居然就这样被你看穿了！"><choice str="再完美也难逃我的火眼金睛！"><context npcId="66" str="太气人了，我不会就这样算了的！"><choice str="那你就华丽丽地逃跑吧！" action="630_leave"/></context></choice></context></config>;
+         talk["66_631_leiming2"] = <config><context npcId="66" str="哼！死缠烂打的小鬼，看我华丽丽地打败你！"><choice str="那就来试试看吧。" action="631_fight"/><choice str="等我喘口气。"/></context></config>;
+         talk["66_632_leiming2"] = <config><context npcId="66" str="哟~瞧你这灰溜溜的表情，是不是觉得很失望？"/><context npcId="66" str="貌美如花的我怎么会这么容易就让你们达到目的呢？哟呵呵！"/><context npcId="1" str="难道菲莉把磁力数码板藏起来了吗？"><choice str="很有可能！"><context npcId="66" str="就算我告诉你我把磁力数码板藏在&lt;font color='#FF6600'&gt;雷鸣平原&lt;/font&gt;了，你也找不到。"><choice str="别小看人！" action="632_finish" taskId="632"/></context></choice></context></config>;
+         talk["66_652_leiming4"] = <config><context npcId="66" str="哼！说什么宇宙无敌机器！现在居然被打得惨兮兮！"/><context npcId="19" str="菲莉小姐，可别小瞧多克特博士的能力！"/><context npcId="19" str="多克特博士可是对雷霆光罩进行了完美的改造！"><choice str="你们到底对雷霆光罩动了什么手脚！"><context npcId="19" str="幼稚的人们，你们是无法理解这其中的奥秘的。"/><context npcId="19" str="自动电能吸收系统已经开启，你们只要坐以待毙就足够了！"/><context npcId="19" str="雷鸣大陆……不，宇宙臣服于我们的日子终于到了！"><choice str="自动电能吸收系统？那是什么？"><context npcId="1" str="不好！托尔索别这样！"><choice str="托尔索！别乱来！你会受伤的！" action="652_shut"/></context></choice></context></choice></context></config>;
+         talk["66_654_leiming4"] = <config><context npcId="66" str="古力德，带着你破烂烂的八爪鱼远离我的视线！雷暴乐团的脸都被你丢光了！"><choice str="快给我放了托尔索！"><context npcId="66" str="哼！机械八爪鱼只是道小菜，厉害的还在后面呢！"><choice str="有招你就出！我可不怕！"><context npcId="66" str="我们的战术可是绝对华丽丽！绝对不会失败的！"><choice str="那就让我见识一下吧！" action="654_hurt"/></context></choice></context></choice></context></config>;
+         talk["66_690_feier2FeiliTalk"] = <config><context npcId="66" str="嘿哟哟！好可爱的赤火鸟啊！要不要跟我一起回去啊！" taskId="690" action="690_showNextTalk"/></config>;
+         talk["66_691_feier2"] = <config><context npcId="1" str="菲莉要抢走赤火鸟，快打败她吧！"><choice str="好的。" action="691_fight"/></context></config>;
+         talk["66_691_fightLost"] = <config><context npcId="1" str="菲莉要抢走赤火鸟，快打败她吧！"><choice str="好的。"/></context></config>;
+         talk["66_691_fightWin"] = <config><context npcId="1" str="菲莉要抢走赤火鸟，快打败她吧！"><choice str="好的。" action="691_showFireMovie"/></context></config>;
+         talk["66_773_yishuzhidu4_aftermovie773_1"] = <config><context npcId="66" str="哼！好久不见，弗洛拉！"/><context npcId="194" str="这么久没见，没想到你的易容术依然没有什么进步。"/><context npcId="66" str="居然敢这么嘲笑我！看我怎么华丽丽地打败你！利飞，上！"/><context npcId="194" str="不错，亚比倒是又有了一只新的嘛。可兰，去打败它吧！"/><context npcId="66" str="哼！没有常识的家伙，居然用木系来和火系战斗，是不是迫不及待地想要输给我啊！"/><context npcId="194" str="常识？！在压倒性的力量面前，常识不起任何作用！"><choice str="没错！" action="movie773_2"/></context></config>;
+         talk["66_773_yishuzhidu4_aftermovie773_2"] = <config><context npcId="66" str="可恶！居然比上一次见面强了这么多！"/><context npcId="194" str="不是所有人都像你一样毫无进步！"/><context npcId="66" str="你、你、你……"><choice str="无话可说了吧？" action="movie773_3"/></context></config>;
+         talk["66_796_afterchange"] = <config><context npcId="66" str="居然用这么脏兮兮的网罩在我身上，快放我下来！"/><context npcId="194" str="这网可是特地为你做的呢！"/><context npcId="66" str="讨厌！为什么老是被你识破！"/><context npcId="194" str="因为我对你的底细一清二楚！"><choice str="两个女人的战争，好可怕啊！" action="Task796End" taskId="796"/></context></config>;
+         talk["66_797_yishuzhidu2"] = <config><context npcId="66" str="哼，不过你也别太得意了，我可是老早早地就有准备后路。"><choice str="你还想耍什么花样？"><context npcId="66" str="哎哟~怎么能这么说呢，这可不是花样，是策略！"><choice str="你想怎么样？" action="797_chamberlainecomes"/></context></choice></context></config>;
+         talk["66_798_afterappear"] = <config><context npcId="66" str="来来来，告诉我，画的秘密在哪里。"/><context npcId="194" str="画的秘密就在于……"/><context npcId="194" str="呀~！菲莉，你的脸上什么东西，怎么这么吓人！"/><context npcId="66" str="不、不会吧！哎呀，肯定是刚才被那脏兮兮地网给弄的！"><choice str="夺回画的机会来了！" action="798_chanceofgetdrawing"/></context></config>;
+         talk["66_798_aftergetback"] = <config><context npcId="66" str="弗~洛~拉~！！你这个大骗子！我要跟你一决高下！"/><context npcId="194" str="就凭你，还跟我决斗？！"/><context npcId="66" str="别小瞧人！科克，你给我出来！"><choice str="糟糕，科克居然来了！" action="798_flyshipcomes"/></context></config>;
+         talk["66_798_aftership"] = <config><context npcId="66" str="多克特的亚比真是没用！还是让利飞来解决你们吧！"/><context npcId="194" str="那种小角色我就不出手啦，#username#，交给你啦！"><choice str="没问题，放马过来吧！" action="798_readytofightfox" taskId="798"/></context></config>;
+         talk["66_798_yishuzhidu2"] = <config><context npcId="66" str="好奇心太重可是不行的哦！还好图纸已经运来了艺术馆，拿到图纸也是功劳一件！"><choice str="糟糕！图纸要被抢走了！"><context npcId="187" str="别担心！图纸什么的根本没有运过来，一切都是为了引菲莉来艺术馆而已。"><choice str="这、这是怎么回事？"><context npcId="187" str="在你们出去采集普鲁士蓝的时候，弗洛拉小姐曾来过小屋告知巴斯警探是菲莉假扮的。"/><context npcId="187" str="这一切都是我和弗洛拉小姐的计划！"><choice str="呼~总之图纸安全就好。"><context npcId="66" str="哼，放走基德没关系，没有图纸也没关系！只要那幅画还在手上就行！"><choice str="把画还回来！"><context npcId="66" str="哼，小小孩，你以为我会听你的吗？"/><context npcId="194" str="不过你又不知道画中的秘密，拿到画又有什么用呢？"/><context npcId="66" str="我不知道，难道你又知道？"/><context npcId="194" str="我当然知道，那幅画我早就研究得一清二楚。"/><context npcId="194" str="你有画，我知道画的秘密，只要你肯在事后还回画，我就把秘密讲给你听，怎么样？"><choice str="弗洛拉，菲莉阴险狡诈，不能这样便宜了她！"><context npcId="66" str="啊哈哈~没想到你弗洛拉也有求我菲莉的一天。"/><context npcId="66" str="那我就勉为其难地答应你吧。"><choice str="弗洛拉……" action="798_drawingappears"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["66_799_fightfail"] = <config><context npcId="66" str="我现在很生气，你最好不要插手我和弗洛拉之间的事情！"><choice str="想跟弗洛拉打？先过我这关吧！" action="799_fightfox"/><choice str="我再准备一下。"/></context></config>;
+         talk["66_799_yishuzhidu2"] = <config><context npcId="66" str="我现在很生气，你最好不要插手我和弗洛拉之间的事情！"><choice str="想跟弗洛拉打？先过我这关吧！" action="799_fightfox"/><choice str="我再准备一下。"/></context></config>;
+         talk["66_800_yishuzhidu2"] = <config><context npcId="66" str="弗洛拉你给我记住！我不会这么轻易放过你的！"/><context npcId="194" str="随时欢迎你来找茬！"><choice str="…………" action="800_goaway"/></context></config>;
+         talk["66_963_aolafight5"] = <config><context npcId="1" str="想要继续前进，就将菲莉打倒吧！"><choice str="好的。" action="starfight" taskId="963"/><choice str="我待会再来收拾你们。" taskId="963"/></context></config>;
+         talk["66_964_afterfailure"] = <config><context npcId="1" str="想要继续前进，就将菲莉打倒吧！"><choice str="好的。" action="starfight"/><choice str="我待会再来收拾你们。"/></context></config>;
+         talk["66_964_aftersucess"] = <config><context npcId="66" str="看上去弱不禁风，没想到还挺能打！"><choice str="现在你没话说了吧！"><context npcId="66" str="这里全是我精心设计的机关，就凭你，一辈子也别想找到通过的方法。"><choice str="什么？！还有机关？！" action="feilileave"/></context></choice></context></config>;
+         talk["66_964_aolafight5"] = <config><context npcId="1" str="想要继续前进，就将菲莉打倒吧！"><choice str="好的。" action="starfight"/><choice str="我待会再来收拾你们。"/></context></config>;
          talk["679_2654_knightstar1"] = <config>
 					<context npcId="679" str="不过听萧辰的口气，似乎对这位新来的老师印象不怎么好，这其中是不是有什么误会？"/>
 					<context npcId="666" iconId="6" str="我才没有误会它呢，老师，你再不回来，我们圣剑恐怕就剩下2.54个学生了！">
@@ -24743,6 +25391,11 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["67_783_feier1"] = <config><context npcId="67" str="好久不见了，#username#，今天怎么有空过来玩呀？"><choice str="呵呵~今天我有事求你呢。"><context npcId="67" str="没想到我一把老骨头也有派上用场的时候，说吧，什么事？"><choice str="希望你能帮我们做个合金空管，材料我都带来了。"><context npcId="67" str="没问题，不过我也需要你的帮忙。"><choice str="好的！" action="goto804" taskId="783"/></context></choice></context></choice></context></config>;
+         talk["67_804_feier1"] = <config><context npcId="67" str="准备好了吗，要开始制作合金空管了哦！"><choice str="准备好了，开始吧！" action="panel783"/></context></config>;
+         talk["67_804_panelfailed"] = <config><context npcId="67" str="准备好了吗，要开始制作合金空管了哦！"><choice str="准备好了，开始吧！" action="panel783"/></context></config>;
+         talk["67_804_panelwin"] = <config><context npcId="67" str="看不出来你还挺能干的！"><choice str="嘻嘻，这下可以回去交差啦！" taskId="804"/></context></config>;
+         talk["67_917_feier1"] = <config><context npcId="67" str="哼！什么达斯特人，我才不怕咧！"/><context npcId="67" str="他们要是赶来，都打得他们满头包！"/><context npcId="1" str="希普老爷爷真厉害！"/><context npcId="67" str="有什么需要帮忙的尽管开口！我老头子希普能帮上忙的，义不容辞！"><choice str="老爷爷还是要小心，保护好费尔的居民。"><context npcId="67" str="放心，包在我身上好了！"><choice str="老爷爷小心，我去通知沃尔特的居民。" action="917_jumpWoerte2" taskId="917"/></context></choice></context></config>;
          talk["680_2661_knightstar1"] = <config>
 					<context npcId="680" iconId="2" str="交出，若水，不然，动手！"/>
 					<context npcId="667" iconId="2" str="你……你什……什么意思？你要动手我……我来奉陪！"/>
@@ -26102,6 +26755,7 @@ package mmo.tasknpc
                       </choice>
                   </context>
 				</config>;
+         talk["6_588_aixiscene3"] = <config><context npcId="6" str="原来是雪雾怪，我听欧巴爷爷说过，这种亚比其实还是很善良的，就是喜欢恶作剧。"/><context npcId="6" str="要制服他们，可以用你的冰冻射线，只有真正的雪雾怪，才能够被冰冻。"><choice str="谢谢你！我们现在就去制服雪雾怪。" taskId="588"/></context></config>;
          talk["703_2766_screampark4"] = <config>
 					<context npcId="703" iconId="2" str="HAHAHA！欢呼吧！小家伙们！最紧张、最刺激、最HIGH的大决赛终于来了！YEAH！"/>
 					<context npcId="703" iconId="2" str="大决赛将在这个摩天轮上进行！LOOK！看到摩天轮中间那个东西了吗？">
@@ -26591,6 +27245,9 @@ package mmo.tasknpc
          talk["709_2805_musicstar2"] = <config>
 					<context npcId="709" action="2804_start"/>
 				</config>;
+         talk["70_920_checkTargetLose"] = <config><context npcId="70" str="太好了。终于有人帮我进行大炮的瞄准调试了，大家都忙得不可开交，千万不能耽误反击的进度啊！"><choice str="让我们一起努力吧！" action="920_testTarget"/></context></config>;
+         talk["70_920_checkTargetSucceed"] = <config><context npcId="70" str="有两下子，不仅拥有爆炸的思维，而且同时兼具精细的行动！"><choice str="承蒙夸奖啦！" action="920_nextTalk2"/></context></config>;
+         talk["70_920_nextTalk1"] = <config><context npcId="70" str="啊！我还是喜欢爆炸啊！这么精密的瞄准工作果然不适合我！"/><context npcId="70" str="太好了。终于有人帮我进行大炮的瞄准调试了，大家都忙得不可开交，千万不能耽误反击的进度啊！"><choice str="让我们一起努力吧！" action="920_testTarget"/></context></config>;
          talk["710_2839_firsttalk"] = <config>
 					<context npcId="710" iconId="2" str="你们是谁？想干什么？">
 						<choice str="我们是来救你的。">
@@ -26987,6 +27644,10 @@ package mmo.tasknpc
 						<choice str="这是个好主意！" taskId="2909"/>
 					</context>
 				</config>;
+         talk["72_414_starland"] = <config><context npcId="72" str="想要我教这只小亚比跳舞？"/><context npcId="72" str="可没有那么简单，成为我的学生可是要经过很难的考验的。"/><context npcId="104" str="只要您愿意教我跳舞，无论什么考验我都一定会努力去达成。"/><context npcId="72" str="分别是索里德区的金块、比特区的数据流、沃尔特区的乌可拉的人鱼之泪、费尔区的摩格的微型火炉、艾夕区的寒冰玉兔的冰冻萝卜、思伍德区的太阳果各一个。"/><context npcId="72" str="收集到这六个物品，就算你通过这个考验了。"/><context npcId="104" str="这么多东西，这可怎么办啊！"><choice str="我们一起去找齐这六个物品吧！" taskId="414"/></context></config>;
+         talk["72_415_starland"] = <config><context npcId="72" str="收集到这六个物品，就算你通过这个考验了。"/></config>;
+         talk["72_416_starland"] = <config><context npcId="72" str="看来你真的很有耐心，这么多东西这么快就找齐了。"/><context npcId="72" str="如果我不教你跳舞，大家都会说我太苛刻了呢。"/><context npcId="72" str="所以其他的考验就免了吧。"/><context npcId="104" str="哇！真的太感谢奥斯卡老师了！我好高兴！我好高兴！我好高兴啊！"/><context npcId="72" str="别高兴地太早，虽然没有其他考验，但是我教你，你学不会，我也不会教你第二次了。"/><context npcId="104" str="无论花多少时间，无论花多少力气，无论要付出多少！"/><context npcId="104" str="这个梦想，从来不会改变！一直都不曾动摇！"><choice str="奥斯卡，小依舞是很认真的！"><context npcId="72" str="好，有志气！"/><context npcId="72" str="为了你的梦想，我们开始吧。"><choice str="小依舞，你可要努力学习哦。" action="416_startdance" taskId="416"/></context></choice></context></config>;
+         talk["72_417_starland"] = <config><context npcId="72" str="为了你的梦想，我们开始吧。"><choice str="小依舞，你可要努力学习哦。" action="416_startdance"/></context></config>;
          talk["732_2885_afterintroduce"] = <config>
 					<context npcId="732" str="你们这几个家伙，就知道不守规矩地乱跑。这禁林是你们能进去的地方吗？简直太胡来了！"/>
 					<context npcId="732" str="奇奇也是，回来了连声招呼也不打，夜王灵魂复活了这么大的事情是一封信能承载的吗？"/>
@@ -27216,6 +27877,13 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["75_288_seemonster"] = <config><context npcId="75" str="呼哇！我是整个宇宙中最强最强最强的！火！炉！怪！"><choice str="你只是一个烤箱而已啊。"><context npcId="75" str="呼哇！你居然说我只是一个烤箱！我好难过！"><choice str="啊，你这么容易低落啊。"><context npcId="75" str="呼哇！小家伙，我看得起你，就让你来和我决斗吧！"><choice str="我好像没有说要和你决斗吧。"><context npcId="75" str="不过和我决斗，要先满足我三个愿望，我才愿意和你对战。"><choice str="无视我……"><context npcId="75" str="事不宜迟，第一个愿望！呼哇！去打败埃拉多夫吧！"><choice str="埃拉多夫？" taskId="288"/></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["75_289_feier3"] = <config><context npcId="75" str="打败埃拉多夫了吗？"/></config>;
+         talk["75_290_feier3"] = <config><context npcId="75" str="打败埃拉多夫了啊！怎么这么快！上次我打败它用了三天三夜呢！我好失落！"><choice str="这个……说说第二个愿望吧！"><context npcId="75" str="呼哇！我经常会把自己身上的零件丢落了，帮我找回来吧。"><choice str="真是个丢三落四的火炉啊！"><context npcId="75" str="呼哇！我错了！我以后再也不会丢三落四了！我好内疚啊！这个零件应该在火山山脚那里啊。"><choice str="好吧，我去找找看！" taskId="290"/></context></choice></context></choice></context></config>;
+         talk["75_292_feier3"] = <config><context npcId="75" str="这么快就找到了我的零件！我上次找了五天五夜都没有找到啊！我好失败！"><choice str="说吧！第三个愿望是什么？"><context npcId="75" str="第三个愿望就是……呼哇！我还想要三个愿望啊！！！"><choice str="你休想得寸进尺！！" taskId="292" action="75_293_showPanel"/></context></choice></context></config>;
+         talk["75_293_feier3"] = <config><context npcId="75" str="我要和你对战！成为宇宙最强！"><choice str="不怕你！就等这一刻了！" action="293_fight"/></context></config>;
+         talk["75_293_getPetEgg"] = <config><context npcId="75" str="你居然不答应我！我好受挫！我好自卑！"/><context npcId="75" str="我要和你对战！成为宇宙最强！"><choice str="不怕你！就等这一刻了！" action="293_fight"/></context></config>;
+         talk["75_293_win"] = <config><context npcId="75" str="我居然被打败了！我是宇宙最弱最弱最弱的了！我好崩溃！"/><context npcId="75" str="我要每天苦练！我一定要打败你！"><choice str="好啊！等着你！" taskId="293"/></context></config>;
          talk["760_3005_AfterPredictCartoon"] = <config>
 					<context npcId="760" iconId="4" str="黑龙？！就是我们在火山上放出的那条大黑龙吗？！"/>
 					<context npcId="769" iconId="1" str="天啊！！真的有大黑龙啊？！你们都看见了？！"/>
@@ -28208,6 +28876,18 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["78_339_feier2"] = <config><context npcId="78" str="反正不能让你上去，咕咕。"><choice str="我偏要过去。"><context npcId="78" str="咕咕咕，不让你过去。"><choice str="就要过去。" action="340_fight" taskId="339"/><choice str="不理你。"/></context></choice></context></config>;
+         talk["78_340_feier2"] = <config><context npcId="78" str="咕咕咕，不让你过去。"><choice str="就要过去。" action="340_fight"/><choice str="不理你。"/></context></config>;
+         talk["78_340_lose"] = <config><context npcId="78" str="咕咕咕，不让你过去。"><choice str="就要过去。" action="340_fight"/><choice str="不理你。"/></context></config>;
+         talk["78_340_win"] = <config><context npcId="78" str="虽然你打赢了我们，但还是不能让你过去，咕咕。"><choice str="你们还想打？" action="341_fight"/></context></config>;
+         talk["78_341_feier2"] = <config><context npcId="78" str="虽然你打赢了我们，但还是不能让你过去，咕咕。"><choice str="你们还想打？" action="341_fight"/></context></config>;
+         talk["78_341_lose"] = <config><context npcId="78" str="虽然你打赢了我们，但还是不能让你过去，咕咕。"><choice str="你们还想打？" action="341_fight"/></context></config>;
+         talk["78_341_win"] = <config><context npcId="78" str="绝对不能……让你过去，咕……咕。"><choice str="你们真的还想打？" action="342_fight"/></context></config>;
+         talk["78_342_feier2"] = <config><context npcId="78" str="绝对不能……让你过去，咕……咕。"><choice str="你们真的还想打？" action="342_fight"/></context></config>;
+         talk["78_342_lose"] = <config><context npcId="78" str="绝对不能……让你过去，咕……咕。"><choice str="你们真的还想打？" action="342_fight"/></context></config>;
+         talk["78_342_win"] = <config><context npcId="1" str="不要再打了！！！"><choice str="你们是有什么苦衷吗？为什么不让我通过呀？！"><context npcId="78" str="咕咕咕，我们不想攻击人，咕咕咕，我们的巢穴被火巨人占领了。"/><context npcId="78" str="咕咕咕，宝宝被放在火山口靠火山的热量孵化。"/><context npcId="78" str="咕咕咕，不让你过去，咕咕咕，保护宝宝，咕咕咕，不让你去火山口。"/><context npcId="78" str="咕咕咕……"><choice str="我这就去帮你们赶走火巨人！" taskId="343"/></context></choice></context></config>;
+         talk["78_343_feier2"] = <config><context npcId="78" str="咕咕咕，我们不想攻击人，咕咕咕，我们的巢穴被火巨人占领了。"/><context npcId="78" str="咕咕咕，宝宝被放在火山口靠火山的热量孵化。"/><context npcId="78" str="咕咕咕，不让你过去，咕咕咕，保护宝宝，咕咕咕，不让你去火山口。"/><context npcId="78" str="咕咕咕……"><choice str="我这就去帮你们赶走火巨人！" taskId="343"/></context></config>;
+         talk["78_345_feier2"] = <config><context npcId="78" str="咕咕咕，火巨人被赶走了？"><choice str="嗯！火巨人已经被我打跑！"><context npcId="78" str="咕咕咕！咕咕咕！我们可以回家啦！"><choice str="以后可不许再攻击别人啦！"><context npcId="78" str="咕…咕…不会了，太谢谢你啦！"><choice str="快带着你们的宝宝回家吧。" action="missionfinish"/></context></choice></context></choice></context></config>;
          talk["791_3094_cloudstar6"] = <config>
 					<context npcId="791" iconId="2" str="乐乐，以前都是你保护我，今天就让我保护你一次吧！"/>
 					<context npcId="778" iconId="5" str="小心，黑•拉诺斯很强大。"/>
@@ -28307,6 +28987,14 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["79_344_feier1"] = <config><context npcId="79" str="吼吼……快离开强大的火巨人的领地。"><choice str="这明明是炎蘑菇的巢穴，你这个可恶的恶霸！"><context npcId="79" str="吼……你侮辱了强大的火巨人，承受火巨人的怒火吧！"><choice str="把巢穴还给炎蘑菇！" action="344_fight"/></context></choice></context></config>;
+         talk["79_344_lose"] = <config><context npcId="79" str="吼……你侮辱了强大的火巨人，承受火巨人的怒火吧！"><choice str="把巢穴还给炎蘑菇！" action="344_fight"/></context></config>;
+         talk["79_344_win"] = <config><context npcId="79" str="强大的火巨人居然败了。"><choice str="快点离开炎蘑菇的巢穴！" action="344_monsterleave"/></context></config>;
+         talk["7_915_afterWin"] = <config><context npcId="7" str="谢谢你！#username#！"/><context npcId="7" str="我知道了，我会通知艾夕区居民的。"><choice str="我要去通知索里德的猫王艾维斯了。再见！" action="915_jumpSuolide1" taskId="915"/></context></config>;
+         talk["7_915_aixiTalk"] = <config><context npcId="1" str="这帮达斯特部队，仗着有黑王子在就胡作非为！"/><context npcId="21" str="你们是谁？敢管老子的闲事？活得不耐烦了？"><choice str="要让你知道尊敬长辈。" action="915_fight"/><choice str="闲事少管点好了。"/></context></config>;
+         talk["7_915_aixiscene2"] = <config><context npcId="1" str="" action="915_showMovie"/></config>;
+         talk["7_915_fightLose"] = <config><context npcId="1" str="这帮达斯特部队，仗着有黑王子在就胡作非为！"/><context npcId="21" str="你们是谁？敢管老子的闲事？活得不耐烦了？"><choice str="要让你知道尊敬长辈。" action="915_fight"/><choice str="闲事少管点好了。"/></context></config>;
+         talk["7_915_fightWin"] = <config><context npcId="21" str="得罪达斯特军团，有你们好受的！"><choice str="奥拉星一定会胜利！" action="915_enemyRun"/></context></config>;
          talk["800_3096_AfterFightSRTogetherWin"] = <config>
 					<context npcId="800" str="哼！我们不会让你们一起合作的！"/> 
 					<context npcId="46" str="可恶！我的SR战士居然被打败了！"/>
@@ -29958,6 +30646,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["89_369_fbaixi333"] = <config><context npcId="89" str="天啊！这些怪物太可怕了，特别是那只库斯特！我还以为我没命了！"><choice str="怎么回事？"><context npcId="89" str="我无意进入这里，刚才遇到一只无比凶猛的库斯特！好不容易逃走，又遇到一大群怪物，太可怕了！"><choice str="别害怕，我去看看怎么回事。"><context npcId="89" str="谢谢你！我看我还是趁早离开这个可怕的地方了。"><choice str="你可要注意安全啊！" action="368_start"/></context></choice></context></choice></context></config>;
          talk["8_12_aixiscene4"] = <config name="8_12_aixiscene4">
 					<context npcId="8" iconId="8" str="事到如今，你们除了向我屈服以外，也没有别的办法了吧，哈哈！">
 						<choice type="3" str="哈鲁达，你太可恶了！" action="8_12_aixiscene4_end"></choice>
@@ -30256,6 +30945,10 @@ package mmo.tasknpc
 						<choice str="这人到底是谁？！好嚣张！" action="8_3_aixiscene1_1end"></choice>
 					</context>
 				</config>;
+         talk["8_466_afterHalfOfBook"] = <config><context npcId="8" str="哈哈哈！今天终于到了我宇宙中第二伟大的哈鲁达大人扬眉吐气的时候啦！哈哈！"/><context npcId="8" str="抢到古书，拿走传说中的许愿星，我就可以，嘿嘿，成为达斯特第一大将啦！"><choice str="古书？"><context npcId="8" str="我可不会告诉你天空与大地两族的历史都跟这本古书有关。"/><context npcId="8" str="我哈鲁达可是宇宙中第二聪明的人物，哈哈！"><choice str="许愿星？"><context npcId="8" str="我才不会告诉你古书与传说中能够实现愿望解开诅咒的许愿星有关呢。"/><context npcId="1" str="原来是这样，快把古书还回来。"/><context npcId="8" str="我哈鲁达可是今非昔比啦！来看看我最新的飞行战士吧！"><choice str="来吧！" taskId="466" action="fightWithHaluda"/></context></choice></context></choice></context></config>;
+         talk["8_467_failFightWithHaluda"] = <config><context npcId="8" str="我哈鲁达可是今非昔比啦！来看看我最新的飞行战士吧！"><choice str="来吧！" action="fightWithHaluda"/></context></config>;
+         talk["8_467_haiwen1"] = <config><context npcId="8" str="我哈鲁达可是今非昔比啦！来看看我最新的飞行战士吧！"><choice str="来吧！" action="fightWithHaluda"/></context></config>;
+         talk["8_467_successFightWithHaluda"] = <config><context npcId="8" str="哎哟！今天肚子疼，不跟你打了。"><choice str="理由还真多！" action="haludaRunAway" taskId="467"/></context></config>;
          talk["8_4_aixiscene1"] = <config name="8_4_aixiscene1">
 					<context npcId="8" iconId="8" str="哼，放了吉蒂？我劝你还是别多管闲事了！">
 						<choice type="3" str="路见不平当然要拔刀相助，这可是奥拉人的传统。" action="8_4_aixiscene1_end"></choice>
@@ -30267,11 +30960,58 @@ package mmo.tasknpc
 						<choice str="别傻了，我还没使出百分百战斗力呢。"></choice>
 					</context>
 				</config>;
+         talk["8_508_haiwen1"] = <config><context npcId="8" str="这次算你走运，我哈鲁达大人今天心情不好，我先走了。"><choice str="哈鲁达今天这么奇怪。" action="haludaRunAway"/></context></config>;
+         talk["8_528_haiwen5"] = <config><context npcId="8" str="想不到你…你竟然能打败我呼唤出的强大亚比。"><choice str="你怎么呼唤出的？"><context npcId="8" str="我才不会告诉你我因为假扮大长老得到了很多好东西，所以才能呼唤他们呢。"/><context npcId="8" str="不过，#username#，你竟然一次又一次地跟达斯特军团作对，破坏我的好事。"><choice str="你能做什么好事？"><context npcId="8" str="哈哈！我可不会告诉你，如果我得到了古书，找到许愿星，就能实现我哈鲁达伟大的心愿啦！"/><context npcId="8" str="到时，我就可以成为黑元首手下的第一大将，纵横宇宙啦！哈哈哈！"><choice str="……"><context npcId="8" str="冒充天空一族的长老不好玩，说话这么古怪。我要走啦！"><choice str="你别跑！" action="badguyescape"/></context></choice></context></choice></context></choice></context></config>;
+         talk["8_942_aftermovie942"] = <config><context npcId="8" str="来尝尝我的厉害吧！我一定要在水下世界把你打得落花流水。"><choice str="恐怕后悔的会是你！" action="loadGame"/><choice str="不要太嚣张，待会再来收拾你！"/></context></config>;
+         talk["8_942_aolafight2"] = <config><context npcId="8" str="来尝尝我的厉害吧！我一定要在水下世界把你打得落花流水。"><choice str="恐怕后悔的会是你！" action="loadGame"/><choice str="不要太嚣张，待会再来收拾你！"/></context></config>;
+         talk["8_943_aftermovie943"] = <config><context npcId="8" str="黑达战士，拿出你们的绝招吧！"><choice str="这……难道是幻影？" taskId="943"/></context></config>;
+         talk["8_944_aolafight3"] = <config><context npcId="8" str="黑达战士，拿出你们的绝招吧！"/></config>;
+         talk["8_945_aftershoot"] = <config><context npcId="8" str="你们这帮没有用的家伙！我身上的衣服都快烧起来了！"><choice str="都说强将手下无弱兵，果然有道理。" action="goto947" taskId="945"/></context></config>;
+         talk["8_945_aolafight3"] = <config><context npcId="1" str="哈鲁达这个胆小鬼缩在监视室里不肯出来。主人，快用光能脉冲攻击他！"><choice str="看我的！"/></context></config>;
+         talk["8_947_aolafight3"] = <config><context npcId="8" str="人说土别三日，当刮目相看！我哈鲁达大人今天可是大大的不同！"><choice str="是“士”，不是“土”。唉……"><context npcId="8" str="你……你们……汝等这些单细胞草履虫低等生物！"><choice str="语文没学好，让我教教你！" action="fightHaLuDa"/><choice str="懒得理你。"/></context></choice></context></config>;
+         talk["8_947_failed"] = <config><context npcId="8" str="你……你们……汝等这些单细胞草履虫低等生物！"><choice str="语文没学好，让我教教你！" action="fightHaLuDa"/><choice str="懒得理你。"/></context></config>;
          talk["906_4029_newheroking14"] = <config>
 					<context npcId="906" iconId="1" str="达斯特被重创、新英雄王大赛也结束了。龙之子，你们接下来有什么计划？">
 						<choice str="大家要分别了吗？" action="play_4029_JiHua"/>
 					</context>
 				</config>;
+         talk["90_419_bite4"] = <config><context npcId="90" str="！@#￥%……&amp;*……%￥#"><choice str="他在自言自语什么呢？"><context npcId="91" str="这就是把霹雳制造出来的人，不过，霹雳以前好像不会思考，直到霹雳被雷劈中。"><choice str="看来他是太过于专注了。" taskId="419"/></context></choice></context></config>;
+         talk["90_421_bite4"] = <config><context npcId="90" str="你们是谁？为什么要打坏我造出的SR战士。"><choice str="你为什么要帮助达斯特军团？"><context npcId="90" str="达斯特军团为了维护宇宙的和平，需要一定的实力，所以我帮他们制造了SR军团。"/><context npcId="90" str="而且，达斯特军团支持我的研究，并且在我研究比特区的数码混乱问题时，提供了大量的帮助。"/><context npcId="1" str="你被欺骗了，达斯特军团在宇宙中到处做坏事，SR军团也到处伤害无辜的人。"/><context npcId="90" str="真的？"/><context npcId="1" str="是啊！绝对是真的，不信你可以到异空间各个星球去问一问啊！"/><context npcId="91" str="霹雳相信HELLO的话。"><choice str="对！和平是不需要战争机器来维护的。"><context npcId="90" str="我也觉得有点奇怪，只是我太投入于研究中了。"/><context npcId="90" str="说起来，好像每次达斯特人到此，数码城的数据乱流就会变得更加严重。"/><context npcId="90" str="说起来，达斯特军团刚刚走，还带走了我最新研究出的机器人和芯片。"/><context npcId="90" str="达斯特军团，这样你们一定要赶快追上他们，他们手上的芯片很危险。"><choice str="好！我这就去找回达斯特军团。" taskId="421"/></context></choice></context></choice></context></config>;
+         talk["90_425_bite4"] = <config><context npcId="90" str="原来达斯特人真的是宇宙中的邪恶势力，我被他们骗了。"/><context npcId="90" str="不过不要紧，我已经研究出了破解比特数据乱流的方法。"/><context npcId="90" str="你去将这块芯片插入数码钟，可以破解数据乱流并且影响巨型机器人的思维。"><choice str="我这就去。"><context npcId="90" str="等你解决了比特的数据乱流，打败达斯特军团后就来找我吧！我会给你开启辉之碎片的钥匙的。"><choice str="好！我们快去救霹雳。" taskId="425"/></context></choice></context></config>;
+         talk["90_428_bite4"] = <config><context npcId="90" str="if(i.study) i++;"><choice str="神奇的霹雳" action="428_piliDance"/></context></config>;
+         talk["90_817_inventisland3"] = <config><context npcId="1" str="哇，是诺贝尔，他怎么会在这里？"><choice str="我也很好奇。"><context npcId="90" str="这不是#username#吗，好长一段时间没见到你们了。"/><context npcId="1" str="你不是应该在比特区吗，怎么跑这里来了？"/><context npcId="90" str="像宇宙首届发明家联盟赛这种顶级赛事，我怎么有错过它的理由。"><choice str="确实啊。"><context npcId="90" str="你们跑来这个实验室，应该是有什么事吧。"><choice str="你不提醒我都要忘了，我们是来借点工具的。"><context npcId="90" str="工具？什么工具啊？"><choice str="我们想摘树上的苹果，可是树枝和树叶太碍事了。"><context npcId="90" str="这好办！我这有把很锋利的剪刀，对你们一定有用。"><choice str="太棒了！"><context npcId="1" str="我们赶快回去摘苹果吧！"><choice str="好的！" action="817_showArrow" taskId="817"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["90_825_inventisland3"] = <config><context npcId="90" str="怎么样？剪刀好用吗？苹果摘到了吗？"><choice str="哈哈，托你的福，我们摘了满满一包苹果。"><context npcId="90" str="我设计出来的剪刀，自然是一等品！"><choice str="你这么厉害，接下来的这件事情也一定难不倒你啦！"><context npcId="90" str="哦？又有什么事情？"/><context npcId="1" str="这个远程瞄准器不小心被苹果砸坏了，想让你帮忙修一下。"><choice str="这可是关系到能不能参加比赛的大事啊！"><context npcId="90" str="远程瞄准器？好像很有意思啊~让我看看。"/><context npcId="90" str="修好它是没问题啦，不过你先帮我稍微校准一下吧。"><choice str="好的。" action="826_resetitem" taskId="825"/></context></choice></context></choice></context></choice></context></config>;
+         talk["90_826_inventisland3"] = <config><context npcId="1" str="去校准瞄准器吧。"><choice str="好的。" action="826_resetitem"/></context></config>;
+         talk["90_826_resetfail"] = <config><context npcId="1" str="去校准瞄准器吧。"><choice str="好的。" action="826_resetitem"/></context></config>;
+         talk["90_826_resetsucc"] = <config><context npcId="90" str="你也挺有两下子的嘛！"><choice str="小意思小意思，哈哈哈哈！"><context npcId="90" str="不过我还需要对这个机器进行进一步的休整，需要花费多一点时间。"><choice str="行，你修好了告诉我一声。" taskId="826"/></context></choice></context></config>;
+         talk["90_828_inventisland3"] = <config><context npcId="90" str="这世上可没有我修不好的机器，这里调整一下……这里再校准一下……"/><context npcId="90" str="喏，给你，这东西终于修好了。"><choice str="你真是太厉害了！"><context npcId="90" str="赶紧拿去给这东西的主人吧，我觉得这东西很不错，说不定能够夺冠哦！"><choice str="弗朗科林听到的话一定会很高兴的。" action="828_findkite" taskId="828"/></context></choice></context></config>;
+         talk["90_836_inventisland3"] = <config><context npcId="90" str="见到你就意味着见到挑战啊！"/><context npcId="149" str="你一定就是诺贝尔了！传闻你是个帅气的科学天才，果然啊果然！"/><context npcId="90" str="让我想想，你刚才称赞我的话用了三个形容词，让我计算一下它的真实性吧！"><choice str="这个……不如先帮研究员ET解决问题吧。" action="836_presolve"/></context></config>;
+         talk["90_837_inventisland3"] = <config><context npcId="149" str="嗯，零件材料需要&lt;font color='#FF6600'&gt;雷鸣大陆的8个电离粒子和1个雷磁石，比特区的4个数据流&lt;/font&gt;作为材料。"/><context npcId="90" str="材料的采集就交给你了，#username#，早去早回啊。"><choice str="我？怎么又是我？好吧，我去就我去吧。"/></context></config>;
+         talk["90_838_inventisland3"] = <config><context npcId="90" str="采集材料只是第一步，接下来我们要调配好材料的比例。"><choice str="要怎样调配？"><context npcId="90" str="你想知道？可我总觉得不能这么轻易就告诉你啊。"><choice str="不是吧，我们现在可是很需要你的秘方啊。"><context npcId="90" str="嗯，不如这样吧，如果接下来的几个问题你能答上来，我就帮你调配！"><choice str="行，我一定会努力答出你的问题的。" action="838_questions"/></context></choice></context></choice></context></config>;
+         talk["90_838_questionfail"] = <config><context npcId="90" str="嗯，不如这样吧，如果接下来的几个问题你能答上来，我就帮你调配！"><choice str="行，我一定会努力答出你的问题的。" action="838_questions"/></context></config>;
+         talk["90_838_questionsucc"] = <config><context npcId="90" str="果然是个聪明人，说话算话，我要来调配啦！"><choice str="谢谢你！" action="838_readytomix"/></context></config>;
+         talk["90_875_inventisland3"] = <config><context npcId="90" str="你们这群笨蛋，和达斯特人这样硬碰硬的话，你们只有吃亏的份。"><choice str="可是他们太过分了！"><context npcId="90" str="就我对达斯特人的了解来说，他们一定还有别的什么阴谋，不可能只是夺走大家的武器这么简单的事。"><choice str="什么？那该怎么办？"><context npcId="90" str="在修理远程瞄准器时，我顺便给自己做了一件武器，我想大概能派上用场。"><choice str="真的吗？是什么武器？"><context npcId="90" str="是一种能发射隐形粒子的狙击器，利用了远程瞄准器的原理。"/><context npcId="90" str="这把狙击器的镜片是由特殊材质构成，可以通过墙面看到发明中心的情况，隐形粒子也能够无视墙的阻力，穿透这面墙，给予最强力的攻击。"><choice str="那太好了！" action="goto876" taskId="875"/></context></choice></context></choice></context></choice></context></config>;
+         talk["90_876_failed"] = <config><context npcId="90" str="但是目前这个狙击器还没有完全完成，你们使用的时候一定要小心！"><choice str="我知道了。"><context npcId="90" str="你可以&lt;font color='#FF6600'&gt;点击鼠标左键进行瞄准&lt;/font&gt;，就像当时修复校准瞄准器一样。"/><context npcId="90" str="但是目前这个武器每次只能装入五个隐形粒子，所以最好能&lt;font color='#FF6600'&gt;在五个隐形粒子使用完之前将那三个武器打倒&lt;/font&gt;。"><choice str="好的，我知道了。" action="shootGame"/></context></choice></context></config>;
+         talk["90_876_inventisland3"] = <config><context npcId="90" str="但是目前这个狙击器还没有完全完成，你们使用的时候一定要小心！"><choice str="我知道了。"><context npcId="90" str="你可以&lt;font color='#FF6600'&gt;点击鼠标左键进行瞄准&lt;/font&gt;，就像当时修复校准瞄准器一样。"/><context npcId="90" str="但是目前这个武器每次只能装入五个隐形粒子，所以最好能&lt;font color='#FF6600'&gt;在五个隐形粒子使用完之前将那三个武器打倒&lt;/font&gt;。"><choice str="好的，我知道了。" action="shootGame"/></context></choice></context></config>;
+         talk["90_876_ok"] = <config><context npcId="90" str="没想到你还是神枪手。"><choice str="哈哈哈，哪里哪里。"><context npcId="90" str="快去发明中心吧，达斯特人现在肯定正目瞪口呆着呢。"><choice str="好，我这就去！" action="End876" taskId="876"/></context></choice></context></config>;
+         talk["91_373_BreakingRobotSay"] = <config><context npcId="91" str="真是天妒英才，注定我霹雳要英年早逝，我还没娶老婆呢！"><choice str="……看我打败它。" taskId="373"/></context></config>;
+         talk["91_374_successFightWithRubbishRobot"] = <config><context npcId="96" str="垃圾清理故障，清理故障，撤离。"/><context npcId="91" str="看来只有惊，没有险。"/><context npcId="1" str="还是快帮帮霹雳，看看怎么能帮它恢复原状吧。" taskId="374"/></config>;
+         talk["91_375_bite1"] = <config><context npcId="91" str="利用的废墟中的各种零件，应该可以帮霹雳恢复原样的。"><choice str="好，我这就帮你恢复原样。" action="buildUpBreakingRobot"/></context></config>;
+         talk["91_375_buidUpBreakingSuccess"] = <config><context npcId="91" str="Just Beat It, Beat It, Just Beat It, Beat It……"/><context npcId="91" str="霹雳重获新生，霹雳初露锋芒，霹雳死而复活，霹雳要以身相许。"><choice str="……你不要胡乱学习语言。"><context npcId="91" str="言情故事剧情混乱，霹雳不知道该怎么学。"><choice str="……"><context npcId="91" str="刚才霹雳的霹雳舞是不是很霹雳？霹雳内心激情澎湃，虽然霹雳没有心脏。"><choice str="你知道有关辉之碎片的事吗？"><context npcId="91" str="居然不夸奖霹雳。辉之碎片，霹雳当然知道。"><choice str="真的？"><context npcId="91" str="“辉之碎片”。辉，意思为：1.闪射的光彩；2.照耀。之，意思为：1.助词，表示修饰关系；2.代词，代替人或……"><choice str="停！！！你又不正常了。"><context npcId="91" str="不对，霹雳的话非常标准，霹雳在按照字典来说话。"/><context npcId="1" str="这个霹雳真有趣。主人，我们快去找辉之碎片吧！"/><context npcId="91" str="霹雳想起来，数码塔中有个人厉害的人叫诺贝尔，他发明了霹雳。"/><context npcId="91" str="说不定他知道照耀的“辉”，助词的“之”，碎裂的“碎”，一片的“片”。"><choice str="好，我们这就去数码塔找诺贝尔。" taskId="375"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["91_376_bite1"] = <config><context npcId="1" str="这个大门好像有古怪，怎么进不去？"/><context npcId="91" str="嘿！哟！你！抓不到依灵！就无法进去！我们！无法进去！只能呆在这里！哟！哟！只能呆在这里！"/><context npcId="1" str="主人，霹雳在提醒我们要抓一只依灵才能够进去。可是依灵在哪里呢？"/><context npcId="91" str="嘿！哟！想要见依灵，修好数码灯！想要见依灵，修好数码灯！"><choice str="霹雳！你好好说话！"><context npcId="91" str="霹雳RAP听多了。要有依灵在身边跟随，才能进入数码城的大门。"/><context npcId="91" str="霹雳知道依灵只有在数码灯亮的时候才出现，不过现在的数码灯坏掉了。"/><context npcId="1" str="我们拿着坏掉的数码灯去亚比研究中心找贝鲁特吧！他一定有办法。"><choice str="要是有分身就好了，不用来回跑。"><context npcId="91" str="嘿！哟！霹雳是忍者！霹-雳-分-身-术！分——身——！咦？？居然没有变化。"><choice str="唉，我们还是老老实实地带着数码灯去找贝鲁特吧！" taskId="376"/></context></choice></context></choice></context></config>;
+         talk["91_377_bite1"] = <config><context npcId="91" str="霹雳知道，数码灯亮起就可以看见依灵。"/></config>;
+         talk["91_379_bite1"] = <config><context npcId="91" str="霹雳知道，数码灯亮起就可以看见依灵。"/></config>;
+         talk["91_380_bite1"] = <config><context npcId="91" str="捉住依灵，霹雳知道，只要依灵跟随在身边，就可以进入大门了。"/></config>;
+         talk["91_383_bite2"] = <config><context npcId="91" str="钟声，数码钟，啊！霹雳好混乱。我是谁？对了！我是小奥拉。你是谁？对了！你是霹雳。" action="383_ShowMovie"/></config>;
+         talk["91_385_bite2"] = <config><context npcId="1" str="数码钟的指针出现异常，试着把钟的指针调节3点。"/></config>;
+         talk["91_386_bite2"] = <config><context npcId="1" str="数码钟又出现了异常，快查看一下吧。"/></config>;
+         talk["91_387_bite2"] = <config><context npcId="1" str="快进入数码塔找诺贝尔吧！"/></config>;
+         talk["91_390_bite2"] = <config><context npcId="1" str="快进入机械工厂吧！"/></config>;
+         talk["91_402_bite3"] = <config><context npcId="1" str="进入数码塔找到诺贝尔，解开秘密吧！"/></config>;
+         talk["91_403_bite3"] = <config><context npcId="1" str="用光能射线对付机械工厂里那道奇怪的红色光芒吧！"/></config>;
+         talk["91_407_bite3"] = <config><context npcId="91" str="装上磁力聚合器的霹雳变得更帅了。"/></config>;
+         talk["91_408_bite3"] = <config><context npcId="1" str="快乘机械工厂的电梯去数码塔顶部找诺贝尔吧！"/></config>;
+         talk["91_409_bite3"] = <config><context npcId="91" str="MACHINE？上面的数字好像可以从1变换到26，是不是对应字母表上的字母位置呢？"/></config>;
          talk["924_3412_starland"] = <config>
 					<context npcId="924" iconId="2" str="重大新闻！重大新闻！宇宙空间能量大波动，空间震荡强烈，各地发布橙色预警！！">
 						<choice str="不会吧，真的假的？！" starterId="3412">
@@ -30758,6 +31498,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["93_384_bite2"] = <config><context npcId="1" str="打败守卫数码钟的亚比吧！"><choice str="好的。" action="384_fight"/></context></config>;
          talk["940_3446_afterBlackmanKeek"] = <config>
 					<context npcId="938" iconId="1" str="哼……还以为数码小诺突然回星辉之城做什么，原来是来弃明投暗了！">
 						<choice str="胡说，这是弃暗投明好吗？">
@@ -30875,12 +31616,26 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["94_881_aftermovie881"] = <config><context npcId="194" str="等等！兰丁！别追了！"><choice str="这是弗洛拉的声音！"><context npcId="194" str="在最近的调查中，我发现达斯特人正在大量的制造各种杀伤性极高的武器。"/><context npcId="194" str="前段日子，艺术之都的武器设计图一张不剩地全部被达斯特人偷走了！"/><context npcId="194" str="我一直直觉地认为，达斯特人一定有秘密的武器制造基地，所以不断地调查这件事情。希望能够阻止达斯特人用武力让宇宙臣服的阴谋！"><choice str="什么？！武器制造基地？！"><context npcId="194" str="兰丁，追击黑王子的事先放一放，摧毁武器基地才是首要任务！"><choice str="什么？刚才那个人是黑王子？！"><context npcId="194" str="没错，黑王子行事严谨诡异，临时撤退一定有诈！"/><context npcId="94" str="（认真地想了想）好，就听你的，弗洛拉！"><choice str="那就这样决定了！"><context npcId="205" str="话说回来，最近发明港口的苹果树确实有点奇怪。"><choice str="是吗？那我们去发明港口看看吧。"><context npcId="207" str="那我去发明城看看有没有什么不同寻常的地方。"/><context npcId="149" str="那我就在发明中心观测一下情况吧。"><choice str="全靠你们了！" action="881_showMovie"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["94_881_inventisland4"] = <config><context npcId="94" str="你！你给我回来！别想从战场上逃走！"><choice str="对！不能让他就这样跑了！"><context npcId="94" str="追！不能让他们就这样走了！"><choice str="没错！" action="movie881"/></context></choice></context></config>;
+         talk["94_991_afterMovie991"] = <config><context npcId="94" str="#username#，小心了！新出现的雷帝神不只是分身那么简单。"/><context npcId="194" str="对！虽然变成了三个，力量却并没有完全被削弱，只有最右侧的分身似乎有缺陷。"/><context npcId="94" str="打败这三个雷帝神需要时间，#username#，你能先拖住最右侧的雷帝神吗？"><choice str="我一定会竭尽全力的！" action="goto992" taskId="991"/></context></config>;
+         talk["95_388_bite2"] = <config><context npcId="95" str="你不是在数码塔工作的机器人，不准进入。"><choice str="打败你们就能进去了。" action="388_fight"/></context></config>;
+         talk["96_374_bite1"] = <config><context npcId="1" str="保护霹雳，打败垃圾清理机器人。"><choice str="好的。" action="fightWithRubbishRobot"/></context></config>;
          talk["970_3855_newheroking5"] = <config>
 					<context npcId="970" iconId="1" str="那只小鬼给你发了什么？"/>
 					<context npcId="1105" iconId="3" str="那是……可以消灭你的方法！">
 						<choice str="时间不多了!抓紧时间啊!" action="play_3855_JueZhan"/>
 					</context>
 				</config>;
+         talk["98_393_bite1"] = <config><context npcId="98" str="机甲勇士要服从达斯特人命令，消灭小奥拉。不！机甲勇士不要战争。"><choice str="先制服机甲勇士再说。" taskId="393"/><choice str="还是先离开这里吧。"/></context></config>;
+         talk["98_394_bite1"] = <config><context npcId="98" str="机甲勇士要服从达斯特人命令，消灭小奥拉。不！机甲勇士不要战争。"><choice str="先制服机甲勇士再说。" action="394_fight"/><choice str="还是先离开这里吧。"/></context></config>;
+         talk["98_394_lose"] = <config><context npcId="98" str="机甲勇士要服从达斯特人命令，消灭小奥拉。不！机甲勇士不要战争。"><choice str="先制服机甲勇士再说。" action="394_fight"/><choice str="还是先离开这里吧。"/></context></config>;
+         talk["98_395_bite1"] = <config><context npcId="98" str="小奥拉，我的思维已经混乱。你呆在这里十分危险，还是快走吧！"><choice str="我会帮助你的。"><context npcId="1" str="主人，机甲勇士好像稍微冷静下来了，我们想想办法来帮助它吧！"><choice str="我们带着它一起到亚比研究中心吧！"><context npcId="1" str="对！贝鲁特对亚比这么熟悉，它一定会有办法来帮助机甲勇士的。"><choice str="我们这就出发。" action="395_jjys_dis" taskId="395"/></context></choice></context></choice></context></config>;
+         talk["98_397_bite1"] = <config><context npcId="98" str="我刚到这里，那块芯片就不见了。"/><context npcId="1" str="它一定是藏到哪里去了，我们把它找出来吧。"><choice str="好！"><context npcId="1" str="主人，你看，那块黑色芯片在废墟的角落里，使用光能脉冲销毁它。"><choice str="看我的！" action="397_shoot_core" taskId="397"/></context></choice></context></config>;
+         talk["98_398_bite1"] = <config><context npcId="1" str="主人，你看，那块黑色芯片在废墟的角落里，使用光能脉冲销毁它。"><choice str="看我的！" action="397_shoot_core"/></context></config>;
+         talk["98_399_bite1"] = <config><context npcId="98" str="是啊！以后它再也不能危害亚比了。"><choice str="为什么你会被植入芯片呢？"><context npcId="98" str="这里原来并不是一片废墟，几年前达斯特人来挑拨机械和数码系亚比的战争。"/><context npcId="98" str="机械与数码系亚比在战争中都受了伤，这时，达斯特人出现，带走了大批亚比。"/><context npcId="98" str="我打败了来袭的达斯特人，但是，为了换回我的伙伴，我甘愿让达斯特人对我进行实验。"/><context npcId="98" str="结果达斯特人并不遵守承诺，我也被植入芯片。"/><context npcId="98" str="以后，我要在这里守护比特区，防止达斯特人的入侵，保护比特区的亚比们。"><choice str="太好了。"><context npcId="1" str="可是，机甲勇士你刚刚受到了芯片的侵蚀，身体还没恢复呢。"/><context npcId="98" str="哈哈！让你们看看我的实力吧！"><choice str="太好了。" action="399_fight"/></context></choice></context></choice></context></config>;
+         talk["98_399_lose"] = <config><context npcId="98" str="哈哈！让你们看看我的实力吧！"><choice str="太好了。" action="399_fight"/></context></config>;
+         talk["98_400_bite1"] = <config><context npcId="98" str="小奥拉，你真厉害！不过，机甲勇士会不断增强自己的实力，保卫比特区！"/><context npcId="1" str="你也非常厉害呢！HELLO相信你一定可以保护好比特区的亚比的。"><choice str="我们相信你！" action="400_finish" taskId="400"/></context></config>;
          talk["9_1033_maintown2"] = <config>
 					<context str="（听我们讲述了一遍在上古神殿所遇到的事情）"/>
 					<context str="拉贝尔、战无炎，看来我们的道路还很漫长。">
@@ -30936,6 +31691,20 @@ package mmo.tasknpc
 					<context npcId="9" str="现在终于有了它的下落！奥拉之辉的完全恢复指日可待！"></context>
 					<context npcId="9" str="#username#，我们一定要全力寻找这片辉之碎片！绝不能让它落入达斯特之手。">
 						<choice str="遵命，司令官！" action="9_1486_maintown2end"></choice>
+					</context>
+				</config>;
+         talk["9_151_afterShouYuXunZhang"] = <config>
+					<context npcId="9" str="我这里有一只&lt;font size='16' color='#FF0000'&gt;&lt;b&gt;50级的超龙精灵&lt;/b&gt;&lt;/font&gt;送给你，和你一起冒险。奥拉星上还有许许多多亚比等着你去收集！">
+						<choice str="谢谢司令官！" taskId="151" action="log_newbie_151_xiexiesilingguan">
+						</choice>
+					</context>
+				</config>;
+         talk["9_151_maintown1copy"] = <config>
+					<context npcId="9" iconId="2" str="现在你已经是一位能够独当一面的小勇士了！奥拉星还有许多地方等待着你的探索！"/>
+					<context npcId="9" iconId="3" str="在训练营，我们为勇士们准备了&lt;font size='16' color='#FF0000'&gt;&lt;b&gt;英雄篇章&lt;/b&gt;&lt;/font&gt;，帮助你成为奥拉星真正的英雄！"/>
+					<context npcId="9" iconId="3" str="送一只&lt;font size='16' color='#FF0000'&gt;&lt;b&gt;50级的超龙精灵&lt;/b&gt;&lt;/font&gt;给你，希望新伙伴能让你的冒险更加精彩！">
+						<choice str="真的吗！我已经迫不及待啦！！" taskId="151">
+						</choice>
 					</context>
 				</config>;
          talk["9_1559_maintown2"] = <config>
@@ -31240,6 +32009,7 @@ package mmo.tasknpc
 			            <choice type="0" str="谢谢！我会更加努力的。" taskId="352"/>
 			        </context>
 				</config>;
+         talk["9_374_failFightWithRubbishRobot"] = <config><context npcId="1" str="保护霹雳，打败垃圾清理机器人。"><choice str="好的。" action="fightWithRubbishRobot"/></context></config>;
          talk["9_3881_newheroking6"] = <config>
 					<context npcId="9" iconId="1" str="在分队竞逐赛中，你们将和队友荣辱与共，胜负相依。"/>
 					<context npcId="1120" iconId="4" str="在某个参赛者的过去中，将有许多记忆晶体等着你们。"/>
@@ -31249,6 +32019,9 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["9_431_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="神奇的霹雳" taskId="431"/></context></config>;
+         talk["9_522_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="许愿星" taskId="522"/></context></config>;
+         talk["9_662_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="终结雷霆光罩" action="662_CheckAddiction"/></context></config>;
          talk["9_725_maintown2"] = <config>
 					<context npcId="9" str="#username#，异空间出现了紧急情况，传送核心扫描到，异空间中出现了极其强大且不稳定的能量。"/>
 					<context npcId="9" str="这股能量出现在风暴星系中，叫做上古神殿的地方。"/>
@@ -31272,6 +32045,7 @@ package mmo.tasknpc
 						<choice str="我们出发啦！" taskId="788" action="788_loadto_temple1"/>
 					</context>
 				</config>;
+         talk["9_802_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="斗智斗勇保名画" taskId="802"/></context></config>;
          talk["9_806_maintown2"] = <config>
 					<context npcId="9" str="为了确保奥拉星和异空间的安全，#username#，你能否再次前往，查探上古神殿？">
 						<choice str="司令官放心！我一定圆满完成任务！" taskId="806" action="806_gotoTemple">
@@ -31293,6 +32067,24 @@ package mmo.tasknpc
 						<choice type="0" str="谢谢司令官！！" action="9_80_showpanel"/>
 					</context> 
 				</dialog>;
+         talk["9_899_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="寻找武器基地"><context npcId="9" str="你带来的消息非常及时、迅速，对于奥拉星有着非常重要的作用。我会即刻发令传达下去，让全员进入备战状态，准备随时迎战！"/><context npcId="9" str="为了表彰你在发明岛的杰出表现，我现在特别授予你“发明勋章”。"><choice str="谢谢司令官的奖励！" taskId="899"/></context></choice></context></config>;
+         talk["9_912_maintown2"] = <config><context npcId="1" str="达斯特军团，太嚣张了！"/><context npcId="9" str="奥拉星绝不会屈服于武力。"/><context npcId="1" str="通知亚比研究中心的贝鲁特，HELLO学院的普伦、流星大陆的芭芭拉、图书馆的布拉德、传送核心的维克、极速俱乐部的哈德,升起防护罩，做好战斗准备，到指挥中心集合，共同御敌！"><choice str="好的。" taskId="912"/></context></config>;
+         talk["9_913_maintown2"] = <config><context npcId="1" str="通知亚比研究中心的贝鲁特，HELLO学院的普伦、流星大陆的芭芭拉、图书馆的布拉德、传送核心的维克、极速俱乐部的哈德,升起防护罩，做好战斗准备，到指挥中心集合，共同御敌！"/></config>;
+         talk["9_914_maintown2"] = <config><context npcId="9" str="去探索吧！去实现自己的梦想吧！去尽情地挥洒你们的青春与智慧吧！"><choice str="突如其来的袭击"><context npcId="9" str="#username#听令！"><choice str="在！"><context npcId="9" str="为保证开战后对异空间造成的巨大影响，请你前往异空间，通知达斯特要塞附近星球部落首领，做好防范准备。"/><context npcId="9" str="请前往通知&lt;font color='#FF6600'&gt;艾夕区的欧巴爷爷&lt;/font&gt;，&lt;font color='#FF6600'&gt;索里德的猫王艾维斯&lt;/font&gt;，&lt;font color='#FF6600'&gt;思伍德的酋长卡托尔&lt;/font&gt; ，&lt;font color='#FF6600'&gt;沃尔特的商人雷米&lt;/font&gt;。"><choice str="我现在就去" action="914_zhanshu"/></context></choice></context></choice></context></config>;
+         talk["9_914_talkAgain"] = <config><context npcId="1" str="通知艾夕区的欧巴爷爷关于达斯特入侵的事。"><choice str="好的。" action="914_jumpAixi" taskId="914"/></context></config>;
+         talk["9_919_busy"] = <config><context npcId="1" str="前往极速俱乐部，协助相关人员，使得巨炮按时完工。"><choice str="好的。" taskId="919"/></context></config>;
+         talk["9_919_maintown2"] = <config><context npcId="9" str="去探索吧！去实现自己的梦想吧！去尽情地挥洒你们的青春与智慧吧！"><choice str="突如其来的袭击"><context npcId="9" str="#username#，干得好！为了奥拉星的未来与荣耀，我们一定要赢得这场战争。"><choice str="司令官！请派我到前线去吧！"><context npcId="9" str="达斯特要塞外围升起了强力的防护罩，我们的科学家在努力寻求突破办法！"><choice str="我能帮上忙吗？"><context npcId="9" str="奥拉光年号是奥拉星最具威力的巨炮，是我们突破达斯特外围防护罩的关键。"/><context npcId="9" str="#username#，你现在就前往极速俱乐部，协助相关人员完成奥拉光年号的准备工作！"><choice str="是！" action="919_busy"/></context></choice></context></choice></context></choice></context></config>;
+         talk["9_921_complete"] = <config><context npcId="9" str="谢谢你们的援助，战斗刚刚开始，希望大家同心协力，共御强敌！"/><context npcId="9" str="现在，成立奥拉星特别行动突击队，奥拉星特别行动侦察队。"/><context npcId="9" str="请奥拉星全体人员各就各位，准备出击！"><choice str="遵命！" taskId="921"/></context></config>;
+         talk["9_921_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="突如其来的袭击"><context npcId="9" str="巨炮工作进行得如何？"><choice str="所有准备工作就绪，巨炮随时可以发射。"><context npcId="9" str="现在召开奥拉星誓师大会。"><choice str="我们一定会打败达斯特！" action="921_meeting"/></context></choice></context></choice></context></config>;
+         talk["9_923_aftershowmap"] = <config><context npcId="9" str="这是宇宙职业联盟为奥拉星突击队队员制造的专属贝尔风，请戴上它代表奥拉星出战。"><choice str="遵命！"><context npcId="1" str="主人，根据作战地图指示，我们需要消灭地图上的侦察机。然后与特别行动侦察队汇合。"><choice str="我们这就去消灭达斯特前沿部队！" action="showMovie" taskId="923"/></context></choice></context></config>;
+         talk["9_923_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动突击队" action="showMap"/></context></config>;
+         talk["9_927_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动突击队" taskId="927"/></context></config>;
+         talk["9_929_afterplan"] = <config><context npcId="1" str="根据作战指挥图指示，避开哨岗，打开大门，进入达斯特要塞一层。"><choice str="好的。" action="929_loadscene"/></context></config>;
+         talk["9_929_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动侦察队" action="929_showplan"/></context></config>;
+         talk["9_932_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动侦察队" taskId="932"/></context></config>;
+         talk["9_939_aftermovie939"] = <config><context npcId="1" str="哈德与星语一起前往蓝宝石要塞，听候异空间指挥官亚瑟发布命令！"><choice str="好的。" taskId="939"/></context></config>;
+         talk["9_939_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="奥拉星反击战" action="movie939"/></context></config>;
+         talk["9_995_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="奥拉大决战"><context npcId="9" str="#username#，做得好！奥拉星永远都不会向侵略者低头！"/><context npcId="9" str="为了嘉许你的出色表现，我现在就将代表着勇气和无畏的奥拉勋章颁发给你！"><choice str="谢谢司令官的奖励！" taskId="995"/></context></choice></context></config>;
          starts["1047_3744_newheroking0"] = <config>
 					<context npcId="1047" iconId="1" str="新英雄王大赛的海选要开始了！想成为英雄的小奥拉千万别错过！">
 						<choice str="新英雄王大赛？" starterId="3744">
@@ -31301,6 +32093,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["104_412_bite2"] = <config><context npcId="104" str="一二三四，二二三四，三二三四……为什么我总是学不会呢？"><choice str="你在干嘛呀？怎么老是摔倒。" starterId="412"/></context></config>;
          starts["1052_3761_newheroking0"] = <config>
 					<context npcId="1052" iconId="1" str="再强大的对手，我都要打败它！">
 						<choice str="伊乐你很有斗志啊！" starterId="3761">
@@ -31481,6 +32274,8 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["112_469_haiwen2"] = <config><context npcId="112" str="哎呀呀，发达咯！发达咯！看你们还敢不敢跟我打赌！"><choice str="听说你赌赢了很多宝贝啊！你赌什么呢？" action="112_469_haiwen2_start" starterId="469"/></context></config>;
+         starts["113_480_haiwen3"] = <config><context npcId="113" str="我想要找到一个知心的伙伴，陪我一同去旅行。"><choice str="毛毛球找伙伴"><context npcId="1" str="毛毛球想要找一位知心的伙伴陪它以后一起去旅行，由于毛毛球很害羞，所以彩虹预言者希望你能帮助毛毛球一起寻找它旅行的伙伴，快去找彩虹预言者吧！毛毛球等着你呢！"><choice str="好的。" starterId="480"/></context></choice></context></config>;
          starts["1147_3953_newheroking11"] = <config>
 					<context npcId="1147" iconId="4" str="巨龙之力已经觉醒，石头怪，在重力磁场里碎成粉末吧！"/>
 					<context npcId="1085" iconId="33" str="明王，一鼓作气打败这坏家伙，去找伊乐！！">
@@ -31496,6 +32291,7 @@ package mmo.tasknpc
 						<choice str="我有些事，先走了哦。" action="tongji_3983"/>
 					</context>
 				</config>;
+         starts["117_437_haiwen1"] = <config><context npcId="117" str="呀！你是奥拉星的#username#吧！"><choice str="你怎么知道我的名字？你是？"><context npcId="117" str="我是谁不重要啊！重要的是我知道你是谁，而且我也知道他们是谁。"/><context npcId="117" str="唉……可惜，可惜他们……"><choice str="他们？"><context npcId="117" str="是啊！他们，他们本是天空一族与大地一族的后裔，可惜……原本要好的朋友真的要兵戎相见吗？"/><context npcId="117" str="啊！！！抓狂啊！！！海文的诅咒难道真的没有办法破解吗？"/><context npcId="117" str="我的力量什么时候才能够觉醒啊！我好想帮助他们呀！"/><context npcId="117" str="也许，只有传说中的许愿星能够帮助他们了。"><choice str="唉！你不要再说一些让人摸不到头脑的话了。" starterId="437"/></context></choice></context></choice></context></config>;
          starts["11_1515_yabistudy"] = <config>
 					<context npcId='11' str="#username#，你现在到来，我猜一定遇到了什么困难！">
 						<choice type='0' str="被你猜中了，我是来请求你的帮助的！" starterId="1515">
@@ -31547,6 +32343,7 @@ package mmo.tasknpc
 									  </choice>
 								 </context>
 							</config>;
+         starts["124_840_starsquare"] = <config><context npcId="124" str="哈哈，我的魔方迷宫可是超级复杂的！看看你能到达第几宫！"><choice str="欢乐越野" starterId="840"/></context></config>;
          starts["127_1633_youanmingzhou5"] = <config>
 					<context npcId="127" str="终于步入命运之殿了，看来我来晚了呢！">
 						<choice str="太好了！要经历最后的考验了。" starterId="1633" action="1633_start"/>
@@ -31625,6 +32422,10 @@ package mmo.tasknpc
 						<choice str="哼，居然越过我进行对话，等会再理你吧！" action="finish_4401"/>
 					</context>					
 				</config>;
+         starts["149_590_leiming1"] = <config><context npcId="149" str="哎哟哟，这是怎么回事！这只亮闪闪的电系亚比太可怕了，胡乱滚来滚去！"/><context npcId="1" str="主人！那个人好像遇到了很麻烦的事情呢！" starterId="590"/></config>;
+         starts["151_608_leiming1"] = <config><context npcId="1" str="这不是名扬雷鸣大陆的电击小拳仔吗？它好像有什么特别高兴的事情呢。"><choice str="我们也去凑个热闹。" starterId="608"><context npcId="151" str="背上背包，大步向前，男子汉就是要在冒险的旅途中展现魅力！"><choice str="咦？你要去哪冒险呀？"><context npcId="151" str="听说索里德的茫茫沙漠中有着无数神秘又刺激的故事，我要去见识一下！"><choice str="你的眼光还不错嘛。"><context npcId="151" str="男子汉电击小拳仔出发去索里德咯！"><choice str="跑这么快……我们也跟过去瞧瞧吧。" action="go_out_to_see"/></context></choice></context></choice></context></choice></context></config>;
+         starts["154_637_leiming2"] = <config><context npcId="154" str="…………"/><context npcId="1" str="听说你做出了梦想中的机器，我们来恭喜你啦！"/><context npcId="154" str="…………"/><context npcId="1" str="真奇怪！大老远跑来跟它道喜，居然连个表情也不给！"><choice str="是挺奇怪的。"><context npcId="154" str="我的机器……我的机器……"/><context npcId="1" str="嘀嘀咕咕地在说些什么啊……"><choice str="法拉帝，你怎么啦？" starterId="637"><context npcId="154" str="我知道了！是你们！一定是你们！"/><context npcId="1" str="什么？什么？你到底在自言自语什么啊?"/><context npcId="154" str="哼！废话少说！接招吧！"><choice str="好的。" action="fightWithFaladi"/></context></choice></context></choice></context></config>;
+         starts["154_665_leiming2"] = <config><context npcId="154" str="…………"><choice str="你好，法拉帝。"><context npcId="154" str="…………"><choice str="怎么又不理人啊！"><context npcId="154" str="怎么回事……这到底是怎么回事？"/><context npcId="154" str="我昨天刚做好的机器零件，居然又消失了！"/><context npcId="1" str="什么？！零件消失了？！"><choice str="难道是有小偷？"><context npcId="154" str="已经不是第一次了！这已经是第三次丢零件了！"><choice str="可怜的法拉帝……"><context npcId="1" str="主人！我们一定要帮助法拉帝！把偷零件的坏蛋给找出来！"><choice str="对！不能让这事继续下去！"><context npcId="1" str="让HELLO睁大眼睛找找线索。"/><context npcId="1" str="主人快看！地上有脚印！"><choice str="果然！不过是谁的脚印呢？"><context npcId="154" str="我认得的！这是雷云狮的脚印！"/><context npcId="1" str="HELLO刚在&lt;font color='#FF6600'&gt;雷鸣山丘&lt;/font&gt;看到雷云狮！HELLO非常生气！一定要去问问它为什么要这么做！"><choice str="好！让我们去找雷云狮问清楚！" starterId="665"/></context></choice></context></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
          starts["16_56_suolide1"] = <config name="16_56_aixiscene1">
 					<context npcId="16" str="呀！难道你就是盖布？——来指引我完成王之考验的人。">
 						<choice str="盖布？考验？嗯，说不定与辉之碎片的下落有关。" starterId="56"></choice>
@@ -31638,12 +32439,16 @@ package mmo.tasknpc
 						<choice str="不清楚怎么回事。"/>
 					</context>
 				</config>;
+         starts["176_906_siwude3"] = <config><context npcId="176" str="为什么我总是嘴馋……"><choice str="傀儡之线" action="906_starter"/></context></config>;
+         starts["17_153_suolide4"] = <config><context npcId="17" str=""><choice str="夜眼风魔的传说。"><context npcId="17" str="小勇士，最近&lt;font color='#FF6600'&gt;索里德区&lt;/font&gt;经常出现来因不明的沙漠龙卷风，不少居民也都看到一只怪物，据说他有六只可怕的眼睛，使得索里德的居民人心惶惶，你能帮我们查明真相，赶走怪物吗？"><choice str="我这就去解决这只怪物。"><context npcId="17" str="索里德人民会感谢你的。"><choice str="这是我应该做得。" starterId="153"/></context></choice><choice str="让我再考虑考虑吧。"/></context></choice></context></config>;
          starts["182_1596_youanmingzhou3"] = <config>
 					<context npcId="182" iconId="7" str="这里十分危险，你快离开这里吧！">
 						<choice type="0" str="我不会抛弃伙伴的，让我们一起通过考验。" starterId="1596" action="1596_talkContinue"/>
 						<choice type="0" str="你说得有道理，我还是先离开吧。"/>
 					</context>
 				</config>;
+         starts["185_729_yishuzhidu1"] = <config><context npcId="185" str="谁能帮帮我啊？"><choice str="初入艺术之都" action="729_Begin" starterId="729"/></context></config>;
+         starts["204_811_inventisland1"] = <config><context npcId="1" str="喂，你还好吧，喂~醒醒啊~！"><choice str="看样子是晕倒了啊。" starterId="811"/></context></config>;
          starts["213_3330_aixiscene1"] = <config>
 					<context str="(*^__^*) 我想要一个主人，你愿意当我的主人吗？">
 						<choice str="当然愿意，看我用亚比球收了你！" starterId="3330" action="3330_fight"/>
@@ -31701,6 +32506,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["265_1140_amusementpark"] = <config><context npcId="265" str="" action="1141_flyingnotes"/></config>;
          starts["2_21_aixiscene4"] = <config name="2_21_aixiscene4">
 					<context npcId="2" str="#username#，你有想到什么办法了吗？">
 						<choice str="我正在想呢。咦，哈鲁达又来干嘛？" starterId="21"></choice>
@@ -32162,6 +32968,7 @@ package mmo.tasknpc
 						<choice str="我现在还有别的事情要做，过一会再来听你说。"/>
 					</context>
 				</config>;
+         starts["52_237_woerte3"] = <config><context npcId="52" str="最喜欢与可爱的亚比一起快乐地生活啦！"><choice str="虾蟹不宁的沃尔特"><context npcId="1" str="螃蟹三兄弟似乎为了什么正争论不休呢，这可能就是他们互相斗殴的原因，快过去打听看看吧！"><choice str="好的。" starterId="237"/></context></choice></context></config>;
          starts["539_2138_bingxuestar3"] = <config>
 					<context npcId="539" str="没错，豆豆的病是我造成的，而现在我就是来取它的性命的。">
 						<choice str="我是不会让你再伤害豆豆的。" starterId="2138" action="">
@@ -32491,6 +33298,7 @@ package mmo.tasknpc
          starts["686_2914_bailingstar3"] = <config>
 					<context npcId="686" action="2914_start"/>
 				</config>;
+         starts["6_582_aixiscene3"] = <config><context npcId="6" str="#username#，水晶矿洞中的炎冰灯突然间全部灭掉了，而且里面出现了来历不明的亚比。"/><context npcId="6" str="矿洞里面的工人十分害怕，全部都跑了出来，我正要前往矿洞查明真相。"/><context npcId="6" str="#username#，你愿意和我一起前往吗？"><choice str="我一个人就可以了，大叔可以在外面支援我。"><context npcId="6" str="那真是太感谢你了，有什么需要帮忙的可以直接找我。"/><context npcId="6" str="对了，矿洞里面的炎冰灯需要利用你的光能脉冲才能点燃。"><choice str="等着我的好消息吧！" starterId="582"/></context></choice></context></config>;
          starts["705_2786_musicstar1"] = <config>
 					<context npcId="705" iconId="2" str="喂，那个谁，没看到一个大活人站在这吗？">
 						<choice str="你说的‘那个谁’不会是我吧？" action="2786_start" starterId="2786"/>
@@ -32596,6 +33404,7 @@ package mmo.tasknpc
 						<choice str="我决定和乐乐一起参赛哦~" starterId="3079"></choice>
 					</context>
 				</config>;
+         starts["78_338_feier2"] = <config><context npcId="78" str="回去吧，这条路已经禁止通行了，咕咕。"><choice str="为什么不能通行？" starterId="338"/></context></config>;
          starts["802_3108_mysticearth1"] = <config>
 					<context npcId="802" iconId="2" str="哇哈哈哈……忍不住了，好想笑！！">
 						<choice str="什么事情这么好笑啊？" starterId="3108"></choice>
@@ -32704,6 +33513,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["88_368_fbaixi3"] = <config><context npcId="88" str="救我！救救我！"><choice str="这里还真多怪物。看我一一打败你们！" action="368_help_bubble_remove"/></context></config>;
          starts["893_3346_whitenight2"] = <config>
 					<context npcId="893" iconId="2" str="唔，差一点点就成功了！">
 						<choice str="快看，前面有一只亚比！" starterId="3346">
@@ -32718,6 +33528,7 @@ package mmo.tasknpc
 						<choice str="我懒得理你！"/>;
 			</context>
 		</config>;
+         starts["91_372_bite1"] = <config><context npcId="1" str="看看小机器人怎么样了。"><choice str="废墟中的机器人" starterId="372"/></context></config>;
          starts["924_3412_starland"] = <config>
 					<context npcId="924" iconId="2" str="重大新闻！重大新闻！宇宙空间能量大波动，空间震荡强烈，各地发布橙色预警！！">
 						<choice str="不会吧，真的假的？！" starterId="3412">
@@ -32766,6 +33577,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["98_392_bite1"] = <config><context npcId="98" str="机甲勇士要服从达斯特人命令，消灭小奥拉。不！机甲勇士不要战争。"><choice str="机甲勇士" starterId="392"/></context></config>;
          starts["9_1028_maintown2"] = <config name="9_1028_maintown2">
 					<context npcId="9" str="#username#，异空间出现了紧急情况，传送核心扫描到，异空间中出现了极其强大且不稳定的能量。"></context>
 					<context npcId="9" str="这股能量被命名为宇宙风暴，现在，我们需要敢于冒险的奥拉小勇士进入宇宙风暴，查探其中的情况。"></context>
@@ -32822,6 +33634,9 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         starts["9_911_maintown2"] = <config><context npcId="9" str="去探索吧！去实现自己的梦想吧！去尽情地挥洒你们的青春与智慧吧！"><choice str="突如其来的袭击" action="911_afterStart" starterId="911"/></context></config>;
+         starts["9_922_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动突击队" action="934_showselection"/></context></config>;
+         starts["9_928_maintown2"] = <config><context npcId="9" str="小奥拉，你们就是我的家人，是我作为这个星球领袖所最珍视的存在。"><choice str="成为特别行动侦察队" action="934_showselection"/></context></config>;
       }
    }
 }

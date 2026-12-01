@@ -1101,6 +1101,31 @@ test("组队挑战: 雷纳瑞 and 魂斗鱼 come together against a team; anothe
   assert.match(String((await b.wait("2414"))?.desc), /奥拉A带领队伍逃跑了/);
 });
 
+test("终极麦斗王 and 多古拉伯爵 come with their side all at once to a player alone, on the team page", async () => {
+  const { a } = await twoPlayers(true);
+  a.xt("SundriesExtension", "revival_toolbox", { raceId: 1, level: 10 });
+  await a.wait("revival_toolbox");
+  const views = (m: Record<string, unknown>) =>
+    (m.pmmList as { battleView: { slotId: number; pmList: { pmSView: Record<string, unknown> }[] } }[]).map((v) => [v.battleView.slotId, v.battleView.pmList[0].pmSView]) as [number, Record<string, unknown>][];
+  a.join("fightspace2");
+  await tick();
+  a.xts();
+  a.xt("PetExtension", "54_16", { raceId: "14523", index: 0 });
+  const j = (await a.wait("2303"))!;
+  assert.deepEqual(j.team, { n: 1, foes: 3, lead: "奥拉A" });
+  const foes = views(j).filter(([k]) => k % 2 === 1).map(([, v]) => [v.r ?? v.raceId, v.lv, v.nick]);
+  assert.deepEqual(foes, [[523, 100, "终极麦斗王"], [514, 80, ""], [516, 80, ""]]);
+  assert.match(String((await a.wait("2401"))?.desc), /^你和终极麦斗王、猪阿饼、猪阿酱的战斗开始了/);
+  a.xt("PocketMonsterExtension", "1404");
+  assert.equal((await a.wait("2414"))?.isEscape, true);
+  a.join("aolatree");
+  await tick();
+  a.xts();
+  a.xt("PetExtension", "54_16", { raceId: "11267", index: 0 });
+  const k = (await a.wait("2303"))!;
+  assert.deepEqual(views(k).filter(([s]) => s % 2 === 1).map(([, v]) => [v.r ?? v.raceId, v.lv]), [[1267, 100], [1263, 100], [1263, 100]]);
+});
+
 test("组队: 加入队伍 asks the leader, 拒绝组队 keeps invitations away, the leader passes the team on and puts out", async () => {
   const { a, b } = await twoPlayers();
   // 创建队伍, then B asks to join (the player clicked: A).

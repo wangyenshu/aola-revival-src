@@ -12,7 +12,7 @@ import { BALLS, CATCH_HP } from "../server/src/game/sfs2013/battle.ts";
 import { COSTUME_CHANCE, GUARDIAN_SUITS, SUITS, WUSHEN_RACES, WUSHEN_SUIT } from "../server/src/game/sfs2013/costumes.ts";
 import { STONE_CHANCE } from "../server/src/game/sfs2013/gyms.ts";
 import { CARD_DROP, PET_CARDS } from "../server/src/game/sfs2013/petcards.ts";
-import { AMO_BONUS, FISH_CATCH, FISH_PER_DAY } from "../server/src/game/sfs2013/planetacts.ts";
+import { AMO_BONUS, FISH_CATCH, FISH_PER_DAY, FLOWER_BONUS, UNICORN_LEVEL } from "../server/src/game/sfs2013/planetacts.ts";
 import { NATURE_NAMES } from "../server/src/game/sfs2013/pmdata.ts";
 import { SOUL_PACK_ODDS, SOUL_PACKS } from "../server/src/game/sfs2013/sevenstar.ts";
 import { SY_SKILLS } from "../server/src/game/sfs2013/shengyu.ts";
@@ -24,7 +24,7 @@ const root = new URL("../", import.meta.url);
 const revival = new URL("rebuild/static/www.9aola.com/revival/", root);
 const json = (name: string) => JSON.parse(readFileSync(new URL(name, revival), "utf8"));
 const pm = json("pmdata.json");
-const wild: Record<string, { raceId: number; min: number; max: number; common: number; rate: number }[]> = json("wildpets.json");
+const wild: Record<string, { raceId: number; min: number; max: number; common: number; rate: number; hours?: number[] }[]> = json("wildpets.json");
 const materials: Record<string, Record<string, unknown[]>> = json("materials.json");
 const shengyuSource = readFileSync(new URL("server/src/game/sfs2013/shengyu.ts", root), "utf8");
 /** The rooms' names, from FEATURES.md's table of rooms (名字 `scene`). */
@@ -453,17 +453,31 @@ function petSection(): string {
 
 function wildSection(): string {
   const rows: (string | number)[][] = [];
+  const hours = (h?: number[]) => (h ? `${h[0]}:00~${h[1]}:00` : "全天");
   for (const [scene, list] of Object.entries(wild)) {
-    for (const w of list) if (w.common === 0) rows.push([roomName(scene), petName(w.raceId), `Lv${w.min}${w.max !== w.min ? `~${w.max}` : ""}`, `${w.rate}%`, pct(1 - (1 - w.rate / 100) ** 4, 1)]);
+    for (const w of list) {
+      if (w.common !== 0) continue;
+      // 章鱼海湾's RareFishStrategy: 蓝小布 may only take the last of the four places.
+      const visit = scene === "starsea1" ? pct(w.rate / 100, 1) : pct(1 - (1 - w.rate / 100) ** 4, 1);
+      rows.push([roomName(scene), petName(w.raceId), `Lv${w.min}${w.max !== w.min ? `~${w.max}` : ""}`, hours(w.hours), `${w.rate}%`, visit]);
+    }
   }
   return [
     "A room shows up to 4 wild 亚比 (as many as it has places), each a common one of the room (the first",
     "ones in order, then at random). For each of them the room's rare 亚比 roll their rate in turn; the",
     "first that comes takes its place, and comes only once a visit. A rare one alone in its room is there",
     "1 − (1 − rate)⁴ of the visits with four places (the last column). One of rate 0% is never met at",
-    "random: a task or a scene's own fight brings it.",
+    "random: a task or a scene's own fight brings it. A rare with hours (China time) is only met in them:",
+    "the room does not list it at other times.",
     "",
-    table(["房间", "稀有亚比", "等级", "每个位置", "四个位置"], rows),
+    "章鱼海湾's 蓝小布 may only take the last of its four places, the others being 绵绵鱼, 星云鱼 and 绵绵鱼",
+    "(the later RareFishStrategy): its rate a visit. 巨人山顶's 托比 also comes out after a battle won there",
+    "in its hours, at (rate + 1) in 100 (the later FightEndStrategy rolls 0~99 and lets those up to the",
+    "rate through): 6%. 水上都市's 水冻宝宝, 流沙区域's 沙克 and 原始林地's 木羊羊 are not placed: when a place's",
+    "roll picks them, and at every quarter of an hour, their room brings them out itself (ScarePetEvent), as",
+    "水帘洞's 小鱼儿 from 19:00.",
+    "",
+    table(["房间", "稀有亚比", "等级", "时间", "每个位置", "一次进入"], rows),
   ].join("\n");
 }
 
@@ -508,6 +522,8 @@ function dropSection(): string {
     "",
     `- 阿莫扭蛋机: 50% a 阿莫 the player has not got yet (each as likely), else one of ${AMO_BONUS.map(bonusName).join("、")} (each as likely).`,
     "- 中秋 石锤: one stone in three a word not found yet (each as likely), else any of the 8 words.",
+    `- 我爱冰凌花: a 冰凌花 opened brings one of ${FLOWER_BONUS.map(bonusName).join("、")} (each as likely; RECONSTRUCTED).`,
+    `- 小独角兽 at its minute: Lv${UNICORN_LEVEL[0]}–${UNICORN_LEVEL[1]}, each as likely (RECONSTRUCTED).`,
     `- 七星 星魂包: ${SOUL_PACKS.map((n, i) => `${n} 星魂 ${pct(SOUL_PACK_ODDS[i], 0)}`).join("、")}.`,
     "- 施瓦辛格's helpers: one or two (50% each) of them, at random.",
     "- 骑士王座's 占卜: one of the four 骑士, each as likely.",

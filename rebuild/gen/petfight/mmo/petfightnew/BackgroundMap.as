@@ -166,6 +166,9 @@ package mmo.petfightnew
          m["starsea1"] = ["mmo.petfight.StarSea", "petfightbackground/starsea"];
          m["starsea2"] = ["mmo.petfight.StarSea", "petfightbackground/starsea"];
          m["starshinecity0"] = ["mmo.petfight.StarShineCity", "petfightbackground/starshinecity"];
+         m["starshinecity1"] = ["mmo.petfight.StarShineCity", "petfightbackground/starshinecity"];
+         m["starshinecity2"] = ["mmo.petfight.StarShineCity", "petfightbackground/starshinecity"];
+         m["starshinecity3"] = ["mmo.petfight.StarShineCity", "petfightbackground/starshinecity"];
          m["suolide1"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];
          m["suolide2"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];
          m["suolide3"] = ["mmo.petfight.SuolideBack", "petfightbackground/suolide"];

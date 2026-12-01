@@ -35,6 +35,14 @@ Nothing is downloaded; the files come from game/.
       turned to face the other way) at the same height; the purple bud with
       the sword over it as it sleeps (sprite 46) is left out, its dash (82)
       is 木面侠 with a trail, and the name under it reads 木面侠.
+  game/flygame (飞越时间海, a later copy), WaveControl.gameover: its 进化泽分模式 evolved the first
+      亚比 (泽秒) at the end of every game finished in time. Its help says "完成游戏分数越高进化泽分
+      机会越大，3000分以上则一定会进化成泽分" (and the 泽家三兄弟 panel: from 1000 a chance): the roll
+      is back, its bands EvolutonUtil.canEvolution's (unused in the copy, and its chances falling as
+      the score grows: as written, 95% at 1000 and 20% at 2999), its numbers taken as the chances
+      (5% from 1000 … 80% to 2999, then sure). Won, the evolution and 进化成功 as before (54e_1; the
+      server evolves 泽秒 once the score has come, clockstar.ts); lost, 进化失败 (ELosePanel). In
+      WaveControl: EvolutonUtil does not compile back (it needs classes outside the file).
 
   tools/patch_scripts.py --ffdec ffdec.jar --game <game root> --out-root <site root> [name ...]
 """
@@ -73,6 +81,36 @@ PROXY_DISPOSE = (
          }''',
 )
 
+FLY_EVOLUTION = (
+    '''               callBack = function():void
+               {
+                  gm.evolutionState = true;
+                  EvolutonUtil.playMovie(showSucPanel);
+               };''',
+    '''               callBack = function():void
+               {
+                  var bands:Array = [[1000,0],[1099,0.05],[1199,0.1],[1299,0.15],[1399,0.2],[1499,0.25],[1799,0.4],[2099,0.5],[2399,0.6],[2699,0.7],[2999,0.8]];
+                  var chance:Number = 1;
+                  for each(var band:Array in bands)
+                  {
+                     if(gm.score < band[0])
+                     {
+                        chance = band[1];
+                        break;
+                     }
+                  }
+                  if(Math.random() < chance)
+                  {
+                     gm.evolutionState = true;
+                     EvolutonUtil.playMovie(showSucPanel);
+                  }
+                  else
+                  {
+                     showLosePanel();
+                  }
+               };''',
+)
+
 # name: (file in www.9aola.com/, {class: [(old, new), ...]}, [(sprite id, child name, x, y in twips, depth), ...],
 #        [sprite ids whose parts lose their blend mode])
 PATCHES: dict[str, tuple[str, dict[str, list[tuple[str, str]]], list[tuple[int, str, int, int, int]], list[int]]] = {
@@ -80,6 +118,7 @@ PATCHES: dict[str, tuple[str, dict[str, list[tuple[str, str]]], list[tuple[int, 
     # The frame (sprite 2 at 1.105 x 1.093) spans -20..980 x -14..984 twips: its middle.
     "pettraining": ("pet/pettraining.swf%3F1210", {}, [(3, "iconcontainer", 530, 530, 2)], []),
     "catchanimal": ("game/catchanimal.swf%3F1210", {}, [], [704]),
+    "flygame": ("game/flygame.swf%3F1210", {"mmo.game.flygame.WaveControl": [FLY_EVOLUTION]}, [], []),
 }
 
 

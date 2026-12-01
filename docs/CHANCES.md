@@ -97,66 +97,40 @@ A room shows up to 4 wild 亚比 (as many as it has places), each a common one o
 ones in order, then at random). For each of them the room's rare 亚比 roll their rate in turn; the
 first that comes takes its place, and comes only once a visit. A rare one alone in its room is there
 1 − (1 − rate)⁴ of the visits with four places (the last column). One of rate 0% is never met at
-random: a task or a scene's own fight brings it.
+random: a task or a scene's own fight brings it. A rare with hours (China time) is only met in them:
+the room does not list it at other times.
 
-| 房间 | 稀有亚比 | 等级 | 每个位置 | 四个位置 |
-| --- | --- | --- | --- | --- |
-| 冰雕广场 (aixiscene1) | 绅士企鹅 | Lv14~18 | 5% | 18.5% |
-| 暴雪冰山 (bingxuestar3) | 萝莉豆 | Lv14~18 | 5% | 18.5% |
-| 彩虹小城 (candystar1) | 小白吐 | Lv30~34 | 5% | 18.5% |
-| 糖果工厂 (candystar3) | 糖糖 | Lv30~34 | 5% | 18.5% |
-| 雕刻时光沙滩 (clockstar1) | 泽秒 | Lv30~34 | 5% | 18.5% |
-| 雕刻时光沙滩 (clockstar1) | 泽分 | Lv10~14 | 5% | 18.5% |
-| 时钟大殿 (clockstar3) | 泽时 | Lv10~14 | 5% | 18.5% |
-| 奇草树林 (cloudstar1) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 奇草树林 (cloudstar1) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 魔法羽林 (cloudstar2) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 魔法羽林 (cloudstar2) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 星芒小镇 (cloudstar3) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 星芒小镇 (cloudstar3) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 索尔石城 (cloudstar4) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 索尔石城 (cloudstar4) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 参天瀑布 (cloudstar5) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 参天瀑布 (cloudstar5) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 天神圣殿 (cloudstar6) | 列卡 | Lv32~36 | 5% | 18.5% |
-| 天神圣殿 (cloudstar6) | 卡索 | Lv32~36 | 5% | 18.5% |
-| 钻石大街 (diamondisland2) | 小磁狗 | Lv22~26 | 5% | 18.5% |
-| 虚无长廊 (emptyspace1) | 原子 | Lv20~24 | 0% | 0% |
-| 丑小鸭世界 (fairytalestar3) | 丑小鸭 | Lv30~34 | 5% | 18.5% |
-| 禁闭之门 (fightspace3) | 小星猴 | Lv22~26 | 0% | 0% |
-| 巨人山脚 (giantcordillera1) | 伊尼 | Lv20 | 5% | 18.5% |
-| 巨人山顶 (giantcordillera5) | 托比 | Lv22~26 | 5% | 18.5% |
-| 观星海岸 (haikustar1) | 小海兽 | Lv14~18 | 5% | 18.5% |
-| 海枯之山 (haikustar4) | 小黑黑 | Lv30~34 | 5% | 18.5% |
-| 魔术广场 (magicstar1) | 摩么卡 | Lv30~34 | 5% | 18.5% |
-| 奇迹谷底 (mantenxiagu1) | 月鸟 | Lv22~26 | 5% | 18.5% |
-| 时代广场 (musicstar1) | 路比 | Lv30~34 | 5% | 18.5% |
-| 迷城河畔 (mysticearth1) | 阿莫 | Lv30~34 | 5% | 18.5% |
-| 雏菊平原 (mysticearth2) | 阿莫 | Lv30~34 | 5% | 18.5% |
-| 伯爵城堡 (mysticearth3) | 阿莫 | Lv30~34 | 5% | 18.5% |
-| 零时迷城 (mysticearth4) | 阿莫 | Lv30~34 | 5% | 18.5% |
-| 幻之结界 (mysticocean1) | 波波嘟 | Lv10~14 | 5% | 18.5% |
-| 迦娜的梦境 (mysticocean2) | 波波嘟 | Lv10~14 | 5% | 18.5% |
-| 外海之域 (mysticocean3) | 波波嘟 | Lv10~14 | 5% | 18.5% |
-| 内海之域 (mysticocean4) | 波波嘟 | Lv10~14 | 5% | 18.5% |
-| 海洋神域 (mysticocean5) | 波波嘟 | Lv10~14 | 5% | 18.5% |
-| 尖叫游乐园 (screampark1) | 小布 | Lv33~37 | 5% | 18.5% |
-| 原始林地 (siwude3) | 木羊羊 | Lv14~18 | 5% | 18.5% |
-| 章鱼海湾 (starsea1) | 蓝小布 | Lv22~26 | 5% | 18.5% |
-| 星云宝地 (starsea3) | 小雨滴 | Lv10 | 5% | 18.5% |
-| 流沙区域 (suolide2) | 沙克 | Lv14~18 | 5% | 18.5% |
-| 水帘洞 (waterhole) | 小鱼儿 | Lv10 | 0% | 0% |
-| 风车城 (windmillstar1) | 亚伦 | Lv30~34 | 5% | 18.5% |
-| 风车城 (windmillstar1) | 贝琪 | Lv30~34 | 5% | 18.5% |
-| 秘密基地 (windmillstar2) | 贝琪 | Lv30~34 | 5% | 18.5% |
-| 风之城堡 (windmillstar3) | 贝琪 | Lv30~34 | 5% | 18.5% |
-| 风车谷底 (windmillstar4) | 贝琪 | Lv30~34 | 5% | 18.5% |
-| 水上都市 (woerte2) | 水冻宝宝 | Lv14~18 | 5% | 18.5% |
-| 伊索部落 (yakestar1) | 小石灵 | Lv14~18 | 5% | 18.5% |
-| 乱石之丘 (yakestar2) | 小石灵 | Lv14~18 | 5% | 18.5% |
-| 族长之帐 (yakestar3) | 小石灵 | Lv14~18 | 5% | 18.5% |
-| 玛雅山 (yakestar4) | 小石灵 | Lv14~18 | 5% | 18.5% |
-| 幽冥大殿 (youanmingzhou2) | 金银童子 | Lv40~44 | 10% | 34.4% |
+章鱼海湾's 蓝小布 may only take the last of its four places, the others being 绵绵鱼, 星云鱼 and 绵绵鱼
+(the later RareFishStrategy): its rate a visit. 巨人山顶's 托比 also comes out after a battle won there
+in its hours, at (rate + 1) in 100 (the later FightEndStrategy rolls 0~99 and lets those up to the
+rate through): 6%. 水上都市's 水冻宝宝, 流沙区域's 沙克 and 原始林地's 木羊羊 are not placed: when a place's
+roll picks them, and at every quarter of an hour, their room brings them out itself (ScarePetEvent), as
+水帘洞's 小鱼儿 from 19:00.
+
+| 房间 | 稀有亚比 | 等级 | 时间 | 每个位置 | 一次进入 |
+| --- | --- | --- | --- | --- | --- |
+| 冰雕广场 (aixiscene1) | 绅士企鹅 | Lv14~18 | 全天 | 5% | 18.5% |
+| 糖果工厂 (candystar3) | 糖糖 | Lv30~34 | 全天 | 5% | 18.5% |
+| 雕刻时光沙滩 (clockstar1) | 泽秒 | Lv30~34 | 全天 | 5% | 18.5% |
+| 钻石大街 (diamondisland2) | 小磁狗 | Lv22~26 | 14:00~18:00 | 5% | 18.5% |
+| 虚无长廊 (emptyspace1) | 原子 | Lv20~24 | 全天 | 0% | 0% |
+| 丑小鸭世界 (fairytalestar3) | 丑小鸭 | Lv30~34 | 全天 | 5% | 18.5% |
+| 禁闭之门 (fightspace3) | 小星猴 | Lv22~26 | 19:00~20:00 | 0% | 0% |
+| 巨人山脚 (giantcordillera1) | 伊尼 | Lv20 | 全天 | 0% | 0% |
+| 巨人山顶 (giantcordillera5) | 托比 | Lv22~26 | 14:00~18:00 | 5% | 18.5% |
+| 观星海岸 (haikustar1) | 小海兽 | Lv14~18 | 全天 | 5% | 18.5% |
+| 魔术广场 (magicstar1) | 摩么卡 | Lv30~34 | 全天 | 5% | 18.5% |
+| 奇迹谷底 (mantenxiagu1) | 月鸟 | Lv22~26 | 全天 | 5% | 18.5% |
+| 时代广场 (musicstar1) | 路比 | Lv30~34 | 全天 | 5% | 18.5% |
+| 尖叫游乐园 (screampark1) | 小布 | Lv33~37 | 全天 | 5% | 18.5% |
+| 原始林地 (siwude3) | 木羊羊 | Lv14~18 | 全天 | 5% | 18.5% |
+| 章鱼海湾 (starsea1) | 蓝小布 | Lv22~26 | 全天 | 5% | 5% |
+| 星云宝地 (starsea3) | 小雨滴 | Lv10 | 全天 | 0% | 0% |
+| 流沙区域 (suolide2) | 沙克 | Lv14~18 | 全天 | 5% | 18.5% |
+| 水帘洞 (waterhole) | 小鱼儿 | Lv10 | 19:00~20:00 | 0% | 0% |
+| 风车城 (windmillstar1) | 亚伦 | Lv30~34 | 全天 | 5% | 18.5% |
+| 水上都市 (woerte2) | 水冻宝宝 | Lv14~18 | 全天 | 5% | 18.5% |
+| 幽冥大殿 (youanmingzhou2) | 金银童子 | Lv40~44 | 全天 | 10% | 34.4% |
 
 ## 掉落与奖励 (drops and prizes)
 
@@ -249,6 +223,8 @@ often as each of the others. A card's chance a win:
 
 - 阿莫扭蛋机: 50% a 阿莫 the player has not got yet (each as likely), else one of 200 经验、500 经验、100 晶币、200 晶币 (each as likely).
 - 中秋 石锤: one stone in three a word not found yet (each as likely), else any of the 8 words.
+- 我爱冰凌花: a 冰凌花 opened brings one of 100 晶币、200 晶币、500 经验 (each as likely; RECONSTRUCTED).
+- 小独角兽 at its minute: Lv22–26, each as likely (RECONSTRUCTED).
 - 七星 星魂包: 3 星魂 50%、5 星魂 30%、7 星魂 17%、30 星魂 3%.
 - 施瓦辛格's helpers: one or two (50% each) of them, at random.
 - 骑士王座's 占卜: one of the four 骑士, each as likely.

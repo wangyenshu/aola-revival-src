@@ -16,6 +16,7 @@ package mmo.play.scene
    import mmo.play.player.PlayerManagerEvent;
    import mmo.play.player.movable.MovableEvent;
    import mmo.play.player.sceneplayer.PlayerBase;
+   import mmo.play.scene.helper.cilckandhit.ClickAndHitHelper;
    import mmo.play.scene.helper.player.IPlayerGenerator;
    import mmo.revival.RLog;
 
@@ -134,6 +135,9 @@ package mmo.play.scene
                if (!/^et\d+$/.test(d.name) || used[d] || !d.visible) continue;
                if (!(d is MovieClip) || MovieClip(d).totalFrames > 1) continue;
                d.alpha = 0;
+               // A door the scene walks to and acts on itself (ClickAndHitHelper: the 要塞迷宫's exits, aolafight8
+               // and 9) is used: it stays clickable.
+               if (ClickAndHitHelper.instance.isTarget(d)) continue;
                if (d is InteractiveObject) InteractiveObject(d).mouseEnabled = false;
                if (d is DisplayObjectContainer) DisplayObjectContainer(d).mouseChildren = false;
                idleDoors[d] = true;

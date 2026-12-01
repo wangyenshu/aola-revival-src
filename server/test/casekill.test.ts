@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { installBattles, type Msg } from "../src/game/sfs2013/battle.ts";
 import { CASE_KILL, installCaseKill, type CaseKillOwner } from "../src/game/sfs2013/casekill.ts";
-import { makePet, type PetTables } from "../src/game/sfs2013/pets.ts";
+import { makePet, statsOf, type PetTables } from "../src/game/sfs2013/pets.ts";
 import { XIELING, installXieLing, type XieLingOwner } from "../src/game/sfs2013/xieling.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
 
@@ -17,7 +17,14 @@ function setup(rolls: number[] = []) {
   const handlers = new Map<string, XtHandler>();
   const world = { xt: (k: string, h: XtHandler) => (handlers.set(k, h), world), setUserVars: () => {}, setUserVarOnce: () => {} } as unknown as World;
   const o: CaseKillOwner & XieLingOwner = { id: 10001, name: "小奥拉", xingbi: 1000, items: {} } as CaseKillOwner;
-  o.pets = [makePet(tables, 1300, 100, "d", 1), makePet(tables, 1300, 100, "d", 2)];
+  // The same 亚比 each run (a nature and 个体 of its own drawn at random could leave the fight undecided).
+  const steady = (id: number) => {
+    const p = makePet(tables, 1300, 100, "d", id, "坦率");
+    p.iv = [31, 31, 31, 31, 31, 31];
+    p.hp = statsOf(p, tables)[0];
+    return p;
+  };
+  o.pets = [steady(1), steady(2)];
   const clock = { day: "2013-09-13" };
   let seq = 0;
   installBattles(world, { load: async () => o, save: async () => {}, tables: async () => tables, wild: async () => ({}), today: () => clock.day, rng: () => 0.5, now: () => 1_000_000 });

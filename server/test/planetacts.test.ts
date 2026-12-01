@@ -10,7 +10,11 @@ import { FISH_PER_DAY,
   MARBLE,
   SMILE_STAR,
   SKY_LOVE,
+  BEIQI_FILLS,
+  BEIQI_WAIT_MS,
+  PETAL,
   clockText,
+  unicornShown,
   installPlanetActs,
   wildDrop,
   type ActsOwner,
@@ -76,6 +80,8 @@ test("every command the panels send has a handler", () => {
     "PeriodicActiveExtension.91_46", "PeriodicActiveExtension.91_47", "PeriodicActiveExtension.91_48", "PeriodicActiveExtension.91_49",
     "HolidayExtension.20120914_Fu1", "HolidayExtension.20120914_Fu2", "HolidayExtension.20121012_A1", "HolidayExtension.20121012_A2",
     "PeriodicActiveExtension.gofish-1", "PeriodicActiveExtension.gofish-2", "PeriodicActiveExtension.gofish-3",
+    "PeriodicActiveExtension.beiqi-1", "PeriodicActiveExtension.beiqi-2", "PeriodicActiveExtension.beiqi-3",
+    "PeriodicActiveExtension.beanOwner1", "PeriodicActiveExtension.beanOwner2",
     "SynthesizeExtension.57_8", "PeriodicActiveExtension.91_31", "PeriodicActiveExtension.91_32", "PeriodicActiveExtension.91_33",
     "PeriodicActiveExtension.91_34", "PeriodicActiveExtension.91_35", "PeriodicActiveExtension.91_36", "PeriodicActiveExtension.91_37",
     "PeriodicActiveExtension.91_38", "PeriodicActiveExtension.91_39", "PeriodicActiveExtension.91_40",
@@ -248,4 +254,50 @@ test("wild drops: the items the rooms' 亚比 leave after a won fight", () => {
   assert.deepEqual(wildDrop(o, "haikustar4", 706), [["onAmountUpdated", { amount: `2_${MARBLE}_0_2` }]]);
   assert.deepEqual(wildDrop(o, "cloudstar4", 1182), []);
   assert.equal(o.items?.["2"]?.[String(HAMMER)], 1);
+});
+
+test("贝琪的滑翔翼油箱: five fills ten minutes apart bring 贝琪, then the box is gone", async () => {
+  const s = setup();
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beiqi-1"), "beiqi-1"), { eg: false });
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beiqi-2"), "beiqi-2"), { oil: 0, lt: 0 });
+  for (let i = 1; i <= BEIQI_FILLS; i++) {
+    assert.equal(s.answer(await s.call("PeriodicActiveExtension.beiqi-3"), "beiqi-3").ge, i === BEIQI_FILLS);
+    if (i < BEIQI_FILLS) {
+      assert.equal(s.answer(await s.call("PeriodicActiveExtension.beiqi-3"), "beiqi-3").ge, false, "ten minutes first");
+      assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beiqi-2"), "beiqi-2"), { oil: i, lt: 600 });
+      s.clock.now += BEIQI_WAIT_MS;
+    }
+  }
+  assert.deepEqual(s.given, [896]);
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beiqi-1"), "beiqi-1"), { eg: true });
+  s.clock.now += BEIQI_WAIT_MS;
+  assert.equal(s.answer(await s.call("PeriodicActiveExtension.beiqi-3"), "beiqi-3").ge, false, "once");
+});
+
+test("我爱冰凌花: five 花瓣 open a 冰凌花, the third brings 萝莉豆; the petals drop from the 圣诞袜小兔 line", async () => {
+  const s = setup({ rng: [0, 0.5, 0.4] });
+  assert.equal(s.answer(await s.call("PeriodicActiveExtension.beanOwner2"), "beanOwner2").s, -1, "no petals");
+  for (let i = 0; i < 15; i++) wildDrop(s.owner, i % 2 ? "bingxuestar1" : "bingxuestar3", i % 2 ? 732 : 734);
+  assert.equal(s.item(PETAL), 15);
+  const r1 = await s.call("PeriodicActiveExtension.beanOwner2");
+  assert.deepEqual(s.answer(r1, "beanOwner2"), { s: 0, e: false });
+  assert.equal(s.owner.score, 100);
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beanOwner1"), "beanOwner1"), { c: 1 });
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beanOwner2"), "beanOwner2"), { s: 1, e: false });
+  assert.equal(s.owner.score, 300);
+  // (500 经验, s 2, goes to the first 亚比: battle.ts gainExp, its tables not in this test.)
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beanOwner2"), "beanOwner2"), { s: 1, e: true });
+  assert.equal(s.owner.score, 500);
+  assert.deepEqual(s.given, [745]);
+  assert.equal(s.item(PETAL), 0);
+  assert.deepEqual(s.answer(await s.call("PeriodicActiveExtension.beanOwner1"), "beanOwner1"), { c: 0 }, "the three close again");
+});
+
+test("小独角兽 is out at minutes 0, 5, 10 … and the minute after", () => {
+  const at = (h: number, m: number, sec = 0) => Date.UTC(2013, 0, 25, h, m, sec);
+  assert.equal(unicornShown(at(2, 0)), true);
+  assert.equal(unicornShown(at(2, 1, 59)), true);
+  assert.equal(unicornShown(at(2, 2)), false);
+  assert.equal(unicornShown(at(2, 4, 59)), false);
+  assert.equal(unicornShown(at(2, 35, 30)), true);
 });

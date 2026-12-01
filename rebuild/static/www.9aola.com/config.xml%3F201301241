@@ -331,7 +331,7 @@
       <r desc="狂欢街" ms="amusementpark" mu="music/yabiexhibition.mp3" nm="youleyuan" rm="youleyuan" swf="scene/youleyuan"/>
       <r desc="QQ星酸牛奶乐园" ms="amusementpark" mu="music/yabiexhibition.mp3" nm="milkpark" rm="milkpark" swf="scene/milkpark"/>
       <!--奥拉大战-->
-      <!--r nm="aolafight1" rm="aolafight1" swf="scene/aolafight1" desc="奥拉大战遗址" mu="music/aolafight.mp3" ms="aolafight"/>
+      <r nm="aolafight1" rm="aolafight1" swf="scene/aolafight1" desc="奥拉大战遗址" mu="music/aolafight.mp3" ms="aolafight"/>
       <r nm="aolafight2" rm="aolafight2" swf="scene/aolafight2" desc="陆军战斗遗址" mu="music/aolafight.mp3" ms="aolafight"/>
       <r nm="aolafight3" rm="aolafight3" swf="scene/aolafight3" desc="空军基地遗址" mu="music/aolafight.mp3" ms="aolafight"/>
       <r nm="aolafight4" rm="aolafight4" swf="scene/aolafight4" desc="可帕斯基地遗址" mu="music/aolafight.mp3" ms="aolafight"/>
@@ -340,7 +340,7 @@
       <r nm="aolafight7" rm="aolafight7" swf="scene/aolafight7" desc="实验室遗址" mu="music/aolafight.mp3" ms="aolafight"/>
       <r nm="aolafight8" rm="aolafight8" swf="scene/aolafight8" desc="要塞迷宫遗址A" mu="music/aolafight.mp3" ms="aolafight"/>
       <r nm="aolafight9" rm="aolafight9" swf="scene/aolafight9" desc="要塞迷宫遗址B" mu="music/aolafight.mp3" ms="aolafight"/>
-      <r nm="aolafight10" rm="aolafight10" swf="scene/aolafight10" desc="要塞核心遗址" mu="music/aolafight.mp3" ms="aolafight"/-->
+      <r nm="aolafight10" rm="aolafight10" swf="scene/aolafight10" desc="要塞核心遗址" mu="music/aolafight.mp3" ms="aolafight"/>
       <!--下水道迷宫-->
       <r desc="下水道迷宫" ms="" mu="music/yabiexhibition.mp3" nm="sewermaze1" rm="sewermaze1" swf="scene/sewermaze1"/>
       <r desc="下水道迷宫" ms="" mu="music/yabiexhibition.mp3" nm="sewermaze2" rm="sewermaze2" swf="scene/sewermaze2"/>
@@ -614,7 +614,7 @@
       <r desc="毛毛飞天记" game="1" ms="" nm="gamePenguin" owner="siwude1" rm="gamePenguin" swf="game/penguin"/>
       <r desc="猜灯谜" game="1" ms="" nm="gameGuess" owner="room1" rm="gameGuess" swf="lanternsfestival/guessgame"/>
       <r desc="亚比连连看" game="1" ms="" nm="gameLlk" owner="amusementpark" rm="gameLlk" swf="game/gamellk"/>
-      <!--r nm="gamePigBoat" rm="gamePigBoat" owner="aolafight2" game="1" swf="game/pigboat" desc="海底大作战" ms=""/-->
+      <r nm="gamePigBoat" rm="gamePigBoat" owner="aolafight2" game="1" swf="game/pigboat" desc="海底大作战" ms=""/>
       <r desc="舞动全星" game="1" ms="" nm="gameDance" owner="amusementpark" rm="gameDance" swf="game/dance"/>
       <r desc="张灯结彩" game="1" ms="" nm="gameMakelantern" owner="room1" rm="gameMakelantern" swf="game/makelantern"/>
       <r desc="团团圆圆" game="1" ms="" nm="gameMakeGulePudding" owner="youleyuan" rm="gameMakeGulePudding" swf="game/makegulepudding"/>

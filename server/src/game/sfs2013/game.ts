@@ -34,7 +34,7 @@ import { KeyedLocks } from "../../core/locks.ts";
 import { ANCHORED_BEFORE } from "../../core/clock.ts";
 import { adoptRecord, fileProblem, jsonBytes, playerFile, rolesOf, SAVE_RECORD_MAX, type SaveFile } from "./saves.ts";
 import { installSocial } from "./social.ts";
-import { installTasks, isQuestItem, questReward, registerTaskTables, robotVar, settleTasks, type RobotRecord, type TaskTables, type UserTaskRec } from "./tasks.ts";
+import { installTasks, isDoing, isQuestItem, questReward, registerTaskTables, robotVar, settleTasks, type RobotRecord, type TaskTables, type UserTaskRec } from "./tasks.ts";
 import { EMPTY_PMDATA, type PmData } from "./pmdata.ts";
 import { installPetCards } from "./petcards.ts";
 import { installHouse, houseOf, usedUp, type HouseRecord, type Visits } from "./house.ts";
@@ -46,6 +46,7 @@ import { installParkour, type ParkourRankRow, type ParkourRec } from "./parkour.
 import { installMiniGames, type LimitBombRec, type LimitBombRow } from "./minigames.ts";
 import { installPlanetActs } from "./planetacts.ts";
 import { installStarshine, STARSHINE_ITEM_ROWS, type StarshineRec } from "./starshine.ts";
+import { installXingNuo, XINGNUO_ITEM_ROWS, type XingNuoRec } from "./xingnuo.ts";
 import { installLaterQuests } from "./laterquests.ts";
 import { installZodiac, type ZodiacRec } from "./zodiac.ts";
 import { installYaxi, YAXI_ITEM_ROWS, type BeethovenRec, type MermaidRec, type OdeRec, type TaibaiRec } from "./yaxi.ts";
@@ -74,10 +75,11 @@ import { HOLYMELEE_ITEM_ROWS, installHolyMelee, type HolyMeleeRec, type HolyMele
 import { HONGMING_ITEM_ROWS, hongMingGame, installHongMing, type HongMingRec } from "./hongming.ts";
 import { TWINMECHA_ITEM_ROWS, installTwinMecha, type TwinMechaRec } from "./twinmecha.ts";
 import { installDomain, type DomainRec } from "./domain.ts";
+import { installAolaFight, type AolaFightRec } from "./aolafight.ts";
 import { installMagicClass, type MagicClassRec } from "./magicclass.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
-import { installClockStar } from "./clockstar.ts";
+import { installClockStar, zefenScore } from "./clockstar.ts";
 import { fuseCollect, fuseState, installYabiStudy, type LabDeps, type LabRec } from "./yabistudy.ts";
 import { endModParty, installMods, stashModPets, type ModRec } from "./mods.ts";
 import { sceneOfRoom, World, type XtContext } from "./server.ts";
@@ -99,6 +101,8 @@ import { isGiftBag, openGiftBag, openHeldGiftBags } from "./giftbags.ts";
 export interface UserRecord {
   id: number;
   name: string;
+  /** Until when one who is no 蓝宝骑士 may ride (坐骑体验: 欢乐越野's last step). */
+  rideTrial?: number;
   /** Worn clothes, as the "avatar" user variable carries them ("id;id;…"). */
   avatar?: string;
   createdAt?: string;
@@ -132,7 +136,10 @@ export interface UserRecord {
   robot?: RobotRecord;
   /** 晶币 won in mini games today. */
   gameCoins?: { day: string; n: number };
-  /** Fights asked for today with a 亚比 that comes out once a day only so often (70_6): race -> times. */
+  /**
+   * Fights asked for today with a 亚比 that comes out once a day only so often (70_6): race -> times;
+   * "once<type>" -> 1 for the once-a-day fights of 54e_4 (type 0: 水帘洞's 小鱼儿).
+   */
   dailyFights?: { day: string; n: Record<string, number> };
   /** 星币 (UserInfo.xingbi) and 晶豆 (a later currency: 极限轰炸 pays it; the toolbox shows it). */
   xingbi?: number;
@@ -159,6 +166,8 @@ export interface UserRecord {
   wnk?: WnkRec;
   /** 星辉之城's 火星诺, 水星诺 and 数码星诺 (starshine.ts). */
   starshine?: StarshineRec;
+  /** 星辉之城's 圣灵星诺, 木星诺, 机械星诺, 电星诺, 冰星诺 and 星诺守护 (xingnuo.ts). */
+  xingnuo?: XingNuoRec;
   /** 天启之心's quests: where their 光明 / 黑暗 scale stands (laterquests.ts). */
   apocScale?: number;
   /** 天界十二宫 (zodiac.ts): the 天神 taken, the week's 试炼. */
@@ -195,6 +204,8 @@ export interface UserRecord {
   hongming?: HongMingRec;
   /** 地盘争夺赛 (domain.ts, January 2013): the 宝箱 of the day, a 超级奖励 to be caught. */
   domain?: DomainRec;
+  /** 达斯特要塞's rooms (aolafight.ts). */
+  aolafight?: AolaFightRec;
   /** 密语魔法教室's 魔法脆脆多 (magicclass.ts, July 2013): the games of the day, the 密语魔法. */
   magicClass?: MagicClassRec;
   /** 双生王国's 双生机甲 (twinmecha.ts): the free tries used today. */
@@ -215,6 +226,8 @@ export interface UserRecord {
   gameLevels?: Record<string, number>;
   /** 大战TT兔's 积分 (game/chocolaterabbit) and whether 糖糖 was taken for them. */
   ttRabbit?: { jifen: number; got?: boolean };
+  /** 泽分进化 asked by 飞越时间海, till its score comes (clockstar.ts). */
+  zefenAsk?: { pid: number; at: number };
   /** 列卡捕鸟's 积分 (game/eatbird): all, those won on day, the day 列卡 was last taken. */
   eatBird?: { jifen: number; day?: string; today?: number; taken?: string };
   /** Wins left of the 经验器, 学习器, 寻宝雷达 and 自动战斗仪 used (petitems.ts). */
@@ -748,7 +761,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1030,6 +1043,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     const bird = game === EAT_BIRD_GAME ? eatBirdJifen(rec, points) : undefined;
     // 莫奈的强者之路's 经验 试炼 of this game (hongming.ts).
     hongMingGame(rec, game, points, emu.clock.today());
+    // 飞越时间海's 进化泽分模式: its score brings the 泽分 asked of it (clockstar.ts).
+    if (rec.zefenAsk) zefenScore(world, ctx, rec, await tables(), game, points, emu.clock.now().getTime());
     await save(rec);
     if (coins > 0) ctx.reply({ score: rec.score }, "onScoreUpdated");
     ctx.reply(
@@ -1476,6 +1491,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
         out.push(["onScoreUpdated", { score: rec.score }]);
       }
       if (rw.jingdou) rec.jingdou = Math.min(MONEY_MAX, (rec.jingdou ?? 0) + rw.jingdou);
+      // 坐骑体验: days of riding for one who is no 蓝宝骑士, from now or from the end of those he has.
+      if (rw.rideDays) rec.rideTrial = Math.max(rec.rideTrial ?? 0, emu.clock.now().getTime()) + rw.rideDays * 86_400_000;
       const first = rec.pets?.[0];
       if (rw.petExp && first && speciesOf(t, first.race)) {
         out.push(...(gainExp(t, first, rw.petExp).msgs as [string, Record<string, unknown>][]));
@@ -1483,12 +1500,15 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       for (const [type, ids] of Object.entries(rw.items ?? {})) {
         const bag = ((rec.items ??= {})[type] ??= {});
         for (const [id, n] of Object.entries(ids)) {
+          // Clothes (bag 0) once: 欢乐越野's 乐字帽子 only to one who has none.
+          if (type === "0" && (bag[id] ?? 0) > 0) continue;
           bag[id] = (bag[id] ?? 0) + n;
           out.push(["onAmountUpdated", { amount: `${type}_${id}_0_${n}` }]);
         }
       }
-      if (rw.vipPet && rec.vip && speciesOf(t, rw.vipPet)) {
-        const pet = newPet(rec, t, rw.vipPet, 1, today());
+      for (const race of [rw.vipPet && rec.vip ? rw.vipPet : 0, rw.pet ?? 0]) {
+        if (!race || !speciesOf(t, race)) continue;
+        const pet = newPet(rec, t, race, 1, today());
         if ((rec.pets ??= []).length < 6) {
           rec.pets.push(pet);
           out.push(["2201", { pm: detailOf(pet, rec, t) }]);
@@ -1533,7 +1553,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     const pet = (rec.pets ?? []).find((p) => p.id === (Number(ctx.params.pmId) | 0));
     const ride = pet ? RIDE[pet.race] : undefined;
     if (!pet || !ride) return ctx.reply({ succ: false, msg: "这只亚比还不能骑乘哦！" }, "54_12");
-    if (!rec.vip) return ctx.reply({ succ: false, msg: "只有蓝宝骑士才能骑乘亚比哦！" }, "54_12");
+    if (!rec.vip && !((rec.rideTrial ?? 0) > emu.clock.now().getTime())) return ctx.reply({ succ: false, msg: "只有蓝宝骑士才能骑乘亚比哦！" }, "54_12");
     if (pet.level < ride[2]) return ctx.reply({ succ: false, msg: `要到${ride[2]}级才能骑乘哦！` }, "54_12");
     riding.set(rec.name, { pmId: pet.id, cloth: ride[0] });
     world.setUserVars(ctx.session, { avatar: wornWithRide(rec), c: wornWithRide(rec), ms: `ride;${ride[1]}` });
@@ -1767,6 +1787,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   });
   // 星辉之城's trials of 2013 (火星诺, 水星诺, 数码星诺): starshine.ts.
   installStarshine(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 星辉之城's 星诺 of March 2013 after those (圣灵, 木, 机械, 电, 冰; 太阳 and 月亮): xingnuo.ts.
+  installXingNuo(world, { load: me, save: (o) => save(o as UserRecord), tables, today, now: () => emu.clock.now().getTime() });
   // 天启之心's quests' 光明 / 黑暗 scale: laterquests.ts.
   installLaterQuests(world, { load: me, save: (o) => save(o as UserRecord) });
   // 天界十二宫's 天神 and 试炼: zodiac.ts.
@@ -1870,12 +1892,21 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installRedFeather(world, { load: me, save: (o) => save(o as UserRecord), tables });
   // 地盘争夺赛 (January 2013; its game game/zillionaire2): domain.ts.
   installDomain(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
+  // 达斯特要塞's rooms (奥拉大战, 2011): aolafight.ts.
+  installAolaFight(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    tables,
+    today,
+    // 扑朔迷离的地图 (973): the 实验室用品 cupboard is the quest's while 974–976 are being done.
+    questBusy: (o, id) => id === 2 && [974, 975, 976].some((s) => isDoing(o as UserRecord, s)),
+  });
   // 密语魔法教室's 魔法脆脆多 (July 2013; its game game/magicccd): magicclass.ts.
   installMagicClass(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // 双生王国's 双生机甲 (January 2014; its 兑换 of 57_8): twinmecha.ts.
   installTwinMecha(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
-  installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables });
+  installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime() });
 
   // 黑星堡垒 (viparena, VipArenaClient, VipTowerExtension): the floors one has reached and passed
   // (VipArenaLevelManager). Floor n is reached on entering its first room (viparena1, 4, 7) and
@@ -2200,6 +2231,21 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     rec.dailyFights.n[race] = count;
     await save(rec);
     ctx.reply({ count });
+  });
+  // 水帘洞's 小鱼儿 (scene/waterhole LittleFish, once the wild 亚比 module tells it to come out at
+  // 19:00): PetExtension2 54e_3 {type: 0} -> {canFight}, whether today's fight is still to be had;
+  // 54e_4 {type: 0} as the player clicks it to fight (its "cmdCheckPetFightOneDaily" and
+  // "cmdSetPetFightOneDaily"). Once a day ("每天晚上7点…水帘洞", 4399's answer of April 2011).
+  world.xt("PetExtension2.54e_3", async (ctx) => {
+    const rec = await me(ctx);
+    const key = "once" + (Number(ctx.params.type) | 0);
+    ctx.reply({ canFight: !(rec.dailyFights?.day === today() && rec.dailyFights.n[key]) });
+  });
+  world.xt("PetExtension2.54e_4", async (ctx) => {
+    const rec = await me(ctx);
+    if (rec.dailyFights?.day !== today()) rec.dailyFights = { day: today(), n: {} };
+    rec.dailyFights.n["once" + (Number(ctx.params.type) | 0)] = 1;
+    await save(rec);
   });
   // 家具店's 安娜 asks whether the 我的荣誉 present is waiting (70_14 {} -> {showup}); the
   // present is given in the 家园's 我的荣誉, so none here. Statistics (HolidayExtension 74_1

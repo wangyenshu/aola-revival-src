@@ -29,6 +29,16 @@ test("终极麦斗王's team: its last 亚比 gives the 麦斗猪蛋", async () 
   assert.equal(BOSS_EGGS[11516], 520);
 });
 
+test("终极麦斗王 with 猪阿饼 and 猪阿酱, 多古拉伯爵 with two Lv100 南瓜车车: all at once, whoever asks", async () => {
+  const { BOSS_TOGETHER, BOSS_NICKS, guardianSpecies, togetherLead } = await import("../src/game/sfs2013/battle.ts");
+  const t = { species: { 523: {}, 514: {}, 516: {}, 1514: {}, 1516: {}, 1267: {} } } as never;
+  assert.deepEqual([14523, 11514, 11516].map((id) => guardianSpecies(t, id)), [523, 514, 516]);
+  assert.equal(BOSS_NICKS[14523], "终极麦斗王");
+  assert.deepEqual([togetherLead(14523), togetherLead(11516), togetherLead(11267), togetherLead(10469)], [14523, 14523, 11267, undefined]);
+  assert.deepEqual(BOSS_TOGETHER[11267], [[1263, 100], [1263, 100]]);
+  assert.equal(guardianLevel(11267, 0), 100); // one form now
+});
+
 test("蓝羽灵者: three forms from its panel, the 小羽灵蛋 only for its last", async () => {
   const { BOSS_EGGS } = await import("../src/game/sfs2013/battle.ts");
   assert.deepEqual([guardianLevel(31394, 0), guardianLevel(21394, 1), guardianLevel(11394, 2)], [60, 80, 100]);

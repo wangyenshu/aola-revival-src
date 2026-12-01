@@ -125,6 +125,14 @@ package mmo.petfightnew
       public function startFight(type:int, canCatch:Boolean = false, params:Object = null):void
       {
          params = params || {};
+         // FIGHT_WITH_RARE__PET (15): a 亚比 at the level asked (前进吧！木星诺！'s 木星诺, 21481 Lv60), as the
+         // 2013 PetFightService.fightWithRarePet: startPKWithRobot, not 54_22.
+         if (type == 15)
+         {
+            FightPanel.titleView = params.commonTitleView as DisplayObject;
+            PetClient2.instance.startPKWithRobot(int(params.raceId), int(params.level), true, params.id == undefined ? -1 : int(params.id));
+            return;
+         }
          // The later panels' commonTitleView (旋风桑吉's rounds to its 秒杀): shown on the battle
          // screen, not sent.
          FightPanel.titleView = params.commonTitleView as DisplayObject;

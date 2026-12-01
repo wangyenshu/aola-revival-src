@@ -25,7 +25,9 @@ package mmo.tasktransport
     */
    public class TaskTransportService extends EventDispatcher implements ITaskTransportService
    {
-      private var panel:Sprite;
+      // One for every instance: the scripts that ask several times at once (三个 initiallers of 初入艺术之都 on
+      // one step) get one panel, which 稍后再去 closes.
+      private static var panel:Sprite;
 
       public function TaskTransportService()
       {

@@ -765,8 +765,9 @@ package mmo.control
                      if (pr == null) return "none";
                      pr.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
                      return "ok";
-                  case "where":
+                  case "place":
                      // Where the first object of that name is: its place, its place on the stage, its parent (tests/e2e).
+                     // ("where", below, gives the middle of what it draws, as the scenarios click it.)
                      var wh:DisplayObject = LayerManager.stage ? findNamed(LayerManager.stage, arg) : null;
                      if (wh == null) return "none";
                      var gp:Point = wh.localToGlobal(new Point(0, 0));
