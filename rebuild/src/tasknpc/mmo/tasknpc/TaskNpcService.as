@@ -649,6 +649,7 @@ package mmo.tasknpc
             return;
          }
          var hit:XMLList = FreeTalkData.TALKS.t.(@k == name);
+         if (hit.length() == 0) hit = VideoTalks.FREE.t.(@k == name);
          if (hit.length() == 0)
          {
             RLog.log("tasknpc: no conversation named " + name);

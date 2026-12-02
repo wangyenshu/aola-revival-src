@@ -166,12 +166,30 @@ package mmo.taskpanelnew
             case 637: return [3000, 1500, 40, 0];
             case 665: return [2000, 1500, 30, 0];
             case 687: return [1500, 2000, 40, 0];
+            case 1183: return [1500, 1000, 30, 0];
+            case 41: return [1000, 300, 60, 0];
+            case 105: return [800, 800, 60, 0];
+            case 696: case 718: case 720: case 1351: case 433: return [800, 800, 0, 0];
+            case 204: case 211: return [800, 800, 60, 0];
+            case 1047: case 1072: return [1000, 0, 30, 0];
+            case 1052: return [1500, 1000, 30, 0];
+            case 882: return [2000, 1000, 40, 0];
+            case 886: return [1500, 2500, 40, 0];
+            case 710: return [1500, 1000, 0, 0];
+            case 902: return [2000, 1000, 40, 0];
+            case 1174: return [1500, 1000, 30, 0];
+            case 1648: return [1000, 700, 30, 0];
+            case 1684: return [2000, 1000, 40, 0];
+            case 1691: return [2500, 1500, 40, 0];
+            case 1698: return [1500, 1000, 30, 0];
+            case 1335: return [1500, 500, 30, 0];
+            case 1659: return [2500, 1500, 40, 0];
             case 153: return [2000, 500, 100, 0];
             case 1068: case 1434: case 1446: case 1477: return [10000, 0, 50, 100];
             case 1986: case 3022: case 3049: case 3062: case 3079: case 3091: return [2500, 1500, 40, 0];
             case 3108: case 3121: case 3132: case 3148: case 3174: return [3000, 2000, 50, 0];
             case 3191: case 3208: case 3232: case 3252: return [5000, 3000, 50, 0];
-            case 135: case 140: case 150: case 840: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
+            case 135: case 140: case 150: case 840: case 1000: case 1279: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
          }
          return [5000, 3000, 80, 0];
       }

@@ -67,6 +67,9 @@ package mmo.task140
       override protected function refresh():void
       {
          var s:String = scene;
+         // 米娜 sells 亚比球 again while the 朵朵兔 is still to be caught (144, 145): a player who bought too few, or
+         // threw them all, is not stuck (RECONSTRUCTED: the copy scenes of 2011 kept no shop of their own).
+         if ((step == 144 || step == 145) && (s == "toolshopcopy" || s == "toolshop")) minaSells(s);
          switch (step)
          {
             case 142:
@@ -81,17 +84,7 @@ package mmo.task140
                   </config>);
                break;
             case 143:
-               if (s == "toolshopcopy" || s == "toolshop")
-               {
-                  var mina:int = s == "toolshopcopy" ? 301 : 3;
-                  var x:XML = <config>
-                        <context npcId="301" str="买亚比球就来找我吧！">
-                           <choice str="好的。" action="t143_buy"/>
-                        </context>
-                     </config>;
-                  x.context.@npcId = mina;
-                  setTalk(mina, x);
-               }
+               if (s == "toolshopcopy" || s == "toolshop") minaSells(s);
                break;
             case 144:
                if (s == "yabistudy") beirut("144", <config>
@@ -201,6 +194,19 @@ package mmo.task140
          return 0;
       }
 
+      /** 米娜's offer of 亚比球 (her line of the December 2011 walkthrough), as often as the player likes. */
+      private function minaSells(s:String):void
+      {
+         var mina:int = s == "toolshopcopy" ? 301 : 3;
+         var x:XML = <config>
+               <context npcId="301" str="买亚比球就来找我吧！">
+                  <choice str="好的。" action="t143_buy"/>
+               </context>
+            </config>;
+         x.context.@npcId = mina;
+         setTalk(mina, x);
+      }
+
       private function buyBalls():void
       {
          var mina:int = scene == "toolshopcopy" ? 301 : 3;
@@ -212,7 +218,9 @@ package mmo.task140
                   </context>
                </config>);
          };
-         if (ballsOwned() >= 5)
+         // At 143 the step is done once 5 are had; later (144, 145) she sells 5 more each time.
+         var buying:Boolean = step == 143;
+         if (buying && ballsOwned() >= 5)
          {
             done();
             return;
@@ -222,7 +230,8 @@ package mmo.task140
             svc.logSourceKey("task143");
             svc.buy(new BuyMaterialInfo(2, BALL, 5, 1), function(ok:Boolean):void
             {
-               if (ok) done();
+               if (ok && buying) done();
+               else if (ok) minaSells(scene);
             });
          });
       }

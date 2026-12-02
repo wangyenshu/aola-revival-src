@@ -96,9 +96,10 @@ export const STEP_RULES: Record<number, { type: number; param: string }> = {};
 /**
  * 道具 a quest's script hands out (GatherClient.collectItem) for a later script to look for, with no step waiting
  * for it: 再遇菲莉's 夜光镜 (293), picked up in 菲莉基地 (aolafight5), which 拯救机械八爪鱼 (970) asks for at the 宝箱;
- * 摩格的三个愿望's 火炉零件 (118), picked up in the 火山山脚, whose script then says its step (291) is done.
+ * 摩格的三个愿望's 火炉零件 (118), picked up in the 火山山脚, whose script then says its step (291) is done;
+ * 手绘礼物's paper and pen (392, 393), which 多克特 gives back (taskext/task1335).
  */
-export const QUEST_PICKUPS = new Set([293, 118]);
+export const QUEST_PICKUPS = new Set([293, 118, 392, 393]);
 
 export function isQuestItem(id: number): boolean {
   if (QUEST_PICKUPS.has(id)) return true;
@@ -272,6 +273,10 @@ export const STEP_GIFTS: Record<number, [number, number][]> = {
   // 沃尔特的水怪！闪光的真相: three 光片鱼 (59) handed to 雷米 for his 望远镜 (110), which the script wants at 247 (its
   // panel there shows "1 个 望远镜").
   264: [[59, -3], [110, 1]],
+  // 新春越野: the 彩虹颜料 put into the 欢乐红包 beside 猫王艾维斯 (its panel: "把一个彩虹颜料放到…里去").
+  1017: [[200, -1]],
+  // 布拉德的求知欲: the three 冰封植物 (8-10) given to 布拉德.
+  43: [[8, -1], [9, -1], [10, -1]],
 };
 
 /**
@@ -299,10 +304,46 @@ export const STEP_REWARDS: Record<number, QuestReward> = {
   858: { items: { "2": { 178: 2 } } },
   859: { items: { "2": { 224: 4, 225: 4 } } },
   860: { rideDays: 1 },
+  // 初识异空间: 米娜's 脉冲光刃 (147, the tool for 炎冰), as her script shows it given.
+  107: { items: { "0": { 147: 1 } } },
+  // 勇士羽翼: the 黄金羽翼 (clothes 97) as the wing is found, to be worn for 215.
+  213: { items: { "0": { 97: 1 } } },
+  // 愚人派对: the 捣蛋鬼's 奇怪的发型, 脸型, 左耳 and 右耳, as 依依, 米娜 and 安娜 show them (taskext/task1174).
+  1176: { items: { "2": { 347: 1 } } },
+  1179: { items: { "2": { 348: 1 } } },
+  1181: { items: { "2": { 349: 1, 350: 1 } } },
+  // 新春越野 (taskext/task1000): its 欢乐红包; the 一星龙珠 of its first panel only to one who has none, the 乐字灯笼 once,
+  // a 福字挂饰 for the 剪纸, and at the end the 蓝宝石坐骑卡 with a day of 坐骑体验.
+  1001: { items: { "2": { 280: 1 } }, unique: true },
+  1002: { items: { "2": { 30: 1 } } },
+  1003: { petExp: 100, items: { "2": { 315: 1 } } },
+  1004: { items: { "2": { 32: 1, 317: 1 } } },
+  1005: { petExp: 500, items: { "2": { 316: 1 } } },
+  1006: { score: 200, items: { "2": { 318: 3, 331: 1 } } },
+  1007: { items: { "2": { 162: 10 } } },
+  1008: { items: { "2": { 32: 3, 314: 1 } } },
+  1009: { items: { "2": { 60: 2 } } },
+  1010: { petExp: 1000, items: { "2": { 315: 3 } } },
+  1011: { items: { "2": { 67: 3, 314: 3, 318: 5, 331: 1 } } },
+  1012: { items: { "2": { 317: 1, 61: 1 } } },
+  1013: { items: { "2": { 68: 1 } } },
+  1014: { items: { "4": { 33: 5 } } },
+  1015: { petExp: 2000, items: { "2": { 316: 5 } } },
+  1016: { score: 2000, items: { "0": { 561: 1 }, "2": { 318: 8, 331: 2 } } },
+  1017: { items: { "2": { 317: 5 } } },
+  1018: { items: { "2": { 68: 3 } } },
+  1019: { petExp: 1000, items: { "2": { 315: 3 } } },
+  1020: { score: 1500, items: { "2": { 314: 3 } } },
+  1021: { items: { "2": { 317: 3, 318: 10, 61: 5, 331: 2 } } },
+  1022: { score: 2000 },
+  1023: { items: { "1": { 153: 1 } } },
+  1024: { items: { "2": { 178: 3 } } },
+  1025: { score: 2000, petExp: 1000 },
+  1026: { petExp: 10000, score: 3000, rideDays: 1, items: { "2": { 176: 1, 318: 15, 331: 1, 330: 2 } } },
 };
 
 /** Quests to be done once a day: finished on an earlier day (China time), they can start again (欢乐越野). */
-export const DAILY_QUESTS = new Set([840]);
+export const DAILY_QUESTS = new Set([840, 1000]);
 
 /** The daily quests finished before today start afresh (their steps forgotten). */
 export function renewDaily(rec: TaskOwner, now: number): boolean {
@@ -333,6 +374,8 @@ export interface QuestReward {
   pet?: number;
   /** Days of riding for one who is no 蓝宝骑士 (坐骑体验). */
   rideDays?: number;
+  /** Its items only to one who has none of them (新春越野's 一星龙珠). */
+  unique?: boolean;
 }
 
 /** 流星碎片, the third thing of every 任务奖励. */
@@ -432,8 +475,48 @@ export const QUEST_REWARDS: Record<number, QuestReward> = {
   665: reward(2000, 1500, 30),
   // 费尔区's 我的伙伴烈焰鸟.
   687: reward(1500, 2000, 40),
+  // 初识异空间 (2011): its panel's 800 / 800 / 60 (the 脉冲光刃 of it comes from 米娜: STEP_REWARDS).
+  105: reward(800, 800, 60),
+  // The quests no video shows (tools/task_supplement_2012.py): their end panels' 任务奖励 (亚比经验 and 晶币 for
+  // 贝鲁特's lessons and 亚比收集计划; 亚比精英赛's panel shows none, its prizes being the 精英赛's own).
+  696: { petExp: 800, score: 800 },
+  718: { petExp: 800, score: 800 },
+  720: { petExp: 800, score: 800 },
+  1351: { petExp: 800, score: 800 },
+  433: { petExp: 800, score: 800 },
+  204: reward(800, 800, 60),
+  1279: {},
+  // 勇士羽翼: 800 / 800 / 60 (its 黄金羽翼 comes at 213: STEP_REWARDS).
+  211: reward(800, 800, 60),
+  // 绯雪's 绯雪的烦恼 and 爱心天使协会 (经验 1000, 流星碎片 30) and 受伤的小亚比.
+  1047: reward(1000, 0, 30),
+  1072: reward(1000, 0, 30),
+  1052: reward(1500, 1000, 30),
+  // 库多兽抓鱼 and 沙克种树 (its end panel's first 任务奖励).
+  882: reward(2000, 1000, 40),
+  886: reward(1500, 2500, 40),
+  // 马赫的战备材料: 1500 / 1000 and a 先锋小子 (139).
+  710: { ...reward(1500, 1000, 0), pet: 139 },
+  // 海底世界.
+  902: reward(2000, 1000, 40),
+  // 愚人派对.
+  1174: reward(1500, 1000, 30),
+  // 咪卡's 失踪的小动物, 危险动物入侵？ and 神奇的小动物 (its 小猫幼仔: zoo animal 5, a baby: type 12, 10000 + race).
+  1648: reward(1000, 700, 30),
+  1684: reward(2000, 1000, 40),
+  1691: { ...reward(2500, 1500, 40), items: { ...reward(2500, 1500, 40).items, "12": { 10005: 1 } } },
+  // 依依的时装梦想.
+  1698: reward(1500, 1000, 30),
+  // 手绘礼物 and 冰拳之王.
+  1335: reward(1500, 500, 30),
+  1659: reward(2500, 1500, 40),
+  // 布拉德的求知欲 (2011): its panel's 1000 / 300 / 60; its 植物挂画 is not in the 2013 tables.
+  41: reward(1000, 300, 60),
+  // 艺术之都's 浮云兄弟的往事.
+  1183: reward(1500, 1000, 30),
   // 哈米乐园's 欢乐越野: its end panel shows no 任务奖励 (its 欢乐袜子 give theirs: STEP_REWARDS).
   840: {},
+  1000: {},
   ...Object.fromEntries([1068, 1434, 1446, 1477].map((q) => [q, reward(10000, 0, 50, 100)])),
   ...Object.fromEntries([1986, 3022, 3049, 3062, 3079, 3091].map((q) => [q, reward(2500, 1500, 40)])),
   ...Object.fromEntries([3108, 3121, 3132, 3148, 3174].map((q) => [q, reward(3000, 2000, 50)])),

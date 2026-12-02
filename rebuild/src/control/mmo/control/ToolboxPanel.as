@@ -256,7 +256,9 @@ package mmo.control
             }
          }
          catch (e:Error) { RLog.error("toolbox scene", e); }
-         return null;
+         // A place of the picker by its name (达斯特要塞, 哈米乐园 …), which no room is called.
+         var named:String = PlacePicker.sceneByTitle(q);
+         return named && cfg.getSceneSwf(named) ? named : null;
       }
 
       private var musicIn:TextField;

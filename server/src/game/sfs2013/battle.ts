@@ -4458,6 +4458,8 @@ export interface ActFight {
   hurt?: { rounds: number; hp: number; keep?: (o: PetOwner, dealt: number) => void };
   /** 秒杀 after this round (Battle.deadline). */
   deadline?: number;
+  /** The 亚比 may be caught (魔方迷宫's 橙色方块: magiccube.ts). */
+  catchable?: boolean;
 }
 export type ActFightSpec = (ctx: XtContext, o: PetOwner, t: PetTables) => Promise<ActFight | string> | ActFight | string;
 const ACT_FIGHTS = new WeakMap<World, Map<number, ActFightSpec>>();
@@ -5385,7 +5387,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       // 武神服装: the generals of 武神大陆 now and then leave a part of the 武神套装 (costumes.ts).
       const suit = WUSHEN_RACES.includes(f.race) ? WUSHEN_SUIT : undefined;
       const onWin = f.onWin || suit !== undefined ? (owner: PetOwner) => [...(f.onWin?.(owner, t) ?? []), ...costumeDrop(owner as never, suit, deps.rng ?? Math.random)] : undefined;
-      return void (await begin(ctx, f.race, f.level, false, onWin, f.asked, f.onLose ? (owner) => f.onLose!(owner, t) : undefined, undefined, undefined, adjust));
+      return void (await begin(ctx, f.race, f.level, f.catchable ?? false, onWin, f.asked, f.onLose ? (owner) => f.onLose!(owner, t) : undefined, undefined, undefined, adjust));
     }
     if (type !== FIGHT_IN_NPCCHALLENGE) {
       // A kind of fight not played here: the panel is told (2303 with msg: PetFightEvent.ENTER_FIGHT_FAIL),

@@ -390,6 +390,7 @@ package mmo.play.scene
                case "hexagrampalace1":
                case "hexagrampalace3":
                case "hexagrampalace4":
+               case "kingepic0":
                   hide(info, LATER_PROMOS[info.sceneName]);
                   break;
                case "gymnasium":
@@ -1775,6 +1776,9 @@ package mmo.play.scene
          spacetimechallenge5: ["et3", "mcME", "btnGPSZ", "btnGQSC", "btnSupplication", "btnXHZHZ", "btncallofpet"],
          // 炫光森林 (2014): 炫光武器折上折 (activity140213).
          zodiac2: ["btnWeapon"],
+         // 万王之殿 (the copy of 2021 of the room of 2014): the 圣王麒麟 tiles of 2021 (王之加冕试炼, 加冕之战, 专属钻装)
+         // and its 最强荣耀 stand; the room of 2014 had none of them.
+         kingepic0: ["btnSWE", "btnherokirinchallenge", "btnxinghuiqiling", "mchonorqiling"],
          // 龙族圣殿 (2020): the three 帝皇龙 sales and the 最强荣耀 stand.
          msevenstar2: ["btnTQZJL", "btnSLC", "btnSDEDC", "mchonor"],
          // The later areas' rooms in copies of 2016–2026 (their code answers none of these: the tiles

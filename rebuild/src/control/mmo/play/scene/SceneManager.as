@@ -196,7 +196,9 @@ package mmo.play.scene
       public function loadFB(sceneName:String, fbName:String, desc:String = "", teamKey:String = "", locationKey:* = "default", face:* = "ld", ext:* = null):void
       {
          _nextFB = {fbName: fbName, teamKey: teamKey, desc: desc};
-         loadScene(sceneName, String(locationKey), false, false, face, ext);
+         // A 副本 asked for again from its own room is entered anew (魔方迷宫's next 宫 is the room mazecube again).
+         var again:Boolean = loadedSceneInfo != null && loadedSceneInfo.sceneName == sceneName;
+         loadScene(sceneName, String(locationKey), again, false, face, ext);
       }
 
       /**

@@ -410,6 +410,11 @@ test("异空间's side quests of 2011: rewards with their 亚比, 埃拉多夫 b
   assert.deepEqual(sup.starters["665"].pre, [637], "谁动了法拉帝的电池装置 follows 闷闷不乐的法拉帝");
   assert.equal(questReward(687)?.score, 2000, "我的伙伴烈焰鸟's end panel (1500 / 2000 / 40)");
   assert.deepEqual(sup.starters["687"].pre, [346], "after 苏醒的千年传说 (its egg's script asks for it)");
+  assert.equal(questReward(1183)?.petExp, 1500, "浮云兄弟的往事's end panel (1500 / 1000 / 30)");
+  assert.equal(questReward(41)?.score, 300, "布拉德的求知欲's panel");
+  assert.equal(questReward(105)?.score, 800, "初识异空间's panel");
+  assert.deepEqual(questReward(107)?.items, { "0": { 147: 1 } }, "米娜's 脉冲光刃");
+  assert.ok(isQuestItem(8) && isQuestItem(9) && isQuestItem(10), "the 冰封植物 its rebuilt script hands out");
   assert.equal(questReward(582)?.petExp, 3000, "神秘的水晶矿洞's end panel");
   assert.equal(questReward(1140)?.petExp, 1500, "寻找音符's end panel");
   assert.equal(questReward(368)?.petExp, 3000, "变异库斯特's end panel");
@@ -492,4 +497,23 @@ test("欢乐越野 (840): its 欢乐袜子 give their 礼物, the quest none, an
   assert.equal(rec.tasks![840], undefined);
   assert.equal(rec.tasks![841], undefined);
   assert.deepEqual(startTask(rec, 840, day + 86_400_000).changes.map((c) => c.t.ti), [840, 841]);
+});
+
+test("新春越野 (1000): a daily quest of 欢乐红包; the 一星龙珠 is unique, the last 红包 a 坐骑体验", async () => {
+  const { questReward, registerTaskTables, skipTo, renewDaily, isFinished, STEP_GIFTS } = await import("../src/game/sfs2013/tasks.ts");
+  const fs = await import("node:fs");
+  const sup = JSON.parse(fs.readFileSync(new URL("../../tools/data/task-supplement-2012.json", import.meta.url), "utf8"));
+  registerTaskTables({ defines: sup.defines, starters: sup.starters });
+  assert.equal(questReward(1001)?.unique, true);
+  assert.equal(questReward(1026)?.rideDays, 1);
+  assert.deepEqual(questReward(1000), {});
+  assert.deepEqual(STEP_GIFTS[1017], [[200, -1]], "the 彩虹颜料 goes into the 红包");
+  const day = Date.UTC(2026, 11, 1, 4);
+  const rec = {} as TaskOwner;
+  skipTo(rec, 1000, day);
+  startTask(rec, 1000, day);
+  for (let s = 1001; s <= 1026; s++) finishStep(rec, s, day);
+  assert.ok(isFinished(rec, 1000));
+  assert.equal(renewDaily(rec, day + 86_400_000), true);
+  assert.deepEqual(startTask(rec, 1000, day + 86_400_000).changes.map((c) => c.t.ti), [1000, 1001]);
 });

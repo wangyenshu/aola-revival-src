@@ -1,6 +1,7 @@
 package mmo.tasknpc
 {
    import flash.display.DisplayObject;
+   import flash.display.MovieClip;
    import flash.events.Event;
    import flash.utils.getQualifiedClassName;
    import flash.display.DisplayObjectContainer;
@@ -143,9 +144,27 @@ package mmo.tasknpc
          // Under whatever is already open on top (a 购买成功 message box …),
          // so that can still be closed. While the fighting layer is the one shown (a later activity's
          // panel kept there opens the talk and stays under it: 烈魄's 剑之试炼), on its top.
+         // A film a script leaves open on its last frame (库多兽抓鱼's Movie884_1: a ModalDialogContainer, grey
+         // behind) or a picture of the whole stage is under the talk that follows it, as the 2013 panel was: the
+         // talk goes just above the highest such one.
          if (LayerManager.getCurrentLayer() != LayerManager.BASE_LAYER) LayerManager.getFightingTop().addChild(this);
-         else LayerManager.getBaseTop().addChildAt(this, 0);
+         else LayerManager.getBaseTop().addChildAt(this, aboveFilms(LayerManager.getBaseTop()));
          TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_START_NPC_TALK, {npcId: npcId}));
+      }
+
+      /** The index just above the highest container on `top` whose dialog (its "mov") covers the stage or is a film at its end. */
+      private static function aboveFilms(top:DisplayObjectContainer):int
+      {
+         for (var i:int = top.numChildren - 1; i >= 0; i--)
+         {
+            var c:Object = top.getChildAt(i);
+            if (getQualifiedClassName(c).indexOf("ModalDialogContainer") < 0) continue;
+            var mov:DisplayObject = null;
+            try { mov = c.mov as DisplayObject; } catch (e:Error) {}
+            var clip:MovieClip = mov as MovieClip;
+            if (mov != null && (mov.width >= 900 && mov.height >= 500 || clip != null && clip.totalFrames > 2 && clip.currentFrame >= clip.totalFrames - 1)) return i + 1;
+         }
+         return 0;
       }
 
       private function build():void

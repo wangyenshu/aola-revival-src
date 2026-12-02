@@ -53,6 +53,8 @@ import { installYaxi, YAXI_ITEM_ROWS, type BeethovenRec, type MermaidRec, type O
 import { installMajiCorsair, MAJI_ITEM_ROWS, type MajiRec } from "./majicorsair.ts";
 import { installNewHeroKing, NEWHERO_ITEM_ROWS, type NewHeroRec } from "./newheroking.ts";
 import { installTaolesi, TAOLESI_ITEM_ROWS, type TaolesiRec } from "./taolesi.ts";
+import { installChildsDay, type ChildsDayRec } from "./childsday.ts";
+import { installMagicCube, type CubeRec } from "./magiccube.ts";
 import { installPowerFight, type PowerRec } from "./powerfight.ts";
 import { installLightGym, type LightRec } from "./lightgym.ts";
 import { installMSeven, type M7Rec } from "./mseven.ts";
@@ -177,6 +179,8 @@ export interface UserRecord {
   maji?: MajiRec;
   newhero?: NewHeroRec;
   taolesi?: TaolesiRec;
+  childsday?: ChildsDayRec;
+  magiccube?: CubeRec;
   power?: PowerRec;
   lightGym?: LightRec;
   mseven?: M7Rec;
@@ -1242,9 +1246,12 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     st.n[mi] = (st.n[mi] ?? 0) + 1;
     const items = (rec.items!["2"] ??= {});
     items[mi] = (items[mi] ?? 0) + qt;
+    // A quest step waiting for what is gathered finishes (初识异空间's 炎冰).
+    const done = settleTasks(world, rec, { changes: [] }, emu.clock.now().getTime());
     await save(rec);
     ctx.reply({ amount: `2_${mi}_0_${qt}` }, "onAmountUpdated");
     ctx.reply({ result: 1, itemId: Number(mi), qt });
+    for (const [cmd, body] of done) ctx.reply(body, cmd);
   });
 
   // Items a quest's script hands out or takes (the era GatherClient):
@@ -1500,8 +1507,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       for (const [type, ids] of Object.entries(rw.items ?? {})) {
         const bag = ((rec.items ??= {})[type] ??= {});
         for (const [id, n] of Object.entries(ids)) {
-          // Clothes (bag 0) once: 欢乐越野's 乐字帽子 only to one who has none.
-          if (type === "0" && (bag[id] ?? 0) > 0) continue;
+          // Clothes (bag 0) once: 欢乐越野's 乐字帽子 only to one who has none; so the items of a unique reward.
+          if ((type === "0" || rw.unique) && (bag[id] ?? 0) > 0) continue;
           bag[id] = (bag[id] ?? 0) + n;
           out.push(["onAmountUpdated", { amount: `${type}_${id}_0_${n}` }]);
         }
@@ -1799,6 +1806,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installMajiCorsair(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installNewHeroKing(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installTaolesi(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  installChildsDay(world, { load: me, save: (o) => save(o as UserRecord), today });
+  installMagicCube(world, { load: me, save: (o) => save(o as UserRecord), tables, wild });
   installPowerFight(world, { load: me, save: (o) => save(o as UserRecord), today, tables, get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f) });
   installMSeven(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installLightGym(world, {

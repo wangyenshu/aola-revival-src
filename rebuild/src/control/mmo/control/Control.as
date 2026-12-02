@@ -1,5 +1,7 @@
 package mmo.control
 {
+   import mmo.interfaces.newbie.NewbieEvent;
+   import mmo.interfaces.newbie.NewbieEventDispatcher;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
    import mmo.loader.scheduler.ResScheduler;
    import flash.display.DisplayObject;
@@ -108,6 +110,8 @@ package mmo.control
          PanelPatches.install();
          // The 图鉴: a grey 亚比's page opens too.
          PetDicPeek.install(LayerManager.stage);
+         // A button's hover ends when the mouse leaves its hit area, as in Flash (星诺守护's 攻略 cards).
+         ButtonRollOut.install(LayerManager.stage);
          // 好友 and 组队 of a shared server: invitations and the team following its leader.
          Social.start();
          ToolboxPanel.watchMoney();
@@ -256,6 +260,9 @@ package mmo.control
                });
                break;
             case "card":
+               // Said as the 2013 bar said it (NewbieEvent.ON_CLICK_USERCARD: 勇士羽翼's step 214 waits for it).
+               try { NewbieEventDispatcher.getInstance().dispatchEvent(new NewbieEvent(NewbieEvent.ON_CLICK_USERCARD)); }
+               catch (ne:Error) {}
                // The January 2013 player card, with the wardrobe (usercard_res_clothes).
                ServiceContainer.instance.tryGetService("UserCardService", function(svc:IService, o:Object):void
                {

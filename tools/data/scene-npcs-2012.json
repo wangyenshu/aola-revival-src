@@ -4,14 +4,17 @@
   "no longer places although the quests' own start conversations name their rooms (776_3022_cloudstar2: 飞灵 in",
   "魔法羽林). [npcId, viewId, x, y]; the spots are RECONSTRUCTED (open ground near the middle of each room).",
   "Shown as task NPCs: only while they have something to say.",
-  "A fifth value 0 shows the NPC always (a scene NPC): 安娜 (32) of the 家具店, in the later table at 825,300 but its tasknpc/npc32.swf only a later upload; the 家具店's own scripts talk to her (32_49_furnitureshop, 荣誉榜).",
+  "A fifth value 0 shows the NPC always (a scene NPC): 安娜 (32) of the 家具店, in the later table at 825,300 but its tasknpc/npc32.swf only a later upload, whose figure ends at the waist (she stood behind the later shop's counter): she stands at 825,310, the bottom of the figure on the back edge of the 2013 room's long counter, so that she is behind it; the 家具店's own scripts talk to her (32_49_furnitureshop, 荣誉榜).",
   "The same for the other hosts the 30 Nov 2012 world map (tools/data/map-places-2012.json) or the era newbie help (newBieHelpSystem NewBieSystemConfig.starWhere, Aug 2011) names, at the later table's spots where it has them; a row for an NPC the table keeps there as a task NPC makes it always shown:",
   "泰勒 (827) of the 亚比协会, 小南姐姐 (43) of the 图书馆, 鲁阿鲁 (23) of the 遗迹区域 (later artwork only; the later table has them as scene NPCs), and 司令官麦哲伦 (9) of the 指挥中心, not at the later table's 340,317 but at 600,330, where the rebuilt newbie quest (taskext/task135, MAGELLAN) puts him, so that he stands in one place whatever the quest.",
   "蓝宝石要塞: 军需官亨特 (142), 训练官卢卡斯 (148) (map), 骑士团卫兵 (145), 机械师马赫 (172) (newbie help; with 亨特 the era npcchallengeservice's ChallengeConfig challengers of bluesquare); 骑士团长亚瑟 is drawn by the scene itself (btnArthur). 乔布斯 (723) of the 银河商会 (map: 塞恩斯、乔布斯). The 道馆 masters 幻雷 833, 幻炎 831, 幻流 832, 幻冥 836, 幻光 835 (map). The later table has none of these: their spots are RECONSTRUCTED: open floor of the scenes as served, clear of their own buttons and exits (蓝宝石要塞 btnRMBCreator, btnArthur, the 星辉币 stall, 蓝钻兑换, et1/et2; the 道馆 btnRank and the drawn 踢馆 signs, 光明道馆 btnFriends), checked in the browser.",
   "上古使者 (312) of the 灵兽宫: the era npcchallengeservice ChallengeConfig has him there (temple6), and the scene answers the choices of his menu (knowinfo: AncientBeastiec_know); the later table has no temple6. Spot RECONSTRUCTED (the floor between the 白虎 and 朱雀 pillars).",
   "萨鲁奇 (44) of 奥拉之树 (map): the later table's spot (60,380) is for the 2025 drawing; on the rebuilt scene's art (scene/aolatreefb) it is in the bushes by the stairs, so he stands on the platform's left by the road to 奥拉广场 (RECONSTRUCTED).",
   "火巨人 (79) of 费尔村落 (feier1), whom 炎蘑菇挡路 (taskext/task338, step 344) fights: the later table has no 79; he stands on the 炎蘑菇's nest on the right of the room, as 4399's video 炎蘑菇挡道 shows him (shown as a task NPC).",
-  "螃蟹三兄弟 (56) of the 回音海岸 (woerte1), whom 虾蟹不宁的沃尔特 (taskext/task237) fights: the later table has no 56; they stand (quarrelling, in a cloud of dust) left of the big shell, as 4399's video 虾蟹不宁的沃尔特 shows them (shown as a task NPC)."
+  "螃蟹三兄弟 (56) of the 回音海岸 (woerte1), whom 虾蟹不宁的沃尔特 (taskext/task237) fights: the later table has no 56; they stand (quarrelling, in a cloud of dust) left of the big shell, as 4399's video 虾蟹不宁的沃尔特 shows them (shown as a task NPC).",
+  "日耀 (99) in 试炼平台: 亚比精英赛 (1279) sends one to him in 战斗星域, whose 2012 hub is lost (RECONSTRUCTED spot).",
+  "绯雪 (42) in HELLO学院: 绯雪的烦恼, 爱心天使协会 and 受伤的小亚比 (taskext/task1047, task1072, task1052) talk to her there; the later table has her only in the 爱心天使协会. Spot RECONSTRUCTED (the open floor right of the 研究台; 爱心天使协会's film then puts her at 700,200, as its script does). Shown as a task NPC.",
+  "手绘礼物 (taskext/task1335): the 小奥拉 (316) of 流星大陆 and 多克特 (46), whom its script talks to and takes away; the later table has neither there. 多克特 was in 幻影丛林, which the January 2013 world no longer has (config.xml comments it out; its 星愿气球 went to 奥拉之树, to which its road led): he stands in 奥拉之树 (the REBUILT script listens there too). Spots RECONSTRUCTED (open floor right of 流星大陆's fountain; 奥拉之树's platform). Shown as task NPCs."
  ],
  "scenes": {
   "aolatree": [
@@ -21,6 +24,12 @@
     165,
     325,
     0
+   ],
+   [
+    46,
+    1,
+    560,
+    410
    ]
   ],
   "bluesquare": [
@@ -91,7 +100,7 @@
     32,
     1,
     825,
-    300,
+    310,
     0
    ]
   ],
@@ -199,6 +208,31 @@
     1,
     275,
     265
+   ]
+  ],
+  "spacetimechallenge2": [
+   [
+    99,
+    1,
+    480,
+    330,
+    0
+   ]
+  ],
+  "helloschool": [
+   [
+    42,
+    1,
+    700,
+    320
+   ]
+  ],
+  "starland": [
+   [
+    316,
+    1,
+    590,
+    440
    ]
   ]
  }

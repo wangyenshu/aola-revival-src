@@ -71,8 +71,11 @@ LATER_QUESTS = {3412, 3421, 3430, 3439, 3448,
                 3966, 3975, 3988, 3997, 4006, 4014, 4022,
                 4289, 4297, 4306, 4314, 4327, 4335, 4343, 4351, 4359, 4366, 4374, 4382, 4392, 4401, 4410}
 # Quests whose steps are their scripts' and not conversations (欢乐越野: a 欢乐袜子 in a room for each step, two
-# talks in twenty steps): taken without the conversations asked of the others.
-SCRIPT_STEP_QUESTS = {840}
+# talks in twenty steps; 亚比精英赛: its one step the film of entering 精英赛场): taken without the conversations
+# asked of the others.
+SCRIPT_STEP_QUESTS = {840, 1000, 1279}
+# Quests whose scripts are rebuilt (rebuild/src/taskext; the 2011 quest 布拉德的求知欲 has none in game/).
+REBUILT_SCRIPTS = {"taskext/task41"}
 # Rooms whose rows the later tconfig keeps commented out (<!--s nm="cloudstar2">…</s-->, a block of
 # rooms at a time): the
 # 幻龙星系 of the January 2013 map.
@@ -266,7 +269,7 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
             continue
         if require_scripts:
             files = {e["file"] for e in t["entries_of"].get(task, [])}
-            bad = [f for f in files if f not in origin or (not allow_later and origin[f] != "era")]
+            bad = [f for f in files if f not in REBUILT_SCRIPTS and (f not in origin or (not allow_later and origin[f] != "era"))]
             if bad:
                 why_not[task] = "scripts not in game/: " + ",".join(sorted(bad))
                 continue

@@ -32,8 +32,8 @@ Every place of the November 2012 world map opens (the map is the one 百田
 published on its guide page; its 终极神殿, 光明道馆 and 云端王国, drawn wrongly there, wear the
 pictures of the 幻灵之域 and 幻龙星系 maps of December 2012 and January 2013). The 工具箱's 传送 reaches every room, including
 those of the 2011–12 story quests that had left the map by 2013. Its 地图 lists
-the places by 区域 (奥拉星, 异空间, 风暴星系 … 天启神界, 契约骑士), a 区域 opening on
-its places and a place on its rooms.
+the places by 区域 (奥拉星, 异空间, 达斯特要塞, 风暴星系 … 天启神界, 契约骑士, 卡尔夫星, 三国战场, 节日活动), a 区域
+opening on its places and a place on its rooms; 传送 also takes a place's name (达斯特要塞, 要塞迷宫 …).
 
 The areas opened after January 2013 and before the 超系 era (2015) are there
 too, with their rooms' music and doors, from the later game's files (the
@@ -56,7 +56,7 @@ whose lower right leads to it; its two 公会 are left out), 星际圈 (2014, be
 config has: 战斗星域's 王者之域 (in the 战斗星域 menu), 神宠殿堂 and 蓝宝石神宠秘境; 上古神殿's 灵兽圣殿 (from
 灵兽宫); 卡夫's 王子密语学院, 密语魔法教室, 密语珍藏阁, 密语竞技场, 王子的房间 and 密语魔法礼堂 (July–August
 2013); 卡牌达人馆 (from 十字大道); the 道馆 of 2014 (火之道馆, 木之道馆, 水之道馆). And of 2014: 万王史诗's
-万王之殿 and 蓝宝乐园 (beside 蓝宝石要塞, the way to it at the 要塞's left: RECONSTRUCTED), 战斗星域's 星辉圣战场
+万王之殿 (its later 圣王麒麟 tiles hidden) and 蓝宝乐园 (beside 蓝宝石要塞, the way to it at the 要塞's left: RECONSTRUCTED), 战斗星域's 星辉圣战场
 (in the 战斗星域 menu) and 王者名人堂. Their activities say
 这个功能还在修复中, and their mini games 这个小游戏还没有修复好. Where a room is not on the 2012
 world map the 工具箱 reaches it. Doors the later copies lost are drawn back where the rooms of
@@ -250,7 +250,7 @@ quest uses, they never appear.
 | 光明道馆 | 光明道馆 `huanguang` | 幻光 (835) | 菲莉 (66)、小幻 (828) |
 | 终极神殿 | 终极神殿 `huanfinal` | — | — |
 
-其他场景（剧情任务的场景等，工具箱「选地图 → 其他场景」可以去）：
+其他场景（剧情任务的场景等，工具箱「选地图」的区域或「其他场景」可以去，「传送」也认场景的名字）：
 
 | 场景 | 常驻 NPC | 任务 NPC（有任务时出现） |
 | --- | --- | --- |
@@ -259,6 +259,7 @@ quest uses, they never appear.
 | 选择之殿 `choicetemple` | — | 赤月 (383)、炎风 (384) |
 | 制衣间 `clothesshop2` | 妮可 (106) | — |
 | 魔方迷宫 `cubemansion` | 哈米 (124) | — |
+| 魔方迷宫第N宫 `mazecube` (the maze's own room) | — | — |
 | 钻石屋 `diamondisland1` | — | 莱特 (366)、古力德 (54)、威尔斯 (367) |
 | 钻石大街 `diamondisland2` | — | 莱特 (366)、天使莱特 (374)、黑化拉贝尔 (369)、威尔斯 (367) |
 | 钻石宝殿 `diamondisland3` | — | 拉贝尔 (86)、莱特 (366)、天使莱特 (374)、兰丁 (94)、弗洛拉 (194)、威尔斯 (367)、古力德 (54)、黑化拉贝尔 (369) |
@@ -290,6 +291,7 @@ quest uses, they never appear.
 | 快乐方舟 `happyark` | 雷米 (128) | — |
 | HELLO学院 `helloschoolcopy` | 普伦博士 (300) | — |
 | 缤纷泡泡街 `hubblebubblestreet1` | 彩虹预言者 (348) | 绿叶小粽 (345)、黄金小粽 (347) |
+| 哈哈泡泡街 `hubblebubblestreet2` | 小飞象 (341, the room's own) | — |
 | 机械废墟 `junglecopy` | — | 普伦博士 (300) |
 | 传送核心 `maintown1copy` | — | 修罗 (865)、哈鲁达 (8) |
 | 奇迹谷底 `mantenxiagu1` | — | 犀牛小怪 (320)、小小鸟 (321)、犀牛战壕 (322)、月月鸟 (323)、犀牛鸟 (349)、小奥拉 (316) |
@@ -514,6 +516,8 @@ and name the 2012 master instead of its 超系 form.
 | 万钧挑战 (万钧 Lv100 with the same 祝福; or its egg for 199 星币) | 轰鸣道馆 (万钧) | 万钧's egg (of 蓝钧) |
 | 莫奈向前冲 (its game, a later copy of 斑比向前冲 with 莫奈: three minutes between runs, or 1 星币 a minute left: the 晶币 picked up, a 鸣之封印 each 100 points, 30 at most. RECONSTRUCTED: the 鸣之封印 a run, the wait from a run's end) | 轰鸣道馆 (莫奈's talk) | 鸣之封印 |
 | 莫奈的强者之路 (雷霆's or 万钧's 分身 Lv60 beaten, then 莫奈 trained by 试炼 and taken, one a day: 经验 试炼 (+5 levels: 击碎冰块 in 寒冰洞, 快速捡树叶, 列卡捕鸟 400分, 宇宙神射手 200, 大战TT兔 300, 星星能量 600, 飞跃巨石阵 2000), from LV10 时空隧道 第5层 (+10), from LV20 天赋 试炼 (冰拳艾司, 星光角斗士, 沙麒麟 beaten: a 天赋 stage, 一无是处 to 万众瞩目); another 试炼 for 1 星币; 莫仔 below LV40, 莫奈 from it, at the level and 天赋 reached. 勇士之塔, 模拟对战 and 消灭鲁多 (activities and an island of August 2013) are not in this world. RECONSTRUCTED: the first level, the 分身 drawn, progress kept until 莫奈 is taken) | 轰鸣道馆 (莫奈's talk) | 莫仔 or 莫奈 |
+| 魔方迷宫 (哈米's maze, December 2012 client): 挑战平台's 魔方迷宫 → its 进入魔方迷宫 panel (继续挑战 or 第1, 11, 21 … 宫); in each 宫 the big 魔方 shows nine 方块 and turns them over; one chosen: 绿色 the next 宫, 红色 back a 宫, 蓝色 a 礼盒 (晶币 and 经验 by the 宫), 黄色 a battle, 橙色 a rare 亚比 to be caught (原子, 月鸟, 绅士企鹅, 托比, 丑小鸭, 小磁狗, 小海兽, 小星猴), 白色 choose again; a battle won is the next 宫, one lost leaves the maze. From the 31st 宫 the 橙色 may be 红发战灵 (Lv70), whose win brings 红发战灵亚比蛋 (丁丁). The rules are the intro panel's; the 31st 宫 is 4399's video 奥拉星刷丁丁. RECONSTRUCTED: the other 宫's 方块, the levels (8 + 2 a 宫), the 黄色 and 橙色 亚比, the 礼盒. Not there: the 胜利奖章 and their 兑换 (arena/arenaexchange is lost) | 挑战平台 → 魔方迷宫 | 红发战灵亚比蛋, rare 亚比 |
+| 缤纷泡泡节 (Children's Day, 27 May – 2 June 2011): its icon opens the panel of its five activities (the icon stands in 缤纷泡泡街: RECONSTRUCTED place, as the bar of icons it sat on is not drawn in this world; its first-time panel 缤纷六一泡泡大作战 shows once). 爱捉迷藏的小飞象 in 哈哈泡泡街: five hidden 亚比 to look through in 60 seconds, five games a day; found, 小飞象 Lv16 to be caught (RECONSTRUCTED: once a game). 小飞象's words are those of 4399's video 捕捉小飞象. Not there: 泡泡大作战 (the surviving 缤纷泡泡街 is the 端午 one, without its arena) and 六一礼物 (its panel, childsday/childsres, is lost) | 哈哈泡泡街 (the panel's 现在就去) | 小飞象 |
 | 地盘争夺赛 (January 2013: a board game against 雷克战队, its 道具 1 星币 each; won, a 宝箱: a 亚比球 (普通 ×5, 中级 ×3, 高级 ×2 or 百分百 ×1) or the 超级奖励, 雷克 or 小海兽 Lv20 to be caught. The 战队 rewards it shows (贡献值, 荣誉, 资金) are not given: 战队 is not in this world. RECONSTRUCTED: the 宝箱's odds and contents, 雷克's place (what opened it is lost), ten 宝箱 a day) | 太空港 (雷克's talk) | 雷克, 小海兽, 亚比球 |
 | 魔法脆脆多 (July 2013, 卡夫's 密语魔法教室: its game, a tower of 魔法饼干 in three levels of 10, 15 and 20; each 饼干 that stays is a 密语魔法. RECONSTRUCTED: five games a day; 学院地图 reaches the six rooms of 卡夫) | 密语魔法教室 | 密语魔法换大礼: 晶币 ×111 for 60 密语魔法, 摇摇果实 for 100, 小鹿 (a 小小鹿 for the zoo) for 120 |
 | 双生机甲 (January 2014): 炽天 at three 难度 (简单: the player's 亚比 双攻+200, 炽天 without 狂狼烈焰; 普通: with it; 困难: Lv120), five free tries a day, then 15 星币 each; a win 8, 12 or 20 源之烙印, a loss 2, 3 or 5; 源之烙印 for 4 星币 each, 50 for 炽天亚比蛋. RECONSTRUCTED: 简单's and 普通's level (100), a loss's 源之烙印; the 蓝宝骑士 and 蓝宝王骑士 祝福 the panel shows are not given | 王城城郊 (炽天's talk) | 炽天's egg (of 赤天) |
@@ -579,7 +583,7 @@ Tasks 135, 140 and 150, after the official walkthrough of December 2011:
 | 138 | 机械废墟 | the VS film, a lesson fight against the 达斯特's 达达 |
 | 139 | 指挥中心 | 麦哲伦 on the 奥拉之辉, its story as three films (or skip) |
 | 142 | 亚比研究中心 | 贝鲁特博士 sends the player for 亚比球 |
-| 143 | 道具店 | buy 5 普通亚比球 from 米娜 |
+| 143 | 道具店 | buy 5 普通亚比球 from 米娜 (and more from her while the 朵朵兔 is not yet caught, 144–145: RECONSTRUCTED) |
 | 144 | 亚比研究中心 | 贝鲁特 teaches catching |
 | 145 | 冰河瀑布 | catch a 朵朵兔 |
 | 146–147 | HELLO学院 | 普伦博士 gives the HELLO, the film of what a HELLO does |
@@ -593,7 +597,7 @@ greeting of 2012.
 
 ### Story, side and guide quests
 
-After the newbie quest the task panel offers these 265 quests. It lists them all as the 2013
+After the newbie quest the task panel offers these 305 quests. It lists them all as the 2013
 panel did: 最新探索 the quests that can start and those being done, 奥拉历险 every quest by place
 and area (each marked new, 进行中, 已完成 or locked while the one before is not done); a quest's
 own pictures, 现在GO就去 and its 任务奖励 on the right (the panel is drawn: its art is lost). Each runs its
@@ -632,12 +636,37 @@ game.
 | 2 | 寻找辉之碎片 | 辉之碎片 | 主线 | — |
 | 8 | 无法解开的封印 | 辉之碎片 | 主线 | 2 |
 | 21 | 冰与火之力 | 辉之碎片 | 主线 | 8 |
+| 41 | 布拉德的求知欲 | 艾夕区 | 支线 | 150 |
+| 105 | 初识异空间 | 艾夕区 | 支线 | 150 |
 | 368 | 变异库斯特 | 艾夕区 | 支线 | 150 |
 | 582 | 神秘的水晶矿洞 | 艾夕区 | 支线 | 150 |
 | 608 | 电击小拳仔历险记 | 雷鸣大陆 | 支线 | 150 |
 | 637 | 闷闷不乐的法拉帝 | 雷鸣大陆 | 支线 | 150 |
 | 665 | 谁动了法拉帝的电池装置 | 雷鸣大陆 | 支线 | 637 |
 | 687 | 我的伙伴烈焰鸟 | 费尔区 | 支线 | 346 |
+| 1183 | 浮云兄弟的往事 | 艺术之都 | 支线 | 150 |
+| 696 | 亚比学习力 | 亚比研究中心 | 支线 | 150 |
+| 718 | 亚比性格 | 亚比研究中心 | 支线 | 150 |
+| 720 | 亚比天赋 | 亚比研究中心 | 支线 | 150 |
+| 1351 | 技能唤醒 | 亚比研究中心 | 支线 | 150 |
+| 433 | 亚比收集计划 | 亚比研究中心 | 支线 | 150 |
+| 204 | 时空隧道 | 传送核心 | 支线 | 150 |
+| 1279 | 亚比精英赛 | 战斗星域 | 支线 | 150 |
+| 211 | 勇士羽翼 | 流星购物街 | 支线 | 150 |
+| 1047 | 绯雪的烦恼 | HELLO学院 | 支线 | 150 |
+| 1072 | 爱心天使协会 | HELLO学院 | 支线 | 1047 |
+| 1052 | 受伤的小亚比 | HELLO学院 | 支线 | 1047 |
+| 882 | 库多兽抓鱼 | 艾夕区 | 支线 | 150 |
+| 886 | 沙克种树 | 索里德 | 支线 | 150 |
+| 710 | 马赫的战备材料 | 蓝宝石广场 | 支线 | 150 |
+| 902 | 海底世界 | 沃尔特 | 支线 | 150 |
+| 1174 | 愚人派对 | 流星大陆 | 支线 | 150 |
+| 1648 | 失踪的小动物 | 生态园 | 支线 | 150 |
+| 1684 | 危险动物入侵？ | 生态园 | 支线 | 1648 |
+| 1691 | 神奇的小动物 | 亚比研究中心 | 支线 | 1684 |
+| 1698 | 依依的时装梦想 | 流星购物街 | 支线 | 150 |
+| 1335 | 手绘礼物 | 流星大陆 | 支线 | 150 |
+| 1659 | 冰拳之王 | 艾夕区 | 支线 | 150 |
 | 56 | 猫王子的请求 | 猫王子与沙都 | 主线 | 150 |
 | 59 | 干涸的河床 | 猫王子与沙都 | 主线 | 56 |
 | 65 | 神秘的象形符号 | 猫王子与沙都 | 主线 | 59 |
@@ -660,6 +689,7 @@ game.
 | 243 | 沃尔特的水怪！闪光的真相 | 沃尔特 | 支线 | 150 |
 | 1140 | 寻找音符 | 星光游乐园 | 支线 | 150 |
 | 840 | 欢乐越野 | 哈米乐园 | 支线 (每日一次) | 150 |
+| 1000 | 新春越野 | 哈米乐园 | 支线 (每日一次) | 150 |
 | 267 | 我要等待烈焰鸟 | 烈焰鸟 | 主线 | 150 |
 | 280 | 火山山脚的谜题 | 烈焰鸟 | 主线 | 267 |
 | 333 | 奇迹般的烈焰鸟 | 烈焰鸟 | 主线 | 280 |
@@ -970,15 +1000,72 @@ video of that name). 我的伙伴烈焰鸟 (687, after 苏醒的千年传说: in
 taken to the 烈焰洞穴 and goes to hide with the small 亚比 there; found in 火山山脚 (火丁, 小火炉 and 炎蘑菇 fight
 when found instead), 菲莉's SR战士 (Lv40) is beaten for it, its mother lets it stay if it is trained, the
 training, the 达斯特 attack and its evolution, then the ride against the 达斯特 ships, its own game; the lines of
-百田's walkthrough screenshots, the others its task panel's). 欢乐越野 (840, of 2011–12) is a daily treasure hunt: 哈米 in 星星广场 starts it, and each
+百田's walkthrough screenshots, the others its task panel's), 浮云兄弟的往事 (1183: in 艺术广场 浮云哥哥 tells
+of the past, 浮云弟弟 falls trying to fly; the player shields him from what flies at him (a 20-second game), he
+falls again, 赤月 comes and says to look at the sunset; in 艺术长廊 the player drags his stray thoughts into the
+bin while he flies (another game); back in 艺术广场 赤月 tells of 炎风 and goes; the lines are 4399's video
+浮云兄弟的往事小游戏 from the barrier game on, the start's its NPC's and its panel's), 布拉德的求知欲 (41, of 2011:
+布拉德 in the 图书馆 asks for the frozen plants of 艾夕区; one is picked in each of 冰雕广场, 冰河瀑布 and 寒冰矿场, where
+the rooms still keep them, and he is thanked with the plants; its script is lost and rebuilt; HELLO's and 布拉德's
+words are 4399's video; the 植物挂画 of its panel is not in the 2013 tables and is not given), 初识异空间 (105, of 2011: 维克 in 传送核心 sends
+the player to 米娜 for the 脉冲光刃, with which 炎冰 is gathered in 冰雕广场, and back; no video: its NPCs' 2013
+lines and its panel's texts). 欢乐越野 (840, of 2011–12) is a daily treasure hunt: 哈米 in 星星广场 starts it, and each
 of its twenty steps is a 欢乐袜子 in a room its last one's panel hints at (冰雪广场, 火山山口, the 图书馆 and ten
 朵朵兔 beaten, the 战斗擂台, the 坐骑 trainer's question, a 太阳果 for the sock beside 杜克, …), 彩虹预言者 in 天空大陆
 (called with the 七色花), and 贝鲁特's question; each sock gives what its panel shows (体力糖, 雪球, 亚比球, 流星碎片,
 天赋重组药剂, 经验, 晶币, the 乐字帽子 once, five 雪花射击卡) and the last a day of riding. Once done, it starts again
-the next day. Lines no video shows (拉布's, the
+the next day. 新春越野 (1000, of the 2012 Spring Festival) is its New Year twin: 欢乐红包 instead of socks, in
+other rooms, with 萨鲁奇's, 哈德's, the 亚比研究中心's, 亚瑟's and 彩虹预言者's questions, 小南姐姐's 书虫 sprayed away,
+the 家具店's 剪纸, 普伦博士, 维克 and 布拉德; the 红包 give 气球, 红包, 水晶碎片, the 乐字灯笼, the 福字挂饰 and at the end
+the 蓝宝石坐骑卡 and a day of riding; the lines are 4399's video 奥拉星新春越野 where it shows them. Lines no video shows (拉布's, the
 螃蟹三兄弟's first words, which the video's title covers) are the task panels' texts; a talk whose first words are
 empty, as 猫王艾维斯's are in the video, shows only its answers. The 任务奖励 the task panel shows for every quest is
 what its end panel shows and the server gives.
+
+Quests of 2011–12 that no walkthrough video shows are back from their scripts and panels, with the same words: the
+panels' step texts and the NPCs' own 2013 lines. 贝鲁特's lessons 亚比学习力, 亚比性格, 亚比天赋 and 技能唤醒 (696,
+718, 720, 1351) start once one has a 亚比 of Lv85, 90, 65 or 20 (below it 贝鲁特 only says his line: the refusal's words
+are lost); their films of the lessons (yabiclassroom) are lost, so each ends at HELLO's line, but for 亚比性格's
+亚比手册 film, which is the script's own. 亚比收集计划 (433): 贝鲁特 lights the 电子展示柜, which the 2014 亚比研究中心
+lacks: the light is clicked instead and opens the 亚比图鉴 (its script rebuilt; RECONSTRUCTED). 时空隧道 (204): 维克
+sends the player into the tunnel, a battle is won on its first floor and 维克 is told (its script rebuilt for the
+2013 floors' room names). 亚比精英赛 (1279): 日耀 (in 试炼平台: 战斗星域's hub of 2012 is lost, RECONSTRUCTED place)
+sends the player to 亚比精英赛场, whose film ends it; its panel shows no 任务奖励. 勇士羽翼 (211): 依依 in 潮流前线
+tells the player to look for the light: two chandeliers are lit, the golden wing between them is taken (the
+黄金羽翼, given then), the player opens the 信息卡 and wears it. 绯雪 stands in HELLO学院 (RECONSTRUCTED: the later
+table has her only in the 爱心天使协会) for three quests after the 奥拉大战: 绯雪的烦恼 (1047: two films of the war's
+wounded 亚比, then her poster calling for help is put together, decorations and words dragged into place),
+爱心天使协会 (1072: the 协会's introduction and the 粉红兔's film, then the news is taken to 萨鲁奇, 维克 and 芭芭拉
+and back to her) and 受伤的小亚比 (1052: she sends the player to 索里德, where 沙克 has one sign his 种树 list);
+RECONSTRUCTED: 1072 and 1052 come after 1047. 库多兽抓鱼 (882, 艾夕冰原): 朵朵兔 and 库多兽 go fishing by night
+(two films: they run into each other), then 朵朵兔's caviar is made (the sun, the fish eggs, three jars, a stir) and
+绅士企鹅 has the last word. 沙克种树 (886): 沙克 faints in 流沙区域 and is taken to the green 索里德 (suolide4), where
+a leaf wakes him (a film) and the note he leaves is read (曼珠沙华还在的时候，索里德还是一片绿洲……); 鲁阿鲁 tells
+his story (a film), a sapling is grown beside 沙克's trees, and 震天石人 comes to smash them: he is beaten (task
+亚比 10036) and goes off, bearing a grudge (a film). RECONSTRUCTED: the order of its nine steps (three of them only
+the scripts' own) and its start at 沙克 in 流沙区域. 马赫的战备材料 (710, for a 蓝宝骑士: 马赫 says only his line
+to anyone else, the words of his refusal being lost): 100 炎冰, 100 金砂 and 30 硬树胶 are gathered in 艾夕区, 索里德区
+and 思伍德区 (at ten gathers of each a day, ten days) and taken to 马赫, who gives a 先锋小子. 海底世界 (902): the old
+submarine in 回音海岸 is clicked (a film: 水冻宝宝专用), the phone in 水上都市 rings and 水冻宝宝 comes, the submarine
+is scrubbed clean and the sea floor seen (a film). 愚人派对 (1174, April 2012): 芭芭拉 tells of a 捣蛋鬼; three faces
+are put together for 依依 (the 奇怪的发型), five each of 雪盐, 魔化铜 and 硬树胶 are shown to 米娜 (the 奇怪的脸型), three
+boxes are put together for 安娜 (the 奇怪的左耳 and 右耳), and the pieces pinned together show the 捣蛋鬼: 哈鲁达 (a film).
+咪卡's three quests of summer 2012 (their names are their panels' titles): 失踪的小动物 (1648: 咪卡 cries in 生态园 for 小白;
+in the 道具店 the broken 招财猫 is put together for 米娜 and 小白's footprints lead to 奥拉之树, where the 亚比 fighting are
+pulled apart and 咪卡 tells of the 动物乐园 (two films and a map)), 危险动物入侵？ (1684: 咪卡's comic of the 小动物 and
+films; 依依 is asked; in 奥拉广场 a tuft of hair is looked into with the magnifier, and the fainted kitten in 十字大道 is
+taken to 咪卡) and 神奇的小动物 (1691: 贝鲁特's film, 萨鲁奇's pages on the 小动物, 哈鲁达 with the 绝密资料 is beaten
+(task 亚比 10301) and stopped at 太空港; a 小猫幼仔 for the 动物园). 依依的时装梦想 (1698): 依依 has lost her ideas for
+the first 奥拉时装节; 米娜 and 安娜 are too busy, 米娜 comes over to the 家具店, an animal of one's 动物园 is photographed
+(安娜 asks for one first), and 依依 opens the 时装节's 展示台. Their scripts are patched where the 2013 rooms differ:
+1648's 招财猫 of the 2012 道具店 is missing (the script stopped there), 1684's tuft of hair lay where the 2013 奥拉广场
+has the stairs to the 星空餐厅 (it lies on the open floor beside them), and its kitten button is bound again.
+手绘礼物 (1335, May 2012): a 小奥拉 by 流星大陆's fountain cries because 多克特 took his paper and pen; 多克特 is
+beaten twice (in 奥拉之树: his 幻影丛林 is no room of the January 2013 world, its road led there; RECONSTRUCTED place,
+the script patched to listen there), the things are given back and the mother's card is coloured with the 小奥拉.
+冰拳之王 (1659): 亚诺 and 查德 in 寒冰矿场 send the player to 寒冰洞, where the wounded 冰拳艾司 wakes and 哈鲁达, who
+struck him, comes after him with his SR战士 (Lv100, a fight the script means to be lost: a win only says 去买彩票吧);
+then 查德 is asked and 冰拳艾司 talked into staying (RECONSTRUCTED: the last two steps' order and NPCs, from their panels).
 
 海文花园's five main quests (天空与大地的传说, 天空指针, 大地符文, 长老的愤怒, 许愿星: 437–522) are back the same
 way, from their scripts of February 2012 (in game/), their panels and 百田's walkthroughs of 27 February 2012
@@ -1492,7 +1579,7 @@ run pays 晶豆, as its end panel says.
   added up to 1651 (飞天ET, 狼王迪洛斯, 赤翼魔龙王, 噬月武神, 黑炎龙, 圣龙战车, 星际旋风, 苍炎战神,
   风暴流星), or of the 28 it added up to 2395 and the 超系 forms (凌月战神, 格里芬, 光速黑蝠,
   帝皇真龙, 上古星龙, 烈阳火凤 …),
-  for 蓝宝骑士 (and for a day after 欢乐越野's last step, its 坐骑体验): the rider sits on it, which walks
+  for 蓝宝骑士 (and for a day after 欢乐越野's or 新春越野's last step, their 坐骑体验): the rider sits on it, which walks
   and stands with its own movements, as others see it too.
 - The 亚比孵化器 in the 家园: 亚比蛋 from bosses and from the 收费亚比蛋商品册. The eggs of the
   activities of September 2012 to February 2013 (修罗亚比蛋, 赵云亚比蛋, 波塞冬亚比蛋 …), in no egg

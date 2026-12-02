@@ -3272,6 +3272,662 @@ talk["1_692_feier2SeventhTalk"] = xml(cx(HELLO, R("哇！赤火鸟进化啦！�
 talk["1_693_feier2"] = xml(cx(HELLO, _p693, ch(OK, action="693_showMotherMovie")))
 talk["1_693_feier2SecondTalk"] = xml(cx(HELLO, _p693, ch(OK, taskId=693)))
 
+# ---------------------------------------------------------------- 1000 新春越野 (哈米乐园, daily quest of the 2012 Spring Festival)
+# taskext/task1000 and taskpanel/tp1000 (its panels name it 欢乐越野; the 任务 panel and 4399's video 奥拉星新春越野 call
+# it 新春越野): as 欢乐越野, a 欢乐红包 for each step in a room the last panel hints at, or an NPC's question (萨鲁奇,
+# 哈德, the 亚比研究中心's, 亚瑟, 彩虹预言者), 小南姐姐's 书虫 (a bottle dragged onto it), 布拉德, 普伦博士 and 维克's
+# panels, the 剪纸 of the 家具店; each 红包 gives what its panel shows (tasks.ts STEP_REWARDS). Once a day. 哈米, 小南
+# 姐姐, 普伦博士, 维克 and 亚瑟 say what the video shows (its "新春越野" choice); 萨鲁奇, 哈德, 布拉德 and 彩虹预言者,
+# whom it does not show, their 2013 lines and the quest's button. 1001 is the start's own panel (no step panel).
+SALUQI, XIAONAN, HADE2, VICK, BRAD2, PULUN2 = 44, 43, 26, 13, 10, 14
+_steps1000 = list(range(1001, 1027))
+quest(1000, "新春越野", _steps1000, 11, [150], 119, "starsquare")
+starters["1000"]["line"] = 2
+step_panels(1000, _steps1000[1:])
+for _scene, _ids in (("starsquare", [1001]), ("haiwen1", [1002, 1026]), ("woerte1", [1003]), ("suolide1", [1004]),
+                     ("leiming1", [1005]), ("siwude1", [1006]), ("aolatree", [1007]), ("library", [1008, 1021]),
+                     ("toolshop", [1009]), ("fastclub", [1010]), ("yabistudy", [1011]), ("volcano", [1012]),
+                     ("aquarium", [1013]), ("bluesquare", [1014, 1022]), ("woerte2", [1015]), ("yishuzhidu3", [1016]),
+                     ("suolide4", [1017]), ("haiwen5", [1018]), ("helloschool", [1019]), ("maintown1", [1020]),
+                     ("furnitureshop", [1023]), ("temple2", [1024]), ("yishuzhidu1", [1025])):
+    scene_row(_scene, 1000, _ids, [1000] if _scene == "starsquare" else [])
+_xc = R("新春越野")
+start["124_1000_starsquare"] = xml(cx(HAMI, R("快去搜集颜色气球来兑奖呀！"), ch(_xc, action="finish1001")))
+talk["44_1007_aolatree"] = xml(cx(SALUQI, D("历史是灿烂的银河，我们都是这银河中闪亮的星星。"), ch(_xc, action="panel1007")))
+talk["43_1008_library"] = xml(cx(XIAONAN, D("欢迎你们，你有什么烦恼可以向我倾诉哦！"), ch(_xc, nested=[
+    cx(XIAONAN, R("最近图书馆有很多书虫，能帮我驱赶一下虫子吗？"), ch(R("我知道了。"), action="clearInsect1008"))])))
+talk["26_1010_fastclub"] = xml(cx(HADE2, D("我是属于星际时代的骑士！"), ch(_xc, action="panel1010")))
+talk["14_1019_helloschool"] = xml(cx(PULUN2, R("你知道什么才是创造的源泉吗？哈哈，是甜点！"), ch(_xc, action="panel1019")))
+talk["13_1020_maintown1"] = xml(cx(VICK, R("青春，要燃烧！激情，要迸发！梦想，要追逐！"), ch(_xc, action="panel1020")))
+talk["10_1021_library"] = xml(cx(BRAD2, D("书是人类进步的——电梯！"), ch(_xc, action="panel1021")))
+talk["147_1022_bluesquare"] = xml(cx(ARTHUR, ARTHUR_GREETING, ch(_xc, action="panel1022")))
+talk["117_1026_haiwen1"] = xml(cx(RAINBOW, D("(*^__^*) 嘻嘻……我知道你的过去和未来，不过，我可不会轻易告诉你哦！"), ch(_xc, action="panel1026")))
+
+# ---------------------------------------------------------------- 1183 浮云兄弟的往事 (艺术之都, side quest of 2012)
+# taskext/task1183 and taskpanel/tp1183 (no panel of its own for 1185). Words: 4399's video 浮云兄弟的往事小游戏
+# (video_39196), word for word, from 1185 on (it begins there); its caption covers a few glyphs of 赤月's last two
+# lines, read as they most likely are. Before it (the start, 1184) and where it shows no words: the 2013 line of 浮云哥哥
+# with the quest's button, the step's panel text with an OK button, and wordless talks for the films the video plays
+# at once. 浮云哥哥 (269) in 艺术广场 starts it (the film of the past); 浮云弟弟 (268) falls trying to fly (1184);
+# HELLO helps him through the barriers (1185, the script's RemoveBarrier); he falls again and 赤月 (245) comes (1186);
+# in 艺术长廊 he flies looking at the sunset, the thoughts cleared away (1187, RemoveMind); back in 艺术广场 赤月 tells
+# of 炎风 and goes (1188).
+FUYUN_DI, FUYUN_GE, CHIYUE = 268, 269, 245
+quest(1183, "浮云兄弟的往事", [1184, 1185, 1186, 1187, 1188], 11, [150], 9, "yishuzhidu1")
+starters["1183"]["line"] = 2
+step_panels(1183, [1184, 1186, 1187, 1188])
+scene_row("yishuzhidu1", 1183, [1184, 1185, 1186, 1188], [1183])
+scene_row("yishuzhidu3", 1183, [1187])
+_p1184 = P("浮云弟弟在艺术之都摔得东倒西歪，怎么回事啊？")
+start["269_1183_yishuzhidu1"] = xml(cx(FUYUN_GE, D("照顾弟弟是哥哥的责任，遇到危险时，哥哥一定要挡在弟弟前面。"),
+                                     ch("浮云兄弟的往事", action="1184_thePast")))
+talk["268_1184_blame"] = xml(cx(HELLO, _p1184, ch(OK, action="1184_toTry")))
+talk["1_1184_help"] = xml(cx(HELLO, _p1184, ch(OK, taskId=1184)))
+_help1185 = cx(FUYUN_GE, R("好好练习，别想东想西的。"), ch(R("我们会在暗中帮你的，加油！"), action="1185_toHelp"))
+talk["269_1185_yishuzhidu1"] = xml(_help1185)
+talk["1_1185_helpFailBarrier"] = xml(_help1185)
+talk["1_1185_afterHelp"] = xml(cx(HELLO, R("累死HELLO了，这下应该不会掉下来了吧。"),
+                                ch(R("呼~累死了，好像情况还不错。"), taskId=1185, action="1185_failAgain")))
+talk["268_1186_yishuzhidu1"] = xml(cx(FUYUN_DI, R("我……我没有这个天赋……我驾驭不了云彩……")),
+    cx(FUYUN_GE, R("你这个白痴！脑子里都想些什么呢？"), ch(R("唉……真是让人头大啊。"), action="1186_chiYueAppear")))
+talk["245_1186_afterChiyueAppear"] = xml(cx(CHIYUE, R("我觉得是哥哥的教法不对，其实弟弟已经很努力了呀！"), ch(R("这个声音……是赤月！"), nested=[
+    cx(CHIYUE, R("集中精神这件事情，说起来很容易，但其实做起来有点难。")),
+    cx(FUYUN_GE, R("关你什么事？我们兄弟之间的事情轮得到你来说吗？")),
+    cx(CHIYUE, R("我好心想来帮助你们罢了，省的弟弟再掉下来摔疼了。")),
+    cx(FUYUN_GE, R("这个……那个……好像有人帮也不错……")),
+    cx(FUYUN_GE, R("好吧，你说说看。我先声明，我可不一定会接受你的想法啊。"), ch(R("哈哈，哥哥在闹别扭呢"), nested=[
+        cx(CHIYUE, R("其实，只要把精神集中在一个东西上，不就好了吗？")),
+        cx(CHIYUE, R("天上那么大、那么漂亮的一个夕阳，使劲看着它就好了嘛。"), ch(R("这个想法好，可以试一试耶。"), nested=[
+            cx(FUYUN_GE, R("好像……好像是不错，试试就试试吧。")),
+            cx(CHIYUE, R("艺术长廊可以更清楚地看到夕阳哦，去那里试试吧！"),
+               ch(R("好吧，弟弟要加油哦！"), taskId=1186, action="1186_removeNpc"))]))]))])))
+talk["269_1187_yishuzhidu3"] = xml(cx(FUYUN_GE, "", action="1187_tryFly"))
+_fly1187 = [cx(FUYUN_GE, R("集中精神！别再摔了！")),
+            cx(FUYUN_GE, R("再摔的话，就不理你了！"), ch(R("我们来帮助弟弟过这一关。"), action="1187_removeMind"))]
+talk["269_1187_afterTryFly"] = xml(*_fly1187)
+talk["268_1187_helpFail"] = xml(cx(FUYUN_DI, "", action="1187_helpFail"))
+talk["268_1187_helpSuccess"] = xml(cx(FUYUN_DI, R("哥哥哥哥，我能驾着云彩飞翔啦！")),
+    cx(FUYUN_GE, R("(*`__`*) 好样的！"), ch(R("真不容易啊！"), nested=[
+        cx(FUYUN_DI, R("咦，赤月啊，我刚好像看到它走回艺术广场了。"), ch(OK, taskId=1187, action="1187_removeNPc"))])))
+talk["245_1188_yishuzhidu1"] = xml(cx(CHIYUE, "", action="1188_rememberYanfeng"))
+talk["245_1188_toTell"] = xml(cx(CHIYUE, R("炎风……你究竟在哪？"), ch(R("赤月……"), nested=[
+    cx(CHIYUE, R("（向浮云兄弟诉说了整个事情的经过……）")),
+    cx(FUYUN_DI, R("……炎风，难道就这样消失了吗？")),
+    cx(CHIYUE, R("不会的，我一定会把炎风带回来的！")),
+    cx(FUYUN_GE, R("……我和弟弟一定帮忙，一有炎风的消息，一定赶快通知你。"),
+       ch(R("我们也是！我们都会帮你的，赤月！"), action="1188_chiyueRdyToGo"))])))
+talk["245_1188_chiyueGo"] = xml(cx(CHIYUE, R("我要走了，这一路，我都在追寻炎风。")),
+    cx(CHIYUE, R("不管在哪里，我都要找到炎风，绝对不放弃的！"), ch(R("赤月，一路小心！"), action="1188_chiyueGo")))
+talk["269_1188_helpEnd"] = xml(cx(FUYUN_GE, R("明天，我们一起去找小白玩魔方吧。")),
+    cx(FUYUN_DI, R("明天，明天不是要继续练习驾云驾雾吗？")),
+    cx(FUYUN_DI, R("真、真的吗？")),
+    cx(FUYUN_DI, R("呵呵o(∩_∩)o")),
+    cx(HELLO, R("哥哥好像突然懂了点什么呢……"), ch(R("是因为听了炎风和赤月的故事吧才这样吧。"), nested=[
+        cx(HELLO, R("HELLO怎么不太明白呢？"),
+           ch(R("像你的话HELLO就好，悲欢离合这种事情，还是不要明白的好吧……"), taskId=1188, action="1188_removeNpc"))])))
+
+# ---------------------------------------------------------------- 41 布拉德的求知欲 (图书馆, side quest of 2011)
+# Its panels taskpanel/tp41 (its name, its 任务奖励: 1000 / 300 / 60 and a 植物挂画, which the 2013 tables do not have),
+# tp42 and tp43 (classes mmo.taskpanel.Tp41 …); no script of it survives: rebuilt (rebuild/src/taskext/task41).
+# Words: 4399's walkthrough video of it (the frozen plants picked in 艾夕冰原, 冰河瀑布 and 寒冰矿场, HELLO's word
+# when the three are had, 布拉德's thanks); it begins at the plants: 布拉德's start is his 2013 line and the quest's
+# button. Step 42 is a 14 step on the three 冰封植物 (8, 9, 10), which 布拉德 takes at 43 (tasks.ts STEP_GIFTS).
+quest(41, "布拉德的求知欲", [42, 43], 11, [150], 1, "library", step_types={42: (14, "0|8:1,9:1,10:1")})
+starters["41"]["line"] = 2
+panels["41"].update({"cn": "mmo.taskpanel.Tp41", "fincn": "mmo.taskpanel.Tp41end"})
+panels["42"] = {"cn": "mmo.taskpanel.Tp42", "fn": "taskpanel/tp42"}
+panels["43"] = {"cn": "mmo.taskpanel.Tp43", "fn": "taskpanel/tp43"}
+scene_row("library", 41, [43], [41])
+for _scene in ("aixiscene1", "aixiscene2", "aixiscene3"):
+    scene_row(_scene, 41, [42])
+start["10_41_library"] = xml(cx(BRAD2, D("书是人类进步的——电梯！"), ch("布拉德的求知欲", starterId=41)))
+talk["10_43_library"] = xml(cx(BRAD2, R("非常感谢你小勇士，这是我制作的珍惜植物挂画，送给你做一个小小的纪念。"), ch(R("谢谢。"), taskId=43)))
+
+# ---------------------------------------------------------------- 105 初识异空间 (传送核心, side quest of 2011)
+# taskext/task105 (only 米娜's part: Task107Initialler, the 脉冲光刃 shown with showTips) and taskpanel/tp105 (its
+# name, steps and 任务奖励 800 / 800 / 60 with the 脉冲光刃). No video of it: 维克's and 米娜's starts are their 2013
+# lines with the quest's button, HELLO says the steps' panel texts. 维克 (13) in 传送核心 (106), 米娜 (3) in the 道具店
+# gives the 脉冲光刃 (147, the tool the gathering asks for 炎冰: STEP_REWARDS), 炎冰 (38) is gathered in 冰雕广场 (the
+# 艾夕冰原 of 2011: its room still has the point, a 14 step on it), back to 维克 (109).
+MINA = 3
+quest(105, "初识异空间", [106, 107, 108, 109], 11, [150], 1, "maintown1", step_types={108: (14, "0|38:1")})
+starters["105"]["line"] = 2
+step_panels(105, [106, 107, 108, 109])
+scene_row("maintown1", 105, [106, 109], [105])
+scene_row("toolshop", 105, [107])
+scene_row("aixiscene1", 105, [108])
+_vick105 = D("维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……")
+_mina105 = D("道具让一切变得简单容易，创造让道具变得美妙神奇！")
+start["13_105_maintown1"] = xml(cx(VICK, _vick105, ch("初识异空间", starterId=105)))
+talk["13_106_maintown1"] = xml(cx(VICK, _vick105, ch("初识异空间", nested=[
+    cx(HELLO, P("去流星大陆的道具店里找米娜姐姐领取脉冲光刃吧！"), ch(OK, taskId=106))])))
+talk["3_107_toolshop"] = xml(cx(MINA, _mina105, ch("初识异空间", action="107_doMyCustom")))
+talk["3_107_getCard"] = xml(cx(MINA, _mina105, ch("初识异空间", action="107_get_card")))
+talk["3_107_onget"] = xml(cx(HELLO, P("到艾夕区的艾夕冰原采集炎冰吧！"), ch(OK, taskId=107)))
+talk["13_109_maintown1"] = xml(cx(VICK, _vick105, ch("初识异空间", taskId=109)))
+
+# ================================================================ the quests no video shows (December 2026)
+# Their scripts (taskext/task<id>) and panels (taskpanel/tp<id>) are era files; no walkthrough video of them was found.
+# Their words: the panels' step texts (P) with an OK button, and the NPCs' own lines of the 2013 data (D) with the
+# quest's name as the button, as for 初识异空间 above.
+
+# ---------------------------------------------------------------- 贝鲁特's lessons (亚比研究中心, guide quests of 2011–12)
+# taskext/task696, task718, task720, task1351: 贝鲁特 (11) starts each once one has a 亚比 of the level the script asks
+# (85, 90, 65, 20; "petlevelnotenough" else: his own line, the refusal's words are lost), then a film of the lesson
+# (yabiclassroom/studyyabilearning, studyyabicharacter, studyyabigift, studyskillwakeup) ends the step: those films are
+# lost, so the step ends at HELLO's line. 亚比性格's second step (723) is the script's own film of the 亚比图鉴 (YaBiBookMovie).
+_berute = D("亚比的潜力无穷大，只有方法得当，可以引发奇迹。")
+for _q, _s, _name, _p in [(696, 697, "亚比学习力", "快去问问贝鲁特亚比学习力是什么。"),
+                          (720, 721, "亚比天赋", "去问问贝鲁特关于亚比天赋的事情吧！"),
+                          (1351, 1352, "技能唤醒", "如何帮助亚比唤醒技能呢？快去问问亚比研究中心的贝鲁特吧！")]:
+    quest(_q, _name, [_s], 11, [150], 1, "yabistudy")
+    starters[str(_q)]["line"] = 2
+    step_panels(_q, [_s])
+    scene_row("yabistudy", _q, [_s], [_q])
+    start[f"11_{_q}_yabistudy"] = xml(cx(BERUTE, _berute, ch(_name, action=f"{_q}_starter")))
+    talk[f"11_{_q}_petlevelnotenough"] = xml(cx(BERUTE, _berute))
+    talk[f"11_{_s}_yabistudy"] = xml(cx(HELLO, P(_p), ch(OK, taskId=_s)))
+quest(718, "亚比性格", [719, 723], 11, [150], 1, "yabistudy")
+starters["718"]["line"] = 2
+step_panels(718, [719])
+scene_row("yabistudy", 718, [719, 723], [718])
+start["11_718_yabistudy"] = xml(cx(BERUTE, _berute, ch("亚比性格", action="718_starter")))
+talk["11_718_petlevelnotenough"] = xml(cx(BERUTE, _berute))
+talk["11_719_yabistudy"] = xml(cx(HELLO, P("亚比性格中究竟藏有怎样的秘密呢？快去问问贝鲁特吧！"), ch(OK, taskId=719, action="723_isshowtime")))
+talk["11_723_yabistudy"] = xml(cx(BERUTE, _berute, ch("亚比性格", taskId=723)))
+
+# ---------------------------------------------------------------- 433 亚比收集计划 (亚比研究中心, 2011)
+# taskext/task433 (Task434Initialler: 贝鲁特's "11_434_ok" lights the 电子展示柜) and taskpanel/tp433. The 2014 room has
+# no 展示柜: the light stands where the script puts it, and a click on it opens the 亚比图鉴 and ends 436 (REBUILT
+# script, RECONSTRUCTED: what the 展示柜 showed). Steps: 贝鲁特 (434), the 展示柜 (436), back to 贝鲁特 (435).
+quest(433, "亚比收集计划", [434, 436, 435], 11, [150], 1, "yabistudy")
+starters["433"]["line"] = 2
+step_panels(433, [434, 435, 436])
+scene_row("yabistudy", 433, [434, 435, 436], [433])
+start["11_433_yabistudy"] = xml(cx(BERUTE, _berute, ch("亚比收集计划", starterId=433)))
+talk["11_434_yabistudy"] = xml(cx(BERUTE, _berute, ch("亚比收集计划", nested=[
+    cx(HELLO, P("快打开亚比研究中心的电子展示柜看看吧！"), ch(OK, taskId=434, action="11_434_ok"))])))
+talk["11_435_yabistudy"] = xml(cx(BERUTE, _berute, ch("亚比收集计划", taskId=435)))
+
+# ---------------------------------------------------------------- 204 时空隧道 (传送核心, 2011)
+# taskext/task204 (Task206Initialler: entering 时空隧道 ends 206; Task208Initialler: on the tunnel's first floor HELLO's
+# "1_2080_spacetimefb", and a battle won there HELLO's "1_208_spacetimefb") and taskpanel/tp204. The 2013 floors are the
+# rooms spacetimefb1 and spacetimefb2 (the script asked for "spacetimefb"): the REBUILT script takes both. Steps: 维克
+# (205), the tunnel (206), a battle won on its first floor (207), 维克 told (208).
+VICK = 13
+quest(204, "时空隧道", [205, 206, 207, 208], 11, [150], 1, "maintown1")
+starters["204"]["line"] = 2
+step_panels(204, [205, 206])
+panels["207"] = panels["206"]
+panels["208"] = panels["206"]
+scene_row("maintown1", 204, [205, 208], [204])
+scene_row("spacetime", 204, [206])
+scene_row("spacetimefb1", 204, [207, 208])
+scene_row("spacetimefb2", 204, [207, 208])
+_vick = D("维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……")
+start["13_204_maintown1"] = xml(cx(VICK, _vick, ch("时空隧道", starterId=204)))
+talk["13_205_maintown1"] = xml(cx(VICK, _vick, ch("时空隧道", nested=[
+    cx(HELLO, P("打败隧道中的第一只亚比，取得隧道内部的信息后，到传送核心向维克汇报。"), ch(OK, taskId=205, nextScene="spacetime"))])))
+# The first floor's line on entering asks for a battle; the line after one won ends 207 (its key names 208, as the script has it).
+talk["1_2080_spacetimefb"] = xml(cx(HELLO, P("打败隧道中的第一只亚比，取得隧道内部的信息后，到传送核心向维克汇报。"), ch(OK)))
+talk["1_208_spacetimefb"] = xml(cx(HELLO, P("打败隧道中的第一只亚比，取得隧道内部的信息后，到传送核心向维克汇报。"), ch(OK, taskId=207)))
+talk["13_208_maintown1"] = xml(cx(VICK, _vick, ch("时空隧道", taskId=208)))
+
+# ---------------------------------------------------------------- 1279 亚比精英赛 (战斗星域, 2012)
+# taskext/task1279 (Task1280Initialler: entering a room while 1280 is being done plays its film, EnterMovie, and ends the
+# step) and taskpanel/tp1279 (no 任务奖励: "还有神秘亚比和精英腰带等你拿", the 精英赛's own). 日耀 (99) stood in 战斗星域,
+# whose hub of 2012 is lost: he stands in 试炼平台 (RECONSTRUCTED place). The film plays as 亚比精英赛场 is entered.
+RIYAO = 99
+quest(1279, "亚比精英赛", [1280], 11, [150], 1, "spacetimechallenge2")
+starters["1279"]["line"] = 2
+step_panels(1279, [1280])
+scene_row("outstandingyabiarena", 1279, [1280])
+_riyao = D("这里是勇士们磨练战技的殿堂，你也想要在此一展身手么？")
+start["99_1279_spacetimechallenge2"] = xml(cx(RIYAO, _riyao, ch("亚比精英赛", starterId=1279, nested=[
+    cx(HELLO, P("快去精英赛场查看赛事吧！"), ch(OK, nextScene="outstandingyabiarena"))])))
+
+# ---------------------------------------------------------------- 211 勇士羽翼 (流星购物街 潮流前线, 2010–11)
+# taskext/task211 (Task213Initialler: 依依's "212_find" puts two lights in the shop, and when both are clicked the wing
+# shows; a click on it ends 213 and opens 依依's "31_214_clothesshop". Task214Initialler: her "214_finish" points at the
+# 信息卡 button and waits for it to be clicked (NewbieEvent.ON_CLICK_USERCARD, which the REBUILT control bar sends);
+# Task215Initialler: wearing the 黄金羽翼 (clothes 97) ends 215) and taskpanel/tp211. The wing is given at 213
+# (STEP_REWARDS) so it can be worn.
+YIYI = 31
+quest(211, "勇士羽翼", [212, 213, 214, 215], 11, [150], 1, "clothesshop")
+starters["211"]["line"] = 2
+step_panels(211, [212, 213, 214, 215])
+scene_row("clothesshop", 211, [212, 213, 214, 215], [211])
+_yiyi = D("亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！")
+start["31_211_clothesshop"] = xml(cx(YIYI, _yiyi, ch("勇士羽翼", starterId=211)))
+talk["31_212_clothesshop"] = xml(cx(YIYI, _yiyi, ch("勇士羽翼", nested=[
+    cx(HELLO, P("也许羽翼就在潮流前线里，找找看！要留意发出光芒的地方哦！"), ch(OK, taskId=212, action="212_find"))])))
+talk["31_214_clothesshop"] = xml(cx(YIYI, _yiyi, ch("勇士羽翼", nested=[
+    cx(HELLO, P("装扮完黄金羽翼就去找依依吧！"), ch(OK, action="214_finish"))])))
+talk["31_215_clothesshop"] = xml(cx(HELLO, P("装扮完黄金羽翼就去找依依吧！"), ch(OK)))
+
+# ---------------------------------------------------------------- 绯雪 and the 爱心天使协会 (HELLO学院, autumn 2011)
+# Three quests after the 奥拉大战: taskext/task1047, task1072, task1052 and their panels. 绯雪 (42) stood in HELLO学院,
+# where the scripts act; the later table has her only in the 爱心天使协会 (loveassociation), so she stands in HELLO学院
+# as a task NPC (tools/data/scene-npcs-2012.json). Her line is the 2013 one (she speaks of the 协会 before 1047 has
+# made it). RECONSTRUCTED: the order (1072 and 1052 after 1047, whose poster calls for the 协会's members).
+FEIXUE = 42
+_feixue = D("这里是爱心天使协会，小奥拉，你愿意贡献一份爱心吗？")
+# 1047 绯雪的烦恼: her talk plays the film of the rescue (Rescue1_1048), her talk after it the second (Rescue2_1048),
+# and her talk after that ends 1048 and opens the poster (Poster_1049: background, six decorations and four words
+# dragged on, then 完成), whose closing ends 1049.
+quest(1047, "绯雪的烦恼", [1048, 1049], 11, [150], 1, "helloschool")
+starters["1047"]["line"] = 2
+step_panels(1047, [1048, 1049])
+scene_row("helloschool", 1047, [1048, 1049], [1047])
+_p1048 = P("奥拉大战后，绯雪姐姐好像在为什么事情而烦恼呢！你愿意帮助绯雪姐姐解决她的困难吗？快去HELLO学院看看吧！")
+_p1049 = P("帮助绯雪姐姐一起制作出宣传海报吧！")
+start["42_1047_helloschool"] = xml(cx(FEIXUE, _feixue, ch("绯雪的烦恼", starterId=1047)))
+talk["42_1048_helloschool"] = xml(cx(FEIXUE, _feixue, ch("绯雪的烦恼", action="1048_rescue1")))
+talk["42_1048_rescue1"] = xml(cx(FEIXUE, _feixue, ch("绯雪的烦恼", action="1048_rescue2")))
+talk["42_1048_rescue2"] = xml(cx(FEIXUE, _feixue, ch("绯雪的烦恼", nested=[
+    cx(HELLO, _p1049, ch(OK, taskId=1048, action="1049_poster"))])))
+talk["42_1049_helloschool"] = xml(cx(FEIXUE, _feixue, ch("绯雪的烦恼", nested=[cx(HELLO, _p1049, ch(OK, action="1049_poster"))])))
+# 1072 爱心天使协会: her talk plays the 协会's introduction (Introduce_1073, paged by its 下一页), her talk after it the
+# film PinkRabbit_1073 (after which she stands at 700,200, as the script puts her), and her talk after that ends 1073
+# and gives the errand (her "notice"); 萨鲁奇 (44) in 奥拉之树, 维克 (13) at the 传送核心 and 芭芭拉 (35) in 流星大陆 are
+# told in turn (each talk sends one on to the next room, as the script's jumps do), and she is told at last (1084).
+quest(1072, "爱心天使协会", [1073, 1074, 1075, 1076, 1084], 11, [1047], 1, "helloschool")
+starters["1072"]["line"] = 2
+step_panels(1072, [1073])
+for _s in (1074, 1075, 1076, 1084):
+    panels[str(_s)] = {"cn": f"mmo.taskpanel.task1072.TaskPanel{_s}", "fn": "taskpanel/tp1072"}
+scene_row("helloschool", 1072, [1073, 1074, 1084], [1072])
+scene_row("aolatree", 1072, [1074])
+scene_row("maintown1", 1072, [1075])
+scene_row("starland", 1072, [1076])
+_p1074 = P("把爱心天使协会成立的事情告诉奥拉之树的萨鲁奇，传送核心的异星使者维克和流星大陆的芭芭拉，传话完成后记得回去告诉绯雪哦！")
+start["42_1072_helloschool"] = xml(cx(FEIXUE, _feixue, ch("爱心天使协会", starterId=1072)))
+talk["42_1073_helloschool"] = xml(cx(FEIXUE, _feixue, ch("爱心天使协会", action="1073_introduce")))
+talk["42_1073_introduce"] = xml(cx(FEIXUE, _feixue, ch("爱心天使协会", action="1073_pinkrabbit")))
+talk["42_1073_pinkrabbit"] = xml(cx(FEIXUE, _feixue, ch("爱心天使协会", taskId=1073, action="1074_gettask")))
+talk["42_1074_notice"] = xml(cx(HELLO, _p1074, ch(OK, action="1074_jumpaolatree")))
+talk["42_1074_helloschool"] = xml(cx(HELLO, _p1074, ch(OK, action="1074_jumpaolatree")))
+talk["44_1074_aolatree"] = xml(cx(44, D("历史是灿烂的银河，我们都是这银河中闪亮的星星。"),
+                                  ch("爱心天使协会", taskId=1074, action="1075_jumpmaintown1")))
+talk["13_1075_maintown1"] = xml(cx(VICK, _vick, ch("爱心天使协会", taskId=1075, action="1076_jumpstarland")))
+talk["35_1076_starland"] = xml(cx(35, D("我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！"),
+                                  ch("爱心天使协会", taskId=1076, action="1076_jumphelloschool")))
+talk["42_1084_helloschool"] = xml(cx(FEIXUE, _feixue, ch("爱心天使协会", taskId=1084)))
+# 1052 受伤的小亚比: taken from her, its first step ends at once (Task1053Initialler) and one is sent to 索里德, where
+# 沙克 (215) asks for one's name for his 种树 (SignNamePanel; 沙克's "secondTalk" after it ends 1054).
+quest(1052, "受伤的小亚比", [1053, 1054], 11, [1047], 1, "helloschool")
+starters["1052"]["line"] = 2
+step_panels(1052, [1053, 1054])
+scene_row("helloschool", 1052, [1053], [1052])
+scene_row("suolide1", 1052, [1054])
+_shake = D("希望索里德有一天能变成树的海洋！")
+start["42_1052_helloschool"] = xml(cx(FEIXUE, _feixue, ch("受伤的小亚比", nested=[
+    cx(HELLO, P("最近绯雪的爱心天使协会接收了很多受伤的小亚比，怎么突然有这么多小亚比受伤了呢？快去HELLO学院看看那吧！"),
+       ch(OK, starterId=1052))])))
+talk["215_1054_suolide1"] = xml(cx(215, _shake, ch("受伤的小亚比", nested=[
+    cx(HELLO, P("告诉沙克你要加入它的种树活动吧。"), ch(OK, action="1054_signName"))])))
+talk["215_1054_secondTalk"] = xml(cx(215, _shake, ch("受伤的小亚比", taskId=1054)))
+
+# ---------------------------------------------------------------- 882 库多兽抓鱼 (艾夕冰原, 2011)
+# taskext/task882 (Task883Initialler, aixiscene1): 朵朵兔 (213) starts it; 库多兽 (212) is asked ("goto884" opens his
+# talk of 884), two films of the night's fishing (Movie884_1, Movie884_2: "movie884_1", "movie884_2", HELLO's
+# "aftermovie884_2" after the second, whose "goto885" brings the three back and opens 朵朵兔's talk of 885), and
+# 朵朵兔's caviar (CavPanel: the sun, the fish, three 鱼子 and the 碰: "showCav"), after which 绅士企鹅 (214) speaks
+# (the script names that talk 214_886_aftermakecaviarshow) and 885 ends. The three stand where the later table has them.
+DUODUO, KUDUO, PENGUIN = 213, 212, 214
+_duoduo = D("艾夕冰原是我的故乡哦！")
+_kuduo = D("我最喜欢吃鱼了！")
+quest(882, "库多兽抓鱼", [883, 884, 885], 11, [150], 1, "aixiscene1")
+starters["882"]["line"] = 2
+step_panels(882, [883, 884, 885])
+scene_row("aixiscene1", 882, [883, 884, 885], [882])
+start["213_882_aixiscene1"] = xml(cx(DUODUO, _duoduo, ch("库多兽抓鱼", starterId=882)))
+talk["212_883_aixiscene1"] = xml(cx(KUDUO, _kuduo, ch("库多兽抓鱼", nested=[
+    cx(HELLO, P("问问库多兽对晚上的行动有什么想法。"), ch(OK, taskId=883, action="goto884"))])))
+talk["212_884_aixiscene1"] = xml(cx(KUDUO, _kuduo, ch("库多兽抓鱼", action="movie884_1")))
+talk["212_884_aftermovie884_1"] = xml(cx(KUDUO, _kuduo, ch("库多兽抓鱼", action="movie884_2")))
+talk["1_884_aftermovie884_2"] = xml(cx(HELLO, P("朵朵兔好像知道怎么制作鱼子酱，问问它吧。"), ch(OK, taskId=884, action="goto885")))
+talk["213_885_aixiscene1"] = xml(cx(DUODUO, _duoduo, ch("库多兽抓鱼", action="showCav")))
+talk["214_886_aftermakecaviarshow"] = xml(cx(PENGUIN, D("为什么在晚上总会有人撞到我身上？"), ch("库多兽抓鱼", taskId=885)))
+
+# ---------------------------------------------------------------- 886 沙克种树 (索里德, 2011)
+# taskext/task886: Task888initialler (suolide2, 流沙区域: 沙克 (215) away while 888 is done and back at 200,280 from 936
+# on; "endMovie887", the growing tree "890_growtree" (GrowTree, then SingleTree and HELLO's "aftergrowtreeshow" of 933),
+# "movie890" (震天石人 (216) comes: his "aftermovie890"), "891_fight" (task 亚比 10036, 震天石人: a win ends 891 and
+# opens his talk of 892, a loss his "lose"), "movie892" (沙克's "aftermovie892")), Task889Initialler (suolide4: the leaf
+# of 935, "888_leaf", LeafShow, after which 沙克 stands at 602,335 and HELLO says "afterleafshow"; "movie888", after
+# which the paper of 936 lies there (PaperShow, HELLO's "afterpapershow"); "endMovie888") and Task887Initialler
+# (suolide1: 鲁阿鲁's "movie889", HELLO's "aftermovie889", "endMovie889"). Its panel has the texts of 887–892; 933, 935
+# and 936 are steps of the scripts only (their panel is 890's and 888's). RECONSTRUCTED: the steps' order (887, 888,
+# 935, 936, 889, 890, 933, 891, 892, as the scripts' rooms and states have them) and the start at 沙克 in 流沙区域.
+SHAKE, ROCKMAN, LUALU = 215, 216, 23
+_p887 = P("沙克好像晕倒了，赶紧过去瞧瞧吧。")
+_p888 = P("带沙克来到新世界了，不知道沙克有没有好点。")
+_p889 = P("鲁阿鲁好像知道些什么，去问问它吧。")
+_p890 = P("沙克在流沙区域种树，快去帮帮它吧。")
+_p891 = P("震天石人欺人太甚，好好教训一下它吧。")
+_p892 = P("震天石人似乎对你怀恨在心。")
+_rockman = D("我一锤下来,索里德都要抖三抖！")
+quest(886, "沙克种树", [887, 888, 935, 936, 889, 890, 933, 891, 892], 11, [150], 1, "suolide2")
+starters["886"]["line"] = 2
+step_panels(886, [887, 888, 889, 890, 891, 892])
+panels["935"] = panels["888"]
+panels["936"] = panels["888"]
+panels["933"] = panels["890"]
+scene_row("suolide2", 886, [887, 888, 936, 889, 890, 933, 891, 892], [886])
+scene_row("suolide4", 886, [888, 935, 936])
+scene_row("suolide1", 886, [889])
+start["215_886_suolide2"] = xml(cx(SHAKE, _shake, ch("沙克种树", starterId=886, nested=[cx(HELLO, _p887, ch(OK))])))
+talk["215_887_suolide2"] = xml(cx(HELLO, _p888, ch(OK, taskId=887, action="endMovie887")))
+talk["215_888_suolide4"] = xml(cx(SHAKE, _shake, ch("沙克种树", taskId=888, action="888_leaf")))
+talk["1_935_afterleafshow"] = xml(cx(HELLO, _p888, ch(OK)))
+talk["215_935_suolide4"] = xml(cx(SHAKE, _shake, ch("沙克种树", action="movie888")))
+talk["1_935_aftermovie888"] = xml(cx(HELLO, _p888, ch(OK, taskId=935)))
+talk["1_936_afterpapershow"] = xml(cx(HELLO, _p889, ch(OK, taskId=936, action="endMovie888")))
+talk["23_889_suolide1"] = xml(cx(LUALU, D("小奥拉，欢迎来到索里德。"), ch("沙克种树", action="movie889")))
+talk["1_889_aftermovie889"] = xml(cx(HELLO, _p890, ch(OK, taskId=889, action="endMovie889")))
+talk["215_890_suolide2"] = xml(cx(SHAKE, _shake, ch("沙克种树", taskId=890, action="890_growtree")))
+talk["1_933_aftergrowtreeshow"] = xml(cx(HELLO, _p890, ch(OK, taskId=933, action="movie890")))
+talk["216_890_aftermovie890"] = xml(cx(ROCKMAN, _rockman, ch("沙克种树", nested=[cx(HELLO, _p891, ch(OK, action="891_fight"))])))
+talk["216_891_suolide2"] = xml(cx(ROCKMAN, _rockman, ch("沙克种树", nested=[cx(HELLO, _p891, ch(OK, action="891_fight"))])))
+talk["216_891_lose"] = xml(cx(ROCKMAN, _rockman, ch(OK)))
+talk["216_892_suolide2"] = xml(cx(HELLO, _p892, ch(OK, action="movie892")))
+talk["215_892_aftermovie892"] = xml(cx(SHAKE, _shake, ch("沙克种树", taskId=892)))
+
+# ---------------------------------------------------------------- 710 马赫的战备材料 (蓝宝石广场, 2011)
+# taskext/task710 (Task710Initialler: 马赫's "isvip" opens his "isvip" talk for a 蓝宝骑士 (MemberManager.isMember), his
+# "notvip" else) and taskpanel/tp710 (its step panel task710.Taskpanel712 counts 炎冰 38, 金砂 41 and 硬树胶 85 in the
+# bag: 100, 100 and 30, gathered in 艾夕区, 索里德区 and 思伍德区; its 713 shows all three 完成). So 712 is an item step
+# whose things are taken when they are all in the bag (14 "1|…"), and 马赫 (172) is told (713). The words of his
+# refusal to one not a 蓝宝骑士 are lost: he says his line.
+MACH = 172
+_mach = D("蓝宝骑士拥有的不只是勇气，还有过人的智慧！")
+quest(710, "马赫的战备材料", [712, 713], 11, [150], 1, "bluesquare", step_types={712: (14, "1|38:100,41:100,85:30")})
+starters["710"]["line"] = 2
+panels["712"] = {"cn": "mmo.taskpanel.task710.Taskpanel712", "fn": "taskpanel/tp710"}
+step_panels(710, [713])
+scene_row("bluesquare", 710, [712, 713], [710])
+start["172_710_bluesquare"] = xml(cx(MACH, _mach, ch("马赫的战备材料", action="isvip")))
+talk["172_710_isvip"] = xml(cx(MACH, _mach, ch("马赫的战备材料", starterId=710, nested=[
+    cx(HELLO, P("去采集战备计划所必须的材料吧。"), ch(OK))])))
+talk["172_710_notvip"] = xml(cx(MACH, _mach, ch(OK)))
+talk["172_713_bluesquare"] = xml(cx(MACH, _mach, ch("马赫的战备材料", taskId=713)))
+
+# ---------------------------------------------------------------- 902 海底世界 (沃尔特, 2011)
+# taskext/task902: Task903Initialler (woerte1: the old submarine (SubmarineLocation, a 问号 on it until 903 is done) is
+# clicked: the quest starts (ON_CLIENT_START) and HELLO speaks; his "903_submarine" plays its film (Submarine), after
+# which HELLO's "aftersubmarineshow"; "903_remind" a pointer (Remind2)), Task904initialler (woerte2, 水上都市: while
+# 904 is done, the phone rings and 水冻宝宝 (217) comes (AppearMC), standing at 183,351; "904_remind" a pointer
+# (Remind3)) and Task905initialler (woerte1: "905_repair", the submarine scrubbed clean (CleanMC), 水冻宝宝's
+# "afterrepairshow"; "905_seabed", the film of the sea floor (View), HELLO's "afterseabedshow").
+SHUIDONG = 217
+_shuidong = D("我想游泳，可是我的大帽子总是让我浮在水面。")
+_p903 = P("回音海岸有一艘破旧的潜水艇，上面好像刻着主人的名字。")
+_p904 = P("当水上都市电话铃响的时候，水冻宝宝就会出现。")
+_p905 = P("去回音海岸修理水冻宝宝的潜水艇。")
+quest(902, "海底世界", [903, 904, 905], 11, [150], 1, "woerte1")
+starters["902"]["line"] = 2
+step_panels(902, [903, 904, 905])
+scene_row("woerte1", 902, [903, 905], [902])
+scene_row("woerte2", 902, [904])
+talk["1_903_woerte1"] = xml(cx(HELLO, _p903, ch(OK, action="903_submarine")))
+talk["1_903_aftersubmarineshow"] = xml(cx(HELLO, _p904, ch(OK, taskId=903, action="903_remind")))
+talk["217_904_woerte2"] = xml(cx(SHUIDONG, _shuidong, ch("海底世界", nested=[cx(HELLO, _p905, ch(OK, taskId=904, action="904_remind"))])))
+talk["217_905_woerte1"] = xml(cx(SHUIDONG, _shuidong, ch("海底世界", action="905_repair")))
+talk["217_905_afterrepairshow"] = xml(cx(SHUIDONG, _shuidong, ch("海底世界", action="905_seabed")))
+talk["1_905_afterseabedshow"] = xml(cx(HELLO, _p905, ch(OK, taskId=905)))
+
+# ---------------------------------------------------------------- 1174 愚人派对 (流星大陆, April 2012)
+# taskext/task1174: 芭芭拉 (35) in 流星大陆 ("35_1174_showNextTalk", "35_1175_showOtherTalk": her talks of 1175, then
+# "secondTalk"); 依依 (31) in 潮流前线 ("31_1176_faceAction": the face put together, CombineFace, after which her
+# "secondTalk"; "31_1176_showNextTalk": the 奇怪的发型 (347) shown, HELLO's 1177); 米娜 (3) in the 道具店
+# ("3_1179_checkItem": her "firstTalk" until one has 雪盐 83, 魔化铜 84 and 硬树胶 85, five each, as its panel counts,
+# her "secondTalk" then; "3_1179_showNextTalk": the 奇怪的脸型 (348), her 1180); 安娜 (32) in the 家具店
+# ("32_1181_boxAction": the box put together, CombineBox, her "secondTalk"; "32_1181_showNextTalk": the 奇怪的左耳
+# and 右耳 (349, 350), HELLO's 1182; "1_1182_showNextAction": the pieces pinned together, PinMovie, and her 1189:
+# the 捣蛋鬼 is 哈鲁达, as the end panel says). The pieces are given at the steps that show them (STEP_REWARDS); the
+# materials are not taken (whether 米娜 kept them is lost).
+YIYI_, MINA, ANNA, BABALA = 31, 3, 32, 35
+_babala = D("我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！")
+_mina = D("道具让一切变得简单容易，创造让道具变得美妙神奇！")
+_anna = D("嘿哟！欢迎光临家具店，天天都是特价日哦！")
+quest(1174, "愚人派对", [1175, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1189], 11, [150], 1, "starland")
+starters["1174"]["line"] = 2
+panels["1174"].update({"cn": "mmo.taskpanel.task1174.Task1174", "fincn": "mmo.taskpanel.task1174.Task1174End"})
+for _s in (1175, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1189):
+    panels[str(_s)] = {"cn": f"mmo.taskpanel.task1174.Task{_s}", "fn": "taskpanel/tp1174"}
+scene_row("starland", 1174, [1175], [1174])
+scene_row("clothesshop", 1174, [1176, 1177])
+scene_row("toolshop", 1174, [1178, 1179, 1180])
+scene_row("furnitureshop", 1174, [1181, 1182, 1189])
+_p1176 = P("去潮流前线的依依那里看看。")
+_p1178 = P("去道具店的米娜那里看看。")
+_p1179 = P("帮道具店的米娜收集她需要的材料。")
+_p1181 = P("去家具店的安娜那里看看。")
+start["35_1174_starland"] = xml(cx(BABALA, _babala, ch("愚人派对", starterId=1174, action="35_1174_showNextTalk")))
+talk["35_1175_starland"] = xml(cx(BABALA, _babala, ch("愚人派对", action="35_1175_showOtherTalk")))
+talk["35_1175_secondTalk"] = xml(cx(HELLO, _p1176, ch(OK, taskId=1175)))
+talk["31_1176_clothesshop"] = xml(cx(YIYI_, _yiyi, ch("愚人派对", action="31_1176_faceAction")))
+talk["31_1176_secondTalk"] = xml(cx(YIYI_, _yiyi, ch("愚人派对", taskId=1176, action="31_1176_showNextTalk")))
+talk["1_1177_clothesshop"] = xml(cx(HELLO, _p1178, ch(OK, taskId=1177)))
+talk["3_1178_toolshop"] = xml(cx(MINA, _mina, ch("愚人派对", nested=[cx(HELLO, _p1179, ch(OK, taskId=1178))])))
+talk["3_1179_toolshop"] = xml(cx(MINA, _mina, ch("愚人派对", action="3_1179_checkItem")))
+talk["3_1179_firstTalk"] = xml(cx(HELLO, _p1179, ch(OK)))
+talk["3_1179_secondTalk"] = xml(cx(MINA, _mina, ch("愚人派对", taskId=1179, action="3_1179_showNextTalk")))
+talk["3_1180_toolshop"] = xml(cx(HELLO, _p1181, ch(OK, taskId=1180)))
+talk["32_1181_furnitureshop"] = xml(cx(ANNA, _anna, ch("愚人派对", action="32_1181_boxAction")))
+talk["32_1181_secondTalk"] = xml(cx(ANNA, _anna, ch("愚人派对", taskId=1181, action="32_1181_showNextTalk")))
+talk["1_1182_furnitureshop"] = xml(cx(HELLO, _p1181, ch(OK, taskId=1182, action="1_1182_showNextAction")))
+talk["32_1189_furnitureshop"] = xml(cx(ANNA, _anna, ch("愚人派对", taskId=1189)))
+
+# ---------------------------------------------------------------- 咪卡 and her 小动物 (生态园, summer 2012)
+# Three quests of taskext/task1648, task1684 and task1691 with their panels (whose titles name them: 失踪的小动物,
+# 危险动物入侵？ and 神奇的小动物, as the panels' own pictures have them). 咪卡 is 400 in 生态园 and 404 where the
+# scripts take her (道具店, 奥拉之树, 太空港: the later table has her there); her line is 400's. A talk whose key the
+# script names "<key>_end" or "<key>end" plays the film that follows it (the 2012 talks sent that action at their
+# end). RECONSTRUCTED: the order (1684 after 1648, 1691 after 1684).
+MIKA, MIKA_, HALUDA, SALUQI, DUODUO_ = 400, 404, 8, 44, 213
+_mika = D("有爱的小奥拉，快加入我们吧！")
+_haluda = D("哈哈，我就是伟大的哈鲁达大人！")
+_saluqi = D("历史是灿烂的银河，我们都是这银河中闪亮的星星。")
+# 1648 失踪的小动物: 咪卡 cries in 生态园 ("toolshop_goto"); in the 道具店 the 招财猫 lies broken and 小白's footprints
+# lead on: 米娜's talk opens the cat to be put together (FixCatPanel, eight pieces dragged on; then her talk the script
+# names 16501), its film ("1650_movie1"; then 16502, "aolatree_goto"); in 奥拉之树 亚比 are fighting (YabiFighting: 朵朵兔's
+# talk, "yabi_pull", a film, then the 拉开 button), 咪卡's talks 16511–16514 with two films ("1651_movie3",
+# "1651_movie4") and the map ("map_show").
+quest(1648, "失踪的小动物", [1649, 1650, 1651], 11, [150], 1, "ecologicalpark")
+starters["1648"]["line"] = 2
+step_panels(1648, [1649, 1650, 1651])
+scene_row("ecologicalpark", 1648, [1649], [1648])
+scene_row("toolshop", 1648, [1650])
+scene_row("aolatree", 1648, [1651])
+_n1648 = "失踪的小动物"
+start["400_1648_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1648, starterId=1648)))
+talk["400_1649_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1648, nested=[
+    cx(HELLO, P("到流星购物街的道具店，问问米娜，看她有没有见过小白吧！"), ch(OK, taskId=1649, action="toolshop_goto"))])))
+talk["3_1650_toolshop"] = xml(cx(MINA, _mina, ch(_n1648, action="fixCatPanel_show")))
+talk["16501_1650_toolshop"] = xml(cx(MINA, _mina, ch(_n1648, action="1650_movie1")))
+talk["16502_1650_toolshop"] = xml(cx(HELLO, P("跟踪着脚印，到奥拉之树，看看小白在不在这里吧！"), ch(OK, taskId=1650, action="aolatree_goto")))
+talk["213_1651_aolatree"] = xml(cx(DUODUO_, _duoduo, ch(_n1648, action="yabi_pull")))
+talk["16511_1651_aolatree"] = xml(cx(MIKA_, _mika, ch(_n1648, action="1651_movie3")))
+talk["16512_1651_aolatree"] = xml(cx(MIKA_, _mika, ch(_n1648, action="1651_movie4")))
+talk["16513_1651_aolatree"] = xml(cx(MIKA_, _mika, ch(_n1648, action="map_show")))
+talk["16514_1651_aolatree"] = xml(cx(MIKA_, _mika, ch(_n1648, taskId=1651)))
+# 1684 危险动物入侵？: 咪卡's two talks of 1685 open its two films (the second ends the step), her talk of 1686 a film,
+# HELLO's another, hers after it; 依依 is asked (1687); in 奥拉广场 a tuft of hair is found and looked into (Task1688_2,
+# pages turned with 下一页; then HELLO), the footprints lead to 十字大道, where a fainted kitten lies (Task1688_Cat:
+# HELLO, a film, HELLO), and it is taken to 咪卡 (1690).
+quest(1684, "危险动物入侵？", [1685, 1686, 1687, 1688, 1689, 1690], 11, [1648], 1, "ecologicalpark")
+starters["1684"]["line"] = 2
+panels["1684"].update({"cn": "mmo.taskpanel.task1684.Task1684", "fincn": "mmo.taskpanel.task1684.Task1684End"})
+for _s in range(1685, 1691):
+    panels[str(_s)] = {"cn": f"mmo.taskpanel.task1684.Task{_s}", "fn": "taskpanel/tp1684"}
+scene_row("ecologicalpark", 1684, [1685, 1686, 1690], [1684])
+scene_row("clothesshop", 1684, [1687])
+scene_row("starland", 1684, [1688, 1689])
+scene_row("crossroad", 1684, [1689])
+_n1684 = "危险动物入侵？"
+start["400_1684_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1684, starterId=1684)))
+talk["400_1685_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1684, action="400_1685_ecologicalpark_end")))
+talk["400_1685_ecologicalpark_1"] = xml(cx(MIKA, _mika, ch(_n1684, action="400_1685_ecologicalpark_1end")))
+talk["400_1686_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1684, action="400_1686_ecologicalpark_end")))
+talk["1_1686_ecologicalpark_1"] = xml(cx(HELLO, P("去生态园看看咪卡是不是把小动物带出来了。"), ch(OK, action="1_1686_ecologicalpark_1end")))
+talk["400_1686_ecologicalpark_2"] = xml(cx(MIKA, _mika, ch(_n1684, nested=[
+    cx(HELLO, P("去潮流前线问问依依有没有看到咪卡的小猫吧。"), ch(OK, taskId=1686))])))
+talk["31_1687_clothesshop"] = xml(cx(YIYI, _yiyi, ch(_n1684, nested=[
+    cx(HELLO, P("来到奥拉广场了，没看到小动物，却看到地上有一团奇怪的毛发，那是什么？"), ch(OK, taskId=1687))])))
+talk["1_1688_starland_2"] = xml(cx(HELLO, P("十字大道有一只晕倒的小猫，快去看看吧。"), ch(OK, taskId=1688)))
+talk["1_1689_crossroad_1"] = xml(cx(HELLO, P("十字大道有一只晕倒的小猫，快去看看吧。"), ch(OK, action="1_1689_crossroad_1end")))
+talk["1_1689_crossroad_2"] = xml(cx(HELLO, P("把这只受伤的小猫送到生态园的咪卡那里接受治疗吧。"), ch(OK, taskId=1689)))
+talk["400_1690_ecologicalpark"] = xml(cx(MIKA, _mika, ch(_n1684, taskId=1690)))
+# 1691 神奇的小动物: 贝鲁特's talk opens a film (1692); 萨鲁奇's opens his pages on the 小动物 (Task1693_1, 上一页/下一页,
+# 关闭; then his talk, a film that ends 1693); 哈鲁达 comes with the 绝密资料 (two films; 1694), is fought (task 亚比 10301:
+# a win ends 1695, a loss his "aolatree_1"), runs (three films; 1696) and is stopped at 太空港 (three films and 咪卡's
+# talk, then her picture of the 小动物, whose 关闭 ends 1697). Its end panel gives a 小猫幼仔 (zoo animal 5).
+quest(1691, "神奇的小动物", [1692, 1693, 1694, 1695, 1696, 1697], 11, [1684], 1, "yabistudy")
+starters["1691"]["line"] = 2
+panels["1691"].update({"cn": "mmo.taskpanel.task1691.Task1691", "fincn": "mmo.taskpanel.task1691.Task1691End"})
+for _s in range(1692, 1698):
+    panels[str(_s)] = {"cn": f"mmo.taskpanel.task1691.Task{_s}", "fn": "taskpanel/tp1691"}
+scene_row("yabistudy", 1691, [1692], [1691])
+scene_row("aolatree", 1691, [1693, 1694, 1695, 1696])
+scene_row("teambattleoutside", 1691, [1697])
+_n1691 = "神奇的小动物"
+start["11_1691_yabistudy"] = xml(cx(BERUTE, _berute, ch(_n1691, starterId=1691)))
+talk["11_1692_yabistudy"] = xml(cx(BERUTE, _berute, ch(_n1691, action="11_1692_yabistudy_end")))
+talk["11_1692_yabistudy_1"] = xml(cx(BERUTE, _berute, ch(_n1691, nested=[
+    cx(HELLO, P("去奥拉之树问问萨鲁奇有关小动物的资料吧。"), ch(OK, taskId=1692))])))
+talk["44_1693_aolatree"] = xml(cx(SALUQI, _saluqi, ch(_n1691, action="44_1693_aolatree_end")))
+talk["44_1693_aolatree_1"] = xml(cx(SALUQI, _saluqi, ch(_n1691, action="44_1693_aolatree_1end")))
+talk["8_1694_aolatree"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1694_aolatree_end")))
+talk["8_1694_aolatree_1"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1694_aolatree_1end")))
+talk["1_1694_aolatree_2"] = xml(cx(HELLO, P("哈鲁达居然来到奥拉之树耀武扬威，打败他吧！"), ch(OK, taskId=1694)))
+talk["8_1695_aolatree"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1695_aolatree_end")))
+talk["8_1695_aolatree_1"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1695_aolatree_end")))
+talk["8_1696_aolatree"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1696_aolatree_end")))
+talk["8_1696_aolatree_1"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1696_aolatree_1end")))
+talk["8_1696_aolatree_2"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1696_aolatree_2end")))
+talk["404_1696_aolatree_3"] = xml(cx(MIKA_, _mika, ch(_n1691, nested=[
+    cx(HELLO, P("快去太空港拦截哈鲁达，救回小动物！"), ch(OK, taskId=1696))])))
+talk["8_1697_teambattleoutside"] = xml(cx(HALUDA, _haluda, ch(_n1691, action="8_1697_teambattleoutside_end")))
+talk["1_1697_teambattleoutside_1"] = xml(cx(HELLO, P("快去太空港拦截哈鲁达，救回小动物！"), ch(OK, action="1_1697_teambattleoutside_1end")))
+talk["1_1697_teambattleoutside_2"] = xml(cx(HELLO, P("快去太空港拦截哈鲁达，救回小动物！"), ch(OK, action="1_1697_teambattleoutside_2end")))
+talk["404_1697_teambattleoutside_3"] = xml(cx(MIKA_, _mika, ch(_n1691, action="404_1697_teambattleoutside_3end")))
+
+# ---------------------------------------------------------------- 1698 依依的时装梦想 (流星购物街, 2012)
+# taskext/task1698 (Task1698Initialler) and taskpanel/tp1698 (its title 依依的时装梦想). 依依 (31) has lost her ideas
+# for the first 奥拉时装节: her start opens her talk of 1699 ("1698_next"), the 筹备 pages (choubeiMovie, two pages)
+# and the design film; 米娜 (3) is busy (busyMiNa); 安娜 (32) has 米娜 come over (MiNaComing; 米娜 (410) then stays in
+# the 家具店 at 625,280), asks whether one has an animal in the 动物园 ("1702_next" / "1703_AnimalInZoo": ZooClient
+# 97_4, her "hasAnimalInZoo" or "hasNotAnimalInZoo") and photographs the 小动物 (takePicture, 拍照; her
+# "afterTakingPicture"); 依依 sees the pictures with 安娜 and 米娜 (AnNaAndMiNa) and opens the 时装节's 展示台
+# (springfestvial/zhanshitai). Each film is played as its step ends (the talks' other answers are lost); the
+# script's 布置 film (buzhiMovie) and 安娜's busy page (busyAnNa) have no talk left to open them.
+quest(1698, "依依的时装梦想", [1699, 1700, 1701, 1702, 1703, 1704], 11, [150], 1, "clothesshop")
+starters["1698"]["line"] = 2
+step_panels(1698, [1699, 1700, 1701, 1702, 1703, 1704])
+scene_row("clothesshop", 1698, [1699, 1700, 1704], [1698])
+scene_row("toolshop", 1698, [1701])
+scene_row("furnitureshop", 1698, [1702, 1703, 1704])
+_n1698 = "依依的时装梦想"
+start["31_1698_clothesshop"] = xml(cx(YIYI, _yiyi, ch(_n1698, starterId=1698, action="1698_next")))
+talk["31_1699_clothesshop"] = xml(cx(YIYI, _yiyi, ch(_n1698, nested=[
+    cx(HELLO, P("流星购物街中潮流前线的依依，到底在苦恼着什么呢？赶快去问问她吧！"), ch(OK, taskId=1699, action="1699_choubeiMovie"))])))
+talk["31_1700_clothesshop"] = xml(cx(YIYI, _yiyi, ch(_n1698, nested=[
+    cx(HELLO, P("快去流星购物街的道具店，问问米娜有什么办法能够帮助依依吧。"), ch(OK, taskId=1700, action="1700_designMovie"))])))
+talk["3_1701_toolshop"] = xml(cx(MINA, _mina, ch(_n1698, nested=[
+    cx(HELLO, P("去流星购物街的家具店，找安娜一起商量该如何帮助依依找回灵感吧。"), ch(OK, taskId=1701, action="1701_busyMiNa"))])))
+talk["32_1702_furnitureshop"] = xml(cx(ANNA, _anna, ch(_n1698, action="1702_MiNaComing")))
+talk["32_1702_AfterMiNaComing"] = xml(cx(ANNA, _anna, ch(_n1698, taskId=1702, action="1702_next")))
+talk["32_1703_furnitureshop"] = xml(cx(ANNA, _anna, ch(_n1698, action="1703_AnimalInZoo")))
+talk["32_1703_hasAnimalInZoo"] = xml(cx(ANNA, _anna, ch(_n1698, action="1703_takePicture")))
+talk["32_1703_hasNotAnimalInZoo"] = xml(cx(HELLO, P("如果你已经拥有小动物的话，就到流星购物街的家具店，找安娜拍摄一张照片吧！"), ch(OK)))
+talk["32_1703_afterTakingPicture"] = xml(cx(HELLO, P("拍摄好了小动物的照片，让我们一起到潮流前线，帮助依依找回灵感吧！"), ch(OK, taskId=1703)))
+talk["31_1704_clothesshop"] = xml(cx(YIYI, _yiyi, ch(_n1698, action="1704_AnNaAndMiNa")))
+talk["31_1704_AfterShowPictures"] = xml(cx(YIYI, _yiyi, ch(_n1698, taskId=1704, action="1704_shizhuangjie")))
+
+# ---------------------------------------------------------------- 1335 手绘礼物 (流星大陆, May 2012)
+# taskext/task1335 (Task1335Initialler) and taskpanel/tp1335 (its title 手绘礼物). A 小奥拉 (316) in 流星大陆 cries:
+# 多克特 (46) took his paper and pen for his mother's card. 多克特 is caught in 幻影丛林 (the script's talk of 1338 there
+# opens as 1337 ends), beaten twice (task 亚比 10319: a win his "fightWin", a loss his "fightLose"), gives back the paper
+# (392, "1338_getPaper") and, running away ("1339_runAway"), the pen (393, "1339_getPen"); the 小奥拉 is given them
+# (his talk of 1341 opens as 1340 ends) and the card is drawn with him (PostCard: "Alter_succeed" his "alterFinish",
+# "Alter_fail" HELLO's "alterLose"). Neither stands in the later table: the 小奥拉 by 流星大陆's fountain; 幻影丛林 is
+# no room of the January 2013 world (its road led to 奥拉之树), so 多克特 is caught in 奥拉之树 (REBUILT script,
+# RECONSTRUCTED place; tools/data/scene-npcs-2012.json). The script names his talk of 1338 "jungle" (kept as its key).
+KID, DOKTER = 316, 46
+_kid = D("妈妈，母亲节快乐！")
+_dokter = D("我多克特的实验品是无敌的！")
+quest(1335, "手绘礼物", [1336, 1337, 1338, 1339, 1340, 1341], 11, [150], 1, "starland")
+starters["1335"]["line"] = 2
+panels["1335"].update({"cn": "mmo.taskpanel.task1335.Task1335", "fincn": "mmo.taskpanel.task1335.Task1335End"})
+for _s in range(1336, 1342):
+    panels[str(_s)] = {"cn": f"mmo.taskpanel.task1335.Task{_s}", "fn": "taskpanel/tp1335"}
+scene_row("starland", 1335, [1336, 1340, 1341], [1335])
+scene_row("aolatree", 1335, [1337, 1338, 1339])
+_n1335 = "手绘礼物"
+start["316_1335_starland"] = xml(cx(KID, _kid, ch(_n1335, starterId=1335, action="1335_nextTalk")))
+talk["316_1336_nextTalk"] = xml(cx(KID, _kid, ch(_n1335, nested=[
+    cx(HELLO, P("达斯特人真嚣张，去幻影丛林追上多克特吧。"), ch(OK, taskId=1336))])))
+talk["316_1336_starland"] = talk["316_1336_nextTalk"]
+talk["46_1337_aolatree"] = xml(cx(DOKTER, _dokter, ch(_n1335, taskId=1337)))
+talk["46_1338_aolatree"] = xml(cx(DOKTER, _dokter, ch(_n1335, nested=[
+    cx(HELLO, P("抢了别人的东西还不认错，那我们可要不客气了。"), ch(OK, action="1338_fight"))])))
+talk["46_1338_fightWin"] = xml(cx(DOKTER, _dokter, ch(_n1335, taskId=1338, action="1338_getPaper")))
+talk["46_1338_fightLose"] = xml(cx(DOKTER, _dokter, ch(OK)))
+talk["46_1339_aolatree"] = xml(cx(DOKTER, _dokter, ch(_n1335, nested=[
+    cx(HELLO, P("似乎还有一支笔在多克特那，再次打败多克特，拿到那支笔吧。"), ch(OK, action="1339_fight"))])))
+# The script opens these two by their 2012 room's key.
+talk["46_1338_jungle"] = talk["46_1338_aolatree"]
+talk["46_1339_jungle"] = talk["46_1339_aolatree"]
+talk["46_1339_fightWin"] = xml(cx(DOKTER, _dokter, ch(_n1335, action="1339_runAway")))
+talk["46_1339_fightLose"] = xml(cx(DOKTER, _dokter, ch(OK)))
+talk["46_1339_nextTalk"] = xml(cx(HELLO, P("帮流星大陆的小奥拉拿回了他的东西，快去流星大陆把东西物归原主吧。"), ch(OK, taskId=1339, action="1339_getPen")))
+talk["316_1340_starland"] = xml(cx(KID, _kid, ch(_n1335, taskId=1340)))
+talk["316_1341_starland"] = xml(cx(KID, _kid, ch(_n1335, nested=[
+    cx(HELLO, P("和流星大陆的小奥拉一起，为妈妈做一张漂亮的明信片吧。"), ch(OK, action="1341_alterBegin"))])))
+talk["1_1341_alterLose"] = xml(cx(HELLO, P("和流星大陆的小奥拉一起，为妈妈做一张漂亮的明信片吧。"), ch(OK, action="1341_alterBegin")))
+talk["316_1341_alterFinish"] = xml(cx(KID, _kid, ch(_n1335, taskId=1341)))
+
+# ---------------------------------------------------------------- 1659 冰拳之王 (艾夕区, 2012)
+# taskext/task1659 and taskpanel/tp1659 (its title 冰拳之王). 亚诺 (4) starts it ("1659_afterStart": his talk of 1660,
+# "secondTalk"); 查德 (6) in 寒冰矿场 saved a wounded 亚比; in 寒冰洞 (aixiscene6) 冰拳艾司 (64) wakes (a film; his
+# "secondTalk"), wants to leave (a film; HELLO's "secondTalk"), and 哈鲁达 (8), who struck him, comes after him (films;
+# 哈鲁达's "secondTalk", "thirdTalk", then a fight with his SR战士 (task 亚比 40328, Lv100), lost as the script has it:
+# a win only says "去买彩票吧", a loss his "fourthTalk"; a last film and HELLO's "lastTalk"). Then 查德 is asked (亚诺
+# stands by him while 1665 is done, as the script puts him) and 冰拳艾司 is talked into staying (1705: its panel's text).
+# RECONSTRUCTED: 1705 last, and who is asked at 1665 (查德, as its panel says).
+YANUO, CHADE, ICEFIST = 4, 6, 64
+_yanuo = D("你好！欢迎来到艾夕区，这里可是一个神奇美丽的地方！")
+_chade = D("不管在哪，辛勤的劳动总是能获得人们的赞赏吧！好好努力哟！")
+_icefist = D("我一定会成为冰拳之王！")
+quest(1659, "冰拳之王", [1660, 1661, 1662, 1663, 1664, 1665, 1705], 11, [150], 1, "aixiscene3")
+starters["1659"]["line"] = 2
+step_panels(1659, [1660, 1661, 1662, 1663, 1664, 1665, 1705])
+scene_row("aixiscene3", 1659, [1660, 1661, 1665], [1659])
+scene_row("aixiscene6", 1659, [1662, 1663, 1664, 1705])
+_n1659 = "冰拳之王"
+start["4_1659_aixiscene3"] = xml(cx(YANUO, _yanuo, ch(_n1659, starterId=1659, action="1659_afterStart")))
+talk["4_1660_secondTalk"] = xml(cx(YANUO, _yanuo, ch(_n1659, nested=[
+    cx(HELLO, P("查德救了一只受伤的亚比，赶快去问问他发生了什么事情吧！"), ch(OK, taskId=1660))])))
+talk["4_1660_aixiscene3"] = talk["4_1660_secondTalk"]
+talk["6_1661_aixiscene3"] = xml(cx(CHADE, _chade, ch(_n1659, nested=[
+    cx(HELLO, P("赶快去艾夕区的寒冰洞看看受伤的亚比醒了没有吧！"), ch(OK, taskId=1661))])))
+talk["64_1662_aixiscene6"] = xml(cx(ICEFIST, _icefist, ch(_n1659, action="1662_movie1")))
+talk["64_1662_secondTalk"] = xml(cx(ICEFIST, _icefist, ch(_n1659, nested=[
+    cx(HELLO, P("冰拳艾司已经醒来，可是他坚持要离开，赶快去看看吧！"), ch(OK, taskId=1662))])))
+talk["64_1663_aixiscene6"] = xml(cx(ICEFIST, _icefist, ch(_n1659, action="1663_movie1")))
+talk["1_1663_secondTalk"] = xml(cx(HELLO, P("暗伤冰拳艾司的坏蛋追到了寒冰洞，会发生什么事情呢？"), ch(OK, taskId=1663, action="1664_movie1")))
+talk["64_1664_aixiscene6"] = xml(cx(ICEFIST, _icefist, ch(_n1659, action="1664_movie1")))
+talk["8_1664_secondTalk"] = xml(cx(HALUDA, _haluda, ch(_n1659, action="1664_movie2")))
+talk["8_1664_thirdTalk"] = xml(cx(HALUDA, _haluda, ch(_n1659, action="startFight")))
+talk["8_1664_aixiscene6"] = talk["8_1664_thirdTalk"]
+talk["8_1664_fourthTalk"] = xml(cx(HALUDA, _haluda, ch(_n1659, action="1664_movie3")))
+talk["1_1664_lastTalk"] = xml(cx(HELLO, P("哈鲁达被赶走了，冰拳艾司也要离开艾夕区了，赶快去寒冰矿场问问查德怎么办？"), ch(OK, taskId=1664)))
+talk["6_1665_aixiscene3"] = xml(cx(CHADE, _chade, ch(_n1659, nested=[
+    cx(HELLO, P("冰拳艾司准备离开寒冰洞了，但是艾夕区居民希望它留下，赶快去帮忙劝劝冰拳艾司吧"), ch(OK, taskId=1665))])))
+talk["64_1705_aixiscene6"] = xml(cx(ICEFIST, _icefist, ch(_n1659, taskId=1705)))
+
 doc = [
     "The main quests of 异空间's areas of 2010–12 (比特区: 废墟中的机器人, 混乱的数码城, 奇怪的机械工厂, 神奇的霹雳,",
     "and its side quests 机甲勇士 and 小依舞的梦想, whose words are 4399's videos';",

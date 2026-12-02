@@ -397,7 +397,7 @@ unset GEN
 
 # Tasks: rebuilt task/taskdefines (the 2012 newbie quest, RECONSTRUCTED),
 # task/taskservice and task/taskextmanager, and the newbie quest's scripts
-# taskext/task135, task140, task150.
+# taskext/task135, task140, task150 (and 布拉德的求知欲's, task41).
 # The story quests' tables come from rebuild/gen/taskdata (tools/gen_tasks.py).
 export GEN="$HERE/../gen/taskdata"
 build taskdefines mmo/taskdefines/DocClass.as taskdefines.swf "task/taskdefines.swf%3F130124"
@@ -409,6 +409,24 @@ build tasktransport mmo/tasktransport/DocClass.as tasktransport.swf "task/tasktr
 build taskext/task135 mmo/task135/DocClass.as task135.swf "taskext/task135.swf%3F130110"
 build taskext/task140 mmo/task140/DocClass.as task140.swf "taskext/task140.swf%3F130117"
 build taskext/task150 mmo/task150/DocClass.as task150.swf "taskext/task150.swf%3F130110"
+# 布拉德的求知欲 (2011), whose script is lost: rebuilt.
+build taskext/task41 mmo/task41/DocClass.as task41.swf "taskext/task41.swf%3F1210"
+# The 2011–12 quests' scripts patched (rebuild/src/taskext/task<N> with a BINDS file: decompiled from the era
+# file and changed where the 2013 world differs, see each one's REBUILT note): compiled again on the era art, the
+# classes bound to the symbols the era file embedded (BINDS: the --bind arguments).
+for d in "$SRC"/taskext/task*/BINDS; do
+  [ -f "$d" ] || continue
+  N=$(basename "$(dirname "$d")" | sed 's/^task//')
+  ERA=$(art "taskext/task$N.swf")
+  build "taskext/task$N" "mmo/task$N/DocClass.as" "task$N-code.swf" ""
+  if [ -s "$d" ]; then
+    python3 "$TOOLS/swf_transplant.py" --art "$ERA" --code "$OUT/task$N-code.swf" --drop-art-abc --only-binds \
+      --bind 0=mmo.task$N.DocClass $(cat "$d") --note "REBUILT taskext/task$N (aola-revival) on its era art" \
+      --out "$W/taskext/$(basename "$ERA")"
+  else
+    cp "$OUT/task$N-code.swf" "$W/taskext/$(basename "$ERA")"
+  fi
+done
 
 # Catalog books: rebuilt catalog/bconfigreaderservice with the era book list
 # (rebuild/gen/bconfig from tools/gen_bconfig.py), and the book and buying
@@ -429,6 +447,27 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art catalog/catalogservice.swf)" --c
   --note "REBUILT catalog/catalogservice (aola-revival) on the art of its copy under the 2013 URL" \
   --out "$W/catalog/catalogservice.swf%3F130117"
 export EXTRA_SWC="$OUT/swc/play.swc"
+
+# 缤纷泡泡节 (June 2011): childsday/childsdayservice decompiled and compiled again on its era art, its icon
+# put in 缤纷泡泡街 (the bar of icons at the top right it used is not drawn in this world).
+build childsday mmo/childsday/DocClass.as childsday-code.swf ""
+CH=mmo.childsday
+python3 "$TOOLS/swf_transplant.py" --art "$(art childsday/childsdayservice.swf)" --code "$OUT/childsday-code.swf" --drop-art-abc --only-binds \
+  --bind 0=$CH.DocClass --bind 440=$CH.ChildPanel --bind 218=$CH.ChildLoginPanel --bind 227=$CH.ChildIconMovie \
+  --bind 465=$CH.ChildIcon --bind 448=childsdayservice_fla.Timeline_3 \
+  --note "REBUILT childsday/childsdayservice (aola-revival) on its era art: its icon stands in 缤纷泡泡街" \
+  --out "$W/childsday/childsdayservice.swf%3F1210"
+
+# 魔方迷宫 (December 2012): mazecube/mazecubemain decompiled and compiled again on its era art, its numbers and
+# 方块 filled at once (Ruffle runs no first-frame script added to a film just made). Server: magiccube.ts.
+build mazecube mmo/mazecube/DocClass.as mazecube-code.swf ""
+MS=mmo.mazecube.step
+python3 "$TOOLS/swf_transplant.py" --art "$(art mazecube/mazecubemain.swf)" --code "$OUT/mazecube-code.swf" --drop-art-abc --only-binds \
+  --bind 0=mmo.mazecube.DocClass --bind 10=mazecubemain_fla.Timeline_21 --bind 47=$MS.SelectTaskStep --bind 4=$MS.GiftBag \
+  --bind 56=$MS.RandomCubeStep --bind 61=$MS.SingleBlock --bind 66=$MS.InitLevelStep --bind 76=$MS.PureNum \
+  --bind 79=$MS.LevelDown --bind 82=$MS.LevelUp \
+  --note "REBUILT mazecube/mazecubemain (aola-revival) on its era art: its numbers and 方块 filled at once" \
+  --out "$W/mazecube/mazecubemain.swf%3F121220"
 
 # Player card with the wardrobe: rebuilt usercard/usercardservice.
 build usercard mmo/usercard/DocUserCard.as usercard.swf "usercard/usercardservice.swf%3F130117"

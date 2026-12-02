@@ -198,9 +198,21 @@ package mmo.petfightnew
          RLog.stub("LoginPetFightService.showGotChallengePanel");
       }
 
-      public function fightInMagicCubic(a:int, b:int, c:Boolean):void
+      /**
+       * 魔方迷宫's 黄色 and 橙色 方块 (mazecube/mazecubemain MissionStep): as the 2013 PetFightService, not
+       * in a team, then MazeCommonClient.fightInMazeCube(index, raceId), MagicCubicExtension 90_4; the
+       * server starts the battle (magiccube.ts). Whether it may be caught is the battle's own (2303 ch).
+       */
+      public function fightInMagicCubic(index:int, raceId:int, canCatch:Boolean):void
       {
-         RLog.stub("LoginPetFightService.fightInMagicCubic");
+         var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+         if (team != null && team.getMyTeam() != null)
+         {
+            NewDialog.showFailMessage("组队状态不能进行魔方迷宫探索！");
+            return;
+         }
+         if (!ifSatisfyFightCondition()) return;
+         SocketClient.instance.sendXtMessage("MagicCubicExtension", "90_4", {index: index, raceId: raceId});
       }
 
       /**

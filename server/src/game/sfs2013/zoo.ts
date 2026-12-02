@@ -20,7 +20,7 @@
 // The 动物园 (the zoo house furniture/b020000, rebuilt; ZooClient, mmo.framework.comm.zoo):
 //
 //   97_1  getZooInfo {un}                 -> {un, lv, exp, next, cap, n, fodder, fodderMax, fillCost}
-//   97_4  getAnimalInfos {un}             -> {un, animals: [{id, raceId, mature, left (s), rate, hungry}]}
+//   97_4  getAnimalInfos {un}             -> {un, animals: [{id, raceId, mature, left (s), rate, hungry}], info (the same)}
 //   97_9  getAllBabyAnimals {}            -> {babys: [{raceId, type: 1, num}]}   (AnimalData, as zoores_1 reads it)
 //   97_10 getAllMatureAnimals {}          -> {matrues: [{raceId, type: 2, num, price}]}   (price: what 97_21 pays)
 //   97_11 getZooItems {}                  -> {items: [{id, num}]}   the 饲料 in the bag (the 动物仓库's 道具)
@@ -438,7 +438,9 @@ export function installZoo<O extends ZooOwner>(world: World, deps: ZooDeps<O>): 
   world.xt(`${ZOO_EXT}.97_4`, async (ctx) => {
     const o = await whose(ctx);
     const z = zooOf(o);
-    ctx.reply({ un: (o as { name?: string }).name ?? "", animals: z.animals.map((a) => view(a, z)) }, "97_4");
+    // Also as "info": the era name 依依的时装梦想's script (taskext/task1698) reads (has one an animal in the zoo?).
+    const animals = z.animals.map((a) => view(a, z));
+    ctx.reply({ un: (o as { name?: string }).name ?? "", animals, info: animals }, "97_4");
   });
 
   world.xt(`${ZOO_EXT}.97_9`, async (ctx) => {
