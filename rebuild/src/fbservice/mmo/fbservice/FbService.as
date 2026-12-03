@@ -20,6 +20,7 @@ package mmo.fbservice
    import mmo.interfaces.fb.IClearCondition;
    import mmo.interfaces.fb.IFbService;
    import mmo.interfaces.fb.IFbStepService;
+   import mmo.interfaces.fbteam.IFBLoaderService;
    import mmo.interfaces.fly.IFlyService;
    import mmo.interfaces.material.clothes.AvatarInfo;
    import mmo.interfaces.pet.fight.IWildPet;
@@ -124,6 +125,22 @@ package mmo.fbservice
          }
          if(this._isInFb)
          {
+            return;
+         }
+         // REVIVAL: a 2011 quest script's run (奇迹冰殿的黑洞's 卫兵, taskext/task356) goes as the door's does, through
+         // the later FBLoaderService: the rooms' gates, games and doors are its scene players (this module has only
+         // 倒立金字塔's). ENTER_FB, which such a script waits for, is told here on the server's reply.
+         var loader:IFBLoaderService = ServiceContainer.getService(IFBLoaderService) as IFBLoaderService;
+         if(loader != null)
+         {
+            var self:FbService = this;
+            var told:Function = function(e:SocketClientEvent):void
+            {
+               SocketClient.instance.removeEventListener(FbClient.cmdJoinFb,told);
+               self.dispatchEvent(new FbEvent(FbEvent.ENTER_FB,{"fbId":fbId,"fbName":fbName,"fbLevel":level,"succ":e.params.succ == true}));
+            };
+            SocketClient.instance.addEventListener(FbClient.cmdJoinFb,told);
+            loader.joinFb(fbId,fbName,level,param);
             return;
          }
          this.isJoining = true;

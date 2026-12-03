@@ -51,8 +51,15 @@ package mmo.control
          // 双生机甲's 源之烙印 (January 2014, 4 星币; twinmecha.ts), its words as the later material data has
          // them; its icon item/view1042.
          [1042, "源之烙印", 9, 0, 4, 999, 10, false, true, 9999, "用于兑换炽天亚比蛋"],
+         // 炎龙之子——炎·阳！ (September 2013, yanyang.ts): 炎之能量, for its 祝福 (the live table's row); its icon
+         // item/view859.
+         [859, "炎之能量", 9, 0, 0, 999, 10, false, true, 9999, "在“满级大抽奖”中获得，可用于炎阳挑战。"],
          // 幻象格杀者's (September 2013; casekill.ts): 战胜5次 (or 60 星币), its icon item/view855.
          [855, "原界剥离技能石", 9, 0, 0, 999, 10, false, true, 9999, "战胜幻象格杀者5次获得的技能石。"],
+         // 联盟挑战回归's 技能石 (December 2013; leaguechallenge.ts), as the later table has them; their icons
+         // item/view935 and view762.
+         [935, "永夜轮舞曲", 7, 0, 0, 999, 0, false, false, 9999, "夜兰专属技能石"],
+         [762, "七重天堂", 7, 0, 0, 999, 0, false, false, 9999, "啸天侠专属技能石。"],
          // 神兵小盾's six 元素 (July 2013; godice.ts): 1 星币 for 10 in its panel; their icons item/view818–823.
          [818, "烈钢", 9, 0, 0, 9999, 10, false, true, 9999, "帮小盾集齐6种元素，每集齐1次就能升10级哦！"],
          [819, "冰钻", 9, 0, 0, 9999, 10, false, true, 9999, "帮小盾集齐6种元素，每集齐1次就能升10级哦！"],
@@ -125,7 +132,7 @@ package mmo.control
       private static const EVOLUTIONS:Array = [[1342, 2105, 2117]];
 
       /**
-       * 天启七星's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013
+       * 天启七星's and 联盟挑战回归's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013
        * PetStoneData's SKILL_DATA so the 亚比 bag's 道具 page teaches them (petitems.ts has the same).
        */
       private static const STONES:Array = [
@@ -133,7 +140,9 @@ package mmo.control
          [1422, 2184, 12302, 60], [1423, 2184, 12303, 60], [1523, 2213, 14384, 60], [1524, 2213, 17332, 60],
          [1525, 2213, 17331, 60], [1555, 2236, 14385, 60], [1556, 2236, 21082, 60], [1557, 2236, 21081, 60],
          [1604, 2262, 14390, 60], [1605, 2262, 13320, 60], [1606, 2262, 13321, 60], [1637, 2278, 14393, 60],
-         [1638, 2278, 16373, 60], [1639, 2278, 16374, 60]
+         [1638, 2278, 16373, 60], [1639, 2278, 16374, 60],
+         // 联盟挑战回归's: 永夜轮舞曲 (夜兰), 七重天堂 (啸天侠).
+         [935, 1170, 17293, 40], [762, 1530, 19074, 60]
       ];
 
       public static function install():void

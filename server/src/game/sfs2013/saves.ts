@@ -56,6 +56,8 @@ const KINDS: Record<string, "array" | "object" | "number" | "string" | "boolean"
   gameCoins: "object",
   dailyFights: "object",
   bossWins: "object",
+  tally: "object",
+  unions: "object",
   boardDay: "object",
   tower: "object",
   saplings: "object",

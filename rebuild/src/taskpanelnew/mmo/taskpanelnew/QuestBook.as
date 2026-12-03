@@ -22,14 +22,14 @@ package mmo.taskpanelnew
          ["星辉之城", [48]],
          ["六龙星系", [53, 79, 80, 81, 82]],
          ["天启神界", [59, 60, 61]],
-         ["支线任务", [102, 103, 116, 117, 118, 119, 121]],
+         ["支线任务", [102, 103, 116, 117, 118, 119, 121, 301]],
          ["新手引导", [200]]
       ];
 
       /**
        * The areas' names (the later TaskOrder's AREA_NAME_AND_ID; the 幻龙星系's, 星辉之城's and the side quests'
-       * by their places; 比特区 (6), 海文花园 (7) and 雷鸣大陆 (8), as the 2011 主线's order, 艺术之都 (9), 发明岛 (10), 奥拉大战 (12) and 上古神殿 (300, under 其他任务) the
-       * revival's: tools/gen_tasks.py AREA_OF, tools/data/task-supplement-2012.json).
+       * by their places; 比特区 (6), 海文花园 (7) and 雷鸣大陆 (8), as the 2011 主线's order, 艺术之都 (9), 发明岛 (10), 奥拉大战 (12), 上古神殿 (300, under 其他任务) and the 协会's quests (301,
+       * 宇宙职业联盟) the revival's: tools/gen_tasks.py AREA_OF, tools/data/task-supplement-2012.json).
        */
       public static const AREA_NAMES:Object = {
          1: "艾夕区", 2: "索里德", 3: "思伍德", 4: "沃尔特", 5: "费尔区", 6: "比特区", 7: "海文花园", 8: "雷鸣大陆", 9: "艺术之都", 10: "发明岛", 11: "宇宙风暴", 12: "奥拉大战",
@@ -40,7 +40,7 @@ package mmo.taskpanelnew
          48: "星诺家族",
          53: "新英雄战域", 79: "幻象孤岛", 80: "时空竞逐", 81: "光之大陆", 82: "冰翼之谜",
          59: "天启之门", 60: "天启四皇", 61: "天启之心",
-         200: "引导任务", 300: "上古神殿"
+         200: "引导任务", 300: "上古神殿", 301: "宇宙职业联盟"
       };
 
       public static const NEW:int = 0, DOING:int = 1, LOCKED:int = 2, DONE:int = 3;
@@ -133,7 +133,7 @@ package mmo.taskpanelnew
       /**
        * What finishing a quest gives, as its end panel shows it (server tasks.ts QUEST_REWARDS and
        * STORY_REWARD): [亚比经验, 晶币, 流星碎片, 晶豆], or null (the newbie quests, those whose end
-       * panel is lost).
+       * panel is lost); a fifth value names what else it gives (理想职业's 套装).
        */
       public static function reward(id:int, line:int):Array
       {
@@ -184,12 +184,19 @@ package mmo.taskpanelnew
             case 1698: return [1500, 1000, 30, 0];
             case 1335: return [1500, 500, 30, 0];
             case 1659: return [2500, 1500, 40, 0];
+            case 95: return [1500, 300, 80, 0];
+            case 1405: return [2500, 1500, 40, 0];
+            case 356: return [5000, 1000, 150, 0];
             case 153: return [2000, 500, 100, 0];
             case 1068: case 1434: case 1446: case 1477: return [10000, 0, 50, 100];
             case 1986: case 3022: case 3049: case 3062: case 3079: case 3091: return [2500, 1500, 40, 0];
             case 3108: case 3121: case 3132: case 3148: case 3174: return [3000, 2000, 50, 0];
             case 3191: case 3208: case 3232: case 3252: return [5000, 3000, 50, 0];
-            case 135: case 140: case 150: case 840: case 1000: case 1279: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
+            // 理想职业 (2010): the 职业's 套装 (RECONSTRUCTED: their end panels are lost).
+            case 300: return [0, 0, 0, 0, "机工魔导师套装"];
+            case 315: return [0, 0, 0, 0, "太空料理师套装"];
+            case 326: return [0, 0, 0, 0, "星际艺人套装"];
+            case 135: case 140: case 150: case 840: case 1000: case 1279: case 1619: case 1321: case 3330: case 3332: case 3336: case 3338: case 1416: return null;
          }
          return [5000, 3000, 80, 0];
       }

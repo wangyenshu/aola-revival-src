@@ -58,9 +58,14 @@ package mmo.fbservice
          this.fbName = param1;
          this.control.change2fbMode();
          var _loc2_:Sprite = LayerManager.getBaseControl().getChildByName("controlBar") as Sprite;
-         this.btnTeam = _loc2_.getChildByName("btnTeam") as Sprite;
-         this.btnTeam.mouseEnabled = false;
-         this.btnTeam.mouseChildren = false;
+         // REVIVAL: the rebuilt bar has no btnTeam (its 组队 is not shown in a 副本); a run entered by
+         // IFbService.joinFb (奇迹冰殿的黑洞, task356) stopped here.
+         this.btnTeam = _loc2_ != null ? _loc2_.getChildByName("btnTeam") as Sprite : null;
+         if(this.btnTeam != null)
+         {
+            this.btnTeam.mouseEnabled = false;
+            this.btnTeam.mouseChildren = false;
+         }
          var _loc3_:Array = FB_MapAndLeaveConfig.FB_MSGS[param1] as Array;
          this.btnFBMap = this.control.fbMapButton as InteractiveObject;
          this.btnFBLeave = this.control.fbLeaveButton as InteractiveObject;
@@ -77,10 +82,22 @@ package mmo.fbservice
             return;
          }
          this.isDiposed = true;
+         // REVIVAL: the bar's buttons outlive the run (as fbteam's FBButtonManager).
+         if(this.btnFBMap != null)
+         {
+            this.btnFBMap.removeEventListener(MouseEvent.CLICK,this.onClickMap);
+         }
+         if(this.btnFBLeave != null)
+         {
+            this.btnFBLeave.removeEventListener(MouseEvent.CLICK,this.onClickExit);
+         }
          TipsManager.getInstance().removeTips(this.btnFBMap);
          TipsManager.getInstance().removeTips(this.btnFBLeave);
-         this.btnTeam.mouseChildren = true;
-         this.btnTeam.mouseEnabled = true;
+         if(this.btnTeam != null)
+         {
+            this.btnTeam.mouseChildren = true;
+            this.btnTeam.mouseEnabled = true;
+         }
          this.btnFBMap = null;
          this.btnFBLeave = null;
          this.btnTeam = null;

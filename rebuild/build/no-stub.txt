@@ -77,3 +77,9 @@ pet/petUIservice
 yz/treemanager
 robot/robotdecorator
 team/team
+# The 宇宙职业联盟's service (occupation/occupation_service of November 2012, in game/) runs on
+# the rebuilt engine; its lost introduce panels and 晋升 films are rebuilt (src/occupationres), its
+# server side is server/src/game/sfs2013/unions.ts.
+occupation/occupation_service
+# PetBreedingService: rebuilt (src/petbreeding): the 动物园's animals and ZOO_PUT_ANIMAL for the quests.
+zoo/petbreedingservice

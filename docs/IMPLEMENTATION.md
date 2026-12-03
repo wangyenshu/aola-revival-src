@@ -231,6 +231,11 @@ repeat a value counts as the value).
 | `blackwing.ts` | 黑翼社's 瞳术道馆 and 纵星道馆 (November 2013): 挑战瞳灵 (瞳术封印's seals and blessing, 天怒 and 天煞 before 瞳灵, 131108EDC_*), 灵兽保卫战 (game/linthrowball's 奖励 and its wait, 131108EDG_*), 天怒挑战 (the drawn round and 法杖 as a boss trait, 星焱碎片, 131101RS_*), 天煞挑战 (its helpers beaten, then beside the player in a team's battle: addTeamFight "handler:131101SHC_f", 131101SHC_*), 疾星特训 (星仔 and its 等级, 天赋 and 学习力 特训, 131115Star_*), 开启六芒星阵 (rounds, time and 排行, 131122SAS_*) and 挑战星皇 (its four 星神 as traits, 131122SOC_*); the 黑翼勋章 |
 | `hongming.ts` | 黑翼社's 轰鸣道馆 (November 2013): 雷霆挑战 (its 图腾's seals taking 雷霆's 绝技 away, the 对战祝福 of 鸣之封印, 131129LTC_*), 轰鸣之力 (雷霆 and 万钧 against a team: addTeamFight "handler:131129LTC_ft", only with two of the team in the room), 万钧挑战 (131129WJC_*), 莫奈向前冲 (its game's 鸣之封印 and 晶币, the wait, 131129MNR_*) and 莫奈的强者之路 (the 分身, the 试炼 told by the panel, by a game's end (hongMingGame, from ScoreManager.increaseScore), by 时空隧道's wins by floor and the 守护者's wins counted since the 试炼 was drawn; 莫仔 or 莫奈 given, 131129MNC_*) |
 | `twinmecha.ts` | 双生王国's 双生机甲 (January 2014): the free tries and the 星币 ones (DoubleChallenge2_InformBuyResult), 炽天 by 难度, the 源之烙印 of a win or a loss (DoubleChallenge2_InformDrop), their purchase, and the 炽天亚比蛋 exchange (57_8 id 475, before it the other exchanges) |
+| `yanyang.ts` | 炎龙之子——炎·阳！ (September 2013; 130927FS_1–_4, 130927FS_f): 炎·阳, 炎王 and 炎龙之身 in turn, each beaten or bought for 星币, the third for 炎·阳's egg; the 祝福 for 炎之能量 (859, `YANYANG_ITEM_ROWS`) and their blessing on the player's 亚比 in these battles |
+| `aotian.ts` | 希望之神—奥天 (August 2013; 130830AT_panel, 130830AT_buy): 帝刃 and 圣盾 (handler:130830AT_brother, a team's battle; alone, 帝刃), 霸羽灵者 (130830AT_fuse) and, once both are passed, 奥天 (130830AT_at) for its egg; each passed for 星币 (120, 180, 250) |
+| `lion.ts` | 炼狱战狮 and 炼狱狮王 (April 2013, re-run September 2013): 唤醒回忆 (20130415lion_get, _finish, _clear, _buy; 20130315LionFight: 炼狱战狮 at 120, 110, 100, 80 as the three 回忆 are done, five minutes' rest after each, its egg won or bought once) and 圣石计划 (130426lion_panel, _put, _win, _evo; 130426lion: 炼狱狮王 Lv100 once 辛巴 is put, the win or 240 星币, then 辛巴 or 炼狱战狮 超进化 once into 炼狱狮王) |
+| `yongye.ts` | 永夜三巨头 (February 2013, re-run in November 2013; Challenge3Pet_1–_4): the 之石 of 紫渊, 红魔 and 绿焰 each team win brings (handler:yongye, a team's battle of the three; alone, 紫渊), 5 of a 之石 for its egg once, each egg for 120 星币 once, and what the panel reads (the eggs exchanged, the stones, a purchase made) |
+| `leaguechallenge.ts` | 光翼联盟's 联盟福利—神宠回归 (December 2013): 夜兰的试炼 (Z-YeLan-1, -4, -5; holiday.ZombieYL) and 啸天侠的挑战 (skyroarknight-0, -1; holiday.SkyRoarKnight), each egg then 技能石 by fight or 星币 (the state 0, 1, 2 the panels read); 帝刃的净化 (20130809_DA1–DA5; 130809ren, index 0 小刃, 1 帝刃): the day's fights and 祈祷, the 净化能量 to 200 and its 星币, the egg at 200, 帝刃亚比蛋 bought once. The two 技能石 are `LEAGUE_SKILL_STONES` (petitems.ts teaches them; their skills are kept by gen_pmdata.py's --extra-skills) |
 | `domain.ts` | 地盘争夺赛 (January 2013, game/zillionaire2): its 道具 bought, a won game's 宝箱 (a game begun long enough ago, ten a day) and the 超级奖励's catch fight (type 99, handler domainBattle, the 亚比 catchable) |
 | `aolafight.ts` | 达斯特要塞's rooms (奥拉大战, June 2011: scene/aolafight1–10), SundriesExtension 70_15–70_20: 奥拉大战遗址's film once, the 拼图游戏 and 实验室用品 (1000 and 2000 经验, once a day; the 实验室用品 shut while 扑朔迷离的地图's 974–976 use the cupboard), 珠宝室遗址's five 金块 (200 晶币 each, each day). RECONSTRUCTED: the daily limits. |
 | `casekill.ts` | 幻象格杀者 (September 2013, 幻象海底): the day's draws of its five 幻境, one chosen for 星币, each 幻境 as a boss trait or the bag's stats (statusEvery, mineHeal, bagUp), the 奖励 at 1, 3 and 5 wins or for 星币 (HolidayExtension Killer_1–4, fight handler killer0913) |
@@ -249,6 +254,7 @@ repeat a value counts as the value).
 | `holymelee.ts` | 圣域大乱斗 (May 2014): the board run kept on the server (cell, 圣域, 积分; each cell's event answered once), its fights in the 圣域 (Battle.foeEnter: the foes' 圣域 traits), the 关's bests and the list for everyone, the 兑换 (HolidayExtension 140530HF_*) |
 | `meizi.ts` | 莓子的机关大作战 (July 2014, 天启神界): free games a day or for 星币, the waves' marks and their 奖励 (HolidayExtension MGF-140718_p, _e, _be, _s) |
 | `weeklygames.ts` | the 奥拉周刊 pages' games (找不同, 涂色, 猜一猜): their 奖励 once an issue (OneOffExtension gainPaintGameBonus, cmdCheckPaintGameBonus, setGuessGame) |
+| `unions.ts`, `tally.ts` | the 宇宙职业联盟's 亚比协会 (TrainingExtension cm1024_*: 入职, the six ranks' 晋升条件, 晋升考验 and 晋升奖励, the day's three 训练任务 from the cards of the rank, the 每日大奖, the 亚比训练师排行榜 of species and Lv100 亚比 and their growth this week) and the other three 协会 (AvocationExtension 69_*: joined by their quests' 69_1, the 冒险协会's and 酷玩协会's 等级成长 (积分 and each level's gift) and 悬赏 cards (the one kept, 酷玩协会's 路比跳音符), the 动物协会's grown animals given for 晶豆), and 联盟建设, the work of the 职业 rooms of 2010 (DailyTaskExtension 67_7, 67_8: once a day each, its pay RECONSTRUCTED); what has been done, counted where it is done (a catch by species, the 经验分配器 by amount, 亚比训练, 冲浪, a mini game ended, a 学习力果实, 时空隧道's floors alone and in a team, a 副本 by mode and with SSS), for the tasks that wait for a count to grow after they are taken (the 守护者 and 星际寻宝 by `bossWins`) |
 | `powerfight.ts` | 炼火道馆's 最强力量PK战: 幻炎's 伤害挑战 (`IPetFight.hurtFight`, which the rebuilt petfight starts as 54_22's handler 121115Fire_power), the record and the players' bests, 力量祝福, the day's 奖励 (Fire_) |
 | `finaltemple.ts` | 终极神殿 (December 2012): 幻极's 召唤 (the five masters' lines), its fight (`addActFight` 90) and 灵极; 签到得小幻 |
 | `exchanges.ts` | the reward exchanges of 黑星堡垒 (its bosses' materials, `battle.ts` `FORTRESS_DROPS`) and of the 四大副本 (their 奥拉战记奖章, `fb.ts` `FB_MEDALS`), both `SynthesizeExtension.57_8`; 尤亚's evolution into 尤莱亚 (`PetExtension2.54e_1`) |
@@ -256,7 +262,7 @@ repeat a value counts as the value).
 | `costumes.ts` | the 2012 套装 the 守护者 and 武神大陆's generals leave a part of |
 | `godbosses.ts` | 天空之神 (拉诺斯), 施瓦辛格, 波塞冬 and 魔龙之战 (赤翼魔龙王), with the helpers that come out after the boss (`ActFight.team`) |
 | `yabistudy.ts` | 亚比研究中心's 亚比融合 (and its 孵化器) and 天赋启迪 |
-| `superevo.ts` | 亚比超进化 (the 超进化机, `PetExtension2.54e_1` after the 小独角兽's and the union 亚比's): the nine 超进化 of early 2013 and what each takes |
+| `superevo.ts` | 亚比超进化 (the 超进化机, `PetExtension2.54e_1` after the 小独角兽's and the union 亚比's): the nine 超进化 of early 2013 and what each takes; `rebornAs`, a 超进化's change (level 1, its skills, 学习力 cleared, 天赋 kept), lion.ts's too |
 | `sandbox.ts`, `mods.ts` | the 沙盒's fights; mods' saved data, 亚比, gifts and parties (their own 亚比 and 道具) |
 | `petcards.ts`, `petitems.ts`, `giftbags.ts` | 战术卡, 亚比道具, what each 礼包 holds |
 | `petdress.ts` | 亚比装扮: the pieces owned (`MaterialExtension.61_5`), what a 亚比 wears (`PetExtension.54_24`, pmSView `drs`, the follow variable's dress field) |
@@ -555,6 +561,9 @@ The rebuilt modules in `rebuild/src/`, one folder per module:
 | `helloskillicons` | the HELLO menu's skill icons, from the HELLO's own panels of 2012 (`robot/revival/helloskillicons`) |
 | `robotdecorator` | the HELLO at home: one of the home's decorators (robot/robotdecorator, lost; the later copy does the same): in one's own house or garden, a HELLO that does not follow is asked for and put there (`RobotEvent.ADDHOUSEROBOT`, which `robotmanager` answers with a HELLO walking about, whose menu's HELLO跟随 calls it back; `REMOVEHOUSEROBOT` when it follows) |
 | `abyssevil` | 魔龙之战's panel (activity121220/abyssevilmainpanel, 2015) on the 2013 libraries, without the later buff bar |
+| `zoounionpanel` | occupation/taskpanel0, the 动物协会's panel: the 2018 file's own code (decompiled) on its art, its TaskPanel0 written anew with the tabs of the 2013 panel (悬赏任务, 职业成长, 爱心动物园, drawn) for the McTask and McLevel the 2018 panel no longer shows; McTask takes an empty 悬赏榜; the 2018 晶豆 bonus (MaterialTypes.JING_DOU, not in 2013) is a notice |
+| `petbreeding` | zoo/petbreedingservice (lost): PetBreedingService, the 动物园's animals (97_4), its information (97_1) and the counts of those grown (97_10) for the modules that ask for them, and ZOO_PUT_ANIMAL when an animal is put into the zoo (97_5), which 加入动物协会's 动物园 step waits for; the 动物园 draws itself (`zoo`) |
+| `occupationres` | the 宇宙职业联盟's lost files around occupation/occupation_service (its November 2012 file in game/, unstubbed): the four 协会's introduce panels (occupation/introducepanel0–3, RECONSTRUCTED: each 协会's description from the main panel; the 亚比协会's 入职 sends cm1024_2, shows the 训练师护额 and then the 协会's panel) and the 亚比协会's 晋升 films (occupation/taskpanel3res1–5, `UpgradeFilm`: 晋升到 and the rank's name on empty sprites of 60 frames, whose last frame the panel waits for) |
 
 ### Stand-ins
 
@@ -563,7 +572,9 @@ For every 2013 service whose module is lost and not yet rebuilt,
 (`rebuild/gen/stubs/`, 147 modules). Every method returns an empty value and
 logs its first call (`[rebuilt] stub called: …` in the browser console). A
 click that reaches a stand-in shows 这个功能还在修复中. A rebuilt module is listed in
-`rebuild/build/no-stub.txt`, or its stand-in, installed after it, takes its place.
+`rebuild/build/no-stub.txt`, or its stand-in, installed after it, takes its place. So is a module
+whose file surfaced after its stand-in was made and runs as it is on the rebuilt engine
+(occupation/occupation_service, whose later copy is in `game/`).
 
 ### Using later code
 
@@ -628,10 +639,18 @@ the 2013 libraries do not have. They are handled in these ways:
   `ICorpsService` and `ICorpsPanelService` (LATER: the bosses' season and its 队伍部署, the 兵团; `LaterBossSeason`
   takes the 队伍部署 button away, `LaterCorps` says there is no 兵团) and `LaterHub`, the container their
   `ServiceContainer` is renamed to: its statics and its instance alike ask `LaterServices` (the panels ask a
-  兵团 panel through `ServiceContainer.instance.tryGetService`);
+  兵团 panel through `ServiceContainer.instance.tryGetService`); for 永夜三巨头's panel (February 2013, of a client
+  later than the revival's), `IPetRingFunctionPermit` (`LaterFunctionPermit`: no function of the 亚比 ring is
+  forbidden; the panel asks the 2013 container, which lacks the service, for it as it opens, and uses it no further);
+  for 炼狱战狮's panel (April 2013), `LaterNotify` (the later INotifyService, whose addNotifyMessage takes a
+  fifth argument, a notice's countdown: the panel leaves one as it closes, and as a battle begins, while 辛巴
+  rests; `LaterNotifyService` leaves notices of a countdown out and hands the others to the 2013 service; the
+  panel's INotifyService, its methods' namespace and its ServiceContainer are renamed);
   `LaterClothes` (play.swf, before the services start): clothes of 2014 added to the January 2013 clothes tables, the first
   nine numbers of their later rows and their parts as they are (天启四皇's 御天四皇 套装, 复活神武月's 纪念翅膀); `SceneItemClickHandler` (a later room's activity
-  tile: its film the first time, then its panel: 光石之阵's 迷阵); GreenSock's `TimelineLite`, which
+  tile: its film the first time, then its panel: 光石之阵's 迷阵, 光翼联盟's 联盟挑战回归); `ShowCartoonHelper` (the later comic helper:
+  夜兰的故事, a film of pages through ShowMovieOrCartoonHelper, which turns pages back with btnPrevious too and lets a film
+  waiting at its stops go on with btnplay and end with btnStartFight, as 帝刃的净化's first film asks); GreenSock's `TimelineLite`, which
   the 2013 util library (TweenLite and TweenMax of v11) lacks and 疾风之试炼's board game walks its
   player with (only what that game asks: the tweens appended run one after another, then the
   timeline's `onComplete`).
@@ -711,7 +730,7 @@ The modules and the emulator read tables generated once from the decompiled
 | --- | --- | --- |
 | `rebuild/gen/tasknpc/` | `gen_npc_data.py` | NPC placement per scene, named conversations |
 | `rebuild/gen/taskdata/`, `tasknpc/TaskTalkData.as`, `rebuild/static/…/revival/tasks.json` | `gen_tasks.py` | quest definitions, starters, steps, conversations, the scene table of quest scripts |
-| `tools/data/task-supplement-2011.json`, `task-supplement-2012.json` | by hand; `2012` by `tools/task_supplement_2012.py` | quests no later table keeps: 修普森曼 and 艾尔利克's (2011), 比特区's, 海文花园's, 雷鸣大陆's, 艺术之都's and 发明岛's quests, 奥拉大战's (2010–12, to 奥拉大决战), 思伍德's 傀儡之线 and the side quests of 2011–12 (摩格的三个愿望, 炎蘑菇挡路, 恐怖！遭遇沙漠中的夜眼风魔, 虾蟹不宁的沃尔特, 沃尔特的水怪！闪光的真相, 变异库斯特, 神秘的水晶矿洞, 电击小拳仔历险记, 闷闷不乐的法拉帝, 谁动了法拉帝的电池装置, 我的伙伴烈焰鸟, 浮云兄弟的往事, 布拉德的求知欲, 初识异空间, the daily 欢乐越野 and 新春越野, and 2013's 寻找音符; a wild 亚比 a step asks for is a `101` step on its species, counted by the 54_2 win): defines, starters, panel rows, scene rows, conversations (`real_lines`: word for word from 百田's screenshots and 4399's walkthrough videos; `panel_lines`: a lost line given as its task panel's step text, with an OK button; `default_lines`: a report to an NPC no video shows, as the NPC's own line of the 2013 data and the quest's button; no line made up; a script's system talks by key as `0_0_<key>`, which the rebuilt `TaskNpcService.showSystemPanel` looks up, and a script's HELLO talk by its number as `1_-<step>_hello`, which `showHelloPanel` looks up); the things their steps hand out and take back are the server's `tasks.ts` `STEP_GIFTS`, what a step gives as its script shows it `STEP_REWARDS` (欢乐越野's socks; given with the quest rewards, by `onFinish`), and a quest done once a day starts again the next (`DAILY_QUESTS`, `renewDaily` at the task list and at a start); `gen_tasks.py` takes a quest whose steps are its script's without the conversations it asks of the others (`SCRIPT_STEP_QUESTS`); the task NPCs their talks name stand where the later table puts them once `gen_npc_data.py` is run again (its `--talks` filter) |
+| `tools/data/task-supplement-2011.json`, `task-supplement-2012.json` | by hand; `2012` by `tools/task_supplement_2012.py` | quests no later table keeps: 修普森曼 and 艾尔利克's (2011), 比特区's, 海文花园's, 雷鸣大陆's, 艺术之都's and 发明岛's quests, 奥拉大战's (2010–12, to 奥拉大决战), 思伍德's 傀儡之线 and the side quests of 2011–12 (摩格的三个愿望, 炎蘑菇挡路, 恐怖！遭遇沙漠中的夜眼风魔, 虾蟹不宁的沃尔特, 沃尔特的水怪！闪光的真相, 变异库斯特, 神秘的水晶矿洞, 电击小拳仔历险记, 闷闷不乐的法拉帝, 谁动了法拉帝的电池装置, 我的伙伴烈焰鸟, 浮云兄弟的往事, 布拉德的求知欲, 初识异空间, the daily 欢乐越野 and 新春越野, and 2013's 寻找音符; a wild 亚比 a step asks for is a `101` step on its species, counted by the 54_2 win): defines, starters, panel rows, scene rows, conversations (`real_lines`: word for word from 百田's screenshots and 4399's walkthrough videos; `panel_lines`: a lost line given as its task panel's step text, with an OK button; `default_lines`: a report to an NPC no video shows, as the NPC's own line of the 2013 data and the quest's button; no line made up; a script's system talks by key as `0_0_<key>`, which the rebuilt `TaskNpcService.showSystemPanel` looks up, and a script's HELLO talk by its number as `1_-<step>_hello`, which `showHelloPanel` looks up, also by a number of the script's own that is no step, task356's -3651); the things their steps hand out and take back are the server's `tasks.ts` `STEP_GIFTS`, what a step gives as its script shows it `STEP_REWARDS` (欢乐越野's socks; given with the quest rewards, by `onFinish`), and a quest done once a day starts again the next (`DAILY_QUESTS`, `renewDaily` at the task list and at a start); `gen_tasks.py` takes a quest whose steps are its script's without the conversations it asks of the others (`SCRIPT_STEP_QUESTS`); the task NPCs their talks name stand where the later table puts them once `gen_npc_data.py` is run again (its `--talks` filter), and `tools/data/scene-npcs-2012.json` (`--extra`) adds the NPCs that table lacks; a row of it with its kind given replaces the later table's (战队要塞's 哈鲁达, whose later spot is over open air in the 2013 room) |
 | `rebuild/gen/petdict/`, `revival/pets.json` | `gen_pets.py` | the 亚比 dictionary and species data: the 图鉴 rows to 2395 and the 超系 forms of those (`--top 2395 --pmdata`), and the later 亚比 of `tools/data/pets-later.json` (圣·帝伊, 星魔 …: their rows and skills from the later table, their files later copies in game/) |
 | `rebuild/gen/petdict/`, `revival/pets.json` (after `gen_pmdata.py`) | `dict_forms.py` | the 图鉴 rows of the 97 亚比 that only fight (究极 forms, 图腾, 星石, bosses' forms; not 斗魂星云棒 246, a copy of 245): name, 身高, 体重 from the later pet table, 克制 lists of their 亚比 or of their 属性, 获得方式 由X究极变身而成。 or 无法获得。 |
 | `tools/data/pets-original.json` | (by hand) | 亚比 the later table changed, as they were in 2013–14 (伊乐 1884, 圣·天伊 1896: 种族值, 光明+神秘, learnsets, the 图鉴's 克制 and 被克制 lists; from the 4399 tables of the time; 雷帝神 320: 暗黑+电, 黑化冲击波, 暴雷, 病毒入侵 and 雷神护体, 格洛's 克制 lists; 组合机器人 334: its battle row's three skills and 心技体合一; 梅卡 323: 拉贝尔幻影's 流水灯, 似水流年, 水源之力 and 拉贝尔的叹息 for the later table's four 原· skills, which left the tables): `gen_pmdata.py --original` and `gen_pets.py` put them in place of the later rows; a saved 亚比 that learnt a skill the tables no longer have gets its learnset's instead, a saved 雷帝神 drops 雷霆万钧 (麦斗司令's, which the tables keep: pets.ts RETIRED), and a saved 梅卡 swaps its 原· four one for one, slot and PP kept (REPLACED) |
@@ -737,7 +756,10 @@ the server room of the same name, places the players and calls the scene's
 `onJoinRoom`. The layers are stacked obstruction, background, overlap,
 foreground, topground whatever their depths in the art; art left under the
 background stays under it (松软蛋糕店's stray green block). Entrances are walk targets: a click walks the player to the
-door, and arrival loads the next scene with an entry key. `ScenePatches`
+door, and arrival loads the next scene with an entry key, as a move through a way out (`isEt`, which
+`ON_LOADING_SCENE` passes on: 萨鲁奇的心意's run lets only such moves by, the map and task panel refused). A scene command
+a script adds (`SceneBase.addCommand`, the era `mmo.util.command.SceneSimpleCommand`) runs at its step: `TaskSceneInited`'s
+after the room's TASK_SCENE_INITED, at once for a script loaded later (奇迹冰殿的黑洞's Task360Command). `ScenePatches`
 then applies per-scene fixes; `FbEntrances` adds the 副本 doors that the
 later copies of their rooms lost.
 
@@ -757,9 +779,12 @@ beside the 碎屑). Names and greetings come from the later
 fighting layer is the one shown, on its top (a later panel kept there opens it: 烈魄's 剑之试炼).
 
 `task/taskservice` keeps quest state with the 2013 TaskExtension protocol
-(10-0 to 10-5). `task/taskextmanager` loads each scene's quest scripts
+(10-0 to 10-5); a task's accept and finish times are shifted as `DateUtil.getServerTime()` shifts the
+server's clock (to show Beijing hours on the player's timezone), so a script that times a quest from its
+acceptance (萨鲁奇的心意's forty minutes) counts right outside China. `task/taskextmanager` loads each scene's quest scripts
 (`taskext/task<id>`, mostly original) from the scene table and keeps them
-until the scene is left. The conversations come from the later client
+until the scene is left; a row of the table whose room is `*` is loaded in every room (加入动物协会's step in one's own
+动物园, whose room has a name of the owner's). The conversations come from the later client
 (`TaskTalkData`), because the 2013 tables are lost. The server finishes two
 kinds of steps itself, as the scripts expect: a step that needs items (once
 the player has them) and a step that needs a task 亚比 beaten. After any change
@@ -770,6 +795,15 @@ finished (`questReward`: the 任务奖励 read from the 177 end panels, `taskpan
 tp<id>`). The fights with a character's team that 30 scripts start (54_22
 type 17 {npc}, 1 to 42) are `questfights.ts`: the teams are lost, so each is
 RECONSTRUCTED from its script, and fought only while its quest is being done.
+
+理想职业-机工魔导师's script (`taskext/task300`, 2010) is served with its scene name `furnitureshop` made
+`furnitureshop2` (`tools/abc_rename.py`): it is played in 罗伯特's 魔力工坊, where the room's own 罗伯特 (105) stands
+aside while it runs (ScenePatches). 理想职业-太空料理师's oven has a stone under 飞碟美食塔's plants (`overlap`), which
+take no clicks while that step is done (ScenePatches). 理想职业-星际艺人's (`taskext/task326`) is served with
+`clothesshop` made `clothesshop2` and `backGround` made `taskGround`: a layer of the room's background
+(`AbstractScene.taskGround`) moved by `taskShift`, which the 制衣间's patch sets so that the things laid out for
+the wider 服装店 of 2010 stand in it. A free talk a script opens by a name no table keeps (`71_clothesshop_talk`) is
+the supplement's (`TaskNpcService.showNpcPanelFreely`).
 
 `task/taskextmanager` holds a task action said while the scene's scripts are
 not running yet and says it again once they are: a quest's mini game says how
@@ -788,7 +822,7 @@ arguments of the symbols the era file embeds; `rebuild/build/all.sh` compiles ea
 (时空隧道: the floors' room names of 2013, spacetimefb1 and spacetimefb2) and 211 (勇士羽翼: the 2010 潮流前线 was
 wider than the 2013 room, so its two lights and the wing are moved in, and the arrow points at the revival bar's
 信息卡; the era file's timeline classes, `task211_fla`, are compiled with it and bound again, for their stop()
-frames). 1648 (失踪的小动物: the 2012 道具店's 招财猫, "moneyCat", is looked for only if the room has it; the decompiled frame script "new function" is the function again) and 1684 (危险动物入侵？: the tuft of hair moved off the 2013 奥拉广场's stairs; its top-level art classes, the kitten button Task1688_Cat (symbol 256) among them, and timeline classes bound again). 1335 (手绘礼物: 幻影丛林, the room it listened in, is not in the January 2013 config, so it listens in 奥拉之树 too, where 多克特 stands; its timeline classes bound again). The control bar's 信息卡 sends `NewbieEvent.ON_CLICK_USERCARD`, as the 2013 bar did (勇士羽翼's step 214
+frames). 1648 (失踪的小动物: the 2012 道具店's 招财猫, "moneyCat", is looked for only if the room has it; the decompiled frame script "new function" is the function again) and 1684 (危险动物入侵？: the tuft of hair moved off the 2013 奥拉广场's stairs; its top-level art classes, the kitten button Task1688_Cat (symbol 256) among them, and timeline classes bound again). 1335 (手绘礼物: 幻影丛林, the room it listened in, is not in the January 2013 config, so it listens in 奥拉之树 too, where 多克特 stands; its timeline classes bound again). 356 (奇迹冰殿的黑洞: the January 2013 冰风地带 has no way out of its own for the script to hide; its films, made by name, are referenced so that they are compiled and bound again). The control bar's 信息卡 sends `NewbieEvent.ON_CLICK_USERCARD`, as the 2013 bar did (勇士羽翼's step 214
 waits for it).
 
 ### 亚比 and battles
@@ -1112,7 +1146,9 @@ at its end.
 The 2013 `fbservice` and `fbteam` modules are lost; their 2025 copies are
 compiled against the 2013 interfaces, and the choose panel is rebuilt on its
 2016 art. A run goes through the later `FBLoaderService` and `FBTeamService`
-as a team of one; the rooms' own scripts run as they did. The server
+as a team of one; the rooms' own scripts run as they did. A 2011 quest script that enters a 副本 itself
+(`IFbService.joinFb`: 奇迹冰殿的黑洞's 卫兵) is sent the same way, and told ENTER_FB on the server's reply; the module's
+own `FBButtonManager` no longer stops at the bar's missing 组队 button. The server
 (`fb.ts`, FBExtension `fb_1` to `fb_9`, fights through `54_17`) keeps the
 rooms' 亚比 and fights, the modes, the entries a day and the rating. Two
 events the 2011 quest scripts of 幻影冰宫 wait for are given by them (REBUILT): a room cleared of its
@@ -1150,7 +1186,8 @@ its later copy), its 勋章 from the server's `70-1` (`honour.ts`). The 植树�
 the owner's 树苗 (`SaplingPicker`; bought in the 种植手册, kept by `plants.ts`); a tree's
 panel is the rebuilt `yz/treemanager` (kept out of the stand-ins, `no-stub.txt`). A player's avatar in a picture (the garden's cards, the zoo's
 动物园信息) is the rebuilt `useravatar/useravatarservice` (`mmo.revival.RAvatar`). The 小屋 is built by the
-rebuilt `house/houseloader` from the player's house record. The 动物园
+rebuilt `house/houseloader` from the player's house record; asked to load with type 2 (GoPanel's 现在就去 of
+a quest step in the 动物园) it goes to the owner's 动物园 rather than the 家园. The 动物园
 (`furniture/b020000`) stands on the art of a later copy with code for the
 2013 engine.
 

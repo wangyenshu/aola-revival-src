@@ -273,6 +273,8 @@ export const STEP_GIFTS: Record<number, [number, number][]> = {
   // 沃尔特的水怪！闪光的真相: three 光片鱼 (59) handed to 雷米 for his 望远镜 (110), which the script wants at 247 (its
   // panel there shows "1 个 望远镜").
   264: [[59, -3], [110, 1]],
+  // 理想职业-星际艺人: the 舞衣 (129) made in 制衣间 ("removeMess" shows it given), which 奥斯卡 sees at 330.
+  329: [[129, 1]],
   // 新春越野: the 彩虹颜料 put into the 欢乐红包 beside 猫王艾维斯 (its panel: "把一个彩虹颜料放到…里去").
   1017: [[200, -1]],
   // 布拉德的求知欲: the three 冰封植物 (8-10) given to 布拉德.
@@ -285,6 +287,9 @@ export const STEP_GIFTS: Record<number, [number, number][]> = {
  * and 贝鲁特's question a day of 坐骑体验).
  */
 export const STEP_REWARDS: Record<number, QuestReward> = {
+  // 加入动物协会's quiz passed: "来，奖你一只小狗狗！" (咪卡, taskext/task1909): a 小狗 for the 动物仓库 (zoo animal 1, a
+  // baby: type 12, 10000 + 1), which its next step puts into one's 动物园 (RECONSTRUCTED: which animal and that it is given).
+  1911: { items: { "12": { 10001: 1 } } },
   841: { items: { "2": { 30: 1 } } },
   842: { petExp: 100, items: { "2": { 222: 1 } } },
   843: { items: { "2": { 31: 1, 223: 3 } } },
@@ -395,6 +400,13 @@ const reward = (petExp: number, score: number, meteor: number, jingdou = 0): Que
  * 大地迷城 (3148) and 海洋幻境 (3252) show a 徽章 too, which the 2013 items lack.
  */
 export const QUEST_REWARDS: Record<number, QuestReward> = {
+  // The 职业考验 of 2010 (理想职业-机工魔导师, 太空料理师: tools/task_supplement_2012.py): their end panels are lost. The
+  // 职业's 套装, which 联盟建设 asks to be worn ("为了你的工作安全，请穿好机工魔导师套装再开始工作吧！", the work files'
+  // clothesArr), RECONSTRUCTED as what they give.
+  300: { items: { "0": { 266: 1, 267: 1, 268: 1, 269: 1, 285: 1 } } },
+  315: { items: { "0": { 262: 1, 263: 1, 264: 1, 265: 1, 286: 1 } } },
+  // 星际艺人's two 套装 (the work file checks either: menclothesArr, womenclothesArr; the 2013 奥拉 is dressed freely).
+  326: { items: { "0": { 253: 1, 254: 1, 255: 1, 256: 1, 257: 1, 258: 1, 259: 1, 260: 1, 261: 1 } } },
   160: reward(6000, 500, 40),
   166: reward(6000, 500, 50),
   1411: reward(1500, 500, 30),
@@ -510,6 +522,13 @@ export const QUEST_REWARDS: Record<number, QuestReward> = {
   // 手绘礼物 and 冰拳之王.
   1335: reward(1500, 500, 30),
   1659: reward(2500, 1500, 40),
+  // 猫王子哈里失踪.
+  95: reward(1500, 300, 80),
+  // 传说中的卧底: and ten 端午节粽子 (397).
+  1405: { ...reward(2500, 1500, 40), items: { "2": { 162: 40, 397: 10 } } },
+  // 萨鲁奇的心意: its panel's 神秘大礼物 is the script's own wheel (game.ts 91_15).
+  1619: {},
+  356: reward(5000, 1000, 150),
   // 布拉德的求知欲 (2011): its panel's 1000 / 300 / 60; its 植物挂画 is not in the 2013 tables.
   41: reward(1000, 300, 60),
   // 艺术之都's 浮云兄弟的往事.

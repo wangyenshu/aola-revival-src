@@ -8,8 +8,12 @@ package mmo.interfaces
    import mmo.interfaces.corps.ICorpsService;
    import mmo.interfaces.corps.LaterCorps;
    import mmo.interfaces.material.IMaterialService;
+   import mmo.interfaces.notify.LaterNotify;
+   import mmo.interfaces.notify.LaterNotifyService;
    import mmo.interfaces.pet.data.IPetBattleEffDataService;
    import mmo.interfaces.pet.data.LaterPetBattleEff;
+   import mmo.interfaces.pet.fight.IPetRingFunctionPermit;
+   import mmo.interfaces.pet.fight.LaterFunctionPermit;
 
    /**
     * REVIVAL. The 2013 ServiceContainer for later panels that ask it for a service of a later
@@ -17,8 +21,9 @@ package mmo.interfaces
     * ServiceContainer to LaterServices in those panels (天启七星's, activity140704 … 140926), and
     * this hands out the revival's own for those interfaces (IPetBattleEffDataService:
     * LaterPetBattleEff; IBuffCache: LaterBuffCache, 白皇挑战's; IBossSeason, ICorpsService and
-    * ICorpsPanelService: LaterBossSeason and LaterCorps, 雷霆挑战's and 万钧挑战's through LaterHub) and
-    * the 2013 container's for every other.
+    * ICorpsPanelService: LaterBossSeason and LaterCorps, 雷霆挑战's and 万钧挑战's through LaterHub;
+    * IPetRingFunctionPermit: LaterFunctionPermit, 永夜三巨头's; LaterNotifyService, for the later INotifyService
+    * renamed LaterNotify in 炼狱战狮's panel) and the 2013 container's for every other.
     */
    public class LaterServices
    {
@@ -28,6 +33,8 @@ package mmo.interfaces
          if (value === IBuffCache) return LaterBuffCache.instance;
          if (value === IBossSeason) return LaterBossSeason.instance;
          if (value === ICorpsService || value === ICorpsPanelService) return LaterCorps.instance;
+         if (value === IPetRingFunctionPermit) return LaterFunctionPermit.instance;
+         if (value === LaterNotify) return LaterNotifyService.instance;
          return null;
       }
 

@@ -55,20 +55,22 @@ package mmo.common.simplemoviehelper
                apply(callback);
             };
             // A film of pages (a few frames, with its 上一页 / 下一页: 小心！桃乐丝！'s, 音弗欢乐颂's, 联盟守护者's
-            // first films) is turned by its buttons and closed by its 关闭; a film that plays (its own
+            // first films, 夜兰的故事) is turned by its buttons and closed by its 关闭; a film that plays (its own
             // stops waiting for 下一步) runs to its last frame.
-            var paged:Boolean = has(content, "btnPre") || has(content, "btnpre") || ((has(content, "btnNext") || has(content, "btnnext")) && content.totalFrames <= 20);
+            var paged:Boolean = has(content, "btnPre") || has(content, "btnpre") || has(content, "btnPrevious") || ((has(content, "btnNext") || has(content, "btnnext")) && content.totalFrames <= 20);
             var onClick:Function = function(e:MouseEvent):void
             {
                var name:String = String(e.target.name).split("_")[0];
-               if (name == "btnNext" || name == "btnnext")
+               // 帝刃的净化's first film (swordchallenge/challengefirstclickmovie) waits at its stops for its
+               // btnplay and ends with 开始挑战 (btnStartFight).
+               if (name == "btnNext" || name == "btnnext" || name == "btnplay" || name == "btnPlay")
                {
                   if (!paged) content.play();
                   else if (content.currentFrame < content.totalFrames) content.nextFrame();
                   else finish();
                }
-               else if (paged && (name == "btnPre" || name == "btnpre")) content.prevFrame();
-               else if (name == "btnClose" || name == "btnclose") finish();
+               else if (paged && (name == "btnPre" || name == "btnpre" || name == "btnPrevious")) content.prevFrame();
+               else if (name == "btnClose" || name == "btnclose" || name == "btnStartFight") finish();
             };
             content.gotoAndStop(1);
             content.addEventListener(MouseEvent.CLICK, onClick);

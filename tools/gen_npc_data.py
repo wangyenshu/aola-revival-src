@@ -125,9 +125,10 @@ def main(argv=None) -> None:
                 old = next((d for d in scenes.get(sc, []) if d.get("npcId") == npc), None)
                 if old is None:
                     scenes.setdefault(sc, []).append(row)
-                elif row["type"] == 0:
-                    # A host the later table places but this filter kept only as a task NPC
-                    # (its artwork a later upload): always shown, as in 2012.
+                elif kind:
+                    # A row with its kind given replaces the later table's: 0 a host it kept only as a
+                    # task NPC (its artwork a later upload), always shown as in 2012; 2 a task NPC moved
+                    # off a spot of the later drawing that the 2013 room has no floor at.
                     old.update(row)
     pkg = os.path.join(a.out, "mmo", "tasknpc")
     os.makedirs(pkg, exist_ok=True)

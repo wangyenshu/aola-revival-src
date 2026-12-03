@@ -263,7 +263,7 @@ test("海文花园's quests: rewards, the things steps hand out and take back, �
   b.items["2"]["161"] = 3;
   assert.equal(stepsByItems(b, 5).taken.length, 3);
   assert.deepEqual(QUEST_EGG_BAGS[63], { step: 519, egg: 127 });
-  for (const k of [...Object.keys(sup.talk), ...Object.keys(sup.start)]) assert.match(k, /^\d+_-?\d+_\w+$/); // a HELLO talk by its number: 1_-370_hello
+  for (const k of [...Object.keys(sup.talk), ...Object.keys(sup.start)]) assert.match(k, /^\d+_(-?\d+_\w+|[a-z]\w*)$/); // a HELLO talk by its number: 1_-370_hello; a free talk by its name: 71_clothesshop_talk
 });
 
 test("雷鸣大陆's quests: rewards (托雷 for the missing egg), the 磁力数码版 and the detector's parts, the item steps", async () => {
@@ -380,7 +380,7 @@ test("the task panel's 任务奖励 (QuestBook.reward) shows what the server giv
   const body = src.slice(src.indexOf("public static function reward"));
   const shown = new Map<number, number[] | null>();
   for (const m of body.matchAll(/((?:case \d+:\s*)+)\s*return (null|\[[^\]]*\]);/g)) {
-    for (const c of m[1].matchAll(/case (\d+):/g)) shown.set(Number(c[1]), m[2] === "null" ? null : JSON.parse(m[2]));
+    for (const c of m[1].matchAll(/case (\d+):/g)) shown.set(Number(c[1]), m[2] === "null" ? null : JSON.parse(m[2]).slice(0, 4));
   }
   const def = JSON.parse(body.match(/\n\s*return (\[[^\]]*\]);\s*\n\s*\}/)![1]);
   for (const q of [...Object.keys(QUEST_REWARDS).map(Number), ...Object.keys(sup.starters).map(Number)]) {
@@ -463,7 +463,7 @@ test("比特区's quests: their end panels' 任务奖励, the 工作服 with 混
   assert.equal(stepsByItems(yiwu, 3).taken.length, 6);
   assert.deepEqual(yiwu.items["2"], { "88": 1 });
   // Every conversation key is npc_step_key and every step of a quest is defined.
-  for (const k of [...Object.keys(sup.talk), ...Object.keys(sup.start)]) assert.match(k, /^\d+_-?\d+_\w+$/); // a HELLO talk by its number: 1_-370_hello
+  for (const k of [...Object.keys(sup.talk), ...Object.keys(sup.start)]) assert.match(k, /^\d+_(-?\d+_\w+|[a-z]\w*)$/); // a HELLO talk by its number: 1_-370_hello; a free talk by its name: 71_clothesshop_talk
   for (const [, d] of Object.entries(sup.defines) as [string, [number, string]][]) for (const s of d[0] === 0 ? d[1].split(",") : []) assert.ok(sup.defines[s], `step ${s}`);
 });
 

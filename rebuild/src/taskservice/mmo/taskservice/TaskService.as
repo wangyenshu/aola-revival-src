@@ -124,8 +124,8 @@ package mmo.taskservice
                t.taskId = int(a[0]);
                t.state = int(a[1]);
                t.extData = a.length > 2 ? int(a[2]) : 0;
-               t.acceptDate = Number(row.a);
-               t.finishDate = Number(row.f);
+               t.acceptDate = toLocalFrame(Number(row.a));
+               t.finishDate = toLocalFrame(Number(row.f));
                userTasks[t.taskId] = t;
             }
          }
@@ -139,9 +139,21 @@ package mmo.taskservice
          TaskEventDispatcher.instance.dispatchEvent(new TaskEvent(TaskEvent.ON_GET_TASKS, {}));
       }
 
+      /** A task date as DateUtil.getServerTime() counts: that shifts the server's clock so a
+       * Date shows Beijing hours on this machine's timezone, and a task script that measures
+       * time against acceptDate (task1619's 40-minute run) compares the two. With players in
+       * China in 2013 the shift was nothing; elsewhere it would drop such a quest at once. */
+      private static function toLocalFrame(ms:Number):Number
+      {
+         if (isNaN(ms) || ms <= 0) return ms;
+         return ms + (new Date().timezoneOffset + 480) * 60 * 1000;
+      }
+
       private function onTaskUpdate(e:SocketClientEvent):void
       {
          var t:UserTask = UserTask.parse(e.params.t);
+         t.acceptDate = toLocalFrame(t.acceptDate);
+         t.finishDate = toLocalFrame(t.finishDate);
          var ty:int = int(e.params.ty);
          RLog.log("taskservice: task " + t.taskId + " state " + t.state + " (" + ty + ")");
          switch (ty)

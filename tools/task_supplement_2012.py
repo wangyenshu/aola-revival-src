@@ -3928,6 +3928,310 @@ talk["6_1665_aixiscene3"] = xml(cx(CHADE, _chade, ch(_n1659, nested=[
     cx(HELLO, P("冰拳艾司准备离开寒冰洞了，但是艾夕区居民希望它留下，赶快去帮忙劝劝冰拳艾司吧"), ch(OK, taskId=1665))])))
 talk["64_1705_aixiscene6"] = xml(cx(ICEFIST, _icefist, ch(_n1659, taskId=1705)))
 
+# ---------------------------------------------------------------- 95 猫王子哈里失踪 (索里德, 2010–11)
+# taskext/task95 and taskpanel/tp95. In 新世界 (suolide4) 猫王子哈里 (16) is gone while the quest can start or is done
+# (Task95Initialler); 猫王艾维斯 (17) starts it; 随从哈夫 (18) is asked, and his "showSC" brings 随从哈达 (22, 可帕斯's man,
+# at 300,400), who tells (96); 索里克斯 (24) in 风暴之眼 is asked (97) and, his riddle answered, gives the 遗迹地图
+# ("getMap": item 29, an item step); in 遗迹区域 (suolide1) the entrance the map shows is clicked, a film follows and
+# 哈里 is found with 斯多恩 (25) upon him (his talk "suolide1"); the fight is asked for by the system panel "SysPanel"
+# ("clickToFight", "confirmFight": task 亚比 10071, 斯多恩; a win ends 100, a loss 哈里's "fail"); 哈里 is talked to and
+# runs off ("princeGone", 101); 艾维斯 is told (102); 哈里, back in 新世界 at 600,300, is talked to (103), and 104 ends
+# by itself there. The riddle's words and every line but the panels' are lost: the NPCs' own lines and the panels'.
+# RECONSTRUCTED: who is asked at 96 (哈夫, then 哈达, as the script brings him in).
+HARRY, ELVIS, HAFU, HADA, SOLIX, STONE = 16, 17, 18, 22, 24, 25
+_harry = D("多么希望能独自去探险啊，探险最刺激了！")
+_elvis = D("小勇士，欢迎来到索里德。")
+_hafu = D("我们的猫王子年轻有为，是索里德的希望。")
+_hada = D("可帕斯大人最伟大！")
+_solix = D("智慧是进步的力量。")
+_p100 = P("猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。")
+quest(95, "猫王子哈里失踪", [96, 97, 98, 99, 100, 101, 102, 103, 104], 11, [150], 2, "suolide4",
+      step_types={98: (14, "0|29:1"), 100: (101, "10071,1")})
+starters["95"]["line"] = 2
+step_panels(95, [96, 97, 98, 99, 100, 101, 102, 103])
+panels["104"] = panels["103"]
+scene_row("suolide4", 95, [96, 102, 103, 104], [95])
+scene_row("suolide3", 95, [97, 98])
+scene_row("suolide1", 95, [99, 100, 101])
+scene_row("suolide2", 95, [101])
+_n95 = "猫王子哈里失踪"
+start["17_95_suolide4"] = xml(cx(ELVIS, _elvis, ch(_n95, starterId=95, nested=[
+    cx(HELLO, P("猫王的随从似乎知道些什么，快向他们打听下猫王子哈里的下落吧。"), ch(OK))])))
+talk["18_96_suolide4"] = xml(cx(HAFU, _hafu, ch(_n95, action="showSC")))
+talk["22_96_suolide4"] = xml(cx(HADA, _hada, ch(_n95, nested=[
+    cx(HELLO, P("索里克斯很有可能知道猫王子哈里的下落，快去问问它吧。"), ch(OK, taskId=96))])))
+talk["24_97_suolide3"] = xml(cx(SOLIX, _solix, ch(_n95, nested=[
+    cx(HELLO, P("快答对索里克斯的迷题吧，然后你就可以得到遗迹地图，去找猫王子了。"), ch(OK, taskId=97))])))
+talk["24_98_suolide3"] = xml(cx(SOLIX, _solix, ch(_n95, nested=[
+    cx(HELLO, P("快按照遗迹地图的指示去遗迹区域寻找猫王子哈里吧。"), ch(OK, action="getMap"))])))
+talk["16_99_suolide1"] = xml(cx(HARRY, _harry, ch(_n95, nested=[cx(HELLO, _p100, ch(OK, taskId=99, action="clickToFight"))])))
+talk["0_0_SysPanel"] = xml(cx(HELLO, _p100, ch(OK, action="confirmFight")))
+talk["16_100_suolide1"] = xml(cx(HARRY, _harry, ch(_n95, action="clickToFight")))
+talk["25_100_suolide1"] = xml(cx(STONE, D("Zzzz"), ch(_n95, action="clickToFight")))
+talk["16_100_fail"] = xml(cx(HARRY, _harry, ch(_n95, action="clickToFight")))
+talk["16_101_suolide1"] = xml(cx(HARRY, _harry, ch(_n95, nested=[
+    cx(HELLO, P("已经找到猫王子哈里了，不要让老猫王担心，快去通知他吧。"), ch(OK, taskId=101, action="princeGone"))])))
+talk["17_102_suolide4"] = xml(cx(ELVIS, _elvis, ch(_n95, nested=[
+    cx(HELLO, P("劝劝猫王子哈里，让他做一个认真负责的国王，好好治理索里德吧。"), ch(OK, taskId=102))])))
+talk["16_103_suolide4"] = xml(cx(HARRY, _harry, ch(_n95, taskId=103)))
+
+# ---------------------------------------------------------------- 1405 传说中的卧底 (端午节, June 2012)
+# taskext/task1405 and taskpanel/tp1405 (its title 传说中的卧底; its 任务奖励 2500 / 1500 / 40 and ten 粽子, item 397
+# 端午节粽子). 粽子小奥拉 (344) in 流星大陆 speaks as it starts (a film; HELLO's "starland_1"; another film as 1407 starts);
+# in 哈哈泡泡街 (hubblebubblestreet1) five 粽子 by the 龙舟 shout "哈哈！交出国宝《离骚》！" and one clicked calls 绿叶小粽
+# (345: his "hubblebubblestreet1_1", a film, his "_2"); 绿叶小粽's talk of 1408 (a film, HELLO's); 彩虹预言者 (348) at
+# 598,210 tells of her stolen gift (HELLO's); a fighting 粽子 clicked (films, HELLO's) brings 黄金小粽 (347). The four
+# have no line in the 2013 data: their talks are their answers only. 粽子小奥拉 stands by 流星大陆's fountain
+# (tools/data/scene-npcs-2012.json).
+ZZKID, LVYE, HUANGJIN, RAINBOW = 344, 345, 347, 348
+_n1405 = "传说中的卧底"
+quest(1405, "传说中的卧底", [1406, 1407, 1408, 1409, 1410], 11, [150], 1, "starland")
+starters["1405"]["line"] = 2
+step_panels(1405, [1406, 1407, 1408, 1409, 1410])
+scene_row("starland", 1405, [1406, 1407], [1405])
+scene_row("hubblebubblestreet1", 1405, [1407, 1408, 1409, 1410])
+start["344_1405_starland"] = xml(cx(ZZKID, "", ch(_n1405, starterId=1405)))
+talk["344_1406_starland"] = xml(cx(ZZKID, "", ch(_n1405, action="344_1406_starlandend")))
+talk["1_1406_starland_1"] = xml(cx(HELLO, P("到泡泡街的龙舟附近，调查粽子和国宝《离骚》的下落。"), ch(OK, taskId=1406)))
+talk["345_1407_hubblebubblestreet1_1"] = xml(cx(LVYE, "", ch(_n1405, action="345_1407_hubblebubblestreet1_1end")))
+talk["345_1407_hubblebubblestreet1_2"] = xml(cx(LVYE, "", ch(_n1405, nested=[
+    cx(HELLO, P("到星光游乐园的泡泡街上，寻找传说中的卧底——粽子吧！"), ch(OK, taskId=1407))])))
+talk["345_1408_hubblebubblestreet1"] = xml(cx(LVYE, "", ch(_n1405, action="345_1408_hubblebubblestreet1end")))
+talk["1_1408_hubblebubblestreet1_1"] = xml(cx(HELLO, P("端午节来临之际，彩虹预言者为小奥拉准备的礼物竟然被盗了，快去星光游乐园的泡泡街问问她发生了什么吧！"), ch(OK, taskId=1408)))
+talk["348_1409_hubblebubblestreet1"] = xml(cx(RAINBOW, "", ch(_n1405, action="348_1409_hubblebubblestreet1end")))
+talk["1_1409_hubblebubblestreet1_1"] = xml(cx(HELLO, P("星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！"), ch(OK, taskId=1409)))
+talk["1_1410_hubblebubblestreet1_1"] = xml(cx(HELLO, P("星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！"), ch(OK, action="1_1410_hubblebubblestreet1_1end")))
+talk["347_1410_hubblebubblestreet1_2"] = xml(cx(HUANGJIN, "", ch(_n1405, taskId=1410, action="347_1410_hubblebubblestreet1_2end")))
+
+# ---------------------------------------------------------------- 1619 萨鲁奇的心意 (奥拉周年庆, July 2012)
+# taskext/task1619 (Task1619Initialler, TaskSceneConfig) and taskpanel/tp1619 (its title 萨鲁奇的心意; its 任务奖励 神秘
+# 大礼物, no numbers: the 礼物 is the script's own). 萨鲁奇 (44) gives the player a car and forty minutes (Clock, its
+# 我要放弃任务) to take his gifts round: 小南姐姐 (43, 图书馆), 绯雪 (42, 爱心协会), 亚瑟 (147, 蓝宝石要塞), 芭芭拉 (35),
+# 米娜 (3), 安娜 (32), 依依 (31), 瑞斯 (340, 战队要塞), 贝鲁特 (11), 普伦博士 (14), and back to him. Every talk
+# "<npc>_<step>_<scene>" says, at its end ("..._end"), where the next gift goes (NextPanel, TaskSceneConfig's own
+# words); rooms are left only by their ways out while the run lasts (the script stops the map's jumps). His last talk
+# opens the 礼物 wheel (GiftPanel: its 开始 ends 1631; PeriodicActiveExtension 91_15 draws the 倍数, game.ts).
+_n1619 = "萨鲁奇的心意"
+_run = [(1620, 44, "aolatree", D("历史是灿烂的银河，我们都是这银河中闪亮的星星。")),
+        (1621, 43, "library", D("欢迎你们，你有什么烦恼可以向我倾诉哦！")),
+        (1622, 42, "loveassociation", _feixue),
+        (1623, 147, "bluesquare", ARTHUR_GREETING),
+        (1624, 35, "starland", _babala),
+        (1625, 3, "toolshop", _mina),
+        (1626, 32, "furnitureshop", _anna),
+        (1627, 31, "clothesshop", _yiyi),
+        (1628, 340, "teambattlefort", D("看看前方，星海里有最美丽的风景，用心去欣赏吧。")),
+        (1629, 11, "yabistudy", _berute),
+        (1630, 14, "helloschool", PULUN_GREETING)]
+quest(1619, _n1619, [s for s, *_ in _run] + [1631], 11, [150], 1, "aolatree")
+starters["1619"]["line"] = 2
+step_panels(1619, [s for s, *_ in _run] + [1631])
+scene_row("aolatree", 1619, [1620, 1631], [1619])
+for _s, _npc, _scene, _line in _run:
+    if _scene != "aolatree":
+        scene_row(_scene, 1619, [_s])
+    talk[f"{_npc}_{_s}_{_scene}"] = xml(cx(_npc, _line, ch(_n1619, taskId=_s, action=f"{_npc}_{_s}_{_scene}_end")))
+start["44_1619_aolatree"] = xml(cx(44, _run[0][3], ch(_n1619, starterId=1619)))
+talk["44_1631_aolatree"] = xml(cx(44, _run[0][3], ch(_n1619, action="44_1631_aolatree_end")))
+
+# ---------------------------------------------------------------- 356 奇迹冰殿的黑洞 (幻影冰宫, 2011)
+# taskext/task356 and taskpanel/tp356 (its 任务奖励 5000 / 1000 / 150). In 奇迹冰殿 (aixiscene4) a 卫兵 (82) lets the
+# player into the 黑洞 ("82_357_enterfb": IFbService.joinFb, 幻影冰宫 简单; 357 ends on entering); in fbaixi1 a 神秘黑影
+# (83) appears and goes ("83_359_fbaixi1", a film; HELLO's -3651 / -3652, 359); in fbaixi2 HELLO speaks
+# ("1_360_fbaixi2"), the 黑影 and 尤莱亚 (84) appear and go (Task360Command: "83_360_fbaixi2", "84_360_fbaixi2"), and
+# the room's 亚比 beaten 尤莱亚 speaks again ("84_360_fightend", whose answer ends 360); in fbaixi6 尤莱亚's
+# "84_361_fbaixi6" (361); in 冰宫前殿 (fbaixi7) the 守门人 (85) opens the room's game ("85_362_playgame"), whose win
+# lays the 令牌 (item 121; "0_362_fbaixi7"; 362), and the 令牌 shown he opens the door ("85_366_opendoor", 366); in
+# 冰风地带 (fbaixi8) the 黑影 ("83_363_fbaixi8") and 尤莱亚 (fightInCopy 1: "84_363_fbaixi8", 363) are fought past and
+# the floor gives way to 风暴核心 (fbaixi9), where the 黑影 shows 拉贝尔 (86: "83_384_fbaixi9", "86_384_fbaixi9", his
+# fight) and 尤莱亚 hands over ("84_384_fbaixi9", "84_384_getandgo": 364); 维克 (13) in 传送核心 ends it (365). Every
+# line is lost: the NPCs' own lines (神秘黑影 and the 卫兵 have none: answers only) and the panels'. RECONSTRUCTED:
+# 维克 giving the quest (365's 快回去传送核心找维克交付任务), the 卫兵's spot in 奇迹冰殿.
+GUARD, SHADOW, YOULAIYA, GATEKEEPER, LABEIER, VICTOR = 82, 83, 84, 85, 86, 13
+_n356 = "奇迹冰殿的黑洞"
+_victor = D("维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……")
+_youlaiya = D("我誓死都要守护拉贝尔！")
+_gatekeeper = D("没有主人的令牌，不能进入冰宫！")
+_s356 = [357, 359, 360, 361, 362, 366, 363, 364, 365]
+quest(356, _n356, _s356, 11, [150], 1, "aixiscene4")
+starters["356"]["line"] = 2
+step_panels(356, _s356)
+scene_row("maintown1", 356, [365], [356])
+scene_row("aixiscene4", 356, [357])
+scene_row("fbaixi1", 356, [359])
+scene_row("fbaixi2", 356, [360])
+scene_row("fbaixi6", 356, [361])
+scene_row("fbaixi7", 356, [362, 366])
+scene_row("fbaixi8", 356, [363])
+scene_row("fbaixi9", 356, [364])
+_p357 = P("快到艾夕区的奇迹冰殿进入黑洞了解情况吧。")
+_p360 = P("黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！")
+_p361 = P("又出现另外一个黑影，快赶上去看看吧。")
+_p362 = P("在黑暗的冰封回廊中寻找出路吧。")
+_p366 = P("得到令牌了，赶快进入冰宫吧！")
+_p363 = P("打败尤莱亚，追寻神秘的幻影。")
+_p364 = P("神秘的黑影究竟是谁？到风暴核心查探究竟吧！")
+_p365 = P("快回去传送核心找维克交付任务吧！")
+start["13_356_maintown1"] = xml(cx(VICTOR, _victor, ch(_n356, starterId=356, nested=[cx(HELLO, P("快到艾夕区的奇迹冰殿了解情况吧。"), ch(OK))])))
+talk["82_357_aixiscene4"] = xml(cx(GUARD, "", ch(_n356, action="82_357_enterfb")))
+talk["0_0_83_359_fbaixi1"] = xml(cx(SHADOW, "", ch(_n356, action="83_359_labeierdisappear")))
+talk["1_-3651_hello"] = xml(cx(HELLO, _p360, ch(OK)))
+talk["1_-3652_hello"] = xml(cx(HELLO, _p360, ch(OK)))
+talk["0_0_1_360_fbaixi2"] = xml(cx(HELLO, _p360, ch(OK)))
+talk["0_0_83_360_fbaixi2"] = xml(cx(SHADOW, "", ch(_n356, action="83_360_labeierdisappear")))
+talk["0_0_84_360_fbaixi2"] = xml(cx(YOULAIYA, _youlaiya, ch(_n356, action="84_360_youlaiyadisappear")))
+talk["0_0_84_360_fightend"] = xml(cx(YOULAIYA, _youlaiya, ch(_n356, nested=[cx(HELLO, _p361, ch(OK, taskId=360))])))
+talk["0_0_84_361_fbaixi6"] = xml(cx(YOULAIYA, _youlaiya, ch(_n356, nested=[cx(HELLO, _p362, ch(OK))])))
+talk["85_362_fbaixi7"] = xml(cx(GATEKEEPER, _gatekeeper, ch(_n356, action="85_362_playgame")))
+talk["0_0_0_362_fbaixi7"] = xml(cx(HELLO, _p366, ch(OK)))
+talk["85_366_fbaixi7"] = xml(cx(GATEKEEPER, _gatekeeper, ch(_n356, action="85_366_opendoor")))
+talk["0_0_83_363_fbaixi8"] = xml(cx(SHADOW, "", ch(_n356, action="83_363_labeiredisappear", nested=[cx(HELLO, _p363, ch(OK))])))
+talk["84_363_fbaixi8"] = xml(cx(YOULAIYA, _youlaiya, ch(_n356, action="84_363_readytofight")))
+talk["0_0_83_384_fbaixi9"] = xml(cx(SHADOW, "", ch(_n356, action="83_384_labeierappear")))
+talk["0_0_86_384_fbaixi9"] = xml(cx(LABEIER, D("寻找纯净能源，恢复奥拉之辉，是我义不容辞的责任。"), ch(_n356, action="86_384_readytofight")))
+talk["0_0_84_384_fbaixi9"] = xml(cx(YOULAIYA, _youlaiya, ch(_n356, action="84_384_getandgo", nested=[cx(HELLO, _p365, ch(OK, action="gotoweike"))])))
+talk["13_365_maintown1"] = xml(cx(VICTOR, _victor, ch(_n356, taskId=365)))
+
+# ---------------------------------------------------------------- the 宇宙职业联盟's 协会 (December 2011 – 2012)
+# The quests that made one a member of the 冒险协会, 动物协会 and 酷玩协会 (their scripts: taskext/task1980, task1909,
+# task2105; the later scene table keeps their rows, commented out). Their panels (taskpanel/tp1980 …) and titles are
+# lost: RECONSTRUCTED the names (加入冒险协会 …, as 咪卡's 动物园 button in task1909 says "加入动物协会"), their place
+# among the quests (宇宙职业联盟, area 301), that they follow the newbie quest. Each ends with
+# OccupationClient.registerOccupation (AvocationExtension 69_1; unions.ts).
+UNION_AREA = 301
+LELETU, PIPI, ZAIZAI = 239, 488, 466
+_leletu = D("YO，YO！游戏多多，奖励多多，YEAH！")
+# 1980 加入冒险协会: every line is the script's own (Task1980NpcPanelConfig). 维克 (13) in 传送核心 starts it
+# ("1980_finish": his 1981 talk); his 常识 questions (Question1981_1, _2; then "13_1981_after_examine", 1981); in 流沙区域
+# (suolide2) the 宝藏 is dug up (Treasure1982, 皮皮's film; 皮皮 (488) speaks, 1982), 皮皮 is fought ("1983_fight": task
+# 亚比 10694) and hands the 宝藏 over (a film, 1983); 维克's 望远镜 (Telescope1984: its stars, 1984); 维克 and 皮皮 (489)
+# make one a 冒险家 (a film; "1985_get_title": 69_1, 1985).
+quest(1980, "加入冒险协会", [1981, 1982, 1983, 1984, 1985], 11, [150], UNION_AREA, "maintown1")
+step_panels(1980, [1981, 1982, 1983, 1984, 1985])
+scene_row("maintown1", 1980, [1981, 1982, 1983, 1984, 1985], [1980])
+scene_row("suolide2", 1980, [1982, 1983])
+# 1909 加入动物协会: every line is the script's own (Task1909NpcPanelConfig). 咪卡 (400) in 生态园 starts it; she and 仔仔
+# (466) talk (1910); 仔仔's quiz (Task1911_1, _2; 咪卡's "ecologicalpark_1", 1911: "来，奖你一只小狗狗！", a 小狗 for
+# the 动物仓库, tasks.ts STEP_REWARDS); in one's own 动物园 咪卡 waits by the door (her "加入动物协会": an animal put into
+# the zoo, 1912; the scene table's row for it is any room's, nm="*"); back in 生态园 her book to put together
+# (Task1913_1, 1913); a film, then 1914, and when the quest is done 69_1 and the 动物协会's film.
+quest(1909, "加入动物协会", [1910, 1911, 1912, 1913, 1914], 11, [150], UNION_AREA, "ecologicalpark")
+step_panels(1909, [1910, 1911, 1912, 1913, 1914])
+scene_row("ecologicalpark", 1909, [1910, 1911, 1913, 1914], [1909])
+scene_row("*", 1909, [1912])
+# 咪卡 clicked in 生态园 while the zoo's step is being done: her line of the script for it ("…doing2").
+talk["400_1912_ecologicalpark"] = xml(cx(MIKA, "快回到你的动物园，养只小动物来瞧瞧吧！", ch("好啊！养小动物可是我的强项！")))
+# 2105 加入酷玩协会: its script's conversations (乐乐兔's, 239) are lost: 乐乐兔's own line and the quest's name, with
+# the actions the script (Task2105Initialler) answers. 乐乐兔 in 星光游乐场 starts it ("2105_starter": "nextTalk" of 2106,
+# 2106); the rules (Rule, "rule_close") and the first 转盘 (DialMovie1, 2107); the 猜拳 game (taskext/task2105_res
+# HandGame, "handGame_Finish") and the second (2108); 推拉 (PushAndPull, "pushAndPull_Finish") and the third (2109); a
+# fight (task 亚比 10754: "fightWin", 2110, or "fightLose"); the 故事书 (StoryBook, "closeStoryBook"), a film
+# (PlayMovie) and the last talk ("2105_taskFinish": 69_1, 2111); the 酷玩协会's film when the 任务奖励 is closed.
+quest(2105, "加入酷玩协会", [2106, 2107, 2108, 2109, 2110, 2111], 11, [150], UNION_AREA, "amusementpark")
+step_panels(2105, [2106, 2107, 2108, 2109, 2110, 2111])
+scene_row("amusementpark", 2105, [2106, 2107, 2108, 2109, 2110, 2111], [2105])
+_n2105 = "加入酷玩协会"
+start["239_2105_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, starterId=2105, action="2105_starter")))
+talk["239_2106_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2105_starter")))
+talk["239_2106_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2106, action="2106_continueTalk")))
+talk["239_2107_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2107_showMovie")))
+talk["239_2107_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2107_startAlter")))
+talk["239_2108_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2108_startGame")))
+talk["239_2108_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2108_startAlter")))
+talk["239_2109_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2109_startGame")))
+talk["239_2109_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2109_startAlter")))
+talk["239_2110_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2110_startFight")))
+talk["239_2110_fightLose"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2110_startFight")))
+talk["239_2110_fightWin"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2110, action="2110_continueTalk")))
+talk["239_2111_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2111_showBook")))
+talk["239_2111_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2111_showMovie")))
+talk["239_2111_lastTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2111, action="2105_taskFinish")))
+
+# ---------------------------------------------------------------- the 宇宙职业联盟's 职业 of 2010 (理想职业)
+# The 职业考验 of 罗伯特 (机工魔导师), 杰米 (太空料理师) and 妮可 (星际艺人), September 2010 ("我的作品跟我的思想一样具有
+# 爆炸性！来流星大陆家具店找我，接受机工魔导师的职业考验吧！", 奥拉周刊 7). Their scripts survive (taskext/task300, 315,
+# 326), their names (the later TaskStarter: 理想职业-机工魔导师 …) and steps (TaskDefine) too; their conversations and
+# panels are lost and no walkthrough shows them: each NPC says its own line of the 2013 data and the quest's name, with
+# the actions the scripts answer. The quest that chose one 职业 of the three (296 联盟的邀请) needs the 2010 职业
+# service (registerOccupation, occIntroPanel), which the 2013 client has no more: not taken; the three need nothing
+# before them but the newbie quest (as their TaskStarter). Their place among the quests (宇宙职业联盟) is RECONSTRUCTED;
+# their 任务奖励 (the 职业's 套装, which 联盟建设 asks to be worn) is in tasks.ts QUEST_REWARDS.
+ROBERT, NICOLE, OSCAR, JAMIE, PUFFER = 70, 71, 72, 73, 74
+_robert = D("我的作品跟我的思想一样具有爆炸性。")
+_jamie = D("只有用心，才能做出最好的菜！")
+_puffer = D("滋滋滋（电流声）")
+# 300 理想职业-机工魔导师: 罗伯特 offers it in the 家具店; the rest is in his 魔力工坊 (the 2010 script set it in the 家具店
+# of 2010; the 家具店 of 2012–13 has no room for it: taskext/task300 is served with its scene name furnitureshop made
+# furnitureshop2, all.sh; RECONSTRUCTED where it happens, and that the start takes one there). 罗伯特 hangs from his 滑轮
+# (task302 HuaLunInteract: 滑轮, 绳子, 夹子 dragged to the hook, "70_301_furnitureshop"; the first try fails,
+# "70_301_rescueFailed", then the weight), 301 when he is down; 303 told; 304 炎冰, 黑玄石 and 硬树胶 (TaskDefine 14: 38,
+# 56, 85); 305 told; 306 his parts sorted (ClassifyPanel, "70_306_furnitureshop"); 307 the 科技组装机
+# ("70_307_beginMakeFurniture", "70_307_notEnoughMaterial"; FurniturePanel: "制作完成，快告诉罗伯特吧！"); 308 told.
+_n300 = "理想职业-机工魔导师"
+quest(300, _n300, [301, 303, 304, 305, 306, 307, 308], 11, [150], UNION_AREA, "furnitureshop2",
+      step_types={304: (14, "0|38:1,56:1,85:1")})
+step_panels(300, [301, 303, 304, 305, 306, 307, 308])
+# The script is the room's once the quest is begun (not for its start: its 罗伯特 is set up when the room starts).
+scene_row("furnitureshop2", 300, [301, 303, 304, 305, 306, 307, 308])
+start["70_300_furnitureshop"] = xml(cx(ROBERT, _robert, ch(_n300, starterId=300, nextScene="furnitureshop2")))
+talk["70_301_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_301_furnitureshop")))
+talk["70_301_rescueFailed"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_301_rescueFailed")))
+talk["70_303_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=303)))
+talk["70_304_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300)))
+talk["70_305_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=305)))
+talk["70_306_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_306_furnitureshop")))
+talk["70_307_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300)))
+talk["70_307_beginMakeFurniture"] = xml(cx(ROBERT, _robert, ch(_n300)))
+talk["70_307_notEnoughMaterial"] = xml(cx(ROBERT, _robert, ch(_n300)))
+talk["70_308_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=308)))
+# 315 理想职业-太空料理师 (飞碟美食塔): 316 杰米 told; 317 常青藤, 雪盐, 阳光果, 电火石 and 人鱼之泪, two of each (TaskDefine 14:
+# 58, 83, 42, 40, 79); 318 told, and 霹雳河豚 stands by the 料理台 (task315 Task319Initialler); 319 its stones and wood
+# cleared and the oven lit (CombineCookerPanel, "73_319_getOven"); 320 the dish cooked (CookPanel) and tasted by 霹雳河豚
+# ("74_320_restaurant": "goodTaste" or "badTaste"; "74_320_goodTaste" takes the oven away); 321 told.
+_n315 = "理想职业-太空料理师"
+quest(315, _n315, [316, 317, 318, 319, 320, 321], 11, [150], UNION_AREA, "restaurant",
+      step_types={317: (14, "0|58:2,83:2,42:2,40:2,79:2")})
+step_panels(315, [316, 317, 318, 319, 320, 321])
+scene_row("restaurant", 315, [316, 317, 318, 319, 320, 321])
+start["73_315_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, starterId=315)))
+talk["73_316_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=316)))
+talk["73_317_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315)))
+talk["73_318_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=318)))
+talk["73_319_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315)))
+talk["73_319_getOven"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=319, action="73_319_getOven")))
+talk["73_320_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315)))
+talk["74_320_restaurant"] = xml(cx(PUFFER, _puffer, ch(_n315, action="74_320_restaurant")))
+talk["74_320_goodTaste"] = xml(cx(PUFFER, _puffer, ch(_n315, taskId=320, action="74_320_goodTaste")))
+talk["74_320_badTaste"] = xml(cx(PUFFER, _puffer, ch(_n315)))
+talk["73_321_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=321)))
+
+# 326 理想职业-星际艺人: 妮可 offers it in the 服装店; the rest is in her 制衣间, where the start takes one (as 300: the 服装店 of
+# 2010 was wider; taskext/task326 is served with its scene name clothesshop made clothesshop2 and its backGround made
+# taskGround, the room's layer moved to fit, all.sh and ScenePatches; RECONSTRUCTED where), and 奥斯卡 (72) in 奥拉广场.
+# 327 told; 328 the 星际艺人 quiz (EssayPanel, six questions, four right: the system talk "EssayPassed", which sets
+# "openDiagram"; "tryAgainEssay" again); 329 the 服装 made on the 2010 things (Diagram, Suit, Rack, Clipper, Piece, Ball,
+# Cloth, Can, Can2 and their films), ending with 妮可's free talk "71_clothesshop_talk" ("removeMess": the 舞衣 shown,
+# tasks.ts STEP_GIFTS); 330 奥斯卡 ("onOscarClick": his free talk "72_starland_withClothes", "beginDjMax": game/djmax,
+# "72_starland_djMaxWin" or "…Fail"); 331 told.
+_nicole = D("一起来DANCE吧！青春的舞步不要停！")
+_oscar = D("见证传奇的时刻到了！")
+_n326 = "理想职业-星际艺人"
+quest(326, _n326, [327, 328, 329, 330, 331], 11, [150], UNION_AREA, "clothesshop2")
+step_panels(326, [327, 328, 329, 330, 331])
+scene_row("clothesshop2", 326, [327, 328, 329, 331])
+scene_row("starland", 326, [330])
+start["71_326_clothesshop"] = xml(cx(NICOLE, _nicole, ch(_n326, starterId=326, nextScene="clothesshop2")))
+talk["71_327_clothesshop2"] = xml(cx(NICOLE, _nicole, ch(_n326, taskId=327)))
+talk["71_328_clothesshop2"] = xml(cx(NICOLE, _nicole, ch(_n326, action="tryAgainEssay")))
+talk["0_0_EssayPassed"] = xml(cx(NICOLE, _nicole, ch(_n326, action="openDiagram", taskId=328)))
+talk["71_329_clothesshop2"] = xml(cx(NICOLE, _nicole, ch(_n326)))
+talk["71_clothesshop_talk"] = xml(cx(NICOLE, _nicole, ch(_n326, action="removeMess", taskId=329)))
+talk["72_330_starland"] = xml(cx(OSCAR, _oscar, ch(_n326, action="onOscarClick")))
+talk["72_starland_withClothes"] = xml(cx(OSCAR, _oscar, ch(_n326, action="beginDjMax")))
+talk["72_starland_djMaxFail"] = xml(cx(OSCAR, _oscar, ch(_n326, action="beginDjMax")))
+talk["72_starland_djMaxWin"] = xml(cx(OSCAR, _oscar, ch(_n326, taskId=330)))
+talk["71_331_clothesshop2"] = xml(cx(NICOLE, _nicole, ch(_n326, taskId=331)))
+
 doc = [
     "The main quests of 异空间's areas of 2010–12 (比特区: 废墟中的机器人, 混乱的数码城, 奇怪的机械工厂, 神奇的霹雳,",
     "and its side quests 机甲勇士 and 小依舞的梦想, whose words are 4399's videos';",

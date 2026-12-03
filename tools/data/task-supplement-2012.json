@@ -17,8 +17,8 @@
   "the one before), the scene table",
   "rows (from where the scripts act), and every conversation but the lines the screenshots and 4399's videos show,",
   "which are word for word (2849 lines: they are listed in real_lines), and the task panels' step texts",
-  "used where a line is lost (128, in panel_lines); where a quest is reported to an NPC whom no video",
-  "shows, the NPC's own line of the 2013 data (41, in default_lines) and the quest's button. The rewards are",
+  "used where a line is lost (148, in panel_lines); where a quest is reported to an NPC whom no video",
+  "shows, the NPC's own line of the 2013 data (57, in default_lines) and the quest's button. The rewards are",
   "the server's (tasks.ts QUEST_REWARDS)."
  ],
  "real_lines": [
@@ -2881,10 +2881,13 @@
   "保护霹雳，打败垃圾清理机器人。",
   "冰拳艾司准备离开寒冰洞了，但是艾夕区居民希望它留下，赶快去帮忙劝劝冰拳艾司吧",
   "冰拳艾司已经醒来，可是他坚持要离开，赶快去看看吧！",
+  "到星光游乐园的泡泡街上，寻找传说中的卧底——粽子吧！",
   "到沃尔特区询问当地人，如何打败闪光水怪。",
+  "到泡泡街的龙舟附近，调查粽子和国宝《离骚》的下落。",
   "到流星购物街的道具店，问问米娜，看她有没有见过小白吧！",
   "到艾夕区的艾夕冰原采集炎冰吧！",
   "前往极速俱乐部，协助相关人员，使得巨炮按时完工。",
+  "劝劝猫王子哈里，让他做一个认真负责的国王，好好治理索里德吧。",
   "十字大道有一只晕倒的小猫，快去看看吧。",
   "原来竟然是达斯特人破坏了比特的安宁，快到数码城打败邪恶霹雳吧！",
   "去发明城帮弗朗科林修复风筝吧。",
@@ -2902,6 +2905,7 @@
   "去采集制作合金空管所需的材料吧，S金属可在比特区的机械废墟采集到哦。",
   "去采集战备计划所必须的材料吧。",
   "去问问贝鲁特关于亚比天赋的事情吧！",
+  "又出现另外一个黑影，快赶上去看看吧。",
   "又找到了一片辉之碎片，快去传送核心融合奥拉之辉吧！",
   "名画失窃，让我们看看摄像机有没有拍下什么线索。",
   "告诉沙克你要加入它的种树活动吧。",
@@ -2912,12 +2916,14 @@
   "哈鲁达被赶走了，冰拳艾司也要离开艾夕区了，赶快去寒冰矿场问问查德怎么办？",
   "回音海岸有一艘破旧的潜水艇，上面好像刻着主人的名字。",
   "在安吉儿的帮助下，终于得到了“明清之水”，快去暮光禁地解开大地符文的禁制吧！",
+  "在黑暗的冰封回廊中寻找出路吧。",
   "大长老的手下向你发起了进攻，快打败他们吧！",
   "奥拉大战后，绯雪姐姐好像在为什么事情而烦恼呢！你愿意帮助绯雪姐姐解决她的困难吗？快去HELLO学院看看吧！",
   "好心好意来道喜，结果却莫名其妙的要挨打，只好接招了。",
   "如何帮助亚比唤醒技能呢？快去问问亚比研究中心的贝鲁特吧！",
   "如果你已经拥有小动物的话，就到流星购物街的家具店，找安娜拍摄一张照片吧！",
   "完成管家巴斯交代的任务，把东西送到馆长阿提斯特的手上去吧。",
+  "已经找到猫王子哈里了，不要让老猫王担心，快去通知他吧。",
   "带毛毛球到暮光大陆看看吧。",
   "带毛毛球到暮光禁地看看吧。",
   "带毛毛球到永恒之瀑看看吧。",
@@ -2926,24 +2932,31 @@
   "帮流星大陆的小奥拉拿回了他的东西，快去流星大陆把东西物归原主吧。",
   "帮道具店的米娜收集她需要的材料。",
   "当水上都市电话铃响的时候，水冻宝宝就会出现。",
+  "得到令牌了，赶快进入冰宫吧！",
   "快乘机械工厂的电梯去数码塔顶部找诺贝尔吧！",
+  "快到艾夕区的奇迹冰殿了解情况吧。",
+  "快到艾夕区的奇迹冰殿进入黑洞了解情况吧。",
   "快去太空港拦截哈鲁达，救回小动物！",
   "快去流星购物街的道具店，问问米娜有什么办法能够帮助依依吧。",
   "快去精英赛场查看赛事吧！",
   "快去问问贝鲁特亚比学习力是什么。",
   "快和赤火鸟一起展开飞行训练吧！",
+  "快回去传送核心找维克交付任务吧！",
   "快帮管家巴斯采集5个普鲁士蓝吧，可在艺术广场和艺术长廊采集到哦。",
   "快打开亚比研究中心的电子展示柜看看吧！",
   "快打败守卫，进入数码塔吧。",
   "快找找变色蜥蜴藏哪里了。",
   "快把赤火鸟找出来吧！小心它的伙伴哦！他们对你不是很友好呢！",
+  "快按照遗迹地图的指示去遗迹区域寻找猫王子哈里吧。",
   "快用冰冻射线将雪雾怪的真身分辨出来吧！",
   "快用电梯进入达斯特要塞执行任务吧！",
+  "快答对索里克斯的迷题吧，然后你就可以得到遗迹地图，去找猫王子了。",
   "快进入数码塔找诺贝尔吧！",
   "快进入机械工厂吧！",
   "想要继续前进，就将菲莉打倒吧！",
   "打败一只毛毛球，拿到白色羽毛吧。",
   "打败守卫数码钟的亚比吧！",
+  "打败尤莱亚，追寻神秘的幻影。",
   "打败强袭SR战士。",
   "打败隧道中的第一只亚比，取得隧道内部的信息后，到传送核心向维克汇报。",
   "找到了丢失的零件，快去雷鸣山丘找研究员ET修复探测器吧。",
@@ -2954,6 +2967,7 @@
   "拍摄好了小动物的照片，让我们一起到潮流前线，帮助依依找回灵感吧！",
   "数码钟又出现了异常，快查看一下吧。",
   "数码钟的指针出现异常，试着把钟的指针调节3点。",
+  "星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！",
   "暗伤冰拳艾司的坏蛋追到了寒冰洞，会发生什么事情呢？",
   "最近绯雪的爱心天使协会接收了很多受伤的小亚比，怎么突然有这么多小亚比受伤了呢？快去HELLO学院看看那吧！",
   "有了红外线扫描仪，再也没有什么可以阻挡我们了！",
@@ -2969,13 +2983,18 @@
   "沙克好像晕倒了，赶紧过去瞧瞧吧。",
   "流星购物街中潮流前线的依依，到底在苦恼着什么呢？赶快去问问她吧！",
   "浮云弟弟在艺术之都摔得东倒西歪，怎么回事啊？",
+  "猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。",
+  "猫王的随从似乎知道些什么，快向他们打听下猫王子哈里的下落吧。",
   "用光能射线对付机械工厂里那道奇怪的红色光芒吧！",
   "用光能脉冲射击水怪！",
   "看看小机器人怎么样了。",
   "研究员ET似乎还有求于你，去雷鸣山丘看看吧。",
+  "神秘的黑影究竟是谁？到风暴核心查探究竟吧！",
   "突击任务完成，到指挥中心向司令官报告！",
   "突破达斯特水下要塞！前进吧！",
+  "端午节来临之际，彩虹预言者为小奥拉准备的礼物竟然被盗了，快去星光游乐园的泡泡街问问她发生了什么吧！",
   "米高居然有不在场证明，看来还要去找管家调查一下。",
+  "索里克斯很有可能知道猫王子哈里的下落，快去问问它吧。",
   "纽顿希望你能帮他去发明城的几个制定场景中测量数值。",
   "继续在水晶矿洞中探索吧！",
   "菲莉要抢走赤火鸟，快打败她吧！",
@@ -3000,11 +3019,15 @@
   "霹雳竟然被……快到数码城打败达斯特军团！打败组装机器人吧！",
   "面对着为了保护自己的食物不顾一切打过来的闪电星，只好应战了！",
   "骑上烈焰鸟！一起打败达斯特人吧！",
-  "鲁阿鲁好像知道些什么，去问问它吧。"
+  "鲁阿鲁好像知道些什么，去问问它吧。",
+  "黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！"
  ],
  "default_lines": [
   "(*^__^*) 嘻嘻……我知道你的过去和未来，不过，我可不会轻易告诉你哦！",
+  "YO，YO！游戏多多，奖励多多，YEAH！",
+  "Zzzz",
   "if(i.study) i++;",
+  "一起来DANCE吧！青春的舞步不要停！",
   "不管在哪，辛勤的劳动总是能获得人们的赞赏吧！好好努力哟！",
   "为什么在晚上总会有人撞到我身上？",
   "为什么我总是嘴馋……",
@@ -3013,17 +3036,23 @@
   "亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！",
   "你好！欢迎来到艾夕区，这里可是一个神奇美丽的地方！",
   "历史是灿烂的银河，我们都是这银河中闪亮的星星。",
+  "只有用心，才能做出最好的菜！",
+  "可帕斯大人最伟大！",
   "哈哈，我就是伟大的哈鲁达大人！",
   "哈哈，我的魔方迷宫可是超级复杂的！看看你能到达第几宫！",
   "哦！快让我看看你的小HELLO，是不是出什么问题了？",
   "嘿哟！欢迎光临家具店，天天都是特价日哦！",
   "嚓嚓！我们是螃蟹三兄弟！",
+  "多么希望能独自去探险啊，探险最刺激了！",
   "妈妈，母亲节快乐！",
+  "寻找纯净能源，恢复奥拉之辉，是我义不容辞的责任。",
+  "小勇士，欢迎来到索里德。",
   "小奥拉，欢迎来到索里德。",
   "少爷什么时候才能长大啊。",
   "希望索里德有一天能变成树的海洋！",
   "我一定会成为冰拳之王！",
   "我一锤下来,索里德都要抖三抖！",
+  "我们的猫王子年轻有为，是索里德的希望。",
   "我们要突破达斯特要塞的防御，粉碎达斯特人的进攻，为奥拉星的和平与荣誉而战。",
   "我可是决斗的高手。",
   "我喜欢打赌，我喜欢捉迷藏，不过我最喜欢的还是金灿灿的宝贝。",
@@ -3033,14 +3062,21 @@
   "我是属于星际时代的骑士！",
   "我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！",
   "我最喜欢吃鱼了！",
+  "我的作品跟我的思想一样具有爆炸性。",
+  "我誓死都要守护拉贝尔！",
+  "智慧是进步的力量。",
   "最喜欢与可爱的亚比一起快乐地生活啦！",
   "有爱的小奥拉，快加入我们吧！",
   "欢迎你们，你有什么烦恼可以向我倾诉哦！",
   "毛毛球最喜欢吃蒲公英，而我最喜欢收集蒲公英给毛毛球。",
+  "没有主人的令牌，不能进入冰宫！",
+  "滋滋滋（电流声）",
   "照顾弟弟是哥哥的责任，遇到危险时，哥哥一定要挡在弟弟前面。",
+  "看看前方，星海里有最美丽的风景，用心去欣赏吧。",
   "维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……",
   "艾夕冰原是我的故乡哦！",
   "蓝宝骑士拥有的不只是勇气，还有过人的智慧！",
+  "见证传奇的时刻到了！",
   "这里是勇士们磨练战技的殿堂，你也想要在此一展身手么？",
   "这里是爱心天使协会，小奥拉，你愿意贡献一份爱心吗？",
   "道具让一切变得简单容易，创造让道具变得美妙神奇！"
@@ -5565,6 +5601,322 @@
   "1705": [
    11,
    ""
+  ],
+  "95": [
+   0,
+   "96,97,98,99,100,101,102,103,104"
+  ],
+  "96": [
+   11,
+   ""
+  ],
+  "97": [
+   11,
+   ""
+  ],
+  "98": [
+   14,
+   "0|29:1"
+  ],
+  "99": [
+   11,
+   ""
+  ],
+  "100": [
+   101,
+   "10071,1"
+  ],
+  "101": [
+   11,
+   ""
+  ],
+  "102": [
+   11,
+   ""
+  ],
+  "103": [
+   11,
+   ""
+  ],
+  "104": [
+   11,
+   ""
+  ],
+  "1405": [
+   0,
+   "1406,1407,1408,1409,1410"
+  ],
+  "1406": [
+   11,
+   ""
+  ],
+  "1407": [
+   11,
+   ""
+  ],
+  "1408": [
+   11,
+   ""
+  ],
+  "1409": [
+   11,
+   ""
+  ],
+  "1410": [
+   11,
+   ""
+  ],
+  "1619": [
+   0,
+   "1620,1621,1622,1623,1624,1625,1626,1627,1628,1629,1630,1631"
+  ],
+  "1620": [
+   11,
+   ""
+  ],
+  "1621": [
+   11,
+   ""
+  ],
+  "1622": [
+   11,
+   ""
+  ],
+  "1623": [
+   11,
+   ""
+  ],
+  "1624": [
+   11,
+   ""
+  ],
+  "1625": [
+   11,
+   ""
+  ],
+  "1626": [
+   11,
+   ""
+  ],
+  "1627": [
+   11,
+   ""
+  ],
+  "1628": [
+   11,
+   ""
+  ],
+  "1629": [
+   11,
+   ""
+  ],
+  "1630": [
+   11,
+   ""
+  ],
+  "1631": [
+   11,
+   ""
+  ],
+  "356": [
+   0,
+   "357,359,360,361,362,366,363,364,365"
+  ],
+  "357": [
+   11,
+   ""
+  ],
+  "359": [
+   11,
+   ""
+  ],
+  "360": [
+   11,
+   ""
+  ],
+  "361": [
+   11,
+   ""
+  ],
+  "362": [
+   11,
+   ""
+  ],
+  "366": [
+   11,
+   ""
+  ],
+  "363": [
+   11,
+   ""
+  ],
+  "364": [
+   11,
+   ""
+  ],
+  "365": [
+   11,
+   ""
+  ],
+  "1980": [
+   0,
+   "1981,1982,1983,1984,1985"
+  ],
+  "1981": [
+   11,
+   ""
+  ],
+  "1982": [
+   11,
+   ""
+  ],
+  "1983": [
+   11,
+   ""
+  ],
+  "1984": [
+   11,
+   ""
+  ],
+  "1985": [
+   11,
+   ""
+  ],
+  "1909": [
+   0,
+   "1910,1911,1912,1913,1914"
+  ],
+  "1910": [
+   11,
+   ""
+  ],
+  "1911": [
+   11,
+   ""
+  ],
+  "1912": [
+   11,
+   ""
+  ],
+  "1913": [
+   11,
+   ""
+  ],
+  "1914": [
+   11,
+   ""
+  ],
+  "2105": [
+   0,
+   "2106,2107,2108,2109,2110,2111"
+  ],
+  "2106": [
+   11,
+   ""
+  ],
+  "2107": [
+   11,
+   ""
+  ],
+  "2108": [
+   11,
+   ""
+  ],
+  "2109": [
+   11,
+   ""
+  ],
+  "2110": [
+   11,
+   ""
+  ],
+  "2111": [
+   11,
+   ""
+  ],
+  "300": [
+   0,
+   "301,303,304,305,306,307,308"
+  ],
+  "301": [
+   11,
+   ""
+  ],
+  "303": [
+   11,
+   ""
+  ],
+  "304": [
+   14,
+   "0|38:1,56:1,85:1"
+  ],
+  "305": [
+   11,
+   ""
+  ],
+  "306": [
+   11,
+   ""
+  ],
+  "307": [
+   11,
+   ""
+  ],
+  "308": [
+   11,
+   ""
+  ],
+  "315": [
+   0,
+   "316,317,318,319,320,321"
+  ],
+  "316": [
+   11,
+   ""
+  ],
+  "317": [
+   14,
+   "0|58:2,83:2,42:2,40:2,79:2"
+  ],
+  "318": [
+   11,
+   ""
+  ],
+  "319": [
+   11,
+   ""
+  ],
+  "320": [
+   11,
+   ""
+  ],
+  "321": [
+   11,
+   ""
+  ],
+  "326": [
+   0,
+   "327,328,329,330,331"
+  ],
+  "327": [
+   11,
+   ""
+  ],
+  "328": [
+   11,
+   ""
+  ],
+  "329": [
+   11,
+   ""
+  ],
+  "330": [
+   11,
+   ""
+  ],
+  "331": [
+   11,
+   ""
   ]
  },
  "starters": {
@@ -6448,6 +6800,116 @@
    "name": "冰拳之王",
    "line": 2,
    "area": 1
+  },
+  "95": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "猫王子哈里失踪",
+   "line": 2,
+   "area": 2
+  },
+  "1405": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "传说中的卧底",
+   "line": 2,
+   "area": 1
+  },
+  "1619": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "萨鲁奇的心意",
+   "line": 2,
+   "area": 1
+  },
+  "356": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "奇迹冰殿的黑洞",
+   "line": 2,
+   "area": 1
+  },
+  "1980": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "加入冒险协会",
+   "line": 1,
+   "area": 301
+  },
+  "1909": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "加入动物协会",
+   "line": 1,
+   "area": 301
+  },
+  "2105": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "加入酷玩协会",
+   "line": 1,
+   "area": 301
+  },
+  "300": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "理想职业-机工魔导师",
+   "line": 1,
+   "area": 301
+  },
+  "315": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "理想职业-太空料理师",
+   "line": 1,
+   "area": 301
+  },
+  "326": {
+   "type": 11,
+   "ext": "150",
+   "pre": [
+    150
+   ],
+   "online": 1,
+   "name": "理想职业-星际艺人",
+   "line": 1,
+   "area": 301
   }
  },
  "panels": {
@@ -9038,6 +9500,342 @@
   "1705": {
    "cn": "mmo.taskpanel.Task1705",
    "fn": "taskpanel/tp1659"
+  },
+  "95": {
+   "cn": "mmo.taskpanel.Task95",
+   "fn": "taskpanel/tp95",
+   "fincn": "mmo.taskpanel.Task95End",
+   "sc": "suolide4"
+  },
+  "96": {
+   "cn": "mmo.taskpanel.Task96",
+   "fn": "taskpanel/tp95"
+  },
+  "97": {
+   "cn": "mmo.taskpanel.Task97",
+   "fn": "taskpanel/tp95"
+  },
+  "98": {
+   "cn": "mmo.taskpanel.Task98",
+   "fn": "taskpanel/tp95"
+  },
+  "99": {
+   "cn": "mmo.taskpanel.Task99",
+   "fn": "taskpanel/tp95"
+  },
+  "100": {
+   "cn": "mmo.taskpanel.Task100",
+   "fn": "taskpanel/tp95"
+  },
+  "101": {
+   "cn": "mmo.taskpanel.Task101",
+   "fn": "taskpanel/tp95"
+  },
+  "102": {
+   "cn": "mmo.taskpanel.Task102",
+   "fn": "taskpanel/tp95"
+  },
+  "103": {
+   "cn": "mmo.taskpanel.Task103",
+   "fn": "taskpanel/tp95"
+  },
+  "104": {
+   "cn": "mmo.taskpanel.Task103",
+   "fn": "taskpanel/tp95"
+  },
+  "1405": {
+   "cn": "mmo.taskpanel.Task1405",
+   "fn": "taskpanel/tp1405",
+   "fincn": "mmo.taskpanel.Task1405End",
+   "sc": "starland"
+  },
+  "1406": {
+   "cn": "mmo.taskpanel.Task1406",
+   "fn": "taskpanel/tp1405"
+  },
+  "1407": {
+   "cn": "mmo.taskpanel.Task1407",
+   "fn": "taskpanel/tp1405"
+  },
+  "1408": {
+   "cn": "mmo.taskpanel.Task1408",
+   "fn": "taskpanel/tp1405"
+  },
+  "1409": {
+   "cn": "mmo.taskpanel.Task1409",
+   "fn": "taskpanel/tp1405"
+  },
+  "1410": {
+   "cn": "mmo.taskpanel.Task1410",
+   "fn": "taskpanel/tp1405"
+  },
+  "1619": {
+   "cn": "mmo.taskpanel.Task1619",
+   "fn": "taskpanel/tp1619",
+   "fincn": "mmo.taskpanel.Task1619End",
+   "sc": "aolatree"
+  },
+  "1620": {
+   "cn": "mmo.taskpanel.Task1620",
+   "fn": "taskpanel/tp1619"
+  },
+  "1621": {
+   "cn": "mmo.taskpanel.Task1621",
+   "fn": "taskpanel/tp1619"
+  },
+  "1622": {
+   "cn": "mmo.taskpanel.Task1622",
+   "fn": "taskpanel/tp1619"
+  },
+  "1623": {
+   "cn": "mmo.taskpanel.Task1623",
+   "fn": "taskpanel/tp1619"
+  },
+  "1624": {
+   "cn": "mmo.taskpanel.Task1624",
+   "fn": "taskpanel/tp1619"
+  },
+  "1625": {
+   "cn": "mmo.taskpanel.Task1625",
+   "fn": "taskpanel/tp1619"
+  },
+  "1626": {
+   "cn": "mmo.taskpanel.Task1626",
+   "fn": "taskpanel/tp1619"
+  },
+  "1627": {
+   "cn": "mmo.taskpanel.Task1627",
+   "fn": "taskpanel/tp1619"
+  },
+  "1628": {
+   "cn": "mmo.taskpanel.Task1628",
+   "fn": "taskpanel/tp1619"
+  },
+  "1629": {
+   "cn": "mmo.taskpanel.Task1629",
+   "fn": "taskpanel/tp1619"
+  },
+  "1630": {
+   "cn": "mmo.taskpanel.Task1630",
+   "fn": "taskpanel/tp1619"
+  },
+  "1631": {
+   "cn": "mmo.taskpanel.Task1631",
+   "fn": "taskpanel/tp1619"
+  },
+  "356": {
+   "cn": "mmo.taskpanel.Task356",
+   "fn": "taskpanel/tp356",
+   "fincn": "mmo.taskpanel.Task356End",
+   "sc": "aixiscene4"
+  },
+  "357": {
+   "cn": "mmo.taskpanel.Task357",
+   "fn": "taskpanel/tp356"
+  },
+  "359": {
+   "cn": "mmo.taskpanel.Task359",
+   "fn": "taskpanel/tp356"
+  },
+  "360": {
+   "cn": "mmo.taskpanel.Task360",
+   "fn": "taskpanel/tp356"
+  },
+  "361": {
+   "cn": "mmo.taskpanel.Task361",
+   "fn": "taskpanel/tp356"
+  },
+  "362": {
+   "cn": "mmo.taskpanel.Task362",
+   "fn": "taskpanel/tp356"
+  },
+  "366": {
+   "cn": "mmo.taskpanel.Task366",
+   "fn": "taskpanel/tp356"
+  },
+  "363": {
+   "cn": "mmo.taskpanel.Task363",
+   "fn": "taskpanel/tp356"
+  },
+  "364": {
+   "cn": "mmo.taskpanel.Task364",
+   "fn": "taskpanel/tp356"
+  },
+  "365": {
+   "cn": "mmo.taskpanel.Task365",
+   "fn": "taskpanel/tp356"
+  },
+  "1980": {
+   "cn": "mmo.taskpanel.Task1980",
+   "fn": "taskpanel/tp1980",
+   "fincn": "mmo.taskpanel.Task1980End",
+   "sc": "maintown1"
+  },
+  "1981": {
+   "cn": "mmo.taskpanel.Task1981",
+   "fn": "taskpanel/tp1980"
+  },
+  "1982": {
+   "cn": "mmo.taskpanel.Task1982",
+   "fn": "taskpanel/tp1980"
+  },
+  "1983": {
+   "cn": "mmo.taskpanel.Task1983",
+   "fn": "taskpanel/tp1980"
+  },
+  "1984": {
+   "cn": "mmo.taskpanel.Task1984",
+   "fn": "taskpanel/tp1980"
+  },
+  "1985": {
+   "cn": "mmo.taskpanel.Task1985",
+   "fn": "taskpanel/tp1980"
+  },
+  "1909": {
+   "cn": "mmo.taskpanel.Task1909",
+   "fn": "taskpanel/tp1909",
+   "fincn": "mmo.taskpanel.Task1909End",
+   "sc": "ecologicalpark"
+  },
+  "1910": {
+   "cn": "mmo.taskpanel.Task1910",
+   "fn": "taskpanel/tp1909"
+  },
+  "1911": {
+   "cn": "mmo.taskpanel.Task1911",
+   "fn": "taskpanel/tp1909"
+  },
+  "1912": {
+   "cn": "mmo.taskpanel.Task1912",
+   "fn": "taskpanel/tp1909"
+  },
+  "1913": {
+   "cn": "mmo.taskpanel.Task1913",
+   "fn": "taskpanel/tp1909"
+  },
+  "1914": {
+   "cn": "mmo.taskpanel.Task1914",
+   "fn": "taskpanel/tp1909"
+  },
+  "2105": {
+   "cn": "mmo.taskpanel.Task2105",
+   "fn": "taskpanel/tp2105",
+   "fincn": "mmo.taskpanel.Task2105End",
+   "sc": "amusementpark"
+  },
+  "2106": {
+   "cn": "mmo.taskpanel.Task2106",
+   "fn": "taskpanel/tp2105"
+  },
+  "2107": {
+   "cn": "mmo.taskpanel.Task2107",
+   "fn": "taskpanel/tp2105"
+  },
+  "2108": {
+   "cn": "mmo.taskpanel.Task2108",
+   "fn": "taskpanel/tp2105"
+  },
+  "2109": {
+   "cn": "mmo.taskpanel.Task2109",
+   "fn": "taskpanel/tp2105"
+  },
+  "2110": {
+   "cn": "mmo.taskpanel.Task2110",
+   "fn": "taskpanel/tp2105"
+  },
+  "2111": {
+   "cn": "mmo.taskpanel.Task2111",
+   "fn": "taskpanel/tp2105"
+  },
+  "300": {
+   "cn": "mmo.taskpanel.Task300",
+   "fn": "taskpanel/tp300",
+   "fincn": "mmo.taskpanel.Task300End",
+   "sc": "furnitureshop2"
+  },
+  "301": {
+   "cn": "mmo.taskpanel.Task301",
+   "fn": "taskpanel/tp300"
+  },
+  "303": {
+   "cn": "mmo.taskpanel.Task303",
+   "fn": "taskpanel/tp300"
+  },
+  "304": {
+   "cn": "mmo.taskpanel.Task304",
+   "fn": "taskpanel/tp300"
+  },
+  "305": {
+   "cn": "mmo.taskpanel.Task305",
+   "fn": "taskpanel/tp300"
+  },
+  "306": {
+   "cn": "mmo.taskpanel.Task306",
+   "fn": "taskpanel/tp300"
+  },
+  "307": {
+   "cn": "mmo.taskpanel.Task307",
+   "fn": "taskpanel/tp300"
+  },
+  "308": {
+   "cn": "mmo.taskpanel.Task308",
+   "fn": "taskpanel/tp300"
+  },
+  "315": {
+   "cn": "mmo.taskpanel.Task315",
+   "fn": "taskpanel/tp315",
+   "fincn": "mmo.taskpanel.Task315End",
+   "sc": "restaurant"
+  },
+  "316": {
+   "cn": "mmo.taskpanel.Task316",
+   "fn": "taskpanel/tp315"
+  },
+  "317": {
+   "cn": "mmo.taskpanel.Task317",
+   "fn": "taskpanel/tp315"
+  },
+  "318": {
+   "cn": "mmo.taskpanel.Task318",
+   "fn": "taskpanel/tp315"
+  },
+  "319": {
+   "cn": "mmo.taskpanel.Task319",
+   "fn": "taskpanel/tp315"
+  },
+  "320": {
+   "cn": "mmo.taskpanel.Task320",
+   "fn": "taskpanel/tp315"
+  },
+  "321": {
+   "cn": "mmo.taskpanel.Task321",
+   "fn": "taskpanel/tp315"
+  },
+  "326": {
+   "cn": "mmo.taskpanel.Task326",
+   "fn": "taskpanel/tp326",
+   "fincn": "mmo.taskpanel.Task326End",
+   "sc": "clothesshop2"
+  },
+  "327": {
+   "cn": "mmo.taskpanel.Task327",
+   "fn": "taskpanel/tp326"
+  },
+  "328": {
+   "cn": "mmo.taskpanel.Task328",
+   "fn": "taskpanel/tp326"
+  },
+  "329": {
+   "cn": "mmo.taskpanel.Task329",
+   "fn": "taskpanel/tp326"
+  },
+  "330": {
+   "cn": "mmo.taskpanel.Task330",
+   "fn": "taskpanel/tp326"
+  },
+  "331": {
+   "cn": "mmo.taskpanel.Task331",
+   "fn": "taskpanel/tp326"
   }
  },
  "te": [
@@ -11838,6 +12636,365 @@
     1705
    ],
    "starterIds": []
+  },
+  {
+   "scene": "suolide4",
+   "file": "taskext/task95",
+   "cls": "mmo.task95.Task95Service",
+   "taskIds": [
+    96,
+    102,
+    103,
+    104
+   ],
+   "starterIds": [
+    95
+   ]
+  },
+  {
+   "scene": "suolide3",
+   "file": "taskext/task95",
+   "cls": "mmo.task95.Task95Service",
+   "taskIds": [
+    97,
+    98
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "suolide1",
+   "file": "taskext/task95",
+   "cls": "mmo.task95.Task95Service",
+   "taskIds": [
+    99,
+    100,
+    101
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "suolide2",
+   "file": "taskext/task95",
+   "cls": "mmo.task95.Task95Service",
+   "taskIds": [
+    101
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "starland",
+   "file": "taskext/task1405",
+   "cls": "mmo.task1405.Task1405Service",
+   "taskIds": [
+    1406,
+    1407
+   ],
+   "starterIds": [
+    1405
+   ]
+  },
+  {
+   "scene": "hubblebubblestreet1",
+   "file": "taskext/task1405",
+   "cls": "mmo.task1405.Task1405Service",
+   "taskIds": [
+    1407,
+    1408,
+    1409,
+    1410
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "aolatree",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1620,
+    1631
+   ],
+   "starterIds": [
+    1619
+   ]
+  },
+  {
+   "scene": "library",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1621
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "loveassociation",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1622
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "bluesquare",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1623
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "starland",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1624
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "toolshop",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1625
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "furnitureshop",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1626
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "clothesshop",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1627
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "teambattlefort",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1628
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "yabistudy",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1629
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "helloschool",
+   "file": "taskext/task1619",
+   "cls": "mmo.task1619.Task1619Service",
+   "taskIds": [
+    1630
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "maintown1",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    365
+   ],
+   "starterIds": [
+    356
+   ]
+  },
+  {
+   "scene": "aixiscene4",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    357
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi1",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    359
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi2",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    360
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi6",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    361
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi7",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    362,
+    366
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi8",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    363
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "fbaixi9",
+   "file": "taskext/task356",
+   "cls": "mmo.task356.Task356Service",
+   "taskIds": [
+    364
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "maintown1",
+   "file": "taskext/task1980",
+   "cls": "mmo.task1980.Task1980Service",
+   "taskIds": [
+    1981,
+    1982,
+    1983,
+    1984,
+    1985
+   ],
+   "starterIds": [
+    1980
+   ]
+  },
+  {
+   "scene": "suolide2",
+   "file": "taskext/task1980",
+   "cls": "mmo.task1980.Task1980Service",
+   "taskIds": [
+    1982,
+    1983
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "ecologicalpark",
+   "file": "taskext/task1909",
+   "cls": "mmo.task1909.Task1909Service",
+   "taskIds": [
+    1910,
+    1911,
+    1913,
+    1914
+   ],
+   "starterIds": [
+    1909
+   ]
+  },
+  {
+   "scene": "*",
+   "file": "taskext/task1909",
+   "cls": "mmo.task1909.Task1909Service",
+   "taskIds": [
+    1912
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "amusementpark",
+   "file": "taskext/task2105",
+   "cls": "mmo.task2105.Task2105Service",
+   "taskIds": [
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111
+   ],
+   "starterIds": [
+    2105
+   ]
+  },
+  {
+   "scene": "furnitureshop2",
+   "file": "taskext/task300",
+   "cls": "mmo.task300.Task300Service",
+   "taskIds": [
+    301,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "restaurant",
+   "file": "taskext/task315",
+   "cls": "mmo.task315.Task315Service",
+   "taskIds": [
+    316,
+    317,
+    318,
+    319,
+    320,
+    321
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "clothesshop2",
+   "file": "taskext/task326",
+   "cls": "mmo.task326.Task326Service",
+   "taskIds": [
+    327,
+    328,
+    329,
+    331
+   ],
+   "starterIds": []
+  },
+  {
+   "scene": "starland",
+   "file": "taskext/task326",
+   "cls": "mmo.task326.Task326Service",
+   "taskIds": [
+    330
+   ],
+   "starterIds": []
   }
  ],
  "talk": {
@@ -12802,7 +13959,104 @@
   "8_1664_fourthTalk": "<config><context npcId=\"8\" str=\"哈哈，我就是伟大的哈鲁达大人！\"><choice str=\"冰拳之王\" action=\"1664_movie3\"/></context></config>",
   "1_1664_lastTalk": "<config><context npcId=\"1\" str=\"哈鲁达被赶走了，冰拳艾司也要离开艾夕区了，赶快去寒冰矿场问问查德怎么办？\"><choice str=\"好的。\" taskId=\"1664\"/></context></config>",
   "6_1665_aixiscene3": "<config><context npcId=\"6\" str=\"不管在哪，辛勤的劳动总是能获得人们的赞赏吧！好好努力哟！\"><choice str=\"冰拳之王\"><context npcId=\"1\" str=\"冰拳艾司准备离开寒冰洞了，但是艾夕区居民希望它留下，赶快去帮忙劝劝冰拳艾司吧\"><choice str=\"好的。\" taskId=\"1665\"/></context></choice></context></config>",
-  "64_1705_aixiscene6": "<config><context npcId=\"64\" str=\"我一定会成为冰拳之王！\"><choice str=\"冰拳之王\" taskId=\"1705\"/></context></config>"
+  "64_1705_aixiscene6": "<config><context npcId=\"64\" str=\"我一定会成为冰拳之王！\"><choice str=\"冰拳之王\" taskId=\"1705\"/></context></config>",
+  "18_96_suolide4": "<config><context npcId=\"18\" str=\"我们的猫王子年轻有为，是索里德的希望。\"><choice str=\"猫王子哈里失踪\" action=\"showSC\"/></context></config>",
+  "22_96_suolide4": "<config><context npcId=\"22\" str=\"可帕斯大人最伟大！\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"索里克斯很有可能知道猫王子哈里的下落，快去问问它吧。\"><choice str=\"好的。\" taskId=\"96\"/></context></choice></context></config>",
+  "24_97_suolide3": "<config><context npcId=\"24\" str=\"智慧是进步的力量。\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"快答对索里克斯的迷题吧，然后你就可以得到遗迹地图，去找猫王子了。\"><choice str=\"好的。\" taskId=\"97\"/></context></choice></context></config>",
+  "24_98_suolide3": "<config><context npcId=\"24\" str=\"智慧是进步的力量。\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"快按照遗迹地图的指示去遗迹区域寻找猫王子哈里吧。\"><choice str=\"好的。\" action=\"getMap\"/></context></choice></context></config>",
+  "16_99_suolide1": "<config><context npcId=\"16\" str=\"多么希望能独自去探险啊，探险最刺激了！\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。\"><choice str=\"好的。\" taskId=\"99\" action=\"clickToFight\"/></context></choice></context></config>",
+  "0_0_SysPanel": "<config><context npcId=\"1\" str=\"猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。\"><choice str=\"好的。\" action=\"confirmFight\"/></context></config>",
+  "16_100_suolide1": "<config><context npcId=\"16\" str=\"多么希望能独自去探险啊，探险最刺激了！\"><choice str=\"猫王子哈里失踪\" action=\"clickToFight\"/></context></config>",
+  "25_100_suolide1": "<config><context npcId=\"25\" str=\"Zzzz\"><choice str=\"猫王子哈里失踪\" action=\"clickToFight\"/></context></config>",
+  "16_100_fail": "<config><context npcId=\"16\" str=\"多么希望能独自去探险啊，探险最刺激了！\"><choice str=\"猫王子哈里失踪\" action=\"clickToFight\"/></context></config>",
+  "16_101_suolide1": "<config><context npcId=\"16\" str=\"多么希望能独自去探险啊，探险最刺激了！\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"已经找到猫王子哈里了，不要让老猫王担心，快去通知他吧。\"><choice str=\"好的。\" taskId=\"101\" action=\"princeGone\"/></context></choice></context></config>",
+  "17_102_suolide4": "<config><context npcId=\"17\" str=\"小勇士，欢迎来到索里德。\"><choice str=\"猫王子哈里失踪\"><context npcId=\"1\" str=\"劝劝猫王子哈里，让他做一个认真负责的国王，好好治理索里德吧。\"><choice str=\"好的。\" taskId=\"102\"/></context></choice></context></config>",
+  "16_103_suolide4": "<config><context npcId=\"16\" str=\"多么希望能独自去探险啊，探险最刺激了！\"><choice str=\"猫王子哈里失踪\" taskId=\"103\"/></context></config>",
+  "344_1406_starland": "<config><context npcId=\"344\" str=\"\"><choice str=\"传说中的卧底\" action=\"344_1406_starlandend\"/></context></config>",
+  "1_1406_starland_1": "<config><context npcId=\"1\" str=\"到泡泡街的龙舟附近，调查粽子和国宝《离骚》的下落。\"><choice str=\"好的。\" taskId=\"1406\"/></context></config>",
+  "345_1407_hubblebubblestreet1_1": "<config><context npcId=\"345\" str=\"\"><choice str=\"传说中的卧底\" action=\"345_1407_hubblebubblestreet1_1end\"/></context></config>",
+  "345_1407_hubblebubblestreet1_2": "<config><context npcId=\"345\" str=\"\"><choice str=\"传说中的卧底\"><context npcId=\"1\" str=\"到星光游乐园的泡泡街上，寻找传说中的卧底——粽子吧！\"><choice str=\"好的。\" taskId=\"1407\"/></context></choice></context></config>",
+  "345_1408_hubblebubblestreet1": "<config><context npcId=\"345\" str=\"\"><choice str=\"传说中的卧底\" action=\"345_1408_hubblebubblestreet1end\"/></context></config>",
+  "1_1408_hubblebubblestreet1_1": "<config><context npcId=\"1\" str=\"端午节来临之际，彩虹预言者为小奥拉准备的礼物竟然被盗了，快去星光游乐园的泡泡街问问她发生了什么吧！\"><choice str=\"好的。\" taskId=\"1408\"/></context></config>",
+  "348_1409_hubblebubblestreet1": "<config><context npcId=\"348\" str=\"\"><choice str=\"传说中的卧底\" action=\"348_1409_hubblebubblestreet1end\"/></context></config>",
+  "1_1409_hubblebubblestreet1_1": "<config><context npcId=\"1\" str=\"星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！\"><choice str=\"好的。\" taskId=\"1409\"/></context></config>",
+  "1_1410_hubblebubblestreet1_1": "<config><context npcId=\"1\" str=\"星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！\"><choice str=\"好的。\" action=\"1_1410_hubblebubblestreet1_1end\"/></context></config>",
+  "347_1410_hubblebubblestreet1_2": "<config><context npcId=\"347\" str=\"\"><choice str=\"传说中的卧底\" taskId=\"1410\" action=\"347_1410_hubblebubblestreet1_2end\"/></context></config>",
+  "44_1620_aolatree": "<config><context npcId=\"44\" str=\"历史是灿烂的银河，我们都是这银河中闪亮的星星。\"><choice str=\"萨鲁奇的心意\" taskId=\"1620\" action=\"44_1620_aolatree_end\"/></context></config>",
+  "43_1621_library": "<config><context npcId=\"43\" str=\"欢迎你们，你有什么烦恼可以向我倾诉哦！\"><choice str=\"萨鲁奇的心意\" taskId=\"1621\" action=\"43_1621_library_end\"/></context></config>",
+  "42_1622_loveassociation": "<config><context npcId=\"42\" str=\"这里是爱心天使协会，小奥拉，你愿意贡献一份爱心吗？\"><choice str=\"萨鲁奇的心意\" taskId=\"1622\" action=\"42_1622_loveassociation_end\"/></context></config>",
+  "147_1623_bluesquare": "<config><context npcId=\"147\" str=\"光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！\"><choice str=\"萨鲁奇的心意\" taskId=\"1623\" action=\"147_1623_bluesquare_end\"/></context></config>",
+  "35_1624_starland": "<config><context npcId=\"35\" str=\"我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！\"><choice str=\"萨鲁奇的心意\" taskId=\"1624\" action=\"35_1624_starland_end\"/></context></config>",
+  "3_1625_toolshop": "<config><context npcId=\"3\" str=\"道具让一切变得简单容易，创造让道具变得美妙神奇！\"><choice str=\"萨鲁奇的心意\" taskId=\"1625\" action=\"3_1625_toolshop_end\"/></context></config>",
+  "32_1626_furnitureshop": "<config><context npcId=\"32\" str=\"嘿哟！欢迎光临家具店，天天都是特价日哦！\"><choice str=\"萨鲁奇的心意\" taskId=\"1626\" action=\"32_1626_furnitureshop_end\"/></context></config>",
+  "31_1627_clothesshop": "<config><context npcId=\"31\" str=\"亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！\"><choice str=\"萨鲁奇的心意\" taskId=\"1627\" action=\"31_1627_clothesshop_end\"/></context></config>",
+  "340_1628_teambattlefort": "<config><context npcId=\"340\" str=\"看看前方，星海里有最美丽的风景，用心去欣赏吧。\"><choice str=\"萨鲁奇的心意\" taskId=\"1628\" action=\"340_1628_teambattlefort_end\"/></context></config>",
+  "11_1629_yabistudy": "<config><context npcId=\"11\" str=\"亚比的潜力无穷大，只有方法得当，可以引发奇迹。\"><choice str=\"萨鲁奇的心意\" taskId=\"1629\" action=\"11_1629_yabistudy_end\"/></context></config>",
+  "14_1630_helloschool": "<config><context npcId=\"14\" str=\"哦！快让我看看你的小HELLO，是不是出什么问题了？\"><choice str=\"萨鲁奇的心意\" taskId=\"1630\" action=\"14_1630_helloschool_end\"/></context></config>",
+  "44_1631_aolatree": "<config><context npcId=\"44\" str=\"历史是灿烂的银河，我们都是这银河中闪亮的星星。\"><choice str=\"萨鲁奇的心意\" action=\"44_1631_aolatree_end\"/></context></config>",
+  "82_357_aixiscene4": "<config><context npcId=\"82\" str=\"\"><choice str=\"奇迹冰殿的黑洞\" action=\"82_357_enterfb\"/></context></config>",
+  "0_0_83_359_fbaixi1": "<config><context npcId=\"83\" str=\"\"><choice str=\"奇迹冰殿的黑洞\" action=\"83_359_labeierdisappear\"/></context></config>",
+  "1_-3651_hello": "<config><context npcId=\"1\" str=\"黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！\"><choice str=\"好的。\"/></context></config>",
+  "1_-3652_hello": "<config><context npcId=\"1\" str=\"黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！\"><choice str=\"好的。\"/></context></config>",
+  "0_0_1_360_fbaixi2": "<config><context npcId=\"1\" str=\"黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！\"><choice str=\"好的。\"/></context></config>",
+  "0_0_83_360_fbaixi2": "<config><context npcId=\"83\" str=\"\"><choice str=\"奇迹冰殿的黑洞\" action=\"83_360_labeierdisappear\"/></context></config>",
+  "0_0_84_360_fbaixi2": "<config><context npcId=\"84\" str=\"我誓死都要守护拉贝尔！\"><choice str=\"奇迹冰殿的黑洞\" action=\"84_360_youlaiyadisappear\"/></context></config>",
+  "0_0_84_360_fightend": "<config><context npcId=\"84\" str=\"我誓死都要守护拉贝尔！\"><choice str=\"奇迹冰殿的黑洞\"><context npcId=\"1\" str=\"又出现另外一个黑影，快赶上去看看吧。\"><choice str=\"好的。\" taskId=\"360\"/></context></choice></context></config>",
+  "0_0_84_361_fbaixi6": "<config><context npcId=\"84\" str=\"我誓死都要守护拉贝尔！\"><choice str=\"奇迹冰殿的黑洞\"><context npcId=\"1\" str=\"在黑暗的冰封回廊中寻找出路吧。\"><choice str=\"好的。\"/></context></choice></context></config>",
+  "85_362_fbaixi7": "<config><context npcId=\"85\" str=\"没有主人的令牌，不能进入冰宫！\"><choice str=\"奇迹冰殿的黑洞\" action=\"85_362_playgame\"/></context></config>",
+  "0_0_0_362_fbaixi7": "<config><context npcId=\"1\" str=\"得到令牌了，赶快进入冰宫吧！\"><choice str=\"好的。\"/></context></config>",
+  "85_366_fbaixi7": "<config><context npcId=\"85\" str=\"没有主人的令牌，不能进入冰宫！\"><choice str=\"奇迹冰殿的黑洞\" action=\"85_366_opendoor\"/></context></config>",
+  "0_0_83_363_fbaixi8": "<config><context npcId=\"83\" str=\"\"><choice str=\"奇迹冰殿的黑洞\" action=\"83_363_labeiredisappear\"><context npcId=\"1\" str=\"打败尤莱亚，追寻神秘的幻影。\"><choice str=\"好的。\"/></context></choice></context></config>",
+  "84_363_fbaixi8": "<config><context npcId=\"84\" str=\"我誓死都要守护拉贝尔！\"><choice str=\"奇迹冰殿的黑洞\" action=\"84_363_readytofight\"/></context></config>",
+  "0_0_83_384_fbaixi9": "<config><context npcId=\"83\" str=\"\"><choice str=\"奇迹冰殿的黑洞\" action=\"83_384_labeierappear\"/></context></config>",
+  "0_0_86_384_fbaixi9": "<config><context npcId=\"86\" str=\"寻找纯净能源，恢复奥拉之辉，是我义不容辞的责任。\"><choice str=\"奇迹冰殿的黑洞\" action=\"86_384_readytofight\"/></context></config>",
+  "0_0_84_384_fbaixi9": "<config><context npcId=\"84\" str=\"我誓死都要守护拉贝尔！\"><choice str=\"奇迹冰殿的黑洞\" action=\"84_384_getandgo\"><context npcId=\"1\" str=\"快回去传送核心找维克交付任务吧！\"><choice str=\"好的。\" action=\"gotoweike\"/></context></choice></context></config>",
+  "13_365_maintown1": "<config><context npcId=\"13\" str=\"维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……\"><choice str=\"奇迹冰殿的黑洞\" taskId=\"365\"/></context></config>",
+  "400_1912_ecologicalpark": "<config><context npcId=\"400\" str=\"快回到你的动物园，养只小动物来瞧瞧吧！\"><choice str=\"好啊！养小动物可是我的强项！\"/></context></config>",
+  "239_2106_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2105_starter\"/></context></config>",
+  "239_2106_nextTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" taskId=\"2106\" action=\"2106_continueTalk\"/></context></config>",
+  "239_2107_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2107_showMovie\"/></context></config>",
+  "239_2107_nextTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2107_startAlter\"/></context></config>",
+  "239_2108_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2108_startGame\"/></context></config>",
+  "239_2108_nextTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2108_startAlter\"/></context></config>",
+  "239_2109_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2109_startGame\"/></context></config>",
+  "239_2109_nextTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2109_startAlter\"/></context></config>",
+  "239_2110_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2110_startFight\"/></context></config>",
+  "239_2110_fightLose": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2110_startFight\"/></context></config>",
+  "239_2110_fightWin": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" taskId=\"2110\" action=\"2110_continueTalk\"/></context></config>",
+  "239_2111_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2111_showBook\"/></context></config>",
+  "239_2111_nextTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" action=\"2111_showMovie\"/></context></config>",
+  "239_2111_lastTalk": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" taskId=\"2111\" action=\"2105_taskFinish\"/></context></config>",
+  "70_301_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" action=\"70_301_furnitureshop\"/></context></config>",
+  "70_301_rescueFailed": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" action=\"70_301_rescueFailed\"/></context></config>",
+  "70_303_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" taskId=\"303\"/></context></config>",
+  "70_304_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\"/></context></config>",
+  "70_305_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" taskId=\"305\"/></context></config>",
+  "70_306_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" action=\"70_306_furnitureshop\"/></context></config>",
+  "70_307_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\"/></context></config>",
+  "70_307_beginMakeFurniture": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\"/></context></config>",
+  "70_307_notEnoughMaterial": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\"/></context></config>",
+  "70_308_furnitureshop2": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" taskId=\"308\"/></context></config>",
+  "73_316_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\" taskId=\"316\"/></context></config>",
+  "73_317_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\"/></context></config>",
+  "73_318_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\" taskId=\"318\"/></context></config>",
+  "73_319_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\"/></context></config>",
+  "73_319_getOven": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\" taskId=\"319\" action=\"73_319_getOven\"/></context></config>",
+  "73_320_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\"/></context></config>",
+  "74_320_restaurant": "<config><context npcId=\"74\" str=\"滋滋滋（电流声）\"><choice str=\"理想职业-太空料理师\" action=\"74_320_restaurant\"/></context></config>",
+  "74_320_goodTaste": "<config><context npcId=\"74\" str=\"滋滋滋（电流声）\"><choice str=\"理想职业-太空料理师\" taskId=\"320\" action=\"74_320_goodTaste\"/></context></config>",
+  "74_320_badTaste": "<config><context npcId=\"74\" str=\"滋滋滋（电流声）\"><choice str=\"理想职业-太空料理师\"/></context></config>",
+  "73_321_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\" taskId=\"321\"/></context></config>",
+  "71_327_clothesshop2": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" taskId=\"327\"/></context></config>",
+  "71_328_clothesshop2": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" action=\"tryAgainEssay\"/></context></config>",
+  "0_0_EssayPassed": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" action=\"openDiagram\" taskId=\"328\"/></context></config>",
+  "71_329_clothesshop2": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\"/></context></config>",
+  "71_clothesshop_talk": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" action=\"removeMess\" taskId=\"329\"/></context></config>",
+  "72_330_starland": "<config><context npcId=\"72\" str=\"见证传奇的时刻到了！\"><choice str=\"理想职业-星际艺人\" action=\"onOscarClick\"/></context></config>",
+  "72_starland_withClothes": "<config><context npcId=\"72\" str=\"见证传奇的时刻到了！\"><choice str=\"理想职业-星际艺人\" action=\"beginDjMax\"/></context></config>",
+  "72_starland_djMaxFail": "<config><context npcId=\"72\" str=\"见证传奇的时刻到了！\"><choice str=\"理想职业-星际艺人\" action=\"beginDjMax\"/></context></config>",
+  "72_starland_djMaxWin": "<config><context npcId=\"72\" str=\"见证传奇的时刻到了！\"><choice str=\"理想职业-星际艺人\" taskId=\"330\"/></context></config>",
+  "71_331_clothesshop2": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" taskId=\"331\"/></context></config>"
  },
  "start": {
   "91_372_bite1": "<config><context npcId=\"1\" str=\"看看小机器人怎么样了。\"><choice str=\"废墟中的机器人\" starterId=\"372\"/></context></config>",
@@ -12852,6 +14106,14 @@
   "11_1691_yabistudy": "<config><context npcId=\"11\" str=\"亚比的潜力无穷大，只有方法得当，可以引发奇迹。\"><choice str=\"神奇的小动物\" starterId=\"1691\"/></context></config>",
   "31_1698_clothesshop": "<config><context npcId=\"31\" str=\"亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！\"><choice str=\"依依的时装梦想\" starterId=\"1698\" action=\"1698_next\"/></context></config>",
   "316_1335_starland": "<config><context npcId=\"316\" str=\"妈妈，母亲节快乐！\"><choice str=\"手绘礼物\" starterId=\"1335\" action=\"1335_nextTalk\"/></context></config>",
-  "4_1659_aixiscene3": "<config><context npcId=\"4\" str=\"你好！欢迎来到艾夕区，这里可是一个神奇美丽的地方！\"><choice str=\"冰拳之王\" starterId=\"1659\" action=\"1659_afterStart\"/></context></config>"
+  "4_1659_aixiscene3": "<config><context npcId=\"4\" str=\"你好！欢迎来到艾夕区，这里可是一个神奇美丽的地方！\"><choice str=\"冰拳之王\" starterId=\"1659\" action=\"1659_afterStart\"/></context></config>",
+  "17_95_suolide4": "<config><context npcId=\"17\" str=\"小勇士，欢迎来到索里德。\"><choice str=\"猫王子哈里失踪\" starterId=\"95\"><context npcId=\"1\" str=\"猫王的随从似乎知道些什么，快向他们打听下猫王子哈里的下落吧。\"><choice str=\"好的。\"/></context></choice></context></config>",
+  "344_1405_starland": "<config><context npcId=\"344\" str=\"\"><choice str=\"传说中的卧底\" starterId=\"1405\"/></context></config>",
+  "44_1619_aolatree": "<config><context npcId=\"44\" str=\"历史是灿烂的银河，我们都是这银河中闪亮的星星。\"><choice str=\"萨鲁奇的心意\" starterId=\"1619\"/></context></config>",
+  "13_356_maintown1": "<config><context npcId=\"13\" str=\"维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……\"><choice str=\"奇迹冰殿的黑洞\" starterId=\"356\"><context npcId=\"1\" str=\"快到艾夕区的奇迹冰殿了解情况吧。\"><choice str=\"好的。\"/></context></choice></context></config>",
+  "239_2105_amusementpark": "<config><context npcId=\"239\" str=\"YO，YO！游戏多多，奖励多多，YEAH！\"><choice str=\"加入酷玩协会\" starterId=\"2105\" action=\"2105_starter\"/></context></config>",
+  "70_300_furnitureshop": "<config><context npcId=\"70\" str=\"我的作品跟我的思想一样具有爆炸性。\"><choice str=\"理想职业-机工魔导师\" starterId=\"300\" nextScene=\"furnitureshop2\"/></context></config>",
+  "73_315_restaurant": "<config><context npcId=\"73\" str=\"只有用心，才能做出最好的菜！\"><choice str=\"理想职业-太空料理师\" starterId=\"315\"/></context></config>",
+  "71_326_clothesshop": "<config><context npcId=\"71\" str=\"一起来DANCE吧！青春的舞步不要停！\"><choice str=\"理想职业-星际艺人\" starterId=\"326\" nextScene=\"clothesshop2\"/></context></config>"
  }
 }

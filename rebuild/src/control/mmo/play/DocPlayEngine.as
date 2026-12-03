@@ -72,6 +72,9 @@ package mmo.play
    import mmo.play.activity.EasyPanelHelper;
    import mmo.play.task.TaskSubIdsPanelBase;
    import mmo.common.simplemoviehelper.ShowMovieOrCartoonHelper;
+   import mmo.common.simplemoviehelper.ShowCartoonHelper;
+   import mmo.interfaces.pet.fight.LaterFunctionPermit;
+   import mmo.interfaces.notify.LaterNotifyService;
    import mmo.interfaces.task.config.OpenReviewTaskConfig;
    import mmo.common.act_operation.ImperialSecretHelper;
    import mmo.common.utils.tips.LaterTipsMgr;
@@ -203,6 +206,11 @@ package mmo.play
          var r69:LaterHub, r70:IBossSeason, r71:ICorpsService, r72:ICorpsPanelService;
          // 莫奈向前冲's panel (November 2013): the later GameTable's id of its game (all.sh renames).
          var r73:LaterGameTable;
+         // 夜兰的试炼's story (December 2013, 联盟挑战回归).
+         var r74:ShowCartoonHelper;
+         // 永夜三巨头's IPetRingFunctionPermit (LaterServices).
+         var r75:LaterFunctionPermit;
+         var r76:LaterNotifyService;
       }
    }
 }

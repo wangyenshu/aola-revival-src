@@ -193,9 +193,12 @@ def load_tables(ffdec: str, game: str, config: str, work: str) -> dict:
             if n.endswith(".as"):
                 for kind, key, xml in TALK.findall(open(os.path.join(d, n), encoding="utf-8").read()):
                     (talk if kind == "npcTaskTalkConfig" else start)[key] = xml
+    supplement_hello = set()
     for supplement in supplements:
         for key, xml in supplement.get("talk", {}).items():
             talk.setdefault(key, xml)
+            if key.startswith("1_-") and key.endswith("_hello"):
+                supplement_hello.add(key)
         for key, xml in supplement.get("start", {}).items():
             start.setdefault(key, xml)
     # The scripts uploaded after 2013 keep their quests' conversations
@@ -224,7 +227,8 @@ def load_tables(ffdec: str, game: str, config: str, work: str) -> dict:
                             table[key] = xml
                             script_keys.add(key)
 
-    t = {"defines": defines, "starters": starters, "panels": panels, "te": te, "talk": talk, "start": start, "script_keys": script_keys}
+    t = {"defines": defines, "starters": starters, "panels": panels, "te": te, "talk": talk, "start": start, "script_keys": script_keys,
+         "supplement_hello": supplement_hello}
     owner = {s: k for k in defines for s in steps_of(t, k)}
     entries_of: dict[int, list] = {}
     for e in te:
@@ -257,7 +261,9 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
                 newest = max(newest, int(m[1]))
     talk_steps = set()
     for k in list(t["talk"]) + list(t["start"]):
-        talk_steps.add(int(k.split("_")[1]))
+        # (a free talk kept under its own name, "71_clothesshop_talk", names no step)
+        if k.split("_")[1].isdigit():
+            talk_steps.add(int(k.split("_")[1]))
     cand = set()
     for task, d in t["defines"].items():
         if d[0] != 0 or task not in t["starters"] or task in NEWBIE or (task > newest and task not in LATER_QUESTS):
@@ -304,11 +310,16 @@ def write(t: dict, chosen: list[int], out_gen: str, out_static: str) -> dict:
     listed = {i for lst in scene_te.values() for e in lst for i in e["taskIds"] + e["starterIds"]}
 
     # 0_0_<key>: a script's system talks by key (task499's showSystemPanel("aftersaveangel"), the 2012 supplement);
-    # 1_-<step>_hello: a script's HELLO talk by its number (task370's showHelloPanel(-370)).
+    # 1_-<step>_hello: a script's HELLO talk by its number (task370's showHelloPanel(-370)), or by a number of its
+    # own that is no step (task356's -3651 / -3652): those the supplements give.
+    # <npc>_<name>_…: a script's free talk by its name, which no table keeps (task326's "71_clothesshop_talk"):
+    # those the supplements give (TaskNpcService.showNpcPanelFreely looks there).
     def ours(k: str) -> bool:
+        if not k.split("_")[1].lstrip("-").isdigit():
+            return True
         i = int(k.split("_")[1])
         return (i in ids or i in listed or (i >= 10000 and i // 100 in step_ids) or (i == 0 and k.startswith("0_0_"))
-                or (i < 0 and k.startswith("1_") and -i in ids))
+                or (i < 0 and k.startswith("1_") and (-i in ids or k in t["supplement_hello"])))
 
     talk_keys = sorted(k for k in t["talk"] if ours(k))
     start_keys = sorted(k for k in t["start"] if ours(k))

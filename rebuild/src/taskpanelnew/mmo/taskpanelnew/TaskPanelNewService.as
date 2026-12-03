@@ -838,10 +838,11 @@ package mmo.taskpanelnew
             out.addChild(t);
             star(g, RX + 22, y + 13, 7, 0xFFC21E);
             var x:Number = RX + 120;
-            x = rewardItem(out, x, y, 0xFFC21E, "经验", r[0]);
+            if (r[0] > 0 || r.length < 5) x = rewardItem(out, x, y, 0xFFC21E, "经验", r[0]);
             if (r[3] > 0) x = rewardItem(out, x, y, 0xF08A1E, "晶豆", r[3]);
             else if (r[1] > 0) x = rewardItem(out, x, y, 0xF2C230, "晶币", r[1]);
             if (r[2] > 0) x = rewardItem(out, x, y, 0xE8402A, "流星碎片", r[2]);
+            if (r.length > 4) x = rewardItem(out, x, y, 0x3FA0E8, String(r[4]), 1);
             return out.parent as Sprite;
          }
          return out;

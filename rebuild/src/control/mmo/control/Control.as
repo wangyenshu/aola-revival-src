@@ -580,6 +580,16 @@ package mmo.control
                switch (cmd)
                {
                   case "goto": sm.loadScene(arg); return "ok";
+                  // As through a room's way out (isEt), which a quest that keeps the player
+                  // to the streets lets by (task1619's run).
+                  case "walkto": sm.loadScene(arg, "default", false, true); return "ok";
+                  // A 副本 run from its room n ("0,8": 幻影冰宫's 冰风地带), as the choose panel starts one (tests/e2e).
+                  case "fbjoin":
+                     var fj:Array = String(arg).split(",");
+                     var fl:Object = ServiceContainer.getService("FBLoaderService");
+                     if (fl == null) return "no FBLoaderService";
+                     fl.joinFb(int(fj[0]), ["fbaixi", "fbsuolide", "fbsiwude", "fbyishuzhidu"][int(fj[0])], 0, {sceneNum: int(fj[1])});
+                     return "ok";
                   // A 小游戏 by its room (tests/e2e: "gameFlyingUnicorn").
                   case "game": sm.loadGame(arg); return "ok";
                   case "ungame": sm.unloadGame(); return "ok";

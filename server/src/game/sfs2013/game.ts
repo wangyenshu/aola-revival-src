@@ -34,7 +34,7 @@ import { KeyedLocks } from "../../core/locks.ts";
 import { ANCHORED_BEFORE } from "../../core/clock.ts";
 import { adoptRecord, fileProblem, jsonBytes, playerFile, rolesOf, SAVE_RECORD_MAX, type SaveFile } from "./saves.ts";
 import { installSocial } from "./social.ts";
-import { installTasks, isDoing, isQuestItem, questReward, registerTaskTables, robotVar, settleTasks, type RobotRecord, type TaskTables, type UserTaskRec } from "./tasks.ts";
+import { installTasks, isDoing, isQuestItem, questReward, registerTaskTables, robotVar, settleTasks, type QuestReward, type RobotRecord, type TaskTables, type UserTaskRec } from "./tasks.ts";
 import { EMPTY_PMDATA, type PmData } from "./pmdata.ts";
 import { installPetCards } from "./petcards.ts";
 import { installHouse, houseOf, usedUp, type HouseRecord, type Visits } from "./house.ts";
@@ -56,6 +56,7 @@ import { installTaolesi, TAOLESI_ITEM_ROWS, type TaolesiRec } from "./taolesi.ts
 import { installChildsDay, type ChildsDayRec } from "./childsday.ts";
 import { installMagicCube, type CubeRec } from "./magiccube.ts";
 import { installPowerFight, type PowerRec } from "./powerfight.ts";
+import { installUnions, type UnionsRec } from "./unions.ts";
 import { installLightGym, type LightRec } from "./lightgym.ts";
 import { installMSeven, type M7Rec } from "./mseven.ts";
 import { BLACKWING_ITEM_ROWS, installBlackWing, type BlackWingRec } from "./blackwing.ts";
@@ -76,12 +77,18 @@ import { installShengYuJianDi, type ShengYuJianDiRec } from "./shengyujiandi.ts"
 import { HOLYMELEE_ITEM_ROWS, installHolyMelee, type HolyMeleeRec, type HolyMeleeRow } from "./holymelee.ts";
 import { HONGMING_ITEM_ROWS, hongMingGame, installHongMing, type HongMingRec } from "./hongming.ts";
 import { TWINMECHA_ITEM_ROWS, installTwinMecha, type TwinMechaRec } from "./twinmecha.ts";
+import { LEAGUE_ITEM_ROWS, installLeagueChallenge, type LeagueRec } from "./leaguechallenge.ts";
+import { installYongYe, type YongYeRec } from "./yongye.ts";
+import { installLion, type LionRec } from "./lion.ts";
+import { installAotian } from "./aotian.ts";
+import { YANYANG_ITEM_ROWS, installYanYang, type YanYangRec } from "./yanyang.ts";
 import { installDomain, type DomainRec } from "./domain.ts";
 import { installAolaFight, type AolaFightRec } from "./aolafight.ts";
 import { installMagicClass, type MagicClassRec } from "./magicclass.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
 import { installClockStar, zefenScore } from "./clockstar.ts";
+import { tally, tallyExp, tallyGame } from "./tally.ts";
 import { fuseCollect, fuseState, installYabiStudy, type LabDeps, type LabRec } from "./yabistudy.ts";
 import { endModParty, installMods, stashModPets, type ModRec } from "./mods.ts";
 import { sceneOfRoom, World, type XtContext } from "./server.ts";
@@ -180,6 +187,8 @@ export interface UserRecord {
   newhero?: NewHeroRec;
   taolesi?: TaolesiRec;
   childsday?: ChildsDayRec;
+  /** 萨鲁奇的心意's 礼物 wheel, drawn (its 倍数). */
+  saluqiGift?: number;
   magiccube?: CubeRec;
   power?: PowerRec;
   lightGym?: LightRec;
@@ -214,8 +223,22 @@ export interface UserRecord {
   magicClass?: MagicClassRec;
   /** 双生王国's 双生机甲 (twinmecha.ts): the free tries used today. */
   twinMecha?: TwinMechaRec;
+  /** 光翼联盟's 联盟挑战回归 (leaguechallenge.ts): 夜兰's and 啸天侠's egg and 技能石, 帝刃的净化. */
+  league?: LeagueRec;
+  /** 永夜三巨头 (yongye.ts): the 之石 won, the eggs exchanged and bought. */
+  yongye?: YongYeRec;
+  /** 炼狱战狮 and 炼狱狮王 (lion.ts): the 回忆 and their rest, the egg, the 超进化. */
+  lion?: LionRec;
+  /** 希望之神—奥天 (aotian.ts): its three challenges passed, bit by bit. */
+  aotian?: number;
+  /** 炎龙之子——炎·阳！ (yanyang.ts): the three beaten, the 祝福 had. */
+  yanyang?: YanYangRec;
   /** 时空隧道's wins by floor (battle.ts; 莫奈的强者之路's 试炼). */
   towerWins?: Record<string, number>;
+  /** What has been done, counted (tally.ts: the 亚比协会's tasks wait for a count to grow). */
+  tally?: Record<string, number>;
+  /** The 宇宙职业联盟's 协会 (unions.ts): the 亚比协会's rank, 晋升考验 and day's tasks. */
+  unions?: UnionsRec;
   /** Messages left today on others' 留言板 (garden.ts). */
   boardDay?: { day: string; n: number };
   /** Friends and asks to be friends (social.ts), by player id. */
@@ -765,7 +788,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1047,6 +1070,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     const bird = game === EAT_BIRD_GAME ? eatBirdJifen(rec, points) : undefined;
     // 莫奈的强者之路's 经验 试炼 of this game (hongming.ts).
     hongMingGame(rec, game, points, emu.clock.today());
+    // A game played to its end: the 亚比协会's 游戏王亚比特训, the 酷玩协会's 悬赏 (unions.ts).
+    tallyGame(rec, game, points);
     // 飞越时间海's 进化泽分模式: its score brings the 泽分 asked of it (clockstar.ts).
     if (rec.zefenAsk) zefenScore(world, ctx, rec, await tables(), game, points, emu.clock.now().getTime());
     await save(rec);
@@ -1489,40 +1514,65 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     // come after the bag is shown).
     onFinish: (o, task) => {
       const rw = questReward(task);
-      if (!rw) return [];
-      const rec = o as UserRecord;
-      const t = petTables;
-      const out: [string, Record<string, unknown>][] = [];
-      if (rw.score) {
-        rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + rw.score);
-        out.push(["onScoreUpdated", { score: rec.score }]);
-      }
-      if (rw.jingdou) rec.jingdou = Math.min(MONEY_MAX, (rec.jingdou ?? 0) + rw.jingdou);
-      // 坐骑体验: days of riding for one who is no 蓝宝骑士, from now or from the end of those he has.
-      if (rw.rideDays) rec.rideTrial = Math.max(rec.rideTrial ?? 0, emu.clock.now().getTime()) + rw.rideDays * 86_400_000;
-      const first = rec.pets?.[0];
-      if (rw.petExp && first && speciesOf(t, first.race)) {
-        out.push(...(gainExp(t, first, rw.petExp).msgs as [string, Record<string, unknown>][]));
-      }
-      for (const [type, ids] of Object.entries(rw.items ?? {})) {
-        const bag = ((rec.items ??= {})[type] ??= {});
-        for (const [id, n] of Object.entries(ids)) {
-          // Clothes (bag 0) once: 欢乐越野's 乐字帽子 only to one who has none; so the items of a unique reward.
-          if ((type === "0" || rw.unique) && (bag[id] ?? 0) > 0) continue;
-          bag[id] = (bag[id] ?? 0) + n;
-          out.push(["onAmountUpdated", { amount: `${type}_${id}_0_${n}` }]);
-        }
-      }
-      for (const race of [rw.vipPet && rec.vip ? rw.vipPet : 0, rw.pet ?? 0]) {
-        if (!race || !speciesOf(t, race)) continue;
-        const pet = newPet(rec, t, race, 1, today());
-        if ((rec.pets ??= []).length < 6) {
-          rec.pets.push(pet);
-          out.push(["2201", { pm: detailOf(pet, rec, t) }]);
-        } else (rec.storage ??= []).push(pet);
-      }
-      return out;
+      return rw ? payReward(o as UserRecord, rw) : [];
     },
+  });
+  // What a quest's 任务奖励 (or a script's own prize of that kind) gives, as replies [cmd, body].
+  function payReward(rec: UserRecord, rw: QuestReward): [string, Record<string, unknown>][] {
+    const t = petTables;
+    const out: [string, Record<string, unknown>][] = [];
+    if (rw.score) {
+      rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + rw.score);
+      out.push(["onScoreUpdated", { score: rec.score }]);
+    }
+    if (rw.jingdou) rec.jingdou = Math.min(MONEY_MAX, (rec.jingdou ?? 0) + rw.jingdou);
+    // 坐骑体验: days of riding for one who is no 蓝宝骑士, from now or from the end of those he has.
+    if (rw.rideDays) rec.rideTrial = Math.max(rec.rideTrial ?? 0, emu.clock.now().getTime()) + rw.rideDays * 86_400_000;
+    const first = rec.pets?.[0];
+    if (rw.petExp && first && speciesOf(t, first.race)) {
+      out.push(...(gainExp(t, first, rw.petExp).msgs as [string, Record<string, unknown>][]));
+    }
+    for (const [type, ids] of Object.entries(rw.items ?? {})) {
+      const bag = ((rec.items ??= {})[type] ??= {});
+      for (const [id, n] of Object.entries(ids)) {
+        // Clothes (bag 0) once: 欢乐越野's 乐字帽子 only to one who has none; so the items of a unique reward.
+        if ((type === "0" || rw.unique) && (bag[id] ?? 0) > 0) continue;
+        bag[id] = (bag[id] ?? 0) + n;
+        out.push(["onAmountUpdated", { amount: `${type}_${id}_0_${n}` }]);
+      }
+    }
+    for (const race of [rw.vipPet && rec.vip ? rw.vipPet : 0, rw.pet ?? 0]) {
+      if (!race || !speciesOf(t, race)) continue;
+      const pet = newPet(rec, t, race, 1, today());
+      if ((rec.pets ??= []).length < 6) {
+        rec.pets.push(pet);
+        out.push(["2201", { pm: detailOf(pet, rec, t) }]);
+      } else (rec.storage ??= []).push(pet);
+    }
+    return out;
+  }
+  // 萨鲁奇的心意 (taskext/task1619, July 2012): the 礼物 wheel of its last step (GiftPanel). PeriodicActiveExtension
+  //   91_15 {} -> {m}: the 倍数, of 1, 2, 5, 10, 15, 20, 25, 50; the panel then shows 666·m 晶币, 888·m 经验, m 中级亚比球
+  //   (67) and m 高级体力糖 (61), which are given. Once, while its step 1631 is being done or just done. The 2012
+  //   server is lost: RECONSTRUCTED the odds (most often small).
+  const ANNIV_WHEEL: [number, number][] = [[1, 40], [2, 25], [5, 15], [10, 8], [15, 5], [20, 4], [25, 2], [50, 1]];
+  world.xt("PeriodicActiveExtension.91_15", async (ctx) => {
+    const rec = await me(ctx);
+    const t = rec.tasks ?? {};
+    if (rec.saluqiGift || !t[1631] || t[1631].st === 2) return ctx.reply({ m: 0 }, "91_15");
+    let roll = Math.random() * ANNIV_WHEEL.reduce((n, [, w]) => n + w, 0);
+    let m = 1;
+    for (const [v, w] of ANNIV_WHEEL) {
+      if ((roll -= w) < 0) {
+        m = v;
+        break;
+      }
+    }
+    rec.saluqiGift = m;
+    const out = payReward(rec, { score: 666 * m, petExp: 888 * m, items: { "2": { 67: m, 61: m } } });
+    await save(rec);
+    for (const [c, b] of out) ctx.reply(b, c);
+    ctx.reply({ m }, "91_15");
   });
 
   // 坐骑 (the rebuilt pet/petride; PetClient2): 54_12 {pmId, cId} ride, 54_20 {} get off, 54_11 {pmId}
@@ -1809,6 +1859,9 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installChildsDay(world, { load: me, save: (o) => save(o as UserRecord), today });
   installMagicCube(world, { load: me, save: (o) => save(o as UserRecord), tables, wild });
   installPowerFight(world, { load: me, save: (o) => save(o as UserRecord), today, tables, get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f) });
+  // The 亚比协会 (TrainingExtension cm1024_*) and the other 协会's memberships (AvocationExtension 69_2): unions.ts.
+  installUnions(world, { load: me, save: (o) => save(o as UserRecord), today, tables, get: (k) => emu.store.get(k), update: (k, f) => updateShared(emu, k, f),
+    givePet: (o, race) => givePetTo(o as UserRecord, race, 1) });
   installMSeven(world, { load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime() });
   installLightGym(world, {
     load: me, save: (o) => save(o as UserRecord), today, tables, now: () => emu.clock.now().getTime(),
@@ -1914,6 +1967,16 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installMagicClass(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // 双生王国's 双生机甲 (January 2014; its 兑换 of 57_8): twinmecha.ts.
   installTwinMecha(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 光翼联盟's 联盟挑战回归 (December 2013): 夜兰, 啸天侠 and 帝刃的净化, leaguechallenge.ts.
+  installLeagueChallenge(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 永夜三巨头 (February 2013, again November 2013): yongye.ts.
+  installYongYe(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 炼狱战狮 and 炼狱狮王 (April 2013, again September 2013): lion.ts.
+  installLion(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime() });
+  // 希望之神—奥天 (August 2013): aotian.ts.
+  installAotian(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 炎龙之子——炎·阳！ (September 2013): yanyang.ts.
+  installYanYang(world, { load: me, save: (o) => save(o as UserRecord) });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
   installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime() });
 
@@ -1979,6 +2042,11 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     await save(rec);
     // In the spring: the 更衣室's costume (1–5) for the others in the room to see (user variable hs).
     if (left(h) > 0) world.setUserVars(ctx.session, { hs: Math.min(5, Math.max(1, Number(ctx.params.id) | 0)) });
+    // 冲浪 begun: counted for the 亚比协会's tasks (去欢乐岛“冲浪”一次: unions.ts).
+    if (left(h) > 0) {
+      tally(rec, "surf");
+      await save(rec);
+    }
     ctx.reply({ res: left(h) > 0 ? 1 : 0, lt: left(h), db: h.double ? 1 : 0 });
   });
   world.xt("HotSpringExtension.100_5", async (ctx) => {
@@ -2041,6 +2109,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     if (want <= 0 || want > have || !rec.robot) return ctx.reply({ res: -2, pi, e: 0, exp: have }, "2-13");
     const t = await tables();
     rec.robot.exp = have - want;
+    // Counted for the 亚比协会's tasks (分配经验, by the amount at once: unions.ts).
+    tallyExp(rec, want);
     const r = gainExp(t, pet, want);
     for (const [cmd, body] of r.msgs) ctx.reply(body, cmd);
     if (r.evolvedTo && rec.followPet === pet.id) world.setUserVarOnce(ctx.session, "p", followVar(pet));
@@ -2080,6 +2150,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     if (!(rec.storage ?? []).some((p) => p.id === pi) || list.some((t) => t.pi === pi)) return ctx.reply({ res: -1, pi, c }, "2-15");
     if (list.length >= 2) return ctx.reply({ res: -2, pi, c }, "2-15");
     list.push({ pi, c, since: emu.clock.now().getTime() });
+    // Counted for the 亚比协会's tasks (亚比提高班, 家园修炼: unions.ts).
+    tally(rec, "train");
     await save(rec);
     ctx.reply({ res: 1, pi, c }, "2-15");
   });
@@ -2209,6 +2281,15 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       items[mi] = (items[mi] ?? 0) + qt;
       await save(rec);
       ctx.reply({ amount: `${t}_${mi}_0_${qt}` }, "onAmountUpdated");
+    });
+    // revival_tally {key[, n]}: a count of tally.ts grown (the 亚比协会's tasks, for a test run).
+    world.xt("PocketMonsterExtension.revival_tally", async (ctx) => {
+      const rec = await me(ctx);
+      const key = String(ctx.params.key ?? "");
+      if (!/^[a-z]+(:[0-9]+)*$/.test(key)) return ctx.reply({ res: 0 }, "revival_tally");
+      tally(rec, key, Math.max(1, Number(ctx.params.n) | 0 || 1));
+      await save(rec);
+      ctx.reply({ res: 1, n: rec.tally?.[key] ?? 0 }, "revival_tally");
     });
   }
 

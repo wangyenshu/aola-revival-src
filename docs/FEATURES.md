@@ -257,7 +257,7 @@ quest uses, they never appear.
 | 寒冰矿场 `aixiscene3` | 查德 (6) | 亚诺 (4)、凯伦 (5)、哈鲁达 (8) |
 | 水晶矿洞 `aixiscene5` | — | 飞天犬 (140)、雪雾怪 (141)、雪雾怪 (143)、雪雾怪 (144) |
 | 选择之殿 `choicetemple` | — | 赤月 (383)、炎风 (384) |
-| 制衣间 `clothesshop2` | 妮可 (106) | — |
+| 制衣间 `clothesshop2` (the lift of the shops) | 妮可 (106) | — |
 | 魔方迷宫 `cubemansion` | 哈米 (124) | — |
 | 魔方迷宫第N宫 `mazecube` (the maze's own room) | — | — |
 | 钻石屋 `diamondisland1` | — | 莱特 (366)、古力德 (54)、威尔斯 (367) |
@@ -281,7 +281,7 @@ quest uses, they never appear.
 | 斗魂平原 `fightspace1` | — | 小星猴 (246)、猪阿饼 (247)、猪阿酱 (248)、小猴子 (258)、神秘人 (259)、大盗海狸 (260) |
 | 环宇核心 `fightspace2` | — | 饼饼 (263)、酱酱 (264)、星云大圣 (271)、麦斗王 (273) |
 | 禁闭之门 `fightspace3` | — | 梅卡 (272) |
-| 魔力工坊 `furnitureshop2` | 罗伯特 (105) | — |
+| 魔力工坊 `furnitureshop2` (the lift of the shops) | 罗伯特 (105) | — |
 | 巨人山脚 `giantcordillera1` | — | 小熊 (283)、伊尼 (284)、小蜜蜂 (286)、小犀 (608)、小猫 (287)、小蛇 (288) |
 | 小熊之家 `giantcordillera2` | — | 小熊 (283)、伊尼 (284) |
 | 巨人山腰 `giantcordillera3` | — | 托比 (289) |
@@ -301,7 +301,7 @@ quest uses, they never appear.
 | 浮岛废墟 `msevenstar6` | — | 幻灵 (857)、幻灵 (858)、圣光 (860)、神秘人 (866) |
 | 亚比精英赛场 `outstandingyabiarena` | 精英赛主持人 (299) | — |
 | 飞碟美食塔 `restaurant` | — | 杰米 (73)、霹雳河豚 (74) |
-| 科技厨房 `restaurant2` | 杰米 (107) | — |
+| 科技厨房 `restaurant2` (飞碟美食塔's door) | 杰米 (107) | — |
 | 时空隧道 `spacetime` | 月耀 (58) | — |
 | 章鱼海湾 `starsea1` | 路杰斯 (352) | 潜水小鲸 (354)、星云鱼 (353)、菲莉 (355)、迪瑞恩 (356) |
 | 海洋密室 `starsea2` | — | 潜水小鲸 (354)、菲莉 (355)、星云鱼 (353) |
@@ -356,12 +356,12 @@ The 功能 the 2012 world map lists for each place:
 | 指挥中心 | 新手报到 | 可用 (the newbie quest) |
 | 指挥中心 | 指挥航行、管理星球 | 不可用 (the room's surviving file is later and has no button for them) |
 | 传送核心 | 异星传送枢纽 | 可用 (opens the world map) |
-| 传送核心 | 冒险协会 | 不可用 |
+| 传送核心 | 冒险协会 | 部分 (维克's 加入冒险协会 and the 协会's 等级成长; its 悬赏 cards are lost, so no 积分 comes: see 冒险协会, 动物协会, 酷玩协会 below) |
 | 传送核心 | 奥拉之辉融合 | 部分 (a step of the quests 257 and 258, whose scripts are lost) |
 | 极速俱乐部 | 教官先锋队 | 不可用 (its talk works; joining does not: 师徒 is left out of the revival) |
 | 主题公园 | 舞会神秘来客、疯狂可乐盖、小问大冒险 | 不可用 (the redrawn room has no buttons for them; 小问大冒险's panel survives but is a timed game of several players) |
 | 生态园 | 捕捉小动物 (动物捕捉: its panel with 购买道具 and the map of 大地乐园, 天空乐园, 海洋乐园, 狗狗之家; the 捕鱼 spot its 海洋乐园) | 可用 |
-| 生态园 | 动物协会 | 不可用 |
+| 生态园 | 动物协会 | 部分 (咪卡's 加入动物协会, the 协会's 养动物得晶豆 and 等级成长; its 悬赏 cards are lost, so no 积分 comes: see 冒险协会, 动物协会, 酷玩协会 below) |
 | 生态园 | 狗狗之家 | 可用 (the fourth map of 动物捕捉) |
 | 奥拉广场 | 财富小管家 | 可用 (the later machine's panel: 晶豆储蓄, 奥币铸造星币, 碎片铸造星币) |
 | 奥拉广场 | 设置密码保护、最强训练师召集令 | 不可用 (the redrawn room has no buttons for them) |
@@ -388,7 +388,7 @@ The 功能 the 2012 world map lists for each place:
 | 欢乐岛 | 亚比成长计划、百田卡通大剧院 | 可用 (亚比成长计划 from 小幻's talk on the beach) |
 | 欢乐岛 | 魔法秋游 | 不可用 (the room is of December 2012, after the 秋游, and has no button for it) |
 | 百田大剧场 | 观看卡通片 | 可用 (the two 奥拉星 films that survive, the site's videos of 2012 and the 三周年 films) |
-| 亚比协会 | 亚比协会 | 不可用 |
+| 亚比协会 | 亚比协会 | 可用 (泰勒's 亚比协会 and the room's 训练师之路: 入职, the ranks, 晋升考验, the 每日训练任务, the 亚比训练师排行榜; see 亚比协会 below; its 打工 and 秘籍 are not) |
 | 上古神殿 | 龙族力量、小雪球成长记 | 不可用 (their panels are lost) |
 | 上古神殿 | 赤羽修行者修炼台 (赤羽道场) | 可用 (a 赤羽修行者 first in the bag becomes 赤羽武士 at Lv30 after beating one, 赤羽阴阳师 at Lv30 after three questions, 赤羽忍者 at Lv40 with a 蓝宝石 or for 20 蓝卷轴; “进化成功后会变回1级”) |
 | 上古神殿 | 赤羽神功秘籍 (赤羽道场) | 可用 (as of September 2012: each of its ten skills for 5 赤羽卷轴 at Lv30, for the 赤羽 it names; 忍术修炼 in the same room gives the 赤羽卷轴 caught, and its 兑换 one for each 黄, 绿 or 蓝卷轴) |
@@ -477,10 +477,12 @@ and name the 2012 master instead of its 超系 form.
 | 新英雄王大赛 (August 2013: 星之迷宫's three 层, 毅力星魂 to pick up and a 守护者 on each (Lv20, 40, 60) for 3–5 勇气星魂; three entries a day, one more for 6 星币; at 30 each 800 晶币 and a 高级体力糖, 800 经验 and a 高级亚比球) | 新英雄广场 (凡凡's menu) | 甩甩's egg, at 60 毅力星魂 and 60 勇气星魂 |
 | 幻象格杀者 (September 2013: five 幻境 drawn, five draws a day, or one chosen for 10 星币; 幻象格杀者 Lv80 in each: 迷魂 (混乱 every fifth round, 双攻+100), 冰火 (烧伤 or 冰冻 every fifth round, 双防+100), 青风 (50 体力 a round, 双防+1), 格杀 (its 双攻+2), 风速 (its 速度+2, 双防−1); or each 奖励 for 200, 40 and 60 星币) | 幻象海底 (幻象格杀者 itself; the room's tile is lost) | at 1, 3 and 5 幻境 beaten: 幻象格杀者's egg, the 战术卡 格杀之刃, 原界剥离技能石 |
 | 疾风之试炼 (August 2013: 疾风幻境's board game, five a day, one more for 10 星币, its 祝福 weakening 疾风终结者 for the next fight; its damage counts to 10万; or its egg for 200 星币) | 新英雄擂台 (the throne) | 疾风终结者's egg |
+| 炎龙之子——炎·阳！ (September 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016, 最后一周; 炎·阳 in the room opens it, its film the first time, again from the panel's 炎龙之子): 炎·阳 (难度 3), 炎王 (4) and 炎王's 炎龙之身 (5) in turn, each won once (its film) or for 星币 (星币战胜: 68, 108, 168); the third brings 炎·阳亚比蛋 (its film). Not on the panel of 2016: the 祝福 of September 2013 (力量, 防御, 生命 for 炎之能量, of 满级大抽奖 or 1 星币 each), whose panel is in the file but no button opens it (the server keeps them, and their battle blessing). Its 至尊秘籍 opens nothing. RECONSTRUCTED: the place (炎·阳 roamed 雷鸣海滨 before it met 炎飞), the three's levels (80, 100, 120, by their 难度), 炎龙之身 as 炎王 | 雷鸣海滨 | 炎·阳's egg |
 | 神兵小盾 (July 2013: six 元素, 10 for 1 星币, bring 小盾 up 10 levels at a time; at 小盾 Lv0, 30, 50, 60 and 80 its foes in turn: 火焰飞侠, 嘉嘉龙王, 猪猪超人, 符文泰坦, 100级小盾; or its egg for 70 星币; its 元素 game, 小盾对对碰, is lost) | 神兵要塞 (神兵小盾) | 小盾's egg |
 | 盾临天下: 小盾进化 (July 2013: 圣盾 Lv100, weakened with 神兵之源 from 神兵阵's maze (three a day) or 1 星币 each: 速度 and 攻击, 防御 and 特防, its level −20, every 能力; beaten, a 小盾 of the bag becomes 圣盾, twice) | 神兵要塞 (盾临天下) | 圣盾 |
 | 小奇凌强者之战 (July 2013: its game against 小奇灵 and 奇灵王, eight a day, one more for 6 星币; 15 wins for its three 勋章; or its egg for 88 星币) | 神兵要塞 (小奇凌强者之战) | 小奇凌's egg |
 | 圣盾奇凌王合体 (July 2013: 圣盾 and 小奇凌 at Lv30 (99 星币 each, or 9 星币 to raise one), 圣盾奇凌王's 攻击 and 防御 lowered by 红水晶 and 黄水晶 from 收集水晶's game (飞天奇奇, three a day) or 2 星币 each; beaten (or 149 星币), the two become 圣盾奇凌王) | the 神兵合体 buttons of the three panels | 圣盾奇凌王 |
+| 希望之神—奥天 (August 2013; its panel the copy of December 2015, 最后一周; 奥天 in the room opens it, its film the first time): 组队挑战, 帝刃 and 圣盾 together, a team's battle ("请与其他小奥拉组成两人或两人以上的队伍再来挑战吧！": with other players, 联机模式; the panel's 我要组队 opens the room's team list, a stub), or 120 星币; 单人挑战, 霸羽灵者 (not in a team), or 180 星币; once both are passed, 挑战奥天: 奥天, or 250 星币 (its film), once, for 奥天亚比蛋 (of 奥羽). Its 至尊秘籍 (the later 秘籍 of 2014) opens nothing. RECONSTRUCTED: the place (the rooms of 神兵浮岛 after 神兵圣域 are lost: 奥天 stands in 神兵圣域, as 帝刃 and 圣盾 call it 师父), the four's levels (100) | 神兵圣域 | 奥天's egg (of 奥羽) |
 | 裂空菲洛 (April 2014: 重振之试炼, 菲洛 with 伊乐 beside the player (or a 菲洛免战必过牌, or 48 星币); 突破之试炼, 裂空菲洛 with 克丽丝汀 (or 88 星币); then 裂空菲洛, five tries a day, 每4回合转换空间 (or 198 星币)) | 时空裂缝 (空之主宰！裂空菲洛！) | 菲洛's egg |
 | 菲洛的迷阵 (April 2014: the 迷阵 of 光石之阵's kind, ten runs a day, 5 生命能量; 菲洛好感 for 菲洛免战必过牌 (90, once), 晶币×1000 and 经验×1000 (10 each); its 学习力果 are lost) | 时空裁决场 (菲洛的迷阵) | 菲洛免战必过牌 |
 | 乐酷乐酷 (April 2014: 方块能量 from its 连连看 game, five a day, or 2 星币 each, rebuild its six parts (20, 15, 10, 10, 12, 12), each with 经验) | 时空裁决场 (机械军团！乐酷乐酷！) | 乐酷乐酷's egg |
@@ -520,6 +522,9 @@ and name the 2012 master instead of its 超系 form.
 | 缤纷泡泡节 (Children's Day, 27 May – 2 June 2011): its icon opens the panel of its five activities (the icon stands in 缤纷泡泡街: RECONSTRUCTED place, as the bar of icons it sat on is not drawn in this world; its first-time panel 缤纷六一泡泡大作战 shows once). 爱捉迷藏的小飞象 in 哈哈泡泡街: five hidden 亚比 to look through in 60 seconds, five games a day; found, 小飞象 Lv16 to be caught (RECONSTRUCTED: once a game). 小飞象's words are those of 4399's video 捕捉小飞象. Not there: 泡泡大作战 (the surviving 缤纷泡泡街 is the 端午 one, without its arena) and 六一礼物 (its panel, childsday/childsres, is lost) | 哈哈泡泡街 (the panel's 现在就去) | 小飞象 |
 | 地盘争夺赛 (January 2013: a board game against 雷克战队, its 道具 1 星币 each; won, a 宝箱: a 亚比球 (普通 ×5, 中级 ×3, 高级 ×2 or 百分百 ×1) or the 超级奖励, 雷克 or 小海兽 Lv20 to be caught. The 战队 rewards it shows (贡献值, 荣誉, 资金) are not given: 战队 is not in this world. RECONSTRUCTED: the 宝箱's odds and contents, 雷克's place (what opened it is lost), ten 宝箱 a day) | 太空港 (雷克's talk) | 雷克, 小海兽, 亚比球 |
 | 魔法脆脆多 (July 2013, 卡夫's 密语魔法教室: its game, a tower of 魔法饼干 in three levels of 10, 15 and 20; each 饼干 that stays is a 密语魔法. RECONSTRUCTED: five games a day; 学院地图 reaches the six rooms of 卡夫) | 密语魔法教室 | 密语魔法换大礼: 晶币 ×111 for 60 密语魔法, 摇摇果实 for 100, 小鹿 (a 小小鹿 for the zoo) for 120 |
+| 唤醒回忆！对决炼狱战狮！ (April 2013, its panel of the re-run of September 2013; 炼狱战狮 by the tree opens it, its first film the first time): 炼狱战狮 at LV.120, lowered to 110, 100 and 80 by 唤醒降级, three 回忆 of 辛巴's, each a little game (捉迷藏: find it three times; a picture of nine pieces put together; 空格键 to hold the 魔界's darkness back) and its film, with five minutes' rest after each (星币加速, 1 星币 a minute); 进入对决 at its level, the win (once) 炼狱战狮亚比蛋 (of 辛巴) after its film; 购买炼狱战狮 the egg for 150 星币, once; 去超进化 opens 圣石计划！炼狱战狮超进化！: 放入辛巴 (辛巴 or 炼狱战狮 in the bag), 炼狱狮王 Lv100 beaten or its 超进化机会 for 240 星币 (its film), then 超进化 once: the 亚比 becomes 炼狱狮王 at level 1, its 天赋 kept and its 学习力 cleared. The 圣石碎片 of April 2013 (千日券 with 小唯, 托托's 冰圈, 王者归来) are not on the re-run's panel, and 辛巴's reminder after its rest is not shown. RECONSTRUCTED: the place (炼狱战狮 stands in the room), 炼狱狮王's level | 奥拉之树 | 炼狱战狮's egg (of 辛巴); 炼狱狮王 (超进化 of 辛巴 or 炼狱战狮) |
+| 永夜三将！绝版来袭！ (February 2013, its last week of November 2013: 红魔 in the room opens it): 开始挑战, a team's battle of 紫渊, 红魔 and 绿焰 (Lv100), a 之石 of each for a win (紫渊之石, 红魔之石, 绿焰之石); 奖励兑换, 5 of a 大将's 之石 for its egg, once; 星币力量 (三大将再现), each egg for 120 星币, once, with its film. 开始挑战 asks a team of two or more (组成一人以上的队伍): alone, only 星币力量 brings the eggs (with other players, 联机模式, the bar's 组队 makes the team: the panel's 我要组队 opens the room's team list, a stub). RECONSTRUCTED: the place (红魔 stands in the room) | 凌云圣殿 | 紫渊's (of 紫小渊), 红魔's (of 小红魔) and 绿焰's (of 小绿焰) eggs |
+| 联盟福利—神宠回归 (December 2013, the room's 联盟挑战回归; 帝刃的净化's first film the first time, then its entrance): 夜兰的试炼 (永夜公主再现: 夜兰 Lv100, the first win 夜兰亚比蛋, the second the 技能石 永夜轮舞曲; or 160 and 40 星币; 夜兰的故事), 啸天侠的挑战 (光与火之歌: 啸天侠 Lv100 for its egg, then Lv120 for the 技能石 七重天堂; or 199 and 50 星币) and 帝刃的净化 (August 2013: 黑化帝刃 +60, 小刃 +25 and 每日祈祷 +15 净化能量, once a day each, or 2 星币 a point; at 200 小刃亚比蛋; 快速获得 帝刃亚比蛋 for 200 星币). A purchase stands for the win it skips. 夜兰's 心愿 (光翼传说 and the 光翼 activities of December 2013 lowering her to Lv80) are not offered by the panel of 19 December; its 更多挑战 (the 七龙 panel, a 2015 copy) and 至尊秘籍 open nothing. RECONSTRUCTED: the place (夜兰 stands in the room: the March 2014 copy lost the button), 帝刃's and 小刃's levels (100, 60) | 光翼联盟 (夜兰) | 夜兰's (of 小兰), 啸天侠's (of 啸天小子) and 帝刃's (of 小刃) eggs; 永夜轮舞曲 (夜兰, Lv40) and 七重天堂 (啸天侠, Lv60) |
 | 双生机甲 (January 2014): 炽天 at three 难度 (简单: the player's 亚比 双攻+200, 炽天 without 狂狼烈焰; 普通: with it; 困难: Lv120), five free tries a day, then 15 星币 each; a win 8, 12 or 20 源之烙印, a loss 2, 3 or 5; 源之烙印 for 4 星币 each, 50 for 炽天亚比蛋. RECONSTRUCTED: 简单's and 普通's level (100), a loss's 源之烙印; the 蓝宝骑士 and 蓝宝王骑士 祝福 the panel shows are not given | 王城城郊 (炽天's talk) | 炽天's egg (of 赤天) |
 | 天启七星 (July to September 2014, a star a fortnight: 贪狼, 巨门, 禄存, 文曲, 廉贞, 武曲, 瑶光; the room's seven stars choose one, 进入星域 opens it): the star's 亚比 in its 星阵 from Lv1 (天赋 一无是处); 能量收集's game for the star's 星之力 (at most 10 a game; the last four's at most 15 and 3 of their 魂晶), five minutes' wait after each or 1 星币 a minute; 能量强化 with the 星之力 or as many 星币 (level +10, growing up at 40; 天赋 a grade, to 万众瞩目; 学习力 +102 to its two highest numbers, to 510); the 星图's nodes (10; the last four's 13 in four 境界) fought in turn or each for 2–40 星币: the star's 灵 with its gift (贪狼 只有伤害超过X的普通攻击才能造成伤害, 巨门 X%免疫特殊攻击, 禄存 每回合X%提升速度和闪避, 廉贞 X%反弹伤害, 武曲 每回合X%回复一半体力, 瑶光 每4回合附加不良状态), the 灵 against the player with the star's 亚比 beside him, or the star's 亚比 alone against its two 魂; 领取 into the 亚比仓库 (the first three from the 5th node, the others once their first 境界 is broken with 2 魂晶; 5, 10 and 20 for the next) and back into the 星阵 from there. RECONSTRUCTED: the 强化's steps, the foes' levels, the wait, the 战斗力 (the six numbers added); that the 亚比 beside the player must not fall is not kept | 天启七星 (the room's star button) | the star's 亚比; its 技能石 (the first three at the 7th and 10th nodes, the others at their 2nd to 4th 境界), taught on the 亚比 bag's 道具 page |
 | 天启四皇 (August 2014, 天启神界's 白皇殿 and 龙皇殿: the room's 皇 offers it in its talk): the eight 亚比 of the four 皇 and their 究极灵兽 (白皇星焰, 冰魄灵白虎, 龙皇辉斗, 凌天霸青龙, 雀皇紫辰, 红莲羽朱雀, 玄皇耀凌, 断海流玄武), each lit when it is had (bag, 仓库 or its egg); each page's 领取, once both of its pair are had: its 御天四皇 clothes (白皇's 裂刃; 龙皇's 战甲 and 之眸; 雀皇's 飞翼; 玄皇's 战靴 and 之发: clothes of 2014 the client's table gets at start) | 天启四皇 (the 皇's talk) | the 御天四皇 套装 |
@@ -597,7 +602,7 @@ greeting of 2012.
 
 ### Story, side and guide quests
 
-After the newbie quest the task panel offers these 305 quests. It lists them all as the 2013
+After the newbie quest the task panel offers these 315 quests. It lists them all as the 2013
 panel did: 最新探索 the quests that can start and those being done, 奥拉历险 every quest by place
 and area (each marked new, 进行中, 已完成 or locked while the one before is not done); a quest's
 own pictures, 现在GO就去 and its 任务奖励 on the right (the panel is drawn: its art is lost). Each runs its
@@ -656,6 +661,12 @@ game.
 | 1047 | 绯雪的烦恼 | HELLO学院 | 支线 | 150 |
 | 1072 | 爱心天使协会 | HELLO学院 | 支线 | 1047 |
 | 1052 | 受伤的小亚比 | HELLO学院 | 支线 | 1047 |
+| 1980 | 加入冒险协会 | 宇宙职业联盟 | 支线 | 150 |
+| 1909 | 加入动物协会 | 宇宙职业联盟 | 支线 | 150 |
+| 2105 | 加入酷玩协会 | 宇宙职业联盟 | 支线 | 150 |
+| 300 | 理想职业-机工魔导师 | 宇宙职业联盟 | 支线 | 150 |
+| 315 | 理想职业-太空料理师 | 宇宙职业联盟 | 支线 | 150 |
+| 326 | 理想职业-星际艺人 | 宇宙职业联盟 | 支线 | 150 |
 | 882 | 库多兽抓鱼 | 艾夕区 | 支线 | 150 |
 | 886 | 沙克种树 | 索里德 | 支线 | 150 |
 | 710 | 马赫的战备材料 | 蓝宝石广场 | 支线 | 150 |
@@ -667,6 +678,10 @@ game.
 | 1698 | 依依的时装梦想 | 流星购物街 | 支线 | 150 |
 | 1335 | 手绘礼物 | 流星大陆 | 支线 | 150 |
 | 1659 | 冰拳之王 | 艾夕区 | 支线 | 150 |
+| 95 | 猫王子哈里失踪 | 索里德 | 支线 | 150 |
+| 1405 | 传说中的卧底 | 流星大陆 | 支线 | 150 |
+| 1619 | 萨鲁奇的心意 | 奥拉之树 | 支线 | 150 |
+| 356 | 奇迹冰殿的黑洞 | 艾夕区 | 支线 | 150 |
 | 56 | 猫王子的请求 | 猫王子与沙都 | 主线 | 150 |
 | 59 | 干涸的河床 | 猫王子与沙都 | 主线 | 56 |
 | 65 | 神秘的象形符号 | 猫王子与沙都 | 主线 | 59 |
@@ -1066,6 +1081,24 @@ the script patched to listen there), the things are given back and the mother's 
 冰拳之王 (1659): 亚诺 and 查德 in 寒冰矿场 send the player to 寒冰洞, where the wounded 冰拳艾司 wakes and 哈鲁达, who
 struck him, comes after him with his SR战士 (Lv100, a fight the script means to be lost: a win only says 去买彩票吧);
 then 查德 is asked and 冰拳艾司 talked into staying (RECONSTRUCTED: the last two steps' order and NPCs, from their panels).
+猫王子哈里失踪 (95, 索里德): 猫王艾维斯 in 新世界 misses his son; his 随从 哈夫 brings in 可帕斯's man 哈达, 索里克斯 in
+风暴之眼 gives the 遗迹地图 for his riddle, and in 遗迹区域 the place the map shows leads to 哈里, whom 斯多恩 holds (a fight);
+哈里 runs off home and is talked round in 新世界. The riddle's words are lost, so its talk and the others are the NPCs' own
+lines and the panels' (RECONSTRUCTED: who is asked first, as the script brings 哈达 in).
+传说中的卧底 (1405, 端午节 2012): 粽子小奥拉 by 流星大陆's fountain sends the player to 哈哈泡泡街, where 粽子 by the 龙舟
+want the 国宝《离骚》; 绿叶小粽, 彩虹预言者 (whose gift was stolen) and 黄金小粽 follow, in the script's films. These four
+have no line of their own in the 2013 data, so their talks are only the answers.
+萨鲁奇的心意 (1619, 奥拉周年庆 2012): 萨鲁奇 in 奥拉之树 puts the player in a car with his gifts and forty minutes to take
+them to ten NPCs, from 小南姐姐 in the 图书馆 to 普伦博士 in HELLO学院 (each says where the next goes); while it lasts rooms
+are left only by their ways out, and back at 萨鲁奇 the 礼物 wheel gives 1 to 50 times 666 晶币, 888 经验, a 中级亚比球 and
+a 高级体力糖 (the wheel's odds RECONSTRUCTED).
+奇迹冰殿的黑洞 (356, 2011): 维克 in 传送核心 sends the player to 奇迹冰殿, where a 卫兵 lets him into the 黑洞, a run of
+幻影冰宫 (简单). A 神秘黑影 and 尤莱亚 appear and vanish in its rooms; once the rooms' 亚比 are beaten, the 守门人's game
+gives the 冰宫令牌 that opens his door. 尤莱亚 is fought in 冰风地带, whose floor then gives way to 风暴核心, where
+拉贝尔幻影 is fought, and the player goes back to 维克. The rooms play as in any run (their gates, the lamps of the dark
+room, the game and the door); the quest's script adds its own figures, talks and fights. Every line is lost: the talks are
+the NPCs' own lines (the 黑影 and the 卫兵 have none) and the panels'. RECONSTRUCTED: 维克 giving the quest (its last step
+sends the player back to him) and the 卫兵's spot.
 
 海文花园's five main quests (天空与大地的传说, 天空指针, 大地符文, 长老的愤怒, 许愿星: 437–522) are back the same
 way, from their scripts of February 2012 (in game/), their panels and 百田's walkthroughs of 27 February 2012
@@ -1621,6 +1654,106 @@ run pays 晶豆, as its end panel says.
   a 亚比 that evolves wears none of its earlier form's. They come from the 工具箱
   (领取亚比装扮): how the game gave them is lost.
 
+### 亚比协会
+
+The 宇宙职业联盟's 亚比协会 (December 2012, room `yabiunion`; 塞恩斯's 职业协会！ in the 银河商会 opens
+the 联盟's four 协会). 泰勒's 亚比协会 or the room's 训练师之路 open it; one not yet of it reads its
+description and 入职 as 训练师学徒, with 训练师护额.
+
+- **Ranks**: 训练师学徒, 见习训练师, 先锋训练师, 精英训练师, 训练师队长, 首席训练师. The panel's 晋升条件:
+  拥有亚比种类 5, 10, 15, 20, 30 (the species of the bag and the 仓库), from 先锋训练师 on 亚比最高等级 40,
+  60, 100. With them met, 接受考验, then the 晋升考验: 去艾夕区冰河瀑布捕捉1只库多兽; 去艾夕区冰雕广场捕捉1只
+  绅士企鹅; 去星光游乐场战胜守护者星光角斗士1次 (twice); SSS评价通过简单难度幻影冰宫副本; 首席训练师's is
+  暂未开放. A 考验 counts what is done after it is taken (a catch anywhere).
+- **晋升奖励** (the panel's): 2000 经验, 2000 晶币 and 训练师之靴; 3500, 3000 and 训练师之裤; 5000, 4000,
+  高级亚比球 and 天赋重组胶囊; 7000, 6000 and 训练师之发; 9000, 8000 and 训练师铠甲 (the 亚比协会套装 with
+  the 护额). 经验 goes to the first 亚比. Each 晋升 plays a short film of the rank reached (the films are
+  lost: stand-ins).
+- **每日训练任务**: three a day from the cards of one's rank (taskpanel3icon1–6: 亚比捕捉 of the rank's
+  species, 分配经验 (the 经验分配器, at least 2000, 5000, 8000 at once), 冲浪 on 欢乐岛, 游戏王亚比特训 (a
+  mini game played to its end), 亚比提高班 and 家园修炼 (the HELLO's 亚比训练), the 守护者 and the 星际寻宝's
+  bosses, 时空隧道 alone (第10, 15, 20层) and in a team (第10层), the 四大副本 简单 and 困难, 学习力果实). 接取,
+  do it (its 现在就去 goes where the card says), 领奖: 100 晶币 and 200 经验 at 训练师学徒, 100 more of each
+  a rank. The three done, the 每日大奖 (4000 经验 and 500 晶币; 4500 经验 and a 天赋重组胶囊; 5000 and 1500;
+  5500 and a 高级亚比球; 6000 and 2500; 3000 晶币 at 首席训练师). The cards of 模拟对战, 家里挑战, 擂台 and
+  天赋重组 are not drawn: those are not in this world.
+- **亚比训练师排行榜** (the room's board): the members by 亚比种类 and by 满级亚比 (Lv100), their growth
+  this week (成长新星榜, from Monday) and the rows about one's own place (我的排名).
+
+### 冒险协会, 动物协会, 酷玩协会
+
+The 联盟's other three 协会 (December 2011 – 2012) are joined by their quests, after the newbie quest (the task
+panel's 支线, 宇宙职业联盟; their names, their place there and that they follow the newbie quest are RECONSTRUCTED:
+their panels are lost). The 联盟's panel shows one not yet of a 协会 its description; a member gets its panel.
+
+- **加入冒险协会** (1980): 维克 in 传送核心 and his 常识 questions; in 流沙区域 the 宝藏 dug up (皮皮's film), 皮皮
+  fought and the 宝藏 handed over; 维克's 望远镜 and its stars; 维克 and 皮皮 make one a 冒险家. Every line is the
+  script's own.
+- **加入动物协会** (1909): 咪卡 and 仔仔 in 生态园; 仔仔's quiz, and a 小狗 for the 动物仓库 (“来，奖你一只小狗狗！”);
+  in one's own 动物园 咪卡 waits by the door until an animal is put into the zoo; back in 生态园 her picture book
+  to put together; a film; then the 协会's own film of how to find it. Every line is the script's own.
+- **加入酷玩协会** (2105): 乐乐兔 in 星光游乐场; the rules and the first 转盘, the 猜拳 game and the second, 推拉
+  and the third, a fight, the 故事书 and a film. Its conversations are lost: at each step 乐乐兔 says her own line
+  of the 2013 data (YO，YO！游戏多多，奖励多多，YEAH！) and the quest's name.
+- **The 冒险协会's and 酷玩协会's panels** (their 2016 copies): 悬赏榜 and 等级成长. A level's gift is taken once its
+  积分 is reached: the 冒险协会's (积分 0, 4, 8, 14, 18, 28, 32, 36, 44, 50, 68, 136) 皮革飞行眼镜, 冒险家勋章, 黄金爆炸头,
+  异星冒险外套 and 复古登山长靴, 皮皮, 2000 晶币 and 2000 经验, the same and 酷酷冒险裤, 旋风汽水, 3000 and 3000, 4000
+  and 4000, 铁拳汽水, 5000 and 5000; the 酷玩协会's (0, 3, 6, 9, 12, 15, 18, 23, 56, 60, 66) 酷玩数码镜, 酷玩律动蓝发,
+  酷玩数码手柄, 酷玩电动上衣 and 酷玩游戏鞋, 游游, 2000 and 2000, the same and 酷玩电动裤, 摩托糖果, 3000 and 3000, 4000
+  and 4000, 利尾糖果 (the 晶币 and 经验 of the gifts whose picture shows no figure are RECONSTRUCTED). Of the 悬赏
+  cards only one is kept, the 酷玩协会's 路比跳音符 (5000 分 in one game: 700 晶币, 1000 经验, 3 积分; once a day):
+  the 冒险协会 has none, so its levels past the first cannot be reached.
+- **The 动物协会's panel**: the 2018 copy shows only 养动物得晶豆, but its code and art still hold the 悬赏榜 and the
+  等级成长 that 加入动物协会's tutorial film shows beside it; the three are back in their tabs (悬赏任务, 职业成长,
+  爱心动物园; the tabs are drawn, their art is lost), the 悬赏榜 first, as in the film. 养动物得晶豆: the grown
+  animals of the 动物仓库 given to 咪卡 for 晶豆 (30 to 300 each, by kind; three a day), and 前往动物园. The levels
+  (积分 0, 3, 6, 9, 13, 16, 19, 22, 27, 32, 36, 88; 动物爱好者, from Lv6 动物小达人, Lv9 动物狂热者, Lv12 动物学家): 脚印羽毛帽,
+  金色脚印腰带, 七彩羽毛, 天蓝小皮衣 and 脚印暖棉鞋, 仔仔, 2000 晶币 and 2000 经验, the same and 蓝色小皮裤, 霹雳饼干,
+  3000 and 3000, 4000 and 4000, 雷霆饼干, 5000 and 5000 (the clothes are those whose icons the pictures are; the
+  饼干 those that make 仔仔 霹雳仔仔 and 雷霆仔仔; the figures as the other two 协会's). Its 悬赏 cards are lost (the
+  film pictures five: 动物保卫战, 变异海星星, 喂喂小动物 …), so, as in the 冒险协会, no 积分 comes.
+
+### 联盟建设
+
+The 职业 rooms of 2010, 魔力工坊 (机工魔导师), 制衣间 (星际艺人) and 科技厨房 (太空料理师), are open again. The rooms of
+2012–13 had closed them (飞碟美食塔's door hidden, "职业联盟正在进行改革！敬请期待新功能！"). 飞碟美食塔's door to
+科技厨房 is back. The shops' lift goes to 魔力工坊 and 制衣间, since 家具店 and 服装店 have no door to them (RECONSTRUCTED way in).
+
+罗伯特, 妮可 and 杰米 offer 我要参与联盟建设！. Each room has two works a day: 高能发动机 and 机械零件, 彩旗 and 服饰,
+烤肉 and 蔬菜沙拉. The player must wear the 职业's 套装 ("为了你的工作安全，请穿好机工魔导师套装再开始工作吧！"): 魔导贝尔风,
+机工魔导服, 机工魔导短裤, 机工魔导靴, 机工魔导师短发; 太空料理师帽, 服, 裤, 鞋 and 太空料理师黑发; 星际艺人's by sex (星际蓝贝尔风,
+微卷青卷发, 星际闪耀夹克, 蓝裤, 短靴; 星际红贝尔风, 桃红长卷发, 星际闪耀长裙, 长靴); they come from the 职业 quests (理想职业 below). Then the player works 60 seconds at
+the room's machine, in the work's own film, without walking away. Every word, film and panel is the era's own (occupationwork/
+occupationworkservice, a play service of the 2013 config, and the rooms' work files of 2010). A work pays 200 晶币 and 200
+经验 for the first 亚比 (RECONSTRUCTED: no figure survives), once a day each ("今天已经不用再做高能发动机了！你明天再来帮忙吧。").
+
+### 理想职业
+
+The 职业考验 of September 2010 ("来流星大陆家具店找我，接受机工魔导师的职业考验吧！", 奥拉周刊 7), after the newbie
+quest (the task panel's 支线, 宇宙职业联盟). Their scripts, names and steps survive; their conversations and panels are
+lost (4399 has a video of 星际艺人, 联盟建设之星际艺人 of September 2010, which could not be fetched): at each step the NPC
+says his own line of the 2013 data (罗伯特 "我的作品跟我的思想一样具有爆炸性。", 杰米 "只有用心，才能做出最好的菜！", 霹雳河豚
+"滋滋滋（电流声）", 妮可 "一起来DANCE吧！青春的舞步不要停！", 奥斯卡 "见证传奇的时刻到了！") and the quest's name. Each gives its
+职业's 套装, which 联盟建设 asks to be worn (RECONSTRUCTED: their 任务奖励 panels are lost). The quest of 2010 that chose
+one 职业 of the three (联盟的邀请) needs the 职业 service of 2010, which the 2013 client no longer has: it is left out,
+and one may take all three.
+
+- **理想职业-机工魔导师** (300): 罗伯特 offers it in the 家具店; the rest happens in his 魔力工坊, where the quest takes
+  one (RECONSTRUCTED: the script was made for the 家具店 of 2010, which the room of 2012–13 has no room for). 罗伯特 lies
+  under a heap of his own making: the 滑轮, the 绳子 and the 夹子 dragged to the hook above him, and when that fails the
+  weight; then 炎冰, 黑玄石 and 硬树胶 (黑玄石 from 小石怪 in 流沙区域 and 震天石人 in 新世界, one a win: RECONSTRUCTED);
+  his parts sorted into 矿产, 能量源 and 动植物标本; his 科技组装机 put together (six parts, "制作完成，快告诉罗伯特吧！").
+- **理想职业-太空料理师** (315): 杰米 in 飞碟美食塔; two each of 常青藤 (from 小角虫 in 连接藤蔓 and 木角虫 in 原始林地,
+  one a win: RECONSTRUCTED), 雪盐, 阳光果, 电火石 and 人鱼之泪; 霹雳河豚 comes; four stones and the wood gathered for an
+  oven, lit with the 光能射线; the 霹雳水果汤 cooked (water, 阳光果 and fire, never 常青藤 or 雪盐; "味道奇怪的料理" else)
+  and tasted by 霹雳河豚.
+- **理想职业-星际艺人** (326): 妮可 offers it in the 服装店; the rest is in her 制衣间, where the quest takes one (as
+  机工魔导师: the 服装店 of 2010 was a wider room; its things are moved to stand in the 制衣间, RECONSTRUCTED). Six
+  questions, four right to pass ("你需要再努力学习，下次再来吧。"); the 服装设计稿, and the suit made as it shows: hung on the
+  rack, cut, its sleeves cut and sewn on, the cloth cut, sewn and dyed black, sewn on, painted pink; the 舞衣 given; then
+  奥斯卡 in 奥拉广场 and his dance game (game/djmax of 2010; a second try passes, as its code has it). It gives both
+  星际艺人套装 (男, 女), the 2013 奥拉 being dressed freely.
+
 ### Shops and money
 
 - The catalog books: 道具商品册, 服装 (星语流行服饰, 时尚精品服饰), 家具商品册,
@@ -1641,7 +1774,7 @@ run pays 晶豆, as its end panel says.
 - The 兜兜回收器 (buy-back) in 道具店, 服装店, 家具店 and 种植园, on its own panel (as in
   2010: 材料, 服装 with its 全部 / 头部 … list, 家具; the picture in the 回收器, 数量, 晶币,
   回收 asks 你确定要回收吗？): things bought with 晶币 and gathered ones, for their buyback price.
-- The shops' lift (点我前往其他楼层) between 种植园, 家具店 and 服装店.
+- The shops' lift (点我前往其他楼层) between 种植园, 家具店 and 服装店, and to 魔力工坊 and 制衣间 (see 联盟建设).
 - The 财富小管家 in 奥拉广场 (and 流星购物街, the same room): 晶豆 savings with interest,
   奥币 and 流星碎片 made into 星币; it answers only on the machine itself.
 
@@ -1750,8 +1883,7 @@ run pays 晶豆, as its end panel says.
 - Most time-limited activities of 2012–13 (their panels show
   这个功能还在修复中). Not recovered, their files lost: the 四灵兽挑战 (only later re-runs
   of 2013–15 survive: its file is the September 2013 one) and 终极神殿's 终极试炼塔; 黑炎龙 (January 2013: only a 2015 panel
-  much changed survives, and 夜影之渊's button for it is lost); 永夜三巨头 (红魔, 绿焰, 紫渊:
-  a team of two or more, its team panel lost). The titles some activities gave (修罗终结者,
+  much changed survives, and 夜影之渊's button for it is lost). The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
 - The other activities of the areas of 2013–14 (天启神界's 冰魄灵白虎, whose challenge panels are lost, 守护白皇宫殿; 深海秘境's 夏洛克自我突破, whose 修行 game (gameJumpJumpJump) is lost …): their panels are in game/ (every file of theirs
   the CDN still serves), their server is not rebuilt yet; their tiles say 这个功能还在修复中. 轰鸣道馆's copy
@@ -1764,7 +1896,10 @@ run pays 晶豆, as its end panel says.
   小心！桃乐丝！'s 宝箱 give none of its clothes and furniture (桃桃蝴蝶, 皮鞋, 小狗, 安睡车) nor 学习力果实.
 - The time-limited activities of the rooms of January 2013 that are still marked 这个功能还在修复中;
   光翼联盟's other tiles (activities of 2014) and its two 公会 (the later 职业 services).
-- The job unions (冒险协会, 动物协会, 亚比协会), 星际兑换机, 星际航线,
+- The 冒险协会's and 动物协会's 悬赏 cards and all but one of the 酷玩协会's (their files are lost); the 协会's
+  打工 (userwork/userworkservice and its talks survive, but not its films, userwork/workres, nor what it paid;
+  the menu choices of three of its four NPCs are lost too); the
+  亚比协会's 秘籍 (its room's button lies below the stage in the January 2013 file), 星际兑换机, 星际航线,
   上古神殿's 龙族力量 and 小雪球成长记, 模拟空间.
 - 赤羽修行者, whom the 修炼台 trains: the ways its 图鉴 names (异次元亚比召唤阵, the 7星军团蛋)
   are lost; only the 工具箱 gives one.

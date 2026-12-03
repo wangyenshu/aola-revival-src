@@ -14,7 +14,12 @@
   "螃蟹三兄弟 (56) of the 回音海岸 (woerte1), whom 虾蟹不宁的沃尔特 (taskext/task237) fights: the later table has no 56; they stand (quarrelling, in a cloud of dust) left of the big shell, as 4399's video 虾蟹不宁的沃尔特 shows them (shown as a task NPC).",
   "日耀 (99) in 试炼平台: 亚比精英赛 (1279) sends one to him in 战斗星域, whose 2012 hub is lost (RECONSTRUCTED spot).",
   "绯雪 (42) in HELLO学院: 绯雪的烦恼, 爱心天使协会 and 受伤的小亚比 (taskext/task1047, task1072, task1052) talk to her there; the later table has her only in the 爱心天使协会. Spot RECONSTRUCTED (the open floor right of the 研究台; 爱心天使协会's film then puts her at 700,200, as its script does). Shown as a task NPC.",
-  "手绘礼物 (taskext/task1335): the 小奥拉 (316) of 流星大陆 and 多克特 (46), whom its script talks to and takes away; the later table has neither there. 多克特 was in 幻影丛林, which the January 2013 world no longer has (config.xml comments it out; its 星愿气球 went to 奥拉之树, to which its road led): he stands in 奥拉之树 (the REBUILT script listens there too). Spots RECONSTRUCTED (open floor right of 流星大陆's fountain; 奥拉之树's platform). Shown as task NPCs."
+  "手绘礼物 (taskext/task1335): the 小奥拉 (316) of 流星大陆 and 多克特 (46), whom its script talks to and takes away; the later table has neither there. 多克特 was in 幻影丛林, which the January 2013 world no longer has (config.xml comments it out; its 星愿气球 went to 奥拉之树, to which its road led): he stands in 奥拉之树 (the REBUILT script listens there too). Spots RECONSTRUCTED (open floor right of 流星大陆's fountain; 奥拉之树's platform). Shown as task NPCs.",
+  "传说中的卧底 (taskext/task1405): 粽子小奥拉 (344) of 流星大陆, whose talk starts it; the later table has him nowhere. Spot RECONSTRUCTED (open floor left of 流星大陆's fountain). Shown as a task NPC.",
+  "哈鲁达 (8) in 太空港 (teambattleoutside, before the 战队要塞): the later table's spot (468.5,275) is beyond the railing of the 2013 drawing, over the drop; he stands on the floor right of 咪卡 and her 小猫 (神奇的小动物's last step, 1697), at 450,400 (RECONSTRUCTED). A row whose fifth value is given replaces the later table's (tools/gen_npc_data.py).",
+  "奇迹冰殿的黑洞 (taskext/task356): the 卫兵 (82) of 奇迹冰殿 (aixiscene4) whose talk lets the player into the 黑洞; the later table has him nowhere. Spot RECONSTRUCTED (open floor right of the 黑洞). Shown as a task NPC.",
+  "罗伯特 (70) in 魔力工坊 (furnitureshop2): 理想职业-机工魔导师 (taskext/task300, served with its room made 魔力工坊) talks to him there after his rescue; the later table has him only in the 家具店. He stands where the script puts him once he is down (650,300). Shown as a task NPC.",
+  "妮可 (71) in 制衣间 (clothesshop2): 理想职业-星际艺人 (taskext/task326, served with its room made 制衣间) talks to her there; the later table has her only in the 服装店. She stands where the room's 妮可 of 联盟建设 (106) stands, who stands aside while the quest runs (430,290). Shown as a task NPC."
  ],
  "scenes": {
   "aolatree": [
@@ -233,6 +238,45 @@
     1,
     590,
     440
+   ],
+   [
+    344,
+    1,
+    470,
+    450
+   ]
+  ],
+  "teambattleoutside": [
+   [
+    8,
+    5,
+    450,
+    400,
+    2
+   ]
+  ],
+  "aixiscene4": [
+   [
+    82,
+    1,
+    340,
+    420
+   ]
+  ],
+  "furnitureshop2": [
+   [
+    70,
+    1,
+    650,
+    300
+   ]
+  ],
+  "clothesshop2": [
+   [
+    71,
+    1,
+    430,
+    290
    ]
   ]
  }

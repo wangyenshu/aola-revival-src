@@ -19,6 +19,7 @@ package mmo.play.scene
    import mmo.play.scene.helper.cilckandhit.ClickAndHitHelper;
    import mmo.play.scene.helper.player.IPlayerGenerator;
    import mmo.revival.RLog;
+   import mmo.util.command.ISceneCommand;
 
    /**
     * REBUILT. Base class of every scene, written to the API the surviving
@@ -243,10 +244,36 @@ package mmo.play.scene
       {
       }
 
-      /** Steps run around scene changes (SceneCommandStep); kept, not yet run by the rebuilt engine. */
+      /**
+       * Steps run around scene changes (SceneCommandStep): a command class (or one made), run with
+       * runCommands(step). The rebuilt engine runs TaskSceneInited's (SceneManager); the others are kept.
+       */
       public function addCommand(command:*, step:String):void
       {
          _commands.push({command: command, step: step});
+         // A script loaded after its step (the quest scripts load while the room starts; SceneManager
+         // replays TASK_SCENE_INITED to their listeners): run now.
+         if (_ranSteps[step]) runCommands(step);
+      }
+
+      /** The steps runCommands has run in this room. */
+      private var _ranSteps:Object = {};
+
+      /** The commands added for `step`, each made (a class) and executed once. */
+      public function runCommands(step:String):void
+      {
+         _ranSteps[step] = true;
+         for each (var c:Object in _commands.concat())
+         {
+            if (c.step != step) continue;
+            _commands.splice(_commands.indexOf(c), 1);
+            try
+            {
+               var cmd:ISceneCommand = (c.command is Class ? new (c.command as Class)() : c.command) as ISceneCommand;
+               if (cmd != null) cmd.execute({});
+            }
+            catch (e:Error) { RLog.error("scene command " + step, e); }
+         }
       }
 
       /**
@@ -590,7 +617,7 @@ package mmo.play.scene
          cancelPending();
          if (en == null) return;
          if (en.action is Function) en.action();
-         else SceneManager.getInstance().loadScene(en.scene, en.key);
+         else SceneManager.getInstance().loadScene(en.scene, en.key, false, true);
       }
 
       private function onFrame(e:Event):void

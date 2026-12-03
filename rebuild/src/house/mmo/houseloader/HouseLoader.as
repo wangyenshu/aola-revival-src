@@ -66,7 +66,8 @@ package mmo.houseloader
 
       public function loadHouse(owner:String, reset:Boolean = false, loadType:int = 0, ext:SceneExtInfo = null):void
       {
-         visit(owner, GARDEN_ID, reset, ext);
+         // loadType 2: straight into the 动物园 (加入动物协会's "快去看看吧~": loadHouse(me, true, 2)).
+         visit(owner, loadType == 2 ? ZOO_ID : GARDEN_ID, reset, ext);
       }
 
       /**

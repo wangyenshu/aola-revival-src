@@ -70,6 +70,13 @@ export function superEvolve(t: PetTables, o: SuperOwner, pet: PetRecord): { to: 
     else delete items[String(id)];
     amounts.push(`${ITEM}_${id}_0_${-n}`);
   }
+  rebornAs(t, pet, to);
+  return { to, amounts };
+}
+
+/** A 超进化's change: the 亚比 becomes `to` at level 1 with that level's skills, its 学习力 cleared, its
+ *  天赋 and 性格 kept (炼狱狮王's of lion.ts too: "超进化后，亚比的等级会变为1级，天赋不变，但学习力会清零"). */
+export function rebornAs(t: PetTables, pet: PetRecord, to: number): void {
   pet.race = to;
   pet.level = 1;
   pet.exp = 0;
@@ -82,7 +89,6 @@ export function superEvolve(t: PetTables, o: SuperOwner, pet: PetRecord): { to: 
     pet.learned = learntFor(t, to, 1, pet.skills);
   }
   pet.hp = statsOf(pet, t)[0];
-  return { to, amounts };
 }
 
 export function installSuperEvo<O extends SuperOwner>(world: World, deps: SuperDeps<O>): void {

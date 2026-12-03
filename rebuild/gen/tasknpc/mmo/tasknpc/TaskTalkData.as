@@ -10,8 +10,21 @@ package mmo.tasknpc
    {
       public static function fill(talk:Object, starts:Object):void
       {
+         talk["0_0_0_362_fbaixi7"] = <config><context npcId="1" str="得到令牌了，赶快进入冰宫吧！"><choice str="好的。"/></context></config>;
          talk["0_0_1_154_suolide4"] = <config><context npcId="1" str="主人~~~，主人~~~。"><choice str="啊，头好痛！难道我被怪物吃掉了吗？"><context npcId="1" str="主人，你终于清醒过来了呀。"><choice str="到底发生了什么事？"><context npcId="1" str="主人，你受到怪物眼睛释放的一种特定频率的射线的影响，昏迷了一段时间。"><choice str="原来如此，但那怪物为什么没有吃掉我呢？"><context npcId="1" str="我也不清楚，不过是那怪物将主人送回到新世界的呢。"><choice str="是怪物送我回来的？HELLO，有办法可以隔绝射线的影响么？"><context npcId="1" str="用&lt;font color='#FF6600'&gt;光能脉冲&lt;/font&gt;应该就可以改变射线的频率，中和掉射线的影响了。主人。"><choice str="哦，光能脉冲可以中和射线的影响。" taskId="154"/></context></choice></context></choice></context></choice></context></choice></context></config>;
          talk["0_0_1_155_suolide3"] = <config><context npcId="1" str="主人，小心射线！"><choice str="我没事，这次没有再受到射线的影响了。" taskId="155"><context npcId="1" str="夜眼风魔非常的强大，你准备好与他进行战斗了么？"><choice str="准备好了。" action="ReadyToFight"/><choice str="还没准备好。"/></context></choice></context></config>;
+         talk["0_0_1_360_fbaixi2"] = <config><context npcId="1" str="黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！"><choice str="好的。"/></context></config>;
+         talk["0_0_83_359_fbaixi1"] = <config><context npcId="83" str=""><choice str="奇迹冰殿的黑洞" action="83_359_labeierdisappear"/></context></config>;
+         talk["0_0_83_360_fbaixi2"] = <config><context npcId="83" str=""><choice str="奇迹冰殿的黑洞" action="83_360_labeierdisappear"/></context></config>;
+         talk["0_0_83_363_fbaixi8"] = <config><context npcId="83" str=""><choice str="奇迹冰殿的黑洞" action="83_363_labeiredisappear"><context npcId="1" str="打败尤莱亚，追寻神秘的幻影。"><choice str="好的。"/></context></choice></context></config>;
+         talk["0_0_83_384_fbaixi9"] = <config><context npcId="83" str=""><choice str="奇迹冰殿的黑洞" action="83_384_labeierappear"/></context></config>;
+         talk["0_0_84_360_fbaixi2"] = <config><context npcId="84" str="我誓死都要守护拉贝尔！"><choice str="奇迹冰殿的黑洞" action="84_360_youlaiyadisappear"/></context></config>;
+         talk["0_0_84_360_fightend"] = <config><context npcId="84" str="我誓死都要守护拉贝尔！"><choice str="奇迹冰殿的黑洞"><context npcId="1" str="又出现另外一个黑影，快赶上去看看吧。"><choice str="好的。" taskId="360"/></context></choice></context></config>;
+         talk["0_0_84_361_fbaixi6"] = <config><context npcId="84" str="我誓死都要守护拉贝尔！"><choice str="奇迹冰殿的黑洞"><context npcId="1" str="在黑暗的冰封回廊中寻找出路吧。"><choice str="好的。"/></context></choice></context></config>;
+         talk["0_0_84_384_fbaixi9"] = <config><context npcId="84" str="我誓死都要守护拉贝尔！"><choice str="奇迹冰殿的黑洞" action="84_384_getandgo"><context npcId="1" str="快回去传送核心找维克交付任务吧！"><choice str="好的。" action="gotoweike"/></context></choice></context></config>;
+         talk["0_0_86_384_fbaixi9"] = <config><context npcId="86" str="寻找纯净能源，恢复奥拉之辉，是我义不容辞的责任。"><choice str="奇迹冰殿的黑洞" action="86_384_readytofight"/></context></config>;
+         talk["0_0_EssayPassed"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" action="openDiagram" taskId="328"/></context></config>;
+         talk["0_0_SysPanel"] = <config><context npcId="1" str="猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。"><choice str="好的。" action="confirmFight"/></context></config>;
          talk["0_0_aftersaveangel"] = <config><context npcId="1" str="主人，快灭火，救出帕丁和安吉儿。"><choice str="看我冰冻射线的厉害。" action="readytoshoot"/></context></config>;
          talk["0_0_fightFailDialog"] = <config><context npcId="1" str="夜眼风魔非常的强大，你准备好与他进行战斗了么？"><choice str="准备好了。" action="ReadyToFight"/><choice str="还没准备好。"/></context></config>;
          talk["0_0_fightfail_1"] = <config><context npcId="1" str="大长老的手下向你发起了进攻，快打败他们吧！"><choice str="好的。" action="readytofight_pet1"/></context></config>;
@@ -5015,6 +5028,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["11_1629_yabistudy"] = <config><context npcId="11" str="亚比的潜力无穷大，只有方法得当，可以引发奇迹。"><choice str="萨鲁奇的心意" taskId="1629" action="11_1629_yabistudy_end"/></context></config>;
          talk["11_1656_yabistudy"] = <config><context npcId="11" str="这是修普森曼的蛋！它需要纯白之翼的信念才能孵化。"><choice str="什么是纯白之翼的信念？" taskId="1656"/></context></config>;
          talk["11_1657_yabistudy"] = <config><context npcId="11" str="只有蓝宝骑士才能传承修普森曼的信念，让它的蛋孵化。"><choice str="我能做到吗？" action="isMember1657"/></context></config>;
          talk["11_1692_yabistudy"] = <config><context npcId="11" str="亚比的潜力无穷大，只有方法得当，可以引发奇迹。"><choice str="神奇的小动物" action="11_1692_yabistudy_end"/></context></config>;
@@ -6279,6 +6293,49 @@ package mmo.tasknpc
 						<choice str="向指挥中心出发！" taskId="1889"/>
 					</context>
 				</dialog>;
+         talk["13_1981_after_examine"] = <config>
+					<context npcId="13" str="脑子不错哦，有点常识。接下来的考验可没有这么简单了！">
+						<choice str="我什么考验都不怕！">
+							<context npcId="13" str="呵，口气这么大！那帮我找个宝藏吧，这可是冒险家的日常工作。"/>
+							<context npcId="13" str="索里德的流沙区域，冒险协会的宝藏就埋在下面。去吧，小冒险家，帮我把它带回来!">
+								<choice str="遵命！冒险家出发咯！" taskId="1981"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["13_1981_maintown1"] = <config>
+					<context npcId="13" str="呵呵，冒险家可不是嘴上说说的，拿出点本事来看看！">
+						<choice str="要考验我？来吧！" action="1981_examine"/>
+					</context>
+				</config>;
+         talk["13_1984_maintown1"] = <config>
+					<context npcId="13" str="你们回来了，看来你已经通过皮皮的考验了。"/>
+					<context npcId="488" iconId="4" str="没错！这位小奥拉，果然是经历过磨练的小勇士！">
+						<choice str="我们把宝藏拿回来了。">
+							<context npcId="13" str="很好！通过这个望远镜，你可以看到远古的星星，它们记载了冒险家的故事，来看看吧！"/>
+							<context npcId="1" str="哇！太神奇了！主人，我们快看看吧！">
+								<choice str="好哇！" action="1984_telescope"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["13_1985_maintown1"] = <config>	
+					<context npcId="489" iconId="1" str="小勇士，大冒险时代来临了！准备好踏上这条伟大星路了吗？"/>
+					<context npcId="1" iconId="7" str="☆＿☆哇！宝藏！冒险！一个都不能少！">
+						<choice str="☆＿☆我准备好了！我要当冒险王！">
+							<context npcId="489" str="好！小勇士，我们现在正式授予你“冒险家”的荣誉称号。"/>
+							<context npcId="489" str="从现在开始，你就是宇宙职业联盟冒险协会的一员了！与我们一起冒险吧！">
+								<choice str="哇！我好激动！" action="1985_movie"/>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["13_1985_maintown1_after_movie"] = <config>
+					<context npcId="489" str="冒险家，从现在起，我们将一起冒险，一起成长！更多的挑战等待着你！"/>
+					<context npcId="489" str="记住，在职业联盟的图标上，可以查看你的成长进度，还有奖励丰富的悬赏任务！">
+						<choice str="~\(≥▽≤)/~ 我好激动！" action="1985_get_title"/>
+					</context>
+				</config>;
          talk["13_199_maintown2next"] = <dialog>
 					<context npcId="1" str="奥拉之辉已经成功融合了，我们快去向司令官报告吧！">
 						<choice type="0" str="好！我这就去找司令官。" taskId="199" action="199_gotoMaintown2"/>
@@ -6286,6 +6343,7 @@ package mmo.tasknpc
 				</dialog>;
          talk["13_205_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="时空隧道"><context npcId="1" str="打败隧道中的第一只亚比，取得隧道内部的信息后，到传送核心向维克汇报。"><choice str="好的。" taskId="205" nextScene="spacetime"/></context></choice></context></config>;
          talk["13_208_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="时空隧道" taskId="208"/></context></config>;
+         talk["13_365_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="奇迹冰殿的黑洞" taskId="365"/></context></config>;
          talk["13_521_clickAola"] = <config><context npcId="1" str="辉之碎片融合成功了，快向司令官麦哲伦报告吧！"><choice str="好的。" taskId="521"/></context></config>;
          talk["13_801_afterfuse"] = <config><context npcId="13" str="什么？！你说你在艺术之都碰上了弗洛拉？！这是真的吗？！"/><context npcId="13" str="真是感谢上苍，弗洛拉还活着，这真是太让人激动了！"><choice str="是啊，我开始的时候也不敢相信呢！"><context npcId="13" str="这真是太好了，快把这个好消息告诉司令官麦哲伦吧！"><choice str="向指挥中心出发吧！" taskId="801"/></context></choice></context></config>;
          talk["13_913_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="突如其来的袭击" action="913_noticMaintown1"/></context></config>;
@@ -6303,6 +6361,7 @@ package mmo.tasknpc
          talk["143_587_aixiscene5"] = <config><context npcId="143" str="" action="143_587_Fight"/></config>;
          talk["144_587_aixiscene5"] = <config><context npcId="144" str="" action="144_587_Fight"/></config>;
          talk["147_1022_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="新春越野" action="panel1022"/></context></config>;
+         talk["147_1623_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="萨鲁奇的心意" taskId="1623" action="147_1623_bluesquare_end"/></context></config>;
          talk["147_940_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉星反击战" action="movie940"/></context></config>;
          talk["147_946_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="奥拉星反击战"><context npcId="147" str="#username#，干得好！你出色的表现对战斗的顺利开展起了重要作用。"/><context npcId="147" str="目前达斯特要塞仍然十分危险，不可轻入，请随时待命，等待我的进一步指示。"><choice str="遵命！" taskId="946"/></context></choice></context></config>;
          talk["147_949_bluesquare"] = <config><context npcId="147" str="光荣的蓝宝骑士，快来参与蓝宝石召集令，抗击达斯特！"><choice str="潜入达斯特要塞"><context npcId="1" str="一段时间过去了，不知道达斯特要塞通行卡修复完成了吗？"><choice str="好的。" taskId="949"/></context></choice></context></config>;
@@ -6386,6 +6445,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["14_1630_helloschool"] = <config><context npcId="14" str="哦！快让我看看你的小HELLO，是不是出什么问题了？"><choice str="萨鲁奇的心意" taskId="1630" action="14_1630_helloschool_end"/></context></config>;
          talk["14_405_helloschool"] = <config><context npcId="14" str="哦！快让我看看你的小HELLO，是不是出什么问题了？"><choice str="奇怪的机械工厂" taskId="405"/></context></config>;
          talk["14_432_helloschool"] = <config><context npcId="14" str="我在研制一种神奇的武器。不过现在需要三块磁铁块，然后我就可以做一个神奇的武器给你了。"><choice str="到哪里去找磁铁块呢?"/></context></config>;
          talk["14_913_helloschool"] = <config><context npcId="14" str="哦！快让我看看你的小HELLO，是不是出什么问题了？"><choice str="突如其来的袭击" action="913_noticHelloschool"/></context></config>;
@@ -6425,6 +6485,10 @@ package mmo.tasknpc
          talk["16512_1651_aolatree"] = <config><context npcId="404" str="有爱的小奥拉，快加入我们吧！"><choice str="失踪的小动物" action="1651_movie4"/></context></config>;
          talk["16513_1651_aolatree"] = <config><context npcId="404" str="有爱的小奥拉，快加入我们吧！"><choice str="失踪的小动物" action="map_show"/></context></config>;
          talk["16514_1651_aolatree"] = <config><context npcId="404" str="有爱的小奥拉，快加入我们吧！"><choice str="失踪的小动物" taskId="1651"/></context></config>;
+         talk["16_100_fail"] = <config><context npcId="16" str="多么希望能独自去探险啊，探险最刺激了！"><choice str="猫王子哈里失踪" action="clickToFight"/></context></config>;
+         talk["16_100_suolide1"] = <config><context npcId="16" str="多么希望能独自去探险啊，探险最刺激了！"><choice str="猫王子哈里失踪" action="clickToFight"/></context></config>;
+         talk["16_101_suolide1"] = <config><context npcId="16" str="多么希望能独自去探险啊，探险最刺激了！"><choice str="猫王子哈里失踪"><context npcId="1" str="已经找到猫王子哈里了，不要让老猫王担心，快去通知他吧。"><choice str="好的。" taskId="101" action="princeGone"/></context></choice></context></config>;
+         talk["16_103_suolide4"] = <config><context npcId="16" str="多么希望能独自去探险啊，探险最刺激了！"><choice str="猫王子哈里失踪" taskId="103"/></context></config>;
          talk["16_57_suolide1"] = <dialog>
 					<context str="盖布？！盖布是我们对伟大的英雄统称，是索里德人民的指引者。">	</context>
 					<context str="按照传统，每一位想要成为王的人都需要找到一位盖布来引导他找到四块分别代表&lt;font color='#FF6600'&gt;&lt;b&gt;爱心&lt;/b&gt;&lt;/font&gt;、&lt;font color='#FF6600'&gt;&lt;b&gt;智慧&lt;/b&gt;&lt;/font&gt;、&lt;font color='#FF6600'&gt;&lt;b&gt;环保&lt;/b&gt;&lt;/font&gt;和&lt;font color='#FF6600'&gt;&lt;b&gt;正义&lt;/b&gt;&lt;/font&gt;的石板，来证明其王的资质。">
@@ -6563,6 +6627,7 @@ package mmo.tasknpc
          talk["16_94_suolide1"] = <config>
 					<context str="索里德是一片神奇美丽的地方，我最爱索里德了。"/>
 				</config>;
+         talk["16_99_suolide1"] = <config><context npcId="16" str="多么希望能独自去探险啊，探险最刺激了！"><choice str="猫王子哈里失踪"><context npcId="1" str="猫王子哈里正被斯多恩袭击，快帮助猫王子哈里打败斯多恩吧。"><choice str="好的。" taskId="99" action="clickToFight"/></context></choice></context></config>;
          talk["171_688_feier3"] = <config><context npcId="171" str="%&amp;%E%*&amp;……"><choice str="乖！以后你就跟着我吧！"><context npcId="1" str="我们把它送到烈焰洞穴那儿去吧！那儿的温度高。"><choice str="好！我们一起去烈焰洞穴吧！" taskId="688"/></context></choice></context></config>;
          talk["171_689_feier4"] = <config><context npcId="1" str="把小烈焰鸟送回烈焰洞穴吧！"><choice str="好的。" action="689_showGatherMovie"/></context></config>;
          talk["171_690_feier2Bird"] = <config><context npcId="1" str="快把赤火鸟找出来吧！小心它的伙伴哦！他们对你不是很友好呢！"><choice str="好的。" action="690_showFeiliMovie"/></context></config>;
@@ -6718,6 +6783,7 @@ package mmo.tasknpc
          talk["176_910_siwude3"] = <config><context npcId="176" str="芭比鹿，芭比鹿，你醒醒啊！"><choice str="哎，完全叫不醒啊。"><context npcId="1" str="主人，芭比鹿身上好像有个什么东西。"><choice str="在哪里？啊，我看到了。" action="910_findProblem" taskId="910"/></context></choice></context></config>;
          talk["176_960_nextTalk2"] = <config><context npcId="1" str="主人，木羊羊爆发出的力量很可怕啊。"><choice str="因为木羊羊的特攻能力很强呀。"><context npcId="1" str="这么说来，木羊羊的特攻能力可是很高的，是亚比中数一数二的呢。"><choice str="没错。"><context npcId="222" str="咦，你们怎么了，木羊羊，你怎么哭了？"><choice str="看来芭比鹿什么都不记得了。"><context npcId="1" str="（对芭比鹿仔细讲了事情的经过）"/><context npcId="222" str="木羊羊，谢谢你！"/><context npcId="222" str="也谢谢你们，奥拉星的小英雄！"><choice str="小事而已！"><context npcId="176" str="#username#，下次来思伍德一定要找我，我就住在原始林地的蘑菇小屋里哦！"/><context npcId="222" str="但是这家伙很贪玩，不是什么时候都在家的，能不能碰到它就看你的运气了。"><choice str="好，我知道了。" taskId="960"/></context></choice></context></choice></context></choice></context></choice></context></config>;
          talk["176_960_siwude3"] = <config><context npcId="1" str="傀儡之线？傀儡，是指受别人操控，自己没法控制自己的意思吧。"><choice str="没错，看来多克特又发明了一个麻烦的东西。"><context npcId="176" str="救芭比鹿的秘密一定就在这个遥控器里！"><choice str="我来看看怎么使用。" action="910_game"/></context></choice></context></config>;
+         talk["17_102_suolide4"] = <config><context npcId="17" str="小勇士，欢迎来到索里德。"><choice str="猫王子哈里失踪"><context npcId="1" str="劝劝猫王子哈里，让他做一个认真负责的国王，好好治理索里德吧。"><choice str="好的。" taskId="102"/></context></choice></context></config>;
          talk["17_158_suolide4"] = <config><context npcId="17" str=""><choice str="风暴停止了，制造风暴的是一只叫做夜眼风魔的亚比。"><context npcId="17" str="夜眼风魔？哦，我想起来了，我小的时候见过一只长着六个眼睛的亚比。"/><context npcId="1" str="是啊！主人被它打败后不但没有受到伤害，还被送到了新世界。"/><context npcId="17" str="这么说，最近许多迷路的村民神奇地回到城镇，也应该是夜眼风魔所为。"/><context npcId="1" str="外表冷酷，内心善良，夜眼风魔真有趣呀！我们去劝他和居民重归于好吧！"><choice str="好的，我们这就去找夜眼风魔。" taskId="158"/></context></choice></context></config>;
          talk["17_66_suolide4"] = <dialog>
 				  <context str="不错，不错。你已经找到第一块石板了。"/>
@@ -7038,6 +7104,7 @@ package mmo.tasknpc
          talk["189_735_failed"] = <config><context npcId="189" str="就不给你就不给你！"><choice str="那我可对你不客气啦！" action="fightfight"/><choice str="让我准备一下。"/></context></config>;
          talk["189_735_win"] = <config><context npcId="189" str="抢我东西的人最讨厌啦！"/><context npcId="1" str="明明抢东西的人是你！"><choice str="这次就放过你吧。" action="movieescape"/></context></config>;
          talk["189_735_yishuzhidu1"] = <config><context npcId="1" str="快把邀请函还给我们！"/><context npcId="189" str="就不给你就不给你！"><choice str="那我可对你不客气啦！" action="fightfight"/><choice str="让我准备一下。"/></context></config>;
+         talk["18_96_suolide4"] = <config><context npcId="18" str="我们的猫王子年轻有为，是索里德的希望。"><choice str="猫王子哈里失踪" action="showSC"/></context></config>;
          talk["194_1424_mantenxiagu3"] = <config>
 					<context npcId='194' str="你要尽可能地削弱黑化巨翅金鹏的力量，巨翅金鹏才有可能恢复正常。">
 					</context>
@@ -7174,6 +7241,8 @@ package mmo.tasknpc
          talk["19_955_aolafight4"] = <config><context npcId="19" str="想通过这里？先接受我的怒火吧！"><choice str="谁怕谁啊！" action="955_fight"/><choice str="我先准备一下。"/></context></config>;
          talk["19_955_loseInFight"] = <config><context npcId="19" str="想通过这里？先接受我的怒火吧！"><choice str="谁怕谁啊！" action="955_fight"/><choice str="我先准备一下。"/></context></config>;
          talk["19_955_winInFight"] = <config><context npcId="1" str="再来几次都一样是要失败的。"><choice str="真是不堪一击。"><context npcId="1" str="主人，我们继续寻找线索吧，或许狮身人面像会知道些什么。"><choice str="也许从狮身人面像那里能问到线索。" taskId="955"/></context></choice></context></config>;
+         talk["1_-3651_hello"] = <config><context npcId="1" str="黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！"><choice str="好的。"/></context></config>;
+         talk["1_-3652_hello"] = <config><context npcId="1" str="黑洞里出现熟悉的神秘幻影，他究竟是谁？快紧跟着去看看吧！"><choice str="好的。"/></context></config>;
          talk["1_-370_hello"] = <config><context npcId="1" str="主人！不要大意！这里散发着很强的力量！应该是有野兽在附近。"><choice str="我才不会害怕，来吧！"/></context></config>;
          talk["1_1029_secondTalk"] = <config>
 					<context str="怎么办？主人！战无炎已经完全不记得神武月了。">
@@ -7908,6 +7977,10 @@ package mmo.tasknpc
 						<choice type='0' str="嗯，好的。" action="1401_ShowMovie"/>
 					</context>
 				</config>;
+         talk["1_1406_starland_1"] = <config><context npcId="1" str="到泡泡街的龙舟附近，调查粽子和国宝《离骚》的下落。"><choice str="好的。" taskId="1406"/></context></config>;
+         talk["1_1408_hubblebubblestreet1_1"] = <config><context npcId="1" str="端午节来临之际，彩虹预言者为小奥拉准备的礼物竟然被盗了，快去星光游乐园的泡泡街问问她发生了什么吧！"><choice str="好的。" taskId="1408"/></context></config>;
+         talk["1_1409_hubblebubblestreet1_1"] = <config><context npcId="1" str="星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！"><choice str="好的。" taskId="1409"/></context></config>;
+         talk["1_1410_hubblebubblestreet1_1"] = <config><context npcId="1" str="星光游乐园的泡泡街上，好像有人在打架，难道卧底粽子就在其中？快去看看吧！"><choice str="好的。" action="1_1410_hubblebubblestreet1_1end"/></context></config>;
          talk["1_1413_crossfail"] = <config><context npcId="1" str="主人，艾尔利克被火焰卷走了，地上只留下一个烧焦的亚比蛋……我们去亚比研究所找贝鲁特博士问问吧！"><choice str="好，我们走！" taskId="1413"/></context></config>;
          talk["1_1417_canegg"] = <config><context npcId="1" str="主人，就是这个烧焦的亚比蛋！用蓝宝石的力量试着唤醒它吧！"><choice str="好！" action="1417_dohavepow"/></context></config>;
          talk["1_1417_eggback"] = <config><context npcId="1" str="亚比蛋恢复了生机！赤火剑的力量也回来了，快让艾尔利克学会它吧！"><choice str="好的！" action="1417_skillpanel"/></context></config>;
@@ -9434,6 +9507,12 @@ package mmo.tasknpc
 						<choice type="2" str="好！现在就前往传送核心。" action="197_gotoMaintown1"/>
 					</context>
 				</dialog>;
+         talk["1_1983_after_treasure"] = <config>
+					<context npcId="1" str="☆＿☆哇！宝藏！"/>
+					<context npcId="488" iconId="4" str="拿好哦，我们一起回去见维克吧！">
+						<choice str="好！" taskId="1983"/>
+					</context>
+				</config>;
          talk["1_199102_magicstar3"] = <config>
 					<context npcId="1" iconId="1" str="主人，我们还没能逃出多克特的障眼法呢！">
 						<choice str="我再试一次吧。"/>
@@ -12017,6 +12096,7 @@ package mmo.tasknpc
          talk["227_958_talkAfterAlter"] = <config><context npcId="1" str="HELLO和主人成功地找到了你的名字哦！"><choice str="没错！你的名字叫做萨赫麦特！"><context npcId="227" str="我不再迷茫了，谢谢你，奥拉小勇士！"><choice str="区区小事，何足挂齿！哈哈哈！"><context npcId="1" str="主人，我们快将这个好消息告诉狮身人面像吧！"><choice str="没错！它一定会很高兴的！" taskId="958"/></context></choice></context></choice></context></config>;
          talk["229_969_aolafight6"] = <config><context npcId="1" str="咦，机械八爪鱼为什么会被关在这里？"/><context npcId="229" str="救救我……"><choice str="你不是古力德的手下吗？怎么会被关起来？"><context npcId="229" str="古力德大人最近为了研制新型武器耗费大量资金，资金已经开始出现短缺……"/><context npcId="229" str="听说最近沃尔特黑市交易稀缺机械八爪鱼，古力德大人说，他要将我卖给黑市商人赚大钱……说是要回本……"><choice str="古力德实在是太可恶了！我要好好地教训他！"><context npcId="229" str="只有解开宝箱的机关，才能找到他。"><choice str="我一定可以救你出来！" taskId="969"/></context></choice></context></choice></context></config>;
          talk["229_972_fishTalk"] = <config><context npcId="229" str="谢谢你们。我想，我该回到古力德大人身边了……"><choice str="等等！"><context npcId="229" str="怎么了？"/><context npcId="229" str="你现在回去的话，古力德一定不会放过你的。"><choice str="对啊，离开达斯特人吧！"><context npcId="229" str="可是……我一直都在达斯特……"><choice str="你是一只善良的八爪鱼，达斯特军团到处作恶，你为什么还要帮他们呢？"><context npcId="229" str="我……"><choice str="不如，成为我们的新伙伴吧！"><context npcId="1" str="加入奥拉星吧，我们一定可以快乐地生活在一起的。"/><context npcId="229" str="谢谢你们。可是……可是……"><choice str="哎，我懂的！你自己决定吧！"><context npcId="229" str="我会记住的。这是我无意中获得达斯特要塞的地图，就送给你们吧。" action="972_showMovie"/></choice></context></choice></context></choice></context></choice></context></choice></context></config>;
+         talk["22_96_suolide4"] = <config><context npcId="22" str="可帕斯大人最伟大！"><choice str="猫王子哈里失踪"><context npcId="1" str="索里克斯很有可能知道猫王子哈里的下落，快去问问它吧。"><choice str="好的。" taskId="96"/></context></choice></context></config>;
          talk["231_971_aolafight6"] = <config><context npcId="231" str="你们这些讨厌的小东西，我要让你们做1000个月的免费劳工！"><choice str="做梦！" action="971_fight"/><choice str="让我再考虑一下。"/></context></config>;
          talk["231_971_fightFail"] = <config><context npcId="231" str="你们这些讨厌的小东西，我要让你们做1000个月的免费劳工！"><choice str="做梦！" action="971_fight"/><choice str="让我再考虑一下。"/></context></config>;
          talk["231_971_fightWin"] = <config><context npcId="1" str="古力德，快把机械八爪鱼放了！不然我绝不饶你！" action="971_showMovie"/></config>;
@@ -12032,6 +12112,20 @@ package mmo.tasknpc
          talk["238_989_LanbaoTalk2"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
          talk["238_989_YeluTalk"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
          talk["238_989_YeluTalk2"] = <config><context npcId="238" str="记住！要走标有顺时针数码字符圈的出口。"><choice str="谢谢你！"/></context></config>;
+         talk["239_2106_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2105_starter"/></context></config>;
+         talk["239_2106_nextTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" taskId="2106" action="2106_continueTalk"/></context></config>;
+         talk["239_2107_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2107_showMovie"/></context></config>;
+         talk["239_2107_nextTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2107_startAlter"/></context></config>;
+         talk["239_2108_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2108_startGame"/></context></config>;
+         talk["239_2108_nextTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2108_startAlter"/></context></config>;
+         talk["239_2109_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2109_startGame"/></context></config>;
+         talk["239_2109_nextTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2109_startAlter"/></context></config>;
+         talk["239_2110_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2110_startFight"/></context></config>;
+         talk["239_2110_fightLose"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2110_startFight"/></context></config>;
+         talk["239_2110_fightWin"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" taskId="2110" action="2110_continueTalk"/></context></config>;
+         talk["239_2111_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2111_showBook"/></context></config>;
+         talk["239_2111_lastTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" taskId="2111" action="2105_taskFinish"/></context></config>;
+         talk["239_2111_nextTalk"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" action="2111_showMovie"/></context></config>;
          talk["23_82_suolide1"] = <dialog>
 				<context str="绿洲、沙暴、曼珠沙华、守护神，我怎么什么都记不起来了？" npcId="23">
 				    <choice type="0" str="看来鲁阿鲁的记忆出现了一些问题，我应该帮助他一下。">
@@ -12567,6 +12661,8 @@ package mmo.tasknpc
          talk["24_74_suolide3"] = <dialog>
 					<context action="24_74"/>
 				</dialog>;
+         talk["24_97_suolide3"] = <config><context npcId="24" str="智慧是进步的力量。"><choice str="猫王子哈里失踪"><context npcId="1" str="快答对索里克斯的迷题吧，然后你就可以得到遗迹地图，去找猫王子了。"><choice str="好的。" taskId="97"/></context></choice></context></config>;
+         talk["24_98_suolide3"] = <config><context npcId="24" str="智慧是进步的力量。"><choice str="猫王子哈里失踪"><context npcId="1" str="快按照遗迹地图的指示去遗迹区域寻找猫王子哈里吧。"><choice str="好的。" action="getMap"/></context></choice></context></config>;
          talk["250_1038_3time"] = <config>
 				  <context npcId='250' iconId='2' str="呼噜噜噜~~~好困啊~！">
 					<choice type='0' str="敢不敢再跟我打一次！">
@@ -12743,6 +12839,7 @@ package mmo.tasknpc
 						<choice type="0" str="那……请问你是……" action="259_1094_fightspace1_end"></choice>
 					</context>
 				</config>;
+         talk["25_100_suolide1"] = <config><context npcId="25" str="Zzzz"><choice str="猫王子哈里失踪" action="clickToFight"/></context></config>;
          talk["260_1094_fightspace1_3"] = <config name="260_1094_fightspace1_3">
 					<context npcId="260" iconId="3" str="当然！这只是我人生中小小的片段。我的故事多得用大海都装不完。">
 						<choice type="0" str="海狸先生，请问你来到斗魂平原干什么呢？" action="260_1094_fightspace1_3end"></choice>
@@ -14184,6 +14281,7 @@ package mmo.tasknpc
 				</config>;
          talk["31_1176_clothesshop"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="愚人派对" action="31_1176_faceAction"/></context></config>;
          talk["31_1176_secondTalk"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="愚人派对" taskId="1176" action="31_1176_showNextTalk"/></context></config>;
+         talk["31_1627_clothesshop"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="萨鲁奇的心意" taskId="1627" action="31_1627_clothesshop_end"/></context></config>;
          talk["31_1687_clothesshop"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="危险动物入侵？"><context npcId="1" str="来到奥拉广场了，没看到小动物，却看到地上有一团奇怪的毛发，那是什么？"><choice str="好的。" taskId="1687"/></context></choice></context></config>;
          talk["31_1699_clothesshop"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="依依的时装梦想"><context npcId="1" str="流星购物街中潮流前线的依依，到底在苦恼着什么呢？赶快去问问她吧！"><choice str="好的。" taskId="1699" action="1699_choubeiMovie"/></context></choice></context></config>;
          talk["31_1700_clothesshop"] = <config><context npcId="31" str="亲，我的服装是不是很漂亮呢？随便挑，还包邮哦！"><choice str="依依的时装梦想"><context npcId="1" str="快去流星购物街的道具店，问问米娜有什么办法能够帮助依依吧。"><choice str="好的。" taskId="1700" action="1700_designMovie"/></context></choice></context></config>;
@@ -14299,6 +14397,7 @@ package mmo.tasknpc
          talk["32_1181_furnitureshop"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="愚人派对" action="32_1181_boxAction"/></context></config>;
          talk["32_1181_secondTalk"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="愚人派对" taskId="1181" action="32_1181_showNextTalk"/></context></config>;
          talk["32_1189_furnitureshop"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="愚人派对" taskId="1189"/></context></config>;
+         talk["32_1626_furnitureshop"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="萨鲁奇的心意" taskId="1626" action="32_1626_furnitureshop_end"/></context></config>;
          talk["32_1702_AfterMiNaComing"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="依依的时装梦想" taskId="1702" action="1702_next"/></context></config>;
          talk["32_1702_furnitureshop"] = <config><context npcId="32" str="嘿哟！欢迎光临家具店，天天都是特价日哦！"><choice str="依依的时装梦想" action="1702_MiNaComing"/></context></config>;
          talk["32_1703_afterTakingPicture"] = <config><context npcId="1" str="拍摄好了小动物的照片，让我们一起到潮流前线，帮助依依找回灵感吧！"><choice str="好的。" taskId="1703"/></context></config>;
@@ -14412,9 +14511,16 @@ package mmo.tasknpc
 						<choice type='0' str="让我想想办法，一定要打败你！"/>
 					</context>
 				</config>;
+         talk["340_1628_teambattlefort"] = <config><context npcId="340" str="看看前方，星海里有最美丽的风景，用心去欣赏吧。"><choice str="萨鲁奇的心意" taskId="1628" action="340_1628_teambattlefort_end"/></context></config>;
          talk["343_1412_fightfail"] = <config><context npcId="343" str="哼，你的意志还不够坚定。"><choice str="再来一次！" action="1412_fightnpc"/><choice str="我会变得更强的。"/></context></config>;
          talk["343_1412_volcano"] = <config><context npcId="343" str="我是赤火斗士艾尔利克！火山的火焰只认可拥有坚定意志的人。想证明自己，就和我较量一下吧！"><choice str="来吧！" action="1412_fightnpc"/><choice str="我再准备一下。"/></context></config>;
          talk["343_1413_volcano"] = <config><context npcId="343" str="你赢了，你的意志很坚定……等等，火山在震动！小心那股火焰！"><choice str="什么？！" action="1413_crossfire"/></context></config>;
+         talk["344_1406_starland"] = <config><context npcId="344" str=""><choice str="传说中的卧底" action="344_1406_starlandend"/></context></config>;
+         talk["345_1407_hubblebubblestreet1_1"] = <config><context npcId="345" str=""><choice str="传说中的卧底" action="345_1407_hubblebubblestreet1_1end"/></context></config>;
+         talk["345_1407_hubblebubblestreet1_2"] = <config><context npcId="345" str=""><choice str="传说中的卧底"><context npcId="1" str="到星光游乐园的泡泡街上，寻找传说中的卧底——粽子吧！"><choice str="好的。" taskId="1407"/></context></choice></context></config>;
+         talk["345_1408_hubblebubblestreet1"] = <config><context npcId="345" str=""><choice str="传说中的卧底" action="345_1408_hubblebubblestreet1end"/></context></config>;
+         talk["347_1410_hubblebubblestreet1_2"] = <config><context npcId="347" str=""><choice str="传说中的卧底" taskId="1410" action="347_1410_hubblebubblestreet1_2end"/></context></config>;
+         talk["348_1409_hubblebubblestreet1"] = <config><context npcId="348" str=""><choice str="传说中的卧底" action="348_1409_hubblebubblestreet1end"/></context></config>;
          talk["349_1431_mantenxiagu1"] = <config>
 					<context action="1431gotofight">
 				   </context>
@@ -14898,6 +15004,7 @@ package mmo.tasknpc
          talk["35_1076_starland"] = <config><context npcId="35" str="我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！"><choice str="爱心天使协会" taskId="1076" action="1076_jumphelloschool"/></context></config>;
          talk["35_1175_secondTalk"] = <config><context npcId="1" str="去潮流前线的依依那里看看。"><choice str="好的。" taskId="1175"/></context></config>;
          talk["35_1175_starland"] = <config><context npcId="35" str="我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！"><choice str="愚人派对" action="35_1175_showOtherTalk"/></context></config>;
+         talk["35_1624_starland"] = <config><context npcId="35" str="我是消息最灵通的播报员芭芭拉，小奥拉记得多留意我在周刊上的报道哦！"><choice str="萨鲁奇的心意" taskId="1624" action="35_1624_starland_end"/></context></config>;
          talk["35_3338_starland"] = <config>
 								<context str="哎呀，小朋友，这么快就把钱花光光了吗？我芭芭拉教你几招，保证你晶币花不完哦~！">
 									<choice str="快告诉我吧！" starterId="3338" action="3338_showMovie"/>
@@ -15732,6 +15839,7 @@ package mmo.tasknpc
          talk["3_1179_secondTalk"] = <config><context npcId="3" str="道具让一切变得简单容易，创造让道具变得美妙神奇！"><choice str="愚人派对" taskId="1179" action="3_1179_showNextTalk"/></context></config>;
          talk["3_1179_toolshop"] = <config><context npcId="3" str="道具让一切变得简单容易，创造让道具变得美妙神奇！"><choice str="愚人派对" action="3_1179_checkItem"/></context></config>;
          talk["3_1180_toolshop"] = <config><context npcId="1" str="去家具店的安娜那里看看。"><choice str="好的。" taskId="1180"/></context></config>;
+         talk["3_1625_toolshop"] = <config><context npcId="3" str="道具让一切变得简单容易，创造让道具变得美妙神奇！"><choice str="萨鲁奇的心意" taskId="1625" action="3_1625_toolshop_end"/></context></config>;
          talk["3_1650_toolshop"] = <config><context npcId="3" str="道具让一切变得简单容易，创造让道具变得美妙神奇！"><choice str="失踪的小动物" action="fixCatPanel_show"/></context></config>;
          talk["3_1701_toolshop"] = <config><context npcId="3" str="道具让一切变得简单容易，创造让道具变得美妙神奇！"><choice str="依依的时装梦想"><context npcId="1" str="去流星购物街的家具店，找安娜一起商量该如何帮助依依找回灵感吧。"><choice str="好的。" taskId="1701" action="1701_busyMiNa"/></context></choice></context></config>;
          talk["3_3332_toolshop"] = <config>
@@ -15770,6 +15878,71 @@ package mmo.tasknpc
          talk["400_1686_ecologicalpark"] = <config><context npcId="400" str="有爱的小奥拉，快加入我们吧！"><choice str="危险动物入侵？" action="400_1686_ecologicalpark_end"/></context></config>;
          talk["400_1686_ecologicalpark_2"] = <config><context npcId="400" str="有爱的小奥拉，快加入我们吧！"><choice str="危险动物入侵？"><context npcId="1" str="去潮流前线问问依依有没有看到咪卡的小猫吧。"><choice str="好的。" taskId="1686"/></context></choice></context></config>;
          talk["400_1690_ecologicalpark"] = <config><context npcId="400" str="有爱的小奥拉，快加入我们吧！"><choice str="危险动物入侵？" taskId="1690"/></context></config>;
+         talk["400_1909_ecologicalpark_doing"] = <config name="400_1909_ecologicalpark_doing">
+					<context npcId="400" str="你想加入动物协会，就快点完成入职考试吧！">
+						<choice str="我知道了。"></choice>
+					</context>
+				</config>;
+         talk["400_1909_ecologicalpark_doing2"] = <config name="400_1909_ecologicalpark_doing2">
+					<context npcId="400" iconId="8" str="快回到你的动物园，养只小动物来瞧瞧吧！">
+						<choice str="好啊！养小动物可是我的强项！"></choice>
+					</context>
+				</config>;
+         talk["400_1910_ecologicalpark"] = <config name="400_1910_ecologicalpark">
+					<context npcId="400" iconId="6" str="哈哈，那要看你有多喜欢小动物，多了解小动物了！"></context>
+					<context npcId="466" iconId="2" str="YEAH！我最了解小动物了！"></context>
+					<context npcId="1" str="哇！你是谁啊？哪里冒出来的？">
+						<choice str="这个小家伙口气真大！">
+							<context npcId="400" iconId="6" str="哈哈，这是我的贴身小亚比，它叫仔仔，它是动物协会副会长呢！"></context>
+							<context npcId="466" iconId="2" str="YEAH！我是副会长哦！我和咪卡姐姐一样，最爱小动物了！">
+								<choice str="哇，你们真有意思，我想加入你们呀！" taskId="1910"></choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["400_1911_ecologicalpark"] = <config name="400_1911_ecologicalpark">
+					<context npcId="466" iconId="2" str="你要加入我们，可要先通过我的考试哦！">
+						<choice str="来吧！尽管考我吧！" action="466_1911_ecologicalpark_end"></choice>
+					</context>
+				</config>;
+         talk["400_1911_ecologicalpark_1"] = <config name="400_1911_ecologicalpark_1">
+					<context npcId="400" iconId="8" str="哇！你很棒哦！看来你还蛮了解小动物呢！">
+						<choice str="呵呵，你们夸得我不好意思啦！">
+							<context npcId="400" iconId="6" str="来，奖你一只小狗狗！">
+								<choice str="哇噻，过关还有奖励呢！">
+									<context npcId="400" str="既然你这么了解动物，应该很会照顾小动物吧！"></context>
+									<context npcId="466" str="那就快回到你的动物园，养只小动物来瞧瞧吧！">
+										<choice str="好啊！养小动物可是我的强项！" taskId="1911"></choice>
+									</context>
+								</choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["400_1912_ecologicalpark"] = <config><context npcId="400" str="快回到你的动物园，养只小动物来瞧瞧吧！"><choice str="好啊！养小动物可是我的强项！"/></context></config>;
+         talk["400_1913_ecologicalpark"] = <config name="400_1913_ecologicalpark">
+					<context npcId="400" iconId="6" str="#username#，看来你是个很棒的动物饲养员！"></context>
+					<context npcId="466" iconId="2" str="#username#，你跟我一样厉害啦！">
+						<choice str="O(∩_∩)O小意思啦！那我可以加入动物协会了吗？">
+							<context npcId="400" str="还有最后一个考验，要当动物学家，动手能力应该很厉害哦！"></context>
+							<context npcId="400" str="来，把这本图书拼拼好，了解我们动物协会的故事吧！">
+								<choice str="我动手能力最强了！" action="400_1913_ecologicalpark_end"></choice>
+							</context>
+						</choice>
+					</context>
+				</config>;
+         talk["400_1914_ecologicalpark"] = <config name="400_1914_ecologicalpark">
+					<context npcId="400" iconId="8" str="O(∩_∩)O恭喜你通过我们的考验啦！动物协会欢迎你！"></context>
+					<context npcId="400" iconId="8" str="从现在开始，你就是动物协会的一员啦！记住，做个有爱的小奥拉哦！">
+						<choice str="嗯嗯！我一定会的！" action="400_1914_ecologicalpark_end"></choice>
+					</context>
+				</config>;
+         talk["400_1914_ecologicalpark_1"] = <config name="400_1914_ecologicalpark_1">
+					<context npcId="400" iconId="6" str="带着你的爱心，与动物们一起成长吧！"></context>
+					<context npcId="400" iconId="6" str="记住，在职业联盟的图标上，可以查看你的成长进度，还有丰富的奖励等你拿哦！">
+						<choice str="~(≥▽≤)/~好耶！" taskId="1914"></choice>
+					</context>
+				</config>;
          talk["401_1646_mustFail"] = <config>
 					<context action="1646_breakOut"/>
 				</config>;
@@ -16626,6 +16799,7 @@ package mmo.tasknpc
          talk["42_1074_helloschool"] = <config><context npcId="1" str="把爱心天使协会成立的事情告诉奥拉之树的萨鲁奇，传送核心的异星使者维克和流星大陆的芭芭拉，传话完成后记得回去告诉绯雪哦！"><choice str="好的。" action="1074_jumpaolatree"/></context></config>;
          talk["42_1074_notice"] = <config><context npcId="1" str="把爱心天使协会成立的事情告诉奥拉之树的萨鲁奇，传送核心的异星使者维克和流星大陆的芭芭拉，传话完成后记得回去告诉绯雪哦！"><choice str="好的。" action="1074_jumpaolatree"/></context></config>;
          talk["42_1084_helloschool"] = <config><context npcId="42" str="这里是爱心天使协会，小奥拉，你愿意贡献一份爱心吗？"><choice str="爱心天使协会" taskId="1084"/></context></config>;
+         talk["42_1622_loveassociation"] = <config><context npcId="42" str="这里是爱心天使协会，小奥拉，你愿意贡献一份爱心吗？"><choice str="萨鲁奇的心意" taskId="1622" action="42_1622_loveassociation_end"/></context></config>;
          talk["43_1008_library"] = <config><context npcId="43" str="欢迎你们，你有什么烦恼可以向我倾诉哦！"><choice str="新春越野"><context npcId="43" str="最近图书馆有很多书虫，能帮我驱赶一下虫子吗？"><choice str="我知道了。" action="clearInsect1008"/></context></choice></context></config>;
          talk["43_1216_library"] = <config name="43_1216_library">
 					<context npcId="43" iconId="2" str="你好，#username#，请问我能帮你什么忙吗？"></context>
@@ -16647,6 +16821,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["43_1621_library"] = <config><context npcId="43" str="欢迎你们，你有什么烦恼可以向我倾诉哦！"><choice str="萨鲁奇的心意" taskId="1621" action="43_1621_library_end"/></context></config>;
          talk["43_989_XiaoNanTalk"] = <config><context npcId="43" str="#username#做得好，真不愧是奥拉小勇士。"/><context npcId="43" str="你已经尽力了，接下来的事情就交给其他蓝宝骑士吧。"><choice str="嗯，我要回去好好休息。" action="leave"/><choice str="菲莉，你根本就模仿不出小南姐姐的温柔！" action="XiaonanMovie"/></context></config>;
          talk["440_1844_siwude1"] = <config>
 					<context npcId="402" iconId="2" str="你们也是来看木面仔和蓝鹰斗士比赛的吗？">
@@ -17027,6 +17202,8 @@ package mmo.tasknpc
 				</config>;
          talk["44_1007_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="新春越野" action="panel1007"/></context></config>;
          talk["44_1074_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="爱心天使协会" taskId="1074" action="1075_jumpmaintown1"/></context></config>;
+         talk["44_1620_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="萨鲁奇的心意" taskId="1620" action="44_1620_aolatree_end"/></context></config>;
+         talk["44_1631_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="萨鲁奇的心意" action="44_1631_aolatree_end"/></context></config>;
          talk["44_1693_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="神奇的小动物" action="44_1693_aolatree_end"/></context></config>;
          talk["44_1693_aolatree_1"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="神奇的小动物" action="44_1693_aolatree_1end"/></context></config>;
          talk["44_260_aolatree"] = <config>
@@ -18124,6 +18301,11 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["466_1911_ecologicalpark"] = <config name="466_1911_ecologicalpark">
+					<context npcId="466" iconId="2" str="你要加入我们，可要先通过我的考试哦！">
+						<choice str="来吧！尽管考我吧！" action="466_1911_ecologicalpark_end"></choice>
+					</context>
+				</config>;
          talk["46_1337_aolatree"] = <config><context npcId="46" str="我多克特的实验品是无敌的！"><choice str="手绘礼物" taskId="1337"/></context></config>;
          talk["46_1338_aolatree"] = <config><context npcId="46" str="我多克特的实验品是无敌的！"><choice str="手绘礼物"><context npcId="1" str="抢了别人的东西还不认错，那我们可要不客气了。"><choice str="好的。" action="1338_fight"/></context></choice></context></config>;
          talk["46_1338_fightLose"] = <config><context npcId="46" str="我多克特的实验品是无敌的！"><choice str="好的。"/></context></config>;
@@ -18945,6 +19127,36 @@ package mmo.tasknpc
 					<context npcId="46" iconId="6" str="开玩笑，这怎么可能。"/>
 					<context npcId="487" iconId="12" str="对于一个魔术师来说没有什么不可能的，不信的话就打开你的盒子看看吧。">
 						<choice str="就是。" taskId="1999" action="1999_End"/>
+					</context>
+				</config>;
+         talk["488_1982_maintown1_find_treasure"] = <config>
+					<context npcId="488" iconId="1" str="哇哇哇！你是谁，竟敢打扰本大人睡觉！"/>
+					<context npcId="1" iconId="23" str="⊙_⊙你是谁呀？难道你就是传说中冒险协会的宝藏？">
+						<choice str="你是宝藏？" taskId="1982" action="1982_finish"/>
+					</context>
+				</config>;
+         talk["488_1983_suolide2"] = <config>
+					<context npcId="488" iconId="1" str="好啊！原来你们是来抢宝藏的坏蛋！让我好好教训你们！">
+						<choice str="别，别打错人啊！" action="1983_fight"/>
+					</context>
+				</config>;
+         talk["488_1983_suolide2_losefight"] = <config>
+					<context npcId="488" iconId="1" str="哼哼，就你的身手，还不够格当冒险家哦！">
+						<choice str="刚才失手了，再来！" action="1983_fight"/>
+						<choice str="等我变强再挑战你！"/>
+					</context>
+				</config>;
+         talk["488_1983_suolide2_winfight"] = <config>
+					<context npcId="488" iconId="3" str="你怎么这么厉害，只有冒险家才可以打败我的！"/>
+					<context npcId="1" str="哼！我们家主人就是冒险家，是维克派我们来这里找宝藏的！">
+						<choice str="是啊！宝藏在哪里？">
+							<context npcId="488" iconId="2" str="哈哈哈！我就是宝藏——的守护者啦！"/>
+							<context npcId="488" iconId="2" str="没想到吧，刚刚是我和维克给你的考验，试试你的身手呢！"/>
+							<context npcId="1" iconId="23" str="⊙_⊙什么？原来打败你也是考验啊！"/>
+							<context npcId="488" iconId="2" str="恭喜你通过考验！这是我们冒险协会的宝藏，拿好哦！">
+								<choice str="☆＿☆哇！宝藏！" action="1983_treasure"/>
+							</context>
+						</choice>
 					</context>
 				</config>;
          talk["48_220_woerte2"] = <config>
@@ -27417,6 +27629,16 @@ package mmo.tasknpc
          talk["709_2805_musicstar2"] = <config>
 					<context npcId="709" action="2804_start"/>
 				</config>;
+         talk["70_301_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" action="70_301_furnitureshop"/></context></config>;
+         talk["70_301_rescueFailed"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" action="70_301_rescueFailed"/></context></config>;
+         talk["70_303_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" taskId="303"/></context></config>;
+         talk["70_304_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师"/></context></config>;
+         talk["70_305_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" taskId="305"/></context></config>;
+         talk["70_306_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" action="70_306_furnitureshop"/></context></config>;
+         talk["70_307_beginMakeFurniture"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师"/></context></config>;
+         talk["70_307_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师"/></context></config>;
+         talk["70_307_notEnoughMaterial"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师"/></context></config>;
+         talk["70_308_furnitureshop2"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" taskId="308"/></context></config>;
          talk["70_920_checkTargetLose"] = <config><context npcId="70" str="太好了。终于有人帮我进行大炮的瞄准调试了，大家都忙得不可开交，千万不能耽误反击的进度啊！"><choice str="让我们一起努力吧！" action="920_testTarget"/></context></config>;
          talk["70_920_checkTargetSucceed"] = <config><context npcId="70" str="有两下子，不仅拥有爆炸的思维，而且同时兼具精细的行动！"><choice str="承蒙夸奖啦！" action="920_nextTalk2"/></context></config>;
          talk["70_920_nextTalk1"] = <config><context npcId="70" str="啊！我还是喜欢爆炸啊！这么精密的瞄准工作果然不适合我！"/><context npcId="70" str="太好了。终于有人帮我进行大炮的瞄准调试了，大家都忙得不可开交，千万不能耽误反击的进度啊！"><choice str="让我们一起努力吧！" action="920_testTarget"/></context></config>;
@@ -27510,6 +27732,11 @@ package mmo.tasknpc
          talk["717_2845_musicstar4"] = <config>
 					<context npcId="717" str="我复活之日，就是我们永夜族称霸宇宙之时。"/>
 				</config>;
+         talk["71_327_clothesshop2"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" taskId="327"/></context></config>;
+         talk["71_328_clothesshop2"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" action="tryAgainEssay"/></context></config>;
+         talk["71_329_clothesshop2"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人"/></context></config>;
+         talk["71_331_clothesshop2"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" taskId="331"/></context></config>;
+         talk["71_clothesshop_talk"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" action="removeMess" taskId="329"/></context></config>;
          talk["725_2872_bailingstar1"] = <config>
 					<context npcId="725" iconId="2" str="我，&lt;font color='#FF6600'&gt;&lt;b&gt;洛洛&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，今天就要成为白灵族史上通过白灵铜人阵的最年轻的家伙了！">
 						<choice str="洛洛？" action="2872_introduceLuoluo"/>
@@ -27816,10 +28043,14 @@ package mmo.tasknpc
 						<choice str="这是个好主意！" taskId="2909"/>
 					</context>
 				</config>;
+         talk["72_330_starland"] = <config><context npcId="72" str="见证传奇的时刻到了！"><choice str="理想职业-星际艺人" action="onOscarClick"/></context></config>;
          talk["72_414_starland"] = <config><context npcId="72" str="想要我教这只小亚比跳舞？"/><context npcId="72" str="可没有那么简单，成为我的学生可是要经过很难的考验的。"/><context npcId="104" str="只要您愿意教我跳舞，无论什么考验我都一定会努力去达成。"/><context npcId="72" str="分别是索里德区的金块、比特区的数据流、沃尔特区的乌可拉的人鱼之泪、费尔区的摩格的微型火炉、艾夕区的寒冰玉兔的冰冻萝卜、思伍德区的太阳果各一个。"/><context npcId="72" str="收集到这六个物品，就算你通过这个考验了。"/><context npcId="104" str="这么多东西，这可怎么办啊！"><choice str="我们一起去找齐这六个物品吧！" taskId="414"/></context></config>;
          talk["72_415_starland"] = <config><context npcId="72" str="收集到这六个物品，就算你通过这个考验了。"/></config>;
          talk["72_416_starland"] = <config><context npcId="72" str="看来你真的很有耐心，这么多东西这么快就找齐了。"/><context npcId="72" str="如果我不教你跳舞，大家都会说我太苛刻了呢。"/><context npcId="72" str="所以其他的考验就免了吧。"/><context npcId="104" str="哇！真的太感谢奥斯卡老师了！我好高兴！我好高兴！我好高兴啊！"/><context npcId="72" str="别高兴地太早，虽然没有其他考验，但是我教你，你学不会，我也不会教你第二次了。"/><context npcId="104" str="无论花多少时间，无论花多少力气，无论要付出多少！"/><context npcId="104" str="这个梦想，从来不会改变！一直都不曾动摇！"><choice str="奥斯卡，小依舞是很认真的！"><context npcId="72" str="好，有志气！"/><context npcId="72" str="为了你的梦想，我们开始吧。"><choice str="小依舞，你可要努力学习哦。" action="416_startdance" taskId="416"/></context></choice></context></config>;
          talk["72_417_starland"] = <config><context npcId="72" str="为了你的梦想，我们开始吧。"><choice str="小依舞，你可要努力学习哦。" action="416_startdance"/></context></config>;
+         talk["72_starland_djMaxFail"] = <config><context npcId="72" str="见证传奇的时刻到了！"><choice str="理想职业-星际艺人" action="beginDjMax"/></context></config>;
+         talk["72_starland_djMaxWin"] = <config><context npcId="72" str="见证传奇的时刻到了！"><choice str="理想职业-星际艺人" taskId="330"/></context></config>;
+         talk["72_starland_withClothes"] = <config><context npcId="72" str="见证传奇的时刻到了！"><choice str="理想职业-星际艺人" action="beginDjMax"/></context></config>;
          talk["732_2885_afterintroduce"] = <config>
 					<context npcId="732" str="你们这几个家伙，就知道不守规矩地乱跑。这禁林是你们能进去的地方吗？简直太胡来了！"/>
 					<context npcId="732" str="奇奇也是，回来了连声招呼也不打，夜王灵魂复活了这么大的事情是一封信能承载的吗？"/>
@@ -27971,6 +28202,13 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["73_316_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师" taskId="316"/></context></config>;
+         talk["73_317_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师"/></context></config>;
+         talk["73_318_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师" taskId="318"/></context></config>;
+         talk["73_319_getOven"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师" taskId="319" action="73_319_getOven"/></context></config>;
+         talk["73_319_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师"/></context></config>;
+         talk["73_320_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师"/></context></config>;
+         talk["73_321_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师" taskId="321"/></context></config>;
          talk["744_2946_bailingstar4"] = <config>
 					<context npcId="744" iconId="2" str="这次我绝对不会再手软了！"/>
 					<context npcId="750" str="哼！以为这样就能战胜我吗，笑话！">
@@ -28012,6 +28250,9 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["74_320_badTaste"] = <config><context npcId="74" str="滋滋滋（电流声）"><choice str="理想职业-太空料理师"/></context></config>;
+         talk["74_320_goodTaste"] = <config><context npcId="74" str="滋滋滋（电流声）"><choice str="理想职业-太空料理师" taskId="320" action="74_320_goodTaste"/></context></config>;
+         talk["74_320_restaurant"] = <config><context npcId="74" str="滋滋滋（电流声）"><choice str="理想职业-太空料理师" action="74_320_restaurant"/></context></config>;
          talk["750_2943_aftership"] = <config>
 					<context npcId="750" str="这是……眼泪？！哈哈，没想到小米这家伙现在还能有自己的意识！"/>
 					<context npcId="750" str="不愧是我选中的肉体！果然有点实力！哈哈哈！"/>
@@ -30117,6 +30358,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["82_357_aixiscene4"] = <config><context npcId="82" str=""><choice str="奇迹冰殿的黑洞" action="82_357_enterfb"/></context></config>;
          talk["830_3194_afterEncounter"] = <config>
 					<context npcId="830" iconId="2" str="咦？你是谁，不要哇哇乱叫，吵死人啦！"/>
 					<context npcId="834" iconId="3" str="哼！要你管！快点放开我！"/>
@@ -30230,6 +30472,7 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["84_363_fbaixi8"] = <config><context npcId="84" str="我誓死都要守护拉贝尔！"><choice str="奇迹冰殿的黑洞" action="84_363_readytofight"/></context></config>;
          talk["853_3252_mysticocean5"] = <config>
 					<context npcId="853" iconId="2" str="海洋之神波塞冬在此，黑炎龙休得张狂！快快出来一决死战！">
 						<choice str="啊！！是海洋之神！" starterId="3252">
@@ -30274,6 +30517,8 @@ package mmo.tasknpc
 						</choice>
 					</context>
 				</config>;
+         talk["85_362_fbaixi7"] = <config><context npcId="85" str="没有主人的令牌，不能进入冰宫！"><choice str="奇迹冰殿的黑洞" action="85_362_playgame"/></context></config>;
+         talk["85_366_fbaixi7"] = <config><context npcId="85" str="没有主人的令牌，不能进入冰宫！"><choice str="奇迹冰殿的黑洞" action="85_366_opendoor"/></context></config>;
          talk["863_3357_whitenight2"] = <config>
 					<context npcId="863" iconId="2" str="看来，我还没办法控制体内的这股力量。">
 						<choice str="啊？那你会有危险吗？">
@@ -32615,7 +32860,14 @@ package mmo.tasknpc
 					</context>					
 				</config>;
          starts["13_105_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="初识异空间" starterId="105"/></context></config>;
+         starts["13_1980_maintown1"] = <config>
+					<context npcId="13" str="嘿，小奥拉，冒险之门已经为你打开！准备好了吗？">
+						<choice str="是的！我已经热血沸腾了！\(^o^)/" starterId="1980" action="1980_finish"/>
+						<choice str="我还没准备好呢。"/>
+					</context>
+				</config>;
          starts["13_204_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="时空隧道" starterId="204"/></context></config>;
+         starts["13_356_maintown1"] = <config><context npcId="13" str="维克的礼箱已经消失好久了，可能是亚特兰蒂斯的阴谋……"><choice str="奇迹冰殿的黑洞" starterId="356"><context npcId="1" str="快到艾夕区的奇迹冰殿了解情况吧。"><choice str="好的。"/></context></choice></context></config>;
          starts["149_590_leiming1"] = <config><context npcId="149" str="哎哟哟，这是怎么回事！这只亮闪闪的电系亚比太可怕了，胡乱滚来滚去！"/><context npcId="1" str="主人！那个人好像遇到了很麻烦的事情呢！" starterId="590"/></config>;
          starts["151_608_leiming1"] = <config><context npcId="1" str="这不是名扬雷鸣大陆的电击小拳仔吗？它好像有什么特别高兴的事情呢。"><choice str="我们也去凑个热闹。" starterId="608"><context npcId="151" str="背上背包，大步向前，男子汉就是要在冒险的旅途中展现魅力！"><choice str="咦？你要去哪冒险呀？"><context npcId="151" str="听说索里德的茫茫沙漠中有着无数神秘又刺激的故事，我要去见识一下！"><choice str="你的眼光还不错嘛。"><context npcId="151" str="男子汉电击小拳仔出发去索里德咯！"><choice str="跑这么快……我们也跟过去瞧瞧吧。" action="go_out_to_see"/></context></choice></context></choice></context></choice></context></config>;
          starts["154_637_leiming2"] = <config><context npcId="154" str="…………"/><context npcId="1" str="听说你做出了梦想中的机器，我们来恭喜你啦！"/><context npcId="154" str="…………"/><context npcId="1" str="真奇怪！大老远跑来跟它道喜，居然连个表情也不给！"><choice str="是挺奇怪的。"><context npcId="154" str="我的机器……我的机器……"/><context npcId="1" str="嘀嘀咕咕地在说些什么啊……"><choice str="法拉帝，你怎么啦？" starterId="637"><context npcId="154" str="我知道了！是你们！一定是你们！"/><context npcId="1" str="什么？什么？你到底在自言自语什么啊?"/><context npcId="154" str="哼！废话少说！接招吧！"><choice str="好的。" action="fightWithFaladi"/></context></choice></context></choice></context></config>;
@@ -32636,6 +32888,7 @@ package mmo.tasknpc
 				</config>;
          starts["176_906_siwude3"] = <config><context npcId="176" str="为什么我总是嘴馋……"><choice str="傀儡之线" action="906_starter"/></context></config>;
          starts["17_153_suolide4"] = <config><context npcId="17" str=""><choice str="夜眼风魔的传说。"><context npcId="17" str="小勇士，最近&lt;font color='#FF6600'&gt;索里德区&lt;/font&gt;经常出现来因不明的沙漠龙卷风，不少居民也都看到一只怪物，据说他有六只可怕的眼睛，使得索里德的居民人心惶惶，你能帮我们查明真相，赶走怪物吗？"><choice str="我这就去解决这只怪物。"><context npcId="17" str="索里德人民会感谢你的。"><choice str="这是我应该做得。" starterId="153"/></context></choice><choice str="让我再考虑考虑吧。"/></context></choice></context></config>;
+         starts["17_95_suolide4"] = <config><context npcId="17" str="小勇士，欢迎来到索里德。"><choice str="猫王子哈里失踪" starterId="95"><context npcId="1" str="猫王的随从似乎知道些什么，快向他们打听下猫王子哈里的下落吧。"><choice str="好的。"/></context></choice></context></config>;
          starts["182_1596_youanmingzhou3"] = <config>
 					<context npcId="182" iconId="7" str="这里十分危险，你快离开这里吧！">
 						<choice type="0" str="我不会抛弃伙伴的，让我们一起通过考验。" starterId="1596" action="1596_talkContinue"/>
@@ -32652,6 +32905,7 @@ package mmo.tasknpc
 				</config>;
          starts["213_882_aixiscene1"] = <config><context npcId="213" str="艾夕冰原是我的故乡哦！"><choice str="库多兽抓鱼" starterId="882"/></context></config>;
          starts["215_886_suolide2"] = <config><context npcId="215" str="希望索里德有一天能变成树的海洋！"><choice str="沙克种树" starterId="886"><context npcId="1" str="沙克好像晕倒了，赶紧过去瞧瞧吧。"><choice str="好的。"/></context></choice></context></config>;
+         starts["239_2105_amusementpark"] = <config><context npcId="239" str="YO，YO！游戏多多，奖励多多，YEAH！"><choice str="加入酷玩协会" starterId="2105" action="2105_starter"/></context></config>;
          starts["249_1034_emptyspace1"] = <config>
 								  <context npcId='249' iconId='1' str="生命中最郁闷的事，不是我闯祸了被逐出师门，而是我明明是路见不平拔刀相助，却被说成是做了坏事。" starterId="1034"/>
 								  <context npcId='1' str="这么大的误会，那可要跟人解释清楚才行。">
@@ -32770,6 +33024,7 @@ package mmo.tasknpc
 						</context>
 					</config>;
          starts["343_1411_volcano"] = <config><context npcId="343" str="我是火山的守护者，赤火斗士艾尔利克。听说有个勇敢的奥拉星人来了？"><choice str="就是我！" starterId="1411" action="task1411_start"/><choice str="我只是路过。"/></context></config>;
+         starts["344_1405_starland"] = <config><context npcId="344" str=""><choice str="传说中的卧底" starterId="1405"/></context></config>;
          starts["352_1434_starsea1"] = <config>
 					<context iconId="2" str="星云海洋里有许多许多的古老传说和珍贵宝物，想不想来星云海洋进行一次寻宝冒险呢？">
 						<choice str="寻宝冒险？听起来很有意思，可以试一试。" starterId="1434"/>
@@ -32865,6 +33120,12 @@ package mmo.tasknpc
 				</config>;
          starts["400_1648_ecologicalpark"] = <config><context npcId="400" str="有爱的小奥拉，快加入我们吧！"><choice str="失踪的小动物" starterId="1648"/></context></config>;
          starts["400_1684_ecologicalpark"] = <config><context npcId="400" str="有爱的小奥拉，快加入我们吧！"><choice str="危险动物入侵？" starterId="1684"/></context></config>;
+         starts["400_1909_ecologicalpark"] = <config name="400_1909_ecologicalpark_starter">
+					<context npcId="400" iconId="6" str="哈罗，#username#，O(∩_∩)O听说你对动物协会很感兴趣哦？">
+						<choice str="咪卡姐姐，让我加入动物协会吧！(⊙v⊙)" starterId="1909"></choice>
+						<choice str="我还没听说呢。"></choice>
+					</context>
+				</config>;
          starts["403_1652_aquarium"] = <config><context npcId="403" str="我是纯白之翼的守护者修普森曼……黑暗的力量正在逼近，你愿意帮助我吗？"><choice str="我愿意帮助你！" starterId="1652"/><choice str="下次吧。"/></context></config>;
          starts["417_1711_suolide4"] = <config>
 					<context npcId="417" iconId="1" str="我和木羊羊是最好的朋友。"/>
@@ -32927,6 +33188,7 @@ package mmo.tasknpc
 						<choice str="待会儿再来听你讲吧。"/>
 					</context>
 				</config>;
+         starts["44_1619_aolatree"] = <config><context npcId="44" str="历史是灿烂的银河，我们都是这银河中闪亮的星星。"><choice str="萨鲁奇的心意" starterId="1619"/></context></config>;
          starts["462_1891_fairytalestar1"] = <config>
 					<context npcId="462" str="哎呀！哎呀！真纠结……你们说，第三次龟兔赛跑谁赢了？">
 						<choice str="+_+……第三次龟兔赛跑？！" starterId="1891" action="1891_Next"/>
@@ -33535,11 +33797,13 @@ package mmo.tasknpc
          starts["709_2804_musicstar2"] = <config>
 					<context npcId="709" action="2804_start_task"/>
 				</config>;
+         starts["70_300_furnitureshop"] = <config><context npcId="70" str="我的作品跟我的思想一样具有爆炸性。"><choice str="理想职业-机工魔导师" starterId="300" nextScene="furnitureshop2"/></context></config>;
          starts["710_2843_musicstar4"] = <config>
 					<context npcId="710" iconId="5" str="如果不是你们，我就成千古罪人了。">
 						<choice str="其实没什么了。" action="2843_start_task"/>
 					</context>
 				</config>;
+         starts["71_326_clothesshop"] = <config><context npcId="71" str="一起来DANCE吧！青春的舞步不要停！"><choice str="理想职业-星际艺人" starterId="326" nextScene="clothesshop2"/></context></config>;
          starts["725_2871_bailingstar1"] = <config>
 					<context npcId="725" iconId="2" str="我，&lt;font color='#FF6600'&gt;&lt;b&gt;洛洛&lt;/b&gt;&lt;/font&gt;&lt;/font&gt;，今天就要成为白灵族史上通过白灵铜人阵的最年轻的家伙了！">
 						<choice str="洛洛？" action="task2871_start"/>
@@ -33571,6 +33835,7 @@ package mmo.tasknpc
          starts["732_2906_bailingstar1"] = <config>
 					<context npcId="732" action="2906_start"/>
 				</config>;
+         starts["73_315_restaurant"] = <config><context npcId="73" str="只有用心，才能做出最好的菜！"><choice str="理想职业-太空料理师" starterId="315"/></context></config>;
          starts["776_3022_cloudstar2"] = <config>
 					<context npcId="776" str="等我洗干净天神圣物，天空之神就会重新保佑我们了！">
 						<choice str="请问……" starterId="3022">

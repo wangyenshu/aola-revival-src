@@ -315,7 +315,7 @@ package mmo.play.scene
          if (faceDirection is String && faceDirection != "") info.faceDirection = faceDirection;
          info.extInfo = extInfo;
          var desc:String = cfg.getSceneDescription(sceneName);
-         loadSceneWith(info, {desc: desc ? "正在前往" + desc + "……" : "请稍等……"});
+         loadSceneWith(info, {desc: desc ? "正在前往" + desc + "……" : "请稍等……", isEt: isEt});
       }
 
       /**
@@ -330,7 +330,9 @@ package mmo.play.scene
          if (busy) return;
          // Asked first whether the move may happen (a team member goes only where his leader
          // does: Social): nothing is taken down for a move refused.
-         var ask:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, {sceneName: info.sceneName, SceneInfo: info});
+         // isEt: the move is through the room's way out (a quest that keeps the player to the
+         // streets, task1619's run, lets only those by).
+         var ask:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, {sceneName: info.sceneName, SceneInfo: info, isEt: !!(hooks && hooks.isEt)});
          busy = true;
          try { dispatchEvent(ask); } finally { busy = false; }
          if (ask.params.cancel) return;
@@ -490,6 +492,7 @@ package mmo.play.scene
          safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_INITED, {sceneName: info.sceneName, SceneInfo: info}));
          safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_OPENED, {sceneName: info.sceneName, SceneInfo: info}));
          safeDispatch(new SceneManagerEvent(SceneManagerEvent.TASK_SCENE_INITED, {sceneName: info.sceneName, SceneInfo: info}));
+         if (info.scene is SceneBase) SceneBase(info.scene).runCommands(SceneCommandStep.TaskSceneInited);
          // The scene is drawn: SCENE_RENDER, which the 2012 scripts wait for (task977, task356).
          safeDispatch(new SceneManagerEvent(SceneManagerEvent.SCENE_RENDER, {sceneName: info.sceneName, SceneInfo: info}));
          ScenePatches.apply(info);

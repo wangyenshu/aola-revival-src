@@ -154,6 +154,39 @@ mkdir -p "$W/activityres/activity140116/twinmecha"
 python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
   --note "activity140116 twinmecha: TipsManager -> LaterTipsMgr, play.swf's (aola-revival)" \
   "$(art activityres/activity140116/twinmecha/twinmecha.swf)" "$W/activityres/activity140116/twinmecha/twinmecha.swf%3F1210"
+# 联盟挑战回归 (December 2013): its entrance opens 帝刃的净化 (activity130808/swordchallenge), whose films it
+# loads too, with the later ResScheduler.getRes (ResLater, play.swf's).
+mkdir -p "$W/activityres/activity131205/leaguechallengeback" "$W/activityres/activity130808/swordchallenge"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "activity131205 leaguechallengeback entrance: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art activityres/activity131205/leaguechallengeback/entrance.swf)" "$W/activityres/activity131205/leaguechallengeback/entrance.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "activity130808 swordchallenge: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art activityres/activity130808/swordchallenge/challengemainpanel.swf)" "$W/activityres/activity130808/swordchallenge/challengemainpanel.swf%3F1210"
+# 永夜三巨头 (February 2013; its panel the November 2013 copy) asks the fightring module's IPetRingFunctionPermit
+# of ServiceContainer.getService at once (LaterServices hands out play.swf's LaterFunctionPermit).
+mkdir -p "$W/activityres/activity130221/yongyethreetycoon"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices \
+  --note "activity130221 yongyethreetycoon: ServiceContainer -> LaterServices, play.swf's (aola-revival)" \
+  "$(art activityres/activity130221/yongyethreetycoon/yongyethreetycoonpanel.swf)" "$W/activityres/activity130221/yongyethreetycoon/yongyethreetycoonpanel.swf%3F1210"
+# 炼狱战狮 (April 2013; its panel the copy of January 2014) opens 炼狱狮王's with the later ResScheduler.getRes
+# (ResLater, play.swf's), and as it closes (and as a battle begins) during 辛巴's rest leaves a notice with a countdown,
+# of the later INotifyService (five arguments: the interface LaterNotify, play.swf's, its LaterNotifyService handed
+# out by LaterServices) and the later
+# MessageType.FIGHTLION_NOTIFY, which the 2013 interfaces lack (another notice of a rest: LIGHT_MAGIC_HOUSE_CDUP).
+mkdir -p "$W/activityres/activity130418/fightlion"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater --rename FIGHTLION_NOTIFY=LIGHT_MAGIC_HOUSE_CDUP \
+  --rename ServiceContainer=LaterServices --rename INotifyService=LaterNotify \
+  --rename mmo.interfaces.notify:INotifyService=mmo.interfaces.notify:LaterNotify \
+  --note "activity130418 fightlion: ResScheduler -> ResLater, ServiceContainer -> LaterServices, INotifyService -> LaterNotify, play.swf's; MessageType.FIGHTLION_NOTIFY -> LIGHT_MAGIC_HOUSE_CDUP (aola-revival)" \
+  "$(art activityres/activity130418/fightlion/fightlion.swf)" "$W/activityres/activity130418/fightlion/fightlion.swf%3F1210"
+# 炎龙之子——炎·阳！ (September 2013; its panel the copy of June 2016) asks the later IBuffCache of ServiceContainer
+# (LaterServices hands out LaterBuffCache), opens its panels with SimpleCustomLoader.loadSingleRes (SimpleCLLoader)
+# and shows its egg with the later ShowBonusHelper.showBonus (LaterBonusShow), all play.swf's.
+mkdir -p "$W/activityres/activity130926/yanyang"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename SimpleCustomLoader=SimpleCLLoader --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity130926 yanyang: ServiceContainer -> LaterServices, SimpleCustomLoader -> SimpleCLLoader, ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
+  "$(art activityres/activity130926/yanyang/yanyang.swf)" "$W/activityres/activity130926/yanyang/yanyang.swf%3F1210"
 for f in leiting/mainpanel wanjun/mainpanel; do
   python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename lockScreen=show --rename unlockScreen=close \
     --note "activity131128 $f: ServiceContainer -> LaterHub, ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
@@ -1183,6 +1216,47 @@ python3 "$TOOLS/swf_transplant.py" --art "$OUT/blank2.swf" --code "$OUT/evilgene
   --note "REBUILT activityres/activity121213/evilgeneralwinmovie and evilgeneralbuymovie (aola-revival): stand-ins for the lost films" \
   --out "$W/activityres/activity121213/evilgeneralwinmovie.swf%3F1210"
 cat "$W/activityres/activity121213/evilgeneralwinmovie.swf%3F1210" > "$W/activityres/activity121213/evilgeneralbuymovie.swf%3F1210"
+
+# The 宇宙职业联盟 (occupation/occupation_service of November 2012, in game/): its lost introduce
+# panels (occupation/introducepanel0-3: the 协会's words from the main panel; the 亚比协会's joins) and
+# the 亚比协会's lost 晋升 films (occupation/taskpanel3res1-5, which TaskPanel3 waits on: stand-ins on
+# empty sprites of UpgradeFilm.FRAMES frames).
+build occupationres mmo/revival/occupation/DocOccupationRes.as occupationres.swf ""
+mkdir -p "$W/occupation"
+for n in 0 1 2 3; do cat "$OUT/occupationres.swf" > "$W/occupation/introducepanel$n.swf%3F1210"; done
+build occupationres mmo/revival/occupation/DocUpgradeFilms.as upgradefilms-code.swf ""
+python3 "$TOOLS/blank_sprites.py" --count 5 --frames 60 --out "$OUT/blank5x60.swf"
+python3 "$TOOLS/swf_transplant.py" --art "$OUT/blank5x60.swf" --code "$OUT/upgradefilms-code.swf" \
+  --bind 0=mmo.revival.occupation.DocUpgradeFilms --bind 1=mmo.occupation.newOccupation.panel.yabi.UpgradeMovie1 \
+  --bind 2=mmo.occupation.newOccupation.panel.yabi.UpgradeMovie2 --bind 3=mmo.occupation.newOccupation.panel.yabi.UpgradeMovie3 \
+  --bind 4=mmo.occupation.newOccupation.panel.yabi.UpgradeMovie4 --bind 5=mmo.occupation.newOccupation.panel.yabi.UpgradeMovie5 \
+  --note "REBUILT occupation/taskpanel3res1-5 (aola-revival): stand-ins for the lost 晋升 films" \
+  --out "$OUT/upgradefilms.swf"
+for n in 1 2 3 4 5; do cat "$OUT/upgradefilms.swf" > "$W/occupation/taskpanel3res$n.swf%3F1210"; done
+# 理想职业-机工魔导师 (taskext/task300, 2010): made for the 家具店 of 2010, it is played in 罗伯特's 魔力工坊 (the 家具店
+# of 2012–13 has no room for his rescue): its scene name furnitureshop is furnitureshop2.
+mkdir -p "$W/taskext"
+python3 "$TOOLS/abc_rename.py" --rename furnitureshop=furnitureshop2 \
+  --note "taskext/task300: furnitureshop -> furnitureshop2 (aola-revival): 罗伯特's rescue and his 科技组装机 in 魔力工坊" \
+  "$(art taskext/task300.swf)" "$W/taskext/task300.swf%3F1210"
+# 理想职业-星际艺人 (taskext/task326, 2010) likewise in 妮可's 制衣间; its 服装's things go on the room's taskGround
+# (AbstractScene), moved to fit the room (ScenePatches).
+python3 "$TOOLS/abc_rename.py" --rename clothesshop=clothesshop2 --rename backGround=taskGround \
+  --note "taskext/task326: clothesshop -> clothesshop2, backGround -> taskGround (aola-revival): 妮可's 服装 in 制衣间, its things on the room's taskGround" \
+  "$(art taskext/task326.swf)" "$W/taskext/task326.swf%3F1210"
+# The 动物协会's panel (occupation/taskpanel0, its 2018 copy, which shows only 养动物得晶豆): its code again on its
+# art, with the 悬赏榜 and 等级成长 it still holds back in their tabs, as 加入动物协会's tutorial film shows them.
+build zoounionpanel mmo/revival/zoounion/DocZooUnionPanel.as zoounion-code.swf ""
+ZP=mmo.occupation.newOccupation.panel
+python3 "$TOOLS/swf_transplant.py" --art "$(art occupation/taskpanel0.swf)" --code "$OUT/zoounion-code.swf" --drop-art-abc --only-binds \
+  --bind 0=mmo.revival.zoounion.DocZooUnionPanel --bind 215=$ZP.TaskPanel0 --bind 233=$ZP.McTask --bind 345=$ZP.McLevel \
+  --bind 197=$ZP.zoo.McZoo --bind 196=$ZP.zoo.McDonate --bind 353=$ZP.zoo.ConfirmPanel --bind 26=$ZP.TaskPanel0_ExPanel \
+  --bind 320=taskpanel0_fla.zhuangtaiaa_87 \
+  --note "REBUILT occupation/taskpanel0 (aola-revival): the 动物协会's panel with its 悬赏榜, 等级成长 and 爱心动物园 tabs, on the art of the 2018 file" \
+  --out "$W/occupation/taskpanel0.swf%3F121213"
+# PetBreedingService (zoo/petbreedingservice, lost): the 动物园's animals and its ZOO_PUT_ANIMAL, which
+# 加入动物协会's 动物园 step (taskext/task1909) asks of it; the rebuilt 动物园 (b020000) draws itself.
+build petbreeding mmo/revival/petbreeding/DocPetBreeding.as petbreeding.swf "zoo/petbreedingservice.swf%3F121206"
 
 # 私聊 (talk/talk, the January 2013 module lost; the later copy needs later libraries):
 # rebuilt TalkService and its window, at both names the client may ask for.

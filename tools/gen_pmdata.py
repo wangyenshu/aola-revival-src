@@ -103,10 +103,11 @@ def main(argv=None) -> None:
     ap.add_argument("--added-skills", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "skills-added.json"),
                     help="skills of 2013 the later table lacks, ids of the revival's own (90001 …) (\"\" for none)")
     ap.add_argument("--extra-skills", default="2257,2258,2259,14269,14270,14271,17221,17222,17223,17224,11244,"
-                    "19152,19153,6262,6263,12302,12303,14384,17332,17331,14385,21082,21081,14390,13320,13321,14393,16373,16374",
+                    "19152,19153,6262,6263,12302,12303,14384,17332,17331,14385,21082,21081,14390,13320,13321,14393,16373,16374,17293,19074",
                     help="skills taught outside the learnsets, kept too: the ten of 赤羽神功秘籍 (phoenixnew/"
                          "learnskillpanelnew), 洛水神掌 of petlearning192's film (PetExtension2 54e_5) and the 18 "
-                         "技能石 of 天启七星 (the later PetStoneData's SkillStone, apocstars.ts)")
+                         "技能石 of 天启七星 (the later PetStoneData's SkillStone, apocstars.ts), and 夜兰's 永夜轮舞曲 and 啸天侠's 七重天堂 "
+                         "(联盟挑战回归's 技能石, leaguechallenge.ts)")
     ap.add_argument("--upto", type=int, default=0,
                     help="also keep every species of the table up to this id, the 超系 forms of those "
                          "(pmChaoxiMap) and their 究极 forms (pmJiujiMap): the 工具箱's 亚比")

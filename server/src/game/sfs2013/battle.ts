@@ -31,6 +31,7 @@
 
 import { MONEY_MAX } from "./money.ts";
 import { recordWin } from "./wins.ts";
+import { tally } from "./tally.ts";
 import { settleTasks, stepsByPetWin, type TaskOwner } from "./tasks.ts";
 import { addItem, wildDrop, type ActsOwner } from "./planetacts.ts";
 import { FB_TIMES, betterGrade, ensureFbSpecies, fbBossBeaten, fbByName, fbGrade, fbMedals, fbOfRoom, fbPay, fbRoomPets, fbSpecies, FBS, type FbRec } from "./fb.ts";
@@ -5454,10 +5455,14 @@ export function installBattles(world: World, deps: BattleDeps): void {
     r.chest ??= false;
     return r as TowerRec;
   };
-  /** A floor's 亚比 beaten: counted by floor (莫奈的强者之路's 试炼, hongming.ts: a win from 第5层 on). */
-  const floorWon = (o: PetOwner, f: number) => {
+  /**
+   * A floor's 亚比 beaten: counted by floor (莫奈的强者之路's 试炼, hongming.ts: a win from 第5层 on),
+   * and alone or in the team tunnel (the 亚比协会's 时空隧道 tasks, unions.ts: tally tower / ttower).
+   */
+  const floorWon = (o: PetOwner, f: number, team = false) => {
     const w = ((o as { towerWins?: Record<string, number> }).towerWins ??= {});
     w[String(f)] = (w[String(f)] ?? 0) + 1;
+    tally(o, `${team ? "ttower" : "tower"}:${f}`);
   };
   /**
    * The tunnel a command is for: alone, the player's own; the team tunnel (TeamTowerExtension, "_t"),
@@ -5535,7 +5540,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       ctx.reply({ enId: i }, `56_5${sfx}`);
       const f = rec.cf;
       const coinsFor = (owner: PetOwner): Msg[] => {
-        floorWon(owner, f);
+        floorWon(owner, f, !!sfx);
         const coins = 10 + 2 * f;
         (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
         return [
@@ -5561,7 +5566,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       await begin(ctx, race, towerLevel(f), false, (owner) => {
         const r = sfx ? rec : towerOf(owner);
         if (r.cf === f) r.alive[i] = false;
-        floorWon(owner, f);
+        floorWon(owner, f, !!sfx);
         const coins = 10 + 2 * f;
         (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
         return [
@@ -5747,6 +5752,9 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const wc = wr.cur!;
       const best = ((wr.best ??= {})[wc.id] ??= ["#", "#", "#"]);
       best[wc.lv] = betterGrade(best[wc.lv], gr);
+      // Counted by 副本 and mode, and with SSS (the 亚比协会's 奥拉战记 tasks and 晋升考验: unions.ts).
+      tally(who.o, `fb:${wc.id}:${wc.lv}`);
+      if (gr === "SSS") tally(who.o, `fbsss:${wc.id}:${wc.lv}`);
       const coins = fbPay(wc.lv, gr);
       (who.o as { score?: number }).score = ((who.o as { score?: number }).score ?? 0) + coins;
       // The 副本's 奖章 (exchanged at its door: exchanges.ts).
@@ -6251,6 +6259,8 @@ export function installBattles(world: World, deps: BattleDeps): void {
     const pets = (o.pets ??= []);
     const inBag = pets.length < 6;
     (inBag ? pets : (o.storage ??= [])).push(caught);
+    // Counted by species (the 亚比协会's 亚比捕捉 tasks and 晋升考验: unions.ts).
+    tally(o, `catch:${caught.race}`);
     const c = Number(speciesOf(t, caught.race)?.c[0]) || 1;
     o.catchExp = (o.catchExp ?? 0) + 10 + 5 * c;
     const lv = catchLevel(o.catchExp).clv;

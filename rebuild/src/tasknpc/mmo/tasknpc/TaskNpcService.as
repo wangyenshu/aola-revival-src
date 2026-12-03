@@ -648,6 +648,13 @@ package mmo.tasknpc
             NpcTalkPanel.show(freeTalkConfig[name] as XML, npcId, iconId);
             return;
          }
+         // REBUILT: a free talk the tables lost, kept by the quests' supplement under its own name (理想职业-星际艺人's
+         // "72_starland_withClothes" …).
+         if (taskTalkConfig[name] is XML)
+         {
+            NpcTalkPanel.show(taskTalkConfig[name] as XML, npcId, iconId);
+            return;
+         }
          var hit:XMLList = FreeTalkData.TALKS.t.(@k == name);
          if (hit.length() == 0) hit = VideoTalks.FREE.t.(@k == name);
          if (hit.length() == 0)

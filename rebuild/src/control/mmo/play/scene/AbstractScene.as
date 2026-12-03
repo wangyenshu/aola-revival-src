@@ -16,6 +16,28 @@ package mmo.play.scene
          return getChildByName("background") as Sprite;
       }
 
+      /**
+       * REVIVAL: where a quest script made for a room of 2010 puts its things (theirs is backGround, renamed taskGround
+       * in the script: tools/abc_rename.py): a layer of the background moved by taskShift, set by the room's patch
+       * (ScenePatches) when the 2010 room was wider or laid out otherwise. 理想职业-星际艺人's 服装 (taskext/task326).
+       */
+      public var taskShift:Number = 0;
+
+      public function get taskGround():Sprite
+      {
+         var bg:Sprite = backGround;
+         if (bg == null) return this;
+         var l:Sprite = bg.getChildByName("revivalTaskGround") as Sprite;
+         if (l == null)
+         {
+            l = new Sprite();
+            l.name = "revivalTaskGround";
+            bg.addChild(l);
+         }
+         l.x = taskShift;
+         return l;
+      }
+
       /** The later engine's: a room drawn anew (倒立金字塔's coffin room opens) puts a new background in place of the old. */
       public function switchBackground(layer:Sprite):void
       {

@@ -92,7 +92,11 @@ package mmo.play.scene
     */
    public class ScenePatches
    {
-      private static const FLOORS:Array = [["种植园", "plantpark", "default"], ["家具店", "furnitureshop", "fromplantpark"], ["服装店", "clothesshop", "default"]];
+      // The lift's floors. 魔力工坊 and 制衣间 (the 职业 rooms of 2010, furnitureshop2 and clothesshop2) are on it too:
+      // the rooms of 2012–13 have no door to them (家具店 keeps the arrival point from 魔力工坊, fur2tofur), and
+      // their own doors lead back to these shops (RECONSTRUCTED way in).
+      private static const FLOORS:Array = [["种植园", "plantpark", "default"], ["家具店", "furnitureshop", "fromplantpark"], ["服装店", "clothesshop", "default"],
+         ["魔力工坊", "furnitureshop2", "furtofur2"], ["制衣间", "clothesshop2", "clothtocloth2"]];
 
       private static var menu:Sprite;
 
@@ -116,6 +120,11 @@ package mmo.play.scene
          "amusementpark": [[239, "我要兑换奖品", "parkExchange"]],
          "employmenttown": [[465, "职业协会！", "465_occupationMes"], [465, "职业亚比大变身！", "465_evolution"]],
          "yabiunion": [[827, "亚比协会", "827_YabiUnion"]],
+         // 联盟建设 (occupationwork/occupationworkservice, a play service of the 2013 config, and the rooms' work
+         // files of 2010): 罗伯特, 妮可 and 杰米 of the 职业 rooms.
+         "furnitureshop2": [[105, "我要参与联盟建设！", "occupation_scientist"]],
+         "clothesshop2": [[106, "我要参与联盟建设！", "occupation_dancer"]],
+         "restaurant2": [[107, "我要参与联盟建设！", "occupation_cook"]],
          // 新英雄广场 (the copy of 2014) keeps the handler of 新英雄王大赛 (activity130808/herokingsignup,
          // August 2013) but wires it to nothing: 凡凡 (1047, who stands by the 海选's flag in 六龙星系's
          // quests) offers it (RECONSTRUCTED).
@@ -235,6 +244,20 @@ package mmo.play.scene
                case "plantpark":
                   if (info.sceneName == "furnitureshop") shopThings(info);
                   lift(info);
+                  break;
+               case "furnitureshop2":
+                  robertsWorkshop(info);
+                  break;
+               case "clothesshop2":
+                  nicolesStudio(info);
+                  break;
+               case "restaurant":
+                  // 飞碟美食塔's door to 科技厨房 (restaurant2), hidden since the 职业 were taken away ("职业联盟正在
+                  // 进行改革！"): open again; its arrival point res2tores is the room's own.
+                  var et2:DisplayObject = find(info.scene, "et2", 3);
+                  if (et2 != null) et2.alpha = 1;
+                  door(info, "et2", "restaurant2", "restores2", "科技厨房");
+                  jamiesOven(info);
                   break;
                case "twinkingdom1":
                   // 双生王国's 传送飞碟 (the copy of November 2014: 主题公园, 凯撒王座, 蓝宝石要塞): the room's
@@ -677,11 +700,65 @@ package mmo.play.scene
                            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中", function(panel:*):void { panel.showPanel(); });
                      }]], "btnMolaiRoad");
                   break;
+               case "bailingstar3":
+                  // 永夜三巨头 (February 2013; its panel the copy of its re-run, 永夜三将！绝版来袭！, November 2013):
+                  // what opened it is lost; 红魔 stands in 凌云圣殿, where the three 大将 face 白灵族 in the 2012
+                  // story (RECONSTRUCTED place). The panel's 开始挑战 asks a team of two or more (联机模式).
+                  scenePet(info, 973, 700, 430, "永夜三将！绝版来袭！", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130221/yongyethreetycoon/yongyethreetycoonpanel", "mmo.activity130221.yongyethreetycoon.MainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  }, "btnYongYeThreeTycoon");
+                  break;
                case "alliance":
                   // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
                   // 天空之城 are not in this world. Its 联盟守护者 (赫提, December 2013) opens as the room
                   // asks (play.swf's SceneItemClickHandler).
                   hide(info, ["et2", "et3", "et4"]);
+                  // 联盟福利—神宠回归 (December 2013, the room's 联盟挑战回归): the button the room's code still
+                  // answers (onLeagueChallengeBack: 帝刃的净化's first film the first time, then the entrance of
+                  // 夜兰, 啸天侠 and 帝刃) is not in the March 2014 copy: 夜兰 stands there instead (RECONSTRUCTED place).
+                  scenePet(info, 1170, 560, 430, "联盟福利—神宠回归", function():void
+                  {
+                     if (inTeam("组队状态下不能进入联盟挑战回归活动哦！")) return;
+                     var lc:SceneItemClickHandler = new SceneItemClickHandler("alliance_act_20131212_drhg", SocketClient.instance.myUserName);
+                     lc.setFirstMovieResInfo(new ResourceObject("activityres/activity130808/swordchallenge/challengefirstclickmovie", "mmo.swordchallenge.movie.ChallengeFirstClickMovie"));
+                     lc.setMovieEndPanelInfo(new ResourceObject("activityres/activity131205/leaguechallengeback/entrance", "mmo.activity131205.leaguechallengeback.entrance.EntrancePanel"));
+                     lc.execute();
+                  }, "btnLeagueChallengeBack");
+                  break;
+               case "leiming1":
+                  // 炎龙之子——炎·阳！ (September 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016): what opened it
+                  // is lost; 炎·阳 stands in 雷鸣海滨, where it roamed before it met 炎飞 (RECONSTRUCTED place). Its
+                  // film the first time, then its panel.
+                  scenePet(info, 1753, 640, 380, "炎龙之子——炎·阳！", function():void
+                  {
+                     if (inTeam("组队状态下不能进行挑战哟！")) return;
+                     var openYanYang:Function = function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity130926/yanyang/yanyang", "mmo.activity130926.yanyang.YanYangMainPanel",
+                           LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData({}); });
+                     };
+                     var yk:String = "YANYANG_20130926_FIRST";
+                     if (LocalStore.getValue(yk, SocketClient.instance.myUserName)) openYanYang();
+                     else
+                     {
+                        LocalStore.setValue(yk, true, SocketClient.instance.myUserName);
+                        ShowMovieOrCartoonHelper.showMovieOrCartoon(true, "activityres/activity130926/yanyang/firstmovie", "mmo.activity130926.yanyang.StartMovie", openYanYang);
+                     }
+                  }, "btnYanYang");
+                  break;
+               case "godice4":
+                  // 希望之神—奥天 (August 2013; its panel the copy of December 2015): 帝刃 and 圣盾 call 奥天 their
+                  // 师父, and the rooms of 神兵浮岛 after 神兵圣域 are lost: 奥天 stands in 神兵圣域 (RECONSTRUCTED place).
+                  // Its film the first time, then its panel, as the later room tiles do.
+                  scenePet(info, 1716, 640, 250, "希望之神—奥天", function():void
+                  {
+                     var at:SceneItemClickHandler = new SceneItemClickHandler("godice4_act_20130829_aotian", SocketClient.instance.myUserName);
+                     at.setFirstMovieResInfo(new ResourceObject("activityres/activity130829/aotian/firstmovie", "mmo.activity130829.aotian.movie.FirstMovie"));
+                     at.setMovieEndPanelInfo(new ResourceObject("activityres/activity130829/aotian/aotianmain", "mmo.activity130829.aotian.main.AotianMain"));
+                     at.execute();
+                  }, "btnAotian");
                   break;
                case "interstellar":
                   // 星际圈 (the copy of 2017): its 兵团基地 (corpsscene3, of 2017) is not in this world.
@@ -714,6 +791,14 @@ package mmo.play.scene
                case "aolatree":
                   for each (var hn:String in ["threeHerosBtn", "btnHistoryComic"]) takeOver(info, hn, showHistoryComic);
                   for each (var wn:String in ["btnBallWish", "btnWish"]) takeOver(info, wn, showBallWish);
+                  // 唤醒回忆！对决炼狱战狮！ (April 2013, 奥拉之树's activity "aolatree_act_20130425_fightlion"; its panel
+                  // the copy of January 2014): the room's tile is lost; 炼狱战狮 stands by the tree (RECONSTRUCTED
+                  // place). Its panel's 去超进化 opens 圣石计划！炼狱战狮超进化！ (炼狱狮王).
+                  scenePet(info, 1538, 280, 410, "唤醒回忆！对决炼狱战狮！", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130418/fightlion/fightlion", "mmo.activity130418.fightlion.FightLionMainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  }, "btnFightLion");
                   break;
             }
          }
@@ -825,7 +910,7 @@ package mmo.play.scene
       }
 
       /** The quest steps 亚瑟 (147) answers at his button in 蓝宝石要塞 (talk keys 147_<step>_bluesquare). */
-      private static const ARTHUR_STEPS:Array = [940, 946, 949, 951, 976, 978, 987];
+      private static const ARTHUR_STEPS:Array = [940, 946, 949, 951, 976, 978, 987, 1623];
 
       /**
        * 骑士团长亚瑟's talk: his greeting of January 2012 (4399's video 奥拉大决战); its button is the revival's weekly
@@ -851,7 +936,8 @@ package mmo.play.scene
       {
          var npc:Object = npcService();
          if (npc == null) return;
-         // 奥拉星反击战, 潜入达斯特要塞, 扑朔迷离的地图 and 奥拉大决战 report to him here: while such a step is being done, its talk.
+         // 奥拉星反击战, 潜入达斯特要塞, 扑朔迷离的地图 and 奥拉大决战 report to him here, and 萨鲁奇's gift comes to him
+         // (周年庆的礼物, 1623): while such a step is being done, its talk.
          var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
          for each (var step:int in ARTHUR_STEPS)
          {
@@ -1219,6 +1305,88 @@ package mmo.play.scene
        * 500,450, under the 彩虹泡泡珠 table, which take the clicks. While the step is being done they lie on free
        * floor nearby (650,380 and 440,380).
        */
+      /**
+       * 魔力工坊 while 理想职业-机工魔导师 (300) is being done: its script (taskext/task300, moved here from the 家具店)
+       * has its own 罗伯特 (70, under his 滑轮, then by the 科技组装机); the room's 罗伯特 of 联盟建设 (105) stands aside
+       * until the quest is done (RECONSTRUCTED).
+       */
+      private static function robertsWorkshop(info:SceneInfo):void
+      {
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         var npcs:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
+         if (ts == null || npcs == null || !ts.isUserTaskDoing(300)) return;
+         npcs.removeNpcFromScene(105);
+         var done:Function = function(e:TaskEvent):void
+         {
+            if (SceneManager.getInstance().loadedSceneInfo != info)
+            {
+               TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+               return;
+            }
+            if (e.params == null || e.params.t == null || int(e.params.t.taskId) != 300) return;
+            TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+            npcs.addNpcToScene(105, 1, 0, 350, 200);
+         };
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+      }
+
+      /**
+       * 理想职业-太空料理师's oven (taskext/task315, made for the 飞碟美食塔 of 2010): one of its four stones (stone4)
+       * lies where the room of 2011 has its plants over the players (the layer "overlap"), and the bar below: while
+       * that step (319) is being done the plants take no clicks.
+       */
+      private static function jamiesOven(info:SceneInfo):void
+      {
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         var over:DisplayObjectContainer = find(info.scene, "overlap", 3) as DisplayObjectContainer;
+         if (ts == null || over == null) return;
+         var update:Function = function(e:* = null):void
+         {
+            if (SceneManager.getInstance().loadedSceneInfo != info)
+            {
+               TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_ADD, update);
+               TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, update);
+               return;
+            }
+            var free:Boolean = !ts.isUserTaskDoing(319);
+            over.mouseEnabled = free;
+            over.mouseChildren = free;
+         };
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_ADD, update);
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_FINISH, update);
+         update();
+      }
+
+      /**
+       * 制衣间 while 理想职业-星际艺人 (326) is being done: its script (taskext/task326, moved here from the 服装店 of 2010,
+       * which was wider) has its own 妮可 (71); the room's 妮可 of 联盟建设 (106) stands aside until the quest is done,
+       * and the 服装's things, laid out for the 2010 room (x 690–1100), are moved left to stand in this one
+       * (taskGround, RECONSTRUCTED place).
+       */
+      private static function nicolesStudio(info:SceneInfo):void
+      {
+         var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+         var npcs:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
+         var scene:AbstractScene = info.scene as AbstractScene;
+         if (scene != null) scene.taskShift = -NICOLE_SHIFT;
+         if (ts == null || npcs == null || !ts.isUserTaskDoing(326)) return;
+         npcs.removeNpcFromScene(106);
+         var done:Function = function(e:TaskEvent):void
+         {
+            if (SceneManager.getInstance().loadedSceneInfo != info)
+            {
+               TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+               return;
+            }
+            if (e.params == null || e.params.t == null || int(e.params.t.taskId) != 326) return;
+            TaskEventDispatcher.instance.removeEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+            npcs.addNpcToScene(106, 1, 0, 430, 290);
+         };
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_FINISH, done);
+      }
+
+      private static const NICOLE_SHIFT:Number = 300;
+
       private static function shopThings(info:SceneInfo):void
       {
          var scene:SceneBase = info.scene as SceneBase;

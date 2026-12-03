@@ -16,10 +16,12 @@
 
 import type { World, XtContext } from "./server.ts";
 import { APOC_SKILL_STONES } from "./apocstars.ts";
+import { LEAGUE_SKILL_STONES } from "./leaguechallenge.ts";
 import { inFight } from "./fighting.ts";
 import { expToNext, learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
 import { BUFF_ROUNDS, gainExp, type Msg } from "./battle.ts";
 import { NATURE_NAMES } from "./pmdata.ts";
+import { tally } from "./tally.ts";
 
 /** Wins left of the items that work over the next battles. */
 export interface Boosts {
@@ -98,6 +100,8 @@ const SKILL_STONES: Record<number, [number, number, number]> = {
   649: [372, 2226, 60], 650: [373, 6215, 60], 651: [374, 9223, 60], 652: [375, 3221, 60], 657: [592, 8257, 40],
   // 天启七星's (July–September 2014; the later PetStoneData, apocstars.ts).
   ...APOC_SKILL_STONES,
+  // 联盟挑战回归's (December 2013; the later PetStoneData, leaguechallenge.ts): 永夜轮舞曲, 七重天堂.
+  ...LEAGUE_SKILL_STONES,
 };
 
 /** Every item this file knows (the 道具 page shows the bag's items of types 5 and 7). */
@@ -305,6 +309,8 @@ export function installPetItems(world: World, deps: PetItemDeps): void {
     const num = Math.max(1, Math.min(Number(ctx.params.num) | 0 || 1, bag[String(ii)], 999));
     const r = applyPetItems(t, o, ii, pet, num);
     if (!r.ok) return reply(0, r.msg);
+    // 学习力果实 eaten: counted for the 亚比协会's tasks (unions.ts).
+    if (EV_FRUITS[ii] !== undefined) tally(o, "evfruit", r.used);
     const left = bag[String(ii)] - r.used;
     if (left > 0) bag[String(ii)] = left;
     else delete bag[String(ii)];

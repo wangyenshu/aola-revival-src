@@ -140,7 +140,8 @@ package mmo.taskextmanager
          }
          var info:Object = SceneManager.getInstance().loadedSceneInfo;
          if (info == null) return;
-         for each (var e:Object in sceneExts(info.sceneName))
+         // The scene table's rows for any room (nm="*": task1909's 动物园 step, in one's own home) too.
+         for each (var e:Object in sceneExts(info.sceneName).concat(sceneExts("*")))
          {
             if (running[e.file] != null || !needInit(ITaskService(ts), e)) continue;
             var leader:int = int(String(e.file).replace(/\D/g, ""));

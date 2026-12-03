@@ -245,6 +245,13 @@ export const WILD_DROPS: Record<string, Record<number, [number, number]>> = {
   // 沃尔特的水怪！闪光的真相's 光片鱼 (59; its step 246 wants three): "与电击河豚或霹雳河豚对战获得" (its panel): the
   // 霹雳河豚 of the 沉船遗迹, the 电击河豚 being no longer wild in 2013 (one a win: RECONSTRUCTED).
   woerte4: { 18: [59, 1] },
+  // 理想职业-机工魔导师's 黑玄石 (56, "生产材料，小石怪系列亚比掉落"; its step 304 wants one): 小石怪 of 流沙区域, 震天石人 of
+  // 新世界. 理想职业-太空料理师's 常青藤 (58, "生产材料，小角虫系列亚比掉落"; step 317 wants two): 小角虫 of 连接藤蔓, 木角虫 of
+  // 原始林地 (one a win: RECONSTRUCTED). Their other things are gathered (炎冰, 硬树胶, 雪盐, 阳光果, 电火石) or 乌拉's 人鱼之泪.
+  suolide2: { 34: [56, 1] },
+  suolide4: { 36: [56, 1] },
+  siwude2: { 40: [58, 1] },
+  siwude3: { 41: [58, 1] },
   feier1: { 13: [78, 1], 46: [78, 1] },
   bite1: { 76: [125, 1] },
   bite3: { 77: [125, 1] },
