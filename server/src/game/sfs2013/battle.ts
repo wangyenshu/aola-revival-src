@@ -345,6 +345,11 @@ export interface Battle {
     downEvery?: { every: number; stats: StatKey[]; delta: number };
     /** 辉刃艾恩's 浴火重生: once it came back (Fighter.revive used), this much 体力 back at each round's end. */
     reviveHeal?: number;
+    /**
+     * 冰罗皇 (duoduoluo.ts): every `every` rounds `frac` of its most 体力 back, and the player's 亚比 stopped the
+     * next round when `rest` ("每5回合回复1/5最大体力值并令对方停止行动1回合"); `heal: false` (its 冰印) only stops it.
+     */
+    healEvery?: { every: number; frac: number; rest?: boolean; heal?: boolean };
   };
   /**
    * What each 亚比 of a side comes out with, the whole battle: stages (瞳灵's 战斗祝福: 背包亚比…等级+1),
@@ -4044,6 +4049,14 @@ export class BattleEngine {
       const de = b.boss.downEvery;
       if (de && round % de.every === 0 && b.mine.pet.hp > 0) this.stage(b.mine, b.wild, de.stats, de.delta, lineOf.get(b.mine)!);
       if (b.boss.reviveHeal && b.wild.revive === false) gain(b.wild, b.boss.reviveHeal, `${foe}恢复了体力！`);
+      const he = b.boss.healEvery;
+      if (he && round % he.every === 0) {
+        if (he.heal !== false) gain(b.wild, b.wild.stats[0] * he.frac, `${foe}凝聚冰之力量，恢复了体力！`);
+        if (he.rest && b.mine.pet.hp > 0) {
+          b.mine.rest = Math.max(b.mine.rest, 1);
+          lineOf.get(b.mine)!.push(`${petName(this.t, b.mine)}下回合停止行动！`);
+        }
+      }
       const ue = b.boss.upEvery;
       if (ue && round % ue.every === 0) {
         lineOf.get(b.wild)!.push(`${foe}${ue.words}`);

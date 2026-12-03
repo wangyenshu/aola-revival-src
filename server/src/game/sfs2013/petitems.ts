@@ -17,6 +17,7 @@
 import type { World, XtContext } from "./server.ts";
 import { APOC_SKILL_STONES } from "./apocstars.ts";
 import { LEAGUE_SKILL_STONES } from "./leaguechallenge.ts";
+import { rebornAs } from "./superevo.ts";
 import { inFight } from "./fighting.ts";
 import { expToNext, learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
 import { BUFF_ROUNDS, gainExp, type Msg } from "./battle.ts";
@@ -93,6 +94,13 @@ const EVO_STONES: Record<number, [number, number]> = {
   // LATER: 球球小黑进化石 (June 2014, deepsea.ts): "可以将小黑进化为球球小黑".
   1342: [2105, 2117],
 };
+/**
+ * LATER: stones whose evolution is a 超进化's (the 亚比 back at level 1, its 学习力 cleared: superevo.ts rebornAs):
+ * 伊乐进化石 (January 2014, lightdragon.ts), "可以使伊乐进化成圣•天伊。进化后的亚比学习力清零，等级为1级。"
+ */
+const REBIRTH_STONES: Record<number, [number, number]> = {
+  1039: [1884, 1896],
+};
 /** 2013 PetStoneData: SkillStone(item, race, skill, levelLimit). */
 const SKILL_STONES: Record<number, [number, number, number]> = {
   617: [1296, 10284, 40], 618: [1298, 11297, 40], 619: [1300, 13262, 40], 622: [1309, 17260, 40], 623: [1307, 19065, 40],
@@ -108,7 +116,7 @@ const SKILL_STONES: Record<number, [number, number, number]> = {
 export const PET_ITEM_IDS: number[] = [
   ...Object.keys(HP_ITEMS), ...Object.keys(PP_ITEMS), ...CURES, ...Object.keys(STARTER_EXP), ...Object.keys(FRUIT_EXP),
   ...Object.keys(EV_FRUITS), ...Object.keys(FORGET), 523, 63, 65, 66, 193, 220, LEVEL_FRUIT, ...Object.keys(NATURE_SETS),
-  ...Object.keys(BUFF_ITEMS), ...Object.keys(BOOST_ITEMS), ...Object.keys(EVO_STONES), ...Object.keys(SKILL_STONES),
+  ...Object.keys(BUFF_ITEMS), ...Object.keys(BOOST_ITEMS), ...Object.keys(EVO_STONES), ...Object.keys(REBIRTH_STONES), ...Object.keys(SKILL_STONES),
 ].map(Number);
 
 /** The first race of a 亚比's line (its evolution chain), or its own. */
@@ -230,6 +238,14 @@ export function applyPetItem(t: PetTables, o: PetItemOwner, ii: number, pet: Pet
     const [i, add] = BUFF_ITEMS[ii];
     pet.buff = { i, add };
     return { ok: true, msg: `${name}的下一场战斗中，前${BUFF_ROUNDS}回合${STAT_NAMES[i]}提升${add}点！（不能用在和其他奥拉的亚比的对战中）` };
+  }
+  const reborn = REBIRTH_STONES[ii];
+  if (reborn) {
+    const [from, to] = reborn;
+    if (pet.race !== from) return no(`只有${nameOf(t, from)}才可以使用这块进化石哦！`);
+    if (!speciesOf(t, to)) return no("这块进化石现在还不能使用。");
+    rebornAs(t, pet, to);
+    return { ok: true, msg: `${name}进化成了${nameOf(t, to)}！`, raceChanged: true };
   }
   const evo = EVO_STONES[ii];
   if (evo) {

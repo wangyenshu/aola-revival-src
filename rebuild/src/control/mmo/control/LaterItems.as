@@ -54,6 +54,10 @@ package mmo.control
          // 炎龙之子——炎·阳！ (September 2013, yanyang.ts): 炎之能量, for its 祝福 (the live table's row); its icon
          // item/view859.
          [859, "炎之能量", 9, 0, 0, 999, 10, false, true, 9999, "在“满级大抽奖”中获得，可用于炎阳挑战。"],
+         // 冰龙之子——冰罗皇 (December 2013, duoduoluo.ts): 冰印 (the live table's row); its icon item/view994.
+         [994, "冰印", 9, 0, 1, 999, 10, false, true, 9999, "冰龙之子-冰罗皇活动中获得"],
+         // 光龙之子——圣·天伊 (January 2014, lightdragon.ts): 伊乐进化石 (the live table's row); its icon item/view1039.
+         [1039, "伊乐进化石", 7, 0, 0, 999, 0, false, false, 9999, "可以使伊乐进化成圣•天伊。进化后的亚比学习力清零，等级为1级。"],
          // 幻象格杀者's (September 2013; casekill.ts): 战胜5次 (or 60 星币), its icon item/view855.
          [855, "原界剥离技能石", 9, 0, 0, 999, 10, false, true, 9999, "战胜幻象格杀者5次获得的技能石。"],
          // 联盟挑战回归's 技能石 (December 2013; leaguechallenge.ts), as the later table has them; their icons
@@ -129,7 +133,7 @@ package mmo.control
       ];
 
       /** The later PetStoneData's EvolutionStone (item, from, to), into the 2013 EVOLUTION_DATA (petitems.ts has the same). */
-      private static const EVOLUTIONS:Array = [[1342, 2105, 2117]];
+      private static const EVOLUTIONS:Array = [[1342, 2105, 2117], [1039, 1884, 1896]];
 
       /**
        * 天启七星's and 联盟挑战回归's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013

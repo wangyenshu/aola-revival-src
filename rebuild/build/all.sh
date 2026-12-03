@@ -187,6 +187,32 @@ mkdir -p "$W/activityres/activity130926/yanyang"
 python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename SimpleCustomLoader=SimpleCLLoader --rename ShowBonusHelper=LaterBonusShow \
   --note "activity130926 yanyang: ServiceContainer -> LaterServices, SimpleCustomLoader -> SimpleCLLoader, ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
   "$(art activityres/activity130926/yanyang/yanyang.swf)" "$W/activityres/activity130926/yanyang/yanyang.swf%3F1210"
+# 影龙之子——帝卡降临 (October 2013; its panel the copy of June 2016) starts 卡皮特's 伤害挑战 with the later
+# IPetFight.hurtFight(false, start), as 剑圣太白's does, after switchFightMode(FightMode.NO_FIGHT_BONUS_PANEL), a mode
+# the 2013 FightMode lacks (NORMAL: the revival's switchFightMode changes nothing); its panel asks the later IBuffCache of
+# ServiceContainer (LaterServices hands out LaterBuffCache, play.swf's).
+mkdir -p "$W/activityres/activity131017/kapitechallenge"
+python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode --rename NO_FIGHT_BONUS_PANEL=NORMAL --rename ServiceContainer=LaterServices \
+  --note "activity131017 kapitechallenge: IPetFight.hurtFight -> switchFightMode, FightMode.NO_FIGHT_BONUS_PANEL -> NORMAL, ServiceContainer -> LaterServices (aola-revival)" \
+  "$(art activityres/activity131017/kapitechallenge/kapitechallenge.swf)" "$W/activityres/activity131017/kapitechallenge/kapitechallenge.swf%3F1210"
+# 冰龙之子——冰罗皇 (December 2013; its main panel the copy of June 2016) asks the later IBuffCache of ServiceContainer
+# (LaterServices: LaterBuffCache), shows its eggs with the later ShowBonusHelper.showBonus of one argument
+# (LaterBonusShow), opens its panels with SimpleCustomLoader.loadSingleRes (SimpleCLLoader) and locks the screen with
+# ProgressFullSprite.lockScreen (show); its 收集冰印 game locks it too.
+mkdir -p "$W/activityres/activity131226/duoduoluochallenge"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename ShowBonusHelper=LaterBonusShow --rename SimpleCustomLoader=SimpleCLLoader \
+  --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131226 duoduoluochallenge mainpanel: ServiceContainer -> LaterServices, ShowBonusHelper -> LaterBonusShow, SimpleCustomLoader -> SimpleCLLoader, play.swf's; ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131226/duoduoluochallenge/mainpanel.swf)" "$W/activityres/activity131226/duoduoluochallenge/mainpanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131226 duoduoluochallenge duoduoluo_inter: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131226/duoduoluochallenge/duoduoluo_inter.swf)" "$W/activityres/activity131226/duoduoluochallenge/duoduoluo_inter.swf%3F1210"
+# 光龙之子——圣·天伊 (January 2014; its panels the copy of December 2014) asks the later IBuffCache of ServiceContainer
+# (LaterServices: LaterBuffCache) and shows its egg and stone with the later ShowBonusHelper.showBonus (LaterBonusShow).
+mkdir -p "$W/activityres/activity140109/lightdragonsunyile"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity140109 lightdragonsunyile: ServiceContainer -> LaterServices, ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
+  "$(art activityres/activity140109/lightdragonsunyile/yilechallengemain.swf)" "$W/activityres/activity140109/lightdragonsunyile/yilechallengemain.swf%3F1210"
 for f in leiting/mainpanel wanjun/mainpanel; do
   python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename lockScreen=show --rename unlockScreen=close \
     --note "activity131128 $f: ServiceContainer -> LaterHub, ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \

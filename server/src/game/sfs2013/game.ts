@@ -82,6 +82,9 @@ import { installYongYe, type YongYeRec } from "./yongye.ts";
 import { installLion, type LionRec } from "./lion.ts";
 import { installAotian } from "./aotian.ts";
 import { YANYANG_ITEM_ROWS, installYanYang, type YanYangRec } from "./yanyang.ts";
+import { installKapite, type KapiteRec } from "./kapite.ts";
+import { DUODUOLUO_ITEM_ROWS, installDuoduoluo, type DuoduoluoRec } from "./duoduoluo.ts";
+import { LIGHTDRAGON_ITEM_ROWS, installLightDragon, type LightDragonRec } from "./lightdragon.ts";
 import { installDomain, type DomainRec } from "./domain.ts";
 import { installAolaFight, type AolaFightRec } from "./aolafight.ts";
 import { installMagicClass, type MagicClassRec } from "./magicclass.ts";
@@ -233,6 +236,12 @@ export interface UserRecord {
   aotian?: number;
   /** 炎龙之子——炎·阳！ (yanyang.ts): the three beaten, the 祝福 had. */
   yanyang?: YanYangRec;
+  /** 影龙之子——帝卡降临 (kapite.ts): the 考验 passed, the 祝福, 影龙之身's tries today. */
+  kapite?: KapiteRec;
+  /** 冰龙之子——冰罗皇 (duoduoluo.ts): the challenges passed, the 冰印 used, 冰龙态's tries, the game's rest. */
+  duoduoluo?: DuoduoluoRec;
+  /** 光龙之子——圣·天伊 (lightdragon.ts): the egg bought, the challenges passed, the partners, 光龙态's tries. */
+  lightdragon?: LightDragonRec;
   /** 时空隧道's wins by floor (battle.ts; 莫奈的强者之路's 试炼). */
   towerWins?: Record<string, number>;
   /** What has been done, counted (tally.ts: the 亚比协会's tasks wait for a count to grow). */
@@ -788,7 +797,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS, DUODUOLUO_ITEM_ROWS, LIGHTDRAGON_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1977,6 +1986,12 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installAotian(world, { load: me, save: (o) => save(o as UserRecord) });
   // 炎龙之子——炎·阳！ (September 2013): yanyang.ts.
   installYanYang(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 影龙之子——帝卡降临 (October 2013): kapite.ts.
+  installKapite(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
+  // 冰龙之子——冰罗皇 (December 2013): duoduoluo.ts.
+  installDuoduoluo(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
+  // 光龙之子——圣·天伊 (January 2014): lightdragon.ts.
+  installLightDragon(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime(), rng: Math.random });
   // 时钟大殿's three clocks and 泽秒's 进化 into 泽时: clockstar.ts.
   installClockStar(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime() });
 

@@ -727,6 +727,40 @@ package mmo.play.scene
                      lc.execute();
                   }, "btnLeagueChallengeBack");
                   break;
+               case "newheroking12":
+                  // 光龙之子——圣·天伊 (January 2014, 六龙 of 新英雄王大赛; its panels the copy of December 2014): what opened it
+                  // is lost; 圣·天伊 stands on 璇光空间's platform, by its 光龙 circle (RECONSTRUCTED place). Its entrance: 伊乐亚比蛋, 获得伊乐
+                  // (伊乐's own activity) and 开始挑战.
+                  scenePet(info, 1896, 450, 260, "光龙之子——圣·天伊", function():void
+                  {
+                     if (inTeam("组队状态下不能参加伊乐第三态挑战哦")) return;
+                     SimpleCustomLoader.loadSingleResource("activityres/activity140109/lightdragonsunyile/yilechallengemain", "mmo.activity140109.lightdragonsunyile.challengemain.LDSYileChallengeMain",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  }, "btnLightDragon");
+                  break;
+               case "newheroking14":
+                  // 冰龙之子——冰罗皇 (December 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016, which plays its
+                  // film the first time itself): what opened it is lost; 多多罗 stands in 玄冰大陆, under the 冰龙
+                  // (RECONSTRUCTED place).
+                  scenePet(info, 1872, 500, 430, "冰龙之子——冰罗皇", function():void
+                  {
+                     if (inTeam("组队状态下不能参与活动！")) return;
+                     SimpleCustomLoader.loadSingleResource("activityres/activity131226/duoduoluochallenge/mainpanel", "mmo.activity131226.duoduoluochallenge.panel.MainPanel",
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData(null); });
+                  }, "btnDuoduoluo");
+                  break;
+               case "newheroking0":
+                  // 影龙之子——帝卡降临！！ (October 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016): what opened it
+                  // is lost; 卡皮特 stands in 新英雄广场 (RECONSTRUCTED place). Its film the first time, then its panel.
+                  scenePet(info, 1776, 200, 440, "影龙之子——帝卡降临！！", function():void
+                  {
+                     if (inTeam("组队状态下不能参与“影龙之子--帝卡”挑战哦！")) return;
+                     var kp:SceneItemClickHandler = new SceneItemClickHandler("newheroking0_act_20131017_dika", SocketClient.instance.myUserName);
+                     kp.setFirstMovieResInfo(new ResourceObject("activityres/activity131017/kapitechallenge/firstmovie", "mmo.activity131017.kapitechallenge.FirstMovie"));
+                     kp.setMovieEndPanelInfo(new ResourceObject("activityres/activity131017/kapitechallenge/kapitechallenge", "mmo.activity131017.kapitechallenge.KapiteChallenge"));
+                     kp.execute();
+                  }, "btnKapite");
+                  break;
                case "leiming1":
                   // 炎龙之子——炎·阳！ (September 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016): what opened it
                   // is lost; 炎·阳 stands in 雷鸣海滨, where it roamed before it met 炎飞 (RECONSTRUCTED place). Its

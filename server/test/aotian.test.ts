@@ -45,7 +45,7 @@ function setup() {
     }
     return { ok: true, foe: foe.pmSView.raceId ?? foe.raceId, level: foe.pmSView.lv as number, end: all.find(([c]) => c === "2403")?.[1] as Record<string, any> | undefined };
   };
-  /** A lead of a type that beats the foe (金刚虎王 for 霸羽灵者, 终结兔 for 奥天). */
+  /** A lead of a type that beats the foe (金刚虎王 for 霸羽灵者, 终结兔 for 奥天, 万王圣麒麟 for 帝刃). */
   const lead = (race: number) => {
     const q = makePet(tables, race, 100, "d", 1, "坦率");
     q.iv = [31, 31, 31, 31, 31, 31];
@@ -96,6 +96,7 @@ test("奥天: each for 星币 (120, 180, 250: its egg); too few 星币", async (
 
 test("奥天: 帝刃 and 圣盾 a team's battle (alone, the first of them)", async () => {
   const s = setup();
+  s.lead(2150);
   const f = await s.fight("130830AT_brother");
   assert.equal(f.ok, true);
   assert.equal(f.level, AOTIAN.brothers[0].level);

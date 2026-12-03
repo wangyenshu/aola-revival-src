@@ -26,7 +26,10 @@ package mmo.pm.service
       private var _customData:PMCustomData = null;
       /** The PMDataMap's own object: rows added later are found by getPM. */
       private var pmRows:Object = {};
-      private static const BOSS_FORMS:Array = [41257, 41248, 41259, 41267];
+      private static const BOSS_FORMS:Array = [41257, 41248, 41259, 41267,
+         // 光龙之子——圣·天伊's partners (activity140109/lightdragonsunyile, LDSYL_Config: 炎·阳, 卡皮特, 明王, 多多罗; 炎王,
+         // 帝卡, 斗罗明王, 冰罗皇; their 龙态), named in its battle (myAiNameArr).
+         31753, 21776, 31824, 31872, 41754, 41777, 41825, 41873, 51754, 51777, 51825, 51873];
       /** The base numbers of each race (PMTables columns 4–9: 体力 … 速度), for getOperationPM. */
       private var baseStats:Object = {};
       /** The later IPMService's namespace: its getOperationPM is called in it. */
@@ -55,7 +58,7 @@ package mmo.pm.service
          }
          catch (e:Error) { RLog.error("PMService tables", e); }
          // Boss forms panels name by variant * 10000 + species (施瓦辛格's helpers 41257, 41248, 41259,
-         // 41267: activity121101/schwarzenegger): the rows of their species.
+         // 41267: activity121101/schwarzenegger; 圣·天伊's partners): the rows of their species.
          for each (var v:int in BOSS_FORMS)
          {
             var base:Object = pmRows[String(v % 10000)];
