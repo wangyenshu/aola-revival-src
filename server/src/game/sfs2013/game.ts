@@ -138,6 +138,7 @@ import { SANGUO1_ITEM_ROWS, installSanguo1 } from "./sanguo1.ts";
 import { installCreateWorld, type CreateWorldRec } from "./createworld.ts";
 import { STORM_ITEM_ROWS, installStormDragon, type StormDragonRec } from "./stormdragon.ts";
 import { installLongRen, type LongRenRec } from "./longren.ts";
+import { installOutOfPrint, type OutOfPrintRec } from "./outofprintpet.ts";
 import { installSevenDragon } from "./sevendragon.ts";
 import { installSpacetimeDragon, type SpacetimeDragonRec } from "./spacetimedragon.ts";
 import { installFateDoll } from "./fatedoll.ts";
@@ -308,6 +309,7 @@ export interface UserRecord {
   createWorld?: CreateWorldRec;
   stormDragon?: StormDragonRec;
   longRen?: LongRenRec;
+  outOfPrint?: OutOfPrintRec;
   /** 神龙重现 (sevendragon.ts): 1 七星神龙 called, 2 its 终极挑战 won. */
   sevenDragon?: number;
   /** 时空巨龙 (June 2014): spacetimedragon.ts. */
@@ -2090,6 +2092,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installStormDragon(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
   // 龙刃 (December 2013, 光翼联盟's room): 神兵合体 of 帝刃 and 七星神龙.
   installLongRen(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 绝版狂欢 (July 2013, 欢乐岛): 飞飞龙 and five more 绝版亚比 for food.
+  installOutOfPrint(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // 神龙重现's 七星神龙 (August 2013, 盘龙池).
   installSevenDragon(world, { load: me, save: (o) => save(o as UserRecord) });
   // 时空巨龙 (June 2014, 深海秘境).

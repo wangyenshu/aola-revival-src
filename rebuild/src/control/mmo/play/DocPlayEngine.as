@@ -75,6 +75,7 @@ package mmo.play
    import mmo.common.simplemoviehelper.ShowCartoonHelper;
    import mmo.interfaces.pet.fight.LaterFunctionPermit;
    import mmo.interfaces.notify.LaterNotifyService;
+   import mmo.interfaces.notify.LaterMessageType;
    import mmo.interfaces.task.config.OpenReviewTaskConfig;
    import mmo.common.act_operation.ImperialSecretHelper;
    import mmo.common.utils.tips.LaterTipsMgr;
@@ -408,7 +409,7 @@ package mmo.play
          var bt44:PetButton_341442;
          var bt45:PetButton_341664;
          var r75:LaterFunctionPermit;
-         var r76:LaterNotifyService;
+         var r76:LaterNotifyService, r76b:LaterMessageType;
          // 双生进化's (January 2014): the later PetClient3 (checkHavePets).
          var r77:PetClient3;
          // 擎空's 双生机甲's (January 2014) RangeUtil.

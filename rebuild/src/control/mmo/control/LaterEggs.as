@@ -190,7 +190,14 @@ package mmo.control
          [623, "白虎亚比蛋", 0],
          [387, "玄武亚比蛋", 0],
          // 灵兽宫主's (March 2013, lingshou.ts): "可以借助星币的力量获得苍穹圣龙亚比蛋" (of 苍穹圣龙 itself).
-         [1479, "苍穹圣龙亚比蛋", 0]
+         [1479, "苍穹圣龙亚比蛋", 0],
+         // 绝版狂欢's (July 2013, outofprintpet.ts): five of its six (小铃铛's is in the table), named after the 亚比
+         // they hatch, as above (火云牛斗士's of 圈圈牛).
+         [187, "小雪鹿亚比蛋", 0],
+         [1174, "蓬蓬松鼠亚比蛋", 0],
+         [1355, "飞飞龙亚比蛋", 0],
+         [412, "圈圈牛亚比蛋", 0],
+         [761, "哈根拳手亚比蛋", 0]
       ];
 
       public static function install():void

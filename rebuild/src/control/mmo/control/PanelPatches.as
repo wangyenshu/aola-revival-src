@@ -131,6 +131,26 @@ package mmo.control
             kingDoor(c);
             return;
          }
+         if (cls == OUT_OF_PRINT_BEGIN)
+         {
+            done[c] = true;
+            // Its 开始收集食物！ carries the 最后一周 badge of December 2016 (its star and words, the last two parts).
+            var can:DisplayObjectContainer = c.getChildByName("mccanplay") as DisplayObjectContainer;
+            if (can != null && can.numChildren == 22)
+            {
+               hide(can.getChildAt(20));
+               hide(can.getChildAt(21));
+            }
+            else RLog.log("panel patch: 绝版狂欢's 开始 is not as kept");
+            return;
+         }
+         if (cls == OUT_OF_PRINT_BAR)
+         {
+            done[c] = true;
+            try { outOfPrintBar(c); }
+            catch (err2:Error) { RLog.error("panel patch " + cls, err2); }
+            return;
+         }
          if (cls.indexOf("mmo.activity121122.") != 0) return;
          var p:Array = PANELS[cls] as Array;
          if (p == null) return;
@@ -239,6 +259,55 @@ package mmo.control
        * there (btnGo_<room>). The rooms of the 圣王 (yinhun … chaosdragon) are lost with their config:
        * those ways go; 万王之殿 and 蓝宝乐园's stay. The films come as their icons are clicked.
        */
+      /**
+       * 绝版狂欢's bars (activity130704/outofprintpet, the copy of December 2016): the fifth shows and names 圣诞迷猴, the
+       * 亚比 of that December; its 带回家 panel still names the one of 2013, 火云牛斗士, whose egg it gives
+       * (outofprintpet.ts). Its picture (the bar's 13th part) and name (24th) are 火云牛斗士's: its big picture
+       * (peticon …_L) and its name, drawn as the others.
+       */
+      private static const OUT_OF_PRINT_BAR:String = "mmo.activity130704.outofprintpet.ui::UiPanel";
+      private static const OUT_OF_PRINT_BEGIN:String = "mmo.activity130704.outofprintpet.panel::OPPBeginPanel";
+
+      private static function outOfPrintBar(c:DisplayObjectContainer):void
+      {
+         if (c.numChildren != 44)
+         {
+            RLog.log("panel patch: 绝版狂欢's bars have " + c.numChildren + " parts, not 44");
+            return;
+         }
+         var pic:DisplayObject = c.getChildAt(12);
+         var title:DisplayObject = c.getChildAt(23);
+         var box:Rectangle = pic.getBounds(c);
+         var tb:Rectangle = title.getBounds(c);
+         hide(pic);
+         hide(title);
+         var holder:Sprite = new Sprite();
+         holder.mouseEnabled = holder.mouseChildren = false;
+         c.addChildAt(holder, c.getChildIndex(pic) + 1);
+         var icon:PetIconContainer = RIcon.container(414, PetIconType.LARGE, false);
+         holder.addChild(icon);
+         icon.addEventListener(PetIconEvent.ON_ICON_LOADED, function(ev:Event):void
+         {
+            var ib:Rectangle = icon.getBounds(icon);
+            if (ib.width < 1 || ib.height < 1) return;
+            var k:Number = Math.min(box.width / ib.width, box.height / ib.height);
+            icon.scaleX = icon.scaleY = k;
+            icon.x = box.x + box.width / 2 - (ib.x + ib.width / 2) * k;
+            icon.y = box.bottom - ib.bottom * k;
+         });
+         icon.startLoad();
+         var t:TextField = new TextField();
+         t.defaultTextFormat = new TextFormat("黑体", 13, 0xFFF100, true);
+         t.autoSize = "left";
+         t.selectable = false;
+         t.mouseEnabled = false;
+         t.text = "火云牛斗士";
+         t.filters = [new GlowFilter(0x6B2A00, 1, 3, 3, 8)];
+         t.x = tb.x + (tb.width - t.width) / 2;
+         t.y = tb.y + (tb.height - t.height) / 2;
+         c.addChildAt(t, c.getChildIndex(title) + 1);
+      }
+
       private static const KING_DOOR:String = "mmo.scene.kingepic.transdoor::TransDoorPanel";
       private static const KING_ROOMS_LOST:RegExp = /^btnGo_(yinhun|xiong|yechen|huyue|kuangshi|baize|dragonking|snowbao|fightdragon|jiuwei|chaosdragon)$/;
 

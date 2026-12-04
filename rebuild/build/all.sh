@@ -256,6 +256,15 @@ python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater --rename FIGHTLION
   --rename mmo.interfaces.notify:INotifyService=mmo.interfaces.notify:LaterNotify \
   --note "activity130418 fightlion: ResScheduler -> ResLater, ServiceContainer -> LaterServices, INotifyService -> LaterNotify, play.swf's; MessageType.FIGHTLION_NOTIFY -> LIGHT_MAGIC_HOUSE_CDUP (aola-revival)" \
   "$(art activityres/activity130418/fightlion/fightlion.swf)" "$W/activityres/activity130418/fightlion/fightlion.swf%3F1210"
+# 绝版狂欢 (July 2013; its panel the copy of December 2016) leaves, as it closes with games left, a notice with a
+# countdown of the later INotifyService (LaterNotify, as 炼狱战狮's) and of a later kind, MessageType.OUTOFPRINTPET
+# (LaterMessageType, which LaterNotifyService leaves out), both play.swf's; it asks for its services through the
+# container's instance (LaterHub).
+mkdir -p "$W/activityres/activity130704/outofprintpet"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename INotifyService=LaterNotify \
+  --rename mmo.interfaces.notify:INotifyService=mmo.interfaces.notify:LaterNotify --rename MessageType=LaterMessageType \
+  --note "activity130704 outofprintpet: ServiceContainer -> LaterHub, INotifyService -> LaterNotify, MessageType -> LaterMessageType, play.swf's (aola-revival)" \
+  "$(art activityres/activity130704/outofprintpet/oppmainpanel.swf)" "$W/activityres/activity130704/outofprintpet/oppmainpanel.swf%3F1210"
 # 炎龙之子——炎·阳！ (September 2013; its panel the copy of June 2016) asks the later IBuffCache of ServiceContainer
 # (LaterServices hands out LaterBuffCache), opens its panels with SimpleCustomLoader.loadSingleRes (SimpleCLLoader)
 # and shows its egg with the later ShowBonusHelper.showBonus (LaterBonusShow), all play.swf's.

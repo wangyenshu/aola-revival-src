@@ -511,6 +511,7 @@ and name the 2012 master instead of its 超系 form.
 | 神兵小盾 (July 2013: six 元素, 10 for 1 星币, bring 小盾 up 10 levels at a time; at 小盾 Lv0, 30, 50, 60 and 80 its foes in turn: 火焰飞侠, 嘉嘉龙王, 猪猪超人, 符文泰坦, 100级小盾; or its egg for 70 星币; its 元素 game, 小盾对对碰, is lost) | 神兵要塞 (神兵小盾) | 小盾's egg |
 | 盾临天下: 小盾进化 (July 2013: 圣盾 Lv100, weakened with 神兵之源 from 神兵阵's maze (three a day) or 1 星币 each: 速度 and 攻击, 防御 and 特防, its level −20, every 能力; beaten, a 小盾 of the bag becomes 圣盾, twice) | 神兵要塞 (盾临天下) | 圣盾 |
 | 小奇凌强者之战 (July 2013: its game against 小奇灵 and 奇灵王, eight a day, one more for 6 星币; 15 wins for its three 勋章; or its egg for 88 星币) | 神兵要塞 (小奇凌强者之战) | 小奇凌's egg |
+| 绝版狂欢 (July 2013, its panel the copy of December 2016: "快来收集食物喂绝版亚比吧！ 吃饱了，亚比就和你回家哦！"): a 60-second game in the panel, a claw (空格) catching the foods of six 绝版亚比; a bar full (15 foods, 50 for the fifth), its egg: 小雪鹿, 蓬蓬松鼠, 小铃铛, 飞飞龙 (飞羽龙 at Lv40), 火云牛斗士 (圈圈牛's egg) and 哈根拳手; three minutes' rest after a game (加速 for 星币: its minutes / 2 + 1), more games for 5 星币 each. The 2016 copy shows and names 圣诞迷猴 (a 亚比 of that December) in the fifth place, its own 带回家 panel still 火云牛斗士: 火云牛斗士 is shown there again, and its 最后一周 badge is taken away. RECONSTRUCTED: five games a day; the foods counted in ten minutes from a game's beginning (40 at most); the egg of the fifth; its place (its tile is lost) | 欢乐岛 (飞飞龙; its first film the first time) | 小雪鹿, 蓬蓬松鼠, 小铃铛, 飞飞龙, 圈圈牛 and 哈根拳手's eggs |
 | 圣盾奇凌王合体 (July 2013: 圣盾 and 小奇凌 at Lv30 (99 星币 each, or 9 星币 to raise one), 圣盾奇凌王's 攻击 and 防御 lowered by 红水晶 and 黄水晶 from 收集水晶's game (飞天奇奇, three a day) or 2 星币 each; beaten (or 149 星币), the two become 圣盾奇凌王) | the 神兵合体 buttons of the three panels | 圣盾奇凌王 |
 | 黑炎龙 (January 2013, 夜影之渊; its panel and the room's button are lost, served by the copy of January 2015): "击败黑炎龙，就能拿到它的亚比蛋！", or "一键获得" for 198 星币; once. RECONSTRUCTED: 黑炎龙's level (70), any fights a day; the 2015 panel's 觉醒 (an activity of the 超系 era) is kept out of sight; while 白夜山·夜影之渊 is played, the quest's own 黑炎龙 is in the room instead | 夜影之渊 (黑炎龙) | 黑炎龙's egg (of 小黑龙) |
 | 希望之神—奥天 (August 2013; its panel the copy of December 2015, 最后一周; 奥天 in the room opens it, its film the first time): 组队挑战, 帝刃 and 圣盾 together, a team's battle ("请与其他小奥拉组成两人或两人以上的队伍再来挑战吧！": with other players, 联机模式; the panel's 我要组队 opens the room's team list, a stub), or 120 星币; 单人挑战, 霸羽灵者 (not in a team), or 180 星币; once both are passed, 挑战奥天: 奥天, or 250 星币 (its film), once, for 奥天亚比蛋 (of 奥羽). Its 至尊秘籍 (the later 秘籍 of 2014) opens nothing. RECONSTRUCTED: the place (the rooms of 神兵浮岛 after 神兵圣域 are lost: 奥天 stands in 神兵圣域, as 帝刃 and 圣盾 call it 师父), the four's levels (100) | 神兵圣域 | 奥天's egg (of 奥羽) |
@@ -1930,8 +1931,10 @@ and one may take all three.
 - Gathering in the 40 rooms with gathering points (each gives only its own
   points' things).
 - 射击 with 射击卡 and their effects.
-- The 奥拉周刊 of every week from July 2010 to July 2014 (204 issues: 1 to 206, the 原系 era's
-  as far as the game's server still keeps them; from issue 207 on it has none) and the 亚比手册 in the
+- The 奥拉周刊 of every week from July 2010 to July 2014 (203 issues: 1 to 205, the 原系 era's
+  as far as the game's server still keeps them; from issue 207 on it has none, and issue 206's
+  cover, 开心互动 and two more pages are of 2015, put up again over those of August 2014: kept,
+  not shown) and the 亚比手册 in the
   图书馆, with every page of its last edition (those added after 2010 too, 亚比原属性相克
   among them). 奥拉展馆's 奥拉星图书: the bookshelf of 2011 and its nine books (亚比秘籍,
   亚比图鉴, 奥拉小说, 奥拉总动员 2–4, 奥拉决胜全书, 时空制霸全书, 亚比究级秘传), each with all
@@ -1982,8 +1985,8 @@ and one may take all three.
 Every time-limited activity before the 超系 era (2015) with files in `game/` (from the archive or the live CDN), one
 row a folder: the dated ones (`activityres/activityYYMMDD/<name>`, August 2012 to December 2014; files directly in the
 date's folder grouped by name) and the named ones (`activityres/zodiac/` …, January 2012 to 2014, dated by the month
-of their oldest file), with what the revival does with it. 528 rows: 151 done, 12 client only, 62 files served, 16
-partly served, 287 kept. Generated from `game/FILES.jsonl` and the revival's sources (which name the folder or its
+of their oldest file), with what the revival does with it. 528 rows: 152 done, 12 client only, 62 files served, 16
+partly served, 286 kept. Generated from `game/FILES.jsonl` and the revival's sources (which name the folder or its
 files) by `tools/activity_table.py`; the 文字 column is the first line of Chinese the folder's largest file holds (a
 title or a rule; the art often draws its title as a picture).
 
@@ -2292,7 +2295,7 @@ the CDN has those too:
 | 2013-07-04 | `130704/herosummon` | 1 | kept, not rebuilt | 邀请你的伙伴，组成奥拉兵团吧！ |
 | 2013-07-04 | `130704/mengdou` | 1 | kept, not rebuilt | 你已经获得实力徽章 |
 | 2013-07-04 | `130704/mjjydcg` | 11 | kept, not rebuilt | 已找到奇奇： |
-| 2013-07-04 | `130704/outofprintpet` | 2 | kept, not rebuilt | 蓬蓬松鼠 |
+| 2013-07-04 | `130704/outofprintpet` | 2 | done (outofprintpet) | 蓬蓬松鼠 |
 | 2013-07-04 | `130704/xingjizhengba` | 7 | kept, not rebuilt | 第二届战队争霸赛火热开幕！ |
 | 2013-07-04 | `130704/xiuluochallenge` | 2 | kept, not rebuilt |  |
 | 2013-07-04 | `130704/xiuluodream3` | 3 | kept, not rebuilt | 让无上的光明驱赶达斯特的黑暗吧！ |

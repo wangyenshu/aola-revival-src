@@ -6,6 +6,11 @@ import { FIGHTLION, SUPERLION, installLion, type LionOwner } from "../src/game/s
 import { makePet, statsOf, type PetTables } from "../src/game/sfs2013/pets.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
 
+// The battles' own draws (炼狱狮王's skills, a critical hit) seeded: with some draws (about 1 in 75) its 炼狱裁决 knocked
+// the lead out in the first round, and the 辛巴 left in the bag made it a choice of the next 亚比, not an end.
+let draw = 20130426;
+Math.random = () => ((draw = (draw * 1103515245 + 12345) % 2147483648) / 2147483648);
+
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
 const tables: PetTables = {
   species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),

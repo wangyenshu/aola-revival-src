@@ -491,6 +491,16 @@ package mmo.play.scene
                   // scene has no way to it; 小幻 (its 小幻特训班's) stands on the beach and offers its main
                   // panel in its talk (RECONSTRUCTED).
                   growSign(info);
+                  // 绝版狂欢 (July 2013, the 暑假 of its first film: "我们来奥拉星过暑假啦！"; outofprintpet.ts): its tile is lost;
+                  // 飞飞龙, one of its six 绝版亚比, stands on the path past the spring and opens its panel, the film the
+                  // first time (RECONSTRUCTED place).
+                  scenePet(info, 1355, 840, 340, "绝版狂欢", function():void
+                  {
+                     filmOnce("summerhotspring_outofprintpet_130704", "activityres/activity130704/outofprintpet/oppfirstclickpmovie", "mmo.activity130704.outofprintpet.movie.OPPFirstClickMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity130704/outofprintpet/oppmainpanel", "mmo.activity130704.outofprintpet.OPPMainPanel");
+                     });
+                  }, "btnOutOfPrint");
                   break;
                case "yishuzhidu2":
                   // 艺术馆: the later copy (2018) moved its door to 博物馆大厅 (et2) above the
@@ -2216,7 +2226,8 @@ package mmo.play.scene
             film.addFrameScript(film.totalFrames - 1, end);
             film.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
             {
-               if (e.target.name == "btnclose") end();
+               // 关闭 / 跳过: btnclose (风暴龙's), btnClose (绝版狂欢's).
+               if (String(e.target.name).toLowerCase() == "btnclose") end();
             });
             film.gotoAndPlay(1);
             ModalDialogManager.getInstance().addModalDialogWithChangLayer(film, AlignType.NONE, PanelEffect.NONE, true, 0, 0);

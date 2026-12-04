@@ -202,6 +202,25 @@ def main(argv=None) -> None:
     # Every page of every file (a file may hold several: issues 5–8, 21–49);
     # but in issues 1–4 file 1 is the whole issue again, so one page a file
     # there. Its numbers also go to rebuild/gen/weekly for WeeklyService.
+    # Page files game/FILES.jsonl keeps only (not served: "保存 (not rebuilt …") are left out, and an
+    # issue whose file 1 (its cover and frame, <prefix>1_Container) is such a file is left out
+    # whole: issue 206's cover, 开心互动 and two more pages were put up again in 2015, over those
+    # of August 2014 (its other two pages are of their week, but without the issue's frame).
+    kept_only = set()
+    if a.game:
+        try:
+            for line in open(os.path.join(a.game, "FILES.jsonl"), encoding="utf-8"):
+                row = json.loads(line)
+                if str(row.get("added") or "").startswith("保存 (not rebuilt"):
+                    kept_only.add(os.path.normpath(os.path.join(a.game, row["path"])))
+        except OSError:
+            pass
+
+    def served(n: int, f: str) -> bool:
+        """Whether page file n of prefix f is served (not one FILES.jsonl keeps only)."""
+        base = os.path.join(a.game or "", HOST, *f.split("/")) + str(n)
+        return not any(os.path.normpath(x) in kept_only for x in glob.glob(glob.escape(base) + ".swf*"))
+
     issues = []
     cats = root.find("catalogs")
     roots = [a.mirror] + ([a.game] if a.game else [])
@@ -232,8 +251,10 @@ def main(argv=None) -> None:
                      (f"weekly/weekly{n}/aolaweekly{n}_", f"mmo.weekly._{n}Page"),
                      (f"weekly/aolaweekly{n}_", f"mmo.weekly._{n}Page")):
             pages: set[tuple[int, int]] = set()
+            if not served(1, f):
+                continue
             for r in roots:
-                pages.update(era_pages(r, f, t))
+                pages.update(era_pages(r, f, t, (lambda k, _b, f=f: served(k, f)) if r == a.game else None))
             if n <= 4:
                 first: dict[int, int] = {}
                 for k, m in pages:

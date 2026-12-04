@@ -4,8 +4,8 @@ package mmo.interfaces.notify
 
    /**
     * REVIVAL. LaterNotify on the 2013 NotifyService: a notice of a countdown is left out (the 2013
-    * notices have none, and the notice strip, baseservice/notifyview, is lost); the others, and taking
-    * a notice away, go to the 2013 service.
+    * notices have none, and the notice strip, baseservice/notifyview, is lost), and so is one of a later kind
+    * (LaterMessageType); the others, and taking a notice away, go to the 2013 service.
     */
    public class LaterNotifyService implements LaterNotify
    {
@@ -24,7 +24,7 @@ package mmo.interfaces.notify
       public function addNotifyMessage(data:Object, type:int, key:String = null, count:int = 1, cd:int = 0):void
       {
          var s:INotifyService = real();
-         if (s != null && cd <= 0) s.addNotifyMessage(data, type, key, count);
+         if (s != null && cd <= 0 && type <= LaterMessageType.LAST_2013) s.addNotifyMessage(data, type, key, count);
       }
 
       public function removeNotify(key:String):void

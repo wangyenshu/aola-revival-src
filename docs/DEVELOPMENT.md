@@ -345,7 +345,7 @@ of each file explains its inputs.
 | `gen_pets.py` | the 亚比 dictionary and species data |
 | `gen_pmdata.py` | battle data (`revival/pmdata.json`) |
 | `gen_wildpets.py` | wild 亚比 per room |
-| `gen_bconfig.py` | the catalog books |
+| `gen_bconfig.py` | the catalog books and the 奥拉周刊 issues (a page file `FILES.jsonl` keeps only is left out, and an issue whose cover is such a file) |
 | `gen_materials.py` | prices (`revival/materials.json`) |
 | `gen_petmes.py` | the data of the rebuilt `petskillmesservice` |
 | `gen_pmservice.py` | the tables of the rebuilt `pmservice` (the 2013 PMCustomData) |
