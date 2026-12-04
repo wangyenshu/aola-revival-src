@@ -103,7 +103,7 @@ web/
   start.js                    what the game's start screens remember and do (单机 / 联机, 选择奥拉)
   saves.js                    what the game's 存档 and 改名字 / 改密码 panels do
   theatre.js                  the page's video functions, which open the game's 百田大剧场
-  translate.js                翻译画面: the screen read (tesseract.js, dist/ocr/) and translated over it
+  translate.js                翻译画面: the screen read (Chrome's Gemini Nano, or tesseract.js from dist/ocr/) and translated over it
   robots.txt                  asks all crawlers to stay out
 
 scripts/

@@ -107,11 +107,18 @@ img2/img3.a0bi.com, kept in game/, are answered by the service worker as the gam
 are). `web/translate.js` is the page's 翻译画面: the game draws its
 screen for it (`control/ScreenSnapshot`, the callback `revivalSnapshot`: the stage at
 twice its size, grey, its thirds packed into the red, green and blue of one picture,
-zlib and base64), tesseract.js reads the Chinese (its worker, LSTM cores and chi_sim
-words copied into `dist/ocr/` by the build), the lines of one passage are put
-together, and each is translated by the browser's Translator API; the boxes are laid
-over the game where the words were. Without the API (Firefox) the boxes hold the Chinese
-(`lang="zh-CN"`), which the browser's page translation translates on the computer. The screens before the game and the account panels are drawn in the game (so
+zlib and base64), and Chrome's Gemini Nano reads the Chinese (the Prompt API's
+`LanguageModel` with an image input: the grey picture's four overlapping quarters, each
+in a clone of one session, answered as JSON under a `responseConstraint` schema, the text
+and its box as [ymin, xmin, ymax, xmax] in 0–1000 and its lines; a passage two quarters
+both read is kept once), or, chosen instead or where Gemini Nano cannot run, tesseract.js
+(its worker, LSTM cores and chi_sim words copied into `dist/ocr/` by the build: the lines
+of one passage put together). Each passage is translated by the browser's Translator API,
+else by Gemini Nano where it writes the language; the boxes are laid over the game where
+the words were. Without either (Firefox) the boxes hold the Chinese (`lang="zh-CN"`), which
+the browser's page translation translates on the computer. The models are asked for while
+the click still counts (a first download needs it). `server/test/translate.test.ts` runs
+the reading with a stand-in Prompt API. The screens before the game and the account panels are drawn in the game (so
 they show in fullscreen): the login's 进入奥拉星 (单机模式 / 联机模式) and 选择奥拉
 (`login/StartScreen`, `RolesScreen`), and the 工具箱's 存档 and the 信息卡's
 改名字 / 改密码 (`shared/mmo/revival/SavePanels`), with Flash's own dialogs for

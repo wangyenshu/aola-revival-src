@@ -6,6 +6,12 @@ import { FS, NC, TWIN, installDoubleLive, type DoubleLiveOwner } from "../src/ga
 import { installPets, makePet, statsOf, type PetTables } from "../src/game/sfs2013/pets.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
 
+// The 亚比 a battle makes (its foes, the lent 炽天 and 擎空) take their 天赋 and 性格 from Math.random (pets.ts): with
+// some, 源's 双龙集光咒 fells 炽天 before the 合体's round (about one run in two hundred), and the 合体 test waited at the
+// choice of the next 亚比. The same draw each run here.
+let draw = 20140124;
+Math.random = () => ((draw = (draw * 1103515245 + 12345) % 2147483648) / 2147483648);
+
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
 const tables: PetTables = {
   species: JSON.parse(readFileSync(new URL("pets.json", revival), "utf8")),

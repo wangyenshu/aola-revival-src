@@ -1950,12 +1950,16 @@ and one may take all three.
   and the 周年海报 of the 1st to 4th 周年 (zixun/245890.html) as pictures on the screen. The
   1st, 3rd and 4th 周年 films of that page (shipin/245799, 245802, 245803, of 2016) are on Youku
   only and are not there.
-- 翻译画面 under the game (not in the 2013 page): the Chinese on the screen read with
-  tesseract.js on the page and shown translated over the game, into the language chosen
-  beside it (English, 日本語, 한국어 …) by the browser's own translator (its Translator API,
-  Chrome); in a browser without one (Firefox) the words read are laid over the game in
-  Chinese for its own page translation to translate. Nothing is sent anywhere. A box
-  clicked goes; Esc or 关闭翻译 takes them all away.
+- 翻译画面 under the game (not in the 2013 page): the Chinese on the screen read and shown
+  translated over the game, into the language chosen beside it (English, 日本語, 한국어 …).
+  Two ways to read it, chosen beside that (识别方式): Chrome's own Gemini Nano (its Prompt API,
+  with a picture; the default where the browser has it: four overlapping quarters of the
+  screen, each asked for its Chinese passages and where they are), or tesseract.js on the
+  page, which is also used when Gemini Nano cannot run on the computer. The translation is the
+  browser's own translator (its Translator API, Chrome); without it, Gemini Nano for the
+  languages it writes (English, 日本語, Español, Deutsch, Français); in a browser with neither
+  (Firefox) the words read are laid over the game in Chinese for its own page translation to
+  translate. Nothing is sent anywhere. A box clicked goes; Esc or 关闭翻译 takes them all away.
 - 欢乐岛's hot spring with its costumes (seen by the others in the room); its experience goes
   to the 亚比 following you (none following, it says so).
 - The 生态园 games 动物保卫战, 天空保卫战 and 海底保卫战, with their progress.

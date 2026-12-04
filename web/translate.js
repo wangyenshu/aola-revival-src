@@ -1,11 +1,16 @@
 // 屏幕翻译: a button under the game that reads the Chinese on the game's screen and shows it
 // translated over the game. The picture is the game's own (control/ScreenSnapshot: the
-// revivalSnapshot callback, grey, at twice its size); tesseract.js reads it on this page, from
-// ocr/ (its worker, the LSTM cores and the chi_sim words: scripts/build-static.mjs copies them
-// from node_modules). The translation is the browser's own, on the computer: its Translator API
-// where it has one (Chrome); else the words read are laid over the game as they are, in Chinese
-// (lang zh-CN), for the browser's own page translation to translate (Firefox: its translation
-// button in the address bar). Nothing is sent anywhere. Not in the 2013 page.
+// revivalSnapshot callback, grey, at twice its size). Two ways to read it, chosen beside the button
+// (kept in localStorage): Chrome's own Gemini Nano (the Prompt API, LanguageModel, with an image
+// input; the default where the browser has it), which is asked for each Chinese passage of four
+// overlapping quarters of the screen and where it is; or tesseract.js on this page, from ocr/ (its
+// worker, the LSTM cores and the chi_sim words: scripts/build-static.mjs copies them from
+// node_modules), which is also what is used when Gemini Nano cannot run. The translation is the
+// browser's own, on the computer: its Translator API where it has one (Chrome); else Gemini Nano
+// for the languages it writes (English, 日本語, Español, Deutsch, Français); else the words read are
+// laid over the game as they are, in Chinese (lang zh-CN), for the browser's own page translation
+// to translate (Firefox: its translation button in the address bar). Nothing is sent anywhere. Not
+// in the 2013 page.
 (() => {
   const html = document.documentElement;
   // A mod exported as a game of its own has no ocr/ (tools/mod-sdk/export.mjs).
@@ -15,6 +20,12 @@
   const H = 560;
   const OCR = new URL("ocr/", location.href).href;
   const KEY = "aola-revival-translate";
+  const OCR_KEY = "aola-revival-ocr";
+  /** The ways to read the screen: Gemini Nano (Chrome's Prompt API) and tesseract.js. */
+  const METHODS = [["nano", "Gemini Nano"], ["tesseract", "Tesseract.js"]];
+  const hasNano = () => "LanguageModel" in self;
+  /** What Gemini Nano writes (the Prompt API's output languages). */
+  const NANO_LANGS = ["en", "ja", "es", "de", "fr"];
   const LANGS = [
     ["en", "English"], ["ja", "日本語"], ["ko", "한국어"], ["vi", "Tiếng Việt"], ["th", "ไทย"], ["id", "Bahasa Indonesia"],
     ["ms", "Bahasa Melayu"], ["es", "Español"], ["pt", "Português"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"],
@@ -23,24 +34,29 @@
   const CJK = /[㐀-鿿豈-﫿]/;
   const cache = new Map();
   let worker = null;
+  /** Gemini Nano's sessions: the reader (image in) and the translator of each language. */
+  let nanoReader = null;
+  const nanoWriters = new Map();
   let busy = false;
   /** Which of grab()'s pictures is being read. */
   let pass = 0;
   let layer = null;
   let ui = null;
 
-  const read = () => {
+  const read = (key = KEY) => {
     try {
-      return localStorage.getItem(KEY) || "";
+      return localStorage.getItem(key) || "";
     } catch (e) {
       return "";
     }
   };
-  const keep = (v) => {
+  const keep = (v, key = KEY) => {
     try {
-      localStorage.setItem(KEY, v);
+      localStorage.setItem(key, v);
     } catch (e) {}
   };
+  /** The way chosen: Gemini Nano unless tesseract.js was chosen, or the browser has no Prompt API. */
+  const method = () => (hasNano() && read(OCR_KEY) !== "tesseract" ? "nano" : "tesseract");
   const browserLang = () => {
     for (const l of navigator.languages || [navigator.language || ""]) {
       const base = String(l).toLowerCase().split("-")[0];
@@ -71,13 +87,20 @@
     for (const [code, name] of LANGS) to.add(new Option(name, code));
     to.value = LANGS.some(([c]) => c === read()) ? read() : browserLang();
     to.onchange = () => keep(to.value);
-    // The language is the Translator API's; the browser's page translation has its own.
-    if (!("Translator" in self)) to.style.display = "none";
+    // The language is the Translator API's (or Gemini Nano's); the browser's page translation has its own.
+    if (!("Translator" in self) && !hasNano()) to.style.display = "none";
+    const how = document.createElement("select");
+    how.title = "识别方式";
+    for (const [code, name] of METHODS) how.add(new Option(name, code));
+    how.value = method();
+    how.onchange = () => keep(how.value, OCR_KEY);
+    // Without the Prompt API there is only tesseract.js.
+    if (!hasNano()) how.style.display = "none";
     const msg = document.createElement("span");
     msg.id = "trMsg";
-    bar.append(go, to, msg);
+    bar.append(go, to, how, msg);
     news.insertBefore(bar, news.querySelector("ul"));
-    ui = { go, to, msg };
+    ui = { go, to, how, msg };
     go.onclick = () => (layer ? close() : run(to.value));
     addEventListener("keydown", (e) => {
       if (e.key === "Escape" && layer) close();
@@ -244,6 +267,154 @@
     return null;
   }
 
+  // ---------------------------------------------------------------- Gemini Nano (the Prompt API)
+
+  /** Gemini Nano's model (downloaded the first time an origin uses it: its progress on the button). */
+  async function nanoModel(opts) {
+    const a = await within(self.LanguageModel.availability(opts), 10000);
+    if (a === "unavailable") return null;
+    return within(
+      self.LanguageModel.create({
+        ...opts,
+        monitor(m) {
+          m.addEventListener("downloadprogress", (e) => label(`下载 Gemini Nano ${Math.round((e.loaded || 0) * 100)}%`));
+        },
+      }),
+      // A first download is large: waited for, but not for ever.
+      a === "available" ? 60000 : 30 * 60000,
+    );
+  }
+
+  /** Gemini Nano able to look at a picture, or null. Called while the click still counts. */
+  async function nanoReaderSession() {
+    if (nanoReader) return nanoReader;
+    try {
+      nanoReader = await nanoModel({
+        expectedInputs: [{ type: "text", languages: ["en"] }, { type: "image" }],
+        expectedOutputs: [{ type: "text", languages: ["en"] }],
+      });
+    } catch (e) {
+      nanoReader = null;
+    }
+    return nanoReader;
+  }
+
+  /** Gemini Nano writing `to` (one of NANO_LANGS), as a translator like translator()'s, or null. */
+  async function nanoTranslator(to) {
+    if (!hasNano() || !NANO_LANGS.includes(to)) return null;
+    try {
+      let s = nanoWriters.get(to);
+      if (!s) {
+        s = await nanoModel({ expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: [to] }] });
+        if (!s) return null;
+        nanoWriters.set(to, s);
+      }
+      const name = (LANGS.find(([c]) => c === to) || [to, to])[1];
+      return async (text) => {
+        const one = await s.clone();
+        try {
+          const out = await within(
+            one.prompt(
+              `Translate this text from 奥拉星, a Chinese children's online game about raising and battling monsters (亚比), into ${name}. ` +
+                `Keep the names of monsters, people and places as names. Reply with the translation only.\n\n${text}`,
+            ),
+            30000,
+          );
+          return String(out || "").trim() || text;
+        } finally {
+          one.destroy();
+        }
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /** What Gemini Nano is asked to give for each part of the screen: its Chinese passages and where they are. */
+  const NANO_SCHEMA = {
+    type: "object",
+    properties: {
+      items: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            text: { type: "string" },
+            box: { type: "array", items: { type: "integer", minimum: 0, maximum: 1000 }, minItems: 4, maxItems: 4 },
+            lines: { type: "integer", minimum: 1, maximum: 20 },
+          },
+          required: ["text", "box"],
+        },
+      },
+    },
+    required: ["items"],
+  };
+  const NANO_ASK =
+    "This picture is part of a screenshot of 奥拉星, a Chinese children's online game. Find every piece of Chinese text in it: " +
+    "buttons, titles, names, numbers with Chinese words, dialogue and the text on signs and panels. For each, give the text exactly " +
+    "as written (Simplified Chinese; do not translate it), its box as [ymin, xmin, ymax, xmax] scaled from 0 to 1000 over this " +
+    "picture, and how many lines it takes. Give the lines of one sentence or paragraph together as one item. Leave out text that is " +
+    "not Chinese, and text cut off at the picture's edge. If there is no Chinese text, give an empty list.";
+
+  /**
+   * The passages Gemini Nano reads on the picture (grey, SCALE × the game's size): four overlapping quarters,
+   * each asked on its own (the screen's small words read better so), in the picture's coordinates as
+   * passages() gives them; a passage two quarters both read, once.
+   */
+  async function readNano(session, pic) {
+    const W2 = pic.width;
+    const H2 = pic.height;
+    const tw = Math.round(W2 * 0.56);
+    const th = Math.round(H2 * 0.56);
+    const tiles = [];
+    for (const ty of [0, H2 - th]) for (const tx of [0, W2 - tw]) tiles.push([tx, ty]);
+    let found = [];
+    for (let i = 0; i < tiles.length; i++) {
+      label(`识别中 ${i + 1}/${tiles.length}`);
+      const [tx, ty] = tiles[i];
+      const c = document.createElement("canvas");
+      c.width = tw;
+      c.height = th;
+      c.getContext("2d").drawImage(pic, tx, ty, tw, th, 0, 0, tw, th);
+      const one = await session.clone();
+      let out;
+      try {
+        out = await within(
+          one.prompt([{ role: "user", content: [{ type: "text", value: NANO_ASK }, { type: "image", value: c }] }], { responseConstraint: NANO_SCHEMA }),
+          120000,
+        );
+      } finally {
+        one.destroy();
+      }
+      let items = [];
+      try {
+        items = JSON.parse(String(out || "{}")).items || [];
+      } catch (e) {
+        continue;
+      }
+      for (const it of items) {
+        const text = clean(it && it.text);
+        const b = it && it.box;
+        if (!text || !CJK.test(text) || !Array.isArray(b) || b.length !== 4) continue;
+        const [ymin, xmin, ymax, xmax] = b.map((v) => Math.max(0, Math.min(1000, Number(v) || 0)));
+        if (xmax <= xmin || ymax <= ymin) continue;
+        found.push({
+          text,
+          x0: tx + (xmin / 1000) * tw,
+          y0: ty + (ymin / 1000) * th,
+          x1: tx + (xmax / 1000) * tw,
+          y1: ty + (ymax / 1000) * th,
+          lines: Math.max(1, Math.min(20, Number(it.lines) | 0 || 1)),
+        });
+      }
+    }
+    // The overlaps of the quarters: the same passage (or most of it) twice, the longer kept.
+    found.sort((a, b) => b.text.length - a.text.length);
+    found = found.filter((p, i) => !found.slice(0, i).some((q) => overlap(p, q) > 0.5 || (q.text.includes(p.text) && overlap(p, q) > 0)));
+    found.sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
+    return found;
+  }
+
   /** Where the game's (0, 0) and its scale are in #stage (Ruffle letterboxes it into its element). */
   function place(stage) {
     const p = window.aolaPlayer;
@@ -280,6 +451,14 @@
     label("关闭翻译");
   }
 
+  /** The passages tesseract.js reads on the two pictures. */
+  async function readTesseract(pics) {
+    const ocr = await reader();
+    const results = [];
+    for (pass = 0; pass < pics.length; pass++) results.push((await ocr.recognize(pics[pass], {}, { blocks: true, text: false })).data);
+    return passages(results);
+  }
+
   async function run(to) {
     if (busy) return;
     to = to || (ui && ui.to.value) || browserLang();
@@ -287,22 +466,37 @@
     if (!stage) return;
     busy = true;
     if (ui) ui.go.disabled = true;
+    // Both asked for while the click still counts (a model still to be downloaded needs it).
     const tr = translator(to);
+    const nano = method() === "nano" ? nanoReaderSession() : null;
+    // Gemini Nano translates where the browser has no Translator API (asked for now for the same reason).
+    const ntr = !("Translator" in self) ? nanoTranslator(to) : null;
+    let note = "";
     try {
       label("准备中…");
       say("");
       const pics = await grab();
-      const ocr = await reader();
-      const results = [];
-      for (pass = 0; pass < pics.length; pass++) results.push((await ocr.recognize(pics[pass], {}, { blocks: true, text: false })).data);
-      const found = passages(results);
+      let found = null;
+      if (nano) {
+        const session = await nano;
+        if (session) {
+          try {
+            found = await readNano(session, pics[0]);
+          } catch (e) {
+            found = null;
+          }
+        }
+        // Gemini Nano could not read it (not on this computer, or it failed): tesseract.js reads it.
+        if (!found) note = "Gemini Nano 用不了，改用 Tesseract.js";
+      }
+      if (!found) found = await readTesseract(pics);
       if (!found.length) {
-        say("画面上没有找到中文。");
+        say(note ? note + " · 画面上没有找到中文。" : "画面上没有找到中文。");
         label("翻译画面");
         return;
       }
       label("翻译中…");
-      const t = await tr;
+      const t = (await tr) || (await (ntr || nanoTranslator(to)));
       let failed = 0;
       for (const p of found) {
         p.out = p.text;
@@ -317,7 +511,8 @@
       }
       show(stage, found, to);
       // Without a translator of its own the browser's page translation translates the boxes.
-      say(!t ? "用浏览器的「翻译网页」翻译 · Translate the page with the browser" : failed ? `${failed} 处没有翻译出来` : "");
+      const said = !t ? "用浏览器的「翻译网页」翻译 · Translate the page with the browser" : failed ? `${failed} 处没有翻译出来` : "";
+      say([note, said].filter(Boolean).join(" · "));
     } catch (e) {
       say(e && e.message ? e.message : String(e));
       label("翻译画面");
@@ -327,6 +522,6 @@
     }
   }
 
-  window.AolaTranslate = { install, run, close, grab, passages };
+  window.AolaTranslate = { install, run, close, grab, passages, readNano, method };
   install();
 })();
