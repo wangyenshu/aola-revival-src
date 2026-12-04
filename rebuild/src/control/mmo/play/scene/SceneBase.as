@@ -505,31 +505,45 @@ package mmo.play.scene
        * Scene art is authored with the layers at any depth (starlandcopy has
        * background above overlap); players live in overlap, so stack the
        * layers bottom-up: obstruction (invisible), background, overlap,
-       * foreground, topground.
+       * foreground, topground. Art the layers do not name keeps its place
+       * among them: what lay under the background stays under it (松软蛋糕店's
+       * stray green block, hidden by the background in Flash), what lay above
+       * them all stays on top (蓝宝石要塞's buttons), the rest stays above the
+       * named layer it lay above (星星广场's second, unnamed copy of its
+       * background lies between the background and overlap, and 伢牙乐大庙会's and 地府's art
+       * too: moved to the top, they hid the players and the NPCs).
        */
       private function arrangeLayers():void
       {
          var order:Array = [obStruction, backGround, container, foreGround, topGround];
-         // Art the author left under the background stays under it (松软蛋糕店's stray green
-         // block, hidden by the background in Flash; moved over everything it showed).
+         var named:Array = [backGround, container, foreGround, topGround];
          var under:Array = [];
-         if (backGround != null && backGround.parent == this)
+         var above:Dictionary = new Dictionary();
+         var top:Array = [];
+         var bgAt:int = backGround != null && backGround.parent == this ? getChildIndex(backGround) : -1;
+         var lastAt:int = -1;
+         for (var j:int = 0; j < numChildren; j++) if (order.indexOf(getChildAt(j)) >= 0) lastAt = j;
+         var last:DisplayObject = null;
+         for (var i:int = 0; i < numChildren; i++)
          {
-            for (var u:int = 0; u < getChildIndex(backGround); u++)
+            var child:DisplayObject = getChildAt(i);
+            if (order.indexOf(child) >= 0)
             {
-               var below:DisplayObject = getChildAt(u);
-               if (order.indexOf(below) < 0) under.push(below);
+               if (named.indexOf(child) >= 0) last = child;
+               continue;
             }
+            // Above all the layers (蓝宝石要塞's buttons): above them still.
+            if (i > lastAt) top.push(child);
+            else if (i < bgAt || last == null) under.push(child);
+            else ((above[last] as Array) || (above[last] = [])).push(child);
          }
-         var at:int = 0;
+         var stack:Array = [];
          for each (var layer:DisplayObject in order)
          {
             if (layer == null || layer.parent != this) continue;
-            if (layer == backGround)
-            {
-               for each (var b:DisplayObject in under) setChildIndex(b, at++);
-            }
-            setChildIndex(layer, at++);
+            if (layer == backGround) stack = stack.concat(under);
+            stack.push(layer);
+            if (above[layer] != null) stack = stack.concat(above[layer] as Array);
             // A layer is never a click target itself (what it holds still is):
             // art its author made click-through (mouseEnabled = false, as the
             // counter of 道具店 copy over 米娜) then lets the click reach what
@@ -537,6 +551,10 @@ package mmo.play.scene
             // layer; a click on plain art still walks (the scene takes it).
             if (layer is InteractiveObject && layer != obStruction) InteractiveObject(layer).mouseEnabled = false;
          }
+         if (bgAt < 0) stack = under.concat(stack);
+         stack = stack.concat(top);
+         var at:int = 0;
+         for each (var d:DisplayObject in stack) setChildIndex(d, at++);
       }
 
       private function onPlayerEnter(e:PlayerManagerEvent):void

@@ -6,6 +6,9 @@ package mmo.control
    import mmo.common.eventdispatcher.CommonEventDispatcher;
    import mmo.framework.comm.SocketClient;
    import mmo.framework.comm.SocketClientEvent;
+   import flash.utils.getTimer;
+   import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.pet.fight.IPetFight;
    import mmo.interfaces.pet.fight.PetFightEvent;
    import mmo.revival.RJson;
    import mmo.revival.RLog;
@@ -47,8 +50,21 @@ package mmo.control
          next();
       }
 
+      /**
+       * A team is being fought. One whose battle screen is gone and that waits for no start (an end it
+       * did not know as its own, a module that failed) holds nothing: it is let go.
+       */
       public static function get fighting():Boolean
       {
+         if (run != null && !run.between)
+         {
+            var pf:IPetFight = ServiceContainer.getService(IPetFight) as IPetFight;
+            if (pf != null && !pf.isFighting() && getTimer() - int(run.at) > 5000)
+            {
+               RLog.log("sandbox: a run whose battle is over let go");
+               run = null;
+            }
+         }
          return run != null;
       }
 
@@ -70,6 +86,7 @@ package mmo.control
             }
             run.race = int(e.params.race);
             run.between = false;
+            run.at = getTimer();
          });
          CommonEventDispatcher.instance.addEventListener(PetFightEvent.FIGHT_END, onFightEnd);
       }
@@ -82,7 +99,9 @@ package mmo.control
 
       private static function onFightEnd(e:PetFightEvent):void
       {
-         if (run == null || run.between || (e.raceId != 0 && int(run.race) != 0 && e.raceId != int(run.race))) return;
+         // Any end while a battle of the team is on is its end (one battle at a time); the race is not
+         // compared (an opponent in its 究极 form at the end was not known as ours, and the team stuck).
+         if (run == null || run.between) return;
          var r:Object = run;
          r.between = true;
          if (!e.isWin || r.i + 1 >= r.n)

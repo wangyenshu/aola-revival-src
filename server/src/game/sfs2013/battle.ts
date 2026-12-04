@@ -31,7 +31,7 @@
 
 import { MONEY_MAX } from "./money.ts";
 import { recordWin } from "./wins.ts";
-import { tally } from "./tally.ts";
+import { tally, tallyTold } from "./tally.ts";
 import { settleTasks, stepsByPetWin, type TaskOwner } from "./tasks.ts";
 import { addItem, wildDrop, type ActsOwner } from "./planetacts.ts";
 import { FB_TIMES, betterGrade, ensureFbSpecies, fbBossBeaten, fbByName, fbGrade, fbMedals, fbOfRoom, fbPay, fbRoomPets, fbSpecies, FBS, type FbRec } from "./fb.ts";
@@ -62,6 +62,7 @@ import {
 import { PET_CARD, PET_CARDS, cardDrop } from "./petcards.ts";
 import { costumeDrop, GUARDIAN_SUITS, WUSHEN_RACES, WUSHEN_SUIT } from "./costumes.ts";
 import { installSandbox } from "./sandbox.ts";
+import { TOWER_LAST, TOWER_SEEN, isBossFloor, towerChest, towerCoins, towerLevelOf } from "./towerfloors.ts";
 import { applyFate, dollLevel, DARK_DOLLS, gymOf, gymWon, installGyms, mazeDoll, rollFate, towerFloorWon, waterAttacker, waterRunEnd, GYM_DARK, WATER_BLESS, WATER_ROUNDS, GYM_LIGHT, GYM_MASTERS, GYM_THUNDER, GYM_TOWER, TOWER_FLOORS as THUNDER_FLOORS } from "./gyms.ts";
 import { fateFightPay } from "./fatedoll.ts";
 import { sceneOfRoom, type World, type XtContext } from "./server.ts";
@@ -284,12 +285,24 @@ export interface Battle {
   autoMay?: boolean;
   /** The opponents still to come after the one fighting (an activity's boss with its helpers). */
   foes?: PetRecord[];
+  /**
+   * A team lent for the battle (宇宙海盗王's 麻吉号队员: pirateking.ts): the player's side, not their own
+   * 亚比; nothing of it is kept, and it gains nothing.
+   */
+  lent?: PetRecord[];
   /** 最强防御PK战: the rounds to stand (won once they are over, the 亚比 standing); no switching. */
   insist?: number;
   /** 秒杀 (旋风桑吉, majicorsair.ts): after this round, the player's 亚比 out falls at each round's end. */
   deadline?: number;
   /** A 亚比 that runs away after this round (桃乐丝, taolesi.ts: "桃乐丝战斗5回合就会逃走哦！"): lost. */
   flee?: number;
+  /** The words of that end, when it is a round limit and not a flight (擎空's 双生机甲: "目标未达成"). */
+  fleeText?: string;
+  /**
+   * 合体 (双生觉醒's and 双生合体's 源, doublelive.ts: "若10回合后擎空、炽天均存活，则会合体为擎霸空协助战斗！"): at the
+   * end of round `at`, all the lent 亚比 standing, they become `into`, which comes out (once).
+   */
+  merge?: { at: number; into: PetRecord; words: string };
   /** A mod's party (mods.ts): the player's 亚比 whose fall ends the battle as lost, and the words then. */
   keep?: number;
   keepText?: string;
@@ -333,7 +346,10 @@ export interface Battle {
     statusEvery?: { every: number; statuses: StatusName[] };
     /** 春风幻境: the player's 亚比 gets this much 体力 back at each round's end. */
     mineHeal?: number;
-    /** 裂空菲洛's 转换空间: its stages raised every `every` rounds ("每4回合会转换空间，额外为自己提升属性"). */
+    /**
+     * 裂空菲洛's 转换空间: its stages raised every `every` rounds ("每4回合会转换空间，额外为自己提升属性"),
+     * `words` (after its name) said first, if any (天羽凌风's 圣羽凌风: "每回合会提升速度一级", the stages' own line).
+     */
     upEvery?: { every: number; stats: StatKey[]; delta: number; words: string };
     /**
      * 玄皇耀凌's 元素 (玄皇挑战, sihuang.ts): at each round's end, `chance` percent of the time, the field's
@@ -348,14 +364,18 @@ export interface Battle {
     /**
      * 冰罗皇 (duoduoluo.ts): every `every` rounds `frac` of its most 体力 back, and the player's 亚比 stopped the
      * next round when `rest` ("每5回合回复1/5最大体力值并令对方停止行动1回合"); `heal: false` (its 冰印) only stops it.
+     * `words` after its name (else its 冰之力量); `stages`, its lowered levels restored too (双生合体's 源: "每隔15回合，
+     * 源会完全恢复自己的体力和属性！").
      */
-    healEvery?: { every: number; frac: number; rest?: boolean; heal?: boolean };
+    healEvery?: { every: number; frac: number; rest?: boolean; heal?: boolean; words?: string; stages?: boolean };
   };
   /**
    * What each 亚比 of a side comes out with, the whole battle: stages (瞳灵's 战斗祝福: 背包亚比…等级+1),
-   * or points added to its stats when `flat` (幻象格杀者's 迷魂幻境: 双攻+100).
+   * or points added to its stats when `flat` (幻象格杀者's 迷魂幻境: 双攻+100), with `hp` 体力 to its most
+   * and, once a 亚比 a battle (bagHp), to its 体力 (银风之力's 银风力量: "体力+300 双攻+200 双防+100").
    */
-  bagUp?: { stats: StatKey[]; delta: number; flat?: boolean }[][];
+  bagUp?: { stats: StatKey[]; delta: number; flat?: boolean; hp?: number }[][];
+  bagHp?: number[];
   /** An activity's foes' own traits, given each as it comes out (圣域大乱斗's 斗气, 冥水 … , holymelee.ts). */
   foeEnter?: (f: Fighter, b: Battle) => string[];
   /**
@@ -478,6 +498,13 @@ const inState = (f: Fighter, name: string) => f.timed.some((y) => y.kind === "st
 /** A lasting effect that counts now: its turns left, and what it waits on (a 护盾, a state, a status, a mark). */
 const active = (f: Fighter, x: Live): boolean =>
   x.left > 0 && (!x.whileShield || (f.armour ?? 0) > 0) && (!x.whileState || inState(f, x.whileState)) && (!x.ifStatus || hasStatus(f, x.ifStatus)) && (!x.whileMark || layersOf(f, x.whileMark) > 0);
+
+/**
+ * The 亚比 a battle was asked for, as its end reports it (raceId): the id it was begun with, else the
+ * opponent's own race, not the 究极 form it may have taken (a wild 亚比 changes too: the scripts and
+ * the 沙盒 compare the end with the one they asked for).
+ */
+const askedRace = (b: Battle): number => b.asked ?? (b.wild.form ? b.wild.form.from.race : b.wild.pet.race);
 
 const live = (f: Fighter, kind: Timed["kind"]): Live[] => f.timed.filter((x) => x.kind === kind && active(f, x));
 
@@ -1275,9 +1302,21 @@ export class BattleEngine {
       b.nextUp![f.slot] = [];
       for (const u of up) this.stage(f, f, u.stats, u.delta, lines);
     }
+    let hpUp = 0;
     for (const u of (f.pet.hp > 0 && b.bagUp?.[f.slot]) || []) {
       if (!u.flat) this.stage(f, f, u.stats, u.delta, lines);
-      else if (!flatDone.has(f)) for (const k of u.stats) if (k in STAT_INDEX) f.stats[STAT_INDEX[k as keyof typeof STAT_INDEX]] += u.delta;
+      else if (!flatDone.has(f)) {
+        for (const k of u.stats) if (k in STAT_INDEX) f.stats[STAT_INDEX[k as keyof typeof STAT_INDEX]] += u.delta;
+        if (u.hp) {
+          f.stats[0] += u.hp;
+          if (!(b.bagHp ??= []).includes(f.pet.id)) {
+            b.bagHp.push(f.pet.id);
+            f.pet.hp += u.hp;
+            hpUp += u.hp;
+            lines.push(`${petName(this.t, f)}的体力+${u.hp}！`);
+          }
+        }
+      }
     }
     if (b.bagUp?.[f.slot]?.some((u) => u.flat)) flatDone.add(f);
     if (f.slot === 1 && b.foeEnter && f.pet.hp > 0 && !foeEntered.has(f)) {
@@ -1287,9 +1326,9 @@ export class BattleEngine {
     const own = fieldsOfTrait(speciesOf(this.t, f.pet.race)?.f);
     if (own.length) {
       this.makeField(b, own[0], f.slot, lines);
-      return 0;
+      return hpUp;
     }
-    return this.fieldAct(b, f, this.fieldRule(b)?.enter?.(f.types), lines);
+    return hpUp + this.fieldAct(b, f, this.fieldRule(b)?.enter?.(f.types), lines);
   }
 
   /**
@@ -2783,11 +2822,14 @@ export class BattleEngine {
       out.hits++;
       out.list.push(0);
       out.criList.push(hitCri ? 1 : 0);
+      // A 秒杀 is not a blow's damage: what lessens damage (抗性, 伤害降低, 护盾 …) does not lessen it; what stops
+      // the attack (闪避, 抵御, 令攻击无效, 免疫伤害) still does.
+      let ohkoNow = false;
       if (ohko && !killed && (i === 0 || ohkoEachHit)) {
         if (this.chance(ohko)) {
           killed = true;
+          ohkoNow = true;
           dmg = Math.max(dmg, def.pet.hp);
-          lines.push("秒杀！");
           if (fx.ohkoGrow) (att.ohkoReset ??= {})[att.last ?? 0] = usesNow;
         }
       }
@@ -2837,7 +2879,7 @@ export class BattleEngine {
         shielded += take;
       }
       // 护盾 (嗜血之矛): its points take each blow first, till they are used up.
-      if (!fx.pierce && (def.armour ?? 0) > 0 && dmg > 0) {
+      if (!fx.pierce && !ohkoNow && (def.armour ?? 0) > 0 && dmg > 0) {
         const take = Math.min(def.armour!, def.armourPart ? Math.floor(dmg * def.armourPart) : dmg);
         def.armour! -= take;
         dmg -= take;
@@ -2885,11 +2927,14 @@ export class BattleEngine {
         const cap = Math.floor(def.pet.hp * (x.f ?? 0));
         if (dmg > cap) dmg = cap + Math.floor((dmg - cap) * (x.mult ?? 1));
       }
+      if (ohkoNow && dmg > 0) dmg = Math.max(dmg, def.pet.hp);
       if (def.turn.hold || live(def, "hold").length) {
         // 至少保留自身10%体力值: so much of its most 体力 kept (1 at least).
         const keep = Math.max(1, ...live(def, "hold").map((x) => Math.ceil(def.stats[0] * (x.f ?? 0))));
         dmg = Math.max(0, Math.min(dmg, def.pet.hp - keep));
       }
+      // "秒杀！" said when it lands (not for a blow dodged, stopped or held off).
+      if (ohkoNow && dmg >= def.pet.hp && dmg > 0) lines.push("秒杀！");
       out.shown += dmg;
       out.list[out.list.length - 1] = dmg;
       const before = def.pet.hp;
@@ -4051,7 +4096,11 @@ export class BattleEngine {
       if (b.boss.reviveHeal && b.wild.revive === false) gain(b.wild, b.boss.reviveHeal, `${foe}恢复了体力！`);
       const he = b.boss.healEvery;
       if (he && round % he.every === 0) {
-        if (he.heal !== false) gain(b.wild, b.wild.stats[0] * he.frac, `${foe}凝聚冰之力量，恢复了体力！`);
+        if (he.heal !== false) gain(b.wild, b.wild.stats[0] * he.frac, `${foe}${he.words ?? "凝聚冰之力量，恢复了体力！"}`);
+        if (he.stages && ALL_KEYS.some((k) => b.wild.stages[k] < 0)) {
+          for (const k of ALL_KEYS) b.wild.stages[k] = Math.max(0, b.wild.stages[k]);
+          lineOf.get(b.wild)!.push(`${foe}被削弱的能力等级恢复了！`);
+        }
         if (he.rest && b.mine.pet.hp > 0) {
           b.mine.rest = Math.max(b.mine.rest, 1);
           lineOf.get(b.mine)!.push(`${petName(this.t, b.mine)}下回合停止行动！`);
@@ -4059,7 +4108,7 @@ export class BattleEngine {
       }
       const ue = b.boss.upEvery;
       if (ue && round % ue.every === 0) {
-        lineOf.get(b.wild)!.push(`${foe}${ue.words}`);
+        if (ue.words) lineOf.get(b.wild)!.push(`${foe}${ue.words}`);
         this.stage(b.wild, b.wild, ue.stats, ue.delta, lineOf.get(b.wild)!);
       }
       if (b.boss.stealEvery && round % b.boss.stealEvery === 0 && b.mine.pet.hp > 0) {
@@ -4474,6 +4523,8 @@ export interface ActFight {
   deadline?: number;
   /** The 亚比 may be caught (魔方迷宫's 橙色方块: magiccube.ts). */
   catchable?: boolean;
+  /** The player's side lent for the battle (Battle.lent). */
+  lent?: PetRecord[];
 }
 export type ActFightSpec = (ctx: XtContext, o: PetOwner, t: PetTables) => Promise<ActFight | string> | ActFight | string;
 const ACT_FIGHTS = new WeakMap<World, Map<number, ActFightSpec>>();
@@ -4968,12 +5019,14 @@ export function installBattles(world: World, deps: BattleDeps): void {
   });
 
   /** Why a battle cannot start for this player now (one is on; no 亚比 with 体力), else null. */
-  const cannotBegin = (o: PetOwner): string | null => {
+  const cannotBegin = (o: PetOwner, lent?: PetRecord[]): string | null => {
     const old = battles.get(o.id);
     if (old && !old.over) return "你不能够在离开一个战场之前，加入另外一个战场！";
-    if (!(o.pets ?? []).some((p) => p.hp > 0)) return WEAK;
+    if (!(lent ?? o.pets ?? []).some((p) => p.hp > 0)) return WEAK;
     return null;
   };
+  /** The player's side in a battle: the team lent for it (Battle.lent), else their bag. */
+  const sideOf = (b: Battle | undefined, o: PetOwner): PetRecord[] => b?.lent ?? o.pets ?? [];
   const begin = async (
     ctx: XtContext,
     race: number,
@@ -4987,15 +5040,18 @@ export function installBattles(world: World, deps: BattleDeps): void {
     sandbox?: { mul: number[]; keep?: number; keepText?: string; foes?: { race: number; level: number; mul: number[] }[] },
     /** The battle made, before it is sent (the 道馆: 幻冥's 命运 on the player's 亚比). */
     adjust?: (b: Battle) => void,
+    /** The player's side lent for the battle (Battle.lent). */
+    lent?: PetRecord[],
   ): Promise<boolean> => {
     const o = await deps.load(ctx);
     const t = await deps.tables();
-    for (const p of o.pets ?? []) normalisePet(p, t);
+    const side = lent ?? o.pets ?? [];
+    for (const p of side) normalisePet(p, t);
     // A refused start: told in a 2303 with msg alone; false to the caller.
     const refuse = (msg: string) => (ctx.reply({ msg }, "2303"), false);
-    const no = cannotBegin(o);
+    const no = cannotBegin(o, lent);
     if (no) return refuse(no);
-    const active = (o.pets ?? []).find((p) => p.hp > 0)!;
+    const active = side.find((p) => p.hp > 0)!;
     if (!speciesOf(t, race)) return refuse("这只亚比还不能对战哦！");
     const lesson = tutorial(o, race);
     const wildPet = makePet(t, race, lesson ? Math.min(level, 2) : level, deps.today());
@@ -5017,7 +5073,10 @@ export function installBattles(world: World, deps: BattleDeps): void {
     b.onLose = onLose;
     b.asked = asked;
     b.copyId = copyId;
-    b.noAward = !!sandbox;
+    b.noAward = !!sandbox || !!lent;
+    if (lent) b.lent = lent;
+    // 沙盒: its end names the opponent the client was told of (SandboxRun waits for that one).
+    if (sandbox) b.asked ??= race;
     if (sandbox?.keep) {
       b.keep = sandbox.keep;
       b.keepText = sandbox.keepText;
@@ -5048,7 +5107,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       await deps.save(o);
     }
     battles.set(o.id, b);
-    engine.bag = o.pets;
+    engine.bag = side;
     engine.ownerRef = o;
     // The 亚比 come out: a 圣域 of theirs is there from the start (in the views of 2303), its words after 2401.
     const came = engine.arrivals(b);
@@ -5137,7 +5196,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     if (await teams.begin(ctx, spec)) return true;
     const foes = typeof spec.foes === "function" ? spec.foes(1) : spec.foes;
     if (!foes.length) return true;
-    await begin(ctx, foes[0].race, foes[0].level, false, spec.onWin ? (w) => spec.onWin!(w, t) : undefined, spec.asked, spec.onLose ? (w) => spec.onLose!(w, t) : undefined);
+    await begin(ctx, foes[0].race, foes[0].level, false, spec.onWin ? (w) => spec.onWin!(w, t, 0) : undefined, spec.asked, spec.onLose ? (w) => spec.onLose!(w, t) : undefined);
     return true;
   };
   world.xt("PetExtension.54_2", async (ctx) => {
@@ -5188,14 +5247,17 @@ export function installBattles(world: World, deps: BattleDeps): void {
     // The items some rooms' wild 亚比 drop for the planets' activities (planetacts.ts WILD_DROPS).
     const room = sceneOfRoom(ctx.player.room);
     // 组队挑战: a wild 亚比 of the room, once for each player of the team (teambattle.ts).
+    // A wild 亚比 of the room beaten is counted by species (海盗王的试炼's 木桶小怪: hdwdsl.ts) and by
+    // room (究极天天's 场景亚比: jiujitiantian.ts).
+    const wildWon = (o: PetOwner): Msg[] => (tally(o, `beat:${id}`), tally(o, `beatin:${room}`), [...onWin(o), ...wildDrop(o as ActsOwner, room, id)]);
     if (entry) {
       const levelOf = () => Math.max(1, Math.min(100, entry.min + Math.floor(rng() * (entry.max - entry.min + 1))));
-      const team = await teams.begin(ctx, { foes: (n) => Array.from({ length: n }, (_, i) => ({ race: id, level: i ? levelOf() : Math.max(1, Math.min(100, level)) })), asked: id, onWin: (o) => [...onWin(o), ...wildDrop(o as ActsOwner, room, id)] });
+      const team = await teams.begin(ctx, { foes: (n) => Array.from({ length: n }, (_, i) => ({ race: id, level: i ? levelOf() : Math.max(1, Math.min(100, level)) })), asked: id, onWin: wildWon });
       if (team) return;
     }
     // A wild 亚比 that runs away after so many rounds (WILD_FLEE: 泽秒).
     const flee = entry ? WILD_FLEE[id] : undefined;
-    await begin(ctx, id, Math.max(1, Math.min(100, level)), !!entry, (o) => [...onWin(o), ...(entry ? wildDrop(o as ActsOwner, room, id) : [])],
+    await begin(ctx, id, Math.max(1, Math.min(100, level)), !!entry, entry ? wildWon : onWin,
       undefined, undefined, undefined, undefined, flee ? (b) => void (b.flee = flee) : undefined);
   });
 
@@ -5401,7 +5463,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       // 武神服装: the generals of 武神大陆 now and then leave a part of the 武神套装 (costumes.ts).
       const suit = WUSHEN_RACES.includes(f.race) ? WUSHEN_SUIT : undefined;
       const onWin = f.onWin || suit !== undefined ? (owner: PetOwner) => [...(f.onWin?.(owner, t) ?? []), ...costumeDrop(owner as never, suit, deps.rng ?? Math.random)] : undefined;
-      return void (await begin(ctx, f.race, f.level, f.catchable ?? false, onWin, f.asked, f.onLose ? (owner) => f.onLose!(owner, t) : undefined, undefined, undefined, adjust));
+      return void (await begin(ctx, f.race, f.level, f.catchable ?? false, onWin, f.asked, f.onLose ? (owner) => f.onLose!(owner, t) : undefined, undefined, undefined, adjust, f.lent));
     }
     if (type !== FIGHT_IN_NPCCHALLENGE) {
       // A kind of fight not played here: the panel is told (2303 with msg: PetFightEvent.ENTER_FIGHT_FAIL),
@@ -5450,12 +5512,20 @@ export function installBattles(world: World, deps: BattleDeps): void {
   //   56_5 startPK {enId}         -> {enId}, then the battle with that group of the floor
   //   56_7 (after a win)          -> {bonus: [{id: -1, type: 100 (晶币), num}]}, shown when the battle ends
   //   56_10 (after a loss)        -> {}: out of the tunnel (the service goes back to the room before)
-  //   56_11 checkCanGetCase {}    -> {res}; 56_4 openCase {} -> {res, bonus}: the BOSS厅's chest
-  // ca: the floor is a BOSS厅 (every tenth). The 2013 server's floors are lost: RECONSTRUCTED as up to
-  // four single 亚比 a floor from those the tunnel's pictures show (spacetime/spacetimepet<n>), at
-  // level 5 + 2 * floor (at most 100), one stronger 亚比 in a BOSS厅; TOWER_FLOORS floors.
-  const TOWER_FLOORS = 100;
-  type TowerRec = { mf: number; cf: number; en: string[]; alive: boolean[]; chest: boolean };
+  //   56_11 checkCanGetCase {}    -> {re}: the floor's chest not yet opened today
+  //   56_4 openCase {}            -> {result (1; -1 still guarded, -3 opened today), list: [{type, id, num}]}
+  //                                  (scene/spacetimeboss of April 2012, SpacetimeBoss: “你今天已经领取过宝箱了”)
+  // ca: the floor is a BOSS厅 (scene/spacetimeboss, with its chest): every fifth floor, alone (the videos' ★
+  // floors 15, 25 … 45) and in a team (时空碎片: “时空隧道组队模式下每5层宝箱开启获得”). The chests alone are
+  // the videos' (towerfloors.ts: towerChest), 第30层's 时空断点LV30 (its item: “突破时空隧道30层的证明”), 第10层's
+  // a 星耀碎片 and 第20层's a 月耀碎片 (“时空隧道的奖励”); in a team, floor / 5 时空碎片 (RECONSTRUCTED count). Each
+  // once a day. Their exchange: 星耀 and 月耀 in the 时空隧道 room (exchanges.ts, SynthesizeExtension 57_2).
+  // The 2013 server's floors are lost: those players' videos show are as they show them (towerfloors.ts:
+  // TOWER_SEEN, each 亚比 icon a battle of one or more 亚比 one after another, the floor's level), the others
+  // RECONSTRUCTED from the 亚比 the tunnel's pictures show (spacetime/spacetimepet<n>); 45 floors.
+  const TOWER_FLOORS = TOWER_LAST;
+  /** en: each battle's 亚比 ("69", "96,99,105"); lv: each battle's level. */
+  type TowerRec = { mf: number; cf: number; en: string[]; lv?: number[]; alive: boolean[]; chest: boolean; opened?: { day: string; floors: number[] } };
   // The tunnel's record shares the player's `tower` with 念之塔's (thinktower.ts: its seals, 念 beaten,
   // its chests): the fields of each are filled in when the other made it.
   const towerOf = (o: PetOwner, team = false): TowerRec => {
@@ -5466,6 +5536,12 @@ export function installBattles(world: World, deps: BattleDeps): void {
     r.en ??= [];
     r.alive ??= [];
     r.chest ??= false;
+    // The floors beyond the last (a record of the revival's 100 floors before the videos'): the last.
+    if (r.mf > TOWER_FLOORS) r.mf = TOWER_FLOORS;
+    if (r.cf > TOWER_FLOORS) {
+      r.cf = TOWER_FLOORS;
+      r.en = [];
+    }
     return r as TowerRec;
   };
   /**
@@ -5501,22 +5577,49 @@ export function installBattles(world: World, deps: BattleDeps): void {
     81, 84, 87, 180, 183, 185, 189, 284, 287, 382, 383, 484, 487, 580, 583, 682,
     90, 93, 96, 99, 192, 195, 198, 293, 296, 299, 393, 394, 397, 398, 493, 499, 598, 697, 699,
   ];
-  const isBossFloor = (f: number) => f % 10 === 0;
-  const towerLevel = (f: number) => Math.min(100, 5 + 2 * f + (isBossFloor(f) ? 5 : 0));
+  const chestFloor = (f: number, _team: boolean) => isBossFloor(f);
+  /** The chests opened today (one a floor a day). */
+  const openedToday = (rec: TowerRec): number[] => {
+    if (rec.opened?.day !== deps.today()) rec.opened = { day: deps.today(), floors: [] };
+    return rec.opened.floors;
+  };
+  /** What a floor's chest holds ([MaterialTypes, id, num]: 2 item, 100 晶币, 101 经验). */
+  const chestOf = (o: PetOwner, f: number, team: boolean): [number, number, number][] => {
+    if (team) return [[2, 518, f / 5]];
+    const have = (id: number) => (((o as { items?: Record<string, Record<string, number>> }).items?.["2"] ?? {})[String(id)] ?? 0) > 0;
+    return towerChest(f, have);
+  };
   const towerFloor = async (rec: TowerRec, f: number) => {
     const t = await deps.tables();
     const pool = TOWER_POOL.filter((r) => speciesOf(t, r));
     const rng = deps.rng ?? Math.random;
-    const n = isBossFloor(f) ? 1 : 2 + Math.floor(rng() * 3);
     rec.cf = f;
     rec.mf = Math.max(rec.mf, f);
     const forced = (rec as { force?: string[] }).force;
-    rec.en = forced?.length ? forced : Array.from({ length: n }, () => String(pool[Math.floor(rng() * pool.length)]));
     delete (rec as { force?: string[] }).force;
+    const seen = TOWER_SEEN[f];
+    if (forced?.length) {
+      rec.en = forced;
+      rec.lv = forced.map(() => towerLevelOf(f));
+    } else if (seen) {
+      const battles = seen.map(([lv, races]) => [lv, races.filter((r) => speciesOf(t, r))] as const).filter(([, races]) => races.length);
+      rec.en = battles.map(([, races]) => races.join(","));
+      rec.lv = battles.map(([lv]) => lv);
+    } else {
+      const n = isBossFloor(f) ? 1 : 2 + Math.floor(rng() * 3);
+      const pick = () => pool[Math.floor(rng() * pool.length)];
+      rec.en = Array.from({ length: n }, () => Array.from({ length: f <= 16 ? 1 : 1 + Math.floor(rng() * 2) }, pick).join(","));
+      rec.lv = rec.en.map(() => towerLevelOf(f));
+    }
     rec.alive = rec.en.map(() => true);
     rec.chest = false;
   };
-  const floorReply = (rec: TowerRec) => ({ ca: isBossFloor(rec.cf), en: rec.en.map((r, i) => ({ raceId: rec.alive[i] ? r : "-1" })), cf: rec.cf });
+  /** A battle of the floor: its 亚比 in their order, its level. */
+  const towerBattle = (rec: TowerRec, i: number): { races: number[]; level: number } => ({
+    races: String(rec.en[i] ?? "").split(",").map(Number).filter((r) => r > 0),
+    level: rec.lv?.[i] ?? towerLevelOf(rec.cf),
+  });
+  const floorReply = (rec: TowerRec, team = false) => ({ ca: chestFloor(rec.cf, team), en: rec.en.map((r, i) => ({ raceId: rec.alive[i] ? r.split(",")[0] : "-1" })), cf: rec.cf });
   for (const [ext, sfx] of [["TowerExtension", ""], ["TeamTowerExtension", "_t"]] as const) {
     world.xt(`${ext}.56_1${sfx}`, async (ctx) => {
       const { rec } = await tunnel(ctx, sfx);
@@ -5525,17 +5628,17 @@ export function installBattles(world: World, deps: BattleDeps): void {
     world.xt(`${ext}.56_2${sfx}`, async (ctx) => {
       const { o, rec } = await tunnel(ctx, sfx);
       // Not to another floor in the middle of a fight (its win would count there).
-      if (battles.has(o.id) || battles.has(ctx.player.id)) return ctx.reply(floorReply(rec), `56_2${sfx}`);
+      if (battles.has(o.id) || battles.has(ctx.player.id)) return ctx.reply(floorReply(rec, !!sfx), `56_2${sfx}`);
       const fl = Math.max(1, Math.min(rec.mf, Number(ctx.params.fl ?? ctx.params.floor ?? rec.cf) | 0 || rec.cf));
       await towerFloor(rec, fl);
       await deps.save(o);
-      ctx.reply(floorReply(rec), `56_2${sfx}`);
+      ctx.reply(floorReply(rec, !!sfx), `56_2${sfx}`);
     });
     world.xt(`${ext}.56_6${sfx}`, async (ctx) => {
       const { o, rec } = await tunnel(ctx, sfx);
       if (!rec.en.length || !rec.alive.some(Boolean)) await towerFloor(rec, rec.cf);
       await deps.save(o);
-      ctx.reply(floorReply(rec), `56_6${sfx}`);
+      ctx.reply(floorReply(rec, !!sfx), `56_6${sfx}`);
     });
     world.xt(`${ext}.56_3${sfx}`, async (ctx) => {
       const { o, rec } = await tunnel(ctx, sfx);
@@ -5543,29 +5646,30 @@ export function installBattles(world: World, deps: BattleDeps): void {
       if (rec.cf >= TOWER_FLOORS) return ctx.reply({ result: -2 }, `56_3${sfx}`);
       await towerFloor(rec, rec.cf + 1);
       await deps.save(o);
-      ctx.reply({ result: 1, ...floorReply(rec) }, `56_3${sfx}`);
+      ctx.reply({ result: 1, ...floorReply(rec, !!sfx) }, `56_3${sfx}`);
     });
     world.xt(`${ext}.56_5${sfx}`, async (ctx) => {
       const { o: holder, rec } = await tunnel(ctx, sfx);
       const i = Number(ctx.params.enId) | 0;
-      const race = Number(rec.en[i]);
+      const { races, level } = towerBattle(rec, i);
+      const race = races[0];
       if (!race || !rec.alive[i]) return ctx.reply({ enId: -1 }, `56_5${sfx}`);
       ctx.reply({ enId: i }, `56_5${sfx}`);
       const f = rec.cf;
+      const coins = towerCoins(f, level);
       const coinsFor = (owner: PetOwner): Msg[] => {
         floorWon(owner, f, !!sfx);
-        const coins = 10 + 2 * f;
         (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
         return [
           [`56_7${sfx}`, { bonus: [{ id: -1, type: 100, num: coins }] }],
           ["onScoreUpdated", { score: (owner as { score?: number }).score }],
         ];
       };
-      // 组队挑战: the floor's 亚比 once for each player of the team (a BOSS厅's alone); every player's
-      // coins, the team tunnel's 亚比 down once.
+      // 组队挑战: the battle's 亚比 once for each player of the team, in turn (a BOSS厅's alone); every
+      // player's coins, the team tunnel's 亚比 down once.
       if (sfx) {
         const team = await teams.begin(ctx, {
-          foes: (n) => Array.from({ length: isBossFloor(f) ? 1 : n }, () => ({ race, level: towerLevel(f) })),
+          foes: (n) => Array.from({ length: isBossFloor(f) ? 1 : n }, (_, k) => ({ race: races[k % races.length], level })),
           asked: race,
           onWin: (owner) => {
             if (rec.cf === f) rec.alive[i] = false;
@@ -5576,44 +5680,61 @@ export function installBattles(world: World, deps: BattleDeps): void {
         });
         if (team) return;
       }
-      await begin(ctx, race, towerLevel(f), false, (owner) => {
+      // Alone: the battle's 亚比 one after another (the first fallen, the next comes out).
+      const t = await deps.tables();
+      const rest = races.slice(1).filter((r) => speciesOf(t, r));
+      await begin(ctx, race, level, false, (owner) => {
         const r = sfx ? rec : towerOf(owner);
-        if (r.cf === f) r.alive[i] = false;
-        floorWon(owner, f, !!sfx);
-        const coins = 10 + 2 * f;
-        (owner as { score?: number }).score = ((owner as { score?: number }).score ?? 0) + coins;
+        const here = r.cf === f;
+        if (here) r.alive[i] = false;
         return [
-          [`56_7${sfx}`, { bonus: [{ id: -1, type: 100, num: coins }] }],
-          ["onScoreUpdated", { score: (owner as { score?: number }).score }],
+          ...coinsFor(owner),
+          // A floor passed alone (海盗王的试炼's 通过任意5层单人时空隧道: hdwdsl.ts).
+          ...(!sfx && here && !r.alive.some(Boolean) ? tallyTold(world, owner, "towerclear") : []),
         ];
-      }, undefined, () => [[`56_10${sfx}`, {}]]);
+      }, rest.length ? race : undefined, () => [[`56_10${sfx}`, {}]], undefined, undefined, rest.length ? (b) => void (b.foes = rest.map((r) => makePet(t, r, level, deps.today()))) : undefined);
     });
     world.xt(`${ext}.56_10${sfx}`, async (ctx) => ctx.reply({}, `56_10${sfx}`));
-    // For testing (the probes, ?dev=1 only): the 亚比 of the next floor made, "393,111".
+    // For testing (the probes, ?dev=1 only): the 亚比 of the next floor made, "393,111"; mf the floors reached.
     if (deps.dev)
       world.xt(`${ext}.revival_tower${sfx}`, async (ctx) => {
         const { o, rec } = await tunnel(ctx, sfx);
+        if (Number(ctx.params.mf) > 0) rec.mf = Math.min(TOWER_FLOORS, Number(ctx.params.mf) | 0);
         (rec as { force?: string[] }).force = String(ctx.params.en ?? "").split(",").filter((x) => /^\d{1,6}$/.test(x)).slice(0, 5);
         await deps.save(o);
         ctx.reply({ ok: true }, `revival_tower${sfx}`);
       });
+    // The chest is each player's (a team's members each open theirs), once a floor a day.
     world.xt(`${ext}.56_11${sfx}`, async (ctx) => {
+      const o = await deps.load(ctx);
       const { rec } = await tunnel(ctx, sfx);
-      ctx.reply({ res: isBossFloor(rec.cf) && !rec.alive.some(Boolean) && !rec.chest ? 1 : 0 }, `56_11${sfx}`);
+      const mine = towerOf(o, !!sfx);
+      ctx.reply({ re: chestFloor(rec.cf, !!sfx) && !openedToday(mine).includes(rec.cf) }, `56_11${sfx}`);
     });
     world.xt(`${ext}.56_4${sfx}`, async (ctx) => {
       const o = await deps.load(ctx);
-      const { o: holder, rec } = await tunnel(ctx, sfx);
-      if (!isBossFloor(rec.cf) || rec.alive.some(Boolean) || rec.chest) return ctx.reply({ res: 0, bonus: [] }, `56_4${sfx}`);
-      rec.chest = true;
-      if (holder !== o) await deps.save(holder);
-      const items = ((o as { items?: Record<string, Record<string, number>> }).items ??= {});
-      const bag = (items["2"] ??= {});
-      const id = rec.cf >= 50 ? 61 : 60; // 高级 / 中级体力糖
-      bag[String(id)] = (bag[String(id)] ?? 0) + 2;
+      const { rec } = await tunnel(ctx, sfx);
+      const f = rec.cf;
+      if (!chestFloor(f, !!sfx) || rec.alive.some(Boolean)) return ctx.reply({ result: -1, list: [] }, `56_4${sfx}`);
+      const opened = openedToday(towerOf(o, !!sfx));
+      if (opened.includes(f)) return ctx.reply({ result: -3, list: [] }, `56_4${sfx}`);
+      opened.push(f);
+      const list = chestOf(o, f, !!sfx);
+      const msgs: Msg[] = [];
+      for (const [type, id, num] of list) {
+        if (type === 100) {
+          (o as { score?: number }).score = ((o as { score?: number }).score ?? 0) + num;
+          msgs.push(["onScoreUpdated", { score: (o as { score?: number }).score }]);
+        } else if (type === 101) {
+          // 经验 to the 经验分配器 (the robot's, or the 哈罗's before there is one: thinktower.ts's chests).
+          const holder = o as { robot?: { exp: number }; helloExp?: number };
+          if (holder.robot) holder.robot.exp += num;
+          else holder.helloExp = (holder.helloExp ?? 0) + num;
+        } else msgs.push(...addItem(o as ActsOwner, id, num));
+      }
       await deps.save(o);
-      ctx.reply({ amount: `2_${id}_0_2` }, "onAmountUpdated");
-      ctx.reply({ res: 1, bonus: [{ type: 2, id, num: 2 }] }, `56_4${sfx}`);
+      for (const [cmd, body] of msgs) ctx.reply(body, cmd);
+      ctx.reply({ result: 1, list: list.map(([type, id, num]) => ({ type, id, num })) }, `56_4${sfx}`);
     });
   }
 
@@ -5972,8 +6093,9 @@ export function installBattles(world: World, deps: BattleDeps): void {
           else f.pet = fresh;
         }
       };
-      rebind(b.mine);
-      e.bag = o.pets;
+      // A lent team lives in the battle alone.
+      if (!b.lent) rebind(b.mine);
+      e.bag = sideOf(b, o);
       e.ownerRef = o;
       const out = await run(ctx, b, e, o, t);
       e.syncForm(b.mine);
@@ -6041,7 +6163,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     // 威吓 of the wild 亚比: the player's 亚比 goes back and another one comes out, at random.
     if (b.forceOut === 0 && b.mine.pet.hp > 0 && b.wild.pet.hp > 0) {
       e.unchange(b.mine);
-      const others = (o.pets ?? []).filter((p) => p.hp > 0 && p !== b.mine.pet);
+      const others = sideOf(b, o).filter((p) => p.hp > 0 && p !== b.mine.pet);
       const gone = b.mine.pet;
       if (others.length) {
         const next = others[Math.floor((deps.rng ?? Math.random)() * others.length)];
@@ -6051,6 +6173,19 @@ export function installBattles(world: World, deps: BattleDeps): void {
       } else out.push(["2421", { slotId: 0, hpInc: 0, desc: "没有可以替换的亚比。", pmmList: e.views(b) }]);
     }
     b.forceOut = undefined;
+    // 合体: the lent 亚比 all standing at the round's end, they become one, which comes out.
+    const m = b.merge;
+    if (m && b.lent && b.turn + 1 >= m.at && b.mine.pet.hp > 0 && b.wild.pet.hp > 0) {
+      b.merge = undefined;
+      if (b.lent.every((p) => p.hp > 0)) {
+        e.unchange(b.mine);
+        m.into.hp = statsOf(m.into, t)[0];
+        b.lent = [m.into];
+        b.mine = fighter(0, m.into, o.id, t);
+        const desc = `${m.words}\n${nameOf(t, m.into.race)}出战了！`;
+        out.push(["2413", { playerInfo: e.view(b, 0), extInfo: { desc, res: 1, forced: false } }], ...e.arrivals(b));
+      }
+    }
     // An activity boss's helper comes out when the one before it falls (Battle.foes).
     if (b.wild.pet.hp <= 0 && b.foes?.length) {
       const gone = b.wild.pet;
@@ -6075,7 +6210,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       b.over = true;
       e.unchange(b.mine);
       if (b.onLose) out.push(...b.onLose(o));
-      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: `${nameOf(t, b.wild.pet.race)}逃走了！${autoRestore(b, o, t)}`, pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: false, raceId: askedRace(b), id: b.copyId ?? 0, myTeamRaceIdArr: sideOf(b, o).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: `${b.fleeText ?? `${nameOf(t, b.wild.pet.race)}逃走了！`}${autoRestore(b, o, t)}`, pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -6088,7 +6223,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       b.over = true;
       const pet = b.mine.pet;
       const before = pet.race;
-      const { r, radarCoins } = winReward(ctx.session, o, t, pet, b.wild.pet.race, b.wild.pet.level, !!b.noAward, b.asked ?? b.wild.pet.race, sceneOfRoom(ctx.player?.room));
+      const { r, radarCoins } = winReward(ctx.session, o, t, pet, b.wild.pet.race, b.wild.pet.level, !!b.noAward, askedRace(b), sceneOfRoom(ctx.player?.room));
       out.push(...r.msgs);
       // A win's own messages; NOTE ones are words for the end of the battle, not sent.
       b.hurt?.keep?.(o, b.hurt.dealt ?? 0);
@@ -6100,13 +6235,13 @@ export function installBattles(world: World, deps: BattleDeps): void {
       out.push(...won.filter(([c]) => c !== NOTE));
       const desc = b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : (stood ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
       // myFinalRaceId: the 亚比 that ended it (PetFightEvent.myFinalRaceId; the 道馆 panels give their stone for their own).
-      out.push(["2403", { isWin: true, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: true, raceId: askedRace(b), id: b.copyId ?? 0, myTeamRaceIdArr: sideOf(b, o).map((x) => x.race), evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
     if (b.mine.pet.hp <= 0) {
       const keepFell = b.keep !== undefined && b.mine.pet.id === b.keep;
-      if (!b.insist && !keepFell && (o.pets ?? []).some((p) => p.hp > 0)) {
+      if (!b.insist && !keepFell && sideOf(b, o).some((p) => p.hp > 0)) {
         b.mustSwitch = true;
         out.push(["2422", { slotId: 0, desc: "请选择下一只出战的亚比。", pmmList: e.views(b) }]);
         return out;
@@ -6116,7 +6251,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       if (b.onLose) out.push(...b.onLose(o));
       const healed = autoRestore(b, o, t);
       const lostDesc = keepFell ? b.keepText || `${nameOf(t, b.mine.pet.race)}倒下了……` : healed ? `战斗失败了……${healed}` : "你的亚比都倒下了……快带它们去治疗吧！";
-      out.push(["2403", { isWin: false, raceId: b.asked ?? b.wild.pet.race, id: b.copyId ?? 0, myTeamRaceIdArr: (o.pets ?? []).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : lostDesc, ...hurtOut, pmmList: e.views(b) }]);
+      out.push(["2403", { isWin: false, raceId: askedRace(b), id: b.copyId ?? 0, myTeamRaceIdArr: sideOf(b, o).map((x) => x.race), myFinalRaceId: b.mine.pet.race, desc: b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : lostDesc, ...hurtOut, pmmList: e.views(b) }]);
       battles.delete(o.id);
       return out;
     }
@@ -6213,7 +6348,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
   // switchPM {pmId}: another 亚比 comes out; unless the last one fell, the wild 亚比 acts.
   turn("1403", (ctx, b, e, o, t) => {
     const id = Number(ctx.params.pmId);
-    const next = (o.pets ?? []).find((p) => p.id === id);
+    const next = sideOf(b, o).find((p) => p.id === id);
     if (!next || next.hp <= 0 || next.id === b.mine.pet.id) {
       return { refused: [["2413", { playerInfo: e.view(b, 0), extInfo: { desc: "这只亚比不能出战。", res: -1, refused: true } }]] };
     }
@@ -6243,7 +6378,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     b.over = true;
     battles.delete(o.id);
     if (b.onLose) for (const [c, body] of b.onLose(o)) ctx.reply(body, c);
-    ctx.reply({ reqSId: 0, isEscape: true, raceId: b.asked ?? b.wild.pet.race, desc: "成功逃跑了！" + autoRestore(b, o, t) }, "2414");
+    ctx.reply({ reqSId: 0, isEscape: true, raceId: askedRace(b), desc: "成功逃跑了！" + autoRestore(b, o, t) }, "2414");
     return "end";
   });
 

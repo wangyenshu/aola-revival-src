@@ -10,6 +10,7 @@ package mmo.interfaces.bossseason
    public interface IBossSeason
    {
       function addIcon(container:DisplayObject, x:int, y:int):void;
-      function registerDeployButton(button:DisplayObject):void;
+      /** x, y: where the 队伍部署 panel opens (四大灵兽's panels give them). */
+      function registerDeployButton(button:DisplayObject, x:int = 0, y:int = 0):void;
    }
 }

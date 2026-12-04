@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from peticon_fill import _u30, _w30  # noqa: E402
 from swf_transplant import parse, write_tag  # noqa: E402
 
-T_DOABC1, T_DOABC, T_METADATA = 72, 82, 77
+T_DOABC1, T_DOABC, T_METADATA, T_SYMBOLCLASS = 72, 82, 77, 76
 
 
 def rename_abc(abc: bytes, names: dict[str, str]) -> tuple[bytes, int]:
@@ -185,6 +185,27 @@ def nop_seq(abc: bytes, pattern: str) -> tuple[bytes, int]:
     return bytes(b), hits
 
 
+def rename_symbols(d: bytes, names: dict[str, str]) -> tuple[bytes, int]:
+    """A SymbolClass tag's class names renamed as the bytecode's: the whole name, or its package and its
+    class apart ("mmo.game.dragondiary.view" renamed: the class of that package is its art's too)."""
+    n = struct.unpack_from("<H", d, 0)[0]
+    p, out, hits = 2, [struct.pack("<H", n)], 0
+    for _ in range(n):
+        cid = d[p:p + 2]
+        end = d.index(b"\0", p + 2)
+        name = d[p + 2:end].decode("utf-8")
+        p = end + 1
+        new = names.get(name)
+        if new is None and "." in name:
+            pkg, cls = name.rsplit(".", 1)
+            if pkg in names or cls in names:
+                new = f"{names.get(pkg, pkg)}.{names.get(cls, cls)}"
+        if new is not None:
+            name, hits = new, hits + 1
+        out.append(cid + name.encode("utf-8") + b"\0")
+    return b"".join(out) + d[p:], hits
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rename", action="append", default=[], help="OLD=NEW")
@@ -227,6 +248,9 @@ def main(argv=None) -> None:
             total += hits
         elif c == T_DOABC1:
             d, hits = patch(d)
+            total += hits
+        elif c == T_SYMBOLCLASS and names:
+            d, hits = rename_symbols(d, names)
             total += hits
         elif c == T_METADATA and a.note:
             d = (

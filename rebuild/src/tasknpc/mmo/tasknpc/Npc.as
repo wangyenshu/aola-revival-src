@@ -83,7 +83,9 @@ package mmo.tasknpc
             RLog.error("npc " + id, e);
             return true;
          }
-         view = new Sprite();
+         // A MovieClip: the 2013 NPC views were, and the panels cast them so (雪人祭坛's 召唤英雄亚比 hides
+         // 冰晶女巫 through getNpcView(427) as MovieClip while its film plays; the room's bubble too).
+         view = new MovieClip();
          view.name = "npc_" + id;
          view.buttonMode = true;
          art.name = "npcArt";

@@ -7,6 +7,8 @@ package mmo.interfaces
    import mmo.interfaces.corps.ICorpsPanelService;
    import mmo.interfaces.corps.ICorpsService;
    import mmo.interfaces.corps.LaterCorps;
+   import mmo.interfaces.dailyqueue.IDailyQueue;
+   import mmo.interfaces.dailyqueue.LaterDailyQueue;
    import mmo.interfaces.material.IMaterialService;
    import mmo.interfaces.notify.LaterNotify;
    import mmo.interfaces.notify.LaterNotifyService;
@@ -14,6 +16,8 @@ package mmo.interfaces
    import mmo.interfaces.pet.data.LaterPetBattleEff;
    import mmo.interfaces.pet.fight.IPetRingFunctionPermit;
    import mmo.interfaces.pet.fight.LaterFunctionPermit;
+   import mmo.interfaces.share.LaterShare;
+   import mmo.interfaces.share.LaterShareService;
 
    /**
     * REVIVAL. The 2013 ServiceContainer for later panels that ask it for a service of a later
@@ -23,7 +27,9 @@ package mmo.interfaces
     * LaterPetBattleEff; IBuffCache: LaterBuffCache, 白皇挑战's; IBossSeason, ICorpsService and
     * ICorpsPanelService: LaterBossSeason and LaterCorps, 雷霆挑战's and 万钧挑战's through LaterHub;
     * IPetRingFunctionPermit: LaterFunctionPermit, 永夜三巨头's; LaterNotifyService, for the later INotifyService
-    * renamed LaterNotify in 炼狱战狮's panel) and the 2013 container's for every other.
+    * renamed LaterNotify in 炼狱战狮's panel; LaterShareService, for the later IShareService renamed
+    * LaterShare in 究极天天's; IDailyQueue: LaterDailyQueue, its later getCommandData for 伊乐's 六龙试炼) and the
+    * 2013 container's for every other.
     */
    public class LaterServices
    {
@@ -35,6 +41,8 @@ package mmo.interfaces
          if (value === ICorpsService || value === ICorpsPanelService) return LaterCorps.instance;
          if (value === IPetRingFunctionPermit) return LaterFunctionPermit.instance;
          if (value === LaterNotify) return LaterNotifyService.instance;
+         if (value === LaterShare) return LaterShareService.instance;
+         if (value === IDailyQueue) return LaterDailyQueue.instance;
          return null;
       }
 

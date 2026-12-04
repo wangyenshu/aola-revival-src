@@ -4121,31 +4121,34 @@ scene_row("ecologicalpark", 1909, [1910, 1911, 1913, 1914], [1909])
 scene_row("*", 1909, [1912])
 # 咪卡 clicked in 生态园 while the zoo's step is being done: her line of the script for it ("…doing2").
 talk["400_1912_ecologicalpark"] = xml(cx(MIKA, "快回到你的动物园，养只小动物来瞧瞧吧！", ch("好啊！养小动物可是我的强项！")))
-# 2105 加入酷玩协会: its script's conversations (乐乐兔's, 239) are lost: 乐乐兔's own line and the quest's name, with
-# the actions the script (Task2105Initialler) answers. 乐乐兔 in 星光游乐场 starts it ("2105_starter": "nextTalk" of 2106,
-# 2106); the rules (Rule, "rule_close") and the first 转盘 (DialMovie1, 2107); the 猜拳 game (taskext/task2105_res
-# HandGame, "handGame_Finish") and the second (2108); 推拉 (PushAndPull, "pushAndPull_Finish") and the third (2109); a
-# fight (task 亚比 10754: "fightWin", 2110, or "fightLose"); the 故事书 (StoryBook, "closeStoryBook"), a film
-# (PlayMovie) and the last talk ("2105_taskFinish": 69_1, 2111); the 酷玩协会's film when the 任务奖励 is closed.
+# 2105 加入酷玩协会: its script's conversations (乐乐兔's, 239) are lost. 乐乐兔 in 星光游乐场 starts it with his own line
+# and the quest's name ("2105_starter": "nextTalk" of 2106, 2106); from there the script goes from each part to the
+# next by a conversation whose words are lost: those carry on without a panel (a context with no words, its action
+# and step: isNoTalk), so the parts follow one another as the script chains them: the rules (Rule, "rule_close") and
+# the first 转盘 (DialMovie1, 2107); the 猜拳 game (taskext/task2105_res HandGame, "handGame_Finish") and the second
+# (2108); 推拉 (PushAndPull, "pushAndPull_Finish") and the third (2109); a fight (task 亚比 10754: "fightWin", 2110); the
+# 故事书 (StoryBook, "closeStoryBook"), a film (PlayMovie) and the last talk ("2105_taskFinish": 69_1, 2111); the 酷玩协会's
+# film when the 任务奖励 is closed. 乐乐兔 clicked in the middle carries on where the quest is. A lost fight
+# ("fightLose") shows his line and the quest's name, whose choice fights again.
 quest(2105, "加入酷玩协会", [2106, 2107, 2108, 2109, 2110, 2111], 11, [150], UNION_AREA, "amusementpark")
 step_panels(2105, [2106, 2107, 2108, 2109, 2110, 2111])
 scene_row("amusementpark", 2105, [2106, 2107, 2108, 2109, 2110, 2111], [2105])
 _n2105 = "加入酷玩协会"
 start["239_2105_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, starterId=2105, action="2105_starter")))
-talk["239_2106_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2105_starter")))
-talk["239_2106_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2106, action="2106_continueTalk")))
-talk["239_2107_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2107_showMovie")))
-talk["239_2107_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2107_startAlter")))
-talk["239_2108_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2108_startGame")))
-talk["239_2108_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2108_startAlter")))
-talk["239_2109_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2109_startGame")))
-talk["239_2109_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2109_startAlter")))
-talk["239_2110_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2110_startFight")))
+talk["239_2106_amusementpark"] = xml(cx(LELETU, "", action="2105_starter"))
+talk["239_2106_nextTalk"] = xml(cx(LELETU, "", taskId=2106, action="2106_continueTalk"))
+talk["239_2107_amusementpark"] = xml(cx(LELETU, "", action="2107_showMovie"))
+talk["239_2107_nextTalk"] = xml(cx(LELETU, "", action="2107_startAlter"))
+talk["239_2108_amusementpark"] = xml(cx(LELETU, "", action="2108_startGame"))
+talk["239_2108_nextTalk"] = xml(cx(LELETU, "", action="2108_startAlter"))
+talk["239_2109_amusementpark"] = xml(cx(LELETU, "", action="2109_startGame"))
+talk["239_2109_nextTalk"] = xml(cx(LELETU, "", action="2109_startAlter"))
+talk["239_2110_amusementpark"] = xml(cx(LELETU, "", action="2110_startFight"))
 talk["239_2110_fightLose"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2110_startFight")))
-talk["239_2110_fightWin"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2110, action="2110_continueTalk")))
-talk["239_2111_amusementpark"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2111_showBook")))
-talk["239_2111_nextTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, action="2111_showMovie")))
-talk["239_2111_lastTalk"] = xml(cx(LELETU, _leletu, ch(_n2105, taskId=2111, action="2105_taskFinish")))
+talk["239_2110_fightWin"] = xml(cx(LELETU, "", taskId=2110, action="2110_continueTalk"))
+talk["239_2111_amusementpark"] = xml(cx(LELETU, "", action="2111_showBook"))
+talk["239_2111_nextTalk"] = xml(cx(LELETU, "", action="2111_showMovie"))
+talk["239_2111_lastTalk"] = xml(cx(LELETU, "", taskId=2111, action="2105_taskFinish"))
 
 # ---------------------------------------------------------------- the 宇宙职业联盟's 职业 of 2010 (理想职业)
 # The 职业考验 of 罗伯特 (机工魔导师), 杰米 (太空料理师) and 妮可 (星际艺人), September 2010 ("我的作品跟我的思想一样具有
@@ -4177,7 +4180,9 @@ start["70_300_furnitureshop"] = xml(cx(ROBERT, _robert, ch(_n300, starterId=300,
 talk["70_301_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_301_furnitureshop")))
 talk["70_301_rescueFailed"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_301_rescueFailed")))
 talk["70_303_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=303)))
-talk["70_304_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300)))
+# The materials' step (304, an item step) ends when the server sees them; one gathered or bought after 303 is seen
+# when 罗伯特 is told (the choice names the step: TaskExtension 10-2 settles the item steps).
+talk["70_304_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=304)))
 talk["70_305_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, taskId=305)))
 talk["70_306_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300, action="70_306_furnitureshop")))
 talk["70_307_furnitureshop2"] = xml(cx(ROBERT, _robert, ch(_n300)))
@@ -4195,7 +4200,8 @@ step_panels(315, [316, 317, 318, 319, 320, 321])
 scene_row("restaurant", 315, [316, 317, 318, 319, 320, 321])
 start["73_315_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, starterId=315)))
 talk["73_316_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=316)))
-talk["73_317_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315)))
+# Likewise the ingredients' step (317): told to 杰米.
+talk["73_317_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=317)))
 talk["73_318_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=318)))
 talk["73_319_restaurant"] = xml(cx(JAMIE, _jamie, ch(_n315)))
 talk["73_319_getOven"] = xml(cx(JAMIE, _jamie, ch(_n315, taskId=319, action="73_319_getOven")))

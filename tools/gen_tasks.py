@@ -60,8 +60,13 @@ WWW = "www.9aola.com"
 NEWBIE = {135, 140, 150}
 # The 任务 panel's places for quests the later tables file elsewhere (QuestBook's areas): 挑战玄武 (of
 # 上古神殿, not an 引导) under 其他任务, 赤火斗士的意志 and 赤火剑的力量 (烈焰洞穴) in 费尔区, 纯白之翼的信念
-# (艺术之都's 海洋馆) in 奥拉星's 艺术之都.
-AREA_OF = {1321: 300, 1411: 5, 1416: 5, 1652: 9}
+# (艺术之都's 海洋馆) in 奥拉星's 艺术之都. The side quests of 2010–12 the later tables put all in 艾夕区 (area
+# 1), by where they are played: those of 奥拉星's own rooms (the 图书馆's, 传送核心's, 流星购物街's, 亚比研究中心's,
+# 蓝宝石要塞's, HELLO学院's, 流星大陆's, 战斗星域's, 奥拉之树's, 生态园's) in 支线任务's 奥拉星 (100, the
+# revival's), 沙克种树 (索里德's 山顶) in 索里德, 海底世界 (沃尔特's 海底) in 沃尔特; those of 艾夕区 (布拉德的求知欲's
+# frozen plants, 初识异空间's 炎冰, 奇迹冰殿的黑洞, 变异库斯特, 神秘的水晶矿洞, 库多兽抓鱼, 冰拳之王) stay there.
+OLA_SIDE = (204, 211, 433, 696, 710, 718, 720, 1047, 1052, 1072, 1174, 1279, 1335, 1351, 1405, 1619, 1648, 1684, 1691, 1698)
+AREA_OF = {1321: 300, 1411: 5, 1416: 5, 1652: 9, 886: 2, 902: 4, **{q: 100 for q in OLA_SIDE}}
 # The story quests of the later areas the map has, from before the 超系 era (2015): 星辉之城 (2013:
 # 神秘星域的出现 … 日月星殿的胜利曙光), 新英雄战域 (September to December 2013: 奇特的亚比——伊乐！ …
 # 最终决战，王牌助阵！) and 天启神界 (2014: 伏天之城 … 我是伙伴, 诸神黄昏 … 再见！西泽尔！; their
@@ -70,6 +75,9 @@ LATER_QUESTS = {3412, 3421, 3430, 3439, 3448,
                 3744, 3761, 3782, 3802, 3811, 3821, 3840, 3849, 3877, 3885, 3895, 3901, 3915, 3931, 3940, 3953,
                 3966, 3975, 3988, 3997, 4006, 4014, 4022,
                 4289, 4297, 4306, 4314, 4327, 4335, 4343, 4351, 4359, 4366, 4374, 4382, 4392, 4401, 4410}
+# 白夜山's last quest (白夜山·夜影之渊, 3362): numbered past the newest era script (its script is the upload of 2015),
+# its films of 24 January 2013; whitenighttaskpanel of that day names it for 夜影之渊.
+LATE_2013 = {3362}
 # Quests whose steps are their scripts' and not conversations (欢乐越野: a 欢乐袜子 in a room for each step, two
 # talks in twenty steps; 亚比精英赛: its one step the film of entering 精英赛场): taken without the conversations
 # asked of the others.
@@ -167,11 +175,13 @@ def load_tables(ffdec: str, game: str, config: str, work: str) -> dict:
             if "tconfig" in n:
                 tbin = os.path.join(d, n)
     tconfig = ET.fromstring(UNCOMMENT.sub(r"<\1>", open(tbin, encoding="utf-8").read()))
-    if os.path.isfile(STARTERS_2012):
-        for k, st in json.load(open(STARTERS_2012, encoding="utf-8"))["starters"].items():
-            starters.setdefault(int(k), {f: st[f] for f in ("type", "ext", "pre", "online", "name", "line", "area")})
-    supplements = [json.load(open(f, encoding="utf-8")) for f in (SUPPLEMENT_2011, SUPPLEMENT_2012) if os.path.isfile(f)]
     te = []
+    if os.path.isfile(STARTERS_2012):
+        s2012 = json.load(open(STARTERS_2012, encoding="utf-8"))
+        for k, st in s2012["starters"].items():
+            starters.setdefault(int(k), {f: st[f] for f in ("type", "ext", "pre", "online", "name", "line", "area")})
+        te += s2012.get("te", [])
+    supplements = [json.load(open(f, encoding="utf-8")) for f in (SUPPLEMENT_2011, SUPPLEMENT_2012) if os.path.isfile(f)]
     for supplement in supplements:
         for k, d in supplement.get("defines", {}).items():
             defines.setdefault(int(k), (int(d[0]), d[1]))
@@ -266,7 +276,7 @@ def choose(t: dict, game: str, allow_later: bool = True, require_scripts: bool =
             talk_steps.add(int(k.split("_")[1]))
     cand = set()
     for task, d in t["defines"].items():
-        if d[0] != 0 or task not in t["starters"] or task in NEWBIE or (task > newest and task not in LATER_QUESTS):
+        if d[0] != 0 or task not in t["starters"] or task in NEWBIE or (task > newest and task not in LATER_QUESTS | LATE_2013):
             continue
         st = steps_of(t, task)
         talked = sum(1 for s in st if s in talk_steps)

@@ -25,6 +25,7 @@
 // and 经验 by the 宫). Not here: the intro's 胜利奖章 and their 兑换 (its panel, arena/arenaexchange, is lost).
 
 import { addActFight, gainExp, type Msg } from "./battle.ts";
+import { tallyTold } from "./tally.ts";
 import type { PetOwner, PetTables } from "./pets.ts";
 import { eggNow } from "./sevenstar.ts";
 import type { World, XtContext } from "./server.ts";
@@ -213,8 +214,10 @@ export function installMagicCube(world: World, deps: CubeDeps): void {
       onWin: (w) => {
         const wr = rec(w as CubeOwner);
         goTo(wr, n + 1);
+        // Counted (海盗王的试炼's 在魔方迷宫战胜任意5只亚比: hdwdsl.ts).
+        const told = tallyTold(world, w, "cube");
         // 红发战灵 brings its 亚比蛋 (4399's video: "打败后就可以获得它的亚比蛋咯").
-        return race === CUBE.redHair.race ? eggNow(w as CubeOwner, CUBE.redHair.egg) : [];
+        return [...(race === CUBE.redHair.race ? eggNow(w as CubeOwner, CUBE.redHair.egg) : []), ...told];
       },
       onLose: (w) => {
         delete rec(w as CubeOwner).floor;

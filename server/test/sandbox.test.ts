@@ -119,3 +119,25 @@ test("a 沙盒 team together: one battle, the next opponent out as each falls, t
   assert.equal(end?.[1].isWin, true);
   assert.equal(end?.[1].raceId, 1);
 });
+
+test("a 沙盒 fight won: its end names the opponent asked for, and the 关卡 can be fought again", async () => {
+  const handlers = new Map<string, XtHandler>();
+  const world = { xt: (k: string, h: XtHandler) => (handlers.set(k, h), world), setUserVars: () => {} } as unknown as World;
+  const owner: PetOwner = { id: 1, name: "小奥拉", pets: [makePet(tables, 1, 100, "d", 1)], nextPetId: 1 };
+  installBattles(world, { load: async () => owner, save: async () => {}, tables: async () => tables, wild: async () => ({}), today: () => "2013-01-25", rng: () => 0.5 });
+  const call = async (key: string, params: Record<string, unknown> = {}) => {
+    const out: Msg[] = [];
+    const ctx = { params, player: { name: owner.name, room: { name: "starland" } }, reply: (o: Record<string, unknown>, cmd = key.split(".")[1]) => out.push([cmd, o]) } as unknown as XtContext;
+    await handlers.get(key)!(ctx, key);
+    return out;
+  };
+  const lv = JSON.stringify({ format: SANDBOX_FORMAT, enemies: [{ race: 43, level: 2 }] });
+  for (let round = 0; round < 3; round++) {
+    const start = await call("SundriesExtension.revival_sandbox", { lv, i: 0 });
+    assert.deepEqual(start[0], ["revival_sandbox", { res: 1, i: 0, n: 1, race: 43, level: 2 }], `round ${round}`);
+    let end: Msg | undefined;
+    for (let i = 0; i < 20 && !end; i++) end = (await call("PocketMonsterExtension.1401", { skillId: 1016, tarSId: 1 })).find(([c]) => c === "2403");
+    assert.equal(end?.[1].isWin, true);
+    assert.equal(end?.[1].raceId, 43);
+  }
+});

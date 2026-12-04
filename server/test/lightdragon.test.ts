@@ -117,7 +117,7 @@ test("伊乐进化石: 伊乐 becomes 圣·天伊 at level 1, 学习力 cleared"
   const s = setup();
   const yile = makePet(tables, 1884, 50, "d", 7, "坦率");
   yile.ev = [10, 10, 0, 0, 0, 0];
-  const iv = [...yile.iv];
+  const iv = [...(yile.iv ?? [])];
   s.o.pets!.push(yile);
   s.o.items = { "2": { "1039": 1 } };
   installPetItems({ xt: (k: string, h: XtHandler) => s.handlers.set(k, h), setUserVars: () => {}, setUserVarOnce: () => {}, handlers: s.handlers, online: () => undefined } as unknown as World, { load: async () => s.o, save: async () => {}, tables: async () => tables } as never);

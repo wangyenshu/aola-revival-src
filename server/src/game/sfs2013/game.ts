@@ -77,10 +77,23 @@ import { installShengYuJianDi, type ShengYuJianDiRec } from "./shengyujiandi.ts"
 import { HOLYMELEE_ITEM_ROWS, installHolyMelee, type HolyMeleeRec, type HolyMeleeRow } from "./holymelee.ts";
 import { HONGMING_ITEM_ROWS, hongMingGame, installHongMing, type HongMingRec } from "./hongming.ts";
 import { TWINMECHA_ITEM_ROWS, installTwinMecha, type TwinMechaRec } from "./twinmecha.ts";
+import { installDoubleLive, type TwinRec } from "./doublelive.ts";
+import { installAotianSuper, type SatRec } from "./aotiansuper.ts";
+import { installBlackDragon } from "./blackdragon.ts";
+import { installFourBeasts, FOUR, BEASTS } from "./fourbeasts.ts";
+import { installSnowVillage } from "./snowvillage.ts";
+import { installYile, type YileRec } from "./yile.ts";
+import { installLingShou, LSG_ITEM_ROWS, type LsgRec } from "./lingshou.ts";
 import { LEAGUE_ITEM_ROWS, installLeagueChallenge, type LeagueRec } from "./leaguechallenge.ts";
 import { installYongYe, type YongYeRec } from "./yongye.ts";
 import { installLion, type LionRec } from "./lion.ts";
 import { installAotian } from "./aotian.ts";
+import { installHdwdsl } from "./hdwdsl.ts";
+import { PIRATE_ITEM_ROWS, installPirateKing } from "./pirateking.ts";
+import { REBORN_ITEM_ROWS, installRebornStar } from "./rebornstar.ts";
+import { installJiuJiTianTian } from "./jiujitiantian.ts";
+import { installSilverWind } from "./silverwind.ts";
+import { installTianYuLingFeng } from "./tianyulingfeng.ts";
 import { YANYANG_ITEM_ROWS, installYanYang, type YanYangRec } from "./yanyang.ts";
 import { installKapite, type KapiteRec } from "./kapite.ts";
 import { DUODUOLUO_ITEM_ROWS, installDuoduoluo, type DuoduoluoRec } from "./duoduoluo.ts";
@@ -224,8 +237,22 @@ export interface UserRecord {
   aolafight?: AolaFightRec;
   /** 密语魔法教室's 魔法脆脆多 (magicclass.ts, July 2013): the games of the day, the 密语魔法. */
   magicClass?: MagicClassRec;
-  /** 双生王国's 双生机甲 (twinmecha.ts): the free tries used today. */
+  /** 双生王国's 双生机甲 (twinmecha.ts): the free tries used today, 炽天's and 擎空's. */
   twinMecha?: TwinMechaRec;
+  twinMechaQk?: TwinMechaRec;
+  /** 双生进化 (doublelive.ts): 双生觉醒's and 双生合体's progress and tries. */
+  fatherSky?: TwinRec;
+  nakedChat?: TwinRec;
+  /** 奥天超合体 (aotiansuper.ts): the 挑战 reached, the day's tries, 剑盾之力, 同步能量, the 支线. */
+  superAotian?: SatRec;
+  /** 黑炎龙 (blackdragon.ts): beaten or bought, its egg had. */
+  blackDragon?: boolean;
+  /** 四大灵兽 (fourbeasts.ts): the 灵兽 whose egg was had (bits). */
+  fourBeasts?: number;
+  /** 伊乐's 六龙试炼 (yile.ts). */
+  yile?: YileRec;
+  /** 灵兽宫主——苍穹圣龙 (lingshou.ts). */
+  lsg?: LsgRec;
   /** 光翼联盟's 联盟挑战回归 (leaguechallenge.ts): 夜兰's and 啸天侠's egg and 技能石, 帝刃的净化. */
   league?: LeagueRec;
   /** 永夜三巨头 (yongye.ts): the 之石 won, the eggs exchanged and bought. */
@@ -797,7 +824,7 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS, DUODUOLUO_ITEM_ROWS, LIGHTDRAGON_ITEM_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS, DUODUOLUO_ITEM_ROWS, LIGHTDRAGON_ITEM_ROWS, PIRATE_ITEM_ROWS, REBORN_ITEM_ROWS, LSG_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1165,7 +1192,9 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     }
     const [price, buyback, rmb0, maxQ, vipOnly] = row;
     // The 魂石 of 魔龙之战 (godbosses.ts): "星币获取", a price the 2013 table does not have.
-    const rmb = rmb0 || (tp === "2" && ABYSS.stones.includes(Number(mi)) ? SOUL_STONE_PRICE : 0);
+    // The 四大灵兽's 宝玉 (fourbeasts.ts): the re-run's price its panels give, not the 2012 run's of the table.
+    const beastItem = tp === "2" && BEASTS.some((b) => b.item?.id === Number(mi));
+    const rmb = beastItem ? FOUR.price : rmb0 || (tp === "2" && ABYSS.stones.includes(Number(mi)) ? SOUL_STONE_PRICE : 0);
     const unit = price > 0 ? price : buyback * 2;
     // The bought thing into the bag (a 礼包: what it holds); the onAmountUpdated parts, what a bag gave.
     const deliver = (): { amount: string; got?: string; score?: boolean } => {
@@ -1976,6 +2005,20 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installMagicClass(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // 双生王国's 双生机甲 (January 2014; its 兑换 of 57_8): twinmecha.ts.
   installTwinMecha(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 双生进化 (January 2014): 双生觉醒 and 双生合体, doublelive.ts.
+  installDoubleLive(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  // 奥天超合体 (June 2014): aotiansuper.ts.
+  installAotianSuper(world, { load: me, save: (o) => save(o as UserRecord), today, tables });
+  // 黑炎龙 (January 2013, 夜影之渊; its panel of 2015): blackdragon.ts.
+  installBlackDragon(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 四大灵兽 (the re-run of September 2013 on the panels of 2012): fourbeasts.ts.
+  installFourBeasts(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 雪人村落's 雪地探宝 and 雪人跳舞's 魔力星星, 雪人祭坛's 召唤英雄亚比 (2012): snowvillage.ts.
+  installSnowVillage(world, { load: me, save: (o) => save(o as UserRecord), rng: Math.random, givePet: (o, race, level) => givePetTo(o as UserRecord, race, level) });
+  // 伊乐's 六龙试炼 (December 2013; 圣·天伊's 获得伊乐): yile.ts.
+  installYile(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 灵兽宫主——苍穹圣龙 (March 2013): lingshou.ts.
+  installLingShou(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 光翼联盟's 联盟挑战回归 (December 2013): 夜兰, 啸天侠 and 帝刃的净化, leaguechallenge.ts.
   installLeagueChallenge(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 永夜三巨头 (February 2013, again November 2013): yongye.ts.
@@ -1984,6 +2027,24 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installLion(world, { load: me, save: (o) => save(o as UserRecord), tables, now: () => emu.clock.now().getTime() });
   // 希望之神—奥天 (August 2013): aotian.ts.
   installAotian(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 海盗王的试炼 (蒙奇 / 王者蒙奇, May 2013): hdwdsl.ts.
+  installHdwdsl(world, {
+    load: me, save: (o) => save(o as UserRecord), tables, today, dev: opts.dev,
+    givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust),
+  });
+  // 宇宙海盗王 (May 2013): pirateking.ts.
+  installPirateKing(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 重生的星瞬 (幻尊星瞬, October 2014): rebornstar.ts.
+  installRebornStar(world, {
+    load: me, save: (o) => save(o as UserRecord), tables, today,
+    givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust),
+  });
+  // 究极天天 (31 October 2014): 鸣天's 试炼 and 梵天, jiujitiantian.ts.
+  installJiuJiTianTian(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 翼龙之子—夜羽银风 (February 2014): 银风之力 and 夜羽银风, silverwind.ts.
+  installSilverWind(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 天羽凌风 (February 2014): 凌风, 圣羽凌风 and 凌风·翼龙态, tianyulingfeng.ts.
+  installTianYuLingFeng(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 炎龙之子——炎·阳！ (September 2013): yanyang.ts.
   installYanYang(world, { load: me, save: (o) => save(o as UserRecord) });
   // 影龙之子——帝卡降临 (October 2013): kapite.ts.

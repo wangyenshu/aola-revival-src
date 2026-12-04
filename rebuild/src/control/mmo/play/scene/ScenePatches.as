@@ -117,6 +117,12 @@ package mmo.play.scene
          // showRelationshipPanel, which the stand-in lacks; the choice says it is being repaired.
          "fastclub": [[26, "我想了解一下奥拉师徒！", "fastclub_knowMaster"], [26, "我要成为奥拉师徒的一份子！", "revival_stub:MasterSystemService.showRelationshipPanel"]],
          "spacetimechallenge": [[99, "进入亚比对战空间", "YABI_ZHENG_BA"]],
+         // 时空隧道: 月耀's choice (the later NpcMenu), which the scene answers with the exchange of both
+         // (spacetime/spacetimeexchange); 星耀 (who stood beside him in 2012, 4399's video 时空隧道26-29) offers
+         // the same words for his own panel, 星耀碎片 for 星耀套装 or 中级亚比球 (spacetime/spacetimepanel,
+         // StarExchangePanel), as his line says (RECONSTRUCTED: the later NpcMenu has no choice of his).
+         "spacetime": [[58, "时空隧道奖励兑换", "menu_exchange_moonstuff"],
+            [57, "时空隧道奖励兑换", "revival_panel:spacetime/spacetimepanel|mmo.spacetimepanel.StarExchangePanel"]],
          "amusementpark": [[239, "我要兑换奖品", "parkExchange"]],
          "employmenttown": [[465, "职业协会！", "465_occupationMes"], [465, "职业亚比大变身！", "465_evolution"]],
          "yabiunion": [[827, "亚比协会", "827_YabiUnion"]],
@@ -285,12 +291,23 @@ package mmo.play.scene
                   break;
                case "twinkingdom2":
                   // 王城城郊 (a later copy) keeps the handler of 双生机甲 (January 2014) but wires it to nothing,
-                  // and names a class its panel does not have (MainPanel: its ChallengePanel): 炽天 stands there and
-                  // offers it in its talk.
-                  entryPet(info, 1902, 600, 430, "炽天", "我是双生之子——炽天！挑战我就能获得源之烙印，集齐50个就能兑换炽天亚比蛋哦！",
-                     [["双生机甲", function():void
+                  // and names a class its panel does not have (MainPanel: its ChallengePanel). The two sons stand
+                  // there (RECONSTRUCTED place) and say their panels' own lines: 擎空 offers 双生机甲's hub (its
+                  // MainPanel: 擎空's and 炽天's) and 双生觉醒, 炽天 the hub and 双生合体 (doublelive.ts).
+                  entryPet(info, 1893, 380, 330, "擎空", "依次挑战焰之觉醒、疾之觉醒、霸之觉醒、源之觉醒。完成4大觉醒，开启双生进化",
+                     [["双生机甲", function():void { twinMechaHub(0); }],
+                      ["双生觉醒", function():void
                      {
-                        SimpleCustomLoader.loadSingleResource("activityres/activity140116/twinmecha/twinmecha", "mmo.activity140116.twinmecha.ChallengePanel",
+                        SimpleCustomLoader.loadSingleResource("activityres/activity140123/doublelive/skyoverlord/skyoverlordmainpanel",
+                           "mmo.activity140123.doublelive.skyoverlord.SO_MainPanel",
+                           LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                     }]], "btnSkyOverlord");
+                  entryPet(info, 1902, 600, 430, "炽天", "依次挑战空之精魄、炽之精魄、源之精魄，集齐3颗精魄即可开启双生融合！",
+                     [["双生机甲", function():void { twinMechaHub(1); }],
+                      ["双生合体", function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity140123/doublelive/burnsky/burnsky_main",
+                           "mmo.activity140123.doublelive.burnsky.BS_Main",
                            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
                      }]], "btnTwinMecha");
                   break;
@@ -420,6 +437,13 @@ package mmo.play.scene
                   // 斑比向前冲: the later scene asks the later GameTable's GAME_NINJA_RUSH (66),
                   // which the 2013 one lacks; the revival's GameManager knows its room.
                   takeOver(info, "btnNinjaRush", function():void { showGame(66); });
+                  // 宇宙海盗王 (May 2013): its ships' rooms lead back here, to its panel; its tile is
+                  // lost: 泰利船长 (1575), the first ship's captain, opens it (RECONSTRUCTED place).
+                  scenePet(info, 1575, 580, 300, "宇宙海盗王", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130516/pirateking/mainpanel", "mmo.activity130516.pirateking.MainPanel",
+                        LoadingSpriteType.DIALOG, "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  }, "PirateKing");
                   break;
                case "maintown2":
                   // 极限轰炸 (June 2013): the later 指挥中心 asks the later GameTable's GAME_LIMITBOMB
@@ -621,6 +645,19 @@ package mmo.play.scene
                case "apocalypse12":
                   sihuang(info);
                   break;
+               case "apocalypseheart0":
+                  // 究极天天 (October 2014; jiujitiantian.ts): its 副本 lead back to 天启神殿 and open its panel
+                  // there; its tile is lost. 鸣天 stands in the hall (RECONSTRUCTED place) with its words of
+                  // JJTT_Story0 and offers the panel.
+                  entryPet(info, 2294, 330, 370, "鸣天", "没错，这次来，我希望能够通过试炼，完成究极进化！请让我通过天启之门！",
+                     [["究极天天", function():void
+                     {
+                        SimpleCustomLoader.loadSingleResource("activityres/activity141031/jiujitiantian/jiujitiantian_doc", "mmo.activity141031.jiujitiantian.panel.JJTT_MainPanel", LoadingSpriteType.DIALOG, "请稍等……", function(p:*):void
+                        {
+                           p.showPanelByData({});
+                        });
+                     }]], "btnJiuJiTianTian");
+                  break;
                case "holysword0":
                   // 亚希国 (the copy of 2014) has no way out: its rooms of 2013 lead back to it (人鱼国 by
                   // its left, 国王的房间 from below its stairs). Doors RECONSTRUCTED: the plaza's left edge
@@ -638,18 +675,20 @@ package mmo.play.scene
                case "majicorsair0":
                   // 麻吉海盗船 (the copy of 2014) keeps the handlers of its 航海图 (taskres/majicorsair/
                   // majicorsairmap, to the four cities) and of 斑比 (activity130502/banbi, its three
-                  // forms) but wires neither: the 航海图 on the ship's wheel, 斑比's panel on 斑比 asleep
-                  // on the deck by the mast (RECONSTRUCTED places).
+                  // forms) but wires neither: the 航海图 on the ship's wheel; 斑比 (1556) itself stands on
+                  // the deck by the mast and opens its panel; 蒙奇 (1576), its captain, 海盗王的试炼
+                  // (activity130530/hdwdsl; RECONSTRUCTED places).
                   panelSpot(info, new Rectangle(170, 105, 95, 105), "麻吉号航海图", function():void
                   {
                      SimpleCustomLoader.loadSingleResource("taskres/majicorsair/majicorsairmap", "mmo.taskres.majicorsair.MajiCorsairMap",
                         LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanel(); });
                   }, "Map");
-                  panelSpot(info, new Rectangle(320, 140, 110, 85), "斑比", function():void
+                  scenePet(info, 1556, 375, 250, "斑比", function():void
                   {
                      ResScheduler.getResource("activityres/activity130502/banbi/banbimainpanel", function(panel:*):void { panel.showPanel(); },
                         "mmo.activity130502.banbi.BanbiManager");
                   }, "Banbi");
+                  scenePet(info, 1576, 460, 305, "海盗王的试炼", pirateTrial, "Mengqi");
                   break;
                case "themepark":
                   // 光翼联盟 (December 2013) lay beside 主题公园 (its door leads back here): a way to it at
@@ -782,6 +821,53 @@ package mmo.play.scene
                      }
                   }, "btnYanYang");
                   break;
+               case "temple18":
+                  // 灵兽宫主——苍穹圣龙 (March 2013: lingshou.ts): "苍穹圣龙是灵兽宫的一宫之主"; it stands in 灵兽圣殿, the
+                  // 灵兽宫's own hall (RECONSTRUCTED place: the room's opener is lost).
+                  scenePet(info, 1479, 480, 300, "灵兽宫主——苍穹圣龙", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/activity130307/lingshougongzhu/lingshougongzhu",
+                        "mmo.activity130307.lingshougongzhu.LingShouGongZhuMainPanel", LoadingSpriteType.DIALOG_WITHOUT_CANCLE,
+                        "正在加载……", function(panel:*):void { panel.showPanel(); });
+                  }, "btnLingShouGongZhu");
+                  break;
+               case "temple10":
+               case "temple17":
+               case "temple14":
+               case "temple5":
+                  // 四大灵兽 (the re-run of September 2013 on the panels of 2012: fourbeasts.ts): each 灵兽 stands in
+                  // the room the re-run's hub sends one to (青龙堂, 烈焰宝塔, 寒冰王座, 玄武堂); the January 2013
+                  // rooms and their openers are lost (RECONSTRUCTED places).
+                  fourBeast(info);
+                  break;
+               case "whitenight3":
+                  // 黑炎龙 (January 2013): 夜影之渊's button for it and its panel are lost; 黑炎龙 stands in the room
+                  // (RECONSTRUCTED place) and opens the copy of January 2015 (blackdragon.ts), whose 觉醒 (an
+                  // activity of the 超系 era) is kept out of sight. While 白夜山·夜影之渊 (3362) is played, its own
+                  // 黑炎龙 (NPC 899) is in the room: this one is not.
+                  blackDragonAside();
+                  var wts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
+                  if (wts == null || !wts.isUserTaskDoing(3362)) scenePet(info, 1426, 600, 360, "黑炎龙", function():void
+                  {
+                     SimpleCustomLoader.loadSingleResource("activityres/activity150123/blackdragonchallenge/blackdragonchallenge",
+                        "mmo.activity150123.blackdragonchallenge.panel.BDChallengeMainPanel", LoadingSpriteType.DIALOG_WITHOUT_CANCLE,
+                        "正在加载……", function(panel:*):void
+                        {
+                           panel.showPanel();
+                           var p:DisplayObject = panel as DisplayObject;
+                           var keepOut:Function = function(e:Event):void
+                           {
+                              var wake:DisplayObject = find(p, "btnWakeUp", 3);
+                              if (wake != null) wake.visible = false;
+                           };
+                           p.addEventListener(Event.ENTER_FRAME, keepOut);
+                           p.addEventListener(Event.REMOVED_FROM_STAGE, function(e:Event):void
+                           {
+                              p.removeEventListener(Event.ENTER_FRAME, keepOut);
+                           });
+                        });
+                  }, "btnBlackDragon");
+                  break;
                case "godice4":
                   // 希望之神—奥天 (August 2013; its panel the copy of December 2015): 帝刃 and 圣盾 call 奥天 their
                   // 师父, and the rooms of 神兵浮岛 after 神兵圣域 are lost: 奥天 stands in 神兵圣域 (RECONSTRUCTED place).
@@ -793,6 +879,15 @@ package mmo.play.scene
                      at.setMovieEndPanelInfo(new ResourceObject("activityres/activity130829/aotian/aotianmain", "mmo.activity130829.aotian.main.AotianMain"));
                      at.execute();
                   }, "btnAotian");
+                  // 奥天超合体 (超神兵合体, June 2014; its panel the copy of 2020): what opened it is lost; 圣帝奥天 stands
+                  // beside 奥天 (RECONSTRUCTED place). Its first film the first time, then its panel (aotiansuper.ts).
+                  scenePet(info, 2131, 760, 330, "圣帝奥天", function():void
+                  {
+                     var sat:SceneItemClickHandler = new SceneItemClickHandler("godice4_act_20140620_atsht", SocketClient.instance.myUserName);
+                     sat.setFirstMovieResInfo(new ResourceObject("activityres/activity140620/aotiansuperheti/atsht_firstmovie", "mmo.activity140620.aotiansuperheti_res.movie.FirstMovie"));
+                     sat.setMovieEndPanelInfo(new ResourceObject("activityres/activity140620/aotiansuperheti/atsht_main", "mmo.activity140620.aotiansuperheti.ATSHT_Main"));
+                     sat.execute();
+                  }, "btnSuperAotian");
                   break;
                case "interstellar":
                   // 星际圈 (the copy of 2017): its 兵团基地 (corpsscene3, of 2017) is not in this world.
@@ -833,6 +928,18 @@ package mmo.play.scene
                      SimpleCustomLoader.loadSingleResource("activityres/activity130418/fightlion/fightlion", "mmo.activity130418.fightlion.FightLionMainPanel",
                         LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
                   }, "btnFightLion");
+                  // 翼龙之子—夜羽银风 (February 2014; silverwind.ts): its tile is lost (its panel's 获得凌风 leads here,
+                  // to 天羽凌风's); 银风 stands by the tree (RECONSTRUCTED place) and opens its panel.
+                  scenePet(info, 1971, 660, 430, "翼龙之子—夜羽银风", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140227/silverwind/yfcode", "mmo.activity140227.silverwind.panel.YFMainPl");
+                  }, "btnSilverWind");
+                  // 天羽凌风 (February 2014, the room's "aolatree_tylf_0220"; tianyulingfeng.ts): its tile is lost;
+                  // 凌风 stands by the tree (RECONSTRUCTED place) and opens its 挑战.
+                  scenePet(info, 1961, 560, 470, "天羽凌风", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140220/tianyulingfeng/tianyulingfengchallengepanel", "mmo.activity140220.tianyulingfengchallenge.TianYuLingFengChallengeMainPanel");
+                  }, "btnTianYuLingFeng");
                   break;
             }
          }
@@ -1295,6 +1402,48 @@ package mmo.play.scene
 
       private static var houseListening:Boolean;
 
+      private static var dragonListening:Boolean;
+
+      /** The 四大灵兽 by room: the 灵兽, where it stands, its name, its panel (ChallengePanelBaseEntrance0–3). */
+      private static const FOUR_BEASTS:Object = {
+         "temple10": [215, 640, 330, "青龙灵兽", 0],
+         "temple17": [741, 640, 330, "朱雀灵兽", 1],
+         "temple14": [624, 640, 330, "白虎灵兽", 2],
+         "temple5": [388, 640, 330, "玄武灵兽", 3]
+      };
+
+      private static function fourBeast(info:SceneInfo):void
+      {
+         var b:Array = FOUR_BEASTS[info.sceneName] as Array;
+         if (b == null) return;
+         scenePet(info, int(b[0]), Number(b[1]), Number(b[2]), String(b[3]), function():void
+         {
+            SimpleCustomLoader.loadSingleResource("activityres/activity120906/fourmonsterchallenge",
+               "mmo.activity120906.fourmonsterchallenge.ChallengePanelBaseEntrance" + b[4], LoadingSpriteType.DIALOG_WITHOUT_CANCLE,
+               "正在加载……", function(panel:*):void { panel.showPanel(); });
+         }, "btnFourBeast");
+      }
+
+      /** 夜影之渊's standing 黑炎龙 goes when 白夜山·夜影之渊 (3362) is taken there. */
+      private static function blackDragonAside():void
+      {
+         if (dragonListening) return;
+         dragonListening = true;
+         TaskEventDispatcher.instance.addEventListener(TaskEvent.ON_USER_TASK_ADD, function(e:TaskEvent):void
+         {
+            try
+            {
+               if (!e.params || !e.params.t || int(e.params.t.taskId) != 3362) return;
+               var info:SceneInfo = SceneManager.getInstance().loadedSceneInfo;
+               var scene:SceneBase = info == null ? null : info.scene as SceneBase;
+               if (scene == null || scene.container == null) return;
+               var pet:DisplayObject = scene.container.getChildByName("btnBlackDragon");
+               if (pet != null) scene.container.removeChild(pet);
+            }
+            catch (err:Error) { RLog.error("scene patch 黑炎龙", err); }
+         });
+      }
+
       /** added: the step was just added (the task service may not count it as being done yet). */
       private static function screwdriver(added:Boolean = false):void
       {
@@ -1348,6 +1497,20 @@ package mmo.play.scene
       {
          var ts:ITaskService = ServiceContainer.getService(ITaskService) as ITaskService;
          var npcs:ITaskNpcService = ServiceContainer.getService(ITaskNpcService) as ITaskNpcService;
+         // 罗伯特's rescue (task300 HuaLunInteract, 301): its 绳子 (rope) lies at the foot of the room, under the 2013
+         // control bar's 组队 button, where it cannot be dragged: lifted just above the bar once the script puts it there
+         // (the quest may be begun just as the room comes: looked for whatever it shows now).
+         var tries:int = 0;
+         var lift:Function = function(e:Event):void
+         {
+            var rope:DisplayObject = SceneManager.getInstance().loadedSceneInfo == info ? find(info.scene, "rope", 4) : null;
+            if (rope == null && ++tries < 24 * 30) return;
+            info.scene.removeEventListener(Event.ENTER_FRAME, lift);
+            if (rope == null || rope.stage == null) return;
+            var below:Number = rope.getBounds(rope.stage).bottom - 480;
+            if (below > 0) rope.y -= below;
+         };
+         info.scene.addEventListener(Event.ENTER_FRAME, lift);
          if (ts == null || npcs == null || !ts.isUserTaskDoing(300)) return;
          npcs.removeNpcFromScene(105);
          var done:Function = function(e:TaskEvent):void
@@ -1759,6 +1922,10 @@ package mmo.play.scene
                h.setFirstMovieResInfo(new ResourceObject("activityres/activity140808/whitekingchallenge/wkc_firstmovie", "mmo.activity140808.whitekingchallenge_res.movie.FirstMovie"));
                h.setMovieEndPanelInfo(new ResourceObject("activityres/activity140808/whitekingchallenge/wkc_main", "mmo.activity140808.whitekingchallenge.WKC_Main"));
                h.execute();
+            }], ["重生的星瞬", function():void
+            {
+               // 重生的星瞬 (October 2014): 白皇星焰's brother 幻尊星瞬 brought back (its tile is lost).
+               Panel_Helper.loadResAndShow("activityres/activity141024/rebornstarmoment/rbsm_main", "mmo.activity141024.rebornstarmoment.RBSM_Main");
             }], hub], "btnWhiteKing");
          else if (info.sceneName == "apocalypse7")
          {
@@ -1826,6 +1993,13 @@ package mmo.play.scene
        * them, as the NPCs' talks offer theirs. choices: [words of the choice, the opener]. RECONSTRUCTED:
        * the 亚比 (the activity's own), its place and its words.
        */
+      /** 双生机甲's hub (activity140116/twinmecha/twinmechamain): 0 plays 擎空's first film once, as its panels open it. */
+      private static function twinMechaHub(index:int):void
+      {
+         SimpleCustomLoader.loadSingleResource("activityres/activity140116/twinmecha/twinmechamain", "mmo.activity140116.twinmecha.MainPanel",
+            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData(index); });
+      }
+
       private static function entryPet(info:SceneInfo, race:int, x:Number, y:Number, name:String, words:String, choices:Array, id:String):void
       {
          scenePet(info, race, x, y, name, function():void { entryTalk(race, name, words, choices); }, id);
@@ -2268,6 +2442,43 @@ package mmo.play.scene
             story.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
             {
                if (e.target.name == "btnClose") end();
+            });
+            story.gotoAndPlay(1);
+            ModalDialogManager.getInstance().addModalDialogWithChangLayer(story, AlignType.NONE, PanelEffect.NONE, true, 0, 0);
+         });
+      }
+
+      /**
+       * 海盗王的试炼 (activity130530/hdwdsl): its film the first time ("为了成为宇宙海盗王，蒙奇带着麻吉号在宇宙中
+       * 历险", Hdwds_Story: it stops on its last frame; its btnClose, 跳过动画), then its panel (Hdwds_MainPl).
+       */
+      private static function pirateTrial():void
+      {
+         var main:Function = function():void
+         {
+            SimpleCustomLoader.loadSingleResource("activityres/activity130530/hdwdsl/hdwdsl_ml", "mmo.activity130530.hdwdsl.Hdwds_MainPl",
+               LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
+         };
+         var key:String = "act_20130531_hdwdsl_story" + SocketClient.instance.myUserName;
+         var seen:Boolean = true;
+         try { seen = Boolean(LocalStore.getValue(key)); } catch (e:Error) {}
+         if (seen)
+         {
+            main();
+            return;
+         }
+         try { LocalStore.setValue(key, true); } catch (e2:Error) {}
+         SimpleCustomLoader.loadSingleResource("activityres/activity130530/hdwdsl/hdwdsl_sty", "mmo.activity130530.hdwdsl.Hdwds_Story",
+            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(story:MovieClip):void
+         {
+            var done:Boolean = false;
+            story.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if (done || e.target == null || e.target.name != "btnClose") return;
+               done = true;
+               story.stop();
+               ModalDialogManager.getInstance().removeModalDialog(story);
+               main();
             });
             story.gotoAndPlay(1);
             ModalDialogManager.getInstance().addModalDialogWithChangLayer(story, AlignType.NONE, PanelEffect.NONE, true, 0, 0);

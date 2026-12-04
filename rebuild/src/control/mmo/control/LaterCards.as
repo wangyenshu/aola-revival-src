@@ -6,8 +6,9 @@ package mmo.control
     * LATER: 战术卡 of later activities the January 2013 materialdata (PetCardData) lacks, added at
     * start so their name and picture show (petcard/view<id>): 幻象格杀者's 格杀之刃 (September 2013,
     * server casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts), 雀皇紫辰's 星辉雀皇 金装
-    * (sihuang.ts: of the later four places and 雀皇紫辰's alone, numbers the 2013 cards cannot keep). Their
-    * numbers are lost or do not fit: they add nothing and are not worn (petcards.ts LATER_CARDS).
+    * (sihuang.ts: of the later four places and 雀皇紫辰's alone, numbers the 2013 cards cannot keep), 圣帝奥天's
+    * 圣帝巨刃 (aotiansuper.ts). Their numbers are lost or do not fit: they add nothing and are not worn
+    * (petcards.ts LATER_CARDS).
     */
    public class LaterCards
    {
@@ -33,7 +34,9 @@ package mmo.control
          [813, "星辉雀皇战靴", 0, 2, "雀皇紫辰的专属金装。"],
          [805, "星辉雀皇护盾", 2, 2, "雀皇紫辰的专属金装。"],
          [809, "星辉雀皇护符", 0, 2, "雀皇紫辰的专属金装。"],
-         [801, "星辉雀皇法杖", 1, 2, "雀皇紫辰的专属金装。"]
+         [801, "星辉雀皇法杖", 1, 2, "雀皇紫辰的专属金装。"],
+         // 奥天超合体's 圣帝巨刃 (June 2014, aotiansuper.ts), for 128 星币; its words the live row's.
+         [498, "圣帝巨刃", 1, 2, "速度+46,攻击+52"]
       ];
 
       public static function install():void

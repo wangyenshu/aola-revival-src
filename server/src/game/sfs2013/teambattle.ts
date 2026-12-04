@@ -81,7 +81,8 @@ export interface TeamSpec {
   /** The boss films' id (2401 boss). */
   boss?: number;
   /** What a win brings each player, beside the experience (its NOTE messages are words for the end). */
-  onWin?: (o: PetOwner, t: PetTables) => Msg[];
+  /** turns: the rounds the battle took (重生的星瞬's 评价: rebornstar.ts). */
+  onWin?: (o: PetOwner, t: PetTables, turns: number) => Msg[];
   /** What a loss (or running away) brings each player (时空隧道: out of the tunnel). */
   onLose?: (o: PetOwner, t: PetTables) => Msg[];
   /**
@@ -344,7 +345,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
         if (r.evolvedTo) evolveFrom = before;
         desc += `${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`;
       }
-      const won = tf.spec.onWin ? tf.spec.onWin(o, t) : [];
+      const won = tf.spec.onWin ? tf.spec.onWin(o, t, tf.canon.turn) : [];
       const notes = won.filter(([c]) => c === NOTE).map(([, x]) => String(x.text));
       const bn = won.filter(([c, x]) => c === NOTE && x.bn).map(([, x]) => x.bn);
       out[i].push(...won.filter(([c]) => c !== NOTE));

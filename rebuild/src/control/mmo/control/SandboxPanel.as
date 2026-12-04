@@ -593,7 +593,11 @@ package mmo.control
             said.text = "先添加对手。";
             return;
          }
-         if (SandboxRun.fighting) return;
+         if (SandboxRun.fighting)
+         {
+            said.text = "上一场挑战还没有结束。";
+            return;
+         }
          remember(lv);
          close();
          var name:String = String(lv.name);

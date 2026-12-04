@@ -154,6 +154,82 @@ mkdir -p "$W/activityres/activity140116/twinmecha"
 python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
   --note "activity140116 twinmecha: TipsManager -> LaterTipsMgr, play.swf's (aola-revival)" \
   "$(art activityres/activity140116/twinmecha/twinmecha.swf)" "$W/activityres/activity140116/twinmecha/twinmecha.swf%3F1210"
+# Its hub (twinmechamain, MainPanel: 擎空's and 炽天's) asks the later LocalStore.getAndSetFlag (LaterLocalStore,
+# play.swf's) for its first film. 擎空's 双生机甲 (activity140109) asks the later TipsManager.addMaterialTips
+# (LaterTipsMgr) and IPetDataService.getMyPackageEff, the bag's 战斗力 for its 推荐 难度, which the 2013 service
+# lacks: getSelectPetId in its place (a small number: the 推荐 is 简单's).
+mkdir -p "$W/activityres/activity140109/twinmecha"
+python3 "$TOOLS/abc_rename.py" --rename LocalStore=LaterLocalStore \
+  --note "activity140116 twinmechamain: LocalStore -> LaterLocalStore, play.swf's (aola-revival)" \
+  "$(art activityres/activity140116/twinmecha/twinmechamain.swf)" "$W/activityres/activity140116/twinmecha/twinmechamain.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename getMyPackageEff=getSelectPetId \
+  --note "activity140109 twinmecha: TipsManager -> LaterTipsMgr, play.swf's; getMyPackageEff -> getSelectPetId (aola-revival)" \
+  "$(art activityres/activity140109/twinmecha/twinmecha.swf)" "$W/activityres/activity140109/twinmecha/twinmecha.swf%3F1210"
+# 重生的星瞬 (October 2014): its panels ask the later TipsManager.replaceTips (LaterTipsMgr, play.swf's)
+# and the later IPetBattleEffDataService (LaterServices hands out play.swf's LaterPetBattleEff).
+mkdir -p "$W/activityres/activity141024/rebornstarmoment"
+for f in rbsm_main rbsm_bringup; do
+  python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ServiceContainer=LaterServices \
+    --note "activity141024 rebornstarmoment: TipsManager -> LaterTipsMgr, ServiceContainer -> LaterServices, play.swf's (aola-revival)" \
+    "$(art activityres/activity141024/rebornstarmoment/$f.swf)" "$W/activityres/activity141024/rebornstarmoment/$f.swf%3F1210"
+done
+# 究极天天 (October 2014): its panels ask the later TipsManager.addMaterialTips (LaterTipsMgr), IBuffCache
+# (LaterServices hands out LaterBuffCache) and IShareService.showSharePanelOfActivity with an ActShareData
+# (LaterShare, its LaterShareService, and LaterShareData) and the later ShowBonusHelper.showBonus of one
+# argument (LaterBonusShow), all play.swf's; its films and its 龙皇 game (勇气对决) lock the screen with the
+# later ProgressFullSprite.lockScreen / unlockScreen (the 2013 show / close).
+mkdir -p "$W/activityres/activity141031/jiujitiantian"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename ServiceContainer=LaterServices \
+  --rename IShareService=LaterShare --rename mmo.interfaces.share:IShareService=mmo.interfaces.share:LaterShare \
+  --rename ActShareData=LaterShareData --rename lockScreen=show --rename unlockScreen=close --rename ShowBonusHelper=LaterBonusShow \
+  --note "activity141031 jiujitiantian: TipsManager -> LaterTipsMgr, ServiceContainer -> LaterServices, IShareService -> LaterShare, ActShareData -> LaterShareData, lockScreen -> show, unlockScreen -> close, ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
+  "$(art activityres/activity141031/jiujitiantian/jiujitiantian_doc.swf)" "$W/activityres/activity141031/jiujitiantian/jiujitiantian_doc.swf%3F1210"
+# 黑炎龙 (January 2013; its only panel the copy of January 2015): it asks the later IBuffCache through
+# ServiceContainer.instance (LaterHub), the later ShowBonusHelper.showBonus of one argument (LaterBonusShow) and,
+# for its 觉醒 (kept out of sight: ScenePatches), SimpleCustomLoader.loadSingleRes (SimpleCLLoader).
+mkdir -p "$W/activityres/activity150123/blackdragonchallenge"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename ShowBonusHelper=LaterBonusShow --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "activity150123 blackdragonchallenge: ServiceContainer -> LaterHub, ShowBonusHelper -> LaterBonusShow, SimpleCustomLoader -> SimpleCLLoader, play.swf's (aola-revival)" \
+  "$(art activityres/activity150123/blackdragonchallenge/blackdragonchallenge.swf)" "$W/activityres/activity150123/blackdragonchallenge/blackdragonchallenge.swf%3F1210"
+# 伊乐's 六龙试炼 (December 2013; the copy of July 2014): its entrance asks the later IDailyQueue.getCommandData
+# (LaterServices hands out LaterDailyQueue). Its 冰龙冰攻试炼's game (game/dragondiaryold) has lost its foe
+# (ddenemy0): the February 2014 game's (game/dragondiary/ddenemy0, 冰罗皇), its class in dragondiaryold's package.
+mkdir -p "$W/activityres/activity131226/yile" "$W/game/dragondiaryold"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices \
+  --note "activity131226 yile: ServiceContainer -> LaterServices, play.swf's (aola-revival)" \
+  "$(art activityres/activity131226/yile/yile_main.swf)" "$W/activityres/activity131226/yile/yile_main.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename mmo.game.dragondiary.view=mmo.game.dragondiaryold.view \
+  --note "game/dragondiaryold/ddenemy0: the February 2014 game/dragondiary/ddenemy0 (冰罗皇), its class mmo.game.dragondiaryold.view.Enemy0 (aola-revival)" \
+  "$(art game/dragondiary/ddenemy0.swf)" "$W/game/dragondiaryold/ddenemy0.swf%3F1210"
+# 四大灵兽 (the re-run of September 2013 on the panels of 2012): its code asks the later IBossSeason and
+# IBuffCache (LaterServices), ResScheduler.getRes (ResLater), ShowBonusHelper.showBonus of one argument
+# (LaterBonusShow), all play.swf's, and DisplayUtil.stopAndRemoveChild (the 2013 stopAndRemove).
+mkdir -p "$W/activityres/activity120906"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename ResScheduler=ResLater \
+  --rename ShowBonusHelper=LaterBonusShow --rename stopAndRemoveChild=stopAndRemove \
+  --note "activity120906 fourmonsterchallenge: ServiceContainer -> LaterServices, ResScheduler -> ResLater, ShowBonusHelper -> LaterBonusShow, play.swf's; DisplayUtil.stopAndRemoveChild -> stopAndRemove (aola-revival)" \
+  "$(art activityres/activity120906/fourmonsterchallenge.swf)" "$W/activityres/activity120906/fourmonsterchallenge.swf%3F1210"
+# 灵兽宫主——苍穹圣龙 (March 2013; its code the copy of 2017): it asks the later IBossSeason and IBuffCache
+# (LaterServices) and ResScheduler.getRes (ResLater), play.swf's.
+mkdir -p "$W/activityres/activity130307/lingshougongzhu"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename ResScheduler=ResLater \
+  --note "activity130307 lingshougongzhu: ServiceContainer -> LaterServices, ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art activityres/activity130307/lingshougongzhu/lingshougongzhu.swf)" "$W/activityres/activity130307/lingshougongzhu/lingshougongzhu.swf%3F1210"
+# 奥天超合体 (June 2014): its panel asks the later IBuffCache (LaterServices hands out LaterBuffCache) and
+# TipsManager.addMaterialTips (LaterTipsMgr), both play.swf's.
+mkdir -p "$W/activityres/activity140620/aotiansuperheti"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename TipsManager=LaterTipsMgr \
+  --note "activity140620 aotiansuperheti: ServiceContainer -> LaterServices, TipsManager -> LaterTipsMgr, play.swf's (aola-revival)" \
+  "$(art activityres/activity140620/aotiansuperheti/atsht_main.swf)" "$W/activityres/activity140620/aotiansuperheti/atsht_main.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity141031 jiujitiantian_bm: ProgressFullSprite.lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity141031/jiujitiantian/jiujitiantian_bm.swf)" "$W/activityres/activity141031/jiujitiantian/jiujitiantian_bm.swf%3F1210"
+# 天羽凌风 (February 2014; the panel's copy of 2016): it reads its 挑战 with the later
+# StringUtil.splitToIntArray (LaterStringUtil) and shows the later IBuffCache (LaterServices), play.swf's.
+mkdir -p "$W/activityres/activity140220/tianyulingfeng"
+python3 "$TOOLS/abc_rename.py" --rename StringUtil=LaterStringUtil --rename ServiceContainer=LaterServices \
+  --note "activity140220 tianyulingfeng: StringUtil -> LaterStringUtil, ServiceContainer -> LaterServices, play.swf's (aola-revival)" \
+  "$(art activityres/activity140220/tianyulingfeng/tianyulingfengchallengepanel.swf)" "$W/activityres/activity140220/tianyulingfeng/tianyulingfengchallengepanel.swf%3F1210"
 # 联盟挑战回归 (December 2013): its entrance opens 帝刃的净化 (activity130808/swordchallenge), whose films it
 # loads too, with the later ResScheduler.getRes (ResLater, play.swf's).
 mkdir -p "$W/activityres/activity131205/leaguechallengeback" "$W/activityres/activity130808/swordchallenge"
@@ -1280,6 +1356,15 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art occupation/taskpanel0.swf)" --co
   --bind 320=taskpanel0_fla.zhuangtaiaa_87 \
   --note "REBUILT occupation/taskpanel0 (aola-revival): the 动物协会's panel with its 悬赏榜, 等级成长 and 爱心动物园 tabs, on the art of the 2018 file" \
   --out "$W/occupation/taskpanel0.swf%3F121213"
+# The 冒险协会's and 酷玩协会's panels (occupation/taskpanel1 and taskpanel2, their 2016 copies): their BonusHelper
+# calls the later ShowBonusHelper.showBonus of one argument, which the 2013 one (two) refuses with an
+# ArgumentError: LaterBonusShow, play.swf's (tools/static_check.py found it).
+python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
+  --note "occupation/taskpanel1: ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
+  "$(art occupation/taskpanel1.swf)" "$W/occupation/taskpanel1.swf%3F121213"
+python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
+  --note "occupation/taskpanel2: ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
+  "$(art occupation/taskpanel2.swf)" "$W/occupation/taskpanel2.swf%3F121227"
 # PetBreedingService (zoo/petbreedingservice, lost): the 动物园's animals and its ZOO_PUT_ANIMAL, which
 # 加入动物协会's 动物园 step (taskext/task1909) asks of it; the rebuilt 动物园 (b020000) draws itself.
 build petbreeding mmo/revival/petbreeding/DocPetBreeding.as petbreeding.swf "zoo/petbreedingservice.swf%3F121206"

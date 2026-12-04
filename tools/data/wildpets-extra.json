@@ -6,7 +6,8 @@
   "Sources per entry: the era 亚比图鉴 page CollectionPanelPart2 (Jan 2013), the PetDictionaryData 获得方式 text,",
   "百田's April 2012 guides (aola.100bt.com/fenbu/*.html), the era rare-pet panels and the scenes' code.",
   "Levels: only 星云宝地's 18 and 26 come from a 2012 source; the others are RECONSTRUCTED around them",
-  "(first forms 16-20, second forms 24-28, rares 22-26). Forms only the later dictionary names are left out."
+  "(first forms 16-20, second forms 24-28, rares 22-26). Forms only the later dictionary names are left out.",
+  "究极天天's 副本 rooms (jiujitiantianfb0, 2-4, of 31 October 2014): their 场景亚比 are the 六芒小宝 of its story; the species beyond 接天之廊 and all the levels are RECONSTRUCTED (the later table of the rooms' points survives, not of their 亚比)."
  ],
  "not_wild": {
   "335": "小黑黑: 达黑黑's 猜弹珠 in 海枯之山 (\"在海枯之山与玩游戏胜利可获得\"; rarepets/raredaheihei), not met wild, though the November 2012 map names it among 海枯之星's rares",
@@ -656,6 +657,183 @@
      "source": [
       "activityres/activity140523/adventureofsnowland (荒之雪原大冒险, the room snowland of May 2014): \"雪冰晶可以通过击败朵朵兔获得\"",
       "points: the later WildPetLocationMap's snowland"
+     ]
+    }
+   ]
+  },
+  "majicorsair0": {
+   "pets": [
+    {
+     "raceId": 1554,
+     "name": "木桶小怪",
+     "min": 10,
+     "max": 14,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (as 星辉城池's)",
+     "source": [
+      "PetDictionaryData 1554: \"嘿哟嘿哟，我是海贼我骄傲；嘿哟嘿哟，守卫大船我骄傲！\" (麻吉海盗船's guard)",
+      "skin/a021585 (2 May 2013, 麻吉号's day): its walking clothes (the later PetClothes row 1554)",
+      "petfightbackground/majicorsair (2 May 2013): the room's battle background",
+      "points: the later WildPetLocationMap's majicorsair0"
+     ]
+    }
+   ]
+  },
+  "jiujitiantianfb0": {
+   "points": [
+    [
+     69,
+     338
+    ],
+    [
+     383,
+     388
+    ],
+    [
+     274,
+     497
+    ],
+    [
+     50,
+     477
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 786,
+     "name": "六芒小宝",
+     "min": 20,
+     "max": 24,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "究极天天 (activity141031/jiujitiantian): \"战胜10只场景亚比可获得挑战祝福\" (jiujitiantian_level); JJTT_Story0: 双天使 \"正在清理这些六芒小宝\" in 接天之廊",
+      "points: the later WildPetLocationMap's jiujitiantianfb0",
+      "接天之廊: the room's name (the exits' tips of jiujitiantianfb0-3, JJTT_Story)"
+     ]
+    }
+   ]
+  },
+  "jiujitiantianfb2": {
+   "points": [
+    [
+     97,
+     363
+    ],
+    [
+     165,
+     400
+    ],
+    [
+     321,
+     491
+    ],
+    [
+     193,
+     268
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 786,
+     "name": "六芒小宝",
+     "min": 30,
+     "max": 34,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "究极天天 (activity141031/jiujitiantian): \"战胜10只场景亚比可获得挑战祝福\" (jiujitiantian_level); JJTT_Story0: 双天使 \"正在清理这些六芒小宝\" in 接天之廊; the species here RECONSTRUCTED (the story's 六芒 family)",
+      "points: the later WildPetLocationMap's jiujitiantianfb2",
+      "星云天秤: the room's name (the exits' tips of jiujitiantianfb0-3, JJTT_Story)"
+     ]
+    },
+    {
+     "raceId": 787,
+     "name": "六芒守卫",
+     "min": 40,
+     "max": 44,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "究极天天 (activity141031/jiujitiantian): \"战胜10只场景亚比可获得挑战祝福\" (jiujitiantian_level); JJTT_Story0: 双天使 \"正在清理这些六芒小宝\" in 接天之廊; the species here RECONSTRUCTED (the story's 六芒 family)",
+      "points: the later WildPetLocationMap's jiujitiantianfb2",
+      "星云天秤: the room's name (the exits' tips of jiujitiantianfb0-3, JJTT_Story)"
+     ]
+    }
+   ]
+  },
+  "jiujitiantianfb3": {
+   "points": [
+    [
+     183,
+     529
+    ],
+    [
+     420,
+     540
+    ],
+    [
+     495,
+     427
+    ],
+    [
+     790,
+     537
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 787,
+     "name": "六芒守卫",
+     "min": 50,
+     "max": 54,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "究极天天 (activity141031/jiujitiantian): \"战胜10只场景亚比可获得挑战祝福\" (jiujitiantian_level); JJTT_Story0: 双天使 \"正在清理这些六芒小宝\" in 接天之廊; the species here RECONSTRUCTED (the story's 六芒 family)",
+      "points: the later WildPetLocationMap's jiujitiantianfb3",
+      "天启皇都: the room's name (the exits' tips of jiujitiantianfb0-3, JJTT_Story)"
+     ]
+    }
+   ]
+  },
+  "jiujitiantianfb4": {
+   "points": [
+    [
+     250,
+     422
+    ],
+    [
+     636,
+     350
+    ],
+    [
+     728,
+     483
+    ],
+    [
+     426,
+     485
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 787,
+     "name": "六芒守卫",
+     "min": 60,
+     "max": 64,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED",
+     "source": [
+      "究极天天 (activity141031/jiujitiantian): \"战胜10只场景亚比可获得挑战祝福\" (jiujitiantian_level); JJTT_Story0: 双天使 \"正在清理这些六芒小宝\" in 接天之廊; the species here RECONSTRUCTED (the story's 六芒 family)",
+      "points: the later WildPetLocationMap's jiujitiantianfb4",
+      "归墟之海: the room's name (the exits' tips of jiujitiantianfb0-3, JJTT_Story)"
      ]
     }
    ]

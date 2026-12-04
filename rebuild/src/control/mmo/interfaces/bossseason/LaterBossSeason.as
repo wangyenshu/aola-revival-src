@@ -20,7 +20,7 @@ package mmo.interfaces.bossseason
       {
       }
 
-      public function registerDeployButton(button:DisplayObject):void
+      public function registerDeployButton(button:DisplayObject, x:int = 0, y:int = 0):void
       {
          if (button != null) button.visible = false;
       }

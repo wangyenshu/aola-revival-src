@@ -331,6 +331,7 @@ of each file explains its inputs.
 | `engine_census.py` | what the surviving code expects from the lost engine classes |
 | `static_check.py` | static check of added SWFs (the build's copy where it changed one): classes their code imports that nothing has, calls with the wrong number of arguments to 2013 classes (and static calls to methods they lack), files they name that game/ lacks, commands (sent directly or through a panel's own sender) and fights the server does not answer |
 | `module_status.py` | where each 2013 module can come from (original, later copy, lost) |
+| `activity_table.py` | the table of FEATURES.md's "Time-limited activities before 超系": each activity folder of `game/` before 2015, what the revival does with it, and the first line of its panel's text |
 | `map_pets.py` | read the places, 亚比 and games of the November 2012 world map |
 
 ### Data generation

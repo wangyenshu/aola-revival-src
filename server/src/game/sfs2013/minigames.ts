@@ -34,8 +34,11 @@ import { serial } from "../../core/locks.ts";
 import { gainExp } from "./battle.ts";
 import type { PetRecord, PetTables } from "./pets.ts";
 import type { World, XtContext } from "./server.ts";
+import { tallyMarks } from "./tally.ts";
 
 export const NINJA_PAY_CAP = 1000;
+/** 斑比向前冲's name among the games counted by their points (tally.ts GAME_MARKS). */
+export const NINJA_GAME = "gameNinjaRush";
 /**
  * 斑比向前冲's 晶币 count towards the day's 晶币 of the mini games (game.ts GAME_COINS_PER_DAY:
  * the same record, gameCoins): what the client says it won is paid only within it.
@@ -142,9 +145,11 @@ export function installMiniGames(world: World, deps: MiniGameDeps): void {
     if (pay > 0) {
       rec.gameCoins.n += pay;
       rec.score = Math.min(MONEY_MAX, (rec.score ?? 0) + pay);
-      await deps.save(rec);
-      ctx.reply({ score: rec.score }, "onScoreUpdated");
     }
+    // 海盗王的试炼's 玩“斑比向前冲”达到800分 (hdwdsl.ts): the run's points counted from its marks.
+    tallyMarks(rec, NINJA_GAME, score);
+    await deps.save(rec);
+    if (pay > 0) ctx.reply({ score: rec.score }, "onScoreUpdated");
     ctx.reply({ s: score, m: pay, i: 0, st: 1 }, "89_bb2");
   });
 

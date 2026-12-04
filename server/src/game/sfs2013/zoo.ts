@@ -52,6 +52,7 @@
 
 import { chinaDay } from "../../core/clock.ts";
 import type { World, XtContext } from "./server.ts";
+import { tallyTold } from "./tally.ts";
 
 export const ZOO_EXT = "ZooExtension";
 /** 晶币 for a won stage of a 保卫战 (RECONSTRUCTED). */
@@ -397,8 +398,11 @@ export function installZoo<O extends ZooOwner>(world: World, deps: ZooDeps<O>): 
       zoo[key] = (zoo[key] ?? 0) + 1;
       ctx.reply({ amount: `${ANIMAL_TYPE}_${key}_0_1` }, "onAmountUpdated");
     }
+    // Counted by animal (海盗王的试炼's 狗狗之家 dogs: hdwdsl.ts).
+    const told = caught ? tallyTold(world, o, `zoo:${race}`) : [];
     await deps.save(o);
     ctx.reply({ res: caught ? 1 : 0, raceId: race }, "97_103");
+    for (const [c, b] of told) ctx.reply(b, c);
   });
 
   // The 动物园.

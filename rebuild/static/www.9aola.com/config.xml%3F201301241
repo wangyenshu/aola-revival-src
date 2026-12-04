@@ -697,6 +697,8 @@
       <r desc="极限轰炸" game="1" ms="" nm="gameLimitBomb" owner="maintown2" rm="gameLimitBomb" swf="game/limitbomb"/>
       <r desc="地盘争夺赛" game="1" ms="" nm="gameZillionaire2" owner="teambattleoutside" rm="gameZillionaire2" swf="game/zillionaire2"/>
       <r desc="莫奈向前冲" game="1" ms="" nm="gameMonaiRush" owner="xielunyan2" rm="gameMonaiRush" swf="activityres/activity131128/monaigame/monaigo"/>
+      <r desc="冰龙冰攻试炼" game="1" ms="" nm="gameDragonDiary" owner="newheroking12" rm="gameDragonDiary" swf="game/dragondiaryold"/>
+      <r desc="光龙终极试炼" game="1" ms="" nm="gameFlyingUnicorn0102" owner="newheroking12" rm="gameFlyingUnicorn0102" swf="game/activitygame/flyingunicorn0102"/>
       <r desc="魔法脆脆多" game="1" ms="" nm="gameMagicccd" owner="magicclass" rm="gameMagicccd" swf="game/magicccd"/>
       <r desc="酷跑星世界" game="1" ms="" nm="gameParkour" owner="amusementpark" rm="gameParkour" swf="game/parkour/parkour"/>
       <r desc="对决无双" game="1" ms="" nm="gameMatchThree4Activity" owner="themepark" rm="gameMatchThree4Activity" swf="game/matchthree4activity"/>
@@ -800,6 +802,17 @@
       <r nm="holyarea1" rm="holyarea1" swf="scene/holyarea/holyarea1" desc="数码迷城" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="preciouscavesc" rm="preciouscavesc" swf="scene/activitytempscene/preciouscavesc/preciouscavesc" desc="天极宝藏洞" cansearch="false" mu="music/themepark.mp3" ms="holyarea"/>
       <r nm="snowland" rm="snowland" swf="scene/activitytempscene/snowland" desc="荒之雪原" cansearch="false" mu="music/themepark.mp3" ms="holyarea"/>
+      <r nm="pirateking1" rm="pirateking1" swf="scene/activitytempscene/pirateking1" desc="泰利号船舱" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="pirateking2" rm="pirateking2" swf="scene/activitytempscene/pirateking2" desc="鲍勃号船舱" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="pirateking3" rm="pirateking3" swf="scene/activitytempscene/pirateking3" desc="风暴号船舱" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="piratekingbonus1" rm="piratekingbonus1" swf="scene/activitytempscene/piratekingbonus1" desc="泰利号宝库" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="piratekingbonus2" rm="piratekingbonus2" swf="scene/activitytempscene/piratekingbonus2" desc="鲍勃号船舱" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="piratekingbonus3" rm="piratekingbonus3" swf="scene/activitytempscene/piratekingbonus3" desc="风暴号船舱" cansearch="false" mu="music/majicorsair0.mp3" ms=""/>
+      <r nm="jiujitiantianfb0" rm="jiujitiantianfb0" swf="scene/activitytempscene/jiujitiantian/jiujitiantianfb0" desc="接天之廊" cansearch="false" mu="music/apocalypse.mp3" ms=""/>
+      <r nm="jiujitiantianfb1" rm="jiujitiantianfb1" swf="scene/activitytempscene/jiujitiantian/jiujitiantianfb1" desc="龙魂斗场" cansearch="false" mu="music/apocalypse.mp3" ms=""/>
+      <r nm="jiujitiantianfb2" rm="jiujitiantianfb2" swf="scene/activitytempscene/jiujitiantian/jiujitiantianfb2" desc="星云天秤" cansearch="false" mu="music/apocalypse.mp3" ms=""/>
+      <r nm="jiujitiantianfb3" rm="jiujitiantianfb3" swf="scene/activitytempscene/jiujitiantian/jiujitiantianfb3" desc="天启皇都" cansearch="false" mu="music/apocalypse.mp3" ms=""/>
+      <r nm="jiujitiantianfb4" rm="jiujitiantianfb4" swf="scene/activitytempscene/jiujitiantian/jiujitiantianfb4" desc="归墟之海" cansearch="false" mu="music/apocalypse.mp3" ms=""/>
       <r nm="roomescapescene" rm="roomescapescene" swf="scene/activitytempscene/roomescape/roomescapescene" desc="数码迷城大冒险" cansearch="false" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="holyarea2" rm="holyarea2" swf="scene/holyarea/holyarea2" desc="天极之岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>
       <r nm="holyarea3" rm="holyarea3" swf="scene/holyarea/holyarea3" desc="夜之天极岛" cansearch="true" mu="music/jiabistar.mp3" ms="holyarea"/>

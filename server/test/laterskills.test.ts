@@ -1279,3 +1279,23 @@ test("毒伤 (淬毒魔刃, 致命毒杀): layers that hurt each round and make 
   assert.equal(rev.endure, "revive");
   assert.equal(rev.reviveKo, true);
 });
+
+test("秒杀 (玄冥绝灭): not lessened by 抗性 or 护盾; said only when it lands", () => {
+  // A foe whose damage is cut to a tenth and who has a 护盾: the 秒杀 still fells it.
+  const f = fight("玄冥绝灭");
+  f.b.wild.pet.hp = 99999;
+  f.b.wild.timed.push({ who: "self", kind: "screen", turns: 3, left: 3, phys: 0.1, spec: 0.1 });
+  f.b.wild.armour = 5000;
+  const out = f.e.skillTurn(f.b, f.mine.skills[0].id);
+  const words = out.map(([, m]) => String(m.desc ?? "")).join("|");
+  assert.ok(words.includes("秒杀！"), words);
+  assert.equal(f.b.wild.pet.hp, 0);
+  assert.equal(f.b.wild.armour, 5000, "the 护盾 not drained by it");
+  // Dodged: no 秒杀 said, the foe standing.
+  const g = fight("玄冥绝灭");
+  g.b.wild.pet.hp = 99999;
+  g.b.wild.timed.push({ who: "self", kind: "dodge", turns: 3, left: 3, phys: 100, spec: 100 });
+  const out2 = g.e.skillTurn(g.b, g.mine.skills[0].id);
+  assert.ok(!out2.map(([, m]) => String(m.desc ?? "")).join("|").includes("秒杀！"));
+  assert.ok(g.b.wild.pet.hp > 0);
+});

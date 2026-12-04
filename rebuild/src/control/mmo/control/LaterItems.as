@@ -38,6 +38,10 @@ package mmo.control
          [760, "魔法币", 9, 0, 1, 999, 10, false, true, 9999, "每次营救桃乐丝需要5个魔法币。"],
          // 麻吉号's 美食币 (May 2013; majicorsair.ts): 1 星币 each, its icon item/view768.
          [768, "美食币", 9, 0, 1, 999, 10, false, true, 9999, "投入美食机，帮斑比搭配出套餐。"],
+         // 宇宙海盗王's 挑战勋章 (May 2013; pirateking.ts): the live table's row, its icon item/view784.
+         [784, "挑战勋章", 9, 0, 0, 999, 0, false, false, 9999, "可以在宇宙海盗王活动中强化麻吉号队员。"],
+         // 重生的星瞬's 瞬之魄 (October 2014; rebornstar.ts): the live table's row, its icon item/view1662.
+         [1662, "瞬之魄", 9, 0, 0, 999, 10, false, true, 9999, "蕴含星瞬力量的能量碎片。"],
          // 光石之阵's 光石 (November 2013; newheroking.ts): its icon item/view906.
          [906, "光石", 9, 0, 0, 999, 10, false, true, 9999, "光石可用来兑换奖励哦！"],
          // 黑翼社's (November 2013; blackwing.ts): 天怒挑战's 星焱碎片, 挑战瞳灵's 瞳术封印, 挑战星皇's 星之水晶
@@ -51,6 +55,8 @@ package mmo.control
          // 双生机甲's 源之烙印 (January 2014, 4 星币; twinmecha.ts), its words as the later material data has
          // them; its icon item/view1042.
          [1042, "源之烙印", 9, 0, 4, 999, 10, false, true, 9999, "用于兑换炽天亚比蛋"],
+         // 擎空's 双生机甲 (9 January 2014; twinmecha.ts): 源之印记, the live table's row; its icon item/view1038.
+         [1038, "源之印记", 9, 0, 0, 999, 10, false, true, 9999, "可以用于兑换擎空亚比蛋"],
          // 炎龙之子——炎·阳！ (September 2013, yanyang.ts): 炎之能量, for its 祝福 (the live table's row); its icon
          // item/view859.
          [859, "炎之能量", 9, 0, 0, 999, 10, false, true, 9999, "在“满级大抽奖”中获得，可用于炎阳挑战。"],
@@ -64,6 +70,8 @@ package mmo.control
          // item/view935 and view762.
          [935, "永夜轮舞曲", 7, 0, 0, 999, 0, false, false, 9999, "夜兰专属技能石"],
          [762, "七重天堂", 7, 0, 0, 999, 0, false, false, 9999, "啸天侠专属技能石。"],
+         // 灵兽宫主's 技能石 (March 2013; lingshou.ts), as the later table has it; its icon item/view854.
+         [854, "苍穹瞬光", 7, 0, 0, 999, 0, false, false, 9999, "苍穹圣龙专属技能石。"],
          // 神兵小盾's six 元素 (July 2013; godice.ts): 1 星币 for 10 in its panel; their icons item/view818–823.
          [818, "烈钢", 9, 0, 0, 9999, 10, false, true, 9999, "帮小盾集齐6种元素，每集齐1次就能升10级哦！"],
          [819, "冰钻", 9, 0, 0, 9999, 10, false, true, 9999, "帮小盾集齐6种元素，每集齐1次就能升10级哦！"],
@@ -146,7 +154,9 @@ package mmo.control
          [1604, 2262, 14390, 60], [1605, 2262, 13320, 60], [1606, 2262, 13321, 60], [1637, 2278, 14393, 60],
          [1638, 2278, 16373, 60], [1639, 2278, 16374, 60],
          // 联盟挑战回归's: 永夜轮舞曲 (夜兰), 七重天堂 (啸天侠).
-         [935, 1170, 17293, 40], [762, 1530, 19074, 60]
+         [935, 1170, 17293, 40], [762, 1530, 19074, 60],
+         // 灵兽宫主's: 苍穹瞬光 (苍穹圣龙).
+         [854, 1479, 16298, 60]
       ];
 
       public static function install():void

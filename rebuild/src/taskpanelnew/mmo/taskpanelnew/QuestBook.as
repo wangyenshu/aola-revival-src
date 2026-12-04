@@ -22,13 +22,14 @@ package mmo.taskpanelnew
          ["星辉之城", [48]],
          ["六龙星系", [53, 79, 80, 81, 82]],
          ["天启神界", [59, 60, 61]],
-         ["支线任务", [102, 103, 116, 117, 118, 119, 121, 301]],
+         ["支线任务", [100, 102, 103, 116, 117, 118, 119, 121, 301]],
          ["新手引导", [200]]
       ];
 
       /**
        * The areas' names (the later TaskOrder's AREA_NAME_AND_ID; the 幻龙星系's, 星辉之城's and the side quests'
-       * by their places; 比特区 (6), 海文花园 (7) and 雷鸣大陆 (8), as the 2011 主线's order, 艺术之都 (9), 发明岛 (10), 奥拉大战 (12), 上古神殿 (300, under 其他任务) and the 协会's quests (301,
+       * by their places; 比特区 (6), 海文花园 (7) and 雷鸣大陆 (8), as the 2011 主线's order, 艺术之都 (9), 发明岛 (10), 奥拉大战 (12), 上古神殿 (300, under 其他任务),
+       * the side quests of 奥拉星's own rooms (100, first of 支线任务) and the 协会's quests (301,
        * 宇宙职业联盟) the revival's: tools/gen_tasks.py AREA_OF, tools/data/task-supplement-2012.json).
        */
       public static const AREA_NAMES:Object = {
@@ -40,7 +41,7 @@ package mmo.taskpanelnew
          48: "星诺家族",
          53: "新英雄战域", 79: "幻象孤岛", 80: "时空竞逐", 81: "光之大陆", 82: "冰翼之谜",
          59: "天启之门", 60: "天启四皇", 61: "天启之心",
-         200: "引导任务", 300: "上古神殿", 301: "宇宙职业联盟"
+         100: "奥拉星", 200: "引导任务", 300: "上古神殿", 301: "宇宙职业联盟"
       };
 
       public static const NEW:int = 0, DOING:int = 1, LOCKED:int = 2, DONE:int = 3;

@@ -19,7 +19,9 @@
   "哈鲁达 (8) in 太空港 (teambattleoutside, before the 战队要塞): the later table's spot (468.5,275) is beyond the railing of the 2013 drawing, over the drop; he stands on the floor right of 咪卡 and her 小猫 (神奇的小动物's last step, 1697), at 450,400 (RECONSTRUCTED). A row whose fifth value is given replaces the later table's (tools/gen_npc_data.py).",
   "奇迹冰殿的黑洞 (taskext/task356): the 卫兵 (82) of 奇迹冰殿 (aixiscene4) whose talk lets the player into the 黑洞; the later table has him nowhere. Spot RECONSTRUCTED (open floor right of the 黑洞). Shown as a task NPC.",
   "罗伯特 (70) in 魔力工坊 (furnitureshop2): 理想职业-机工魔导师 (taskext/task300, served with its room made 魔力工坊) talks to him there after his rescue; the later table has him only in the 家具店. He stands where the script puts him once he is down (650,300). Shown as a task NPC.",
-  "妮可 (71) in 制衣间 (clothesshop2): 理想职业-星际艺人 (taskext/task326, served with its room made 制衣间) talks to her there; the later table has her only in the 服装店. She stands where the room's 妮可 of 联盟建设 (106) stands, who stands aside while the quest runs (430,290). Shown as a task NPC."
+  "妮可 (71) in 制衣间 (clothesshop2): 理想职业-星际艺人 (taskext/task326, served with its room made 制衣间) talks to her there; the later table has her only in the 服装店. She stands where the room's 妮可 of 联盟建设 (106) stands, who stands aside while the quest runs (430,290). Shown as a task NPC.",
+  "星耀 (57) in 时空隧道 (spacetime), right of the tunnel's door, 月耀 (58) on its left: 4399's video 时空隧道26-29 (autumn 2012) shows both there; the later table has 星耀 only in 太空港 (as a task NPC, with nothing to say). Spot measured from the video (月耀 at the table's 390,315).",
+  "罗伯特 (70) in 家具店 (furnitureshop), who offers 理想职业-机工魔导师: the later table's spot (650,300) is for the later room, on the 2013 drawing above the shelves, in the air, and over 安娜时尚空间 (btnFurniture): he stands on the open floor before the counter, at 700,440 (RECONSTRUCTED). Shown as a task NPC."
  ],
  "scenes": {
   "aolatree": [
@@ -107,6 +109,13 @@
     825,
     310,
     0
+   ],
+   [
+    70,
+    1,
+    700,
+    440,
+    2
    ]
   ],
   "huanguang": [
@@ -277,6 +286,15 @@
     1,
     430,
     290
+   ]
+  ],
+  "spacetime": [
+   [
+    57,
+    1,
+    585,
+    315,
+    0
    ]
   ]
  }

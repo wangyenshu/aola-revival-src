@@ -13,6 +13,9 @@ Status marks used below:
 Values the 2013 server decided (levels, rewards, odds, limits) are lost and
 were reconstructed; [IMPLEMENTATION.md](IMPLEMENTATION.md) explains how.
 
+[Time-limited activities before 超系](#time-limited-activities-before-超系) lists every activity before 超系 whose
+files survive, with what the revival does with each and what is left to rebuild.
+
 ## Overview
 
 | Area | Supported |
@@ -66,8 +69,10 @@ places). Not there, their rooms lost: 过去的王城城郊 and 双生之源 (�
 星辉, 光启 …) are taken away; the doors to 神宠殿堂 (王者之域's, 天启七星's, 深渊魔域's, 蓝宝石神宠秘境's
 way back) go to it, the 道馆's way out to the later 训练师广场 offers the six 道馆 of 幻灵之域 (as the
 战斗星域 menu, which lists 神宠殿堂 too), and 星际圈's to the later 兵团基地 is closed. 双生王城's 传送飞碟 (its panel of November 2014) flies to
-主题公园 and 蓝宝石要塞; its 凯撒王座, a later room, is left out. The wild 亚比 of 麻吉号, 亚希国 and 加比星 are not there:
-the later 图鉴 says only "这只亚比现在已经绝版咯" of them.
+主题公园 and 蓝宝石要塞; its 凯撒王座, a later room, is left out. 麻吉海盗船 has its wild 木桶小怪 (Lv10–14:
+the 图鉴's "守卫大船", with the 2013 files of its look and of the ship's battle background; its points
+the later client's). The wild 亚比 of 亚希国 and 加比星 are not there: the later 图鉴 says only
+"这只亚比现在已经绝版咯" of them.
 
 NPCs come in two kinds:
 
@@ -302,7 +307,7 @@ quest uses, they never appear.
 | 亚比精英赛场 `outstandingyabiarena` | 精英赛主持人 (299) | — |
 | 飞碟美食塔 `restaurant` | — | 杰米 (73)、霹雳河豚 (74) |
 | 科技厨房 `restaurant2` (飞碟美食塔's door) | 杰米 (107) | — |
-| 时空隧道 `spacetime` | 月耀 (58) | — |
+| 时空隧道 `spacetime` | 月耀 (58)、星耀 (57) | — |
 | 章鱼海湾 `starsea1` | 路杰斯 (352) | 潜水小鲸 (354)、星云鱼 (353)、菲莉 (355)、迪瑞恩 (356) |
 | 海洋密室 `starsea2` | — | 潜水小鲸 (354)、菲莉 (355)、星云鱼 (353) |
 | 星云宝地 `starsea3` | — | 小雨滴 (360)、潜水小鲸 (354)、菲莉 (355)、迪瑞恩 (356)、星云鱼 (353) |
@@ -389,7 +394,7 @@ The 功能 the 2012 world map lists for each place:
 | 欢乐岛 | 魔法秋游 | 不可用 (the room is of December 2012, after the 秋游, and has no button for it) |
 | 百田大剧场 | 观看卡通片 | 可用 (the two 奥拉星 films that survive, the site's videos of 2012 and the 三周年 films) |
 | 亚比协会 | 亚比协会 | 可用 (泰勒's 亚比协会 and the room's 训练师之路: 入职, the ranks, 晋升考验, the 每日训练任务, the 亚比训练师排行榜; see 亚比协会 below; its 打工 and 秘籍 are not) |
-| 上古神殿 | 龙族力量、小雪球成长记 | 不可用 (their panels are lost) |
+| 上古神殿 | 龙族力量、小雪球成长记 | 不可用 (龙族力量's panels of 2011 are kept in game/ for later, see [Time-limited activities before 超系](#time-limited-activities-before-超系); 小雪球成长记's are lost) |
 | 上古神殿 | 赤羽修行者修炼台 (赤羽道场) | 可用 (a 赤羽修行者 first in the bag becomes 赤羽武士 at Lv30 after beating one, 赤羽阴阳师 at Lv30 after three questions, 赤羽忍者 at Lv40 with a 蓝宝石 or for 20 蓝卷轴; “进化成功后会变回1级”) |
 | 上古神殿 | 赤羽神功秘籍 (赤羽道场) | 可用 (as of September 2012: each of its ten skills for 5 赤羽卷轴 at Lv30, for the 赤羽 it names; 忍术修炼 in the same room gives the 赤羽卷轴 caught, and its 兑换 one for each 黄, 绿 or 蓝卷轴) |
 | 大地迷城 | 挑战友人契约书 | 可用 |
@@ -420,6 +425,7 @@ The 功能 the 2012 world map lists for each place:
 | 终极神殿 | 签到得小幻 | 可用 (a click on 小幻 in the hall, without words; one sign a day, seven in all; the 2nd, 5th and 7th bring a 小幻 亚比蛋) |
 | 终极神殿 | 终极试炼塔 | 不可用 (its panel is lost) |
 | 黑星堡垒 | 驯服暗黑系亚比 | 可用 (蓝宝卫兵 on each floor; the floor's bosses drop the materials) |
+| 时空隧道 | 时空隧道奖励兑换 | 可用 (月耀: the exchange of April 2012, 星耀碎片, 月耀碎片 and 时空碎片; 星耀: his own panel, 星耀碎片 for 星耀套装 or 中级亚比球; see [时空隧道's chests](#时空隧道s-chests)) |
 | 幻影冰宫、倒立金字塔、蚁族王朝、恐龙博物馆 | 奥拉战记奖励兑换 | 可用 (the door's guard, or 馆长阿提斯特 in 博物馆大厅; see [四大副本](#四大副本)) |
 
 The 道馆 rooms of 幻灵之域 are copies of their 2015 return: by each 踢馆 stands the 2012 master
@@ -470,7 +476,9 @@ and name the 2012 master instead of its 超系 form.
 | 人鱼国亲卫队 (June 2013: hold off 亚希国's attack in its game, 5 体力 a game, one back a minute or for 星币; ranks at 1, 3, 5 and 7: 1888 晶币, 3000 经验) | 人鱼国 | 居里公主, at the seventh |
 | 贝克多芬 (June 2013: 命运钢琴's game, ten a day, 净化晶石 for its levels or for 星币; the 魔琴's six parts 净化ed for 2–20 each) | 国王的房间 (亚希国王) | 贝克多芬, at the sixth part |
 | 音弗欢乐颂 (June 2013: 收集音符, a 60-second game of bubbles round the four 音符, or 音符 for 2 星币 each; the ten places of 欢乐颂's 乐谱 filled, 音弗 to be caught, once a day) | 人鱼国 | 音弗 |
-| 斑比 (May 2013: its egg free once; 吃货斑比: 美食币 into the three machines, the three 套餐 (1000 经验, 500 晶币); 假面斑比: 斑比 along, five 营救 a day in 天空大陆, 雏菊平原 and 内海之域, ten 赞美; 狂暴斑比: 斑比, then 狂暴斑比, five tries a day; each form also for 星币) | 麻吉海盗船 (斑比 asleep on the deck) | 斑比's three forms; 狂暴斑比's egg for 星币 |
+| 斑比 (May 2013: its egg free once; 吃货斑比: 美食币 into the three machines, the three 套餐 (1000 经验, 500 晶币); 假面斑比: 斑比 along, five 营救 a day in 天空大陆, 雏菊平原 and 内海之域, ten 赞美; 狂暴斑比: 斑比, then 狂暴斑比, five tries a day; each form also for 星币) | 麻吉海盗船 (斑比 itself by the mast) | 斑比's three forms; 狂暴斑比's egg for 星币 |
+| 海盗王的试炼 (May 2013, its panel of January 2014: its film the first time; 初级试炼: 8 木桶小怪 beaten or caught, 斑比向前冲 800分, 海灵灵大作战 500分, then 蒙奇; 高级试炼, three tasks a day: 航海任务 (its two interactions, three wins), 5 floors of the 时空隧道 alone or 5 亚比 of the 魔方迷宫, and one of the scene tasks (木桶小怪's 木桶大军 on the ship, 马卡隆 at 龙之宝藏, 三只小狗 of 动物捕捉's 狗狗之家 for 哒哒雁), each 30000 专属经验 or 10 星币; 蒙奇 taken above Lv50 as a 王者蒙奇, the 累积经验 then put into it, to 100. RECONSTRUCTED: the trial 蒙奇 from Lv1, the day's tasks drawn at random, the teams at the level of the player's strongest 亚比) | 麻吉海盗船 (蒙奇 itself on the deck) | 王者蒙奇 |
+| 宇宙海盗王 (May–June 2013: its film, then 泰利号, 鲍勃号 and 风暴号, eight 船舱 each, fought with the 麻吉号队员, not the player's 亚比: 蒙奇 and 木桶小兵 from the start, 斑比, 罗德 and 钢炮奥斯卡 joining on 泰利号's 第2, 4 and 6层, 泰利船长 on entering 鲍勃号, 旋风桑吉 on its 第4层, 鲍勃萨 on entering 风暴号, three of them out; each win 挑战勋章 (500 a day) and 经验 for the first 亚比; 强化队员 (+5 levels, or a 天赋 up) with 勋章, 1 星币 each; 泰利号's 藏宝库 now and then, 鲍勃号's and 风暴号's rooms of games one door in five; each captain's 亚比蛋 the first time: 泰利, 鲍勃萨, 奥萝. The floors' 亚比 are those of the rooms' pictures. RECONSTRUCTED: their levels, the 勋章 and 经验 of each win and chest, the 藏宝库's chance, 蒙奇's and 木桶小兵's start; the 宇宙海盗王 称号 is not kept) | 奥拉运动场 (泰利船长 itself) | 泰利, 鲍勃萨 and 奥萝亚比蛋 |
 | 战武罗德降临 (May 2013: its two 分身, 一刀 and 三刀, or 60 and 100 星币; three 刀 forged from 飞儿, 索利德 and 比特's materials in the 铸刀 game, each raising the 亚比's levels in the fight) | 樱之刀剑城 | 罗德's egg, both 分身 beaten |
 | 钢炮奥斯卡 (May 2013: a weapon drawn first, its 能力 added to the 亚比 in the fight; or 160 星币) | 钢之枪炮城 | 奥斯卡's egg |
 | 旋风桑吉 (May 2013: five tries a day, one more for 5 星币; after its 15th round it 秒杀s; or its egg for 160 星币) | 居酒美食城 | 桑吉's egg |
@@ -478,6 +486,7 @@ and name the 2012 master instead of its 超系 form.
 | 幻象格杀者 (September 2013: five 幻境 drawn, five draws a day, or one chosen for 10 星币; 幻象格杀者 Lv80 in each: 迷魂 (混乱 every fifth round, 双攻+100), 冰火 (烧伤 or 冰冻 every fifth round, 双防+100), 青风 (50 体力 a round, 双防+1), 格杀 (its 双攻+2), 风速 (its 速度+2, 双防−1); or each 奖励 for 200, 40 and 60 星币) | 幻象海底 (幻象格杀者 itself; the room's tile is lost) | at 1, 3 and 5 幻境 beaten: 幻象格杀者's egg, the 战术卡 格杀之刃, 原界剥离技能石 |
 | 疾风之试炼 (August 2013: 疾风幻境's board game, five a day, one more for 10 星币, its 祝福 weakening 疾风终结者 for the next fight; its damage counts to 10万; or its egg for 200 星币) | 新英雄擂台 (the throne) | 疾风终结者's egg |
 | 光龙之子——圣·天伊 (January 2014, 六龙 of 新英雄王大赛; its panels the copy of December 2014; 圣·天伊 in the room opens its entrance): 伊乐亚比蛋 for 80 星币, once; 获得伊乐 (伊乐's own activity); 光龙进化, three challenges in turn, each won (its film) or for 星币 (星币战胜: 100, 120, 180): 圣·天伊, a team's battle after 召唤小伙伴 (a partner for each side, at random; five minutes' rest after a call, 加速召唤 1 星币 a minute; 指定召唤 the player's own: 炎王, 帝卡, 斗罗明王 or 冰罗皇 for 20 星币, their 龙态 for 35), the player and his partner against 圣·天伊 and its; 圣·天伊分身, two 幻象 and the 本体 (the 本体's fall wins, its 秒杀 after 20 rounds); 圣·天伊光龙态 (five tries a day), whose win brings 伊乐进化石, which makes 伊乐 圣·天伊 at level 1 (学习力 cleared). Its 至尊秘籍 and 装扮 open nothing. RECONSTRUCTED: the place (璇光空间, by its 光龙 circle), the levels (圣·天伊 100, its 幻象 80, 光龙态 120; the partners 60, 80 and 100 by their form, the 龙态 as the second forms), the partners called at random from all twelve, the 幻象 and the 本体 coming out one after another in a random order, the 光龙态's 绝技 (the four 龙's strongest skills) | 璇光空间 | 伊乐's egg; 伊乐进化石 (伊乐 into 圣·天伊) |
+| 伊乐！精灵王的试炼 (伊乐's 六龙试炼, December 2013; the copy of July 2014; 圣·天伊's 获得伊乐 opens it, each 试炼's film of pages the first time): 炎龙火种试炼 (10 炎之火种, 2 星币 each: the later client's click on other players' 伊乐 to collect them is not in this world), 影龙智慧试炼 (卡皮特's questions, three stages), 冰龙冰攻试炼 (a gem battle against 多多罗's 冰罗皇, an S grade passes it; ten tries a day, a life 5 星币), 翼龙飞行试炼 (星币通过 12: its game is lost), 巨龙斗罗试炼 (明王, S级, SS级 and SSS级斗罗), then 光龙终极试炼 (光之力 to 30 by the 光龙 game's score, or 3 星币 each): 伊乐亚比蛋; each 试炼's 奖励 once (摇摇果, 学习力果, 天赋重组胶囊). RECONSTRUCTED: 冰龙's grade (S without a life bought) and 奖励, its foe's picture (the February 2014 game's 冰罗皇: its own is lost) | 璇光空间 (圣·天伊's 获得伊乐) | 伊乐's egg |
 | 冰龙之子——冰罗皇 (December 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016, 最后一周; 多多罗 in the room opens it, its film the first time): 多多罗, 冰罗皇 and 冰罗皇·冰龙态 in turn, each won (直接挑战, or 冰印挑战 with its 冰印 used) or for 星币 (星币战胜: 50, 120, 180); the third brings 多多罗亚比蛋 (its film). Their traits and their 冰印: 多多罗 raises every 能力 every five rounds (10 冰印: no more); 冰罗皇 every five rounds gets 1/5 of its 体力 back and stops the player's 亚比 a round (25 冰印: no 体力 back); 冰龙态 comes out with its 防御冰晶 and 特防冰晶 (40 冰印: the bag's 亚比 +200 攻击 and 特攻), eight tries a day. 冰印 from 收集冰印 (drag the 冰印 into the circle, 60 seconds, 13 at most; then a rest, 星币加速 1 星币 a minute) or 购买冰印 (1 星币 each). Its 至尊秘籍, 坐骑 and 装扮 open nothing; the second 多多罗亚比蛋 of 2013 (btngetsecondicedragon) is not on the panel of 2016 (the server keeps it). RECONSTRUCTED: the place (玄冰大陆, under its 冰龙), the levels (80, 100, 120), the 冰晶 (防御 and 特防 +2), the eight tries (as 帝卡's 影龙之身), the game's rest (five minutes) | 玄冰大陆 | 多多罗's egg |
 | 影龙之子——帝卡降临！！ (October 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016, 最后一周; 卡皮特 in the room opens it, its film the first time): three 考验 in turn, each passed by a win (its films) or for 星币 (星币战胜: 60, 120, 160): 卡皮特, "20回合内累积伤害到达50000" (a 伤害挑战, its 剩余回合 shown; after 20 rounds it 秒杀s); 双影帝卡, "打败帝卡的2个影子" (the second within three rounds of the first's fall, or the player's 亚比 are struck down one by one); 帝卡影龙之身 (每5回合 its BOSS绝杀), eight tries a day; then 卡皮特亚比蛋 after its film. Not on the panel of 2016: the 战斗祝福 of October 2013 (three questions answered right for each: 暴击等级+2, then +2 and 双攻+100, then +6 and 双攻+100; two minutes' wait after a wrong answer), whose pad it hides (the server keeps them and their blessing). Its 至尊秘籍 opens nothing. RECONSTRUCTED: the place, the levels (卡皮特 100 with 50000 体力, the 影子 100, 影龙之身 120, as 帝卡) | 新英雄广场 | 卡皮特's egg |
 | 炎龙之子——炎·阳！ (September 2013, 六龙 of 新英雄王大赛; its panel the copy of June 2016, 最后一周; 炎·阳 in the room opens it, its film the first time, again from the panel's 炎龙之子): 炎·阳 (难度 3), 炎王 (4) and 炎王's 炎龙之身 (5) in turn, each won once (its film) or for 星币 (星币战胜: 68, 108, 168); the third brings 炎·阳亚比蛋 (its film). Not on the panel of 2016: the 祝福 of September 2013 (力量, 防御, 生命 for 炎之能量, of 满级大抽奖 or 1 星币 each), whose panel is in the file but no button opens it (the server keeps them, and their battle blessing). Its 至尊秘籍 opens nothing. RECONSTRUCTED: the place (炎·阳 roamed 雷鸣海滨 before it met 炎飞), the three's levels (80, 100, 120, by their 难度), 炎龙之身 as 炎王 | 雷鸣海滨 | 炎·阳's egg |
@@ -485,7 +494,9 @@ and name the 2012 master instead of its 超系 form.
 | 盾临天下: 小盾进化 (July 2013: 圣盾 Lv100, weakened with 神兵之源 from 神兵阵's maze (three a day) or 1 星币 each: 速度 and 攻击, 防御 and 特防, its level −20, every 能力; beaten, a 小盾 of the bag becomes 圣盾, twice) | 神兵要塞 (盾临天下) | 圣盾 |
 | 小奇凌强者之战 (July 2013: its game against 小奇灵 and 奇灵王, eight a day, one more for 6 星币; 15 wins for its three 勋章; or its egg for 88 星币) | 神兵要塞 (小奇凌强者之战) | 小奇凌's egg |
 | 圣盾奇凌王合体 (July 2013: 圣盾 and 小奇凌 at Lv30 (99 星币 each, or 9 星币 to raise one), 圣盾奇凌王's 攻击 and 防御 lowered by 红水晶 and 黄水晶 from 收集水晶's game (飞天奇奇, three a day) or 2 星币 each; beaten (or 149 星币), the two become 圣盾奇凌王) | the 神兵合体 buttons of the three panels | 圣盾奇凌王 |
+| 黑炎龙 (January 2013, 夜影之渊; its panel and the room's button are lost, served by the copy of January 2015): "击败黑炎龙，就能拿到它的亚比蛋！", or "一键获得" for 198 星币; once. RECONSTRUCTED: 黑炎龙's level (70), any fights a day; the 2015 panel's 觉醒 (an activity of the 超系 era) is kept out of sight; while 白夜山·夜影之渊 is played, the quest's own 黑炎龙 is in the room instead | 夜影之渊 (黑炎龙) | 黑炎龙's egg (of 小黑龙) |
 | 希望之神—奥天 (August 2013; its panel the copy of December 2015, 最后一周; 奥天 in the room opens it, its film the first time): 组队挑战, 帝刃 and 圣盾 together, a team's battle ("请与其他小奥拉组成两人或两人以上的队伍再来挑战吧！": with other players, 联机模式; the panel's 我要组队 opens the room's team list, a stub), or 120 星币; 单人挑战, 霸羽灵者 (not in a team), or 180 星币; once both are passed, 挑战奥天: 奥天, or 250 星币 (its film), once, for 奥天亚比蛋 (of 奥羽). Its 至尊秘籍 (the later 秘籍 of 2014) opens nothing. RECONSTRUCTED: the place (the rooms of 神兵浮岛 after 神兵圣域 are lost: 奥天 stands in 神兵圣域, as 帝刃 and 圣盾 call it 师父), the four's levels (100) | 神兵圣域 | 奥天's egg (of 奥羽) |
+| 奥天超合体 (超神兵合体, June 2014; its panel the copy of 2020; 圣帝奥天 beside 奥天 opens it, its film the first time): "依次完成【剑盾平衡】、【三位一体】、【剑盾归一】": 剑盾平衡 against 帝刃 and 圣盾 (a loss may bring 剑之力 or 盾之力: both pass it), 三位一体 against 奥天, 帝刃 and 圣盾 (a loss may bring 同步能量: 6 pass it, or 40 星币 each), 剑盾归一 against 圣帝奥天 (天武圣域); five tries a day; 星币战胜 80 and 298, 一键通关 568; the 支线: 帝刃 and 圣盾, five tries a day each, a win (or 3 能量 from losses) gives the 亚比; then 超神兵合体: 奥羽 or 奥天, 小刃 or 帝刃, and 圣盾 into 圣帝奥天 (Lv1, 奥天's 性格 and 天赋); 圣帝巨刃 for 128 星币 (a later 战术卡: shown, not worn). RECONSTRUCTED: the levels (90, 100; the 支线 80), a loss's chance (half), the 支线's 亚比 at Lv1, no 蓝宝石 price; the films of each 挑战 passed are lost | 神兵圣域 (圣帝奥天) | 圣帝奥天, 帝刃, 圣盾 |
 | 裂空菲洛 (April 2014: 重振之试炼, 菲洛 with 伊乐 beside the player (or a 菲洛免战必过牌, or 48 星币); 突破之试炼, 裂空菲洛 with 克丽丝汀 (or 88 星币); then 裂空菲洛, five tries a day, 每4回合转换空间 (or 198 星币)) | 时空裂缝 (空之主宰！裂空菲洛！) | 菲洛's egg |
 | 菲洛的迷阵 (April 2014: the 迷阵 of 光石之阵's kind, ten runs a day, 5 生命能量; 菲洛好感 for 菲洛免战必过牌 (90, once), 晶币×1000 and 经验×1000 (10 each); its 学习力果 are lost) | 时空裁决场 (菲洛的迷阵) | 菲洛免战必过牌 |
 | 乐酷乐酷 (April 2014: 方块能量 from its 连连看 game, five a day, or 2 星币 each, rebuild its six parts (20, 15, 10, 10, 12, 12), each with 经验) | 时空裁决场 (机械军团！乐酷乐酷！) | 乐酷乐酷's egg |
@@ -528,14 +539,23 @@ and name the 2012 master instead of its 超系 form.
 | 唤醒回忆！对决炼狱战狮！ (April 2013, its panel of the re-run of September 2013; 炼狱战狮 by the tree opens it, its first film the first time): 炼狱战狮 at LV.120, lowered to 110, 100 and 80 by 唤醒降级, three 回忆 of 辛巴's, each a little game (捉迷藏: find it three times; a picture of nine pieces put together; 空格键 to hold the 魔界's darkness back) and its film, with five minutes' rest after each (星币加速, 1 星币 a minute); 进入对决 at its level, the win (once) 炼狱战狮亚比蛋 (of 辛巴) after its film; 购买炼狱战狮 the egg for 150 星币, once; 去超进化 opens 圣石计划！炼狱战狮超进化！: 放入辛巴 (辛巴 or 炼狱战狮 in the bag), 炼狱狮王 Lv100 beaten or its 超进化机会 for 240 星币 (its film), then 超进化 once: the 亚比 becomes 炼狱狮王 at level 1, its 天赋 kept and its 学习力 cleared. The 圣石碎片 of April 2013 (千日券 with 小唯, 托托's 冰圈, 王者归来) are not on the re-run's panel, and 辛巴's reminder after its rest is not shown. RECONSTRUCTED: the place (炼狱战狮 stands in the room), 炼狱狮王's level | 奥拉之树 | 炼狱战狮's egg (of 辛巴); 炼狱狮王 (超进化 of 辛巴 or 炼狱战狮) |
 | 永夜三将！绝版来袭！ (February 2013, its last week of November 2013: 红魔 in the room opens it): 开始挑战, a team's battle of 紫渊, 红魔 and 绿焰 (Lv100), a 之石 of each for a win (紫渊之石, 红魔之石, 绿焰之石); 奖励兑换, 5 of a 大将's 之石 for its egg, once; 星币力量 (三大将再现), each egg for 120 星币, once, with its film. 开始挑战 asks a team of two or more (组成一人以上的队伍): alone, only 星币力量 brings the eggs (with other players, 联机模式, the bar's 组队 makes the team: the panel's 我要组队 opens the room's team list, a stub). RECONSTRUCTED: the place (红魔 stands in the room) | 凌云圣殿 | 紫渊's (of 紫小渊), 红魔's (of 小红魔) and 绿焰's (of 小绿焰) eggs |
 | 联盟福利—神宠回归 (December 2013, the room's 联盟挑战回归; 帝刃的净化's first film the first time, then its entrance): 夜兰的试炼 (永夜公主再现: 夜兰 Lv100, the first win 夜兰亚比蛋, the second the 技能石 永夜轮舞曲; or 160 and 40 星币; 夜兰的故事), 啸天侠的挑战 (光与火之歌: 啸天侠 Lv100 for its egg, then Lv120 for the 技能石 七重天堂; or 199 and 50 星币) and 帝刃的净化 (August 2013: 黑化帝刃 +60, 小刃 +25 and 每日祈祷 +15 净化能量, once a day each, or 2 星币 a point; at 200 小刃亚比蛋; 快速获得 帝刃亚比蛋 for 200 星币). A purchase stands for the win it skips. 夜兰's 心愿 (光翼传说 and the 光翼 activities of December 2013 lowering her to Lv80) are not offered by the panel of 19 December; its 更多挑战 (the 七龙 panel, a 2015 copy) and 至尊秘籍 open nothing. RECONSTRUCTED: the place (夜兰 stands in the room: the March 2014 copy lost the button), 帝刃's and 小刃's levels (100, 60) | 光翼联盟 (夜兰) | 夜兰's (of 小兰), 啸天侠's (of 啸天小子) and 帝刃's (of 小刃) eggs; 永夜轮舞曲 (夜兰, Lv40) and 七重天堂 (啸天侠, Lv60) |
-| 双生机甲 (January 2014): 炽天 at three 难度 (简单: the player's 亚比 双攻+200, 炽天 without 狂狼烈焰; 普通: with it; 困难: Lv120), five free tries a day, then 15 星币 each; a win 8, 12 or 20 源之烙印, a loss 2, 3 or 5; 源之烙印 for 4 星币 each, 50 for 炽天亚比蛋. RECONSTRUCTED: 简单's and 普通's level (100), a loss's 源之烙印; the 蓝宝骑士 and 蓝宝王骑士 祝福 the panel shows are not given | 王城城郊 (炽天's talk) | 炽天's egg (of 赤天) |
+| 双生机甲 (January 2014): its hub (源力继承者——双生之子: 擎空觉醒, 炽天觉醒; 擎空's film the first time). 炽天's: 炽天 at three 难度 (简单: the player's 亚比 双攻+200, 炽天 without 狂狼烈焰; 普通: with it; 困难: Lv120), five free tries a day, then 15 星币 each; a win 8, 12 or 20 源之烙印, a loss 2, 3 or 5; 源之烙印 for 4 星币 each, 50 for 炽天亚比蛋. 擎空's (9 January): 擎空 at 简单 "战胜擎空", 普通 "15回合战胜擎空", 困难 "8回合战胜擎空" (lost when the rounds are over), its own five free tries, then 15 星币; a win 8, 12 or 25 源之印记, a loss 2, 3 or 6; 60 for 擎空亚比蛋. RECONSTRUCTED: the levels (100, 炽天's 困难 Lv120 as its panel says), a loss's tokens; 擎空's 推荐 难度 is always 简单 (the 2013 pet service has no 战斗力 of the bag); the 蓝宝骑士 and 蓝宝王骑士 祝福 the panels show are not given | 王城城郊 (擎空's and 炽天's talk: 双生机甲) | 擎空's egg (of 晴空), 炽天's egg (of 赤天) |
+| 双生觉醒 (January 2014): "依次挑战焰之觉醒、疾之觉醒、霸之觉醒、源之觉醒": 焰, a 炽天 lent against 擎空; 疾, a 擎空 lent against 炽天, 秒杀 after 15 rounds; 霸, 擎霸空 with its BOSS绝杀 every 5 rounds; 源, 擎空 and 炽天 lent against 源 (both standing after 10 rounds, they become 擎霸空; 源 fully healed every 15 rounds); 焰 any number of times, the others five a day, then 15 星币; each 觉醒 for 星币 (50, 100, 150, 240); 60级擎空 (200 星币) and 40级炽天 (180); then 双生合体: 擎空 (Lv60) and 炽天 (Lv40) into 擎霸空 (Lv1, 0 学习力, 擎空's 性格 and 天赋; 炽天 is gone). RECONSTRUCTED: the levels (100); 源 is the 亚比 源 (1977); the films (合体, 挑战秘籍) are lost; the 祝福 for 双生能量 its panel holds has no button in the surviving copy | 王城城郊 (擎空's talk) | 擎霸空 |
+| 双生合体 (January 2014): "依次挑战空之精魄、炽之精魄、源之精魄": 空 against 擎空 and 炽天, 炽 against 炽燎天, each at 简单 (a chance of the 精魄: 20, 25 … 50% for 空, 10, 15 … 30% for 炽, higher with each miss of the day) or 困难 (sure); 源, 炽天 and 擎空 lent against 源 (both standing after 10 rounds, they become 炽燎天; 源 fully healed, its lowered levels too, every 15 rounds); 空 any number of times, 炽 and 源 five a day, then 15 星币; each 精魄 for 星币 (80, 160, 240); 60级炽天 (200 星币) and 40级擎空 (180); then the 合体: 炽天 or 赤天 (Lv60) and 擎空 or 晴空 (Lv40) into 炽燎天 (Lv1). RECONSTRUCTED: the levels (简单 70 and 80, 困难 and 源's 100), the tries a day; its 合体 film is lost | 王城城郊 (炽天's talk) | 炽燎天 |
 | 天启七星 (July to September 2014, a star a fortnight: 贪狼, 巨门, 禄存, 文曲, 廉贞, 武曲, 瑶光; the room's seven stars choose one, 进入星域 opens it): the star's 亚比 in its 星阵 from Lv1 (天赋 一无是处); 能量收集's game for the star's 星之力 (at most 10 a game; the last four's at most 15 and 3 of their 魂晶), five minutes' wait after each or 1 星币 a minute; 能量强化 with the 星之力 or as many 星币 (level +10, growing up at 40; 天赋 a grade, to 万众瞩目; 学习力 +102 to its two highest numbers, to 510); the 星图's nodes (10; the last four's 13 in four 境界) fought in turn or each for 2–40 星币: the star's 灵 with its gift (贪狼 只有伤害超过X的普通攻击才能造成伤害, 巨门 X%免疫特殊攻击, 禄存 每回合X%提升速度和闪避, 廉贞 X%反弹伤害, 武曲 每回合X%回复一半体力, 瑶光 每4回合附加不良状态), the 灵 against the player with the star's 亚比 beside him, or the star's 亚比 alone against its two 魂; 领取 into the 亚比仓库 (the first three from the 5th node, the others once their first 境界 is broken with 2 魂晶; 5, 10 and 20 for the next) and back into the 星阵 from there. RECONSTRUCTED: the 强化's steps, the foes' levels, the wait, the 战斗力 (the six numbers added); that the 亚比 beside the player must not fall is not kept | 天启七星 (the room's star button) | the star's 亚比; its 技能石 (the first three at the 7th and 10th nodes, the others at their 2nd to 4th 境界), taught on the 亚比 bag's 道具 page |
+| 天羽凌风 (翼龙之子—圣羽凌风, February 2014, 奥拉之树: 凌风 stands by the tree; the panel the copy of 2016): three 挑战 in turn: 凌风 three times in one 挑战 (each next 凌风 the higher the more rounds the chain took, from Lv50), 圣羽凌风 (its 速度 up each round), 凌风·翼龙态 (its 速度 up each round, 5 tries a day); or 星币通关 (56, 128, 168); all three: 圣羽凌风亚比蛋 (the 凌风 egg) | 奥拉之树 (凌风) | 凌风 egg |
+| 翼龙之子—夜羽银风 (February 2014, 奥拉之树: 银风 stands by the tree): 收集银风之力 against 银风, five a day, the fewer rounds the more (18, 14, 10, 6; 3 for a loss), to 70; the 银风力量 on the bag's 亚比 against 夜羽银风 (20: 双防+100; 40: 双攻+200 双防+100; 70: 体力+300 双攻+200 双防+100); 夜羽银风 gets 体力 back each round unless a 凌风 is in the bag; beaten (or 208 星币, 星币战胜): 银风亚比蛋, once, with its film. Not there: 至尊秘籍. RECONSTRUCTED: the levels (银风 Lv50, 夜羽银风 Lv80), the 体力 back (a tenth), the place | 奥拉之树 (银风) | 银风亚比蛋 |
 | 天启四皇 (August 2014, 天启神界's 白皇殿 and 龙皇殿: the room's 皇 offers it in its talk): the eight 亚比 of the four 皇 and their 究极灵兽 (白皇星焰, 冰魄灵白虎, 龙皇辉斗, 凌天霸青龙, 雀皇紫辰, 红莲羽朱雀, 玄皇耀凌, 断海流玄武), each lit when it is had (bag, 仓库 or its egg); each page's 领取, once both of its pair are had: its 御天四皇 clothes (白皇's 裂刃; 龙皇's 战甲 and 之眸; 雀皇's 飞翼; 玄皇's 战靴 and 之发: clothes of 2014 the client's table gets at start) | 天启四皇 (the 皇's talk) | the 御天四皇 套装 |
 | 白皇挑战 (August 2014, 白皇殿; its first film the first time): 白皇星焰's 4 格 血量, a 格 for each fight won, in turn: 小星焰 in 10 rounds, 白皇星焰, 冰魄灵白虎 then 白皇星焰 in 10 rounds, 白皇's 分身 then 白皇星焰 (Lv100); my 血量 20 格 to begin, one back every 3 minutes to 30 (or 30 星币), no fight with less 血量 than 亚比 standing, each 亚比 fallen a 格; 星币扣血 a stage (88–288 星币) or 一键获得 (468–288). RECONSTRUCTED: the foes' levels (Lv50, Lv80, Lv100) | 白皇挑战 (the 皇's talk) | 小星焰's egg (once) |
+| 重生的星瞬 (October 2014, 白皇殿: 白皇星焰 offers it in its talk): 收集灵力, its game, five a day (its 灵力 / 8 the 星之魂), or 4 星币 a 星之魂; at 100 the 星瞬 is brought back and may be taken as it is raised, and put back from the 亚比仓库 to raise it on; 强化星瞬: its 等级, 天赋 and 学习力 with 瞬之魄 (or 1 星币 each), the panel's own needs; 瞬之魄 from the fight beside 白皇星焰 against 天罪's 暗行罗刹, five a day, more the fewer its rounds (SS, S, A, B). Not there: its 至尊秘籍 and the 随机 of its 专属紫装 (the later 装备). RECONSTRUCTED: the 星瞬's start (Lv10, 一无是处), each 强化's step, the day's counts, the 评价's rounds and 瞬之魄, the fight's levels and its second foe) | 白皇殿 (白皇星焰) | 小星瞬 / 幻尊星瞬 |
+| 究极天天 (October 2014, 天启神殿: 鸣天 offers it in its talk; its first comic the first time): 鸣天's five 试炼 in their 副本 rooms, each with its story: 接天之廊 (10 六芒小宝 beaten for the 双天使), 龙魂斗场 (龙皇's 勇气对决 game), 星云天秤 (stand 魄月武皇 12 rounds, its rounds counted down), 天启皇都 (beat 黑暗梵天 or 光明梵天), 归墟之海 (beat 梵天, 5 tries a day); 10 场景亚比 beaten in a room bring its fight's 挑战祝福 (双防+1, 每回合恢复50体力, 全属性+1); 星币通关 (48–348) or 一键究极 (468–348); then 究极进化: a 鸣天 of the bag becomes 梵天 (its film); 鸣天's egg for 188 星币, once. Not there: 至尊秘籍, 究极进阶仪 (究极研究所, not in this world) and the share's 传说之无双利刃 (召集伙伴 says it is not back). RECONSTRUCTED: the 场景亚比 beyond 接天之廊 and all their levels, the bosses at Lv100 (strong for a 2013 bag), the two 梵天's skills, 梵天 keeping the 鸣天's level, the tries a day | 天启神殿 (鸣天) | 梵天 (from 鸣天), 鸣天's egg |
 | 龙皇挑战 (August 2014, 龙皇殿; its comic the first time): four stages: 木人桩's 伤害挑战 (10000 damage in 10 rounds), 卡洛纳, 索贝克 and 普尼西亚 (the 亚比 felled counted; the panel confirms the stage), 暗行罗刹, then 龙皇辉斗 (Lv100, 双攻+1 every 3 rounds) 5 tries a day; 龙皇祝福石 (全属性+1 for a fight); each stage's 通关券 or 星币 (88–288), 一键 (468–288). RECONSTRUCTED: the foes' levels | 龙皇挑战 (the 皇's talk) | 小辉斗's egg (once) |
 | 雀皇紫辰 (September 2014, 雀皇殿; its first film the first time): four 封印 in turn, 水火平衡 (焚浪), 光暗平衡 (光暗弑神), 正邪平衡 (无念), 生死平衡 (雀皇紫辰), the last two 3 tries a day; each 封印's 通关券 or 星币过关 (48–268), 一键获得 before the third (448, 408, 348); all four done, 史诗挑战: each 封印 again, 3 a day, a win 15 史诗能量 (or 4 星币 each) to 100 for its 星辉雀皇 金装 (战靴, 护盾, 护符, 法杖: 战术卡, named but not worn here, their four places and 雀皇紫辰 alone being later). RECONSTRUCTED: the foes' levels, the tries, the 史诗能量 a win brings | 雀皇紫辰 (the 皇's talk) | 小紫辰's egg (once); the four 金装 |
 | 红莲羽朱雀 (September 2014, 雀皇殿; its comic the first time): 朱雀's 究极进化 after four fights: 千钧一发 (暗行罗刹: hold 10 rounds), 灭罪灵炎 (a 红莲羽朱雀 lent against 暗行罗刹), 浴火战歌 (飓焰朱雀), 雀舞九天 (红莲羽朱雀, burning the player's 亚比 every 4 rounds; the last two 99 tries a day); 星币完成 (88, 120, 168, 233) or 一键 (430–233), 通关券; then a 朱雀幼灵 or 朱雀灵兽 (bag or 仓库) becomes 红莲羽朱雀. A 朱雀幼灵 to be had there once (Lv1). RECONSTRUCTED: the foes' levels | 红莲羽朱雀 (the 皇's talk) | 红莲羽朱雀 (究极进化) |
 | 玄皇挑战 (September 2014, 玄皇殿; its first film the first time): three 元素 to wake, 寒水 (幻流), 熔火 (幻炎), 天雷 (幻雷), each 元素 now and then striking the player's 亚比 (速度-2, 双防-1, a fifth of its 体力), then 玄皇耀凌 itself with its three in turn, 5 rounds each, every round (5 tries a day); 星币通关 (48–268), 一键获得 before the last (448, 408, 348). RECONSTRUCTED: the foes' levels, the tries, how often an 元素 strikes | 玄皇挑战 (the 皇's talk) | 小耀凌's egg (once) |
+| 雪人村落 and 雪人祭坛 (2012): 雪地探宝, the digging 雪人's (a 铁铲子 300 晶币, 银铲子 1200 晶币 or 金铲子 3 星币; dig where you click; 熔铸灵石: 3 碎片 for one 黄, 红 or 紫灵石); 雪人跳舞 won: 2 魔力星星; 雪人祭坛's four 冰柱 (召唤英雄亚比, with its film): 冰山修罗 (40 魔力星星, 20 红灵石), 雪精灵 (5, 5 黄灵石), 冰晶女巫 (20, 10 黄灵石), 冰蝠侠 (100, 20 紫灵石). Its panel the upload of 2024. RECONSTRUCTED: what each 铲子 digs (铁 3, 银 4, 金 5 digs; a whole 灵石 one dig in six, three, two), the 亚比's level (1) | 雪人村落 (the digging 雪人, the dancing 雪人), 雪人祭坛 (the 冰柱) | 冰山修罗, 雪精灵, 冰晶女巫, 冰蝠侠 |
+| 四大灵兽 (四圣兽 of the 上古神殿; the 2012 run's code is lost, the re-run of September 2013 "四大灵兽回归！灵兽守卫获得难度大大下降！" serves, on the panels and films of 2012–13): 青龙灵兽 in 青龙堂, 朱雀灵兽 in 烈焰宝塔, 白虎灵兽 in 寒冰王座, 玄武灵兽 in 玄武堂 (the rooms 雪人村落's 挑战攻略 of 2012, challengeroute/fourpetpanel, and the re-run's hub send one to); 开始挑战 (青龙 "会在15回合后能力大增，秒杀一切对手", 朱雀 "每回合会回复体力值"); or 星币购买 of 龙族宝玉, 朱雀火羽 or 白虎宝玉 (29 星币, as the re-run's panels say) and 放入 with its film, or of 玄武灵兽 (29 星币). 青龙宝殿's 青龙坛 (its scene of September 2012) opens 青龙's panel too, and 盘龙池's 盘龙石 (蓝宝石 only, as 青龙宝殿's door says; its panel greendragon/exchangedragon of 2011) takes a 龙族宝玉 for 青龙's egg ("在盘龙石中，放入龙族的象征——龙族宝玉，就能召唤出青龙"), with its film. RECONSTRUCTED: the 灵兽's level (80), 朱雀's 体力 back (a tenth). Not reproduced: 白虎's copying of stages, 玄武's 玄冥护甲. The 终极试炼's 专属装备 (青龙宝刀 …) are in no 2013 table: "这个奖励还在修复中哦！" | 青龙堂 (and 青龙宝殿, 盘龙池), 烈焰宝塔, 寒冰王座, 玄武堂 | the 灵兽's egg (青龙幼灵, 朱雀幼灵, 白虎幼灵, 玄武幼灵), once each |
+| 灵兽宫主——苍穹圣龙 (March 2013; its code the copy of 2017, its films of September 2013; "苍穹圣龙是灵兽宫的一宫之主"): eight challenges a day; the four 灵兽分身 (青龙, 白虎, 朱雀, 玄武, Lv70), each not beaten today guarding the 宫主 ("每回合增加闪避1级", "每回合回血10%", "每回合增加双攻1级", "每回合增加双防1级"; "第二天需要重新挑战灵兽分身！"); 苍穹圣龙 Lv100 for "1级苍穹圣龙亚比"; then its 终极试炼 (Lv120, five a day) for the 技能石 苍穹瞬光 (苍穹圣龙's, at Lv60); 星币力量: a 分身 30, the 宫主 300, the 终极试炼 80. RECONSTRUCTED: the levels, its place (灵兽圣殿, the 灵兽宫's own hall). Its 至尊秘籍 and 挑战秘籍 open nothing | 灵兽圣殿 (苍穹圣龙) | 苍穹圣龙's egg; 苍穹瞬光 |
 | 断海流玄武 (September 2014, 玄皇殿; its comic the first time): 玄武灵兽's 究极进化 after 4 of 6 试炼 and the 终极试炼: each 抽取 (3 free a day, then 8 星币 a 重抽) draws one not done: 问答 (5 questions, 4 right), 挑战玄武 (玄武灵兽), 挑战惊涛玄武, 挑战究极四灵兽 (凌天霸青龙, 冰魄灵白虎 or 红莲羽朱雀); a 试炼 lost is drawn again; 星币通过 (60–168; the 终极, 断海流玄武, 248), 一键 428; then a 玄武灵兽 (bag or 仓库) becomes 断海流玄武, Lv1 with no 学习力. A 玄武灵兽 to be had there once (Lv1). RECONSTRUCTED: the foes' levels, the free 抽取 a day, how the 抽取 light goes round | 断海流玄武 (the 皇's talk) | 断海流玄武 (究极进化) |
 | 龙魂经验迷宫 (August 2014, 苍凉之崖; its comic the first time): 3 探索 a day of a 迷阵 (90 seconds, 10 宝箱 among 13 places, walked with the arrow keys): a 宝箱 holds a 宝藏令牌 (of 龙皇宝藏, which is lost: counted, not given) or one of 龙皇's 谜题, 猜拳 (要赢, 要平 or 要输 against the hand shown), a 亚比's 背影, five 天天 found in 10 seconds; each answered right 20000 可吸收经验, given to a 亚比 to Lv100 (the 三主宠 twice as much), gone at the day's end; 周六日 an 升级果 (one level). RECONSTRUCTED: the 探索 a day, what a 宝箱 holds how often, the 经验 a 谜题 brings | 苍凉之崖 (小辉斗's talk) | 可吸收经验; 升级果 |
 | 七天奇迹·复活神武月 (August 2014, 苍凉之崖): four 任务 a day: a film of the six (30 贡献), the quest 神武月陨落 finished (100), a 祈福 (20: nine words, once in 30 seconds, on the world's wall of the last five), going to a room (50: 天界神殿, 艾希's, 菲儿's, 斯武德's, 主题乐园; done on coming in, the things to collect there, of 2014, being lost); 换一个 for another of its kind; 700 贡献 bring the 神武复活纪念翅膀. Its 世界贡献 is the panel's own (a curve of August 2014 reckoned from the date, which unlocks the 奖励 in turn). RECONSTRUCTED: the rooms' 任务 done on arrival; its 纪念光环 (worn where the 2013 avatar has no place) and third 奖励 (a 称号 of a later client) are not given | 苍凉之崖 (小辉斗's talk) | 神武复活纪念翅膀 |
@@ -607,7 +627,9 @@ greeting of 2012.
 
 After the newbie quest the task panel offers these 315 quests. It lists them all as the 2013
 panel did: 最新探索 the quests that can start and those being done, 奥拉历险 every quest by place
-and area (each marked new, 进行中, 已完成 or locked while the one before is not done); a quest's
+and area (each marked new, 进行中, 已完成 or locked while the one before is not done; the side quests of 2010–12,
+which the later tables put all in 艾夕区, by where they are played: those of 奥拉星's own rooms under 支线任务's
+奥拉星, the others in their 异空间 area); a quest's
 own pictures, 现在GO就去 and its 任务奖励 on the right (the panel is drawn: its art is lost). Each runs its
 own original script (`taskext/task<id>`), with its films, comics and panels.
 The newbie quest, 1214 and 1219 are played from start to end by the
@@ -627,8 +649,12 @@ quest (冰之迷阵 of 艾希区) carries the quest on when the player comes bac
 1411, 1416 and 1652 (the 蓝宝骑士 quests of 修普森曼 and 艾尔利克) were
 withdrawn in November 2011 and so were not in the 2013 client; the revival
 brings them back, with their conversations rewritten (marked RECONSTRUCTED).
-The 幻龙星系 quests (3022–3346) lost their starting data in the later client;
-their starts are reconstructed too.
+The 幻龙星系 quests (3022–3362) lost their starting data in the later client;
+their starts are reconstructed too. 白夜山's last, 白夜山·夜影之渊 (3362: 黑炎龙 VS 噬月武神 in 夜影之渊, then
+司令官 in 指挥中心), is the one the 白夜山 panel of 24 January 2013 names for its fourth room; its films are of that
+day, its script the upload of 2015, and its last step's row of the scene table (指挥中心) is RECONSTRUCTED. The 白夜徽章
+司令官 speaks of is not in the 2013 items. 小翼 and 小芒 (风翼, 幽芒) of the same story are 绝版 in the 图鉴, and how
+they were given is lost: they are not given.
 
 The story quests of 星辉之城 (2013), 六龙星系 (新英雄王大赛 to 冰翼禁地, September to December
 2013: 奇特的亚比——伊乐！ … 最终决战，王牌助阵！, four series of their own, 银光之湖，伊乐现身？！
@@ -913,6 +939,7 @@ game.
 | 3336 | 亚比饮食小站 | 引导 | 引导 | 150 |
 | 3338 | 赚钱引导 | 引导 | 引导 | 150 |
 | 3346 | 白夜山·魔箭城 | 幻龙星系·白夜山 | 主线 | 3319 |
+| 3362 | 白夜山·夜影之渊 | 幻龙星系·白夜山 | 主线 | 3346 |
 | 3412 | 神秘星域的出现 | 星辉之城 | 主线 | 150 |
 | 3421 | 废弃的星之崖 | 星辉之城 | 主线 | 3412 |
 | 3430 | 劫后重逢 | 星辉之城 | 主线 | 3421 |
@@ -1305,6 +1332,43 @@ one after another (where the boss's own NPC stands in the room, 摩格 in 火山
 when the boss was its 超系 form 木面御剑侠: the build puts 木面侠's own figure in it (its battle
 figure, standing) and names it 木面侠.
 
+### 时空隧道's chests
+
+The 时空隧道 room has its two NPCs of 2012: 月耀 on the left of the tunnel's door and 星耀 on its
+right (4399's video 时空隧道26-29; the later table has 星耀 only in 太空港). Each offers
+时空隧道奖励兑换: 月耀 the exchange of April 2012 (spacetime/spacetimeexchange), 星耀 his own
+panel (StarExchangePanel; RECONSTRUCTED: no choice of his survives):
+
+| 需要 | 兑换 |
+| --- | --- |
+| 6 星耀碎片 | 星耀套装 (头盔, 战甲, 战裤, 战靴), once |
+| 1 星耀碎片 | 中级亚比球 |
+| 6 月耀碎片 | 月耀套装, once |
+| 1 月耀碎片 | 高级亚比球 |
+| 3 时空碎片 | 800 经验 (the first 亚比), or 400 晶币 |
+| 16, 8, 20, 6, 12 时空碎片 | 刀锋套装's 紫色锋刃头盔, 紫灵短发, 重型锋灵盔甲, 紫灵长裤, 锋刃紫靴 |
+| 16 时空碎片 | 小冰铠亚比蛋 |
+
+The 碎片 are the BOSS厅's chests', every fifth floor, each opened once a day once its 亚比 are beaten:
+alone, 第10层 a 星耀碎片 and 第20层 a 月耀碎片 (RECONSTRUCTED: the items say only “时空隧道的奖励”), 第30层
+时空断点LV30, and as players' videos show them 第15层 2 中级亚比球, 3807 经验 (to the 经验分配器) and 836
+晶币, 第25层 2 高级亚比球, 50 流星碎片, 6138 经验 and 1500 晶币, 第35层 70 流星碎片 (its other rewards
+RECONSTRUCTED between 25's and 40's), 第40层 4 高级亚比球, 80 流星碎片, 时空断点LV40, 8807 经验 and 3354 晶币,
+第45层 2 能源结晶, 4 高级亚比球 and 90 流星碎片 (its title 时空终结者 not given); 第5层 a 中级亚比球
+(RECONSTRUCTED); in a team (时空碎片: “时空隧道组队模式下每5层宝箱开启获得”), floor ÷ 5 时空碎片 (RECONSTRUCTED
+count).
+
+### 时空隧道's floors
+
+45 floors, the last "最终之战" (its chest's title 时空终结者). The floors players' videos of 2012–13
+show (11–16, 21, 25–45) are as they show them: each 亚比 icon a battle of one to three 亚比 that come
+out one after another, at the floor's level (11: 乌歌拉 Lv68 and 飞天犬 Lv64 … 15: 蓝鹰斗士 Lv100 … 30:
+金刚库巴 and 神武月, SR战士 and 强袭SR Lv120 … 40: 阿努比斯, and 金刚库巴, 火花龙 and 神武月, Lv149; 41–45
+Lv100), a BOSS厅 every fifth floor, the 晶币 of a win as they show (floors 11–15 half the level less 12,
+then about 4 a floor). RECONSTRUCTED: the floors not seen (1–10 at 6 × floor − 1, 17–20 at Lv100,
+22–24 between 21 and 25), two to four battles of the tunnel's pictures' 亚比, and their 晶币; a few
+亚比 the videos do not show clearly are left out (towerfloors.ts).
+
 ### 黑星堡垒's exchange
 
 蓝宝卫兵 in the first room of each floor offers the floor's words, 我想驯服暗黑系亚比！ and the way
@@ -1332,7 +1396,7 @@ The 亚比 come at Lv1.
 | 雷霆之塔 (惊雷道馆) | ten floors of electric 亚比 against the clock, 雷纳瑞 on the fourth, 幻雷 at the top |
 | 黑星堡垒 | 震天石魔, 扭扭暗黑王, SR战士, 强袭SR, 电击八爪鱼, 黑暗守卫 on three floors (Lv50, 65, 80); each win drops its material (see below) |
 | 终极神殿 | 幻极 at Lv100, once called by the five masters |
-| 时空隧道 | 100 floors of up to four 亚比 each, a BOSS厅 every tenth floor |
+| 时空隧道 | 100 floors of up to four 亚比 each, a BOSS厅 with its chest every tenth floor (every fifth in a team) |
 | 四大副本 | see below |
 | Quests | task 亚比 and the characters' teams of each quest's script (RECONSTRUCTED teams; see [Quests](#quests)) |
 
@@ -1696,15 +1760,17 @@ their panels are lost). The 联盟's panel shows one not yet of a 协会 its des
   in one's own 动物园 咪卡 waits by the door until an animal is put into the zoo; back in 生态园 her picture book
   to put together; a film; then the 协会's own film of how to find it. Every line is the script's own.
 - **加入酷玩协会** (2105): 乐乐兔 in 星光游乐场; the rules and the first 转盘, the 猜拳 game and the second, 推拉
-  and the third, a fight, the 故事书 and a film. Its conversations are lost: at each step 乐乐兔 says her own line
-  of the 2013 data (YO，YO！游戏多多，奖励多多，YEAH！) and the quest's name.
+  and the third, a fight, the 故事书 and a film, one after another as the script chains them. Its conversations
+  are lost: the start is 乐乐兔's own line of the 2013 data (YO，YO！游戏多多，奖励多多，YEAH！) and the quest's name;
+  the talks between the parts, whose words are lost, are not shown (each part goes straight on to the next); after a
+  lost fight her line and the quest's name fight again.
 - **The 冒险协会's and 酷玩协会's panels** (their 2016 copies): 悬赏榜 and 等级成长. A level's gift is taken once its
   积分 is reached: the 冒险协会's (积分 0, 4, 8, 14, 18, 28, 32, 36, 44, 50, 68, 136) 皮革飞行眼镜, 冒险家勋章, 黄金爆炸头,
   异星冒险外套 and 复古登山长靴, 皮皮, 2000 晶币 and 2000 经验, the same and 酷酷冒险裤, 旋风汽水, 3000 and 3000, 4000
   and 4000, 铁拳汽水, 5000 and 5000; the 酷玩协会's (0, 3, 6, 9, 12, 15, 18, 23, 56, 60, 66) 酷玩数码镜, 酷玩律动蓝发,
   酷玩数码手柄, 酷玩电动上衣 and 酷玩游戏鞋, 游游, 2000 and 2000, the same and 酷玩电动裤, 摩托糖果, 3000 and 3000, 4000
   and 4000, 利尾糖果 (the 晶币 and 经验 of the gifts whose picture shows no figure are RECONSTRUCTED). Of the 悬赏
-  cards only one is kept, the 酷玩协会's 路比跳音符 (5000 分 in one game: 700 晶币, 1000 经验, 3 积分; once a day):
+  cards only one is offered (the others' files, found again on the live CDN, are kept for later), the 酷玩协会's 路比跳音符 (5000 分 in one game: 700 晶币, 1000 经验, 3 积分; once a day):
   the 冒险协会 has none, so its levels past the first cannot be reached.
 - **The 动物协会's panel**: the 2018 copy shows only 养动物得晶豆, but its code and art still hold the 悬赏榜 and the
   等级成长 that 加入动物协会's tutorial film shows beside it; the three are back in their tabs (悬赏任务, 职业成长,
@@ -1876,17 +1942,618 @@ and one may take all three.
   the server does not have is refused; 记住密码 keeps a token of the server's, not the
   password.
 
+## Time-limited activities before 超系
+
+Every time-limited activity before the 超系 era (2015) with files in `game/` (from the archive or the live CDN), one
+row a folder: the dated ones (`activityres/activityYYMMDD/<name>`, August 2012 to December 2014; files directly in the
+date's folder grouped by name) and the named ones (`activityres/zodiac/` …, January 2012 to 2014, dated by the month
+of their oldest file), with what the revival does with it. 525 rows: 135 done, 11 client only, 64 files served, 16
+partly served, 299 kept. Generated from `game/FILES.jsonl` and the revival's sources (which name the folder or its
+files) by `tools/activity_table.py`; the 文字 column is the first line of Chinese the folder's largest file holds (a
+title or a rule; the art often draws its title as a picture).
+
+- **done (module)**: the server rebuilds it (`server/src/game/sfs2013/<module>.ts`); the row of its own above
+  (Activities of the planets, Bosses …) says what it does and what is RECONSTRUCTED.
+- **client only**: only the rebuilt client names it (a film, a panel the room opens, a mini game).
+- **files served**: served as files, named by no rebuilt code: the 2013 client's own code loads them (2012
+  activities the era client still runs) or a later room's tile that says 这个功能还在修复中.
+- **partly served**, **kept, not rebuilt**: fillable, not yet rebuilt; `kept` files are in `game/` (FILES.jsonl's
+  "保存") but not published until their server is.
+
+Fillable and not yet rebuilt, beside the table's "kept" rows, as found when the rooms were gone through (the names
+are those of the rooms' tiles and the panels). Their files, where the live CDN still has them, are kept in `game/`
+for later (FILES.jsonl's "保存": not published until their server is), with the files their code names, as far as
+the CDN has those too:
+
+- 火之道馆, 水之道馆, 木之道馆 (2013–14; their rooms the copies of January 2014): 火焰漩涡, 冰晶巨塔 and 幻木迷宫, the 道馆's
+  floors (herotower/herotowerservice, July 2013, 8,500 lines of code; its three panels and the floors' rooms
+  scene/herotower/fbfiretower, fbwoodtower, fbwatertower); the 神兵 challenges they open, 兰丁 (火焰漩涡's 35th floor),
+  拉贝尔 (冰晶巨塔's 10th) and 弗洛拉 (幻木迷宫 in 30 minutes); 火之印, 水之印 and 木之印's 兑换 and the 英雄排行榜
+  (herotower/ext/*). All kept.
+- 光翼联盟 (December 2013–March 2014): the 联盟 itself (alliance/alliancepanel, "LE_", 5,000 lines of code), 131205/lightcall
+  (光之能量's 金, 银 and 铜 宝箱), 131205/wingcall (a 20级 加比 sent out for 翼之能量; its boxopenmovie is not on the CDN),
+  加比家族 (140227/jiabifamily: a 加比 for each two days' 签到, the rest with 联盟币 in the 联盟), 光翼对决
+  (140320/guangyifinal, 光联盟 against 翼联盟 on Friday to Sunday, 13–14 and 20–21 o'clock), 战斗力大放送 (combat/mainpanel:
+  怪物大战 for experience, the 装备 and 特性 碎片's 十连抽, and its 亚比星盘 door, pet/petxingpan). All kept.
+- 试炼平台's tiles: 勇者之路 (140313/wayofwarrior; its first chapter's seven 领主, their panels and films, and its box
+  are kept; its sceneres and its first chapter's openmovie are not on the CDN, its second chapter is of 2015),
+  勇士之塔 (battletower, 2013: the service, the panels and the room scene/battletower/fbbraverytower; its
+  entrance panel the copy of 2016), 大战星空间 (fightxspace/fightxspace, the copy of November 2014), 守护者联盟, 经验战场
+  and 学习力战场. 挑战平台's: 王牌圣殿 (140227/acetemple: its first film and its room acetemple0, the copy of 2025; its
+  panels are not found), 英雄之塔 (battletower: its panels and the room fbherotower), 无双神兵塔 (weapontower, August–October
+  2013: the service, 5,300 lines, its panels and films, and the rooms 盾之塔 and 刃之塔); its 魔方迷宫 is back. 王者之域's:
+  神宠殿堂 (130912/godpetspace), 潜能试炼场 (activityres/potentialfield, its 属性, 生存 and 突破 试炼; its NPCs and panels
+  kept), 王者之塔 (kingtower, October 2013: the room scene/kingtower/fbkingtower and its panels, the service the copy of
+  January 2015) and 奥拉战记.
+- 王者之域's bosses of January 2013 (130124/boss): 黑炎龙, its 幻影 fought by a team (组队战幻影), then its 真身 alone (单挑黑炎龙真身)
+  for its egg, or 150 and 250 星币; 神武月超进化 to 噬月武神, with 上古之力 (战无炎), 月之力 (月魔, three a day), 神武之力 (神武月
+  alone) and 武神的传承 (噬月武神; its shenwudone is not on the CDN). Its files are of 2013 to 2017; 黑炎龙's egg is for now
+  夜影之渊's (blackdragon.ts, the panel of 2015).
+- 黑炎龙超进化 (activityres/activity140417/blackdragonsuperevolution, April 2014; its code and panel the copies of August
+  2014, its six films of April): trials that teach 黑炎龙's 绝技 (害怕, 混乱, 影分身, 暗之魔镜; one with a team), then
+  暗焰天龙. Kept; the blackdragonsuperevolution_fla its code also names is not on the CDN.
+- 上古神殿's 龙族力量 (2011: greendragon/littledragonpanel, evolutionpanel, dragoncuppanel, fightdragon and publicizedpanel
+  of the 青龙 service, with evolutionpanel's films and game): kept; 盘龙池's 盘龙石 of it is back (update 278).
+- 万圣尖叫塔 (131024/hallowmastower, October 2013): its room scene/hallowmastower, kept.
+- The 悬赏 cards of the 冒险协会 (40, occupation/taskpanel1res*) and of the 酷玩协会 (33, taskpanel2res*), of 2012, but the one
+  offered: kept. 我的冒险 (myadventure/myadventurepanel, December 2011, which myadventure/myadventureservice opens): kept.
+- The partly served activities' other files, as their code names them: 130110/xuanguang's xuanguang1 and 2 (the
+  炫光 treasures of the next days), 三公主's three 超进化 films (130110/threeprincess), 130321/fightpowertrain's three
+  guide films, aresproject's (炎风 and 赤月's 亲密度) two films and five games; all kept. 130711/vipride's
+  pet/petride/petridemovie is not on the CDN.
+- 战队 (squad/), 兵团 (corps/, November 2013) and 师徒 (mastersystem/), left out of the revival: what of them `game/`
+  lacked is kept, as far as the archive's lists and their code name it and the CDN has it. 兵团: its service and panels
+  (the copies of 2017–2026: corpsservice, corpspanelview, corpspanelshower), its camp (corpscamploader of November 2013,
+  corpscampscene1 of 2017), corpssucceedmovie (November 2013), its talk, explore, salary and exchange panels (copies of
+  2017–2023), the 符文 of 131128/corpssymbol (its first film of November 2013) and corpstreasure's 藏宝图 and 宝藏岛 (its
+  exchange and film of November 2013, its main panel of 2017). 师徒: the four 师徒任务 of October–December 2013
+  (mastersystem/tast/task0–3, two of their first films) and the relation, exchange, rank and graduate panels (copies of
+  2016). 战队: 活跃度抢夺战 (131128/activesnatch, the copies of 2017–2020), the 战队基地's (bastion) buildings and
+  storage, the notice, order, honor shop and hero panels, a daily task's pictures and its reward (copies of 2014–2020;
+  the 战队 files of the January 2013 client were in game/ already). Whether the later copies looked so
+  before 2015 is not known. Not taken: what only the copies of 2018–2023 name (the 兵团's 天空岛 and 飞艇 of
+  2021–23, 阵营战场's panels of 2020), and masterapprentice/ (2024).
+- Parts that cannot be filled, their files lost: 伊乐's 翼龙飞行试炼 game, how 小翼 and 小芒 were given (绝版 in the 图鉴),
+  炎王超进化 (no file found), the 终极试炼 rewards of 四大灵兽 (专属装备 the 2013 tables lack).
+
+| 日期 | 文件夹 (`activityres/activity…/`, `activityres/…/`) | 文件 | 状态 | 文字 (面板上) |
+| --- | --- | --- | --- | --- |
+| 2012-01 | `msevenstar/` | 4 | files served |  |
+| 2012-01 | `yayapanel/` | 1 | files served | 打开周刊 |
+| 2012-02 | `yuanxiao/` | 1 | files served | 笑眯眯丸子帽 |
+| 2012-03 | `pigpk/` | 3 | files served | 比赛规则：挑战主题公园的，就可以拿到哦！3个可转转盘一次 |
+| 2012-04 | `clockstar/` | 6 | done (clockstar) | 如何获得泽秒：1.与雕刻时光沙滩上的亚比战斗，就有机会遇 |
+| 2012-07 | `adventureaward/` | 1 | files served | 参加炫舞一二一一次 |
+| 2012-08-17 | `activity20120817/` | 6 | kept, not rebuilt | 小奥拉，让我成为你正义的伙伴，拯救更多的亚比吧！ |
+| 2012-08-30 | `120830/hellboss` | 1 | files served | 挑战锦囊 |
+| 2012-09 | `zhaiyunfengyunbang/` | 1 | kept, not rebuilt | 亲爱的小奥拉，勇气之章排行榜明天才能查看哦！想要榜上有名 |
+| 2012-09-06 | `120906/fourmonsterchallenge` | 1 | done (fourbeasts) |  |
+| 2012-09-06 | `120906/greendragon` | 3 | done (fourbeasts) | 你确定要进入青龙的终极试炼吗？ |
+| 2012-09-06 | `120906/phoenix` | 3 | done (fourbeasts) | 星币购买 |
+| 2012-09-06 | `120906/whitetiger` | 3 | done (fourbeasts) | 恭喜通过白虎终极试炼！ |
+| 2012-09-06 | `120906/xuanwu` | 1 | done (fourbeasts) | 恭喜通过玄武终极试炼！ |
+| 2012-09-20 | `120920/activity` | 2 | files served | 勇敢的小奥拉才有资格获得点点的奖励，勇气之章越多，奖励越 |
+| 2012-09-20 | `120920/darkpower` | 1 | files served | 赶紧启动治愈之石，救助身受重伤的光速侠。治愈后就可以获得 |
+| 2012-09-27 | `120927/darkmanjueqi` | 6 | done (sevenstar) |  |
+| 2012-09-27 | `120927/fourpetchallengesetdown` | 1 | kept, not rebuilt | 四大灵兽跟随灵兽宫主一起离开了，可能以后还会回来哦！ |
+| 2012-09-27 | `120927/scmovie` | 1 | files served |  |
+| 2012-09-27 | `120927/skychallenge` | 1 | done (blackwing, godbosses) | 终极挑战 |
+| 2012-10-18 | `121018/activity` | 1 | files served | 亲爱的小奥拉，以后我们就是朋友啦！ |
+| 2012-10-18 | `121018/friendcontract` | 2 | done (battle) | 首次战胜友人契约书就可以获得亚比蛋哦！还有守护者称号等你 |
+| 2012-10-25 | `121025/activity` | 8 | partly served | 跳过动画 |
+| 2012-10-25 | `121025/hallowmasboss` | 1 | files served | 挑战要点：影刃会降低你的全属性，还会交换双方的能力等级， |
+| 2012-10-25 | `121025/hallowmaspumpkinlights` | 2 | partly served | 每次和南瓜灯一起驱鬼可获得个万圣鬼火我拥有个万圣鬼火 |
+| 2012-11 | `mysticearth/` | 3 | files served | 迷城河畔 |
+| 2012-11 | `threemonthsvip/` | 1 | files served | 神龙使领取 |
+| 2012-11-01 | `121101/schwarzenegger` | 1 | done (godbosses) | 我会成为你的伙伴。 |
+| 2012-11-08 | `121108/bobodu` | 2 | done (planetacts) | 恭喜你，获得了：笑脸星星经验晶币普通亚比球中级活力豆高级 |
+| 2012-11-08 | `121108/crystalball` | 2 | files served | 当6颗心心都亮起，就能获得骨骨侠 |
+| 2012-11-08 | `121108/oldusercheck` | 1 | files served | 被邀请回来参加最强亚比训练师大赛？填下邀请人的多多号吧！ |
+| 2012-11-08 | `121108/olduserinvite` | 1 | files served | 冬天怎么还不来啊啊啊 |
+| 2012-11-08 | `121108/paohuan` | 1 | files served | 最强预备赛开始啦！跟我一起来吧！ |
+| 2012-11-08 | `121108/paohuanactivity` | 1 | files served |  |
+| 2012-11-08 | `121108/yabilevelup` | 8 | client only (ScenePatches) | 看！通过稻草人的魔法可以变身！ |
+| 2012-11-15 | `121115/activity_fire` | 3 | done (powerfight) | 过关获得积分，可以兑换丰富奖励哦！ |
+| 2012-11-15 | `121115/huanliu` | 5 | done (areafuncs, gyms) | ·每次踢馆成功都有机会获得技能石“幻流·御流术”噢！·首 |
+| 2012-11-15 | `121115/libaopanel` | 1 | files served | 1.选择亚比背包中的小幻 |
+| 2012-11-15 | `121115/thunder` | 5 | done (gyms) | ·首次通过第10层可以获得惊雷拳套·每天首次通过第4层就 |
+| 2012-11-15 | `121115/toplist` | 1 | files served | 布叽叨布叽叨叨 |
+| 2012-11-15 | `121115/water` | 1 | done (gyms) | 刷新了自己的记录！！ |
+| 2012-11-15 | `121115/xiaohuan` | 1 | done (finaltemple) | ——累积签到1天、2天、5天、6天、7天即可获得小幻！— |
+| 2012-11-22 | `121122/adventure` | 1 | files served | 活动时间周一至周五：晚上7：00—9：00周六、周日：下 |
+| 2012-11-22 | `121122/dollmaze` | 1 | done (gyms) | 查看奖励 |
+| 2012-11-22 | `121122/fate` | 2 | done (fatedoll) | 最新踢馆成功 |
+| 2012-11-22 | `121122/fatedoll` | 1 | done (fatedoll) | 奉幻冥大人的命令，只要你进入命运道馆，我就会跟随在你身边 |
+| 2012-11-22 | `121122/gametask` | 1 | files served | 1星币可以消除1分钟倒计时！ |
+| 2012-11-22 | `121122/gametaskinfo` | 1 | files served | 亚比训练师大赛火热进行，幻灵战队五大道馆全部开启啦！ |
+| 2012-11-22 | `121122/huanguangchalleng` | 1 | done (lightgym) | 幻光+70级超光精灵+幻光觉醒道具幻•耀光 |
+| 2012-11-22 | `121122/huanguangintroduce` | 1 | files served | 1.选择亚比背包中幻灵战队亚比 |
+| 2012-11-22 | `121122/huanguangjinhua` | 1 | kept, not rebuilt | 跳过动画 |
+| 2012-11-22 | `121122/light` | 1 | done (lightgym) | 幻灵战队 |
+| 2012-11-22 | `121122/myfriends` | 1 | client only (PanelPatches, ScenePatches) | 横向或纵向三个相同的宝石相连时则被消除 |
+| 2012-11-22 | `121122/petunionvote` | 2 | partly served | 它们，拥有最强战力！ |
+| 2012-11-22 | `121122/sidamao` | 3 | partly served | ·和斯达猫PK，它会对你的表现评分，等级越高、崇拜度越高 |
+| 2012-11-29 | `121129/finalboss` | 5 | done (finaltemple) | 活动时间：6月26日-7月9日·接受终极试练塔试炼，20 |
+| 2012-12 | `moppetmechine/` | 2 | files served | 睡梦小呆 |
+| 2012-12 | `mysticocean/` | 4 | files served | 幻之结界 |
+| 2012-12 | `zodiac/` | 13 | done (zodiac) | 你成功通过了雷神的试炼 |
+| 2012-12-06 | `121206/adventure` | 1 | files served | 你正在玩勇气大考验，现在离开可没有奖励哦！确定要离开吗？ |
+| 2012-12-06 | `121206/dragontrain` | 1 | files served | 完成神龙使大人的试炼，我就可以变强跟随你远征哦！ |
+| 2012-12-06 | `121206/dragontreasure` | 1 | files served | 参加卡通拯救世界、蛋蛋的神奇占卜、笑脸哈哈比、狂欢许愿瓶 |
+| 2012-12-06 | `121206/poseidon` | 1 | done (godbosses) | 战胜即可获得波塞冬亚比蛋！ |
+| 2012-12-13 | `121213/evilgeneral` | 1 | done (sevenstar) | ·首次战胜魔将·魔洛就可以获得魔洛亚比蛋！ |
+| 2012-12-13 | `121213/evilgeneralstorybook` | 1 | files served | 守卫在赤翼魔龙王殿前的魔将魔洛，拥有令人窒息的黑暗力量。 |
+| 2012-12-13 | `121213/smartq` | 2 | files served | 我是水之使者 |
+| 2012-12-13 | `121213/smartqcommonanswer` | 1 | files served |  |
+| 2012-12-13 | `121213/smartqegg` | 1 | files served | 想不到你知道的这么多！ |
+| 2012-12-20 | `121220/abyssevil` | 1 | done (godbosses) | 赤翼魔龙王是很强大的亚比哦！带上级的亚比可以帮助你战胜它 |
+| 2012-12-20 | `121220/abyssevilbuy` | 1 | files served |  |
+| 2012-12-20 | `121220/abyssevilstorybook` | 1 | files served |  |
+| 2012-12-20 | `121220/abyssevilwin` | 1 | files served | 没想到你这么厉害！这次我就承认你了 |
+| 2012-12-20 | `121220/act` | 6 | partly served | 嘿嘿，快来堆雪人吧！收集雪球，堆成漂亮的雪人，就可以把T |
+| 2012-12-20 | `121220/dragonknight` | 7 | partly served | 将你的飞飞龙设为跟随去完成历练，让它成为你的坐骑！！每天 |
+| 2012-12-20 | `121220/snowhose` | 2 | partly served | 没挖到，去别处挖挖看。 |
+| 2012-12-20 | `121220/snowhoseevo` | 2 | files served |  |
+| 2012-12-20 | `121220/snowmanfight` | 6 | partly served | 玩家发射滚轮雪球，砸晕了只TT兔！ |
+| 2012-12-27 | `121227/book` | 1 | files served | 龙族远征军在末日大战中打败了邪恶的魔族！ |
+| 2012-12-27 | `121227/eggugur` | 1 | kept, not rebuilt | 嘟嘟招财猫 |
+| 2012-12-27 | `121227/eggugurbuy` | 1 | files served | 我要购买个幸运币 |
+| 2012-12-27 | `121227/egguguregg` | 2 | kept, not rebuilt | 哇哇！你的福运指数爆表，我要跟你走！ |
+| 2012-12-27 | `121227/eggugurresult` | 1 | files served | 福运指数： |
+| 2012-12-27 | `121227/eggugurstart` | 1 | kept, not rebuilt | 跳过动画 |
+| 2012-12-27 | `121227/happycollect` | 7 | partly served | 送给你，小奥拉！ |
+| 2012-12-27 | `121227/m` | 1 | files served | 龙族已经在龙魔之战中取得胜利，离开龙族圣殿，前往宇宙各处 |
+| 2012-12-27 | `121227/worldboss` | 1 | files served | 某个人某个人人 |
+| 2013-01 | `adventuresummer/` | 7 | files served | 购买冒险币 |
+| 2013-01 | `hunt/` | 10 | files served | 捕捉越珍稀的亚比，需要的捕猎券越多与主题公园的小绿萝战斗 |
+| 2013-01 | `landi/` | 2 | kept, not rebuilt | 高富帅蓝地 |
+| 2013-01 | `littleprince/` | 9 | files served | 晶币经验 |
+| 2013-01-03 | `130103/firelight` | 1 | files served | 炫光依灵 |
+| 2013-01-03 | `130103/xuanguangpet` | 1 | files served | 听说哒哒雁有一个天灯，谁陪它战斗一场，它就送给谁！ |
+| 2013-01-03 | `130103/zillionaire` | 1 | done (domain) | 加入战队的小奥拉还可额外获得个人贡献值，兑换超值奖励！ |
+| 2013-01-10 | `130110/lightmagichouse` | 6 | partly served | 炫光王国最炫的炫光小分队登场啦！快来把你的亚比变成炫光亚 |
+| 2013-01-10 | `130110/threeprincess` | 6 | partly served |  |
+| 2013-01-10 | `130110/xuanguang` | 4 | partly served | 点击可以查看每件宝物的线索哦！ |
+| 2013-01-17 | `130117/boss` | 4 | done (kingbosses) | 开始挑战 |
+| 2013-01-17 | `130117/comebackgift` | 1 | files served | 1月18日—2月21日注册的小奥拉可获得—— |
+| 2013-01-17 | `130117/geniusedification` | 2 | done (yabistudy) | 天赋改造机可以提升亚比的天赋，大幅提升亚比的战斗力！ |
+| 2013-01-17 | `130117/lightprinceevo` | 1 | kept, not rebuilt | 在太空港打败小木龙有几率获得 |
+| 2013-01-17 | `130117/milexp` | 1 | files served | 距下次开启： |
+| 2013-01-24 | `130124/boss` | 10 | kept, not rebuilt | 战神祝福 |
+| 2013-01-24 | `130124/outprintthrough` | 1 | kept, not rebuilt | 这是一本神奇的魔法相册，能够穿越时空，遇见绝版亚比哦！ |
+| 2013-01-24 | `130124/outprintwatchboss` | 1 | kept, not rebuilt | 小提示：首次挑战守护者胜利的话，还能获得它们的亚比蛋哦。 |
+| 2013-01-24 | `130124/yabibazaar` | 1 | kept, not rebuilt | 绝版亚比大穿越 |
+| 2013-01-24 | `130124/yayale` | 1 | files served | 你的积分不够哦，快去购买伢牙乐产品，兑换积分吧！ |
+| 2013-01-24 | `130124/yayaleintroduce` | 1 | files served | 北京地区的小奥拉，只要在指定的89家物美、美廉美超市购买 |
+| 2013-01-31 | `130131/dragonkingchallenge` | 3 | done (sihuang) | 集齐6个龙族徽章，就可以得到龙族的认可，获得龙族至尊—— |
+| 2013-01-31 | `130131/experiencetower` | 1 | kept, not rebuilt | 超级经验屋共有15层。每闯过3层，就能抽取一次摇摇果实， |
+| 2013-01-31 | `130131/pkcnz` | 7 | kept, not rebuilt | 点击对手的要害发动攻击吧！加油！坚持60秒就胜利咯！ |
+| 2013-01-31 | `130131/qiling` | 2 | done (kingbosses) | 主人快看!那边有一只好帅的亚比! |
+| 2013-01-31 | `130131/supermaster` | 6 | kept, not rebuilt | 花费可以直接完成此项考验,确定要直接完成吗？ |
+| 2013-02 | `vipinvite/` | 1 | files served | 更多特权 |
+| 2013-02-07 | `130207/dumpling` | 4 | kept, not rebuilt | 跳过动画 |
+| 2013-02-07 | `130207/firework` | 10 | kept, not rebuilt |  |
+| 2013-02-07 | `130207/kkxiu` | 4 | kept, not rebuilt | 我要皮卡 |
+| 2013-02-07 | `130207/motorbike` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-02-07 | `130207/phoenixchallenge` | 5 | kept, not rebuilt | 集齐了炎、天、暗、魂四封印的小勇士，我将听从你的召唤，赠 |
+| 2013-02-07 | `130207/pikaxiaozuo` | 2 | kept, not rebuilt | 带上皮卡或小佐，上街闹新春，抢红包啦！抢到红包越多，奖励 |
+| 2013-02-07 | `130207/ruishou` | 2 | kept, not rebuilt | 召唤瑞兽 |
+| 2013-02-07 | `130207/smashgoldpig` | 2 | kept, not rebuilt | 你拥有个猪猪锤 |
+| 2013-02-07 | `130207/yasuigift` | 3 | kept, not rebuilt | 领取压岁大礼包，就有机会捕捉我哦！ |
+| 2013-02-07 | `130207/zuoluo` | 8 | kept, not rebuilt | 恭喜你！获得小佐进化道具——！快把佐罗之力用上你的小佐身 |
+| 2013-02-21 | `130221/dazzleevo` | 2 | kept, not rebuilt | 超进化令牌X1 |
+| 2013-02-21 | `130221/fnfevolution` | 8 | kept, not rebuilt | 战神祝福 |
+| 2013-02-21 | `130221/goldfish` | 5 | kept, not rebuilt | 珍贵龙鱼回归奥拉星啦，想和它们做朋友吗？第一步：你需要养 |
+| 2013-02-21 | `130221/qimiaohouse` | 4 | kept, not rebuilt | 去闹元宵 |
+| 2013-02-21 | `130221/wolfandnightking` | 17 | done (wnking) | 元宵节来袭，米洛奇跟妙妙回到奥拉星，众亚比欢欢喜喜过元宵 |
+| 2013-02-21 | `130221/yongyethreetycoon` | 8 | done (yongye) |  |
+| 2013-02-28 | `130228/fulllvactivity` | 6 | partly served | 练多5只满级亚比，就可以获得我哦！！ |
+| 2013-02-28 | `130228/mars` | 6 | done (starshine) | 黑衣人闯入星之城池，四处破坏，星诺们无处可逃。 |
+| 2013-02-28 | `130228/marsgame` | 1 | done (starshine) | 我的火纹徽章：个 |
+| 2013-02-28 | `130228/mercury` | 8 | done (starshine) | 快点将黄色能量拖入到下面的魔法阵吧！收集5个能量就能得到 |
+| 2013-03-07 | `130307/aresgift` | 2 | kept, not rebuilt | 在小奥拉的帮助下，神武月、战无炎顺利完成了超进化 |
+| 2013-03-07 | `130307/datastar` | 3 | done (starshine) | 小星诺40级 |
+| 2013-03-07 | `130307/lingshougongzhu` | 4 | done (lingshou) | 跳过动画 |
+| 2013-03-07 | `130307/shlxnchzh` | 3 | done (xingnuo) | 从现在起每天去寻找一点圣灵力量，当圣灵力量值为12点时， |
+| 2013-03-07 | `130307/starmaze` | 1 | done (newheroking) | 战胜我才可以进入下一层哦！ |
+| 2013-03-07 | `130307/starmazepanel` | 4 | kept, not rebuilt | 恭喜你！在你们的共同努力下，卡纳的等级成功升级为！ |
+| 2013-03-14 | `130314/blackbirdaction` | 2 | kept, not rebuilt | 最强战队行动一战队集结令 |
+| 2013-03-14 | `130314/burstrobot` | 6 | done (battle, xingnuo) |  |
+| 2013-03-14 | `130314/dragonpuzzle` | 2 | kept, not rebuilt | 你已经拥有块拼图，还需要块拼图才能获取亚比蛋。 |
+| 2013-03-14 | `130314/upupup` | 4 | kept, not rebuilt | 太好了！我以后要和你并肩作战！ |
+| 2013-03-14 | `130314/woodnuo` | 8 | done (xingnuo) | 与星辉角斗场里的小星诺战斗可以获得果实手套! |
+| 2013-03-21 | `130321/charactertrain` | 1 | kept, not rebuilt | 改变性格后，亚比的能力值会发生变化哦！确定要改变性格吗？ |
+| 2013-03-21 | `130321/cheesemole` | 6 | kept, not rebuilt | 犯人：圆咕噜罪名：不爱护花草悬赏:增时道具新家具,高级亚 |
+| 2013-03-21 | `130321/darkeagle2` | 3 | kept, not rebuilt | 战队排名及奖励 |
+| 2013-03-21 | `130321/dianxingnuo` | 8 | done (xingnuo) | 飞天独角兽 |
+| 2013-03-21 | `130321/fightpowertrain` | 10 | partly served | 通关任一层时空隧道奖：经验 |
+| 2013-03-21 | `130321/icestar` | 8 | done (xingnuo) | 需要消除冰块 |
+| 2013-03-21 | `130321/xingnuogiftpackage` | 1 | files served | 你可以从以下战术卡，特性中任意选择一个放入最强星诺礼包哦 |
+| 2013-03-28 | `130328/civilkingpet` | 4 | kept, not rebuilt | 奥拉星第一只拥有专属战术卡的机甲亚比！ |
+| 2013-03-28 | `130328/foolyou` | 7 | kept, not rebuilt | 带上小公主 |
+| 2013-03-28 | `130328/makefun` | 15 | kept, not rebuilt | 跳过动画 |
+| 2013-03-28 | `130328/wawaji` | 1 | kept, not rebuilt | 即日起，奇奇、吉拉、滴滴、兔小子、赤月的公仔可以在下面地 |
+| 2013-03-28 | `130328/wrestle` | 9 | kept, not rebuilt | 角斗！最强战斗力！赢最强荣誉，获战力徽章，换丰厚奖励！ |
+| 2013-03-28 | `130328/xingnuotutelary` | 7 | done (xingnuo) | 跳过动画 |
+| 2013-04 | `djws/` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-04 | `friendsinvite/` | 1 | kept, not rebuilt | 天空圣战集结进行时！9月21号-10月11号期间，邀请你 |
+| 2013-04-04 | `130404/begiftbag` | 2 | kept, not rebuilt | 完美学习力 |
+| 2013-04-04 | `130404/dreamteam` | 6 | kept, not rebuilt | 跳过动画 |
+| 2013-04-04 | `130404/matchlessbattle` | 2 | kept, not rebuilt | 擂台记录 |
+| 2013-04-04 | `130404/powerclear` | 5 | kept, not rebuilt | 本关得分：分总得分：分本关所用时间：秒 |
+| 2013-04-04 | `130404/starmaze` | 1 | done (newheroking) | 冲关塔第层 |
+| 2013-04-04 | `130404/yabiback` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-04-11 | `130411/fittingclothes` | 1 | kept, not rebuilt | 试穿套装中… |
+| 2013-04-11 | `130411/forceawake` | 6 | kept, not rebuilt | 跳过动画 |
+| 2013-04-11 | `130411/riskgift` | 3 | kept, not rebuilt | 寻宝幸运榜 |
+| 2013-04-18 | `130418/bewaretaolesi` | 3 | done (taolesi) | 普通亚比球 |
+| 2013-04-18 | `130418/fightlion` | 7 | done (lion) | 你还没有帮炼狱战狮唤醒回忆哦！现在离开辛巴会进入休息状态 |
+| 2013-04-18 | `130418/sheetironman` | 1 | kept, not rebuilt | 探险路线 |
+| 2013-04-18 | `130418/sheetironmanfollow` | 1 | kept, not rebuilt | （注意！要避开游动的鱼儿哦！） |
+| 2013-04-18 | `130418/sheetironmangame` | 1 | kept, not rebuilt | 哎呀呀，我的玻璃瓶掉到海里去啦，怎么办？ |
+| 2013-04-25 | `130425/clothesmatch` | 3 | kept, not rebuilt | 小奥拉刚刚搭配了一套超好看的服装，为TA投票有奖哦！ |
+| 2013-04-25 | `130425/firebird` | 2 | kept, not rebuilt | 首次战胜烈焰鸟就可以获得烈焰鸟亚比蛋！战斗中烈焰鸟会烈焰 |
+| 2013-04-25 | `130425/oldfriendalbum` | 1 | kept, not rebuilt | 魔力粉兔 |
+| 2013-04-25 | `130425/superlion` | 4 | done (lion) | 参加对决炼狱战狮可以获得辛巴哦！ |
+| 2013-04-25 | `130425/thousanddayturnstarplate` | 1 | kept, not rebuilt | 收集点亮，三颗数字相加的总和就是你获得的星盘奖励哦！ |
+| 2013-04-25 | `130425/xielingboss` | 3 | done (xieling) | 今天剩余挑战次数：次 |
+| 2013-05-02 | `130502/banbi` | 13 | done (majicorsair) | 吃货斑比 |
+| 2013-05-02 | `130502/banbilibao` | 1 | kept, not rebuilt | 每获得1只百变斑比，即可获得40星币斑比礼包代金券1张！ |
+| 2013-05-02 | `130502/callingift` | 1 | kept, not rebuilt | 高级亚比球 |
+| 2013-05-02 | `130502/kapaidaren` | 2 | kept, not rebuilt | 1.请检查密码输入是否正确；2.请检查包装是否已被拆封； |
+| 2013-05-09 | `130509/corsair` | 2 | kept, not rebuilt | 拥有4个家具才可以开启麻吉号房型的打造哦！ |
+| 2013-05-09 | `130509/fittingclothes` | 1 | kept, not rebuilt | 试穿套装中… |
+| 2013-05-09 | `130509/geniusedify` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-05-09 | `130509/hawkeye` | 6 | kept, not rebuilt | 海盗时代，无数亚比为了龙之宝藏启程、为了宇宙第一奋战！可 |
+| 2013-05-09 | `130509/luode` | 4 | done (majicorsair) | 可以在挑战罗德的时带来 |
+| 2013-05-09 | `130509/mmplant` | 3 | kept, not rebuilt | 母亲节到啦！和萌萌一起为妈妈种30朵康乃馨，萌萌就跟你回 |
+| 2013-05-09 | `130509/yhcz` | 4 | kept, not rebuilt | 恭喜你获得一张海盗木椅图纸！用它可以在“我的专属海盗船” |
+| 2013-05-16 | `130516/hitballoon` | 3 | kept, not rebuilt | 还剩秒钟可以获得一个小钢弹你已制作了个小钢弹 |
+| 2013-05-16 | `130516/oscarfihgt` | 3 | done (majicorsair) | 不错！你给了我战斗的快感！ |
+| 2013-05-16 | `130516/pirateking` | 5 | done (pirateking) | 我的麻吉号出战队员 |
+| 2013-05-16 | `130516/piratekingres` | 1 | files served | 木桶小兵 |
+| 2013-05-23 | `130523/exp100w` | 4 | kept, not rebuilt | 2月5日——2月7日2月12日——2月14日每天下午1： |
+| 2013-05-23 | `130523/fightjieersi` | 4 | kept, not rebuilt | 杰尔斯曾是海盗界数一数二的“霸气”使用者 |
+| 2013-05-23 | `130523/fightsangji` | 3 | done (majicorsair) |  |
+| 2013-05-23 | `130523/magicfood` | 3 | kept, not rebuilt | 跳过动画 |
+| 2013-05-23 | `130523/pirateking2` | 5 | done (pirateking) | 你今天已经获得了个勋章，继续挑战不会再获得徽章了哦！ |
+| 2013-05-30 | `130530/fightalpha` | 4 | kept, not rebuilt | 时代的巨轮在前进，有资格继承我力量的人就是你了！ |
+| 2013-05-30 | `130530/fightqiling` | 3 | kept, not rebuilt | 跳过动画 |
+| 2013-05-30 | `130530/hdwdsl` | 4 | done (hdwdsl) | 跳过动画 |
+| 2013-05-30 | `130530/pirateking3` | 5 | done (pirateking) | 难道我们遇见了宇宙风暴？！ |
+| 2013-05-30 | `130530/restaurant` | 3 | client only (PlacePicker, ScenePatches) | 饿死啦！我要吃果实！ |
+| 2013-06 | `mutiweek/` | 2 | done (yaxi) | 传说之英雄，三皇再现！ |
+| 2013-06-06 | `130606/ccchallange` | 3 | kept, not rebuilt | 购买服装 |
+| 2013-06-06 | `130606/findxiaoququ` | 9 | kept, not rebuilt | 快带上它的好朋友小粽子，一起去找小屈屈吧！ |
+| 2013-06-06 | `130606/interstellarvehicle` | 3 | kept, not rebuilt | 星币购买 |
+| 2013-06-06 | `130606/zooactivity` | 2 | kept, not rebuilt | 翻倍后单价： |
+| 2013-06-13 | `130613/fatherday` | 2 | kept, not rebuilt |  |
+| 2013-06-13 | `130613/greennet` | 3 | kept, not rebuilt |  |
+| 2013-06-13 | `130613/jingbistory` | 1 | kept, not rebuilt | 晶币有什么用 |
+| 2013-06-13 | `130613/mermaidguard` | 4 | done (yaxi) | 勇敢的小奥拉，我已经见证了你的勇气，现在，授予你S级军官 |
+| 2013-06-13 | `130613/odetojoy` | 6 | done (yaxi) | 音弗是一只快乐的小人鱼，它最喜欢的事情就是唱歌。 |
+| 2013-06-20 | `130620/cokecover` | 4 | kept, not rebuilt | 记住每次翻开的可乐盖，两个相同的可乐盖会获得对应的奖励哦 |
+| 2013-06-20 | `130620/findtaibai` | 2 | files served | 圣剑守护者拥有着驾驭圣剑的神秘力量，是圣剑真正的主人。 |
+| 2013-06-20 | `130620/taibai` | 4 | done (yaxi) | 跳过动画 |
+| 2013-06-20 | `130620/teamfight2` | 4 | kept, not rebuilt | 星系地图冠名 |
+| 2013-06-20 | `130620/xiuluodream` | 5 | kept, not rebuilt | 千万年前，宇宙中有一只究极神兽，它的神盾和圣剑能幻化而成 |
+| 2013-06-27 | `130627/beethoven` | 5 | done (yaxi) | 它是亚希国的王者！能够弹奏世间最美音乐的天才音乐家——贝 |
+| 2013-06-27 | `130627/mseven` | 3 | kept, not rebuilt | 听说，达斯特欲发动更大的阴谋诡计，大战，一触即发！ |
+| 2013-06-27 | `130627/mxpp` | 3 | kept, not rebuilt | 修罗凯撒来就送，六一神宠轻松拿，5.30来奥拉星，惊喜多 |
+| 2013-06-27 | `130627/taibaifight` | 2 | done (yaxi) | 挑战秘籍 |
+| 2013-06-27 | `130627/teamcontendpre` | 1 | kept, not rebuilt | —第二届战队争霸赛 |
+| 2013-06-27 | `130627/xiuluodream2` | 3 | kept, not rebuilt |  |
+| 2013-07-04 | `130704/herosummon` | 1 | kept, not rebuilt | 邀请你的伙伴，组成奥拉兵团吧！ |
+| 2013-07-04 | `130704/mengdou` | 1 | kept, not rebuilt | 你已经获得实力徽章 |
+| 2013-07-04 | `130704/mjjydcg` | 11 | kept, not rebuilt | 已找到奇奇： |
+| 2013-07-04 | `130704/outofprintpet` | 2 | kept, not rebuilt | 蓬蓬松鼠 |
+| 2013-07-04 | `130704/xingjizhengba` | 7 | kept, not rebuilt | 第二届战队争霸赛火热开幕！ |
+| 2013-07-04 | `130704/xiuluochallenge` | 2 | kept, not rebuilt |  |
+| 2013-07-04 | `130704/xiuluodream3` | 3 | kept, not rebuilt | 让无上的光明驱赶达斯特的黑暗吧！ |
+| 2013-07-04 | `130704/xiuluosuperevolution` | 4 | kept, not rebuilt |  |
+| 2013-07-04 | `130704/zoohahaparty` | 4 | kept, not rebuilt | 传说宇宙中有一个欢乐家族，无论它们走到哪都会充满笑声。 |
+| 2013-07-11 | `130711/awakehole` | 4 | kept, not rebuilt | 快把黑皮赶开！ |
+| 2013-07-11 | `130711/molongwang_challenge` | 4 | kept, not rebuilt | 花费6星币可以增加1次挑战次数 |
+| 2013-07-11 | `130711/roomtaste` | 1 | kept, not rebuilt | 欢迎来到梦幻天空牧场！七彩绵羊家具送给你，玩得开心哦！ |
+| 2013-07-11 | `130711/studymazy` | 4 | kept, not rebuilt | 中途退出的话，就不能获得学习力奖励啦！ |
+| 2013-07-11 | `130711/vipride` | 3 | partly served | 每天体验10分钟！ |
+| 2013-07-11 | `130711/xiaodun_nurturance` | 3 | done (godice) | 跳过动画 |
+| 2013-07-11 | `130711/zooxixiparty` | 1 | kept, not rebuilt | 拜访10个好友 |
+| 2013-07-18 | `130718/geniusedify` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-07-18 | `130718/heheparty` | 5 | kept, not rebuilt | 欢乐家族的呵呵小熊压轴登场啦！ |
+| 2013-07-18 | `130718/rarepetback` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-07-18 | `130718/ruishouchallenge` | 2 | kept, not rebuilt | 恭喜你！通过了终极试炼，获得宝物！ |
+| 2013-07-18 | `130718/superstarcake` | 6 | kept, not rebuilt | 跳过动画 |
+| 2013-07-18 | `130718/xiaodun_evolve` | 4 | done (godice) | 购买小盾 |
+| 2013-07-18 | `130718/yayale` | 1 | kept, not rebuilt | 一定要认准这些包装哦！ |
+| 2013-07-25 | `130725/act130725puzzlebobble` | 6 | kept, not rebuilt | 请选择想要进化的小白点 |
+| 2013-07-25 | `130725/anniversarygiftbag` | 1 | kept, not rebuilt | 快速经验礼包 |
+| 2013-07-25 | `130725/bluepetspace` | 60 | kept, not rebuilt | 噬心黑龙 |
+| 2013-07-25 | `130725/bumpbilliardsnew` | 1 | kept, not rebuilt | 获得4-6分以上，就可以兑换这个扭蛋哦 |
+| 2013-07-25 | `130725/esureentsnake` | 1 | kept, not rebuilt | 按控制小奥拉的方向！ |
+| 2013-07-25 | `130725/millionexp` | 2 | kept, not rebuilt | 今日剩余次 |
+| 2013-07-25 | `130725/millionsnake` | 1 | kept, not rebuilt | 现在离开不能获得奖励哦，再坚持一下吧！你确定要离开吗？ |
+| 2013-07-25 | `130725/petroll` | 3 | kept, not rebuilt | 第一步将喜欢的神宠点击收集到四周的礼物格子里。第二步收集 |
+| 2013-07-25 | `130725/rpmoney` | 5 | kept, not rebuilt | 跳过动画 |
+| 2013-07-25 | `130725/sdqlw` | 4 | done (godice) | 你还没有获得圣盾哦！ |
+| 2013-07-25 | `130725/tenmillionexp` | 2 | kept, not rebuilt | 7月27日、28日下午13：00活动才开始哦！ |
+| 2013-07-25 | `130725/wishofqiling` | 3 | kept, not rebuilt | 奥拉星三周年庆典好热闹啊！ |
+| 2013-07-25 | `130725/xiaoqilingstrongwar` | 4 | done (godice) | 很遗憾，挑战失败！ |
+| 2013-08 | `loginsign/` | 2 | kept, not rebuilt | 每天登陆参与抽奖，抽奖一次会获得一个南瓜获得多米力后抽取 |
+| 2013-08 | `partnershipmovie/` | 6 | kept, not rebuilt | 速配结果评价 |
+| 2013-08-01 | `130801/firebird` | 1 | kept, not rebuilt | 挑战时间 |
+| 2013-08-01 | `130801/firelevelup` | 2 | kept, not rebuilt | 我的冲级力值： |
+| 2013-08-01 | `130801/phoenixchallenge` | 3 | kept, not rebuilt | 挑战凤凰 |
+| 2013-08-01 | `130801/predictbook` | 14 | kept, not rebuilt | 弹弹和问问一样，是可以预知未来的亚比。 |
+| 2013-08-01 | `130801/sevendragon` | 1 | kept, not rebuilt | 集齐了七颗龙珠的小勇士，我将听从你的召唤，成为你的伙伴。 |
+| 2013-08-01 | `130801/superwarrior` | 1 | kept, not rebuilt | 完成每日所有星星任务，就能领取星钻大礼啦！ |
+| 2013-08-08 | `130808/fightkingmatch` | 5 | kept, not rebuilt | 跳过动画 |
+| 2013-08-08 | `130808/herokingsignup` | 3 | done (newheroking) | 我的勇气星魂： |
+| 2013-08-08 | `130808/heroroom` | 5 | kept, not rebuilt | 民预备的 |
+| 2013-08-08 | `130808/lovematch` | 2 | kept, not rebuilt | 奥拉之树出现了神奇的速配秋千！ |
+| 2013-08-08 | `130808/starmaze` | 1 | done (newheroking) | 立刻进入 |
+| 2013-08-08 | `130808/swordchallenge` | 3 | done (leaguechallenge) | 星望哒，好多小朋友想要帝刃回归耶。 |
+| 2013-08-08 | `130808/tripoffight` | 6 | kept, not rebuilt | 邦德！你身上的衣服真帅啊！ |
+| 2013-08-15 | `130815/aolaask` | 1 | kept, not rebuilt | HI，小奥拉们！赶快参加十万个奥拉问答题活动吧！每天下午 |
+| 2013-08-15 | `130815/blackdragonride` | 1 | kept, not rebuilt | 你已经在体验坐骑了哦！开通蓝宝石，蓝宝坐骑特权无限使用， |
+| 2013-08-15 | `130815/herodream` | 2 | kept, not rebuilt | 关卡1：虎口脱险 |
+| 2013-08-15 | `130815/marshegemony` | 2 | kept, not rebuilt | 恭喜你，为自己的阵营增加积分！获得个战神勋章 |
+| 2013-08-15 | `130815/onestargiftbag` | 1 | files served | 确定要花费星币购买这个礼包么？ |
+| 2013-08-15 | `130815/petsave` | 3 | kept, not rebuilt | 今日还能进入次 |
+| 2013-08-15 | `130815/xiuluokaisaback` | 5 | kept, not rebuilt | 跳过动画 |
+| 2013-08-22 | `130822/findstore` | 1 | kept, not rebuilt | 探索神秘宝藏，迈向王者道路！ |
+| 2013-08-22 | `130822/fortunecards` | 4 | kept, not rebuilt | 现在还能翻次 |
+| 2013-08-22 | `130822/guardwatermelon` | 2 | kept, not rebuilt | 放在白线左边！ |
+| 2013-08-22 | `130822/highwindtrial` | 7 | done (newheroking) | 好可惜！御风诀- |
+| 2013-08-22 | `130822/marsfightend` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-08-22 | `130822/newherocall` | 3 | kept, not rebuilt | 欢迎回来！！我们为你准备了回归大礼！快选取一只你喜欢亚比 |
+| 2013-08-22 | `130822/supercaesar` | 4 | kept, not rebuilt | 跳过动画 |
+| 2013-08-22 | `130822/teachersyspropa` | 2 | kept, not rebuilt | 我有好多满级亚比，我战斗力无限！ |
+| 2013-08-22 | `130822/vipluckystar` | 1 | kept, not rebuilt | 黄金许愿石 |
+| 2013-08-29 | `130829/aolakapai` | 1 | kept, not rebuilt | 天赋重组胶囊X1 |
+| 2013-08-29 | `130829/aotian` | 4 | done (aotian) | 通过两个实力认证的挑战，才可挑战奥天，战胜奥天就能获得它 |
+| 2013-08-29 | `130829/bylj` | 6 | kept, not rebuilt | 休息一下 |
+| 2013-08-29 | `130829/dragonreturn` | 7 | kept, not rebuilt | 你的龙光或龙羽不足喔，快去抽奖获得吧！ |
+| 2013-08-29 | `130829/milliondefend` | 4 | kept, not rebuilt | 天降作业！！ |
+| 2013-09 | `simulatefight/` | 3 | kept, not rebuilt | 我的最高挑战层数： |
+| 2013-09 | `xuanwu/` | 3 | kept, not rebuilt | 跳过动画 |
+| 2013-09 | `yabihit/` | 2 | kept, not rebuilt | 剩余时间： |
+| 2013-09-05 | `130905/experiencesea` | 2 | kept, not rebuilt | 每日15万经验任你拿！周五至周日每天35万！ |
+| 2013-09-05 | `130905/fourguardcomeback` | 1 | kept, not rebuilt | 灵兽守卫获得难度大大下降！进化道具双倍获得！！ |
+| 2013-09-05 | `130905/fourmonstercomeback` | 1 | kept, not rebuilt | 四大灵兽回归！灵兽守卫获得难度大大下降！ |
+| 2013-09-05 | `130905/geniusedify` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-09-05 | `130905/godpetspace` | 4 | kept, not rebuilt | 突出能力：特攻速度 |
+| 2013-09-05 | `130905/jxdcg` | 2 | kept, not rebuilt | 完成训练获得专属经验当60级的时候就可以带走我啦！ |
+| 2013-09-05 | `130905/kapaicontest` | 2 | kept, not rebuilt | 重磅消息！！！第一弹卡牌来袭，据说拥有它就拥有无上战斗力 |
+| 2013-09-05 | `130905/lihongwang` | 3 | kept, not rebuilt | 远程仓库 |
+| 2013-09-05 | `130905/roomtaste` | 9 | kept, not rebuilt | 我已购买层 |
+| 2013-09-05 | `130905/shooteryouduo` | 2 | kept, not rebuilt | 我的积分是： |
+| 2013-09-05 | `130905/starsback` | 15 | kept, not rebuilt | 快用星光点亮星座吧，点亮后获得一次珍贵的捕捉机会！ |
+| 2013-09-05 | `130905/starsurvey` | 5 | kept, not rebuilt | 出场奖励 |
+| 2013-09-12 | `130912/attacktrainjh` | 1 | kept, not rebuilt | 已击败/10个敌人 |
+| 2013-09-12 | `130912/casekill` | 2 | done (casekill) | 远程仓库 |
+| 2013-09-12 | `130912/enjoyexpaction` | 3 | kept, not rebuilt | 麦哲伦司令官向各位勇士发布赏“经”任务！遇到翻倍任务，还 |
+| 2013-09-12 | `130912/finddifferencejh` | 1 | kept, not rebuilt | 在倒计时内，快找出下面两幅图的五处不同吧： |
+| 2013-09-12 | `130912/godpetspace` | 1 | kept, not rebuilt | 神宠殿堂富丽堂皇、金光闪闪。 |
+| 2013-09-12 | `130912/lelerun` | 1 | client only (KMPlayer) | 行侠仗义的乐乐一直在收集能量，追求更强的自己！ |
+| 2013-09-12 | `130912/memorycard` | 4 | kept, not rebuilt |  |
+| 2013-09-12 | `130912/moonlightbox` | 3 | kept, not rebuilt | 要退出吗？ |
+| 2013-09-12 | `130912/moonseal` | 2 | kept, not rebuilt | 等会再来 |
+| 2013-09-12 | `130912/speedtrainjh` | 1 | kept, not rebuilt | 已点破/10个泡泡 |
+| 2013-09-12 | `130912/threeseven` | 1 | kept, not rebuilt | 点击砸蛋！ |
+| 2013-09-19 | `130919/flyridetaste` | 3 | kept, not rebuilt | 我拥有张 |
+| 2013-09-19 | `130919/lingyuezhanshen` | 5 | kept, not rebuilt | 弦月封印 |
+| 2013-09-19 | `130919/qinglongdao` | 4 | kept, not rebuilt | 恭喜你挑战成功了认可度满后即可获得小斩亚比蛋。 |
+| 2013-09-26 | `130926/addbattle` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-09-26 | `130926/aoqizhanji` | 1 | kept, not rebuilt |  |
+| 2013-09-26 | `130926/bestpetplan` | 4 | kept, not rebuilt | 好可惜！特训失败！ |
+| 2013-09-26 | `130926/bluepower` | 1 | kept, not rebuilt | 狂欢月福利 |
+| 2013-09-26 | `130926/crazygiftsbag` | 1 | kept, not rebuilt | 狂欢战斗力礼包 |
+| 2013-09-26 | `130926/cyandragonbargain` | 4 | kept, not rebuilt | 飞天独角兽 |
+| 2013-09-26 | `130926/duanlang` | 4 | kept, not rebuilt | 跳过动画 |
+| 2013-09-26 | `130926/firstbluegiftsbag` | 1 | kept, not rebuilt | 首次开通蓝宝石，就可拥有所有超值好礼！ |
+| 2013-09-26 | `130926/freevip` | 7 | kept, not rebuilt | 听说这台机器能让我变得更加厉害呢！ |
+| 2013-09-26 | `130926/warteam3` | 8 | kept, not rebuilt | 跳过动画 |
+| 2013-09-26 | `130926/xuanwuheti` | 3 | kept, not rebuilt | 战胜我，即可神兵合体！ |
+| 2013-09-26 | `130926/yanyang` | 5 | done (yanyang) | 跳过动画 |
+| 2013-10 | `potentialfield/` | 12 | kept, not rebuilt | 跳过动画 |
+| 2013-10 | `shoolopens12/` | 5 | kept, not rebuilt | 11月1日—11月3日，每天来和奇奇、妙妙、小米玩，满意 |
+| 2013-10-10 | `131010/discount` | 1 | kept, not rebuilt | 充值蓝宝石 |
+| 2013-10-10 | `131010/experiencemaze` | 1 | kept, not rebuilt | 最高经验 |
+| 2013-10-10 | `131010/fullenergy` | 6 | kept, not rebuilt | 完成特训机里的任务，就可以帮数码小狸充能，身体所有部位充 |
+| 2013-10-10 | `131010/kaerexercise` | 7 | kept, not rebuilt | 卡尔一直努力锻炼，想要成为战斗星域的强者！ |
+| 2013-10-10 | `131010/travelaround` | 4 | kept, not rebuilt | 快去参加蓝宝石狂欢月精彩活动吧！可以获得蓝小酷亚比蛋喔！ |
+| 2013-10-10 | `131010/turncard` | 1 | kept, not rebuilt | 小兵果果 |
+| 2013-10-17 | `131017/bluebingegiftbag` | 1 | kept, not rebuilt | 双倍经验器 |
+| 2013-10-17 | `131017/cleancard` | 2 | kept, not rebuilt |  |
+| 2013-10-17 | `131017/friendcompetition` | 4 | kept, not rebuilt | 当前的专属经验： |
+| 2013-10-17 | `131017/kapitechallenge` | 5 | done (kapite) | 用足够的智慧换取战斗祝福，答对3道题就可以获得祝福：你准 |
+| 2013-10-17 | `131017/magicbottle` | 10 | kept, not rebuilt | 万圣节快到，怪小豆从尖叫王国来到奥拉星。 |
+| 2013-10-17 | `131017/pikaxiaozuo` | 2 | kept, not rebuilt | 10.18-10.31，战胜皮卡小佐就可以获得它们的亚比 |
+| 2013-10-17 | `131017/riboud` | 3 | kept, not rebuilt | 远程仓库 |
+| 2013-10-17 | `131017/sanguoqunyinghui` | 1 | kept, not rebuilt |  |
+| 2013-10-17 | `131017/shuttletime` | 9 | kept, not rebuilt | 穿越时空之门，收集时空陨石，陨石用来兑换钥匙和抽奖！收集 |
+| 2013-10-17 | `131017/teamboss` | 4 | kept, not rebuilt | 战队守护兽，一群默默守卫着战队荣耀和安宁的神兽。淡泊超脱 |
+| 2013-10-17 | `131017/tenmillionexp` | 3 | kept, not rebuilt | 10月18日下午7点-8点10月19、20日下午1点-2 |
+| 2013-10-24 | `131024/downcountgiftbag` | 1 | kept, not rebuilt | 我拥有星币 |
+| 2013-10-24 | `131024/downdragon` | 2 | kept, not rebuilt | 群英令—幻挑战诸葛亮和迷雾龙获得用来兑换诸葛亮和迷雾龙 |
+| 2013-10-24 | `131024/galaxy11minimap` | 1 | files served | 时间乱序之殿 |
+| 2013-10-24 | `131024/getsugar` | 3 | kept, not rebuilt | 今天还能免费再玩次 |
+| 2013-10-24 | `131024/godpetfestivity` | 9 | kept, not rebuilt | 跳过动画 |
+| 2013-10-24 | `131024/hallowmasparty` | 1 | kept, not rebuilt |  |
+| 2013-10-24 | `131024/hallowmastower` | 1 | kept, not rebuilt | 需要10个尖叫水晶就可以成为我的主人！ |
+| 2013-10-24 | `131024/hallowwatch` | 1 | kept, not rebuilt | 首次战胜守护者就能拿到它的亚比蛋！多次战胜还有守护者称号 |
+| 2013-10-24 | `131024/lsrideexp` | 2 | kept, not rebuilt | 全新飞行坐骑免费体验啦！ |
+| 2013-10-31 | `131031/blackwingassnlist` | 1 | files served | 名字：黑翼社排名：战强指数：武器：简介： |
+| 2013-10-31 | `131031/halloffame` | 4 | kept, not rebuilt | 战斗星域 |
+| 2013-10-31 | `131031/halloweenscreamparty` | 2 | kept, not rebuilt | 奥拉星奥拉星啊 |
+| 2013-10-31 | `131031/shoutpumpkinhouse` | 2 | kept, not rebuilt | 糖果浆糊 |
+| 2013-10-31 | `131031/skyangrychallenge` | 9 | done (blackwing) | 跳过动画 |
+| 2013-10-31 | `131031/skybreakchallenge` | 3 | done (blackwing) | 天煞会先发攻击对方同时束缚对方，还会降低对方的闪避和速度 |
+| 2013-10-31 | `131031/vipcharge` | 1 | kept, not rebuilt | 你已在活动时间内充值了个月蓝宝石再充值个月蓝宝石就能获得 |
+| 2013-11 | `corpstreasure/` | 6 | kept, not rebuilt | 所在海岛： |
+| 2013-11-07 | `131107/actkakaxi` | 1 | done (blackwing) | 游戏说明 |
+| 2013-11-07 | `131107/clothturn` | 1 | kept, not rebuilt | 传说碎片X15 |
+| 2013-11-07 | `131107/doubletimetrain` | 2 | kept, not rebuilt | 双倍经验器 |
+| 2013-11-07 | `131107/fightkakaxi` | 4 | done (blackwing) | 跳过动画 |
+| 2013-11-07 | `131107/fourthcamp` | 4 | kept, not rebuilt | 1星币可以购买1个人气币！ |
+| 2013-11-07 | `131107/hellosurvey` | 1 | kept, not rebuilt | 1.你的性别是： |
+| 2013-11-07 | `131107/jieyi` | 3 | kept, not rebuilt | 远程仓库 |
+| 2013-11-07 | `131107/popularityupupup` | 3 | kept, not rebuilt | 你不帮我增加动力了吗？？真的不帮我了吗？？ |
+| 2013-11-07 | `131107/shapeshiftbattle` | 2 | kept, not rebuilt | 11.22-11.24下午2点-4点，晚上7点-9点11 |
+| 2013-11-07 | `131107/skychallenge` | 1 | files served | 天怒和天煞作为作为瞳灵的得力助手，挑战瞳灵之前先通过它们 |
+| 2013-11-07 | `131107/yiewang` | 2 | kept, not rebuilt | 距离BOSS绝杀还有&nbsp;&nbsp;回合 |
+| 2013-11-07 | `131107/yiewanghud` | 1 | kept, not rebuilt |  |
+| 2013-11-14 | `131114/colonelchallenge` | 2 | kept, not rebuilt | 我所属的阵营团 |
+| 2013-11-14 | `131114/corpscallup` | 4 | kept, not rebuilt | 你确定要放回巴比吗？这样你就不能继续做任务咯~ |
+| 2013-11-14 | `131114/fightfaststar` | 4 | done (blackwing) | 瞳灵的眼是无常幻境，一旦与它对视，七情六欲将全部被控制： |
+| 2013-11-14 | `131114/mazypass` | 5 | done (newheroking) | 点击这里开始吧！ |
+| 2013-11-14 | `131114/yiewang` | 4 | kept, not rebuilt | 幽之幻境 |
+| 2013-11-21 | `131121/lightking` | 1 | kept, not rebuilt | 跳过动画 |
+| 2013-11-21 | `131121/opensixstar` | 2 | done (blackwing) | 用星之水晶可以降低挑战星皇的难度哦！ |
+| 2013-11-21 | `131121/optionalgiftbag` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-11-21 | `131121/starking` | 2 | done (blackwing) | 跳过动画 |
+| 2013-11-28 | `131128/activesnatch` | 6 | kept, not rebuilt | 剩余可抢活跃度：/ |
+| 2013-11-28 | `131128/blackwingbattle` | 5 | kept, not rebuilt | 请选择要吸收经验的亚比 |
+| 2013-11-28 | `131128/corpssymbol` | 6 | kept, not rebuilt | 符文升级 |
+| 2013-11-28 | `131128/fingerguess` | 1 | kept, not rebuilt | 今天还能猜拳/10次 |
+| 2013-11-28 | `131128/leiting` | 4 | done (hongming) | 创建队伍 |
+| 2013-11-28 | `131128/lightwing` | 3 | kept, not rebuilt | 很久很久以前，在遥远的加比星上有两只地位尊贵的亚比。 |
+| 2013-11-28 | `131128/molaistrongerroad` | 9 | done (hongming) | 当前星数&nbsp;&nbsp;&nbsp; |
+| 2013-11-28 | `131128/monaigame` | 1 | done (hongming) | 游戏结束 |
+| 2013-11-28 | `131128/monaigo` | 1 | done (hongming) | 在这里可以获得大量鸣之封印！ |
+| 2013-11-28 | `131128/wanjun` | 3 | done (hongming) | 跳过动画 |
+| 2013-12 | `imperialsecret/` | 3 | kept, not rebuilt | 至尊秘籍 |
+| 2013-12-05 | `131205/adsofonlinegift` | 7 | kept, not rebuilt | 酷炫套装，最新房型等你来拥有！ |
+| 2013-12-05 | `131205/beastequip` | 3 | kept, not rebuilt | 克里亚斯诞生于装备探索空间。长期吸收装备的力量，使它具有 |
+| 2013-12-05 | `131205/godclothfestivity` | 4 | kept, not rebuilt | 经过千锤百炼，许多珍贵的装备诞生在奥拉星！ |
+| 2013-12-05 | `131205/leaguechallengeback` | 10 | done (leaguechallenge) | 星币购买 |
+| 2013-12-05 | `131205/leagueguess` | 1 | kept, not rebuilt | 申请加入 |
+| 2013-12-05 | `131205/lightcall` | 11 | kept, not rebuilt | 申请加入 |
+| 2013-12-05 | `131205/murdergod` | 2 | kept, not rebuilt | 平衡光暗能量，解除光暗领域，挑战更轻松！ |
+| 2013-12-05 | `131205/pakaxifight` | 7 | kept, not rebuilt | 培养皮克西，提升等级和天赋！帮它挑战自我，战胜皮克西斯就 |
+| 2013-12-05 | `131205/unionsummon` | 1 | kept, not rebuilt | 亲爱的！奥拉星大联盟欢迎你回来！赶快领取联盟召唤奖励吧！ |
+| 2013-12-05 | `131205/wingcall` | 21 | kept, not rebuilt | 请选择一只20级的加比 |
+| 2013-12-12 | `131212/alliancewatch` | 3 | done (battle) |  |
+| 2013-12-12 | `131212/exphit` | 6 | kept, not rebuilt | 请选择要吸收经验的亚比 |
+| 2013-12-12 | `131212/nianfei2014` | 1 | kept, not rebuilt | 距离神宠系别产生 |
+| 2013-12-12 | `131212/superfupackage` | 1 | kept, not rebuilt | 已拥有颗星 |
+| 2013-12-12 | `131212/wenta` | 1 | kept, not rebuilt | Step1：手机扫描下载问他手机版 |
+| 2013-12-12 | `131212/wishstrongpet` | 8 | kept, not rebuilt | 光翼联盟盛大开幕！ |
+| 2013-12-12 | `131212/zhengbaozi` | 2 | kept, not rebuilt | 兵团荣誉 |
+| 2013-12-19 | `131219/dragonchristmas` | 2 | kept, not rebuilt | 恭喜你！获得9个圣诞币！有机会免费抽取七星神龙哦！还等什 |
+| 2013-12-19 | `131219/geniusedify` | 2 | kept, not rebuilt | 跳过动画 |
+| 2013-12-19 | `131219/longrenchallenge` | 5 | kept, not rebuilt | 进入挑战 |
+| 2013-12-19 | `131219/millionfallingstar` | 2 | kept, not rebuilt | 探宝进度 |
+| 2013-12-26 | `131226/alchemysterjewellery` | 2 | kept, not rebuilt | 光翼联盟新职业登场！炼金师，掌握万物构成元素，熟悉一切创 |
+| 2013-12-26 | `131226/buytwogetone` | 1 | kept, not rebuilt | 你已经购买件武器可以免费挑选件武器 |
+| 2013-12-26 | `131226/duoduoluochallenge` | 9 | done (duoduoluo) | 很遗憾你挑战失败了使用冰印可以让挑战更轻松！ |
+| 2013-12-26 | `131226/duoduoluorideexp` | 1 | kept, not rebuilt | 开始体验 |
+| 2013-12-26 | `131226/f13fight` | 3 | kept, not rebuilt | 每一点时之力花费1星币 |
+| 2013-12-26 | `131226/wolfmaster` | 2 | kept, not rebuilt | 记得密切关注狼王超进化动向哦！ |
+| 2013-12-26 | `131226/wondertrip` | 4 | kept, not rebuilt | 还有即可点亮 |
+| 2013-12-26 | `131226/yile` | 10 | done (yile) | 你获得1个炎之火种 |
+| 2014-01 | `aresproject/` | 10 | partly served | 赤月亲密度： |
+| 2014-01-02 | `140102/d14` | 4 | kept, not rebuilt | 进化后，D14的等级将变回1级，学习力将被清空哦！我的D |
+| 2014-01-09 | `140109/lightdragonsunyile` | 4 | done (lightdragon) | 伊乐亚比蛋 |
+| 2014-01-09 | `140109/twinmecha` | 2 | done (doublelive, twinmecha) | 剩余回合： |
+| 2014-01-09 | `140109/wingexp` | 2 | kept, not rebuilt | 充值蓝宝石，立即获得酷炫飞行特权！还可获得蓝宝石专属圣王 |
+| 2014-01-16 | `140116/geniusnewstar` | 1 | kept, not rebuilt |  |
+| 2014-01-16 | `140116/twinmecha` | 3 | done (doublelive, twinmecha) | 当前挑战的难度为 |
+| 2014-01-16 | `140116/winterholidaygiftbag` | 1 | kept, not rebuilt | 天苍霜龙大礼包 |
+| 2014-01-16 | `140116/wolfkingsuperevolution` | 5 | kept, not rebuilt | 不用购买 |
+| 2014-01-23 | `140123/doublelive` | 2 | done (doublelive) | 依次挑战空之精魄、炽之精魄、源之精魄集齐3颗精魄即可开启 |
+| 2014-01-28 | `140128/newyearvippay` | 1 | kept, not rebuilt | 百里挑一 |
+| 2014-01-28 | `140128/redbagtree` | 2 | kept, not rebuilt | 随机学习力果 |
+| 2014-02-06 | `140206/dreamdoor` | 4 | kept, not rebuilt | 智慧徽章 |
+| 2014-02-06 | `140206/herocallback` | 2 | kept, not rebuilt | 英雄的召唤 |
+| 2014-02-06 | `140206/preferentialgiftbag` | 1 | kept, not rebuilt | 满99减10星币 |
+| 2014-02-13 | `140213/buysth` | 1 | kept, not rebuilt |  |
+| 2014-02-13 | `140213/weapondiscount` | 1 | files served | 取消选择 |
+| 2014-02-20 | `140220/sixdragonweapon` | 1 | kept, not rebuilt | 斗罗明王套装 |
+| 2014-02-20 | `140220/tianyulingfeng` | 1 | done (tianyulingfeng) | 目前拥有：星币 |
+| 2014-02-27 | `140227/acetemple` | 1 | kept, not rebuilt | 神圣的王牌殿堂撼世降临！ |
+| 2014-02-27 | `140227/hitme` | 1 | kept, not rebuilt | 1.非蓝宝石用户，每天1次抽奖。2.剩余蓝宝石天数30天 |
+| 2014-02-27 | `140227/jiabifamily` | 1 | kept, not rebuilt | 加比是联盟的吉祥亚比哦！它能进化成好多好多种加比，你，全 |
+| 2014-02-27 | `140227/silverwind` | 3 | done (silverwind) | ●战胜夜羽银风即可获得银风亚比蛋●收集银风之力，可以提升 |
+| 2014-03-06 | `140306/eggbuyonegetthree` | 3 | kept, not rebuilt | 霜炎法神 |
+| 2014-03-13 | `140313/effortsmashpot` | 2 | kept, not rebuilt | 疯狂点击鼠标左键获得大量学习力！ |
+| 2014-03-13 | `140313/wayofwarrior` | 18 | kept, not rebuilt | 领主介绍： |
+| 2014-03-20 | `140320/comiccostume` | 1 | kept, not rebuilt | 如何提高相似度：身上拥有的偶像服装越多，相似度越高哦！ |
+| 2014-03-20 | `140320/createworld` | 14 | kept, not rebuilt | 亲爱的小奥拉，创世之战可不是那么轻松的噢！只有与其他小奥 |
+| 2014-03-20 | `140320/guangyifinal` | 5 | kept, not rebuilt | 光翼对决即将开始，请耐心等待... |
+| 2014-03-20 | `140320/magicprayhouse` | 1 | kept, not rebuilt | 恭喜你许愿成功！ |
+| 2014-04 | `kingepic/` | 2 | kept, not rebuilt | 虎跃是极昼之地诞生的光明之王。他的箭矢带有世界上最耀眼的 |
+| 2014-04-03 | `140403/machinecorplekuleku` | 4 | done (macross) | 机械战警乐酷乐酷是个快乐的时空警察。 |
+| 2014-04-03 | `140403/mazypass` | 6 | done (macross) | 你确定要离开吗？现在离开，不能获得更多奖励哦！ |
+| 2014-04-10 | `140410/liekongfeinuo` | 7 | done (macross) | 裂空菲洛拥有转换空间的能力，当不同空间轮转时，它的力量不 |
+| 2014-04-10 | `140410/stormdragon` | 3 | kept, not rebuilt | 通过每关均可获得风暴龙专属装备！全通之后华丽开启免费打造 |
+| 2014-04-17 | `140417/blackdragonsuperevolution` | 8 | kept, not rebuilt | 风暴龙，我们的争斗将永无休止！ |
+| 2014-04-17 | `140417/lightshadowrisk` | 2 | files served | 要穿越了啊！ |
+| 2014-04-24 | `140424/diyeqina` | 5 | done (macross) | 帝夜奇纳会提升自己的攻击、命中、闪避和速度等级，还有概率 |
+| 2014-04-24 | `140424/shadowbox` | 3 | done (macross) | 奇纳和菲洛被困在了暗影时盘里面，无法出去了！ |
+| 2014-04-24 | `140424/yanfeng` | 1 | kept, not rebuilt | 使用星币可以直接通过当前的挑战哦！你愿意使用星币通过挑战 |
+| 2014-04-30 | `140430/aienprince` | 4 | done (holyarea) |  |
+| 2014-05-09 | `140509/aynevolution` | 4 | done (holyarea) | 极影艾恩在与暗之魔战斗期间，力量突然消失了。 |
+| 2014-05-09 | `140509/haoda` | 9 | done (holyarea) | 完成斗士豪达的冒险之旅，依次完成奥拉奇遇、圣光血脉、迷城 |
+| 2014-05-09 | `140509/pandadrpray` | 5 | done (holyarea) | 跳过动画 |
+| 2014-05-09 | `140509/roomescape` | 3 | done (holyarea) |  |
+| 2014-05-16 | `140516/ae` | 3 | done (holyarea) | 十分常见 |
+| 2014-05-16 | `140516/preciouscave` | 7 | done (holyarea) |  |
+| 2014-05-16 | `140516/whalefight` | 7 | done (holyarea) | 跳过动画 |
+| 2014-05-23 | `140523/adventureofsnowland` | 2 | done (holyarea) | 雪冰晶数： |
+| 2014-05-23 | `140523/holyspacelist` | 1 | kept, not rebuilt | 圣域时代降临！战斗星域各区域每隔30分钟将会更换圣域力量 |
+| 2014-05-23 | `140523/hrae` | 6 | done (hrae) | 辉刃艾恩能提升自己的双防、攻击和速度，还能在提升的同时反 |
+| 2014-05-23 | `140523/liepo` | 4 | done (holyarea) | 收集进度： |
+| 2014-05-23 | `140523/shengyujiandi` | 7 | done (shengyujiandi) | 斗士豪达 |
+| 2014-05-30 | `140530/holymelee` | 4 | done (holymelee) | 本场积分 |
+| 2014-05-30 | `140530/qilingwang` | 3 | kept, not rebuilt | 跳过动画 |
+| 2014-05-30 | `140530/qilingwangevolution` | 6 | kept, not rebuilt | 获得奇灵王 |
+| 2014-05-30 | `140530/xinghuiend` | 3 | kept, not rebuilt | 全国总决赛 |
+| 2014-06-06 | `140606/blackjump` | 3 | done (deepsea) | 今日剩余次数：XX |
+| 2014-06-13 | `140613/ballballxiaohei` | 3 | done (deepsea) | 本日剩余次数： |
+| 2014-06-20 | `140620/aotiansuperheti` | 4 | done (aotiansuper) | 今天可挑战次数：&nbsp;&nbsp;次 |
+| 2014-06-20 | `140620/numbermaze` | 3 | done (deepsea) |  |
+| 2014-06-27 | `140627/spacetimedragon` | 2 | files served | 恭喜战胜时空巨龙！快使用至尊秘籍让你的时空巨龙1秒变最强 |
+| 2014-06-27 | `140627/xialuoke` | 2 | files served | 进行修行提高夏洛克的实力，通过3个守关者的考验，带走夏洛 |
+| 2014-07-04 | `140704/greedwolfstar` | 13 | done (apocstars) | “收集力量”可以让小贪狼收集贪狼星之力，使用可强化贪狼的 |
+| 2014-07-11 | `140711/sevenstar` | 14 | client only (all.sh) | 本次训练获得分数： |
+| 2014-07-18 | `140718/meizi` | 3 | done (meizi) | 机关能量 |
+| 2014-07-18 | `140718/sevenstar2` | 13 | client only (all.sh) | “收集力量”可以让禄存收集禄存之力，使用可强化禄存的能力 |
+| 2014-07-25 | `140725/ultimateyile` | 11 | kept, not rebuilt | 一键究极龙魂觉醒 |
+| 2014-08-08 | `140808/finalwhitetiger` | 5 | client only (LaterCustomLoader) |  |
+| 2014-08-08 | `140808/protectwhitekingpalace` | 2 | files served | 你的首宠将在副本中加入白皇战队 |
+| 2014-08-08 | `140808/sevenstar3` | 13 | client only (all.sh) | 最强特攻能够突破一切幻境！前往幻境试炼，突破潜能获得文曲 |
+| 2014-08-08 | `140808/tianqisihuang` | 1 | done (sihuang) | 获得对应的天启四皇和究极四灵兽，即可获得对应的天启服装！ |
+| 2014-08-08 | `140808/whitekingchallenge` | 7 | client only (ScenePatches) | 一键获得白皇亚比蛋优惠价星币共优惠了星币！确定要购买么？ |
+| 2014-08-15 | `140815/dragonsoulexpmaze` | 7 | done (dragonmaze) | 题目一：要赢对手 |
+| 2014-08-22 | `140822/dragonkingchallenge` | 6 | done (sihuang) | 40级以上，龙皇可以在战斗中进行战斗变身，变身后能力大幅 |
+| 2014-08-22 | `140822/sevenstar4` | 13 | client only (RotateHelper) | 最强特防能够抵挡一切特攻！前往斗魂试炼，突破潜能获得廉贞 |
+| 2014-08-22 | `140822/ultimatebluedragon` | 11 | done (sihuang) | 一键究极进化需要星币确定要购买么？ |
+| 2014-08-29 | `140829/relivegodforcemoon` | 9 | done (relivemoon) | 为神武月而战 |
+| 2014-09-12 | `140912/rosefinchsuperevolutionfight` | 11 | done (sihuang) |  |
+| 2014-09-12 | `140912/sevenstar5` | 13 | client only (all.sh) | 最强体力能够承受更多的伤害！前往复原试炼，突破潜能获得武 |
+| 2014-09-12 | `140912/undeadbird` | 9 | done (sihuang) | 40级以上，雀皇紫辰可以在战斗中进行战斗变身，变身后能力 |
+| 2014-09-26 | `140926/sevenstar6` | 13 | done (apocstars) | 进入奥拉星失败，请重试。 |
+| 2014-09-26 | `140926/superturtle` | 9 | done (sihuang) |  |
+| 2014-09-26 | `140926/xhtz` | 8 | done (sihuang) | 玄皇耀凌 |
+| 2014-09-30 | `140930/tiantiankingroad` | 12 | kept, not rebuilt | 天启幻灵护盾 |
+| 2014-10-10 | `141010/kingroadfinalseal` | 2 | kept, not rebuilt | 现在放弃的话，大家的努力就白费了！你确定要放弃吗？ |
+| 2014-10-17 | `141017/daydayevolution` | 2 | kept, not rebuilt | 通过战斗或者收集灵力，都可以注入究极能量，能量全满即可进 |
+| 2014-10-24 | `141024/rebornstarmoment` | 3 | done (rebornstar) | 通过收集灵力获得星之魂，可以复活并获得星瞬！通过击退敌人 |
+| 2014-10-31 | `141031/jiujitiantian` | 14 | done (battle, jiujitiantian, tally) |  |
+| 2014-11-28 | `141128/chaosdragon` | 3 | kept, not rebuilt | 究极进化能量： |
+
 ## Known gaps
 
 
 - With other players (联机模式, docs/MULTIPLAYER.md): 好友, 组队 (its 2010 menu and
   windows), 组队挑战 (a team's battles, 副本 and 时空隧道), visiting homes, chat, 射击,
-  亚比对战 and mods together work; trading does not. 师徒, 战队 and 兵团 are left out of the revival.
+  亚比对战 and mods together work; trading does not. 师徒, 战队 and 兵团 are left out of the revival (their
+  files are kept in game/ for later: see [Time-limited activities before 超系](#time-limited-activities-before-超系)).
 - Daily tasks, the NPC guide.
 - Most time-limited activities of 2012–13 (their panels show
-  这个功能还在修复中). Not recovered, their files lost: the 四灵兽挑战 (only later re-runs
-  of 2013–15 survive: its file is the September 2013 one) and 终极神殿's 终极试炼塔; 黑炎龙 (January 2013: only a 2015 panel
-  much changed survives, and 夜影之渊's button for it is lost). The titles some activities gave (修罗终结者,
+  这个功能还在修复中). Not recovered, their files lost: 终极神殿's 终极试炼塔. The titles some activities gave (修罗终结者,
   奇灵王者, 镇蜀大将军) are not kept.
 - The other activities of the areas of 2013–14 (天启神界's 冰魄灵白虎, whose challenge panels are lost, 守护白皇宫殿; 深海秘境's 夏洛克自我突破, whose 修行 game (gameJumpJumpJump) is lost …): their panels are in game/ (every file of theirs
   the CDN still serves), their server is not rebuilt yet; their tiles say 这个功能还在修复中. 轰鸣道馆's copy
@@ -1899,7 +2566,8 @@ and one may take all three.
   小心！桃乐丝！'s 宝箱 give none of its clothes and furniture (桃桃蝴蝶, 皮鞋, 小狗, 安睡车) nor 学习力果实.
 - The time-limited activities of the rooms of January 2013 that are still marked 这个功能还在修复中;
   光翼联盟's other tiles (activities of 2014) and its two 公会 (the later 职业 services).
-- The 冒险协会's and 动物协会's 悬赏 cards and all but one of the 酷玩协会's (their files are lost); the 协会's
+- The 冒险协会's and 酷玩协会's 悬赏 cards but one: their files survive on the live CDN (occupation/taskpanel1res1–40,
+  taskpanel2res1–33, 2012; kept in game/ for later), what each asks and gives is not rebuilt yet; the 动物协会's are lost; the 协会's
   打工 (userwork/userworkservice and its talks survive, but not its films, userwork/workres, nor what it paid;
   the menu choices of three of its four NPCs are lost too); the
   亚比协会's 秘籍 (its room's button lies below the stage in the January 2013 file), 星际兑换机, 星际航线,

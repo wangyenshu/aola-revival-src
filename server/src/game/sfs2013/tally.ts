@@ -12,6 +12,11 @@
 //   evfruit              a 学习力果实 eaten (MaterialExtension 14_12)
 //   tower:<floor>        a 亚比 of the 时空隧道 beaten on that floor alone; ttower:<floor> in the team
 //                        tunnel (battle.ts)
+//   towerclear           a floor of the 时空隧道 passed alone, its last 亚比 beaten (battle.ts)
+//   cube                 a 亚比 of the 魔方迷宫 beaten (magiccube.ts)
+//   beat:<race>          a wild 亚比 of that species beaten in its room (battle.ts)
+//   beatin:<room>        a wild 亚比 beaten in that room (battle.ts; 究极天天's 场景亚比: jiujitiantian.ts)
+//   zoo:<race>           an animal caught in 动物捕捉 (zoo.ts)
 //   fb:<id>:<mode>       a 副本 run finished (fb_4), any rating; fbsss:<id>:<mode> with SSS
 // The 守护者 and the 星际寻宝 have their own counts (bossWins, by name: battle.ts).
 
@@ -22,13 +27,41 @@ export interface TallyOwner {
 /** The 经验分配器's amounts counted (the 亚比协会's tasks: 分配1次经验, 一次分配2000/5000/8000以上经验). */
 export const EXP_MARKS = [1, 2000, 5000, 8000];
 
-/** Mini games whose points are counted from a mark on (game:<name>:<mark>): the 酷玩协会's 悬赏 card 27, 路比跳音符 5000分. */
-export const GAME_MARKS: Record<string, number[]> = { gameLubiJump: [5000] };
+/**
+ * Mini games whose points are counted from a mark on (game:<name>:<mark>): the 酷玩协会's 悬赏 card 27,
+ * 路比跳音符 5000分; 海盗王的试炼's 初级试炼 (hdwdsl.ts), 斑比向前冲 800分 and 海灵灵大作战 500分.
+ */
+export const GAME_MARKS: Record<string, number[]> = { gameLubiJump: [5000], gameNinjaRush: [800], gameHungryMonster: [500] };
 
 /** A mini game ended with `points`: counted, and by the marks of its own reached. */
 export function tallyGame(o: object, game: string, points: number): void {
   tally(o, "game");
+  tallyMarks(o, game, points);
+}
+
+/** The marks of a game's own `points` reached (a game that is not counted as one played: 斑比向前冲). */
+export function tallyMarks(o: object, game: string, points: number): void {
   for (const m of GAME_MARKS[game] ?? []) if (points >= m) tally(o, `game:${game}:${m}`);
+}
+
+/** A message to the player: [command, body] (battle.ts Msg). */
+type Told = [string, Record<string, unknown>];
+const WATCHERS = new WeakMap<object, ((o: object, key: string) => Told[])[]>();
+
+/**
+ * An activity that tells the player at once when one of their counts grows (海盗王的试炼's 时空隧道
+ * floors, 魔方迷宫 wins and 狗狗之家 dogs: hdwdsl.ts): what it says, by the world it is installed in.
+ */
+export function watchTally(world: object, fn: (o: object, key: string) => Told[]): void {
+  const list = WATCHERS.get(world) ?? [];
+  list.push(fn);
+  WATCHERS.set(world, list);
+}
+
+/** One more of key, and what the world's watchers tell the player of it. */
+export function tallyTold(world: object, o: object, key: string): Told[] {
+  tally(o, key);
+  return (WATCHERS.get(world) ?? []).flatMap((fn) => fn(o, key));
 }
 
 /** One more (or n more) of key. */

@@ -162,6 +162,20 @@ function skillsFor(t: PetTables, race: number, level: number): PetSkill[] {
   return names.slice(0, n).map((name, i) => ({ id: race * 100 + i + 1, name, pp: 20, max: 20 }));
 }
 
+/**
+ * Individual values (0–62) that make each 天赋 the client shows (GeniusHelper: a stat's stars by its value,
+ * ≤10 one … >50 five; the 天赋 by their total: 一无是处 … 王者无敌), for the activities that raise or lend a
+ * 亚比 of a 天赋 (pirateking.ts, rebornstar.ts).
+ */
+export const GENIUS_IV: number[][] = [
+  [5, 5, 5, 5, 5, 5],
+  [15, 15, 15, 15, 15, 15],
+  [25, 25, 25, 25, 25, 25],
+  [40, 40, 40, 40, 40, 40],
+  [55, 55, 55, 55, 40, 40],
+  [62, 62, 62, 62, 62, 62],
+];
+
 function randomIv(): number[] {
   return Array.from({ length: 6 }, () => Math.floor(Math.random() * (MAX_IV + 1)));
 }
@@ -678,6 +692,19 @@ export function installPets(world: World, deps: PetDeps): void {
     }
     await deps.save(o);
     ctx.reply({ ok: 1 });
+  });
+
+  // PetClient3.checkHavePets (a later API: the panels of 双生进化, doublelive.ts): PetExtension2 54e_6 {rid:
+  // "1893,1902"} -> {res: "1,0"}, whether the player has a 亚比 of each species (the bag or the 亚比仓库).
+  world.xt(`PetExtension2.54e_6`, async (ctx) => {
+    const o = await deps.load(ctx);
+    const all = [...list(o), ...(o.storage ?? [])];
+    const res = String(ctx.params.rid ?? "")
+      .split(",")
+      .filter((x) => x !== "")
+      .map((x) => (all.some((p) => p.race === Number(x)) ? 1 : 0))
+      .join(",");
+    ctx.reply({ res }, "54e_6");
   });
 
   // The following 亚比 (PetClient2, "PetExtension"): 54_8 {pi} lets one follow,

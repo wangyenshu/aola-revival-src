@@ -135,6 +135,9 @@ package mmo.play
    import mmo.loader.scheduler.ResLater;
    import mmo.loader.scheduler.ResParams;
    import mmo.common.material.MaterialResultDialogHelper;
+   import mmo.framework.comm.PetClient3;
+   import mmo.common.RangeUtil;
+   import mmo.play.petfight.SocketListenPetFightContext;
 
    /**
     * REBUILT. Links the rebuilt scene engine (mmo.play.*) into play.swf, which
@@ -211,6 +214,12 @@ package mmo.play
          // 永夜三巨头's IPetRingFunctionPermit (LaterServices).
          var r75:LaterFunctionPermit;
          var r76:LaterNotifyService;
+         // 双生进化's (January 2014): the later PetClient3 (checkHavePets).
+         var r77:PetClient3;
+         // 擎空's 双生机甲's (January 2014) RangeUtil.
+         var r78:RangeUtil;
+         // 奥天超合体's (June 2014) fights.
+         var r79:SocketListenPetFightContext;
       }
    }
 }

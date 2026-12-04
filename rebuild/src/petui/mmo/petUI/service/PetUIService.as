@@ -85,14 +85,14 @@ package mmo.petUI.service
        * The later choice of several (辉刃艾恩's 神兵合体: an 艾恩 and a 烈魄; FilterParam: the filter, at most
        * and at least): one at a time in the era's chooser, each among those the filter lets in and not yet
        * chosen; SELECTPANEL_OK's params.pbiAry the chosen once there are as many as asked (min), 取消 at any
-       * point SELECTPANEL_CLOSE.
+       * point SELECTPANEL_CLOSE. 双生合体's (burnsky, SelectPetHandler) passes two more, null: taken and left.
        */
-      later function showCommonPetSelectPanel(param1:FilterParam):Sprite
+      later function showCommonPetSelectPanel(param1:FilterParam, ... rest):Sprite
       {
          return chooseSeveral(param1);
       }
 
-      public function showCommonPetSelectPanel(param1:FilterParam):Sprite
+      public function showCommonPetSelectPanel(param1:FilterParam, ... rest):Sprite
       {
          return chooseSeveral(param1);
       }

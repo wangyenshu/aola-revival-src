@@ -14,7 +14,7 @@
 // quest's last foe two more), are not caught, and only while their quest is being done.
 
 import type { World } from "./server.ts";
-import { addActFight, type ActFight } from "./battle.ts";
+import { addActFight, type ActFight, type ActFightSpec } from "./battle.ts";
 import { isDoing, type TaskOwner } from "./tasks.ts";
 import type { PetOwner } from "./pets.ts";
 
@@ -131,11 +131,22 @@ export function teamFight(o: PetOwner, team: NpcTeam | undefined): ActFight | st
   return { race: lead, level, team: rest.map((race) => ({ race, level: teamLevel(o) })) };
 }
 
+const ACT_TEAMS = new WeakMap<World, Map<number, ActFightSpec>>();
+
+/** A team of FIGHT_WITH_NPC_TEAM an activity fights, not a quest (海盗王的试炼's 46 and 47: hdwdsl.ts). */
+export function addNpcTeam(world: World, n: number, spec: ActFightSpec): void {
+  const teams = ACT_TEAMS.get(world) ?? new Map<number, ActFightSpec>();
+  teams.set(n, spec);
+  ACT_TEAMS.set(world, teams);
+}
+
 export function installQuestFights(world: World): void {
-  addActFight(world, FIGHT_WITH_NPC_TEAM, (ctx, o) => {
+  addActFight(world, FIGHT_WITH_NPC_TEAM, (ctx, o, t) => {
     // task1427 names no team: 念's, the only one fought so.
     const asked = ctx.params.npc ?? ctx.params.id;
     const n = asked === undefined || asked === "" ? 1 : Number(asked) | 0;
+    const act = ACT_TEAMS.get(world)?.get(n);
+    if (act) return act(ctx, o, t);
     return teamFight(o, Object.hasOwn(NPC_TEAMS, n) ? NPC_TEAMS[n] : undefined);
   });
   addActFight(world, FIGHT_TYPE_48, (ctx, o) => {

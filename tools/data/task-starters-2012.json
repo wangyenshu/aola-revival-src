@@ -1,14 +1,18 @@
 {
  "_doc": [
-  "Starters of the 幻龙星系 quests of the January 2013 client (云端王国, 大地迷城, 海洋幻境, 白夜山), which the",
-  "later task/taskdefines keeps with their steps and panels but without TaskStarter rows (and whose rows of the later",
-  "scene table tconfig are commented out; tools/gen_tasks.py reads those). The 18 first quests are the ones the era",
-  "galaxy panels name (scene/cloudstartaskfinishpanel, activityres/mysticearth|mysticocean/*taskpanel,",
-  "taskres/whitenight/whitenighttaskpanel of 2013-01-24); 3362 (whitenight3, resources of 2013-02-07, not in the",
-  "25 January manifest) came after and is left out. RECONSTRUCTED: the names (the planet and the quest's first room;",
-  "the panels draw the real titles as pictures), the pre-tasks (each planet a chain from the newbie quest 150, as the",
-  "other planets' first quests start), type 11 / online 1 / line 1 as the 2012 story quests have, and the areas",
-  "40-43 (unused by any other quest). 'opened' is the week the galaxy panel gives the quest's room."
+  "Starters of the 幻龙星系 quests of the January 2013 client (云端王国, 大地迷城, 海洋幻境, 白夜山), which the later task/taskdefines",
+  "keeps with their steps and panels but without TaskStarter rows (and whose rows of the later scene table tconfig are",
+  "commented out; tools/gen_tasks.py reads those). The 18 first quests are the ones the era galaxy panels name",
+  "(scene/cloudstartaskfinishpanel, activityres/mysticearth|mysticocean/*taskpanel,",
+  "taskres/whitenight/whitenighttaskpanel of 2013-01-24); the 19th, 3362 (白夜山's last, in 夜影之渊 whitenight3), is the one",
+  "that panel names for its fourth room: its films are of 2013-01-24 (but one of 2013-02-07), its script the upload of",
+  "2015, and it was not in the 25 January manifest (it opened after). RECONSTRUCTED: the names (the planet and the",
+  "quest's first room; the panels draw the real titles as pictures), the pre-tasks (each planet a chain from the",
+  "newbie quest 150, as the other planets' first quests start), type 11 / online 1 / line 1 as the 2012 story quests",
+  "have, and the areas 40-43 (unused by any other quest). 'opened' is the week the galaxy panel gives the quest's",
+  "room.",
+  "'te': scene table rows the later tconfig lost (RECONSTRUCTED): 3362's last step, 司令官's in 指挥中心, as the",
+  "other story quests that end there have a maintown2 row (3448's 3456,3457)."
  ],
  "starters": {
   "3022": {
@@ -231,6 +235,30 @@
    "area": 43,
    "room": "whitenight2",
    "opened": "2013-01-24"
+  },
+  "3362": {
+   "type": 11,
+   "ext": "3346",
+   "pre": [
+    3346
+   ],
+   "online": 1,
+   "name": "白夜山·夜影之渊",
+   "line": 1,
+   "area": 43,
+   "room": "whitenight3",
+   "opened": "2013-01-31"
   }
- }
+ },
+ "te": [
+  {
+   "scene": "maintown2",
+   "file": "taskext/task3362",
+   "cls": "mmo.task3362.Task3362Service",
+   "taskIds": [
+    3373
+   ],
+   "starterIds": []
+  }
+ ]
 }

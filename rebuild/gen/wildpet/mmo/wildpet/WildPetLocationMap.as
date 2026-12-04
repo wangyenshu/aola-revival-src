@@ -73,6 +73,10 @@ package mmo.wildpet
          m["inventisland3"] = [new Point(200,300), new Point(200,400), new Point(400,430), new Point(600,450), new Point(800,350)];
          m["inventisland4"] = [new Point(220,130), new Point(220,220), new Point(380,400), new Point(640,400), new Point(750,250)];
          m["inventisland5"] = [new Point(130,280), new Point(800,260), new Point(360,400), new Point(580,390), new Point(470,470)];
+         m["jiujitiantianfb0"] = [new Point(69,338), new Point(383,388), new Point(274,497), new Point(50,477)];
+         m["jiujitiantianfb2"] = [new Point(97,363), new Point(165,400), new Point(321,491), new Point(193,268)];
+         m["jiujitiantianfb3"] = [new Point(183,529), new Point(420,540), new Point(495,427), new Point(790,537)];
+         m["jiujitiantianfb4"] = [new Point(250,422), new Point(636,350), new Point(728,483), new Point(426,485)];
          m["knightstar1"] = [new Point(485,455), new Point(600,455), new Point(720,450), new Point(800,390), new Point(685,355)];
          m["leiming1"] = [new Point(230,250), new Point(360,200), new Point(300,420), new Point(480,450), new Point(590,400)];
          m["leiming2"] = [new Point(210,350), new Point(210,400), new Point(540,250), new Point(540,400), new Point(400,420)];
@@ -80,6 +84,7 @@ package mmo.wildpet
          m["leiming4"] = [new Point(270,400), new Point(420,430), new Point(560,400), new Point(690,380), new Point(760,260)];
          m["magicstar1"] = [new Point(300,330), new Point(395,360), new Point(515,345), new Point(610,335), new Point(610,288)];
          m["magicstar3"] = [new Point(325,315), new Point(325,465), new Point(405,465), new Point(300,380)];
+         m["majicorsair0"] = [new Point(400,283), new Point(290,302), new Point(346,409), new Point(492,426)];
          m["mantenxiagu1"] = [new Point(214,370), new Point(503,447), new Point(711,430), new Point(530,475), new Point(762,339)];
          m["mantenxiagu2"] = [new Point(300,360), new Point(450,340), new Point(700,400), new Point(730,200), new Point(600,90)];
          m["musicstar1"] = [new Point(310,450), new Point(660,415), new Point(750,430), new Point(190,460), new Point(390,350)];

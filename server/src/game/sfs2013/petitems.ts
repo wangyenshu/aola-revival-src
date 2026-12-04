@@ -17,6 +17,7 @@
 import type { World, XtContext } from "./server.ts";
 import { APOC_SKILL_STONES } from "./apocstars.ts";
 import { LEAGUE_SKILL_STONES } from "./leaguechallenge.ts";
+import { LSG_SKILL_STONES } from "./lingshou.ts";
 import { rebornAs } from "./superevo.ts";
 import { inFight } from "./fighting.ts";
 import { expToNext, learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
@@ -110,6 +111,8 @@ const SKILL_STONES: Record<number, [number, number, number]> = {
   ...APOC_SKILL_STONES,
   // 联盟挑战回归's (December 2013; the later PetStoneData, leaguechallenge.ts): 永夜轮舞曲, 七重天堂.
   ...LEAGUE_SKILL_STONES,
+  // 灵兽宫主's (March 2013; the later PetStoneData, lingshou.ts): 苍穹瞬光.
+  ...LSG_SKILL_STONES,
 };
 
 /** Every item this file knows (the 道具 page shows the bag's items of types 5 and 7). */

@@ -17,12 +17,25 @@
 // March 2012): PetExtension2 54e_1 {pid, t: 1} -> {res: 0, pid, raceId}: the first 亚比, 尤亚 (726) at
 // Lv40 or more, and 40 高级冰宫奖章 make 尤莱亚 (249) at Lv1 (“进化后等级将变回1级”).
 //
+// 时空隧道 (its 星耀 and 月耀): SynthesizeExtension 57_2 {fi, num: 1} -> {res} 1 done, 3 had already (a suit
+// or a part of it) or the most one may have, 6 had the suit (StarExchangePanel's word for it too). Both of the
+// tunnel's panels send it: the exchange of both (spacetime/spacetimeexchange of April 2012, SpaceTimeExchange-
+// PanelNew, its needResMatch and bonusMatch) and 星耀's own (spacetime/spacetimepanel, StarExchangePanel, through
+// SpacetimeClient.trade: 21 and 22, the same):
+//   21  6 星耀碎片 (112): 星耀套装 (195–198)        22  1 星耀碎片: 中级亚比球 (67)
+//   23  6 月耀碎片 (111): 月耀套装 (199–202)        24  1 月耀碎片: 高级亚比球 (68)
+//   292 3 时空碎片 (518): 800 经验 (the first 亚比)  293 3 时空碎片: 400 晶币
+//   301–305 16, 8, 20, 6, 12 时空碎片: the 刀锋套装's 紫色锋刃头盔, 紫灵短发, 重型锋灵盔甲, 紫灵长裤, 锋刃紫靴 (1374–1378)
+//   306 16 时空碎片: 小冰铠亚比蛋 (898)
+// The 碎片 are the tunnel's (battle.ts: its BOSS厅's chests).
+//
 // The 2012 server is lost: the level of the 亚比 given (Lv1, as 尤莱亚 comes back) is RECONSTRUCTED.
 
-import type { Msg } from "./battle.ts";
+import { gainExp, type Msg } from "./battle.ts";
 import { inFight } from "./fighting.ts";
 import { learntFor, skillOf, speciesOf, statsOf, followVar, type PetRecord, type PetTables } from "./pets.ts";
 import { skillsAt } from "./pmdata.ts";
+import { eggNow } from "./sevenstar.ts";
 import type { World, XtContext } from "./server.ts";
 
 export const ITEM = "2";
@@ -71,11 +84,30 @@ export const FB_EXCHANGES: Record<number, { type: 0 | 102; id: number; need: [nu
   82: { type: 102, id: 406, need: [[312, 30]] },
 };
 
+/** 时空隧道: exchange id -> its 碎片 [item, count] and what it brings (MaterialTypes: 0 clothes, 2 item, 100 晶币, 101 经验, 102 亚比蛋). */
+export const TUNNEL_EXCHANGES: Record<number, { need: [number, number]; give: [0 | 2 | 100 | 101 | 102, number, number][] }> = {
+  21: { need: [112, 6], give: [[0, 195, 1], [0, 196, 1], [0, 197, 1], [0, 198, 1]] },
+  22: { need: [112, 1], give: [[2, 67, 1]] },
+  23: { need: [111, 6], give: [[0, 199, 1], [0, 200, 1], [0, 201, 1], [0, 202, 1]] },
+  24: { need: [111, 1], give: [[2, 68, 1]] },
+  292: { need: [518, 3], give: [[101, 0, 800]] },
+  293: { need: [518, 3], give: [[100, 0, 400]] },
+  301: { need: [518, 16], give: [[0, 1374, 1]] },
+  302: { need: [518, 8], give: [[0, 1375, 1]] },
+  303: { need: [518, 20], give: [[0, 1376, 1]] },
+  304: { need: [518, 6], give: [[0, 1377, 1]] },
+  305: { need: [518, 12], give: [[0, 1378, 1]] },
+  306: { need: [518, 16], give: [[102, 898, 1]] },
+};
+/** The most of an item one may have (library/materialdata: the 亚比球 9999). */
+const ITEM_MOST = 9999;
+
 /** 尤亚's evolution (幻影冰宫's panel). */
 export const YOUYA_EVOLUTION = { from: 726, to: 249, level: 40, item: 250, count: 40 };
 
 export interface ExchangeOwner {
   pets?: PetRecord[];
+  score?: number;
   items?: Record<string, Record<string, number>>;
   followPet?: number;
   vip?: boolean;
@@ -152,6 +184,33 @@ export function installExchanges<O extends ExchangeOwner>(world: World, deps: Ex
     await deps.save(o);
     send(ctx, msgs);
     ctx.reply({ res: 1, id }, "57_8");
+  });
+
+  world.xt("SynthesizeExtension.57_2", async (ctx) => {
+    const x = TUNNEL_EXCHANGES[Number(ctx.params.fi) | 0];
+    if (!x) return ctx.reply({ res: 0 }, "57_2");
+    const o = await deps.load(ctx);
+    const clothes = x.give.filter(([type]) => type === 0);
+    if (clothes.some(([, id]) => bag(o, CLOTHES)[String(id)])) return ctx.reply({ res: clothes.length > 1 ? 6 : 3 }, "57_2");
+    if (x.give.some(([type, id, n]) => type === 2 && (bag(o)[String(id)] ?? 0) + n > ITEM_MOST)) return ctx.reply({ res: 3 }, "57_2");
+    if (!enough(o, [x.need])) return ctx.reply({ res: 0 }, "57_2");
+    const msgs = take(o, [x.need]);
+    for (const [type, id, n] of x.give) {
+      if (type === 0 || type === 2) {
+        const b = bag(o, String(type));
+        b[String(id)] = (b[String(id)] ?? 0) + n;
+        msgs.push(["onAmountUpdated", { amount: `${type}_${id}_0_${n}` }]);
+      } else if (type === 100) {
+        o.score = (o.score ?? 0) + n;
+        msgs.push(["onScoreUpdated", { score: o.score }]);
+      } else if (type === 101) {
+        const pet = o.pets?.[0];
+        if (pet && pet.level < 100) msgs.push(...gainExp(await deps.tables(), pet, n).msgs);
+      } else msgs.push(...eggNow(o, id));
+    }
+    await deps.save(o);
+    send(ctx, msgs);
+    ctx.reply({ res: 1 }, "57_2");
   });
 
   const evolution = world.handlers?.get("PetExtension2.54e_1");
