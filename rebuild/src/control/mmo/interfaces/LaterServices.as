@@ -18,6 +18,16 @@ package mmo.interfaces
    import mmo.interfaces.pet.fight.LaterFunctionPermit;
    import mmo.interfaces.share.LaterShare;
    import mmo.interfaces.share.LaterShareService;
+   import flash.utils.getQualifiedClassName;
+   import mmo.interfaces.herotower.IHeroTowerService;
+   import mmo.interfaces.battletower.IBattleTowerService;
+   import mmo.interfaces.pet.petpackage.IPetPackageService;
+   import mmo.interfaces.alliance.alliance.service.IAllianceService;
+   import mmo.interfaces.alliance.occupation.service.IAllianceOccupationService;
+   import mmo.revival.alliance.LaterAlliance;
+   import mmo.revival.alliance.LaterAllianceOccupation;
+   import mmo.loader.LoadingSpriteType;
+   import mmo.loader.SimpleCustomLoader;
 
    /**
     * REVIVAL. The 2013 ServiceContainer for later panels that ask it for a service of a later
@@ -28,7 +38,8 @@ package mmo.interfaces
     * ICorpsPanelService: LaterBossSeason and LaterCorps, 雷霆挑战's and 万钧挑战's through LaterHub;
     * IPetRingFunctionPermit: LaterFunctionPermit, 永夜三巨头's; LaterNotifyService, for the later INotifyService
     * renamed LaterNotify in 炼狱战狮's panel; LaterShareService, for the later IShareService renamed
-    * LaterShare in 究极天天's; IDailyQueue: LaterDailyQueue, its later getCommandData for 伊乐's 六龙试炼) and the
+    * LaterShare in 究极天天's; IDailyQueue: LaterDailyQueue, its later getCommandData for 伊乐's 六龙试炼;
+    * IAllianceService and IAllianceOccupationService: LaterAlliance and LaterAllianceOccupation, 光翼联盟's) and the
     * 2013 container's for every other.
     */
    public class LaterServices
@@ -43,7 +54,23 @@ package mmo.interfaces
          if (value === LaterNotify) return LaterNotifyService.instance;
          if (value === LaterShare) return LaterShareService.instance;
          if (value === IDailyQueue) return LaterDailyQueue.instance;
+         if (value === IAllianceService) return LaterAlliance.instance;
+         if (value === IAllianceOccupationService) return LaterAllianceOccupation.instance;
          return null;
+      }
+
+      /** Later services of a module of their own: interface -> [module, class]. */
+      private static const MODULES:Object = {
+         "mmo.interfaces.herotower::IHeroTowerService": ["herotower/herotowerservice", "mmo.herotower.HeroTowerService"],
+         "mmo.interfaces.battletower::IBattleTowerService": ["battletower/battletowerservice", "mmo.battletower.BattleTowerService"],
+         "mmo.interfaces.weapontower::IWeaponTowerService": ["weapontower/weapontowerservice", "mmo.weapontower.WeaponTowerService"]
+      };
+      private static var modules:Object = {};
+
+      private static function moduleOf(value:*):Array
+      {
+         if (!(value is Class)) return null;
+         return MODULES[getQualifiedClassName(value)] as Array;
       }
 
       public static function get instance():ServiceContainer
@@ -53,12 +80,31 @@ package mmo.interfaces
 
       public static function getService(value:*, params:Object = null):*
       {
+         var m:Array = moduleOf(value);
+         if (m != null) return modules[m[0]];
+         if (value === IPetPackageService) return ServiceContainer.getService("PetPackage", params);
          var s:* = own(value);
          return s != null ? s : ServiceContainer.getService(value, params);
       }
 
       public static function tryGetService(value:*, callback:Function = null, thisObj:* = null, params:Object = null):*
       {
+         var m:Array = moduleOf(value);
+         if (m != null)
+         {
+            if (modules[m[0]] != null)
+            {
+               if (callback != null) callback.apply(thisObj, [modules[m[0]], params]);
+               return modules[m[0]];
+            }
+            SimpleCustomLoader.loadSingleResource(m[0], m[1], LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(svc:*):void
+            {
+               modules[m[0]] = svc;
+               if (callback != null) callback.apply(thisObj, [svc, params]);
+            });
+            return null;
+         }
+         if (value === IPetPackageService) return ServiceContainer.tryGetService("PetPackage", callback, thisObj, params);
          var s:* = own(value);
          if (s == null) return ServiceContainer.tryGetService(value, callback, thisObj, params);
          if (callback != null) callback.apply(thisObj, [s, params]);

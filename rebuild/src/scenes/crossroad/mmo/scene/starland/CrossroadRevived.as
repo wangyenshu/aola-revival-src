@@ -62,6 +62,7 @@ package mmo.scene.starland
          addInitLocation("fromloveassociation", new Point(275, 475));
          addInitLocation("fromecologicalpark", new Point(388, 265));
          addInitLocation("fromamusementpark", new Point(630, 400));
+         addInitLocation("fromkapaidaren", new Point(595, 340));
       }
 
       override protected function onJoinRoom():void
@@ -80,15 +81,9 @@ package mmo.scene.starland
          love.graphics.endFill();
          foreground.addChild(love);
          door(love, "爱心协会", "loveassociation", FaceDirectionTypes.FACELEFTUP);
-         // Later years': the 卡牌达人馆 (2014) and the 棒棒奶酪 exchange. The 卡牌达人馆's door (et6)
-         // is a yellow shape that turns transparent only when it is made a door; it is not one
-         // here, so it is hidden (it covered the building).
-         var et6:InteractiveObject = foreground.getChildByName("et6") as InteractiveObject;
-         if (et6 != null)
-         {
-            et6.mouseEnabled = false;
-            et6.visible = false;
-         }
+         // 卡牌达人馆 (October 2013): its door is et6, as the 2013 scene made it (the way back is the room's own).
+         door(foreground.getChildByName("et6"), "卡牌达人馆", "kapaidaren", FaceDirectionTypes.FACERIGHTUP);
+         // The 棒棒奶酪 exchange of later years stays hidden.
          var bjf:DisplayObject = overlap ? overlap.getChildByName("btnBJF") : null;
          if (bjf != null) bjf.visible = false;
          initElevator();

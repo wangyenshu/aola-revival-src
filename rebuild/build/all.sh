@@ -271,6 +271,55 @@ mkdir -p "$W/activityres/activity131017/kapitechallenge"
 python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode --rename NO_FIGHT_BONUS_PANEL=NORMAL --rename ServiceContainer=LaterServices \
   --note "activity131017 kapitechallenge: IPetFight.hurtFight -> switchFightMode, FightMode.NO_FIGHT_BONUS_PANEL -> NORMAL, ServiceContainer -> LaterServices (aola-revival)" \
   "$(art activityres/activity131017/kapitechallenge/kapitechallenge.swf)" "$W/activityres/activity131017/kapitechallenge/kapitechallenge.swf%3F1210"
+# 卡卡修的超级试炼 (October 2013; its panel activity130207/kkxiu, pikazuo.ts) starts its 伤害挑战 with the later
+# IPetFight.hurtFight(false, start), as 剑圣太白's does (switchFightMode).
+mkdir -p "$W/activityres/activity130207/kkxiu"
+python3 "$TOOLS/abc_rename.py" --rename hurtFight=switchFightMode \
+  --note "activity130207 kkxiu: IPetFight.hurtFight -> switchFightMode (aola-revival)" \
+  "$(art activityres/activity130207/kkxiu/kkxiu.swf)" "$W/activityres/activity130207/kkxiu/kkxiu.swf%3F1210"
+# 三国群英会—觉醒吧！卧龙诸葛 (October 2013; sanguo2.ts): its 八卦阵 locks the screen with the later
+# ProgressFullSprite.lockScreen / unlockScreen (show / close).
+mkdir -p "$W/activityres/activity131024/downdragon"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activity131024 downdragon: ProgressFullSprite.lockScreen / unlockScreen -> show / close (aola-revival)" \
+  "$(art activityres/activity131024/downdragon/downdragonmain.swf)" "$W/activityres/activity131024/downdragon/downdragonmain.swf%3F1210"
+# 神龙重现's panel (activity130801/sevendragon; sevendragon.ts) asks TipsManager.addMaterialTips, which the 2013 class
+# lacks: its TipsManager is play.swf's LaterTipsMgr.
+mkdir -p "$W/activityres/activity130801/sevendragon"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "activity130801 sevendragon: TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity130801/sevendragon/sevendragonpanel.swf)" "$W/activityres/activity130801/sevendragon/sevendragonpanel.swf%3F1210"
+# 时空巨龙 (June 2014; spacetimedragon.ts): its panel asks the later IBuffCache of ServiceContainer (LaterServices), the
+# later LocalStore.getAndSetFlag (LaterLocalStore), ProgressFullSprite.lockScreen / unlockScreen (show / close) and
+# TipsManager.replaceTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity140627/spacetimedragon"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterServices --rename LocalStore=LaterLocalStore \
+  --rename lockScreen=show --rename unlockScreen=close --rename TipsManager=LaterTipsMgr \
+  --note "activity140627 spacetimedragon: ServiceContainer -> LaterServices, LocalStore -> LaterLocalStore, lockScreen / unlockScreen -> show / close, TipsManager -> LaterTipsMgr (aola-revival)" \
+  "$(art activityres/activity140627/spacetimedragon/spacetimedragon.swf)" "$W/activityres/activity140627/spacetimedragon/spacetimedragon.swf%3F1210"
+# 龙刃 (December 2013; longren.ts): its entrance locks the screen with the later ProgressFullSprite.lockScreen /
+# unlockScreen (show / close) and opens 帝刃的净化 through the later ResScheduler (ResLater).
+mkdir -p "$W/activityres/activity131219/longrenchallenge"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close --rename ResScheduler=ResLater \
+  --note "activity131219 longrenchallenge entrance: lockScreen / unlockScreen -> show / close, ResScheduler -> ResLater (aola-revival)" \
+  "$(art activityres/activity131219/longrenchallenge/entrance.swf)" "$W/activityres/activity131219/longrenchallenge/entrance.swf%3F1210"
+# 风暴龙 (April 2014; stormdragon.ts): its panels ask the later IBuffCache through ServiceContainer.instance and the
+# 商城's buying through it (LaterHub), ProgressFullSprite.lockScreen / unlockScreen (show / close) and
+# TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/activityres/activity140410/stormdragon"
+for f in sd_main sd_dazao; do
+  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename lockScreen=show --rename unlockScreen=close \
+    --rename TipsManager=LaterTipsMgr \
+    --note "activity140410 stormdragon $f: ServiceContainer -> LaterHub, lockScreen / unlockScreen -> show / close, TipsManager -> LaterTipsMgr (aola-revival)" \
+    "$(art activityres/activity140410/stormdragon/$f.swf)" "$W/activityres/activity140410/stormdragon/$f.swf%3F1210"
+done
+# 万王史诗 (2014; kingepic.ts): its panel (bariconpanels/kingepicpanel, December 2014) asks MemberExtension 11_12 and
+# 11_13, the commands of 天界十二宫's 天神 panels of 2013 (zodiac.ts): KE11_12 and KE11_13 here, so each keeps its
+# own; it opens 蓝宝石's 找回 panel with SimpleCustomLoader.loadSingleRes (SimpleCLLoader).
+mkdir -p "$W/bariconpanels"
+python3 "$TOOLS/abc_rename.py" --rename 11_12=KE11_12 --rename 11_13=KE11_13 --rename SimpleCustomLoader=SimpleCLLoader \
+  --note "bariconpanels kingepicpanel: MemberExtension 11_12 / 11_13 -> KE11_12 / KE11_13, SimpleCustomLoader -> SimpleCLLoader (aola-revival)" \
+  "$(art bariconpanels/kingepicpanel.swf)" "$W/bariconpanels/kingepicpanel.swf%3F1210"
 # 冰龙之子——冰罗皇 (December 2013; its main panel the copy of June 2016) asks the later IBuffCache of ServiceContainer
 # (LaterServices: LaterBuffCache), shows its eggs with the later ShowBonusHelper.showBonus of one argument
 # (LaterBonusShow), opens its panels with SimpleCustomLoader.loadSingleRes (SimpleCLLoader) and locks the screen with
@@ -980,7 +1029,7 @@ python3 "$TOOLS/swf_transplant.py" --art "$(art scene/ecologicalpark.swf)" \
   --out "$W/scene/ecologicalpark.swf%3F121220"
 
 # 十字大道: the 2020 scene's code on the 2013 engine (its 升降机 rides), with
-# the 2013 doors (爱心协会 down the lift; not the later 卡牌达人馆), on its own art.
+# the 2013 doors (爱心协会 down the lift; 卡牌达人馆, of October 2013, at et6), on its own art.
 build scenes/crossroad mmo/scene/starland/DocCrossroadRevived.as crossroad-code.swf ""
 python3 "$TOOLS/swf_transplant.py" --art "$(art scene/crossroad.swf)" \
   --code "$OUT/crossroad-code.swf" --bind 0=mmo.scene.starland.DocCrossroadRevived --bind 197=mmo.scene.starland.CrossroadRevived \
@@ -1365,6 +1414,117 @@ python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
 python3 "$TOOLS/abc_rename.py" --rename ShowBonusHelper=LaterBonusShow \
   --note "occupation/taskpanel2: ShowBonusHelper -> LaterBonusShow, play.swf's (aola-revival)" \
   "$(art occupation/taskpanel2.swf)" "$W/occupation/taskpanel2.swf%3F121227"
+# 火之道馆, 木之道馆, 水之道馆 (July 2013; herotower.ts): the 道馆's service (herotower/herotowerservice) and its room
+# panels (herotower/ext/*) ask for the later IHeroTowerService and IPetPackageService through ServiceContainer's statics
+# and instance: LaterHub, play.swf's (LaterServices loads the service's module; the 2013 PetPackage for the other);
+# 幻木迷宫 heals the bag with the later recureAllPet(callback, true), which the 2013 one (one argument) refuses.
+mkdir -p "$W/herotower/ext/firetower" "$W/herotower/ext/woodtower" "$W/herotower/ext/watertower"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --drop-arg recureAllPet:2=1 \
+  --note "herotower/herotowerservice: ServiceContainer -> LaterHub, play.swf's; 幻木迷宫's recureAllPet(callback, true) of one argument (aola-revival)" \
+  "$(art herotower/herotowerservice.swf)" "$W/herotower/herotowerservice.swf%3F1210"
+for t in fire wood water; do
+  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub \
+    --note "herotower/ext/${t}tower/${t}towerextpanel: ServiceContainer -> LaterHub, play.swf's (aola-revival)" \
+    "$(art herotower/ext/${t}tower/${t}towerextpanel.swf)" "$W/herotower/ext/${t}tower/${t}towerextpanel.swf%3F1210"
+done
+# 光翼联盟's 光翼大联盟 (December 2013; alliance.ts): its panels (alliance/alliancepanel/alliancepanelcode) ask for the later
+# IAllianceService and IAllianceOccupationService through ServiceContainer's statics and instance (LaterHub, play.swf's:
+# LaterAlliance, LaterAllianceOccupation), name the prizes' pictures with the later TipsManager.addMaterialTips (LaterTipsMgr),
+# hold the screen with lockScreen / unlockScreen (the 2013 show / close), and draw one's 形象 with the later
+# AvatarInfoUtils.selectClothesExceptBeiJing (LaterAvatarUtils, play.swf's).
+mkdir -p "$W/alliance/alliancepanel"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename TipsManager=LaterTipsMgr \
+  --rename lockScreen=show --rename unlockScreen=close --rename AvatarInfoUtils=LaterAvatarUtils \
+  --note "alliance/alliancepanel/alliancepanelcode: ServiceContainer -> LaterHub, TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close, AvatarInfoUtils -> LaterAvatarUtils, play.swf's (aola-revival)" \
+  "$(art alliance/alliancepanel/alliancepanelcode.swf)" "$W/alliance/alliancepanel/alliancepanelcode.swf%3F1210"
+# 光翼联盟's 训练师公会 (December 2013; trainer.ts): its room (scene/alliance/trainerscene) and its panels' code
+# (alliance/trainer/trainerproxy) ask for the later IAllianceOccupationService and IAllianceService through ServiceContainer
+# (LaterHub, play.swf's: LaterAllianceOccupation hands out LaterTrainerProxy, which loads trainerproxy), name prizes with the
+# later TipsManager.addMaterialTips (LaterTipsMgr) and hold the screen with lockScreen / unlockScreen (show / close).
+mkdir -p "$W/alliance/trainer" "$W/scene/alliance"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename TipsManager=LaterTipsMgr \
+  --rename lockScreen=show --rename unlockScreen=close \
+  --note "alliance/trainer/trainerproxy: ServiceContainer -> LaterHub, TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close, play.swf's (aola-revival)" \
+  "$(art alliance/trainer/trainerproxy.swf)" "$W/alliance/trainer/trainerproxy.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub \
+  --note "scene/alliance/trainerscene: ServiceContainer -> LaterHub, play.swf's (aola-revival)" \
+  "$(art scene/alliance/trainerscene.swf)" "$W/scene/alliance/trainerscene.swf%3F1210"
+# Its 训练基地's game (game/matchthreeoftrainer) asks the 训练师's level of the same service, through ServiceContainer.instance.
+mkdir -p "$W/game"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub \
+  --note "game/matchthreeoftrainer: ServiceContainer -> LaterHub, play.swf's (aola-revival)" \
+  "$(art game/matchthreeoftrainer.swf)" "$W/game/matchthreeoftrainer.swf%3F1210"
+# Its 炼金师公会 (December 2013; alchemist.ts) likewise: its room (scene/alliance/alchemistscene) and its panels' code
+# (alliance/alchemist/alchemistproxy: LaterAllianceOccupation hands out LaterAlchemistProxy, which loads it).
+mkdir -p "$W/alliance/alchemist"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename TipsManager=LaterTipsMgr \
+  --rename lockScreen=show --rename unlockScreen=close \
+  --note "alliance/alchemist/alchemistproxy: ServiceContainer -> LaterHub, TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close, play.swf's (aola-revival)" \
+  "$(art alliance/alchemist/alchemistproxy.swf)" "$W/alliance/alchemist/alchemistproxy.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub \
+  --note "scene/alliance/alchemistscene: ServiceContainer -> LaterHub, play.swf's (aola-revival)" \
+  "$(art scene/alliance/alchemistscene.swf)" "$W/scene/alliance/alchemistscene.swf%3F1210"
+# 光翼联盟's 战斗力号 (combat.ts): its 经验舱's panels (combat/expcannotstop/panel) and its 天赋舱 (activity131219/geniusedify,
+# the copy of 2017) hold the screen with the later ProgressFullSprite.lockScreen / unlockScreen (show / close); the 经验舱's
+# 道具兑换 asks the 公会's levels of the later IAllianceOccupationService through ServiceContainer (LaterHub).
+mkdir -p "$W/combat/expcannotstop" "$W/activityres/activity131219/geniusedify"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename lockScreen=show --rename unlockScreen=close \
+  --note "combat/expcannotstop/panel: ServiceContainer -> LaterHub, lockScreen -> show, unlockScreen -> close, play.swf's (aola-revival)" \
+  "$(art combat/expcannotstop/panel.swf)" "$W/combat/expcannotstop/panel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename lockScreen=show --rename unlockScreen=close \
+  --note "activityres/activity131219/geniusedify/gemainpanel: lockScreen -> show, unlockScreen -> close (aola-revival)" \
+  "$(art activityres/activity131219/geniusedify/gemainpanel.swf)" "$W/activityres/activity131219/geniusedify/gemainpanel.swf%3F1210"
+# 勇士之塔 and 英雄之塔 (August 2013; battletower.ts): the towers' service (battletower/battletowerservice) loads its films
+# and its 系别 panel with the later ResScheduler.getRes (ResLater, play.swf's). The rooms' panels (battletower/ext/*, copies
+# of 2016) also ask for the later IBattleTowerService through ServiceContainer (LaterHub: LaterServices loads the service's
+# module), log with the later SundriesClient.logEvents (the 2013 logOpen, which logs nothing while logging is off), and
+# lead to the towers' rooms of 2014–15 (upgradeisland1–3): to their rooms of 2013 instead, 试炼平台 (spacetimechallenge2)
+# for 勇士之塔, 挑战平台 (spacetimechallenge3) for 英雄之塔 and 王者之域 (spacetimechallenge4) for 王者之塔. 勇士之塔's
+# names its prize's picture with the later TipsManager.addMaterialTips (LaterTipsMgr).
+mkdir -p "$W/battletower/ext"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "battletower/battletowerservice: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art battletower/battletowerservice.swf)" "$W/battletower/battletowerservice.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename ResScheduler=ResLater --rename TipsManager=LaterTipsMgr \
+  --rename logEvents=logOpen --rename upgradeisland2=spacetimechallenge3 \
+  --note "battletower/ext/braveryentrancepanel: ServiceContainer -> LaterHub, ResScheduler -> ResLater, TipsManager -> LaterTipsMgr, play.swf's; logEvents -> logOpen; upgradeisland2 -> spacetimechallenge3 (aola-revival)" \
+  "$(art battletower/ext/braveryentrancepanel.swf)" "$W/battletower/ext/braveryentrancepanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename ResScheduler=ResLater \
+  --rename logEvents=logOpen --rename upgradeisland1=spacetimechallenge2 --rename upgradeisland3=spacetimechallenge4 \
+  --note "battletower/ext/heroentrancepanel: ServiceContainer -> LaterHub, ResScheduler -> ResLater, play.swf's; logEvents -> logOpen; upgradeisland1 -> spacetimechallenge2, upgradeisland3 -> spacetimechallenge4 (aola-revival)" \
+  "$(art battletower/ext/heroentrancepanel.swf)" "$W/battletower/ext/heroentrancepanel.swf%3F1210"
+# 大战星空间 (April 2014; fightxspace.ts): its code (fightxspace/fightxspace, the copy of November 2014) loads its panels
+# with the later SimpleCustomLoader.loadSingleRes (SimpleCLLoader) and its floors' pictures with ResScheduler.getRes
+# (ResLater), counts with ArtNumberManager.setAlignNumbers (LaterArtNumber), asks StringUtil.isNullOrEmpty
+# (LaterStringUtil), names its boxes' prizes with TipsManager.addMaterialTips (LaterTipsMgr) and holds the screen with
+# lockScreen / unlockScreen (show / close): play.swf's.
+mkdir -p "$W/fightxspace"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename ResScheduler=ResLater \
+  --rename ArtNumberManager=LaterArtNumber --rename StringUtil=LaterStringUtil --rename TipsManager=LaterTipsMgr \
+  --rename lockScreen=show --rename unlockScreen=close \
+  --note "fightxspace/fightxspace: SimpleCustomLoader -> SimpleCLLoader, ResScheduler -> ResLater, ArtNumberManager -> LaterArtNumber, StringUtil -> LaterStringUtil, TipsManager -> LaterTipsMgr, lockScreen -> show, unlockScreen -> close, play.swf's (aola-revival)" \
+  "$(art fightxspace/fightxspace.swf)" "$W/fightxspace/fightxspace.swf%3F1210"
+# 无双神兵塔 (August 2013; weapontower.ts): its service (weapontower/weapontowerservice) loads its panels with the later
+# ResScheduler.getRes (ResLater), heals the bag with the later recureAllPet(callback, true) (one argument in 2013) and
+# switches the battle to the later FightMode.NO_FIGHT_BONUS_PANEL (the 2013 NORMAL). Its outside panels ask for the later
+# IWeaponTowerService through ServiceContainer (LaterHub: LaterServices loads the module), log with SundriesClient.logEvents
+# (the 2013 logOpen), name prizes with TipsManager.addMaterialTips (LaterTipsMgr) and tell of too few 星币 with the later
+# SpecialMessageDialog.NOT_ENOUGH_XINGBI (LaterSpecialDialog); 挑战平台 (scene/spacetimechallenge3, its copy of 2014) opens
+# them with ResScheduler.getRes too. play.swf's.
+mkdir -p "$W/weapontower" "$W/scene"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater --rename NO_FIGHT_BONUS_PANEL=NORMAL --drop-arg recureAllPet:2=1 \
+  --note "weapontower/weapontowerservice: ResScheduler -> ResLater, play.swf's; NO_FIGHT_BONUS_PANEL -> NORMAL; recureAllPet(callback, true) of one argument (aola-revival)" \
+  "$(art weapontower/weapontowerservice.swf)" "$W/weapontower/weapontowerservice.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --rename ResScheduler=ResLater --rename TipsManager=LaterTipsMgr \
+  --rename SpecialMessageDialog=LaterSpecialDialog --rename logEvents=logOpen --rename NO_FIGHT_BONUS_PANEL=NORMAL \
+  --note "weapontower/weapontoweroutsidepanel: ServiceContainer -> LaterHub, ResScheduler -> ResLater, TipsManager -> LaterTipsMgr, SpecialMessageDialog -> LaterSpecialDialog, play.swf's; logEvents -> logOpen; NO_FIGHT_BONUS_PANEL -> NORMAL (aola-revival)" \
+  "$(art weapontower/weapontoweroutsidepanel.swf)" "$W/weapontower/weapontoweroutsidepanel.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "weapontower/weapontoweroutsidemanager: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art weapontower/weapontoweroutsidemanager.swf)" "$W/weapontower/weapontoweroutsidemanager.swf%3F1210"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "scene/spacetimechallenge3: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art scene/spacetimechallenge3.swf)" "$W/scene/spacetimechallenge3.swf%3F1210"
 # PetBreedingService (zoo/petbreedingservice, lost): the 动物园's animals and its ZOO_PUT_ANIMAL, which
 # 加入动物协会's 动物园 step (taskext/task1909) asks of it; the rebuilt 动物园 (b020000) draws itself.
 build petbreeding mmo/revival/petbreeding/DocPetBreeding.as petbreeding.swf "zoo/petbreedingservice.swf%3F121206"

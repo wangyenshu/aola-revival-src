@@ -1210,3 +1210,18 @@ test("光明道馆: 幻光's 踢馆 alone or as a team of two; 友情的试炼 w
   a.xt("PeriodicActiveExtension", "20121123light_F2", {});
   assert.deepEqual((await a.wait("20121123light_F2"))?.bn, []);
 });
+
+test("时空巨龙: 狂战巨人's 火之碎片, a team's battle for a player alone with 小黑 and 夏洛克", async () => {
+  const { a, b } = await twoPlayers(true);
+  await pets(a, b, 100);
+  a.join("deepsea3");
+  await tick();
+  a.xts();
+  a.xt("PetExtension", "54_22", { type: 99, handler: "140627STD_f", i: 0 });
+  assert.equal((await a.wait("54_22"))?.res, true);
+  assert.deepEqual((await a.wait("2303"))?.team, { n: 3, foes: 1, lead: "奥拉A" });
+  const start = await a.wait("2401");
+  assert.match(String(start?.desc), /狂战巨人/);
+  a.xt("PocketMonsterExtension", "1404", {});
+  assert.ok(await a.wait("2414"));
+});

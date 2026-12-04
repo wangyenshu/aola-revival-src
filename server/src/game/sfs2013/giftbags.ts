@@ -63,6 +63,11 @@ export const GIFT_BAGS: Record<number, GiftBag> = {
   300: { got: [EGG("酷波", 481)], exp: 100000, first: BALL_DRAGON("四", 283) },
   321: { got: [EGG("年兽", 493), AUTO(1), LEARN2(2), EXP2(2), TALENT(3)], exp: 200000 },
   337: { got: [I("次级进化水晶", 265, 10), I("进化水晶", 266, 4)] },
+  // The 狂欢 bags of October 2013 (activity131017/bluebingegiftbag, its panel's 购买: BINGE_ITEM_ROWS), as their later
+  // ItemData rows say: 战魂猛犸礼包 "战魂猛犸亚比蛋×1；经验20万", 狂欢冲级礼包 "三倍经验器×1；双倍学习器×2；寻宝雷达×3；自动
+  // 战斗仪×2；经验10W".
+  880: { got: [EGG("战魂猛犸", 1513)], exp: 200000 },
+  881: { got: [EXP3(1), LEARN2(2), RADAR(3), AUTO(2)], exp: 100000 },
   462: { got: [I("天赋重组药剂", 178, 5), EXP2(2), RESHAPE(2), TALENT(2), LEARN2(1), AUTO(1)], exp: 60000 },
   463: { got: [["初级加速饲料", 13, 5, 4], ["中级加速饲料", 13, 6, 4], ["二星变异饲料", 13, 3, 4], ["小奶牛", 12, 10008, 1], ["小狸狸", 12, 10019, 1]], exp: 20000 },
   484: { got: [LEARN2(1), RADAR(1), RESHAPE(1), EGG("神蛋蛋", 765), EXP2(2)], exp: 110000 },
@@ -193,3 +198,9 @@ export function openHeldGiftBags(o: GiftOwner): void {
     delete o.helloExp;
   }
 }
+
+/** The 狂欢 bags of October 2013 the January 2013 item table lacks: the later rows (188 and 88 星币). */
+export const BINGE_ITEM_ROWS: Record<string, [number, number, number, number, number, string]> = {
+  "880": [0, 0, 188, 99, 0, "战魂猛犸礼包"],
+  "881": [0, 0, 88, 99, 0, "狂欢冲级礼包"],
+};

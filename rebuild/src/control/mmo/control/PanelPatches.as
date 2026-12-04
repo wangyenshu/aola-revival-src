@@ -13,6 +13,12 @@ package mmo.control
    import flash.utils.Dictionary;
    import flash.utils.getQualifiedClassName;
    import flash.events.MouseEvent;
+   import mmo.common.dialog.NewDialog;
+   import mmo.common.eventdispatcher.CommonEventDispatcher;
+   import mmo.common.utils.panel.modaldialog.ModalDialogManager;
+   import mmo.interfaces.pet.fight.PetFightEvent;
+   import mmo.loader.LoadingSpriteType;
+   import mmo.loader.SimpleCustomLoader;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.pet.fight.IPetFight;
    import mmo.interfaces.pet.peticon.PetIconContainer;
@@ -61,6 +67,70 @@ package mmo.control
          if (c == null || done[c]) return;
          if (c is MovieClip && pagedFilm(MovieClip(c))) return;
          var cls:String = getQualifiedClassName(c);
+         if (cls == ZODIAC_PARK_TIPS)
+         {
+            done[c] = true;
+            deviceFont(c.getChildByName("txtInfo") as TextField);
+            return;
+         }
+         if (cls == RIBOUD)
+         {
+            done[c] = true;
+            teamAlone(c, "btnfight", {handler: "Sanguo1018"}, "activityres/activity131017/riboud/riboudmain", "mmo.activity131017.riboud.main.RiboudMainPanel");
+            return;
+         }
+         if (cls == BLUE_BINGE)
+         {
+            done[c] = true;
+            for each (var bn:String in BLUE_BINGE_SOON) soonNamed(c, bn, 2);
+            var ad:MovieClip = c.getChildByName("mcAd") as MovieClip;
+            // Its advertisement buys the bag of its frame (881, 882, 880, 883).
+            if (ad != null) ad.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if (ad.currentFrame != 2 && ad.currentFrame != 4) return;
+               e.stopImmediatePropagation();
+               NewDialog.showMessage("这个功能还在修复中哦！");
+            }, false, 100);
+            return;
+         }
+         if (cls == LONGREN_ENTRANCE)
+         {
+            done[c] = true;
+            // 去获得 七星神龙: the 2012 七星神龙 panel it opened (otherpanel/sevendragonpanel, HolidayExtension 20120727_11)
+            // is not rebuilt; 神龙重现's is (sevendragon.ts).
+            var sl:DisplayObject = c.getChildByName("btnGainShenLong");
+            if (sl != null) sl.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               e.stopImmediatePropagation();
+               ModalDialogManager.getInstance().removeModalDialog(c);
+               SimpleCustomLoader.loadSingleResource("activityres/activity130801/sevendragon/sevendragonpanel", "mmo.activity130801.sevendragon.DocClass", LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中...", function(p:*):void { p.showPanel(); });
+            }, false, 100);
+            return;
+         }
+         if (cls == CREATE_WORLD_WAR)
+         {
+            done[c] = true;
+            teamAlone(c, "btnChallenge", {handler: "140321Original", i: 1}, "activityres/activity140320/createworld/createworld", "mmo.activity140320.createworld.main.CreateWorldMainPanel");
+            return;
+         }
+         if (cls == KING_EPIC)
+         {
+            done[c] = true;
+            for each (var kn:String in KING_EPIC_LATER) hideNamed(c, kn, 4);
+            return;
+         }
+         if (cls == KING_WELFARE)
+         {
+            done[c] = true;
+            for each (var wn:String in KING_WELFARE_SOON) soonNamed(c, wn, 7);
+            return;
+         }
+         if (cls == KING_DOOR)
+         {
+            done[c] = true;
+            kingDoor(c);
+            return;
+         }
          if (cls.indexOf("mmo.activity121122.") != 0) return;
          var p:Array = PANELS[cls] as Array;
          if (p == null) return;
@@ -68,6 +138,142 @@ package mmo.control
          try { patch(c, p); }
          catch (err:Error) { RLog.error("panel patch " + cls, err); }
          if (cls == LIGHT_CHALLENGE) alone(c);
+      }
+
+      /**
+       * 生肖乐园's 购买 tip (scene/constellation, the copy of 2016): its text field's embedded font holds only the
+       * glyphs of its first words ("添加XXXX为好友的请求已发送…"), so "你没有嘉嘉龙王套装,不能捕捉哦！" showed as
+       * "你！": the words are drawn in the device font.
+       */
+      private static const ZODIAC_PARK_TIPS:String = "mmo.scene.constellation::BuyClothesTipsPanel";
+
+      private static function deviceFont(tf:TextField):void
+      {
+         if (tf == null || !tf.embedFonts) return;
+         var words:String = tf.text;
+         tf.embedFonts = false;
+         tf.text = words;
+      }
+
+      /**
+       * 三国群英会—人中吕布，马中赤兔 (activity131017/riboud; sanguo1.ts) alone: its 挑战 asks for the leader of a team of
+       * two or more ("队长才能控制整个团队参与吕布的挑战哦！", else 创建队伍); a player of the revival, often the only one, fights
+       * 吕布 and 赤兔马 by himself (one after the other: the server's), and the panel comes back after, as the panel's own does.
+       */
+      private static const RIBOUD:String = "mmo.activity131017.riboud.main::RiboudMainPanel";
+
+      /**
+       * The 狂欢 bags of October 2013 (activity131017/bluebingegiftbag): the server opens 战魂猛犸礼包 and 狂欢冲级礼包
+       * (giftbags.ts); the others (狂欢萌宠, 狂欢动物, 狂欢珍奇装备 and 狂欢战斗力礼包) say what unrebuilt tiles say.
+       */
+      private static const BLUE_BINGE:String = "mmo.activity131017.bluebingegiftbag::BlueBingeGiftBagMainPanel";
+      private static const BLUE_BINGE_SOON:Array = ["btnBuy882", "btnBuy883", "btnBuy863", "btnBuy864"];
+
+      /**
+       * 创世星灵's 创世之战 (createworld.ts) alone: its 挑战 asks for a team's leader too ("你要创建队伍并且招募队员挑战创世之战？").
+       */
+      /** 龙刃's entrance (activity131219/longrenchallenge; longren.ts). */
+      private static const LONGREN_ENTRANCE:String = "mmo.activity131219.longrenchallenge.entrance::EntrancePanel";
+      private static const CREATE_WORLD_WAR:String = "mmo.activity140320.createworld.panel::CreateWorldConflictPanel";
+
+      /**
+       * A panel's team battle for a player who is not a team's leader of two or more: the button starts it for him (the
+       * server's battle for one), and the panel given comes back after, as the panel's own fight end does.
+       */
+      private static function teamAlone(c:DisplayObjectContainer, name:String, params:Object, file:String, cls:String):void
+      {
+         var btn:DisplayObject = c.getChildByName(name);
+         if (btn == null) return;
+         btn.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+         {
+            var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+            var mine:TeamInfo = team != null ? team.getMyTeam() : null;
+            if (mine != null && mine.teamLength > 1) return;
+            e.stopImmediatePropagation();
+            ModalDialogManager.getInstance().removeModalDialog(c);
+            var back:Function = function(ev:Event):void
+            {
+               CommonEventDispatcher.instance.removeEventListener(PetFightEvent.FIGHT_END, back);
+               CommonEventDispatcher.instance.removeEventListener(PetFightEvent.ENTER_FIGHT_FAIL, back);
+               SimpleCustomLoader.loadSingleResource(file, cls, LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中...", function(p:*):void { p.showPanel(); });
+            };
+            CommonEventDispatcher.instance.addEventListener(PetFightEvent.FIGHT_END, back);
+            CommonEventDispatcher.instance.addEventListener(PetFightEvent.ENTER_FIGHT_FAIL, back);
+            var fight:IPetFight = ServiceContainer.getService(IPetFight) as IPetFight;
+            if (fight != null) fight.startFight(99, false, params);
+         }, false, 100);
+      }
+
+      /**
+       * 万王史诗's panel (bariconpanels/kingepicpanel, the copy of December 2014; kingepic.ts): its 专属装备
+       * sign-in (btngetcard: 混沌利爪 …, 亚比装备 this client lacks), its way to 混沌巨龙's 究极进化 (btnKKDragon,
+       * a panel of November 2014 on the later activity framework) and its 首充礼包 of 2015 (btnMonth) go.
+       */
+      private static const KING_EPIC:String = "mmo.bariconpanels.kingepic::KingEpicMainPanel";
+      private static const KING_EPIC_LATER:Array = ["btngetcard", "btnKKDragon", "btnMonth"];
+
+      /**
+       * Its 蓝宝石劲爆福利 (BlueWelfarePl): the ways to rooms this world lacks (经验战场 spacetimechallenge6, 学习力
+       * 战场 learncamp, 神宠秘境 and 神宠扭蛋机 peteden), to the 每月专属装备 sign-in and to the 蓝宝石 pages of
+       * later years (vip/vipspepage) say what the tiles of unrebuilt activities say.
+       */
+      private static const KING_WELFARE:String = "mmo.bariconpanels.kingepic::BlueWelfarePl";
+      private static const KING_WELFARE_SOON:Array = ["btngo_0", "btngo_1", "btngo_3", "btngo_5", "btngo_6", "btngo_11", "btngo_12", "btngo_13"];
+
+      private static function soonNamed(c:DisplayObjectContainer, name:String, depth:int):void
+      {
+         for (var i:int = 0; i < c.numChildren; i++)
+         {
+            var d:DisplayObject = c.getChildAt(i);
+            if (d.name == name) d.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               e.stopImmediatePropagation();
+               NewDialog.showMessage("这个功能还在修复中哦！");
+            }, false, 100);
+            else if (depth > 0 && d is DisplayObjectContainer) soonNamed(DisplayObjectContainer(d), name, depth - 1);
+         }
+      }
+
+      /**
+       * Its 查看所有圣王亚比 (scene/kingepic/transdoor, December 2014): a film of each 圣王's room, with a way
+       * there (btnGo_<room>). The rooms of the 圣王 (yinhun … chaosdragon) are lost with their config:
+       * those ways go; 万王之殿 and 蓝宝乐园's stay. The films come as their icons are clicked.
+       */
+      private static const KING_DOOR:String = "mmo.scene.kingepic.transdoor::TransDoorPanel";
+      private static const KING_ROOMS_LOST:RegExp = /^btnGo_(yinhun|xiong|yechen|huyue|kuangshi|baize|dragonking|snowbao|fightdragon|jiuwei|chaosdragon)$/;
+
+      private static function kingDoor(c:DisplayObjectContainer):void
+      {
+         var look:Function = function(e:Event):void
+         {
+            if (c.stage == null)
+            {
+               c.removeEventListener(Event.ENTER_FRAME, look);
+               return;
+            }
+            hideMatching(c, KING_ROOMS_LOST, 6);
+         };
+         c.addEventListener(Event.ENTER_FRAME, look);
+      }
+
+      private static function hideNamed(c:DisplayObjectContainer, name:String, depth:int):void
+      {
+         for (var i:int = 0; i < c.numChildren; i++)
+         {
+            var d:DisplayObject = c.getChildAt(i);
+            if (d.name == name) hide(d);
+            else if (depth > 0 && d is DisplayObjectContainer) hideNamed(DisplayObjectContainer(d), name, depth - 1);
+         }
+      }
+
+      private static function hideMatching(c:DisplayObjectContainer, re:RegExp, depth:int):void
+      {
+         for (var i:int = 0; i < c.numChildren; i++)
+         {
+            var d:DisplayObject = c.getChildAt(i);
+            if (re.test(d.name)) hide(d);
+            else if (depth > 0 && d is DisplayObjectContainer) hideMatching(DisplayObjectContainer(d), re, depth - 1);
+         }
       }
 
       private static const LIGHT_CHALLENGE:String = "mmo.activity121122.huanguang.challenge.challengepanel::ChallengePanel";

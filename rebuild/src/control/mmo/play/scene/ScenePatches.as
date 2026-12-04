@@ -36,6 +36,7 @@ package mmo.play.scene
    import mmo.common.utils.tips.TipsManager;
    import mmo.interfaces.ServiceContainer;
    import mmo.interfaces.gather.IGatherService;
+   import mmo.interfaces.greendragon.IGreenDragonService;
    import mmo.interfaces.pet.peticon.PetIconContainer;
    import mmo.interfaces.pet.peticon.PetIconEvent;
    import mmo.interfaces.pet.peticon.PetIconType;
@@ -162,7 +163,10 @@ package mmo.play.scene
          // 蓝宝石要塞 (its later scene answers none of its 2012 functions): 军需官亨特's weekly
          // 蓝宝石礼包 (the era VipGiftService's week panel) and 训练官卢卡斯's 亚比骑乘训练
          // (PetRideTrannig, pet/petridepanel: its copy of 2021 on the 2013 libraries).
-         "bluesquare": [[142, "我要领取蓝宝石礼包！", "revival_vipgift"], [148, "亚比骑乘训练", "revival_service:PetRideTrannig"]],
+         // 军需官亨特 also hands out the 神龙使 of 神龙使领取 (November 2012: its left-top icon is not on this bar; the
+         // panel's own words, vipdragons.ts).
+         "bluesquare": [[142, "我要领取蓝宝石礼包！", "revival_vipgift"], [148, "亚比骑乘训练", "revival_service:PetRideTrannig"],
+            [142, "神龙使领取", "revival_panel:activityres/threemonthsvip/threemonthsvippanel|mmo.threemonthsvip.ThreeMonthsVipPanel"]],
          // 上古使者 (312) of the 灵兽宫: the scene answers knowinfo (his conversation) and secret
          // (the 玄武 water panel, activityres/watercleanpanel of January 2012).
          "temple6": [[312, "我要如何获得灵兽的力量？", "knowinfo"], [312, "上古力量的秘密", "secret"]],
@@ -249,6 +253,7 @@ package mmo.play.scene
                case "clothesshop":
                case "plantpark":
                   if (info.sceneName == "furnitureshop") shopThings(info);
+                  if (info.sceneName == "clothesshop") zodiacParkPet(info);
                   lift(info);
                   break;
                case "furnitureshop2":
@@ -311,14 +316,26 @@ package mmo.play.scene
                            LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanel(); });
                      }]], "btnTwinMecha");
                   break;
+               case "starsquare":
+                  // 千年瑞兽 (新春, February 2013: ruishou.ts) "前来奥拉星贺岁": its opener is lost; it stands in the
+                  // 奥拉广场 of the 春节 (喜气盈门, the room's copy), by the red carpet (RECONSTRUCTED place).
+                  scenePet(info, 1450, 660, 300, "千年瑞兽", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity130207/ruishou/ruishou", "mmo.activity130207.ruishou.DocClass");
+                  }, "btnRuiShou");
+                  break;
                case "zodiac0":
                   // 太阳神殿 (the copy of 2024): its 天界之门 (scene/zodiac/transdoor, the panel of the
                   // twelve temples) is no longer wired to anything: on the hall's middle, where its
-                  // later tile stood.
+                  // later tile stood. Each temple's film has its 前往 (ZodiacDoor).
                   panelSpot(info, new Rectangle(410, 180, 150, 150), "天界之门", function():void
                   {
                      SimpleCustomLoader.loadSingleResource("scene/zodiac/transdoor", "mmo.scene.zodiac.transdoor.TransDoorPanel",
-                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void { panel.showPanelByData({}); });
+                        LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "加载中，请稍候......", function(panel:*):void
+                     {
+                        panel.showPanelByData({});
+                        ZodiacDoor.decorate(panel);
+                     });
                   });
                   break;
                case "zodiac3": case "zodiac4": case "zodiac5": case "zodiac6": case "zodiac7": case "zodiac8":
@@ -432,6 +449,17 @@ package mmo.play.scene
                case "hexagrampalace4":
                case "kingepic0":
                   hide(info, LATER_PROMOS[info.sceneName]);
+                  break;
+               case "kingepic1":
+                  // 万王史诗 (2014; kingepic.ts): the room's tile of the month (王之永夜•夜辰！) opens the panel,
+                  // after 虎跃's film the first time (the room's own pair: activityres/kingepic/fifthgiftmv).
+                  takeOver(info, "btnMonth", function():void
+                  {
+                     filmOnce("kingepic1_kingepic_month", "activityres/kingepic/fifthgiftmv", "mmo.kingepic.fifthmonth.GiftMv", function():void
+                     {
+                        Panel_Helper.loadResAndShow("bariconpanels/kingepicpanel", "mmo.bariconpanels.kingepic.KingEpicMainPanel");
+                     });
+                  });
                   break;
                case "gymnasium":
                   // 斑比向前冲: the later scene asks the later GameTable's GAME_NINJA_RUSH (66),
@@ -619,6 +647,14 @@ package mmo.play.scene
                      bb.execute();
                   });
                   break;
+               case "deepsea3":
+                  // 时空巨龙 (June 2014; spacetimedragon.ts): the room's tile is lost (its panel's 任务 leads here);
+                  // 时空巨龙 stands here and opens it (its first film the first time, as its panel plays it) (RECONSTRUCTED place).
+                  scenePet(info, 2144, 300, 430, "时空巨龙", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140627/spacetimedragon/spacetimedragon", "mmo.activity140627.spacetimedragon.SpacetimeDragonDocClass");
+                  }, "btnSpacetimeDragon");
+                  break;
                case "deepsea2":
                   // 骇客小黑数字迷阵.
                   takeOver(info, "btnNumberMaze", function():void
@@ -750,13 +786,18 @@ package mmo.play.scene
                   }, "btnYongYeThreeTycoon");
                   break;
                case "alliance":
-                  // 光翼联盟 (the copy of March 2014): its 公会 (训练师, 炼金师: the later 职业 services) and
-                  // 天空之城 are not in this world. Its 联盟守护者 (赫提, December 2013) opens as the room
-                  // asks (play.swf's SceneItemClickHandler).
-                  hide(info, ["et2", "et3", "et4"]);
+                  // 光翼联盟 (the copy of March 2014): its 天空之城 is not in this world yet (its two 公会 are: trainer.ts,
+                  // alchemist.ts). Its 联盟守护者 (赫提, December 2013) opens as the room asks (play.swf's SceneItemClickHandler).
+                  hide(info, ["et4"]);
                   // 联盟福利—神宠回归 (December 2013, the room's 联盟挑战回归): the button the room's code still
                   // answers (onLeagueChallengeBack: 帝刃的净化's first film the first time, then the entrance of
                   // 夜兰, 啸天侠 and 帝刃) is not in the March 2014 copy: 夜兰 stands there instead (RECONSTRUCTED place).
+                  // 龙刃 (December 2013; longren.ts): its way in is lost (its entrance sends one to this room for
+                  // 七星神龙); 龙刃 stands here and opens it (RECONSTRUCTED place).
+                  scenePet(info, 1861, 400, 360, "龙刃", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity131219/longrenchallenge/entrance", "mmo.activity131219.longrenchallenge.entrance.EntrancePanel");
+                  }, "btnLongRen");
                   scenePet(info, 1170, 560, 430, "联盟福利—神宠回归", function():void
                   {
                      if (inTeam("组队状态下不能进入联盟挑战回归活动哦！")) return;
@@ -839,6 +880,7 @@ package mmo.play.scene
                   // the room the re-run's hub sends one to (青龙堂, 烈焰宝塔, 寒冰王座, 玄武堂); the January 2013
                   // rooms and their openers are lost (RECONSTRUCTED places).
                   fourBeast(info);
+                  if (info.sceneName == "temple10") greenDragonHall(info);
                   break;
                case "whitenight3":
                   // 黑炎龙 (January 2013): 夜影之渊's button for it and its panel are lost; 黑炎龙 stands in the room
@@ -908,14 +950,86 @@ package mmo.play.scene
                   spot(info, new Rectangle(0, 380, 110, 120), "newheroking1", "fromnewheroking2", "新英雄擂台");
                   break;
                case "spacetimechallenge2":
-               case "spacetimechallenge5":
                case "zodiac2":
                   hide(info, LATER_PROMOS[info.sceneName]);
+                  break;
+               case "spacetimechallenge5":
+                  hide(info, LATER_PROMOS[info.sceneName]);
+                  // 星座之王——厉轰王 and 十二星座绝版回归 (September 2013; constellation.ts): their panels (the re-run's of
+                  // January 2014) lead here ("spacetimechallenge5_act_20140109_lihongwang", "_starts"), whose tiles this
+                  // room's copy lacks. 厉轰王 opens its panel; 花羊羊 the 星座's (its first film the first time)
+                  // (RECONSTRUCTED places).
+                  scenePet(info, 1728, 300, 430, "星座之王——厉轰王", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity130905/lihongwang/lihongwang", "mmo.activity130905.lihongwang.LiHongWang");
+                  }, "btnLiHongWang");
+                  scenePet(info, 866, 700, 440, "十二星座绝版回归", function():void
+                  {
+                     filmOnce("spacetimechallenge5_starsback_130906", "activityres/activity130905/starsback/firstmovie", "mmo.activity130905.starsback.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity130905/starsback/starsback", "mmo.activity130905.starsback.StarsBack");
+                     });
+                  }, "btnStarsBack");
                   break;
                case "spacetimechallenge3":
                   // 挑战平台 (2014): its 魔方迷宫 (btncube) opens the later activity's panel (newmazecube); in
                   // 2012 it led to the room 魔方迷宫 (cubemansion, whose way out comes back here).
                   takeOver(info, "btncube", function():void { SceneManager.getInstance().loadScene("cubemansion"); });
+                  break;
+               case "temple12":
+                  // 神龙重现's 七星神龙 (August 2013; sevendragon.ts): what opened its panel is lost; 七星神龙 waits in 盘龙池
+                  // (RECONSTRUCTED place).
+                  scenePet(info, 290, 620, 420, "七星神龙", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity130801/sevendragon/sevendragonpanel", "mmo.activity130801.sevendragon.DocClass");
+                  }, "btnSevenDragon");
+                  break;
+               case "toolshop":
+                  // The 狂欢 bags of October 2013 (giftbags.ts): their panel (activity131017/bluebingegiftbag), whose way in
+                  // is lost; 战魂猛犸, its first bag's 亚比, stands by the 道具店's floor and opens it (RECONSTRUCTED place).
+                  scenePet(info, 1514, 690, 440, "战魂猛犸礼包", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity131017/bluebingegiftbag/bluebingegiftbag", "mmo.activity131017.bluebingegiftbag.BlueBingeGiftBagMainPanel");
+                  }, "btnBlueBinge");
+                  break;
+               case "jiabistar2":
+                  // 创世星灵 (March 2014; createworld.ts): its tile is lost; 创世星灵 stands on 洪荒大陆's stone circle and opens
+                  // its panel (which plays its first film the first time itself) (RECONSTRUCTED place).
+                  scenePet(info, 1999, 740, 420, "创世星灵", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity140320/createworld/createworld", "mmo.activity140320.createworld.main.CreateWorldMainPanel");
+                  }, "btnCreateWorld");
+                  break;
+               case "fightspace2":
+                  // 风暴龙 (April 2014; stormdragon.ts): its tile is lost; 小风龙, "未进化的风暴王者", stands in 斗魂空间's
+                  // 环宇核心 and opens its panel, its first film the first time (RECONSTRUCTED place).
+                  scenePet(info, 2032, 700, 420, "风暴龙", function():void
+                  {
+                     filmOnce("fightspace2_stormdragon_140410", "activityres/activity140410/stormdragon/sd_firstmovie", "mmo.activity140410.stormdragon_res.movie.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity140410/stormdragon/sd_main", "mmo.activity140410.stormdragon.SD_Main");
+                     });
+                  }, "btnStormDragon");
+                  break;
+               case "fightkingwar6":
+                  // 三国群英会—觉醒吧！卧龙诸葛 (October 2013; sanguo2.ts): its tile (in the 狂欢月 of 2013) is lost; 迷雾龙
+                  // stands in 卧龙岗 and opens it, its first film the first time (RECONSTRUCTED place).
+                  scenePet(info, 1782, 640, 430, "三国群英会—觉醒吧！卧龙诸葛", function():void
+                  {
+                     filmOnce("fightkingwar6_downdragon_131024", "activityres/activity131024/downdragon/firstmovie", "mmo.activity131024.downdragon.movie.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity131024/downdragon/downdragonmain", "mmo.activity131024.downdragon.main.DowndragonMainPanel");
+                     });
+                  }, "btnDownDragon");
+                  // 三国群英会—人中吕布，马中赤兔 (October 2013; sanguo1.ts), the first of the 三国群英会: its tile is lost too;
+                  // 赤兔马 stands beside 迷雾龙 and opens it, its first film the first time (RECONSTRUCTED place).
+                  scenePet(info, 838, 330, 450, "三国群英会—人中吕布，马中赤兔", function():void
+                  {
+                     filmOnce("fightkingwar6_riboud_131017", "activityres/activity131017/riboud/firstmovie", "mmo.activity131017.riboud.movie.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity131017/riboud/riboudmain", "mmo.activity131017.riboud.main.RiboudMainPanel");
+                     });
+                  }, "btnRiboud");
                   break;
                case "aolatree":
                   for each (var hn:String in ["threeHerosBtn", "btnHistoryComic"]) takeOver(info, hn, showHistoryComic);
@@ -940,6 +1054,27 @@ package mmo.play.scene
                   {
                      Panel_Helper.loadResAndShow("activityres/activity140220/tianyulingfeng/tianyulingfengchallengepanel", "mmo.activity140220.tianyulingfengchallenge.TianYuLingFengChallengeMainPanel");
                   }, "btnTianYuLingFeng");
+                  // 皮卡与小佐 (October 2013; pikazuo.ts): the room's tiles ("aolatree_act_20131018_kakaxiu", "_zuoluo",
+                  // which their panel's 进化 points at) are lost; 皮卡 opens their panel (its first film the first time),
+                  // 卡卡修 卡卡修的超级试炼 (its first film the first time), 佐罗门 佐罗门伙伴的试炼 (RECONSTRUCTED places).
+                  scenePet(info, 1441, 400, 480, "皮卡与小佐", function():void
+                  {
+                     filmOnce("aolatree_pikaxiaozuo_131018", "activityres/activity131017/pikaxiaozuo/firstmovie", "mmo.activity131017.pikaxiaozuo.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity131017/pikaxiaozuo/mainpanel", "mmo.activity131017.pikaxiaozuo.panel.MainPanel");
+                     });
+                  }, "btnPikaXiaozuo");
+                  scenePet(info, 1442, 770, 380, "卡卡修的超级试炼", function():void
+                  {
+                     filmOnce("aolatree_kakaxiu_131018", "activityres/activity130207/kkxiu/firstmovie", "mmo.activity130207.kkxiu.FirstMovie", function():void
+                     {
+                        Panel_Helper.loadResAndShow("activityres/activity130207/kkxiu/kkxiu", "mmo.activity130207.kkxiu.KKXiuMainPanel");
+                     });
+                  }, "btnKaKaXiu");
+                  scenePet(info, 1440, 860, 460, "佐罗门伙伴的试炼", function():void
+                  {
+                     Panel_Helper.loadResAndShow("activityres/activity130207/zuoluo/zuoluopanel", "mmo.activity130207.zuoluo.ZuoLuoMainPanel");
+                  }, "btnZuoLuo");
                   break;
             }
          }
@@ -1411,6 +1546,39 @@ package mmo.play.scene
          "temple14": [624, 640, 330, "白虎灵兽", 2],
          "temple5": [388, 640, 330, "玄武灵兽", 3]
       };
+
+      /**
+       * 生肖乐园 (2012–13, zodiacpark.ts): "点击服装店中间的嘉嘉龙，选择“去生肖乐园抓亚比”，可以到达生肖乐园" (周刊 100's
+       * 小南热线). The 服装店 is a copy of 2016 without it: 嘉嘉龙 stands in the shop's middle again (RECONSTRUCTED
+       * place), with the words of 周刊 98's 生肖乐园 page ("我在生肖乐园等着你哦！").
+       */
+      private static function zodiacParkPet(info:SceneInfo):void
+      {
+         entryPet(info, 956, 520, 360, "嘉嘉龙", "我在生肖乐园等着你哦！",
+            [["去生肖乐园抓亚比", function():void { SceneManager.getInstance().loadScene("constellationpark"); }]], "btnZodiacPark");
+      }
+
+      /**
+       * 青龙堂's 龙族力量 (2011, greendragon.ts): "在青龙堂里，出现了神奇的亚比——小龙人" (its 青龙降临 panel).
+       * The room is a copy of 2018 with neither of them (its handler onCup is left empty): 小龙人敖光 stands
+       * by the left spring and opens his panel (the 青龙 service's showLittleDragonPanel); the right spring
+       * is the 龙泉杯 (showDragonCupPanel). RECONSTRUCTED places.
+       */
+      private static function greenDragonHall(info:SceneInfo):void
+      {
+         var dragon:Function = function(f:Function):void
+         {
+            ServiceContainer.instance.tryGetService(IGreenDragonService, function(s:IGreenDragonService, o:Object):void { f(s); });
+         };
+         scenePet(info, 271, 150, 330, "小龙人敖光", function():void
+         {
+            dragon(function(s:IGreenDragonService):void { s.showLittleDragonPanel(); });
+         }, "btnLittleDragon");
+         panelSpot(info, new Rectangle(790, 280, 150, 90), "龙泉杯", function():void
+         {
+            dragon(function(s:IGreenDragonService):void { s.showDragonCupPanel(); });
+         }, "DragonCup");
+      }
 
       private static function fourBeast(info:SceneInfo):void
       {
@@ -2000,6 +2168,61 @@ package mmo.play.scene
             LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData(index); });
       }
 
+      /**
+       * A film the first time (key and the player's name, LocalStore), then `then`: the film a MovieClip that ends on its
+       * last frame or its btnclose (跳过动画).
+       */
+      private static function filmOnce(key:String, url:String, cls:String, then:Function):void
+      {
+         var seen:Boolean = true;
+         try { seen = Boolean(LocalStore.getValue(key + SocketClient.instance.myUserName)); } catch (e:Error) {}
+         if (seen)
+         {
+            then();
+            return;
+         }
+         try { LocalStore.setValue(key + SocketClient.instance.myUserName, true); } catch (e2:Error) {}
+         SimpleCustomLoader.loadSingleResource(url, cls, LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(film:MovieClip):void
+         {
+            var done:Boolean = false;
+            // A film of pages, one a frame, its timeline stopped only at the first (下一页 / 上一页 / 关闭: btnnext,
+            // btnback, btnclose; 风暴龙's): the buttons turn the pages, 下一页 on the last or 关闭 ends it.
+            if (film.getChildByName("btnnext") != null && film.totalFrames <= 12)
+            {
+               film.gotoAndStop(1);
+               film.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+               {
+                  var n:String = String(e.target.name);
+                  if (n == "btnnext" && film.currentFrame < film.totalFrames) film.gotoAndStop(film.currentFrame + 1);
+                  else if (n == "btnback" && film.currentFrame > 1) film.gotoAndStop(film.currentFrame - 1);
+                  else if ((n == "btnnext" || n == "btnclose") && !done)
+                  {
+                     done = true;
+                     ModalDialogManager.getInstance().removeModalDialog(film);
+                     then();
+                  }
+               });
+               ModalDialogManager.getInstance().addModalDialogWithChangLayer(film, AlignType.NONE, PanelEffect.NONE, true, 0, 0);
+               return;
+            }
+            var end:Function = function():void
+            {
+               if (done) return;
+               done = true;
+               film.stop();
+               ModalDialogManager.getInstance().removeModalDialog(film);
+               then();
+            };
+            film.addFrameScript(film.totalFrames - 1, end);
+            film.addEventListener(MouseEvent.CLICK, function(e:MouseEvent):void
+            {
+               if (e.target.name == "btnclose") end();
+            });
+            film.gotoAndPlay(1);
+            ModalDialogManager.getInstance().addModalDialogWithChangLayer(film, AlignType.NONE, PanelEffect.NONE, true, 0, 0);
+         });
+      }
+
       private static function entryPet(info:SceneInfo, race:int, x:Number, y:Number, name:String, words:String, choices:Array, id:String):void
       {
          scenePet(info, race, x, y, name, function():void { entryTalk(race, name, words, choices); }, id);
@@ -2107,22 +2330,19 @@ package mmo.play.scene
        * their panels would wait for an answer that never comes, so the tile says so instead.
        */
       private static const ACTIVITY_SOON:Object = {
-         // 光翼联盟's other tiles are activities of 2014 (光翼的召唤, 神兽兑换, 大联盟, 排行榜, 战斗力号,
-         // 加比家族, 光翼大决战).
-         alliance: ["btncall", "btnAllianceReward", "btnAlliance", "btnRank", "btncombat", "btnFamily", "btngyfinal"],
+         // 光翼联盟's other tiles are activities of 2014 (光翼的召唤, 加比家族, 光翼大决战; its 光翼大联盟,
+         // 光翼神兽兑换 and 排行榜 are the 联盟's: alliance.ts; 战斗力号: combat.ts).
+         alliance: ["btncall", "btnFamily", "btngyfinal"],
          // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记,
-         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡牌达人馆's four;
-         // the 道馆's 副本, 排行榜, 兰丁的试炼 and 兑换).
+         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡牌达人馆's four).
          spacetimechallenge4: ["btnaolafb", "btnkingtower", "btnPotential"],
          blueaolatree: ["btndeploy"],
          princecollege: ["btnExchange", "btnShooter"],
          kapaidaren: ["btnPublicize", "btnExchange", "btnaolakapai", "btnCleanCard"],
-         // 蓝宝乐园's activities of January–March 2014 and 王者名人堂's 全国PK赛 ranking (May 2014).
-         kingepic1: ["btnMonth", "btnSaleEgg", "btnWinterHolidayGiftBag", "btnComicCostume", "btnMagicPrayHouse"],
+         // 蓝宝乐园's activities of January–March 2014 (its 万王史诗 tile, btnMonth, opens its panel: kingepic.ts)
+         // and 王者名人堂's 全国PK赛 ranking (May 2014).
+         kingepic1: ["btnSaleEgg", "btnWinterHolidayGiftBag", "btnComicCostume", "btnMagicPrayHouse"],
          spacetimechallenge11: ["btnRank"],
-         firetower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
-         woodtower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
-         watertower: ["btnfb", "btntop", "btnfighthero", "btnExchange"],
          // 夏洛克自我突破 (June 2014): its 修行 is a game no copy keeps (gameJumpJumpJump).
          deepsea3: ["btnxlk"],
          // The palaces 9–12's 蓝宝石 gifts are 亚比装备 of mid-2013, which this client lacks (zodiac.ts).

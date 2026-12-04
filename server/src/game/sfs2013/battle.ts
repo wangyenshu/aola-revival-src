@@ -294,6 +294,11 @@ export interface Battle {
   insist?: number;
   /** 秒杀 (旋风桑吉, majicorsair.ts): after this round, the player's 亚比 out falls at each round's end. */
   deadline?: number;
+  /**
+   * Points added to each of the player's 亚比 that comes out (体力 … 速度; 大战星空间's 强化, fightxspace.ts): its stats for
+   * this battle, not its own (mineUp).
+   */
+  mineAdd?: number[];
   /** A 亚比 that runs away after this round (桃乐丝, taolesi.ts: "桃乐丝战斗5回合就会逃走哦！"): lost. */
   flee?: number;
   /** The words of that end, when it is a round limit and not a flight (擎空's 双生机甲: "目标未达成"). */
@@ -362,6 +367,11 @@ export interface Battle {
     /** 辉刃艾恩's 浴火重生: once it came back (Fighter.revive used), this much 体力 back at each round's end. */
     reviveHeal?: number;
     /**
+     * 变身 (佐罗门's 单人挑战, pikazuo.ts: "战斗中TA将变身金翼佐罗门，爆发更强攻击！"): at a round's end with `below` of
+     * its 体力 or less, once, it says `words` and fights on as the form: its skills, its name (nick), its stages raised.
+     */
+    transform?: { below: number; skills: number[]; nick: string; words: string; up?: { stats: StatKey[]; delta: number }; done?: boolean };
+    /**
      * 冰罗皇 (duoduoluo.ts): every `every` rounds `frac` of its most 体力 back, and the player's 亚比 stopped the
      * next round when `rest` ("每5回合回复1/5最大体力值并令对方停止行动1回合"); `heal: false` (its 冰印) only stops it.
      * `words` after its name (else its 冰之力量); `stages`, its lowered levels restored too (双生合体's 源: "每隔15回合，
@@ -376,6 +386,11 @@ export interface Battle {
    */
   bagUp?: { stats: StatKey[]; delta: number; flat?: boolean; hp?: number }[][];
   bagHp?: number[];
+  /**
+   * Lasting effects each of the player's 亚比 comes out with, the whole battle (厉轰王's 星座祝福, constellation.ts:
+   * "我方亚比技能威力上升50%", "每次受到伤害减少60点").
+   */
+  mineTimed?: Timed[];
   /** An activity's foes' own traits, given each as it comes out (圣域大乱斗's 斗气, 冥水 … , holymelee.ts). */
   foeEnter?: (f: Fighter, b: Battle) => string[];
   /**
@@ -418,6 +433,12 @@ export interface Rng {
 /** A 亚比 out, as Battle.aoyiUsed keeps it: its player and record (in its 究极 form, the record kept). */
 function aoyiKey(f: Fighter): string {
   return `${f.owner}:${(f.form ? f.form.from : f.pet).id}`;
+}
+
+/** A player's 亚比 come out with the battle's points added (Battle.mineAdd). */
+export function mineUp(b: Battle, f: Fighter): Fighter {
+  if (b.mineAdd) f.stats = f.stats.map((v, i) => Math.max(1, v + (b.mineAdd![i] ?? 0)));
+  return f;
 }
 
 export function fighter(slot: 0 | 1, pet: PetRecord, owner: number, t: PetTables): Fighter {
@@ -1319,6 +1340,7 @@ export class BattleEngine {
       }
     }
     if (b.bagUp?.[f.slot]?.some((u) => u.flat)) flatDone.add(f);
+    if (f.slot === 0 && f.pet.hp > 0) for (const x of b.mineTimed ?? []) f.timed.push({ ...x, left: x.turns, at: b.turn, from: "祝福" } as Live);
     if (f.slot === 1 && b.foeEnter && f.pet.hp > 0 && !foeEntered.has(f)) {
       foeEntered.add(f);
       lines.push(...b.foeEnter(f, b));
@@ -4072,6 +4094,14 @@ export class BattleEngine {
         this.stage(b.wild, b.wild, b.boss.burst.stats, b.boss.burst.delta, lineOf.get(b.wild)!);
       }
       if (b.boss.heal && round >= from) gain(b.wild, b.boss.heal, `${foe}恢复了体力！`);
+      const tf = b.boss.transform;
+      if (tf && !tf.done && b.wild.pet.hp <= b.wild.stats[0] * tf.below) {
+        tf.done = true;
+        lineOf.get(b.wild)!.push(tf.words);
+        b.wild.pet.skills = tf.skills.map((id) => skillOf(this.t, id));
+        b.wild.pet.nick = tf.nick;
+        if (tf.up) this.stage(b.wild, b.wild, tf.up.stats, tf.up.delta, lineOf.get(b.wild)!);
+      }
       if (b.boss.fearEvery && round % b.boss.fearEvery === 0 && b.mine.pet.hp > 0) this.applyStatus(b.mine, "害怕", lineOf.get(b.mine)!);
       const se = b.boss.statusEvery;
       if (se && round % se.every === 0 && b.mine.pet.hp > 0) {
@@ -4333,7 +4363,7 @@ export class BattleEngine {
         ...(b.sy ? { sy: { id: b.sy.id, n: w?.n ?? "", d: w?.d ?? "" } } : {}),
         // Not a 2013 field: the background a skill of this side's 亚比 brought (夜之域, 战界奥义).
         ...(b.bg && b.bg.slot === f.slot && f.pet.id === b.bg.pet && f.pet.hp > 0 ? { bg: b.bg.key } : {}),
-        pmList: list.map((p) => briefOf(p, own, this.t, p === f.pet ? { st, sts, bal: balOf(f.stages), hpAdd: f.form?.up[0] } : undefined)),
+        pmList: list.map((p) => briefOf(p, own, this.t, p === f.pet ? { st, sts, bal: balOf(f.stages), hpAdd: f.form?.up[0] ?? (slot === 0 ? b.mineAdd?.[0] : undefined) } : undefined)),
       },
     };
   }
@@ -5176,7 +5206,10 @@ export function installBattles(world: World, deps: BattleDeps): void {
     // 雷鸣大陆's side quests (4399's videos): 法拉帝 Lv70 (闷闷不乐的法拉帝), 雷云狮 and 闪电星 Lv50 (谁动了法拉帝的电池装置).
     10162: 70, 10153: 50, 10155: 50,
     // 费尔区's 我的伙伴烈焰鸟: 菲莉's SR战士 Lv40 (百田's walkthrough 15901).
-    10328: 40 };
+    10328: 40,
+    // 青龙宝殿's 龙族战将 (龙族力量, greendragon.ts): their 学习技能 fights (龙族重剑士 10302, 10303), at the
+    // Lv40 the panel asks of one's own 龙族战将 (RECONSTRUCTED).
+    10302: 40, 10303: 40 };
   /** An activity's team fight (addTeamFight): the team's battle, or alone the first foe; false: none such. */
   const teamFight = async (ctx: XtContext, key: string, answer54_22: boolean): Promise<boolean> => {
     const f = TEAM_FIGHTS.get(world)?.get(key);
@@ -5248,8 +5281,13 @@ export function installBattles(world: World, deps: BattleDeps): void {
     const room = sceneOfRoom(ctx.player.room);
     // 组队挑战: a wild 亚比 of the room, once for each player of the team (teambattle.ts).
     // A wild 亚比 of the room beaten is counted by species (海盗王的试炼's 木桶小怪: hdwdsl.ts) and by
-    // room (究极天天's 场景亚比: jiujitiantian.ts).
-    const wildWon = (o: PetOwner): Msg[] => (tally(o, `beat:${id}`), tally(o, `beatin:${room}`), [...onWin(o), ...wildDrop(o as ActsOwner, room, id)]);
+    // room (究极天天's 场景亚比: jiujitiantian.ts); the species' count is told at once to who watches it (炼金师日常任务's
+    // LeagueADTR_n: alchemist.ts).
+    const wildWon = (o: PetOwner): Msg[] => {
+      const told = tallyTold(world, o, `beat:${id}`);
+      tally(o, `beatin:${room}`);
+      return [...onWin(o), ...wildDrop(o as ActsOwner, room, id), ...told];
+    };
     if (entry) {
       const levelOf = () => Math.max(1, Math.min(100, entry.min + Math.floor(rng() * (entry.max - entry.min + 1))));
       const team = await teams.begin(ctx, { foes: (n) => Array.from({ length: n }, (_, i) => ({ race: id, level: i ? levelOf() : Math.max(1, Math.min(100, level)) })), asked: id, onWin: wildWon });
@@ -6167,7 +6205,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const gone = b.mine.pet;
       if (others.length) {
         const next = others[Math.floor((deps.rng ?? Math.random)() * others.length)];
-        b.mine = fighter(0, next, o.id, t);
+        b.mine = mineUp(b, fighter(0, next, o.id, t));
         const desc = `${gone.nick || nameOf(t, gone.race)}被强制替换下场！\n${next.nick || nameOf(t, next.race)}出战了！`;
         out.push(["2413", { playerInfo: e.view(b, 0), extInfo: { desc, res: 1, forced: false } }], ...e.arrivals(b));
       } else out.push(["2421", { slotId: 0, hpInc: 0, desc: "没有可以替换的亚比。", pmmList: e.views(b) }]);
@@ -6181,7 +6219,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
         e.unchange(b.mine);
         m.into.hp = statsOf(m.into, t)[0];
         b.lent = [m.into];
-        b.mine = fighter(0, m.into, o.id, t);
+        b.mine = mineUp(b, fighter(0, m.into, o.id, t));
         const desc = `${m.words}\n${nameOf(t, m.into.race)}出战了！`;
         out.push(["2413", { playerInfo: e.view(b, 0), extInfo: { desc, res: 1, forced: false } }], ...e.arrivals(b));
       }
@@ -6360,7 +6398,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
     }
     b.mustSwitch = false;
     e.unchange(b.mine);
-    b.mine = fighter(0, next, o.id, t);
+    b.mine = mineUp(b, fighter(0, next, o.id, t));
     // 为自己下一只出场的亚比满状态回复.
     if (b.nextHeal?.[0]) {
       b.nextHeal[0] = false;

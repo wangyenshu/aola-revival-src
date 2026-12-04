@@ -620,6 +620,9 @@
       <r desc="团团圆圆" game="1" ms="" nm="gameMakeGulePudding" owner="youleyuan" rm="gameMakeGulePudding" swf="game/makegulepudding"/>
       <r desc="天降神饼" game="1" ms="" nm="gamePickCookies" owner="fightspace1" rm="gamePickCookies" swf="game/pickcookies"/>
       <r desc="吉拉狮跳火圈" game="1" ms="" nm="gameJumpFireRing" owner="feier1" rm="gameJumpFireRing" swf="game/jumpfirering"/>
+      <r desc="训练师公会" game="1" ms="" nm="gameTrainerJumpFireRing" owner="trainerscene" rm="gameTrainerJumpFireRing" swf="game/trainerjumpfirering"/>
+      <r desc="训练师公会" game="1" ms="" nm="gameMatchThreeOfTrainer" owner="trainerscene" rm="gameMatchThreeOfTrainer" swf="game/matchthreeoftrainer"/>
+      <r desc="炼金师公会" game="1" ms="" nm="gameAlchemistGoldPitman" owner="alchemistscene" rm="gameAlchemistGoldPitman" swf="alliance/alchemist/alchemistpitman"/>
       <r desc="环保小卫士" game="1" ms="" nm="gameRecycleGame" owner="starshopping" rm="gameRecycleGame" swf="game/recyclegame"/>
       <r desc="奥拉大战达斯特" game="1" ms="" nm="gameAolaVsDaserte" owner="room1" rm="gameAolaVsDaserte" swf="game/aolavsdaserte"/>
       <r desc="小星猴走钢丝" game="1" ms="" nm="gameRopedancer" owner="room1" rm="gameRopedancer" swf="game/ropedancer"/>
@@ -703,6 +706,7 @@
       <r desc="酷跑星世界" game="1" ms="" nm="gameParkour" owner="amusementpark" rm="gameParkour" swf="game/parkour/parkour"/>
       <r desc="对决无双" game="1" ms="" nm="gameMatchThree4Activity" owner="themepark" rm="gameMatchThree4Activity" swf="game/matchthree4activity"/>
       <r desc="飞翔的艾恩" game="1" ms="" nm="gameFlyAiEn" owner="themepark" rm="gameFlyAiEn" swf="game/flyaien"/>
+      <r desc="风暴·流星" game="1" ms="" nm="gameActRobDragon" owner="fightspace2" rm="gameActRobDragon" swf="game/activitygame/robdragon"/>
       <!-- 2012 story quests (tools/story_files.py): rooms of the live config.xml -->
       <r nm="diamondisland1" rm="diamondisland1" swf="scene/diamondisland1" desc="钻石屋" cansearch="true" mu="music/diamondisland.mp3" ms="diamondisland"/>
       <r nm="diamondisland2" rm="diamondisland2" swf="scene/diamondisland2" desc="钻石大街" cansearch="true" mu="music/diamondisland.mp3" ms="diamondisland"/>
@@ -891,6 +895,8 @@
       <r nm="interstellar" rm="interstellar" swf="scene/interstellar" desc="星际圈" cansearch="true" mu="music/twoyearscherry.mp3" ms="home"/>
       <!-- aola-revival: 光翼联盟 (December 2013, beside 主题公园: the copy of March 2014), where the 联盟守护者 赫提 stands; not in the live config.xml (its room name is the scene's own doors'), its music RECONSTRUCTED (the later 光翼大乱斗's, beside 主题公园 too). Its 公会 rooms are left out: they ask for the later 职业 services. -->
       <r nm="alliance" rm="alliance" swf="scene/alliance/alliance" desc="光翼联盟" cansearch="true" mu="music/themeparknew4.mp3" ms="themepark"/>
+      <r nm="trainerscene" rm="trainerscene" swf="scene/alliance/trainerscene" desc="训练师公会" cansearch="true" ms="themepark"/>
+      <r nm="alchemistscene" rm="alchemistscene" swf="scene/alliance/alchemistscene" desc="炼金师公会" cansearch="true" ms="themepark"/>
       <!-- aola-revival: rooms of 2013 the November 2013 config has (the files of the CDN, some later copies): 战斗星域's 王者之域 and 神宠殿堂, 蓝宝石神宠秘境, 上古神殿's 灵兽圣殿, 卡夫's 王子密语学院 (July–August 2013, from 星光游乐场), 卡牌达人馆 (from 十字大道) and the 道馆 of 2014 (from 主题公园) -->
       <r desc="王者之域" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge4" rm="spacetimechallenge4" swf="scene/spacetimechallenge4"/>
       <r desc="神宠殿堂" ms="spacetimechallenge" mu="music/challenger.mp3" nm="spacetimechallenge5" rm="spacetimechallenge5" swf="scene/spacetimechallenge5"/>
@@ -906,6 +912,19 @@
       <r desc="火之道馆" ms="themepark" mu="music/spacetime.mp3" nm="firetower" rm="firetower" swf="scene/herotower/firetower"/>
       <r desc="木之道馆" ms="themepark" mu="music/spacetime.mp3" nm="woodtower" rm="woodtower" swf="scene/herotower/woodtower"/>
       <r desc="水之道馆" ms="themepark" mu="music/spacetime.mp3" nm="watertower" rm="watertower" swf="scene/herotower/watertower"/>
+      <!-- aola-revival: the 道馆's 副本 floors (the November 2013 config's rows): herotower.ts. -->
+      <r desc="火焰漩涡" ms="" mu="music/spacetime.mp3" nm="fbfiretower" rm="fbfiretower" swf="scene/herotower/fbfiretower"/>
+      <r desc="幻木迷宫" ms="" mu="music/spacetime.mp3" nm="fbwoodtower" rm="fbwoodtower" swf="scene/herotower/fbwoodtower"/>
+      <r desc="冰晶巨塔" ms="" mu="music/spacetime.mp3" nm="fbwatertower" rm="fbwatertower" swf="scene/herotower/fbwatertower"/>
+      <!-- aola-revival: 勇士之塔's and 英雄之塔's floors (battletower/battletowerservice's loadTempScene; music RECONSTRUCTED,
+           试炼平台's): battletower.ts. -->
+      <r desc="勇士之塔" ms="" mu="music/challenger.mp3" nm="fbbraverytower" rm="fbbraverytower" swf="scene/battletower/fbbraverytower"/>
+      <r desc="英雄之塔" ms="" mu="music/challenger.mp3" nm="fbherotower" rm="fbherotower" swf="scene/battletower/fbherotower"/>
+      <!-- aola-revival: 无双神兵塔's floors (the live config's rows): weapontower.ts. -->
+      <r desc="盾之塔" ms="" mu="music/house.mp3" nm="fbshieldtower" rm="fbshieldtower" swf="scene/fbshieldtower"/>
+      <r desc="刃之塔" ms="" mu="music/house.mp3" nm="fbswordtower" rm="fbswordtower" swf="scene/fbswordtower"/>
+      <!-- aola-revival: 大战星空间's floor (the live config's row): fightxspace.ts. -->
+      <r desc="星空间" ms="" mu="music/themeparknew4.mp3" nm="fbfightxspace" rm="fbfightxspace" swf="scene/activitytempscene/fihgtxspace/fightxspacescene"/>
       <!-- aola-revival: rooms of 2014 before 超系 (the files of the CDN): 万王史诗's 万王之殿 and 蓝宝乐园 (beside 蓝宝石要塞), 战斗星域's 星辉圣战场 and 王者名人堂 (May–June 2014) -->
       <r desc="万王之殿" ms="bluesquare" mu="music/mysticocean.mp3" nm="kingepic0" rm="kingepic0" swf="scene/kingepic/kingepic0"/>
       <r desc="蓝宝乐园" ms="bluesquare" mu="music/mysticocean.mp3" nm="kingepic1" rm="kingepic1" swf="scene/kingepic/kingepic1"/>

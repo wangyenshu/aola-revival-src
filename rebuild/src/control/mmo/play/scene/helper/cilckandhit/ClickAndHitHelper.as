@@ -1,6 +1,7 @@
 package mmo.play.scene.helper.cilckandhit
 {
    import flash.display.DisplayObject;
+   import flash.display.DisplayObjectContainer;
    import flash.display.InteractiveObject;
    import flash.events.MouseEvent;
    import flash.geom.Point;
@@ -42,6 +43,10 @@ package mmo.play.scene.helper.cilckandhit
       {
          if (target == null) return;
          targets[target] = {walk: walk, distance: distance};
+         // A door the scene put away as idle before this asked for it (SceneBase.hideIdleDoors: the 道馆's
+         // floors register theirs once the floor is won) is clickable again.
+         target.mouseEnabled = true;
+         if (target is DisplayObjectContainer) DisplayObjectContainer(target).mouseChildren = true;
          target.addEventListener(MouseEvent.CLICK, onClick);
          target.addEventListener(MouseEvent.MOUSE_DOWN, swallow);
       }

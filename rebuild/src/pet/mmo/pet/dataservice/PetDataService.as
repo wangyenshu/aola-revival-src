@@ -140,6 +140,13 @@ package mmo.pet.dataservice
          if (e.params.msg != undefined) return;
          var d:PetDetailedInfo = new PetDetailedInfo();
          try { d.parseInfo(e.params.pm); } catch (err:Error) { RLog.error("new pet", err); return; }
+         // One of the bag's own, changed in place (a 超进化 or 合体 of a later activity: 炼狱狮王's, 辉刃艾恩's,
+         // 风暴龙's), as 2211 would have it: not a new one beside it.
+         if (indexOf(d.id) >= 0)
+         {
+            onViewSinglePet(e);
+            return;
+         }
          details[d.id] = d;
          if (myPets.length < 6) myPets.push(d);
          if (myInfo)

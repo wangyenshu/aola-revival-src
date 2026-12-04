@@ -17,6 +17,8 @@
 //   beat:<race>          a wild 亚比 of that species beaten in its room (battle.ts)
 //   beatin:<room>        a wild 亚比 beaten in that room (battle.ts; 究极天天's 场景亚比: jiujitiantian.ts)
 //   zoo:<race>           an animal caught in 动物捕捉 (zoo.ts)
+//   zooput               a baby animal put into one's 动物园 to be raised (zoo.ts)
+//   gather:<item>        a thing gathered at a gather point (MaterialExtension 14_11: game.ts)
 //   fb:<id>:<mode>       a 副本 run finished (fb_4), any rating; fbsss:<id>:<mode> with SSS
 // The 守护者 and the 星际寻宝 have their own counts (bossWins, by name: battle.ts).
 
@@ -29,9 +31,15 @@ export const EXP_MARKS = [1, 2000, 5000, 8000];
 
 /**
  * Mini games whose points are counted from a mark on (game:<name>:<mark>): the 酷玩协会's 悬赏 card 27,
- * 路比跳音符 5000分; 海盗王的试炼's 初级试炼 (hdwdsl.ts), 斑比向前冲 800分 and 海灵灵大作战 500分.
+ * 路比跳音符 5000分; 海盗王的试炼's 初级试炼 (hdwdsl.ts), 斑比向前冲 800分 and 海灵灵大作战 500分; the 训练师日常任务's.
  */
-export const GAME_MARKS: Record<string, number[]> = { gameLubiJump: [5000], gameNinjaRush: [800], gameHungryMonster: [500] };
+// 光翼联盟's 训练师日常任务 (trainer.ts): 玩斑比向前冲达到1000分, 飞天独角兽获得800分, 玩路比跳音符到达2000分.
+export const GAME_MARKS: Record<string, number[]> = {
+  gameLubiJump: [5000, 2000],
+  gameNinjaRush: [800, 1000],
+  gameHungryMonster: [500],
+  gameFlyingUnicorn: [800],
+};
 
 /** A mini game ended with `points`: counted, and by the marks of its own reached. */
 export function tallyGame(o: object, game: string, points: number): void {

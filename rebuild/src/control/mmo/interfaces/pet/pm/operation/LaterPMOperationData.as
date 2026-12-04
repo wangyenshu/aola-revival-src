@@ -1,5 +1,9 @@
 package mmo.interfaces.pet.pm.operation
 {
+   import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.pet.pm.data.custom.PMData;
+   import mmo.interfaces.pet.pm.services.IPMService;
+
    /**
     * REVIVAL. IPMOperationData for a 亚比 of the revival's tables (the rebuilt pmservice's
     * getOperationPM). getRecommendAbility: its two highest 基础数值 (RECONSTRUCTED: the later table of
@@ -9,12 +13,26 @@ package mmo.interfaces.pet.pm.operation
    {
       private static const NAMES:Array = ["体力", "攻击", "防御", "特攻", "特防", "速度"];
       private var _base:Array;
+      private var _race:int;
 
       /** base: [体力, 攻击, 防御, 特攻, 特防, 速度]. */
-      public function LaterPMOperationData(base:Array)
+      public function LaterPMOperationData(base:Array, race:int = 0)
       {
          super();
          _base = base != null ? base : [];
+         _race = race;
+      }
+
+      /** The race's PMDataMap row (the pmservice's customData; 光翼联盟's 训练师订单 read its pmName). */
+      public function get pmData():PMData
+      {
+         try
+         {
+            var s:IPMService = ServiceContainer.getService(IPMService) as IPMService;
+            return s.customData.pmDataMap.getPM(_race);
+         }
+         catch (e:Error) {}
+         return null;
       }
 
       public function getRecommendAbility():Vector.<Ability>

@@ -84,6 +84,14 @@ import { installFourBeasts, FOUR, BEASTS } from "./fourbeasts.ts";
 import { installSnowVillage } from "./snowvillage.ts";
 import { installYile, type YileRec } from "./yile.ts";
 import { installLingShou, LSG_ITEM_ROWS, type LsgRec } from "./lingshou.ts";
+import { installHeroTower, type HeroTowerRec, type HeroTowerRow } from "./herotower.ts";
+import { ALLIANCE_ITEM_ROWS, installAlliance, type AllianceRec, type AllianceRow } from "./alliance.ts";
+import { installTrainer, type TrainerRec } from "./trainer.ts";
+import { ALCHEMIST_ITEM_ROWS, installAlchemist, type AlchemistRec } from "./alchemist.ts";
+import { COMBAT_ITEM_ROWS, installCombat, type CombatRec } from "./combat.ts";
+import { installBattleTower, type BattleTowerRec } from "./battletower.ts";
+import { installFightXSpace, type XSpaceRec, type XSpaceRow } from "./fightxspace.ts";
+import { installWeaponTower, type WeaponTowerRec } from "./weapontower.ts";
 import { LEAGUE_ITEM_ROWS, installLeagueChallenge, type LeagueRec } from "./leaguechallenge.ts";
 import { installYongYe, type YongYeRec } from "./yongye.ts";
 import { installLion, type LionRec } from "./lion.ts";
@@ -104,7 +112,7 @@ import { installMagicClass, type MagicClassRec } from "./magicclass.ts";
 import { installAreaFuncs, type AreaRec } from "./areafuncs.ts";
 import { installSuperEvo } from "./superevo.ts";
 import { installClockStar, zefenScore } from "./clockstar.ts";
-import { tally, tallyExp, tallyGame } from "./tally.ts";
+import { tally, tallyExp, tallyGame, tallyTold } from "./tally.ts";
 import { fuseCollect, fuseState, installYabiStudy, type LabDeps, type LabRec } from "./yabistudy.ts";
 import { endModParty, installMods, stashModPets, type ModRec } from "./mods.ts";
 import { sceneOfRoom, World, type XtContext } from "./server.ts";
@@ -118,10 +126,24 @@ import { installGodBosses, SOUL_STONE_PRICE, ABYSS, type GodRec } from "./godbos
 import { installFinalTemple } from "./finaltemple.ts";
 import { installExchanges } from "./exchanges.ts";
 import { installRedFeather } from "./redfeather.ts";
+import { installGreenDragon, type GreenDragonRec } from "./greendragon.ts";
+import { installVipDragons } from "./vipdragons.ts";
+import { installKingEpic } from "./kingepic.ts";
+import { installZodiacPark, ZODIAC_CLOTHES_ROWS } from "./zodiacpark.ts";
+import { installRuiShou } from "./ruishou.ts";
+import { PIKAZUO_ITEM_ROWS, installPikaZuo, type PikaZuoRec } from "./pikazuo.ts";
+import { installConstellation, type ConstellationRec } from "./constellation.ts";
+import { SANGUO2_ITEM_ROWS, installSanguo2, type Sanguo2Rec } from "./sanguo2.ts";
+import { SANGUO1_ITEM_ROWS, installSanguo1 } from "./sanguo1.ts";
+import { installCreateWorld, type CreateWorldRec } from "./createworld.ts";
+import { STORM_ITEM_ROWS, installStormDragon, type StormDragonRec } from "./stormdragon.ts";
+import { installLongRen, type LongRenRec } from "./longren.ts";
+import { installSevenDragon } from "./sevendragon.ts";
+import { installSpacetimeDragon, type SpacetimeDragonRec } from "./spacetimedragon.ts";
 import { installFateDoll } from "./fatedoll.ts";
 import { installQuestFights } from "./questfights.ts";
 import { installWnKing, WNK_ITEM_ROWS, type WnkRec } from "./wnking.ts";
-import { isGiftBag, openGiftBag, openHeldGiftBags } from "./giftbags.ts";
+import { isGiftBag, openGiftBag, openHeldGiftBags, BINGE_ITEM_ROWS } from "./giftbags.ts";
 
 export interface UserRecord {
   id: number;
@@ -253,6 +275,43 @@ export interface UserRecord {
   yile?: YileRec;
   /** 灵兽宫主——苍穹圣龙 (lingshou.ts). */
   lsg?: LsgRec;
+  /** 火之道馆, 木之道馆, 水之道馆: herotower.ts. */
+  heroTower?: HeroTowerRec;
+  /** 光翼联盟 (alliance.ts) and its 训练师公会 (trainer.ts). */
+  alliance?: AllianceRec;
+  trainer?: TrainerRec;
+  alchemist?: AlchemistRec;
+  combat?: CombatRec;
+  /** 勇士之塔 and 英雄之塔 (battletower.ts). */
+  battleTower?: BattleTowerRec;
+  /** 大战星空间 (fightxspace.ts). */
+  xspace?: XSpaceRec;
+  /** 无双神兵塔 (weapontower.ts). */
+  weaponTower?: WeaponTowerRec;
+  /** 龙族力量 (greendragon.ts): 敖光's 小龙人, the 龙泉杯's day. */
+  greenDragon?: GreenDragonRec;
+  /** 神龙使领取 (vipdragons.ts): the gifts taken (bit n: gift n). */
+  vipDragons?: number;
+  /** 万王史诗 (kingepic.ts): the 圣王 taken, bit n month n (bit 12 the 万王之王). */
+  kingEpic?: number;
+  /** 千年瑞兽 (ruishou.ts): the trials passed (bits 0–2) and the egg taken (bit 3). */
+  ruishou?: number;
+  /** 皮卡与小佐 (October 2013): pikazuo.ts. */
+  pikazuo?: PikaZuoRec;
+  /** 十二星座绝版回归 and 星座之王——厉轰王 (September 2013): constellation.ts. */
+  constellation?: ConstellationRec;
+  /** 三国群英会—觉醒吧！卧龙诸葛 (October 2013): sanguo2.ts. */
+  sanguo2?: Sanguo2Rec;
+  /** 三国群英会—人中吕布，马中赤兔 (October 2013): sanguo1.ts, its state's bits. */
+  sanguo1?: number;
+  /** 创世星灵 (March 2014): createworld.ts. */
+  createWorld?: CreateWorldRec;
+  stormDragon?: StormDragonRec;
+  longRen?: LongRenRec;
+  /** 神龙重现 (sevendragon.ts): 1 七星神龙 called, 2 its 终极挑战 won. */
+  sevenDragon?: number;
+  /** 时空巨龙 (June 2014): spacetimedragon.ts. */
+  spacetimeDragon?: SpacetimeDragonRec;
   /** 光翼联盟's 联盟挑战回归 (leaguechallenge.ts): 夜兰's and 啸天侠's egg and 技能石, 帝刃的净化. */
   league?: LeagueRec;
   /** 永夜三巨头 (yongye.ts): the 之石 won, the eggs exchanged and bought. */
@@ -824,7 +883,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
       site("revival/materials.json").then((t) => {
         if (t == null || typeof t !== "object") return t;
         const m = t as MaterialTable;
-        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS, DUODUOLUO_ITEM_ROWS, LIGHTDRAGON_ITEM_ROWS, PIRATE_ITEM_ROWS, REBORN_ITEM_ROWS, LSG_ITEM_ROWS);
+        Object.assign((m["0"] ??= {}), ZODIAC_CLOTHES_ROWS);
+        Object.assign((m["2"] ??= {}), WNK_ITEM_ROWS, STARSHINE_ITEM_ROWS, XINGNUO_ITEM_ROWS, YAXI_ITEM_ROWS, MAJI_ITEM_ROWS, NEWHERO_ITEM_ROWS, TAOLESI_ITEM_ROWS, BLACKWING_ITEM_ROWS, CASE_KILL_ITEM_ROWS, GODICE_ITEM_ROWS, MACROSS_ITEM_ROWS, HOLYAREA_ITEM_ROWS, APOC_ITEM_ROWS, DSM_ITEM_ROWS, DEEPSEA_ITEM_ROWS, HOLYMELEE_ITEM_ROWS, HONGMING_ITEM_ROWS, TWINMECHA_ITEM_ROWS, LEAGUE_ITEM_ROWS, YANYANG_ITEM_ROWS, DUODUOLUO_ITEM_ROWS, LIGHTDRAGON_ITEM_ROWS, PIRATE_ITEM_ROWS, REBORN_ITEM_ROWS, LSG_ITEM_ROWS, ALLIANCE_ITEM_ROWS, ALCHEMIST_ITEM_ROWS, COMBAT_ITEM_ROWS, PIKAZUO_ITEM_ROWS, SANGUO2_ITEM_ROWS, SANGUO1_ITEM_ROWS, BINGE_ITEM_ROWS, STORM_ITEM_ROWS);
         return m;
       }),
     {},
@@ -1309,12 +1369,14 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     st.n[mi] = (st.n[mi] ?? 0) + 1;
     const items = (rec.items!["2"] ??= {});
     items[mi] = (items[mi] ?? 0) + qt;
-    // A quest step waiting for what is gathered finishes (初识异空间's 炎冰).
+    // A quest step waiting for what is gathered finishes (初识异空间's 炎冰); who counts it is told (炼金师日常任务's 雪盐,
+    // 阳光果 and 金块: alchemist.ts).
     const done = settleTasks(world, rec, { changes: [] }, emu.clock.now().getTime());
+    const told = tallyTold(world, rec, `gather:${mi}`);
     await save(rec);
     ctx.reply({ amount: `2_${mi}_0_${qt}` }, "onAmountUpdated");
     ctx.reply({ result: 1, itemId: Number(mi), qt });
-    for (const [cmd, body] of done) ctx.reply(body, cmd);
+    for (const [cmd, body] of [...done, ...told]) ctx.reply(body, cmd);
   });
 
   // Items a quest's script hands out or takes (the era GatherClient):
@@ -1358,13 +1420,14 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   //   {raceId, level}                a new 亚比 (to the bag, or the 亚比仓库 when the bag is full)
   //   {tree: "grown"}                the 植树盆's tree at its top level, its fruit all borne (收为家具 may follow)
   //   {petClothes: 1}                one more of every 亚比装扮 piece (petdress.ts)
+  //   {item, num}                    num (1 if none) of an item (道具, MaterialTypes 2) of the material table
   //   -> revival_toolbox {score, xingbi, jingdou, aobi, msg}, onScoreUpdated, and the 亚比 replies
   const toolbox = opts.toolbox ?? true;
   world.xt("SundriesExtension.revival_toolbox", async (ctx) => {
     const rec = await me(ctx);
     const p = ctx.params;
     // Closed (a shared server): the totals only (the game asks them at the start), no gifts.
-    const gifts = ["score", "xingbi", "jingdou", "aobi", "exp", "raceId", "vip", "tree", "petClothes"].some((k) => p[k] != null && p[k] !== 0 && p[k] !== "");
+    const gifts = ["score", "xingbi", "jingdou", "aobi", "exp", "raceId", "vip", "tree", "petClothes", "item"].some((k) => p[k] != null && p[k] !== 0 && p[k] !== "");
     if (!toolbox && gifts) {
       return ctx.reply({ score: rec.score ?? 0, xingbi: rec.xingbi ?? 0, jingdou: rec.jingdou ?? 0, aobi: rec.aobi ?? 0, vip: !!rec.vip, msg: "这个服务器关闭了工具箱。" }, "revival_toolbox");
     }
@@ -1394,6 +1457,18 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     if (add(p.aobi)) {
       rec.aobi = Math.min(MONEY_MAX, (rec.aobi ?? 0) + add(p.aobi));
       said.push(`奥币 +${add(p.aobi)}`);
+    }
+    if (add(p.item)) {
+      const id = add(p.item);
+      const row = (await table())["2"]?.[String(id)];
+      if (!row) said.push(`没有这种道具（${id}）`);
+      else {
+        const num = Math.max(1, Math.min(9999, add(p.num) || 1));
+        const items = ((rec.items ??= {})["2"] ??= {});
+        items[String(id)] = Math.min(row[3] || 9999, (items[String(id)] ?? 0) + num);
+        ctx.reply({ amount: `2_${id}_0_${num}` }, "onAmountUpdated");
+        said.push(`${row[5]} +${num}`);
+      }
     }
     if (add(p.exp)) {
       const pet = rec.pets?.[0];
@@ -1990,6 +2065,35 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installExchanges(world, { load: me, save: (o) => save(o as UserRecord), tables, givePet: (o, race, level) => givePetTo(o as UserRecord, race, level) });
   // 朱雀神殿's 修炼台 (54e_1), 赤羽神功秘籍 (54e_5), 忍术修炼's 赤羽卷轴 and its 兑换 (57_8): redfeather.ts.
   installRedFeather(world, { load: me, save: (o) => save(o as UserRecord), tables });
+  // 上古神殿's 龙族力量 (2011: 敖光's 小龙人, the 龙泉杯, the 龙族战将's evolutions and skills): greendragon.ts.
+  // After redfeather.ts: its 54e_1 and 54e_5 pass on what they do not answer.
+  installGreenDragon(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 神龙使领取 (November 2012: a 蓝宝石's three 神龙使 eggs): vipdragons.ts.
+  installVipDragons(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 万王史诗 (2014, 蓝宝乐园): a 圣王 a month for 蓝宝石: kingepic.ts.
+  installKingEpic(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 生肖乐园 (2012–13): its 生肖亚比 caught by who owns their suits: zodiacpark.ts.
+  installZodiacPark(world);
+  // 千年瑞兽 (新春, February 2013: its three trials and 召唤瑞兽): ruishou.ts.
+  installRuiShou(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 皮卡与小佐 (October 2013, 奥拉之树): 卡卡修的超级试炼 and 佐罗门伙伴的试炼.
+  installPikaZuo(world, { load: me, save: (o) => save(o as UserRecord), tables, today, teamOf: (name) => social?.teamOf(name) });
+  // 十二星座绝版回归 and 星座之王——厉轰王 (September 2013, 神宠殿堂).
+  installConstellation(world, { load: me, save: (o) => save(o as UserRecord), tables, today, now: () => emu.clock.now().getTime() });
+  // 三国群英会—觉醒吧！卧龙诸葛 (October 2013, 卧龙岗).
+  installSanguo2(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 三国群英会—人中吕布，马中赤兔 (October 2013, 卧龙岗 too).
+  installSanguo1(world, { load: me, save: (o) => save(o as UserRecord), teamOf: (name) => social?.teamOf(name) });
+  // 创世星灵 (March 2014, 加比星's 洪荒大陆).
+  installCreateWorld(world, { load: me, save: (o) => save(o as UserRecord), today, teamOf: (name) => social?.teamOf(name) });
+  // 风暴龙 (April 2014, 斗魂空间's 环宇核心).
+  installStormDragon(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 龙刃 (December 2013, 光翼联盟's room): 神兵合体 of 帝刃 and 七星神龙.
+  installLongRen(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
+  // 神龙重现's 七星神龙 (August 2013, 盘龙池).
+  installSevenDragon(world, { load: me, save: (o) => save(o as UserRecord) });
+  // 时空巨龙 (June 2014, 深海秘境).
+  installSpacetimeDragon(world, { load: me, save: (o) => save(o as UserRecord), tables, today });
   // 地盘争夺赛 (January 2013; its game game/zillionaire2): domain.ts.
   installDomain(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime() });
   // 达斯特要塞's rooms (奥拉大战, 2011): aolafight.ts.
@@ -2019,6 +2123,91 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   installYile(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 灵兽宫主——苍穹圣龙 (March 2013): lingshou.ts.
   installLingShou(world, { load: me, save: (o) => save(o as UserRecord), today });
+  // 火之道馆, 木之道馆, 水之道馆 (July 2013): 火焰漩涡, 幻木迷宫, 冰晶巨塔, the 神兵, 奖励兑换 and 英雄排行榜 (its board
+  // kept for everyone under herotower/board): herotower.ts.
+  installHeroTower(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+    board: {
+      get: async () => (await emu.store.get<HeroTowerRow[]>("herotower/board")) ?? [],
+      update: (f) => updateShared<HeroTowerRow[]>(emu, "herotower/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 光翼联盟's 光翼大联盟 (December 2013; the 排行榜 kept for everyone under alliance/board): alliance.ts.
+  installAlliance(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+    board: {
+      get: async () => (await emu.store.get<AllianceRow[]>("alliance/board")) ?? [],
+      update: (f) => updateShared<AllianceRow[]>(emu, "alliance/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 光翼联盟's 训练师公会 (December 2013): trainer.ts.
+  installTrainer(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    board: {
+      get: async () => (await emu.store.get<AllianceRow[]>("alliance/board")) ?? [],
+      update: (f) => updateShared<AllianceRow[]>(emu, "alliance/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 光翼联盟's 炼金师公会 (December 2013): alchemist.ts.
+  installAlchemist(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+    board: {
+      get: async () => (await emu.store.get<AllianceRow[]>("alliance/board")) ?? [],
+      update: (f) => updateShared<AllianceRow[]>(emu, "alliance/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 光翼联盟's 战斗力号 (December 2013 – March 2014): its 经验舱 and 天赋舱 (the 天赋 lists kept for everyone), combat.ts.
+  installCombat(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    tables,
+    top: {
+      get: async () => (await emu.store.get<{ top: string[]; top2: string[] }>("combat/genius-top")) ?? { top: [], top2: [] },
+      update: (f) => updateShared<{ top: string[]; top2: string[] }>(emu, "combat/genius-top", (t) => f(t ?? { top: [], top2: [] })),
+    },
+  });
+  // 勇士之塔 (试炼平台) and 英雄之塔 (挑战平台), August 2013: their layers, gifts and 亚比, battletower.ts.
+  installBattleTower(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    tables,
+    givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+  });
+  // 大战！星空间 (试炼平台, April 2014): its 30 floors, 强化, boxes and 排行榜 (kept for everyone), fightxspace.ts.
+  installFightXSpace(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    tables,
+    top: {
+      get: async () => (await emu.store.get<XSpaceRow[]>("fightxspace/top")) ?? [],
+      update: (f) => updateShared<XSpaceRow[]>(emu, "fightxspace/top", (rows) => f(rows ?? [])),
+    },
+  });
+  // 无双神兵塔 (挑战平台, August 2013): 盾之塔, 刃之塔, their 亚比, 神兵合体 and the 神兵守护, weapontower.ts.
+  installWeaponTower(world, { load: me, save: (o) => save(o as UserRecord), today, now: () => emu.clock.now().getTime(), tables });
   // 光翼联盟's 联盟挑战回归 (December 2013): 夜兰, 啸天侠 and 帝刃的净化, leaguechallenge.ts.
   installLeagueChallenge(world, { load: me, save: (o) => save(o as UserRecord), today });
   // 永夜三巨头 (February 2013, again November 2013): yongye.ts.
@@ -2383,6 +2572,8 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
   world.xt("SundriesExtension.70_72", () => {});
   world.xt("SundriesExtension.70_67", () => {});
   world.xt("SurveyExtension.clientDebug", () => {});
+  // 建议 (光翼联盟's 公会 建议: SocketClient.addFeedback {content, where}): taken, not kept.
+  world.xt("SurveyExtension.addFeedback", (ctx) => ctx.reply({ dataObj: { success: true } }, "addFeedback"));
   // 舞动全星's 冠军榜 (game/dance, 70_5 {} -> {rank: [{sId, dd, un, score}]}): the 2013 server's
   // list is lost; an empty list stops the panel waiting.
   world.xt("SundriesExtension.70_5", (ctx) => ctx.reply({ rank: [] }));

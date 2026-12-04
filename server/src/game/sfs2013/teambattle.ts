@@ -90,6 +90,8 @@ export interface TeamSpec {
    * 友情的试炼's 伙伴, 幻光's 踢馆 alone): each a name and its 亚比; with them the player fights as a team.
    */
   partners?: (t: PetTables, today: string) => { name: string; pets: { race: number; level: number; iv?: number[]; ev?: number[]; character?: string }[] }[];
+  /** The battle made, before its 亚比 come out (时空巨龙's 巨人祝福, spacetimedragon.ts: Battle.bagUp for the players' side). */
+  adjust?: (b: Battle) => void;
   /**
    * Foes that come all together whoever asks (终极麦斗王 with 猪阿饼 and 猪阿酱, 多古拉伯爵 with his two
    * 南瓜车车): a player alone fights them on this page too, by himself against all of them.
@@ -715,6 +717,7 @@ export function installTeamBattles(world: World, deps: TeamDeps) {
     canon.all = [...members.map((m) => m.f), ...foes];
     canon.asked = spec.asked;
     canon.copyId = spec.copyId;
+    spec.adjust?.(canon);
     const tf: TeamFight = { canon, members, foes, spec, leader: team.leader, room: sceneOfRoom(ctx.player.room), facing: new Map(), over: false };
     canon.team = tf;
     for (const m of members) if (!m.bot) deps.battles.set(m.id, canon);

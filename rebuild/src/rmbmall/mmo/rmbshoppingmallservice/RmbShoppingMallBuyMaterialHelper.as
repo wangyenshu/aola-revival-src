@@ -28,7 +28,8 @@ package mmo.rmbshoppingmallservice
 
       public function buyClothesByIdArray(ids:Array, source:String = "IRMB"):void
       {
-         for each (var id:int in ids) buyMaterialById(0, id, 1, source);
+         // The callers pad the list with 0 (生肖乐园's BuyClothesTipsPanel: to ten): those are no clothes.
+         for each (var id:int in ids) if (id > 0) buyMaterialById(id, 0, 1, source);
       }
 
       public function buyMaterialByName(name:String, source:String = "IRMB"):void
@@ -36,7 +37,8 @@ package mmo.rmbshoppingmallservice
          RLog.log("rmbmall: buy by name " + name + " (no table of names in the revival)");
       }
 
-      public function buyMaterialById(type:int, id:int, quantity:int = 1, source:String = "IRMB"):void
+      /** The id first, then its material type, as the era's panels call it (pigpk's FightPanel: (itemId, 2, 1)). */
+      public function buyMaterialById(id:int, type:int, quantity:int = 1, source:String = "IRMB"):void
       {
          ServiceContainer.instance.tryGetBuyMaterialService(type, function(svc:IBuyMaterial, o:Object):void
          {

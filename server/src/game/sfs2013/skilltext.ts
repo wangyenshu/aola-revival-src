@@ -2183,6 +2183,9 @@ function readWith(desc: string, conds: boolean): { fx: SkillEffects; unread: str
   r.take(/(\d+)%概率额外扣除对方最大体力值的?(一半|\d+\/\d+|\d+%)/, (m) => void (e.extraMaxFrac = { f: frac(m[2]), chance: num(m[1]) }));
   // 对红莲羽朱雀必定造成4倍伤害 (神圣放逐, 武龙极限破; the later bosses are not of this game).
   r.take(/[，；。]?对([^，。；、\s＿]{2,8}?)必定造成(\d+)倍(?:的)?伤害/, (m) => void (e.powerIf ??= []).push({ cond: { foeNamed: m[1] }, mult: num(m[2]) }));
+  // 若对方是青龙boss，则发动双倍威力 (斩龙, 追月: the 龙族战将's skills of 龙族力量, 2011): the boss is 青龙灵兽, whom
+  // 四大灵兽 fights (fourbeasts.ts).
+  r.take(/若对方是青龙boss，?(?:则)?发动双倍威力/, () => void (e.powerIf ??= []).push({ cond: { foeNamed: "青龙灵兽" }, mult: 2 }));
   // 20%概率吸取已麻痹单位500点体力值 (十方雷动; normalised to 若对方已麻痹则吸取对方…).
   r.take(new RegExp(`(\\d+)%概率(?:若对方已(${ST})则吸取对方|吸取已(${ST})(?:的)?(?:单位|目标))(\\d+)点体力值?`), (m) =>
     void (e.stealHp = { n: num(m[4]), cond: { foeStatus: statusOf(m[2] ?? m[3]) }, chance: num(m[1]) }));

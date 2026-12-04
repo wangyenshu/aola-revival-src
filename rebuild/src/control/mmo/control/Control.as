@@ -1,5 +1,6 @@
 package mmo.control
 {
+   import mmo.revival.alliance.LaterAlliance;
    import mmo.interfaces.newbie.NewbieEvent;
    import mmo.interfaces.newbie.NewbieEventDispatcher;
    import mmo.common.utils.panel.modaldialog.ModalDialogManager;
@@ -47,6 +48,7 @@ package mmo.control
    import mmo.interfaces.IService;
    import mmo.interfaces.IShowPanel;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.LaterServices;
    import mmo.interfaces.team.ITeamService;
    import mmo.interfaces.control.IControlService;
    import mmo.loader.LoadingSpriteType;
@@ -101,6 +103,8 @@ package mmo.control
          LaterItems.install();
          LaterEggs.install();
          LaterCards.install();
+         // 光翼联盟: LeagueExtension's number and one's 联盟 (the later IAllianceService).
+         LaterAlliance.install();
          TheatrePanel.install();
          // The page's 屏幕翻译 (web/translate.js): the screen as it shows.
          ScreenSnapshot.install();
@@ -638,6 +642,15 @@ package mmo.control
                      var loader:Object = ServiceContainer.getService("FBLoaderService");
                      if (loader == null || jid < 0) return "none";
                      loader.joinFb(jid, jf[0], int(jf[1]), {sceneNum: int(jf[2]) || 1});
+                     return "ok";
+                  case "laterservice":
+                     // A later service as LaterServices hands it out (tests/e2e): "<interface>:<method>:<int arg>".
+                     var ls:Array = String(arg).split(":");
+                     LaterServices.tryGetService(getDefinitionByName(ls[0] + "::" + ls[1]), function(svc:*, p:*):void
+                     {
+                        RLog.log("laterservice " + ls[1] + " -> " + svc);
+                        if (svc != null && ls.length > 3) svc[ls[2]](int(ls[3]));
+                     });
                      return "ok";
                   case "loadfb":
                      // A 副本 room as its doors load it (tests/e2e): "fbaixi4" in 副本 fbaixi, team key my name.

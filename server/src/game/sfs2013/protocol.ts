@@ -83,6 +83,8 @@ export const EXT_NAMES: Record<number, string> = {
   66: "StateExtension", 67: "HotSpringExtension", 68: "MSExtension", 69: "LabExtension", 70: "KOFExtension",
   71: "FieldGameExtension", 72: "HbhBeatBossExtension", 73: "TeamTowerExtension", 74: "LuandouExtension",
   75: "Sundries2ndExtension", 76: "GalaxyExtension", 99: "TrainingExtension",
+  // REVIVAL: later extensions play.swf adds to the client's ExtMap (alliance.ts LEAGUE_EXT).
+  80: "LeagueExtension",
 };
 
 export type VarType = "b" | "n" | "s" | "x";

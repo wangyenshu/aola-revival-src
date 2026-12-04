@@ -11,11 +11,23 @@ package mmo.loader.scheduler
     */
    public class ResLater
    {
+      /** The 2013 getResource, for files whose ResScheduler is renamed for their getRes (挑战平台's scene). */
+      public static function getResource(... a):void
+      {
+         ResScheduler.getResource.apply(null, a);
+      }
+
       public static function getRes(p:ResParams):void
       {
          if (p == null) return;
          ResScheduler.getResource(p.url, function(... a):void
          {
+            // A file only (ResParams.create): its classes are in; the callback given the files loaded.
+            if (p.clsName == null)
+            {
+               if (p.callback != null) p.callback.length >= 1 ? p.callback([]) : p.callback();
+               return;
+            }
             var o:* = null;
             try
             {
@@ -28,7 +40,7 @@ package mmo.loader.scheduler
                return;
             }
             if (p.callback != null) p.callback.length >= 2 ? p.callback(o, ApplicationDomain.currentDomain) : p.callback(o);
-         }, p.clsName, function(e:* = null):void
+         }, p.clsName || "", function(e:* = null):void
          {
             ProgressFullSprite.close();
          });

@@ -29,7 +29,15 @@ package mmo.pm.service
       private static const BOSS_FORMS:Array = [41257, 41248, 41259, 41267,
          // 光龙之子——圣·天伊's partners (activity140109/lightdragonsunyile, LDSYL_Config: 炎·阳, 卡皮特, 明王, 多多罗; 炎王,
          // 帝卡, 斗罗明王, 冰罗皇; their 龙态), named in its battle (myAiNameArr).
-         31753, 21776, 31824, 31872, 41754, 41777, 41825, 41873, 51754, 51777, 51825, 51873];
+         31753, 21776, 31824, 31872, 41754, 41777, 41825, 41873, 51754, 51777, 51825, 51873,
+         // 勇士之塔's and 英雄之塔's forms (battletower/battletowerservice, BattleTowerConfig.TOWER_PET_DATA), named on
+         // their cards by their species (TowerPetButton: getPM(raceId).pmName).
+         330027, 330258, 330341, 330382, 330414, 330548, 330579, 330607, 330712, 330884, 330912, 331008, 331021, 331024,
+         331060, 331200, 340051, 340084, 340162, 340180, 340183, 340192, 340230, 340275, 340530, 340577, 340656, 340670,
+         340782, 340834, 340899, 341006, 341012, 341120, 341165, 341246, 341403, 341440, 341442, 341664,
+         // 无双神兵塔's 亚比 and their 神兵 forms (weapontower/weapontowerservice, WeaponTowerConfig.TOWER_PET_BRIEF_INFO).
+         290096, 291202, 291422, 290855, 291434, 291432, 290051, 291575, 291586, 291082, 290704, 290685, 290238, 290903,
+         290604, 290931, 301434, 301432, 301575, 301586, 300704, 300685, 300903, 300604, 301422, 300855];
       /** The base numbers of each race (PMTables columns 4–9: 体力 … 速度), for getOperationPM. */
       private var baseStats:Object = {};
       /** The later IPMService's namespace: its getOperationPM is called in it. */
@@ -80,7 +88,7 @@ package mmo.pm.service
        */
       later function getOperationPM(race:int):IPMOperationData
       {
-         return new LaterPMOperationData(baseStats[String(race)] as Array);
+         return new LaterPMOperationData(baseStats[String(race)] as Array, race);
       }
 
       /**

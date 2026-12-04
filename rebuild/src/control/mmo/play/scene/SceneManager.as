@@ -104,7 +104,7 @@ package mmo.play.scene
             NewDialog.showMessage("这个小游戏还没有修复好哦！");
             return;
          }
-         var e:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, {sceneName: name, game: true});
+         var e:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, new SceneContent({sceneName: name, game: true, sceneInfo: {sceneName: name}}));
          dispatchEvent(e);
          if (e.params.cancel) return;
          busy = true;
@@ -116,6 +116,10 @@ package mmo.play.scene
          {
             arrived = true;
             busy = false;
+            // The panels left open go as the game comes (as they would go with the room on the way back, unloadCurrent):
+            // the 训练师公会's 入职 panel stays open under its 我愿意 (Trainer_NoJoinPanel) and would cover its 入职仪式 (game/trainerjumpfirering).
+            // Before the game's view is made, so that what the game opens itself stays.
+            try { ModalDialogManager.getInstance().clearAll(); } catch (e0:Error) { RLog.error("scene: closing panels", e0); }
             try
             {
                var doc:DocGameBase = content as DocGameBase;
@@ -208,7 +212,8 @@ package mmo.play.scene
       public function loadTempScene(sceneName:String, name:String, desc:String = "", b:String = "", locationKey:* = "default", face:String = "ld", ext:* = null):void
       {
          _nextFB = {fbName: name, teamKey: b, desc: desc, temp: true};
-         loadScene(sceneName, String(locationKey), false, false, face, ext);
+         // A temporary room asked for again while in it is loaded anew (the 道馆's floors: each floor the same room).
+         loadScene(sceneName, String(locationKey), loadedSceneInfo != null && loadedSceneInfo.sceneName == sceneName, false, face, ext);
       }
 
       public function getLastRoomName():String
@@ -332,7 +337,7 @@ package mmo.play.scene
          // does: Social): nothing is taken down for a move refused.
          // isEt: the move is through the room's way out (a quest that keeps the player to the
          // streets, task1619's run, lets only those by).
-         var ask:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, {sceneName: info.sceneName, SceneInfo: info, isEt: !!(hooks && hooks.isEt)});
+         var ask:SceneManagerEvent = new SceneManagerEvent(SceneManagerEvent.ON_LOADING_SCENE, new SceneContent({sceneName: info.sceneName, SceneInfo: info, sceneInfo: info, isEt: !!(hooks && hooks.isEt)}));
          busy = true;
          try { dispatchEvent(ask); } finally { busy = false; }
          if (ask.params.cancel) return;

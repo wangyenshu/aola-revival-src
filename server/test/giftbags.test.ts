@@ -176,3 +176,14 @@ test("购买全套 (61_4): what one lacks of the 套装, its prices added up, al
   xt("MaterialExtension", "61_4", { m: "0,9,1;0,10,1;0,11,1" });
   assert.equal((await wait("61_4"))!.res, -4);
 });
+
+test("the 狂欢 bags of October 2013: 战魂猛犸礼包's egg and 经验, 狂欢冲级礼包's items", () => {
+  const o: GiftOwner = { items: {}, robot: { exp: 0 } };
+  const op = openGiftBag(o, 880)!;
+  assert.equal(o.items!["5"]["1513"], 1);
+  assert.equal(o.robot!.exp, 200000);
+  assert.match(op.got.join("、"), /战魂猛犸亚比蛋×1/);
+  openGiftBag(o, 881);
+  assert.deepEqual(o.items!["2"], { 378: 1, 62: 2, 189: 3, 44: 2 });
+  assert.equal(o.robot!.exp, 300000);
+});

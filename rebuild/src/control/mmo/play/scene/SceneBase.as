@@ -245,6 +245,14 @@ package mmo.play.scene
       }
 
       /**
+       * The later scene's: the walking areas forgotten before setMapArray makes them anew (大战星空间's doors put
+       * their bars in the obstruction layer); the rebuilt engine tests that layer as it walks.
+       */
+      public function removeWalkAres():void
+      {
+      }
+
+      /**
        * Steps run around scene changes (SceneCommandStep): a command class (or one made), run with
        * runCommands(step). The rebuilt engine runs TaskSceneInited's (SceneManager); the others are kept.
        */

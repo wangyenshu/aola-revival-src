@@ -18,16 +18,18 @@ import type { World, XtContext } from "./server.ts";
 import { APOC_SKILL_STONES } from "./apocstars.ts";
 import { LEAGUE_SKILL_STONES } from "./leaguechallenge.ts";
 import { LSG_SKILL_STONES } from "./lingshou.ts";
+import { ALLIANCE_EVO_STONES, ALLIANCE_REBIRTH_STONES } from "./alliance.ts";
 import { rebornAs } from "./superevo.ts";
 import { inFight } from "./fighting.ts";
 import { expToNext, learntFor, nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, type PetTables } from "./pets.ts";
 import { BUFF_ROUNDS, gainExp, type Msg } from "./battle.ts";
 import { NATURE_NAMES } from "./pmdata.ts";
+import { geniusFrame } from "./blackwing.ts";
 import { tally } from "./tally.ts";
 
 /** Wins left of the items that work over the next battles. */
 export interface Boosts {
-  /** 双倍经验器 (43, 120, 499). */
+  /** 双倍经验器 (43, 120, 499; 炼金师公会's 迷你双倍经验器 950). */
   exp2?: number;
   /** 三倍经验器 (378). */
   exp3?: number;
@@ -85,15 +87,19 @@ const NATURE_SETS: Record<number, string[]> = {
 export const BUFF_ITEMS: Record<number, [number, number]> = { 381: [3, 260], 382: [4, 260], 383: [1, 260], 384: [2, 260], 385: [5, 200] };
 /** Items used on no 亚比: what they count and for how many wins. */
 const BOOST_ITEMS: Record<number, [Exclude<keyof Boosts, "autoOff">, number]> = {
-  43: ["exp2", 50], 120: ["exp2", 20], 499: ["exp2", 50], 378: ["exp3", 50],
+  43: ["exp2", 50], 120: ["exp2", 20], 499: ["exp2", 50], 950: ["exp2", 10], 378: ["exp3", 50],
   62: ["ev2", 30], 189: ["radar", 20], 663: ["radar", 20], 44: ["auto", 100],
 };
 /** 2013 PetStoneData: EvolutionStone(item, fromRace, toRace). */
 const EVO_STONES: Record<number, [number, number]> = {
   614: [1292, 1295], 615: [1292, 1297], 616: [1292, 1299], 620: [1292, 1308], 621: [1292, 1306],
   645: [371, 372], 646: [371, 373], 647: [371, 374], 648: [371, 375],
+  // 皮卡与小佐's (February 2013 table; October 2013, pikazuo.ts): 超级纹章 (皮卡 into 卡卡修), 佐罗之力 (小佐 into 佐罗门).
+  692: [1441, 1442], 693: [1439, 1440],
   // LATER: 球球小黑进化石 (June 2014, deepsea.ts): "可以将小黑进化为球球小黑".
   1342: [2105, 2117],
+  // LATER: 加比's (光翼联盟, December 2013 – February 2014; alliance.ts).
+  ...ALLIANCE_EVO_STONES,
 };
 /**
  * LATER: stones whose evolution is a 超进化's (the 亚比 back at level 1, its 学习力 cleared: superevo.ts rebornAs):
@@ -101,6 +107,17 @@ const EVO_STONES: Record<number, [number, number]> = {
  */
 const REBIRTH_STONES: Record<number, [number, number]> = {
   1039: [1884, 1896],
+  // 使者加比进化石 (December 2013, alliance.ts): "可以使加比进化成使者加比。进化后的亚比学习力清零，等级为1级。"
+  ...ALLIANCE_REBIRTH_STONES,
+};
+/**
+ * LATER: 天赋 fruits (光翼联盟's 转盘, alliance.ts): "对天赋万众瞩目以下的亚比使用，可以瞬间将亚比天赋提升至万众瞩目" (681), and
+ * 王者无敌果's to 王者无敌 (1070): the GeniusHelper frame (5 万众瞩目, 6 王者无敌) and the 个体值 each is raised to
+ * (blackwing.ts's for those frames; none lowered).
+ */
+const GENIUS_FRUITS: Record<number, [number, string, number[]]> = {
+  681: [5, "万众瞩目", [51, 51, 51, 51, 51, 35]],
+  1070: [6, "王者无敌", [62, 62, 62, 62, 62, 62]],
 };
 /** 2013 PetStoneData: SkillStone(item, race, skill, levelLimit). */
 const SKILL_STONES: Record<number, [number, number, number]> = {
@@ -120,6 +137,7 @@ export const PET_ITEM_IDS: number[] = [
   ...Object.keys(HP_ITEMS), ...Object.keys(PP_ITEMS), ...CURES, ...Object.keys(STARTER_EXP), ...Object.keys(FRUIT_EXP),
   ...Object.keys(EV_FRUITS), ...Object.keys(FORGET), 523, 63, 65, 66, 193, 220, LEVEL_FRUIT, ...Object.keys(NATURE_SETS),
   ...Object.keys(BUFF_ITEMS), ...Object.keys(BOOST_ITEMS), ...Object.keys(EVO_STONES), ...Object.keys(REBIRTH_STONES), ...Object.keys(SKILL_STONES),
+  ...Object.keys(GENIUS_FRUITS),
 ].map(Number);
 
 /** The first race of a 亚比's line (its evolution chain), or its own. */
@@ -241,6 +259,15 @@ export function applyPetItem(t: PetTables, o: PetItemOwner, ii: number, pet: Pet
     const [i, add] = BUFF_ITEMS[ii];
     pet.buff = { i, add };
     return { ok: true, msg: `${name}的下一场战斗中，前${BUFF_ROUNDS}回合${STAT_NAMES[i]}提升${add}点！（不能用在和其他奥拉的亚比的对战中）` };
+  }
+  const genius = GENIUS_FRUITS[ii];
+  if (genius) {
+    const [frame, grade, iv] = genius;
+    if (geniusFrame(pet.iv ?? []) >= frame) return no(`${name}的天赋已经是${grade}或者更好了哦！`);
+    const now = pet.iv ?? [0, 0, 0, 0, 0, 0];
+    pet.iv = iv.map((v, i) => Math.max(v, now[i] ?? 0));
+    pet.hp = Math.min(statsOf(pet, t)[0], pet.hp);
+    return { ok: true, msg: `${name}的天赋提升到了${grade}！` };
   }
   const reborn = REBIRTH_STONES[ii];
   if (reborn) {

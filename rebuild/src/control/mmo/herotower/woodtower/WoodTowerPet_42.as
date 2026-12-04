@@ -1,0 +1,15 @@
+package mmo.herotower.woodtower
+{
+   import flash.display.SimpleButton;
+   import mmo.revival.tower.TowerArt;
+
+   /** REVIVAL. 幻木迷宫's floor 亚比 42 (its art file is lost: TowerArt). */
+   public class WoodTowerPet_42 extends SimpleButton
+   {
+      public function WoodTowerPet_42()
+      {
+         super();
+         TowerArt.petButton(this, 42);
+      }
+   }
+}

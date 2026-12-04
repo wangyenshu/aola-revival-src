@@ -12,6 +12,7 @@ package mmo.dailyactivity
    import flash.geom.Point;
    import flash.geom.Rectangle;
    import flash.system.ApplicationDomain;
+   import flash.text.TextField;
    import flash.utils.getDefinitionByName;
    import mmo.common.ModalDialogEvent;
    import mmo.common.dialog.NewDialog;
@@ -311,6 +312,17 @@ package mmo.dailyactivity
          return both;
       }
 
+      /** A text of the picture that reads `from` (an EditText of its own) made to read `to`. */
+      private static function renameLabel(o:DisplayObjectContainer, from:String, to:String):void
+      {
+         for (var i:int = 0; i < o.numChildren; i++)
+         {
+            var c:DisplayObject = o.getChildAt(i);
+            if (c is TextField && TextField(c).text == from) TextField(c).text = to;
+            else if (c is DisplayObjectContainer) renameLabel(DisplayObjectContainer(c), from, to);
+         }
+      }
+
       private function place(b:Object, into:Sprite):void
       {
          var cls:String = "mmo.dailyactivity." + b.cls;
@@ -347,6 +359,8 @@ package mmo.dailyactivity
                if (view is MovieClip && b.cls == "Boss11320") MovieClip(view).gotoAndStop(MovieClip(view).totalFrames);
                // 时间之神 comes when the clock is turned.
                if (b.kind == "clock" && !b.filmed) view.visible = false;
+               // 极速威锋 (Boss10633): its label of 2011 reads 守护者极速威锋, the others' only their names: the name alone.
+               if (b.cls == "Boss10633") renameLabel(view, "守护者极速威锋", "极速威锋");
                // 超T兔 (Boss10865Strategy of the later module): 糖先生的秘密机器 waits on its first
                // frame (left playing, the machine made 超T兔 over and over); a click plays it once.
                if (b.kind == "machine")

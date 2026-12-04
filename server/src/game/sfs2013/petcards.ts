@@ -75,15 +75,40 @@ export const PET_CARDS: Record<number, CardDef> = {
 /**
  * Cards of later activities, kept in the bag and listed there but not worn (their numbers are lost):
  * 幻象格杀者's 格杀之刃 (September 2013, casekill.ts), 盼达博士's 专属紫装, 兰斯's and 艾恩's (2014, holyarea.ts),
- * 雀皇紫辰's (sihuang.ts), 圣帝奥天's 圣帝巨刃 (June 2014, aotiansuper.ts).
+ * 雀皇紫辰's (sihuang.ts), 圣帝奥天's 圣帝巨刃 (June 2014, aotiansuper.ts), 凌霸's 专属装备 of 无双神兵塔's 神兵守护
+ * (August 2013, weapontower.ts: of the later four places and 小凌's and 凌霸's alone).
  */
-export const LATER_CARDS: Record<number, string> = { 66: "格杀之刃", 449: "盼达巨炮", 450: "盼达钢盾", 451: "盼达护符", 452: "盼达战靴", 441: "兰斯之刃", 442: "兰斯之盾", 443: "兰斯护符", 444: "兰斯之靴", 378: "艾恩皇家护符", 380: "艾恩皇家圣剑", 382: "艾恩皇家护盾", 384: "艾恩皇家护靴", 801: "星辉雀皇法杖", 805: "星辉雀皇护盾", 809: "星辉雀皇护符", 813: "星辉雀皇战靴", 498: "圣帝巨刃" };
+/**
+ * Later cards whose numbers are known and fit the 2013 card, worn like the 2013 ones but not dropped by 亚比 BOSS:
+ * 光翼联盟's 兑奖 (alliance.ts; the later table's rows of cards of June 2013 the January table lacks; LaterCards), 神龙重现's
+ * 龙之秘藏 (sevendragon.ts) and 风暴龙's 专属装备 (stormdragon.ts).
+ */
+export const WORN_LATER_CARDS: Record<number, CardDef> = {
+  36: { name: "珍奇之虎啸宝刀", type: 1, color: 2, hp: 0, sp: 30, at: 25, de: 0, sa: 0, sd: 0 },
+  40: { name: "传说之龙骨护盾", type: 2, color: 2, hp: 0, sp: 0, at: 0, de: 60, sa: 0, sd: 60 },
+  // 神龙重现's 龙之秘藏 (August 2013, sevendragon.ts): "体力+50,特攻+40" (the later table's; for 七星神龙's line there, any 亚比 here).
+  51: { name: "龙之秘藏", type: 1, color: 2, hp: 50, sp: 0, at: 0, de: 0, sa: 40, sd: 0 },
+  // 风暴龙's 专属装备 (April 2014, stormdragon.ts): the later table's, for 小风龙 and 风暴龙 there, any 亚比 here; its 紫装 (grade
+  // 3 there) a 勇者 here, as the 传说 one above.
+  170: { name: "风暴之刃", type: 1, color: 2, hp: 0, sp: 40, at: 0, de: 0, sa: 30, sd: 0 },
+  171: { name: "风暴之盾", type: 2, color: 2, hp: 0, sp: 0, at: 0, de: 50, sa: 0, sd: 50 },
+  172: { name: "风暴护符", type: 0, color: 2, hp: 90, sp: 0, at: 0, de: 0, sa: 0, sd: 0 },
+  173: { name: "风暴之靴", type: 0, color: 2, hp: 0, sp: 70, at: 0, de: 0, sa: 0, sd: 0 },
+  166: { name: "风暴之破宇狂刃", type: 1, color: 2, hp: 0, sp: 45, at: 0, de: 0, sa: 50, sd: 0 },
+  167: { name: "风暴之御龙护盾", type: 2, color: 2, hp: 0, sp: 0, at: 0, de: 65, sa: 0, sd: 65 },
+  168: { name: "风暴之永恒护符", type: 0, color: 2, hp: 116, sp: 0, at: 0, de: 0, sa: 0, sd: 0 },
+  169: { name: "风暴之流星护靴", type: 0, color: 2, hp: 0, sp: 85, at: 0, de: 0, sa: 0, sd: 0 },
+};
+const cardDef = (id: number): CardDef | undefined => PET_CARDS[id] ?? WORN_LATER_CARDS[id];
+
+export const LATER_CARDS: Record<number, string> = { 66: "格杀之刃", 449: "盼达巨炮", 450: "盼达钢盾", 451: "盼达护符", 452: "盼达战靴", 441: "兰斯之刃", 442: "兰斯之盾", 443: "兰斯护符", 444: "兰斯之靴", 378: "艾恩皇家护符", 380: "艾恩皇家圣剑", 382: "艾恩皇家护盾", 384: "艾恩皇家护靴", 801: "星辉雀皇法杖", 805: "星辉雀皇护盾", 809: "星辉雀皇护符", 813: "星辉雀皇战靴", 498: "圣帝巨刃",
+  53: "破魔之枪", 54: "诅咒之盾", 55: "断罪之符", 56: "凌霸靴" };
 
 /** What a 亚比's 战术卡 add to its stats, in statsOf's order: 体力, 攻击, 防御, 特攻, 特防, 速度. */
 export function cardBonus(cards: readonly number[] | undefined): number[] {
   const add = [0, 0, 0, 0, 0, 0];
   for (const id of cards ?? []) {
-    const c = PET_CARDS[id];
+    const c = cardDef(id);
     if (!c) continue;
     add[0] += c.hp;
     add[1] += c.at;
@@ -128,7 +153,7 @@ export function installPetCards<R extends CardOwner>(world: World, deps: CardDep
     const o = await deps.load(ctx);
     const have = o.items?.[String(PET_CARD)] ?? {};
     const cards = Object.entries(have)
-      .filter(([id, n]) => n > 0 && (PET_CARDS[Number(id)] || LATER_CARDS[Number(id)]))
+      .filter(([id, n]) => n > 0 && (cardDef(Number(id)) || LATER_CARDS[Number(id)]))
       .map(([id, n]) => ({ id: Number(id), qt: n, uq: 0 }));
     ctx.reply({ cards }, "61_7");
   });
@@ -144,7 +169,7 @@ export function installPetCards<R extends CardOwner>(world: World, deps: CardDep
     if (cid === 0) return reply(1, "");
     // Not in a fight (its 亚比 are the bag's own: a card changes its 体力 and stats).
     if (inFight(world, (o as { id?: number }).id ?? -1)) return reply(0, "战斗还没有结束，现在不能换战术卡。");
-    const def = PET_CARDS[cid];
+    const def = cardDef(cid);
     if (!def) return reply(0, LATER_CARDS[cid] ? "这张战术卡还不能装备哦！" : "没有这种战术卡。");
     const have = ((o.items ??= {})[String(PET_CARD)] ??= {});
     const cards = cardsOf(pet);

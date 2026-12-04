@@ -481,8 +481,11 @@ export function installZoo<O extends ZooOwner>(world: World, deps: ZooDeps<O>): 
     const a: ZooAnimalRec = { id: z.nextId++, race, at: now(), cut: 0, boost: 0 };
     z.animals.push(a);
     take(o, String(BABY_BASE + race), -1, ctx);
+    // A baby animal taken in to be raised is counted (炼金师日常任务's "去动物园饲养3只小动物": alchemist.ts, RECONSTRUCTED).
+    const told = tallyTold(world, o, "zooput");
     await deps.save(o);
     ctx.reply({ res: 1, raceId: race, animal: view(a) }, "97_5");
+    for (const [cmd, body] of told) ctx.reply(body, cmd);
   });
 
   world.xt(`${ZOO_EXT}.97_6`, async (ctx) => {
