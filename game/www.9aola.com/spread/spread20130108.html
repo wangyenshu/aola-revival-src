@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>奥拉星3周年</title>
+<base target="_blank" />
+<link rel="stylesheet" href="css/jquery-ui.custom.css" />
+	<link rel="stylesheet" href="css/css.css" />
+	<link rel="stylesheet" href="css/spread.css" />
+	<script type="text/javascript" src="js/jquery-min.js"></script>
+	<script type="text/javascript" src="js/jquery-ui.custom.min.js" ></script>
+	<script type="text/javascript" src="js/mqspread.js?20130702" ></script>
+	<script src="../qs.js?20121226" language="javascript" type="text/javascript"></script>
+	<script tpye="text/javascript" src="../swfobject.js"></script>
+    <style type="text/css">.ss {
+	CURSOR: hand; COLOR: #ff9933
+	}
+	</style>
+	<style type="text/css">
+		
+		#register_iframe{
+			background: transparent;
+			z-index:999;
+		}
+
+	</style>
+<style type="text/css">
+  *{padding:0;margin:0;}
+  html{background:#090000 url(img/line_bg.jpg) repeat-x;}
+  .cnt{width:1017px;height:837px;margin:0 auto;position:relative;}
+  .main{width:100%;height:100%;}
+</style>
+</head>
+<body>
+<div id="screen" style="display :none"  ></div>
+	<iframe id="register_iframe" frameborder="0" width="554" height="386" scrolling="no" allowtransparency="true" style="display:none;"></iframe>
+	<div id="success_main" style="display:none;">
+		<div id="content">
+			<label  id="yourAccount">xxxx</label>
+			<label  id="yourPassword">xxxx</label>
+		</div>
+		<a id="inter_btn" class="normal" href="" target="_self" ></a>
+	</div>
+<div id = "swfContainer" class="cnt">
+  <div id = "flashContainer">
+ </div>
+</div>
+<script tpye="text/javascript">
+        if(navigator.appName.indexOf("Microsoft") != -1) {
+                var swfVersionStr = "8.0.0";
+                var xiSwfUrlStr = "spreadloader/spreadloader.swf?121126";
+                var flashvars = {};
+                var params = {};
+                params.quality = "high";
+                params.bgcolor = "#ffffff";
+                params.allowscriptaccess = "always";
+                params.allowfullscreen = "true";
+                params.movie = "../spreadloader/spreadloader.swf?121126";
+                params.wmode = "transparent";
+                var attributes = {};
+                attributes.id = "myFlash";
+                attributes.name = "myFlash";
+                attributes.classid = "clsid:D27CDB6E-AE6D-11cf-96B8-444553540000";
+                attributes.codebase = "http://www.9aola.com/swflash.cab#version=10,1,85,3";
+                swfobject.embedSWF(
+                    "../spreadloader/spreadloader.swf?121126", "flashContainer", 
+                    "1020", "768", 
+                    swfVersionStr, xiSwfUrlStr, 
+                    flashvars, params, attributes);
+                }
+            else{
+                var str="";
+                str+="<object>";
+                str+="<embed type='application/x-shockwave-flash' allowFullScreen='true' quality='high' width='1020' height='768' allowScriptAccess='always' id='myFlashEmbed' wmode ='transparent' name='myFlashEmbed' src='spreadloader/spreadloader.swf?121126'></embed>";
+                str+="</object>";
+                document.getElementById('flashContainer').innerHTML=str;
+            }
+        </script>
+        <!--[if IE 6]>
+		    <script type="text/javascript" src="js/DD_belatedPNG.js"></script>
+	    <![endif]-->
+</body>
+</html>

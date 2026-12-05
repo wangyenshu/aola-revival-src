@@ -1,0 +1,227 @@
+﻿<html>
+<head>
+<title>奥拉星</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="Keywords" content="奥拉,奥拉星,奥拉星游戏,奥拉飞船,奥拉星小游戏,奥拉星下载,奥拉星官方网站,儿童社区,儿童网站,冒险游戏,科幻游戏,9aola,aola" />
+<meta name="Description" content="奥拉星（www.9aola.com）是百田公司为中国7-14岁的儿童设计的健康、益智、有趣的虚拟星球。在这个虚拟科幻的世界中，儿童们将成为奥拉星的小勇士，充分发挥自己的探索精神和正义感，前往神秘的外太空冒险、惩处奸恶。奥拉星包涵绿色环保、宠物养成、科学幻想、冒险探索、正邪对战等等，是一款普及科学知识，培养儿童正义向上、积极乐观的儿童互联网娱乐产品。" />
+<link href="../css/tos.css" rel="stylesheet" type="text/css" />
+    <script src="../js/swfobject.js" language="javascript" type="text/javascript"></script>
+
+    <script language="JavaScript" type="text/javascript">
+        swfobject.embedSWF("../nav.swf", "midSwfCont", "725", "189", "9.0.0", "expressInstall.swf", null, {wmode:"transparent",bgcolor:"#ffffff"}); 		
+    </script>
+
+    <script src="../js/nav.js" language="javascript" type="text/javascript"></script>
+	<script language="javascript" type="text/javascript" src="../js/prototype.js"></script>	
+    <script type="text/javascript" language="javascript">	
+	function addFav() {
+	    if (document.all) {
+            window.external.addFavorite('http://www.9aola.com/?fav','奥拉星');
+        }
+	}
+		
+	function setHomePage() {
+	    if (document.all) {
+            document.body.style.behavior='url(#default#homepage)';
+            document.body.setHomePage('http://www.9aola.com'); 
+        }
+	}
+		
+	function navToHelp() {
+	    window.location.href = "http://www.9aola.com/help/quickstart.html";
+	}	
+	
+	function bOver(btn){
+	    btn.src = btn.src.replace('.jpg', '_active.jpg');
+    }
+    
+    function bOut(btn){
+	    btn.src = btn.src.replace('_active.jpg', '.jpg');
+    }
+    </script>
+</head>
+<body  leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<div id ="main">
+<div id ="head"><a href="http://www.9aola.com?from=newbtn" target="_blank"><img id="headimg" src="../image/top.png"></a></div>
+    <div id ="left">
+        <div id="lefttop"><img id="imglefttop" src="../image/helpcenter.gif"></div>
+        <div id="leftmid">
+           <div id="lefttitle">
+             <br>
+             <a href="aolaintro.html"><img src="../image/aolaintro_btn.jpg"></a>
+             <br>
+             <a href="howtoplay.html"><img src="../image/howtoplay_btn.jpg"></a>
+             <br>
+             <a href="faq.html"><img src="../image/faq_btn.jpg"></a>
+             <br>
+             <a href="teckq.html"><img src="../image/teckq_btn.jpg"></a>
+             <br>
+             <a href="qfeedback.html"><img src="../image/qfeedback_btn.jpg"></a>
+             <br>
+             <a href="download.html"><img src="../image/download_btn.jpg"></a>
+             <br>
+           </div>
+        </div>
+        <div id="leftfoot"></div>
+    </div>
+<div id ="right">
+        <div id="righttop">
+            <img id="bt1" src="../image/title3.jpg"> </div>
+        <div id="rightmid">
+          <div id="pmain">
+              <br>
+              <div id="right_submit">
+                <form id="form_submit" name="form_submit" method="post" action="http://service.9aola.com/handlefeedback.jsp?reqparam=addfeedback" target="myframe">
+                  <table id="tbl_submit">
+                      <tr>
+                          <td class="tbl_submit_td">反馈信息:</td>
+                          <td background="../image/submit_txt1.jpg" style=" background-repeat: no-repeat;" width="392" height="116" colspan="2">                                        <textarea rows="5" id="content" name="content"  style="height:90px; width:382px;margin-left:5px; border:none; background:#eaf8fb"
+							     onkeypress="return this.value.length < 1000;" onChange="contentChange(this);" ></textarea></td>
+                      </tr>
+                      <tr>
+                          <td class="tbl_submit_td">多多号:</td>
+                        <td class="tbl_submit_td2" width="250" align="right" ><input type="text" class="textbox" name="ddId" id="ddId" maxlength="10"></td>
+                          <td><span>（选填）</span></td>
+                      </tr>
+                      <tr>
+                          <td class="tbl_submit_td">用户名:</td>
+                        <td class="tbl_submit_td2" width="250" align="right" ><input type="text" class="textbox" name="name" id="name" maxlength="14"></td>
+                          <td><span>（选填）</span></td>
+                      </tr>
+                      <tr>
+                          <td class="tbl_submit_td">联系电话:</td>
+                          <td class="tbl_submit_td2"><input type="text" class="textbox" id="phone" name="phone" maxlength="20"></td>
+                          <td><span>（选填）</span></td>                    
+                      </tr>
+                      <tr>
+                          <td class="tbl_submit_td">验证码:</td>
+                          <td class="tbl_submit_td2"><input type="text" class="textbox" name="code" id="code" maxlength="4" ></td>
+                          <td id ="tdfora">   <img id="imgCode" src="" />
+									<script language="javascript" type="text/javascript">
+										function refreshcode()
+										{
+											document.getElementById("imgCode").src = "http://service.9aola.com/imagecaptcha.jsp?" + (new Date()).getTime();
+										}
+										refreshcode();
+									</script>
+		
+									<a style="color:#0000FF; font-size:12px;" href="javascript:refreshcode();">看不清</a>
+                                    <span id="erCode" class="errmsg" style="display: none">请输入验证码！</span>
+                          </td>
+                      </tr>
+                      <tr>
+                         <td height="50" colspan="3" align="center"><a href="javascript:submitfuc();"><img src="../image/submit_btn.jpg"></a></td>
+                      </tr>		
+                      <tr>
+                        <td colspan="3" height="40">
+                          <div style=" text-align:center; boarder:none;">
+                              <iframe   name="myframe" id="myframe" frameborder=no scrolling="no" style=" background-color:#eaf8fb; color:red; width:300px;height:30px;" src="javascript:document.write('<body style=\'background-color:#f3f3f3\'></body>')"></iframe>
+                          </div>
+                        </td>
+                      </tr>					
+                  </table>
+                 </form>
+            </div>
+          </div>
+          
+    </div>
+        <div id="rightfoot"><div id="pmain1">
+        <br>
+          </div>
+      </div>
+      <div id="footer">
+            <a href="http://www.baitianinfo.com" target="_blank">广州百田</a> | <a href="http://blog.9aola.com"
+                target="_blank">奥拉日志</a> | <a href="../tos6.html" target="_blank">服务条款</a>
+            | <a href="http://www.baitianinfo.com" target="_blank">加盟奥拉星</a> | <a href="http://www.baitianinfo.com"
+                target="_blank">联系我们</a><br />
+           <a href="../../licence.html" target="_blank">文网文［2009］103号</a>
+            &nbsp; 
+            <a href="../../splicence.html" target="_blank">增值电信业务经营许可证粤B2-20090388号</a><br/>
+            文化部监督电子邮箱:wlwh@vip.sina.com<br />
+            Copyright © 2009 BaitianInfo Ltd.All Rights Reserved<br />
+            服务热线：020-85535251 邮箱：kefu@9aola.com  
+      </div>
+     </div>
+</div>
+
+<script language="javascript" type="text/javascript">
+	var hasSubmit = false;
+	function submitfuc()
+	{
+	    if(btnClick())
+		{
+	        document.getElementById("form_submit").submit();
+			refreshcode();
+		}
+	}
+	
+	function contentChange(txtContent)
+	{
+	    /*if(txtContent.value.length > 1000)
+	    {
+			document.getElementById("erContent").innerHTML = "反馈内容最多1000个字符";
+			document.getElementById("erContent").style.display = "block";
+			
+			return ;      
+	    }   
+	    document.getElementById("erContent").style.display = "none";*/
+	}
+	
+	function btnClick()
+	{
+	    if(hasSubmit)
+	    {
+	        alert("你已经提交过反馈，请不要重复提交！");  
+	        return false;
+	    }
+		if(trim($F("content")) == "")
+		{
+			alert('没有输入反馈内容！！');
+			document.getElementById("content").focus();
+			return false;
+		}
+		document.getElementById("content").value = $F("content").substr(0,1000);	  
+		if(trim($F("code")) == "")
+		{
+		    alert('请输入验证码！！');
+			document.getElementById("code").focus();
+			return false;
+		}	
+        return true;
+	}
+	
+	function trim(source)
+	{
+	    source = source.replace(/(^\s*)|(\s*$)/g, "");
+	    source = source.replace(/(^　*)|(　*$)/g, "");
+	    return source;
+	}
+	
+	function postSuccess(transport)
+	{
+	    alert('提交数据成功！');
+		var response = transport.responseText;
+		var divInfo = document.getElementById("divInfo");
+		if(response == 1)
+		{
+		    hasSubmit = true;
+            divInfo.innerHTML = "您的反馈已经提交。";  
+            divInfo.style.display = "block";
+            document.getElementById("btnSubmit").style.display = "none";
+            return;
+        }
+        else if(response == -1)
+        {
+            document.getElementById("erCode").innerHTML = "验证码错误，请重新输入！";
+			document.getElementById("erCode").style.display = "block";
+        }
+        else if(response == -2)
+        {
+            divInfo.style.display = "block";
+            divInfo.innerHTML = "提交失败，请重试！";  
+        }
+        refreshcode();
+	}
+</script>
+</body>
+</html>

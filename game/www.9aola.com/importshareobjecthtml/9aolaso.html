@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>aoya so page</title>
+
+    <script type="text/javascript" language="javascript">  
+    function getQS(key)
+    {
+        var search = window.location.search;
+        if (search == "" || search == "?")
+        {
+            return null;
+        }
+        var qs = window.location.search.substring(1);    
+        var kvItems = qs.split("&");
+        var kv;
+        for (i=0; i < kvItems.length; i++) 
+        {
+            kv =  kvItems[i].split("=");
+            if (kv[0] == key)
+           {
+                return kv.length == 1 ? "" : kv[1];
+            }
+        }
+    }
+    var v = decodeURIComponent(getQS("v"));
+        
+    window.parent.parent.setso(v);  
+    </script>
+
+</head>
+<body>
+</body>
+</html>

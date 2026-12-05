@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>奥拉星3周年</title>
+<base target="_blank" />
+<link rel="stylesheet" href="spread/css/jquery-ui.custom.css" />
+	<!--
+		<link rel="stylesheet" href="spread/css/jquery-ui.custom.css" />
+	-->
+	<link rel="stylesheet" href="http://www.100bt.com/resource/style/css.css" />
+	<link rel="stylesheet" href="css/spread.css" />
+	<link rel="stylesheet" href="css/register.css" />
+	<script type="text/javascript" src="http://www.100bt.com/resource/js/lib/jquery-min.js"></script>
+	<!--
+	<script type="text/javascript" src="http://www.100bt.com/resource/js/lib/jquery-ui.custom.min.js" ></script>
+	-->
+	<script type="text/javascript" src="http://www.100bt.com/resource/js/lib/md5.js" ></script>
+	<script type="text/javascript" src="js/mqspread.js?20130702" ></script>
+	<script type="text/javascript" src="js/register.js?20130702" ></script>
+    <style type="text/css">.ss {
+	CURSOR: hand; COLOR: #ff9933
+	}
+	</style>
+	<style type="text/css">
+		
+		#register_iframe{
+			background: transparent;
+			z-index:999;
+			width:554px;
+			height:386px;
+		}
+
+	</style>
+	<script type="text/javascript" language="javascript">
+	    
+	</script>
+<style type="text/css">
+  *{padding:0;margin:0;}
+  html{background:#090000 url(spread/img/line_bg.jpg) repeat-x;}
+  .cnt{width:960px;height:837px;margin:20px auto 0;position:relative;}
+  .main{width:100%;height:100%;}
+</style>
+
+</head>
+<body>
+<div id="screen" style="display :none"  ></div>
+	<div id="register_iframe" style="display:none;">
+		<div id="main" >
+	<div id="content">
+		<div class="box" >
+			<span class="input_box" id="pw_input_box" >
+				<input id="password" class="text_input" type="password">
+			</span>
+			<div id="pw_input_tip" class="tip">
+				<p><span id="pwd_tip1" class="default tip_icon"></span>长度为6-16个字符</p>
+				<p><span id="pwd_tip2" class="default tip_icon"></span>只能是数字和字母</p>
+			</div>
+		</div>
+		<div class="box" >
+			<span class="input_box" id="rpw_input_box" >
+				<input id="password_again" class="text_input" type="password">
+			</span>
+			<div id="rpw_input_tip" class="tip">
+				<p><span id="rpw_tip"class="default tip_icon"></span><span>请再输入密码</span></p>	
+			</div>
+		</div>
+		<div class="box" style="z-index: 99;">
+			<div id = "data_box" class ="date_box">
+				<div class="select_box">
+					<input id="year_input" class="date_input" value="年" readonly="readonly">
+					<ul id="year_list" class="date_ul" ></ul>
+				</div>
+				<div class="select_box">
+					<input id="month_input" class="date_input"  value="月" readonly="readonly">
+					<ul id="month_list" class="date_ul" ></ul>
+				</div>
+				<div class="select_box">
+					<input id="day_input" class="date_input"  value="日" readonly="readonly">
+					<ul id="day_list" class="date_ul" ></ul>
+				</div>
+			</div>
+		</div>
+		<div class="box" >
+			<span class="input_box" id="code_input_box" >
+				<input id="code" class="text_input code_input" type="text">
+			</span>
+			<img id ="codeImg" src="http://my.100bt.com/RegisterIdentifyImgCode.action?" width="70" height="25" align="absmiddle">
+			<a id="change_img" href="###">换一个</a>
+			<div id="code_tip" class="tip">
+				<p><span id="code_tip_info" class="default tip_icon"></span><span>请再输入图片中的数字</span></p>
+			</div>
+		</div>
+		<div id="agree" class="box">
+			<div id="agree_box" class="agree_box checked" ></div>
+			<div id="clause" > 
+				<a tabindex="20" id="agree_a" class="" name="agree">我已阅读并同意相关服务条款</a>
+				<div class="x_box" id="x_box">
+					<div title="点击查看用户协议" ></div>
+					<p>
+						<a href="http://account.9aoduo.com/appid/sercontract.html" target="_blank">用户服务协议</a><br>
+						<a href="http://account.9aoduo.com/appid/commitment.html" target="_blank">拒绝沉迷承诺书</a>
+					</p>
+				</div>
+			</div>
+		</div>
+		<div id="btn_box" class="box" >
+			<input type="button" id="register_btn" title="立即注册多多号" class="valid" value="立即注册多多号">
+		</div>
+	</div>		
+	<div id="close"></div>
+</div>
+
+
+	</div>
+	<div id="success_main" style="display:none;">
+		<div id="content">
+			<label  id="yourAccount">xxxx</label>
+			<label  id="yourPassword">xxxx</label>
+		</div>
+		<a id="inter_btn" class="normal" href="" target="_self" ></a>
+	</div>
+<div class="cnt">
+    <object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://www.9aola.com/swflash.cab#version=10,1,85,3"
+            width="960" height="560" id="myFlash">
+            <param name="movie" value="spreadloader/mqspreadloader4.swf?130702"/>
+            <param name="bgcolor" value="#FFFFFF" />
+            <param name="scale" value="noborder" />
+			<param name="wmode" value="transparent" />
+            <embed src="spreadloader/mqspreadloader4.swf?130702" name="aobiFlash" swliveconnect="true" width="960" height="560"
+                quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" wmode="transparent" type="application/x-shockwave-flash"
+                bgcolor="#FFFFFF" scale="noborder"></embed>
+        </object>
+</div>
+
+<!--[if IE 6]>
+		<script type="text/javascript" src="http://www.100bt.com/resource/zl/script/DD_belatedPNG.js"></script>
+
+		<script type="text/javascript">
+		//DD_belatedPNG.fix("#main")
+
+		</script>
+
+	<![endif]-->
+	<!--
+	<script src="qs.js?20121226" language="javascript" type="text/javascript"></script>
+	-->
+	
+</body>
+</html>

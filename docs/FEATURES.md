@@ -2083,6 +2083,33 @@ the CDN has those too:
   奥拉展馆's activities: activity141031/bigbabol (its code and panel), activity140523/yayale (its main panel),
   activity140711/silvermanevolution, bookinvite/southbookinvite2 and scenetips_xianxiazhanguan, kept; yayale's
   interactionpanelview and bigbabol's two films (drtr_firstcomic, drtr_entermovie) are not on the CDN.
+- The rest of before 超系 the live CDN still has (the inventory of 2026-10-28: what it uploaded before 2015, and the
+  later copies of what was numbered then), kept for later, not used by the revival yet (updates 320–): 亚比 (update
+  320): the 亚比蛋's pictures (petegg, the 亚比 to 2395: 433), the 战术卡's (petcard/view, the cards to 1088, 蓝宝骑士神剑's
+  among them: 393; the rest of 蓝宝骑士's set, 神盾, 神符 and 神靴, in update 324; a card's levels have no pictures of
+  their own, and the CDN has none for the other 659 numbers), battle effects and films (fightassets 131,
+  bossfightmovie 116, petfightstatusmovie 63, skillbackground 30, petstone's 进化 films 28, petfightbackground 4),
+  圣域's (holyarea 14, pet/holyspace) and a few more (dailyactivitybossres, pet, petcard2, petcard3, superpets,
+  petoftheking …): 1,300. The 2013 petbattleeff and petcardpanel/petcard were replaced on the CDN in 2026, and are
+  lost. The 亚比's icons and battle pictures (peticon, fightassets/pet) of the 亚比 to 2395, and the effects of their
+  skills, were in game/ already. 任务 (update 321): the 任务's NPC pictures (tasknpc, 386), code (taskext, 145),
+  panels (taskpanel, 116), films and pictures (taskres, 223) and icons (taskpanelicon, 11), the 信箱's letters
+  (mailbox/paper, 222), the notices' icons (notifyres, 158) and a few more (msg, talk, task): 1,275.
+  The rest (update 322): the 图鉴 and 商城's catalog pages (catalog, 318: 服装, 道具, 家具, 坐骑, 最新消息 …), the
+  商城's suits and 礼包 (rmbshoppingmall, 216; rmbshoppingmallservice, 8), rooms (scene, 111: activitytempscene's
+  副本 and the like), the bar's icons and panels (baricons 51, bariconpanels 56), the rooms' tips (scenetips, 49),
+  games (game, 43), the 星系 maps (map/galaxy, 27), onlinegiftpanel (14), the site's pages and pictures (website,
+  images, css and the root's licence pages: 58) and a few more (gamekingres, starhappyplay, friendlydegree,
+  levelgiftbag, spreadloader …): 1,034.
+  The activities (update 323): activityres uploaded before 2015 that game/ lacked (612), the later copies of the
+  activity folders of 2012–2014 (activity120809 … activity141231: 304), and six panels of autumn 2014 whose copies the
+  CDN replaced in October–December 2026 (activity140711/xiuluo, 140905/jiujishenwuyue, 140930/jiujifiredog,
+  141107/jiujiyewang's ywpanel, 141205/kylinutraevolution's kingforgepanel, 141219/ultimatewolfchallenge's views:
+  those 2026 copies kept); with three more 荣誉 icons (honouricon280–282, 2013): 925. fightres (updates 324–327): the
+  files of a battle screen of 2013–2014 that no file of game/ names (fightui, its 1v1, 2v2 and 3v3 grids and panels;
+  each 亚比's stand, attack and hurt films in pet/ and petnew/ (mmo.petfight); status, hurteffect, appearmovie,
+  background …): 1,206 files, 810 MB. Not taken: what the CDN has only in copies of 2015 and later beyond the numbers
+  of before 2015. 周刊 (weekly1–206) was whole already.
 - Parts that cannot be filled, their files lost: 伊乐's 翼龙飞行试炼 game, how 小翼 and 小芒 were given (绝版 in the 图鉴),
   炎王超进化 (no file found), the 终极试炼 rewards of 四大灵兽 (专属装备 the 2013 tables lack).
 
