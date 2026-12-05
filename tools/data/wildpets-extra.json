@@ -837,6 +837,220 @@
      ]
     }
    ]
+  },
+  "wayofwarrior0": {
+   "points": [
+    [
+     450,
+     225
+    ],
+    [
+     650,
+     200
+    ],
+    [
+     400,
+     350
+    ],
+    [
+     750,
+     275
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 47,
+     "name": "火霍仔",
+     "min": 22,
+     "max": 25,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 火霍仔 Lv25, sceneName wayofwarrior0 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior0"
+     ]
+    },
+    {
+     "raceId": 77,
+     "name": "铁甲盼盼",
+     "min": 22,
+     "max": 25,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 铁甲盼盼 Lv25, sceneName wayofwarrior0 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior0"
+     ]
+    }
+   ]
+  },
+  "wayofwarrior1": {
+   "points": [
+    [
+     250,
+     275
+    ],
+    [
+     700,
+     470
+    ],
+    [
+     680,
+     470
+    ],
+    [
+     500,
+     350
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 146,
+     "name": "桃花鹿",
+     "min": 32,
+     "max": 35,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 桃花鹿 Lv35, sceneName wayofwarrior1 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior1"
+     ]
+    },
+    {
+     "raceId": 158,
+     "name": "鬼脸仔",
+     "min": 32,
+     "max": 35,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 鬼脸仔 Lv35, sceneName wayofwarrior1 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior1"
+     ]
+    }
+   ]
+  },
+  "wayofwarrior3": {
+   "points": [
+    [
+     750,
+     320
+    ],
+    [
+     650,
+     370
+    ],
+    [
+     600,
+     250
+    ],
+    [
+     500,
+     350
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 54,
+     "name": "白古丁",
+     "min": 52,
+     "max": 55,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 白古丁 Lv55, sceneName wayofwarrior3 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior3"
+     ]
+    }
+   ]
+  },
+  "wayofwarrior4": {
+   "points": [
+    [
+     315,
+     500
+    ],
+    [
+     620,
+     300
+    ],
+    [
+     820,
+     300
+    ],
+    [
+     450,
+     500
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 18,
+     "name": "霹雳河豚",
+     "min": 62,
+     "max": 65,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 霹雳河豚 Lv65, sceneName wayofwarrior4 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior4"
+     ]
+    }
+   ]
+  },
+  "wayofwarrior5": {
+   "points": [
+    [
+     380,
+     300
+    ],
+    [
+     100,
+     300
+    ],
+    [
+     380,
+     490
+    ],
+    [
+     500,
+     490
+    ]
+   ],
+   "pets": [
+    {
+     "raceId": 171,
+     "name": "雅夫人",
+     "min": 72,
+     "max": 75,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 雅夫人 Lv75, sceneName wayofwarrior5 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior5"
+     ]
+    },
+    {
+     "raceId": 673,
+     "name": "勇士童童",
+     "min": 72,
+     "max": 75,
+     "common": 1,
+     "rate": 0,
+     "levels": "RECONSTRUCTED (the 推荐BOSS克星's level, WayOfWarriorConfig.recommandPetInfoArr)",
+     "source": [
+      "勇者之路's 推荐BOSS克星 (activity140313/wayofwarrior mainpanel, WayOfWarriorConfig): 勇士童童 Lv75, sceneName wayofwarrior5 (its 去捕捉)",
+      "points: the later WildPetLocationMap's wayofwarrior5"
+     ]
+    }
+   ]
   }
  },
  "starshinecity1": {

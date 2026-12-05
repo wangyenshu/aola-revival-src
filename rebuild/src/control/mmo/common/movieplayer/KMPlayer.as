@@ -11,7 +11,8 @@ package mmo.common.movieplayer
     * REBUILT (a later library class the 2013 files lack): a film of pages over the game, as 乐乐快跑's
     * 剧情 (activity130912/lelerun/fristclickmc) is shown: btnnext plays on to its next stop, btnback
     * goes back to the page before, btnclose (or btnnext on the last page) closes it. A film with
-    * none of those buttons at its start (球球小黑's 准备开始 before its game) plays to its end and closes.
+    * none of those buttons at its start (球球小黑's 准备开始 before its game) plays to its end and closes; a film of
+    * pages whose end is an empty frame (勇者之路's 领主 films) closes there.
     */
    public class KMPlayer
    {
@@ -30,6 +31,7 @@ package mmo.common.movieplayer
          if (hasButton(mc, 3))
          {
             mc.gotoAndStop(1);
+            mc.addEventListener(Event.ENTER_FRAME, onPagedFrame);
          }
          else
          {
@@ -49,6 +51,15 @@ package mmo.common.movieplayer
          if (c == null || depth <= 0) return false;
          for (var i:int = 0; i < c.numChildren; i++) if (hasButton(c.getChildAt(i), depth - 1)) return true;
          return false;
+      }
+
+      /**
+       * 勇者之路's 领主 films (activity140313/wayofwarrior/bossopenmovieres) end on an empty frame after their last
+       * page, which its 下一页 plays into: an end without a button closes the film.
+       */
+      private function onPagedFrame(e:Event):void
+      {
+         if (mc.currentFrame >= mc.totalFrames && !hasButton(mc, 3)) close();
       }
 
       private function onFrame(e:Event):void
@@ -76,6 +87,7 @@ package mmo.common.movieplayer
       {
          mc.removeEventListener(MouseEvent.CLICK, onClick);
          mc.removeEventListener(Event.ENTER_FRAME, onFrame);
+         mc.removeEventListener(Event.ENTER_FRAME, onPagedFrame);
          mc.stop();
          ModalDialogManager.getInstance().removeModalDialog(mc);
       }

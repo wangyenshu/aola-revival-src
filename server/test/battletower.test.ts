@@ -79,6 +79,8 @@ test("勇士之塔: in at layer 1, its 亚比 beaten, the door to the next; 继�
   assert.equal((await s.fight(0)).isWin, true);
   assert.match((await s.fight(0)).refused, /打败|通过/);
   assert.equal(s.o.battleTower!.top![0], 1);
+  // Counted (莫奈的强者之路's 勇士之塔 第5层).
+  assert.equal((s.o as { tally?: Record<string, number> }).tally?.["btower:0:1"], 1);
   assert.deepEqual(await s.h("warriorT-4"), { cf: 2, gt: false, mf: 1 });
   await s.pass(0, 2);
   assert.deepEqual(await s.h("warriorT-4"), { cf: 3, gt: false, mf: 2 });

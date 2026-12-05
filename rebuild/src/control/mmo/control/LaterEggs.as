@@ -191,13 +191,25 @@ package mmo.control
          [387, "玄武亚比蛋", 0],
          // 灵兽宫主's (March 2013, lingshou.ts): "可以借助星币的力量获得苍穹圣龙亚比蛋" (of 苍穹圣龙 itself).
          [1479, "苍穹圣龙亚比蛋", 0],
+         // 王者之塔's 兑换 (October 2013, kingtower.ts): "霜炎法神亚比蛋" (of 冰火小法, which grows into it).
+         [1766, "霜炎法神亚比蛋", 0],
+         // 潜能试炼场's 通关奖励 (October 2013, potentialfield.ts): "雷钢侠亚比蛋" and "疾影侠亚比蛋" (of 雷钢小子 and 疾影小子).
+         [1525, "雷钢侠亚比蛋", 0],
+         [1527, "疾影侠亚比蛋", 0],
          // 绝版狂欢's (July 2013, outofprintpet.ts): five of its six (小铃铛's is in the table), named after the 亚比
          // they hatch, as above (火云牛斗士's of 圈圈牛).
          [187, "小雪鹿亚比蛋", 0],
          [1174, "蓬蓬松鼠亚比蛋", 0],
          [1355, "飞飞龙亚比蛋", 0],
          [412, "圈圈牛亚比蛋", 0],
-         [761, "哈根拳手亚比蛋", 0]
+         [761, "哈根拳手亚比蛋", 0],
+         // 勇者之路's 领主亚比蛋 (March 2014, wayofwarrior.ts): named after their 领主, as the table names 伊莎女王's (37);
+         // 火云牛斗士's is 圈圈牛's above (RECONSTRUCTED rows).
+         [336, "白京京亚比蛋", 0],
+         [1635, "金甲战士亚比蛋", 0],
+         [485, "尖钻虎王亚比蛋", 0],
+         [1083, "战武巨神亚比蛋", 0],
+         [666, "暗影夜蝠亚比蛋", 0]
       ];
 
       public static function install():void

@@ -128,6 +128,11 @@ package mmo.wildpet
          m["woerte2"] = [new Point(100,340), new Point(200,400)];
          m["woerte3"] = [new Point(520,480), new Point(250,490), new Point(250,350), new Point(370,430), new Point(650,450)];
          m["woerte4"] = [new Point(200,430), new Point(350,350), new Point(500,430), new Point(650,330), new Point(700,420)];
+         m["wayofwarrior0"] = [new Point(450,225), new Point(650,200), new Point(400,350), new Point(750,275)];
+         m["wayofwarrior1"] = [new Point(250,275), new Point(700,470), new Point(680,470), new Point(500,350)];
+         m["wayofwarrior3"] = [new Point(750,320), new Point(650,370), new Point(600,250), new Point(500,350)];
+         m["wayofwarrior4"] = [new Point(315,500), new Point(620,300), new Point(820,300), new Point(450,500)];
+         m["wayofwarrior5"] = [new Point(380,300), new Point(100,300), new Point(380,490), new Point(500,490)];
          m["yakestar1"] = [new Point(750,290), new Point(600,230), new Point(590,345), new Point(615,460), new Point(450,430)];
          m["yakestar4"] = [new Point(500,400), new Point(650,400), new Point(550,450), new Point(750,270), new Point(700,325)];
          m["yishuzhidu1"] = [new Point(150,300), new Point(800,400), new Point(300,420), new Point(480,450), new Point(590,400)];

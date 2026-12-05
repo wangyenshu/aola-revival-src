@@ -346,6 +346,19 @@ export class World {
     this.setUserVars(s, { [name]: value });
   }
 
+  /**
+   * Change a room's variables from the server side and tell its members (a scene's own game kept in
+   * them: 伢牙乐大庙会's teeth, yayale.ts). They go with the room when its last member leaves.
+   */
+  setRoomVars(room: Room, vars: Record<string, unknown>): void {
+    const list = Object.entries(vars).map(([k, v]) => encodeVar(k, v));
+    for (const v of list) {
+      if (v.type === "x") room.vars.delete(v.name);
+      else room.vars.set(v.name, v);
+    }
+    if (list.length) this.sendRoom(room, S.roomVarsUpdate(room.id, list));
+  }
+
   /** The session of the 奥拉 of that name in the game, if any. */
   online(name: string): Session | undefined {
     for (const s of this.emu.sessions) if (this.player(s)?.name === name) return s;

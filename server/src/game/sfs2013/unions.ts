@@ -56,7 +56,7 @@
 // 幻影冰宫副本; 首席训练师's "暂未开放"), the 晋升奖励 (mcBonus, and UpgradeBonusPanel's 亚比协会套装),
 // the cards' tasks and 奖励 (100 晶币 and 200 经验 a task at the first rank, 100 more of each a rank),
 // the 每日大奖 (mcPicture). The 2012 server is lost. RECONSTRUCTED: which three tasks a day (at random,
-// among those this world has: 模拟对战, 家里挑战, 擂台 and 天赋重组 are not in it), that a task is done
+// among those this world has: 家里挑战, 擂台 and 天赋重组 are not in it), that a task is done
 // once its count grows after it is taken (tally.ts; a catch anywhere, a 副本 by any rating), that
 // 家园修炼 and 亚比提高班 are both the HELLO's 亚比训练 (RobotExtension 2-15: the 亚比训练室 shows the 亚比
 // in it), that 游戏王亚比特训 is any mini game played to its end, the items' counts (1), 经验 to the
@@ -84,6 +84,8 @@ export type Goal =
   | { k: "boss"; name: string }
   | { k: "tower"; floor: number; team?: boolean }
   | { k: "fb"; id: number; mode: number; sss?: boolean }
+  /** 模拟对战第N层训练官: that floor's 选手 beaten (virtualfight.ts). */
+  | { k: "vfight"; floor: number }
   | { k: "gamescore"; game: string; mark: number }
   /** Not in this world: never drawn. */
   | { k: "lost"; what: string };
@@ -97,6 +99,7 @@ const GAME: Goal = { k: "game" };
 const TRAIN: Goal = { k: "train" };
 const FB = (id: number, mode: number): Goal => ({ k: "fb", id, mode });
 const LOST = (what: string): Goal => ({ k: "lost", what });
+const VF = (floor: number): Goal => ({ k: "vfight", floor });
 
 /** The 亚比协会's tables (TaskPanel3, taskpanel3icon<rank>'s cards Icon<rank>_<i>, in their order). */
 export const YABI = {
@@ -127,7 +130,7 @@ export const YABI = {
   ] as Prize[],
   /** A task's 奖励 at a rank: 晶币 and 经验 (the cards: 100 and 200 at 训练师学徒, 100 more of each a rank). */
   taskPrize: (lv: number): Prize => ({ coins: 100 * lv, exp: 100 * (lv + 1) }),
-  /** The cards of each rank, Icon<rank>_<i>. */
+  /** The cards of each rank, Icon<rank>_<i> (VF(n): 模拟对战第n层训练官, the card's words). */
   daily: [
     // 小冰犬, 小花苞, 半沙之子, 火丁, 乌拉; 分配1次经验, 冲浪, 游戏王亚比特训, 亚比提高班, 家园修炼
     [C(43), C(22), C(19), C(46), C(67), { k: "exp", least: 1 }, SURF, GAME, TRAIN, TRAIN],
@@ -135,12 +138,12 @@ export const YABI = {
     [C(13), C(43), C(22), C(19), C(52), C(166), C(157), C(16), C(49), { k: "exp", least: 2000 }, SURF, GAME, TRAIN, TRAIN],
     // 依灵, 毛毛球, 乌羽, 闪光河豚, 嘟嘟, 小木龙, 七彩小丑, 绅士企鹅, 沙克; 5000以上经验 …
     [C(25), C(52), C(166), C(16), C(151), C(172), C(175), C(253), C(282), { k: "exp", least: 5000 }, SURF, GAME, TRAIN, TRAIN],
-    [B("冰拳艾司"), B("星光角斗士"), B("伊莎女王"), B("蓝鹰斗士"), B("歌拉迪"), LOST("模拟对战第3层训练官"), { k: "exp", least: 8000 },
+    [B("冰拳艾司"), B("星光角斗士"), B("伊莎女王"), B("蓝鹰斗士"), B("歌拉迪"), VF(3), { k: "exp", least: 8000 },
       C(25), C(151), C(172), C(253), C(282), LOST("家里挑战"), LOST("天赋重组"), { k: "evfruit" }, SURF],
-    [B("冰拳艾司"), B("星光角斗士"), B("木面侠"), B("沙麒麟"), B("火花龙"), B("摩格"), B("法拉帝"), B("夜眼风魔"), LOST("模拟对战第8层训练官"),
+    [B("冰拳艾司"), B("星光角斗士"), B("木面侠"), B("沙麒麟"), B("火花龙"), B("摩格"), B("法拉帝"), B("夜眼风魔"), VF(8),
       { k: "tower", floor: 10 }, { k: "tower", floor: 15 }, { k: "tower", floor: 10, team: true }, FB(0, 0), FB(1, 0), FB(2, 0), FB(3, 0), LOST("天赋重组"), SURF],
     [B("木面侠"), B("沙麒麟"), B("火花龙"), B("神罗麦提"), B("金刚库巴"), B("合金猛将"), B("利刺大黄蜂"), B("远古灵龟"), B("岩波斗魂者"),
-      LOST("模拟对战第15层训练官"), { k: "tower", floor: 20 }, { k: "tower", floor: 10, team: true }, LOST("擂台"), FB(0, 1), FB(1, 1), FB(2, 1), FB(3, 1),
+      VF(15), { k: "tower", floor: 20 }, { k: "tower", floor: 10, team: true }, LOST("擂台"), FB(0, 1), FB(1, 1), FB(2, 1), FB(3, 1),
       LOST("天赋重组"), SURF],
   ] as Goal[][],
   /** The day's tasks. */
@@ -300,6 +303,8 @@ export function goalCount(o: UnionOwner, g: Goal): number {
       return tallyOf(o, `${g.sss ? "fbsss" : "fb"}:${g.id}:${g.mode}`);
     case "gamescore":
       return tallyOf(o, `game:${g.game}:${g.mark}`);
+    case "vfight":
+      return tallyOf(o, `vfight:${g.floor}`);
     default:
       return 0;
   }

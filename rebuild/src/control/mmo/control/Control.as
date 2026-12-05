@@ -36,6 +36,7 @@ package mmo.control
    import flash.geom.Rectangle;
    import flash.events.EventDispatcher;
    import flash.events.MouseEvent;
+   import flash.utils.Dictionary;
    import flash.external.ExternalInterface;
    import mmo.config.ConfigReader;
    import mmo.framework.comm.PetClient2;
@@ -690,6 +691,31 @@ package mmo.control
                         ModalDialogManager.getInstance().addModalDialog(fm);
                      }, String(pp[1]));
                      return "ok";
+                  case "marktop":
+                     // What lies on the top layer now, kept (tests/e2e: cleartop takes away what came after).
+                     topMark = new Dictionary(true);
+                     var mtl:DisplayObjectContainer = LayerManager.getBaseTop();
+                     for (var mti:int = 0; mtl && mti < mtl.numChildren; mti++) topMark[mtl.getChildAt(mti)] = true;
+                     return String(mtl ? mtl.numChildren : 0);
+                  case "cleartop":
+                     // What came on the top layer since marktop taken away (panels, films, the 战斗星域 menu …).
+                     var ctl:DisplayObjectContainer = LayerManager.getBaseTop();
+                     var gone:int = 0;
+                     for (var cti:int = ctl ? ctl.numChildren - 1 : -1; cti >= 0; cti--)
+                     {
+                        if (topMark && topMark[ctl.getChildAt(cti)]) continue;
+                        ctl.removeChildAt(cti);
+                        gone++;
+                     }
+                     return String(gone);
+                  case "buttons":
+                     // What a player can click in the room shown, by name, where it is drawn (tests/e2e: a room's
+                     // activities pressed one by one).
+                     var bsc:DisplayObjectContainer = sm.loadedSceneInfo ? sm.loadedSceneInfo.scene as DisplayObjectContainer : null;
+                     if (bsc == null) return "none";
+                     var bfound:Array = [];
+                     clickables(bsc, bfound, 8);
+                     return bfound.join(",");
                   case "top":
                      // The names of what lies on the top layer (revivalComic, panels …).
                      var tl:DisplayObjectContainer = LayerManager.getBaseTop();
@@ -1026,6 +1052,25 @@ package mmo.control
          catch (e:Error)
          {
             RLog.error("control debug hook", e);
+         }
+      }
+
+      private static var topMark:Dictionary;
+
+      /** The named, shown things under c a click does something on (buttons, or with a click listener): name@x,y. */
+      private static function clickables(c:DisplayObjectContainer, out:Array, depth:int):void
+      {
+         for (var i:int = 0; i < c.numChildren; i++)
+         {
+            var d:DisplayObject = c.getChildAt(i);
+            if (d == null || !d.visible) continue;
+            var io:InteractiveObject = d as InteractiveObject;
+            if (io != null && !/^instance\d+$/.test(d.name) && (d is SimpleButton || (d is Sprite && Sprite(d).buttonMode) || d.hasEventListener(MouseEvent.CLICK)))
+            {
+               var b:Rectangle = d.getBounds(LayerManager.stage);
+               out.push(d.name + "@" + int(b.x + b.width / 2) + ":" + int(b.y + b.height / 2));
+            }
+            if (depth > 0 && d is DisplayObjectContainer && !(d is SimpleButton)) clickables(DisplayObjectContainer(d), out, depth - 1);
          }
       }
 

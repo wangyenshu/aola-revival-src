@@ -1431,9 +1431,10 @@ mkdir -p "$W/herotower/ext/firetower" "$W/herotower/ext/woodtower" "$W/herotower
 python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --drop-arg recureAllPet:2=1 \
   --note "herotower/herotowerservice: ServiceContainer -> LaterHub, play.swf's; 幻木迷宫's recureAllPet(callback, true) of one argument (aola-revival)" \
   "$(art herotower/herotowerservice.swf)" "$W/herotower/herotowerservice.swf%3F1210"
+# Their 奖励兑换 builds the later UserPetCard2(id, card, count, exp) for its tip (three arguments in 2013).
 for t in fire wood water; do
-  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub \
-    --note "herotower/ext/${t}tower/${t}towerextpanel: ServiceContainer -> LaterHub, play.swf's (aola-revival)" \
+  python3 "$TOOLS/abc_rename.py" --rename ServiceContainer=LaterHub --drop-arg UserPetCard2:4=1 \
+    --note "herotower/ext/${t}tower/${t}towerextpanel: ServiceContainer -> LaterHub, play.swf's; new UserPetCard2(…, 0) of three arguments (aola-revival)" \
     "$(art herotower/ext/${t}tower/${t}towerextpanel.swf)" "$W/herotower/ext/${t}tower/${t}towerextpanel.swf%3F1210"
 done
 # 光翼联盟's 光翼大联盟 (December 2013; alliance.ts): its panels (alliance/alliancepanel/alliancepanelcode) ask for the later
@@ -1534,6 +1535,34 @@ python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
 python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
   --note "scene/spacetimechallenge3: ResScheduler -> ResLater, play.swf's (aola-revival)" \
   "$(art scene/spacetimechallenge3.swf)" "$W/scene/spacetimechallenge3.swf%3F1210"
+# 王者之塔 (October 2013; kingtower.ts): its service (kingtower/kingtowerservice, the copy of January 2015) shows the
+# 圣域 icon with the later ResScheduler.getRes (ResLater, play.swf's). 王者之域's tile asks for the later IKingTowerService
+# (ScenePatches; LaterServices loads the module, kingtower/sceners/fastscener first: the floor's bar and name plate).
+mkdir -p "$W/kingtower"
+python3 "$TOOLS/abc_rename.py" --rename ResScheduler=ResLater \
+  --note "kingtower/kingtowerservice: ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art kingtower/kingtowerservice.swf)" "$W/kingtower/kingtowerservice.swf%3F1210"
+# Its 兑换 (kingtower/kingtowerexchange, the copy of January 2016) names its prizes with the later
+# TipsManager.addMaterialTips (LaterTipsMgr).
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr \
+  --note "kingtower/kingtowerexchange: TipsManager -> LaterTipsMgr, play.swf's (aola-revival)" \
+  "$(art kingtower/kingtowerexchange.swf)" "$W/kingtower/kingtowerexchange.swf%3F1210"
+# 潜能试炼场 (October 2013; potentialfield.ts): its code (activityres/potentialfield/potentialfieldentrancepanel, the copy of
+# April 2014) names its prizes with the later TipsManager.addMaterialTips (LaterTipsMgr), heals the bag with the later
+# recureAllPet(callback, true) (one argument in 2013) and leaves its rooms for spacetimechallenge9, the 星战空间 of 2014:
+# for 王者之域 (spacetimechallenge4), where it was and where its end looks for the room. Its 选择亚比 asks the later
+# showPackagePetMutiSelectPanel, which the rebuilt petui has.
+mkdir -p "$W/activityres/potentialfield"
+python3 "$TOOLS/abc_rename.py" --rename TipsManager=LaterTipsMgr --rename spacetimechallenge9=spacetimechallenge4 --drop-arg recureAllPet:2=1 \
+  --note "activityres/potentialfield/potentialfieldentrancepanel: TipsManager -> LaterTipsMgr, play.swf's; spacetimechallenge9 -> spacetimechallenge4; recureAllPet(callback, true) of one argument (aola-revival)" \
+  "$(art activityres/potentialfield/potentialfieldentrancepanel.swf)" "$W/activityres/potentialfield/potentialfieldentrancepanel.swf%3F1210"
+# 勇者之路 (March 2014; wayofwarrior.ts): its map of the chapters (activityres/activity140313/wayofwarrior/mainpanel, the
+# copy of January 2015) loads its 领主's panels, films and 宝藏 with the later ResScheduler.getRes (ResLater) and
+# SimpleCustomLoader.loadSingleRes (SimpleCLLoader), play.swf's.
+mkdir -p "$W/activityres/activity140313/wayofwarrior"
+python3 "$TOOLS/abc_rename.py" --rename SimpleCustomLoader=SimpleCLLoader --rename ResScheduler=ResLater \
+  --note "activityres/activity140313/wayofwarrior/mainpanel: SimpleCustomLoader -> SimpleCLLoader, ResScheduler -> ResLater, play.swf's (aola-revival)" \
+  "$(art activityres/activity140313/wayofwarrior/mainpanel.swf)" "$W/activityres/activity140313/wayofwarrior/mainpanel.swf%3F1210"
 # PetBreedingService (zoo/petbreedingservice, lost): the 动物园's animals and its ZOO_PUT_ANIMAL, which
 # 加入动物协会's 动物园 step (taskext/task1909) asks of it; the rebuilt 动物园 (b020000) draws itself.
 build petbreeding mmo/revival/petbreeding/DocPetBreeding.as petbreeding.swf "zoo/petbreedingservice.swf%3F121206"

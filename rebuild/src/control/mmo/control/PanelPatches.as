@@ -2,6 +2,7 @@ package mmo.control
 {
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
+   import flash.display.InteractiveObject;
    import flash.display.MovieClip;
    import flash.display.Sprite;
    import flash.events.Event;
@@ -144,6 +145,48 @@ package mmo.control
             else RLog.log("panel patch: 绝版狂欢's 开始 is not as kept");
             return;
          }
+         if (cls == KING_TOWER_MAIN)
+         {
+            done[c] = true;
+            // 王者之塔's panel (its copy of January 2016): its 地狱模式 (a mode of 2014, nothing in its code of 2015 opens it)
+            // and its 最后一周 badge (the last child).
+            hideNamed(c, "btnEnterHellTower", 1);
+            lastBadge(c, 17, "王者之塔's panel");
+            return;
+         }
+         if (cls == KING_TOWER_EXCHANGE)
+         {
+            done[c] = true;
+            // Its 兑换 (the copy of January 2016): the same 最后一周 badge.
+            lastBadge(c, 110, "王者之塔's 兑换");
+            return;
+         }
+         if (cls == WAY_OF_WARRIOR_MAP)
+         {
+            done[c] = true;
+            // 勇者之路's map (the copy of January 2015): its 下一章, the second chapter of the 超系 era, taken away
+            // (kept away while it is shown: its pages are its frames).
+            hideNamed(c, "btnNext", 0);
+            var keepAway:Function = function(e:Event):void { hideNamed(c, "btnNext", 0); };
+            c.addEventListener(Event.ENTER_FRAME, keepAway);
+            c.addEventListener(Event.REMOVED_FROM_STAGE, function(e:Event):void
+            {
+               if (e.target == c) c.removeEventListener(Event.ENTER_FRAME, keepAway);
+            });
+            return;
+         }
+         if (cls == POTENTIAL_BONUS)
+         {
+            done[c] = true;
+            // 潜能试炼场's 通关奖励: each 试炼's 10 场 prize is a 特性 (狂斗志, 圣怒吼, 光之印), which the revival has not.
+            for (var pv:int = 0; pv < 3; pv++)
+            {
+               var view:DisplayObjectContainer = c.getChildByName("mcBonusView" + pv) as DisplayObjectContainer;
+               var get2:DisplayObjectContainer = view != null ? view.getChildByName("mcGet2") as DisplayObjectContainer : null;
+               if (get2 != null) soonNamed(get2, "btnGet", 0);
+            }
+            return;
+         }
          if (cls == OUT_OF_PRINT_BAR)
          {
             done[c] = true;
@@ -265,6 +308,10 @@ package mmo.control
        * (outofprintpet.ts). Its picture (the bar's 13th part) and name (24th) are 火云牛斗士's: its big picture
        * (peticon …_L) and its name, drawn as the others.
        */
+      private static const KING_TOWER_MAIN:String = "mmo.kingtower.service.res.main::MainPanelView";
+      private static const POTENTIAL_BONUS:String = "mmo.potentialfield.entrance::PotentialFieldBonusPanel";
+      private static const WAY_OF_WARRIOR_MAP:String = "mmo.activity140313.wayofwarrior.main::WayOfWarriorMainPanel";
+      private static const KING_TOWER_EXCHANGE:String = "mmo.kingtower.exchange::KingTowerExchangePanel";
       private static const OUT_OF_PRINT_BAR:String = "mmo.activity130704.outofprintpet.ui::UiPanel";
       private static const OUT_OF_PRINT_BEGIN:String = "mmo.activity130704.outofprintpet.panel::OPPBeginPanel";
 
@@ -423,6 +470,14 @@ package mmo.control
          t.x = tb.x + (tb.width - t.width) / 2;
          t.y = tb.y + (tb.height - t.height) / 2;
          c.addChildAt(t, c.getChildIndex(title) + 1);
+      }
+
+      /** A panel's last child hidden (a later 最后一周 badge, no button), when the panel has as many as kept. */
+      private static function lastBadge(c:DisplayObjectContainer, n:int, what:String):void
+      {
+         var d:DisplayObject = c.numChildren == n ? c.getChildAt(n - 1) : null;
+         if (d != null && !(d is InteractiveObject && d.name.indexOf("btn") == 0)) hide(d);
+         else RLog.log("panel patch: " + what + " is not as kept");
       }
 
       private static function hide(d:DisplayObject):void

@@ -205,6 +205,7 @@ picked up without running `npm run build`. Only changes to `web/` and
 | `house.test.ts`, `plants.test.ts`, `eggs.test.ts` | the 小屋, trees, eggs |
 | `shoot.test.ts`, `parkour.test.ts`, `minigames.test.ts`, `fb.test.ts`, `gyms.test.ts` | 射击, 酷跑星世界, 极限轰炸, the 四大副本, the 道馆 |
 | `planetacts.test.ts`, `areafuncs.test.ts`, `yabistudy.test.ts` | the planets' activities, the functions of the places, 亚比融合 and 天赋启迪 |
+| `yayale.test.ts`, `planechess.test.ts` (`fakeworld.ts`: rooms, room variables, pushes and timers of the test's clock) | 伢牙乐龙年大庙会's tasks, 转盘 and 伢牙保卫战; 飞行棋's board, tables, 电脑 players and whole games |
 | `sandbox.test.ts`, `mods.test.ts` | the 沙盒's fights; mods' saved data, 亚比 and gifts |
 | `petcards.test.ts`, `petitems.test.ts` | 战术卡, 亚比道具 |
 | `multiplayer.test.ts`, `accounts.test.ts`, `cloudflare.test.ts` | a shared server with two players; the page's 奥拉, 改名字, 改密码, 存档; the Cloudflare adapter |

@@ -23,6 +23,7 @@ import type { Battle, Msg } from "./battle.ts";
 import { addHandlerFight } from "./battle.ts";
 import { statsOf, type PetOwner, type PetTables } from "./pets.ts";
 import type { World, XtContext } from "./server.ts";
+import { tallyTold } from "./tally.ts";
 
 const EXT = "HolidayExtension";
 
@@ -240,8 +241,10 @@ export function installBattleTower(world: World, deps: BattleTowerDeps): void {
         const now = r.run;
         if (!now || now.tp !== at.tp || now.layer !== at.layer || now.beaten.includes(index)) return [];
         now.beaten.push(index);
-        if (isPassed(now)) r.top![now.tp] = Math.max(r.top![now.tp], now.layer);
-        return [];
+        if (!isPassed(now)) return [];
+        r.top![now.tp] = Math.max(r.top![now.tp], now.layer);
+        // Counted (莫奈的强者之路's 勇士之塔 第5层: hongming.ts).
+        return tallyTold(world, x, `btower:${now.tp}:${now.layer}`);
       },
     };
   });

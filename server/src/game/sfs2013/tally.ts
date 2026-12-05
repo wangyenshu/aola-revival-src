@@ -14,6 +14,8 @@
 //                        tunnel (battle.ts)
 //   towerclear           a floor of the 时空隧道 passed alone, its last 亚比 beaten (battle.ts)
 //   cube                 a 亚比 of the 魔方迷宫 beaten (magiccube.ts)
+//   btower:<tp>:<layer>  a layer of 勇士之塔 (tp 0) or 英雄之塔 (tp 1) passed, its last 亚比 beaten (battletower.ts)
+//   vfight:<floor>       a floor of 模拟对战 won, its 选手 beaten (virtualfight.ts)
 //   beat:<race>          a wild 亚比 of that species beaten in its room (battle.ts)
 //   beatin:<room>        a wild 亚比 beaten in that room (battle.ts; 究极天天's 场景亚比: jiujitiantian.ts)
 //   zoo:<race>           an animal caught in 动物捕捉 (zoo.ts)

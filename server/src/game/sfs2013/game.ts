@@ -85,6 +85,12 @@ import { installSnowVillage } from "./snowvillage.ts";
 import { installYile, type YileRec } from "./yile.ts";
 import { installLingShou, LSG_ITEM_ROWS, type LsgRec } from "./lingshou.ts";
 import { installHeroTower, type HeroTowerRec, type HeroTowerRow } from "./herotower.ts";
+import { installKingTower, type KingTowerRow } from "./kingtower.ts";
+import { installPotentialField, type PotentialFieldRow } from "./potentialfield.ts";
+import { installVirtualFight, type VirtualFightRow } from "./virtualfight.ts";
+import { installWayOfWarrior } from "./wayofwarrior.ts";
+import { installYayale } from "./yayale.ts";
+import { installPlaneChess } from "./planechess.ts";
 import { ALLIANCE_ITEM_ROWS, installAlliance, type AllianceRec, type AllianceRow } from "./alliance.ts";
 import { installTrainer, type TrainerRec } from "./trainer.ts";
 import { ALCHEMIST_ITEM_ROWS, installAlchemist, type AlchemistRec } from "./alchemist.ts";
@@ -2198,6 +2204,50 @@ export function installSfs2013(emu: Emulator, opts: Sfs2013Options = {}): World 
     today,
     tables,
     givePet: (o, race, level) => givePetTo(o as UserRecord, race, level),
+  });
+  // 王者之塔 (王者之域, October 2013): its 极速模式, 兑换 and 排行榜 (kept for everyone), kingtower.ts.
+  installKingTower(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    today,
+    now: () => emu.clock.now().getTime(),
+    board: {
+      get: async () => (await emu.store.get<KingTowerRow[]>("kingtower/board")) ?? [],
+      update: (f) => updateShared<KingTowerRow[]>(emu, "kingtower/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 潜能试炼场 (王者之域, October 2013): its three 试炼, 通关奖励 and 排行 (kept for everyone), potentialfield.ts.
+  installPotentialField(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    board: {
+      get: async () => (await emu.store.get<PotentialFieldRow[]>("potentialfield/board")) ?? [],
+      update: (f) => updateShared<PotentialFieldRow[]>(emu, "potentialfield/board", (rows) => f(rows ?? [])),
+    },
+  });
+  // 勇者之路 (试炼平台, March 2014): its first chapter's seven 领主, their 宝藏 and 亚比蛋, 勇者宝箱, wayofwarrior.ts.
+  installWayOfWarrior(world, { load: me, save: (o) => save(o as UserRecord), givePet: (o, race, level, adjust) => givePetTo(o as UserRecord, race, level, adjust) });
+  // 伢牙乐龙年大庙会 (伢牙乐大庙会, February 2012): its small tasks, 转盘 and 伢牙保卫战 (the room's teeth), yayale.ts.
+  installYayale(world, {
+    load: me,
+    find: (name) => userRecord(emu, name),
+    save: (o) => save(o as UserRecord),
+    tables,
+    today,
+  });
+  // QQ星酸牛奶飞行棋 (QQ星酸牛奶乐园, 2011): its tables, the game and its 电脑 players, planechess.ts.
+  installPlaneChess(world, { find: (name) => userRecord(emu, name), save: (o) => save(o as UserRecord) });
+  // 模拟对战 (挑战平台's 模拟空间, 2011–2013): LabExtension 102-*, the battles of type 1024, its 排行榜 (kept for everyone), virtualfight.ts.
+  installVirtualFight(world, {
+    load: me,
+    save: (o) => save(o as UserRecord),
+    tables,
+    today,
+    now: () => emu.clock.now().getTime(),
+    board: {
+      get: async () => (await emu.store.get<VirtualFightRow[]>("virtualfight/board")) ?? [],
+      update: (f) => updateShared<VirtualFightRow[]>(emu, "virtualfight/board", (rows) => f(rows ?? [])),
+    },
   });
   // 大战！星空间 (试炼平台, April 2014): its 30 floors, 强化, boxes and 排行榜 (kept for everyone), fightxspace.ts.
   installFightXSpace(world, {

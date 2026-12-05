@@ -137,8 +137,10 @@ package mmo.play.scene
                if (!(d is MovieClip) || MovieClip(d).totalFrames > 1) continue;
                d.alpha = 0;
                // A door the scene walks to and acts on itself (ClickAndHitHelper: the 要塞迷宫's exits, aolafight8
-               // and 9) is used: it stays clickable.
+               // and 9) is used: it stays clickable. So is one the scene listens to itself, a tile's hotspot (挑战平台's
+               // copy of 2014: et2 时空隧道, et4 无双神兵塔, et5 英雄之塔, et7 王牌圣殿).
                if (ClickAndHitHelper.instance.isTarget(d)) continue;
+               if (d.hasEventListener(MouseEvent.CLICK) || d.hasEventListener(MouseEvent.MOUSE_DOWN) || d.hasEventListener(MouseEvent.MOUSE_UP)) continue;
                if (d is InteractiveObject) InteractiveObject(d).mouseEnabled = false;
                if (d is DisplayObjectContainer) DisplayObjectContainer(d).mouseChildren = false;
                idleDoors[d] = true;

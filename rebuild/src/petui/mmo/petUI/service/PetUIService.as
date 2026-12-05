@@ -97,10 +97,24 @@ package mmo.petUI.service
          return chooseSeveral(param1);
       }
 
-      private function chooseSeveral(fp:FilterParam):Sprite
+      /**
+       * The later choice of so many of the bag (潜能试炼场's "只能选择N只亚比上阵": showPackagePetMutiSelectPanel(n)): one at a
+       * time, as above; SELECTPANEL_OK's params.pids their ids.
+       */
+      later function showPackagePetMutiSelectPanel(param1:int, ... rest):Sprite
+      {
+         return chooseSeveral(null, param1);
+      }
+
+      public function showPackagePetMutiSelectPanel(param1:int, ... rest):Sprite
+      {
+         return chooseSeveral(null, param1);
+      }
+
+      private function chooseSeveral(fp:FilterParam, count:int = 0):Sprite
       {
          var picked:Array = [];
-         var need:int = Math.max(1, fp != null ? fp.minCount : 1);
+         var need:int = count > 0 ? count : Math.max(1, fp != null ? fp.minCount : 1);
          var may:Function = function(p:PetBriefInfo):Boolean
          {
             for each (var q:PetBriefInfo in picked) if (q.id == p.id) return false;
@@ -119,7 +133,9 @@ package mmo.petUI.service
                   return;
                }
                close(false);
-               dispatchEvent(new PetUIServiceEvent(PetUIServiceEvent.SELECTPANEL_OK, {pbi: picked[0], pbiAry: picked}));
+               var pids:Array = [];
+               for each (var pp:PetBriefInfo in picked) pids.push(pp.id);
+               dispatchEvent(new PetUIServiceEvent(PetUIServiceEvent.SELECTPANEL_OK, {pbi: picked[0], pbiAry: picked, pids: pids}));
             }, function():void { close(true); });
             panel.name = "petSelectPanel";
             shown = panel;

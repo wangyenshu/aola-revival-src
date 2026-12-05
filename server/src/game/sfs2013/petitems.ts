@@ -16,6 +16,7 @@
 
 import type { World, XtContext } from "./server.ts";
 import { APOC_SKILL_STONES } from "./apocstars.ts";
+import { KT_SKILL_STONES } from "./kingtower.ts";
 import { LEAGUE_SKILL_STONES } from "./leaguechallenge.ts";
 import { LSG_SKILL_STONES } from "./lingshou.ts";
 import { ALLIANCE_EVO_STONES, ALLIANCE_REBIRTH_STONES } from "./alliance.ts";
@@ -130,6 +131,8 @@ const SKILL_STONES: Record<number, [number, number, number]> = {
   ...LEAGUE_SKILL_STONES,
   // 灵兽宫主's (March 2013; the later PetStoneData, lingshou.ts): 苍穹瞬光.
   ...LSG_SKILL_STONES,
+  // 王者之塔's (October 2013; the later PetStoneData, kingtower.ts): 霜炎法神's four.
+  ...KT_SKILL_STONES,
 };
 
 /** Every item this file knows (the 道具 page shows the bag's items of types 5 and 7). */

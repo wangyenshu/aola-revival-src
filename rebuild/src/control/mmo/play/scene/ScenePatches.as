@@ -35,6 +35,8 @@ package mmo.play.scene
    import mmo.common.utils.movie.MovieManager;
    import mmo.common.utils.tips.TipsManager;
    import mmo.interfaces.ServiceContainer;
+   import mmo.interfaces.kingtower.IKingTowerService;
+   import mmo.interfaces.LaterServices;
    import mmo.interfaces.gather.IGatherService;
    import mmo.interfaces.greendragon.IGreenDragonService;
    import mmo.interfaces.pet.peticon.PetIconContainer;
@@ -59,6 +61,9 @@ package mmo.play.scene
    import mmo.play.player.PlayerManager;
    import mmo.play.player.sceneplayer.ScenePetAvatar;
    import mmo.play.scene.helper.cilckandhit.ClickAndHitEvent;
+   import mmo.play.scene.helper.cilckandhit.ClickAndHitHelper;
+   import mmo.play.player.movable.MovableEvent;
+   import mmo.play.action.ActionHelper;
    import mmo.common.act_operation.SceneItemClickHandler;
    import mmo.loader.common.datastructures.ResourceObject;
 
@@ -136,6 +141,8 @@ package mmo.play.scene
          // August 2013) but wires it to nothing: 凡凡 (1047, who stands by the 海选's flag in 六龙星系's
          // quests) offers it (RECONSTRUCTED).
          "newheroking0": [[1047, "新英雄王大赛", "revival_heroking"]],
+         // 模拟对战 (virtualfight.ts): 裁判 of its 模拟对战空间, put in 挑战平台 below, offers it.
+         "spacetimechallenge3": [[439, "模拟对战", "revival_virtualfight"]],
          "aolatree": [[44, "奥拉星历史漫画", "revival_historycomic"]],
          // 亚比融合 (PetMixService, pet/petmixnew) and 亚比超进化 (the 超进化机, pet/superevolution, rebuilt):
          // the rebuilt 亚比研究中心's art (the 2014 copy) has no machine of its own for them; 贝鲁特 offers
@@ -570,6 +577,12 @@ package mmo.play.scene
                      lu.y = 30;
                   });
                   break;
+               case "templefair":
+                  templeFair(info);
+                  break;
+               case "milkpark":
+                  milkPark(info);
+                  break;
                case "bingxuestar3":
                   // 暴雪冰山 (2011) keeps its 冰凌花 (btnBingling) and the code that opens 我爱冰凌花
                   // (onShowGetDoudouPanel: activityres/getdoudoupanel), but the January 2013 scene
@@ -873,6 +886,7 @@ package mmo.play.scene
                   }, "btnYanYang");
                   break;
                case "temple18":
+                  beastHallBack(info);
                   // 灵兽宫主——苍穹圣龙 (March 2013: lingshou.ts): "苍穹圣龙是灵兽宫的一宫之主"; it stands in 灵兽圣殿, the
                   // 灵兽宫's own hall (RECONSTRUCTED place: the room's opener is lost).
                   scenePet(info, 1479, 480, 300, "灵兽宫主——苍穹圣龙", function():void
@@ -891,6 +905,17 @@ package mmo.play.scene
                   // rooms and their openers are lost (RECONSTRUCTED places).
                   fourBeast(info);
                   if (info.sceneName == "temple10") greenDragonHall(info);
+                  // The copies of 2018 lead only back to 灵兽宫; in 2012–13 each 灵兽's hall was the end of its own way,
+                  // whose rooms survive and lead to it: 青龙宝殿 (et1 to 青龙堂), 雪人村落 (et2 to 寒冰王座, arriving
+                  // by "tem14to13" from it), 赤羽道场 (et2 to 烈焰宝塔, "fromtemple17"), 玄武大道 (et1 to 玄武堂). The
+                  // way back is drawn over each hall's left 传送阵 (烈焰宝塔's left edge, where "fromtemple16" arrives)
+                  // (RECONSTRUCTED places).
+                  var way:Array = BEAST_WAYS[info.sceneName] as Array;
+                  if (way != null) spot(info, new Rectangle(way[0], way[1], way[2], way[3]), way[4], way[5], way[6]);
+                  beastHallBack(info);
+                  // 烈焰宝塔's copy of 2018 carries 朱雀获得 (btnphoenix: the 四灵兽 guide of April 2015,
+                  // activity150417/silingshouguid), over 朱雀灵兽: put away.
+                  if (info.sceneName == "temple17") hide(info, ["btnphoenix"]);
                   break;
                case "whitenight3":
                   // 黑炎龙 (January 2013): 夜影之渊's button for it and its panel are lost; 黑炎龙 stands in the room
@@ -955,6 +980,11 @@ package mmo.play.scene
                         LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(panel:*):void { panel.showPanelByData({}); });
                   }, "HighWind");
                   break;
+               case "wayofwarrior6":
+                  // 勇者之路's 勇者神殿 (the copy of January 2015): its way to the second chapter (btnNext, ChallengeHandler's
+                  // initNextEntrance), of the 超系 era: taken away.
+                  hide(info, ["btnNext"]);
+                  break;
                case "newheroking2":
                   // 疾风擂台, entered from 新英雄擂台's 疾风试炼: its way back (RECONSTRUCTED, the left edge).
                   spot(info, new Rectangle(0, 380, 110, 120), "newheroking1", "fromnewheroking2", "新英雄擂台");
@@ -985,6 +1015,31 @@ package mmo.play.scene
                   // 挑战平台 (2014): its 魔方迷宫 (btncube) opens the later activity's panel (newmazecube); in
                   // 2012 it led to the room 魔方迷宫 (cubemansion, whose way out comes back here).
                   takeOver(info, "btncube", function():void { SceneManager.getInstance().loadScene("cubemansion"); });
+                  // Its 王牌圣殿 (et7, February 2014: 140227/acetemple) leads to the temple's room, whose code of 2014 is
+                  // lost (acetemple0 is the copy of 2025, with no code behind its buttons): it says so.
+                  takeOver(info, "et7", soon);
+                  // 模拟对战 (2011–2013; virtualfight.ts): this copy keeps the scene's showLayerSelectPanel but no way to
+                  // it (its arrow "spacetimechallenge3_act_20130906_moniduizhan" of September 2013 still says it was
+                  // here). 裁判 (439), of the 模拟对战空间, stands on the platform and offers it (RECONSTRUCTED place).
+                  var judge:Object = npcService();
+                  if (judge != null) judge.addNpcToScene(439, 1, 0, 300, 330);
+                  break;
+               case "spacetimechallenge4":
+                  // 王者之域's 英雄道馆 (btnhero, February 2014): its copy of 27 February 2014 shows the 道馆's end ("三英雄
+                  // 为维护宇宙和平暂时离开了奥拉星"); the 道馆 are back (update 282): it leads to 火之道馆, as its own
+                  // onClickHero of the week before did.
+                  takeOver(info, "btnhero", function():void { SceneManager.getInstance().loadScene("firetower"); });
+                  // 王者之塔 (October 2013; kingtower.ts): the scene's own onClickKingTower, which asks the later
+                  // IKingTowerService of the 2013 container (LaterServices loads its module).
+                  takeOver(info, "btnkingtower", function():void
+                  {
+                     ProgressFullSprite.show();
+                     LaterServices.tryGetService(IKingTowerService, function(svc:IKingTowerService, ... _):void
+                     {
+                        ProgressFullSprite.close();
+                        svc.showTowerMainPanel();
+                     });
+                  });
                   break;
                case "temple12":
                   // 神龙重现's 七星神龙 (August 2013; sevendragon.ts): what opened its panel is lost; 七星神龙 waits in 盘龙池
@@ -1181,9 +1236,14 @@ package mmo.play.scene
             switch (action)
             {
                case "765_OpenDoor": hexagonLock(); break;
+               // 皮皮和甜甜 (557) of 伢牙乐大庙会: Templefair.onTaskAction, which its emptied init no longer listens with.
+               case "557_mainActivityPanel": yayale("showActivityPanel"); break;
+               case "557_dialPanel": yayale("showAwardPanel"); break;
+               case "557_exchangePanel": yayale("showExchangePanel"); break;
                case "loadGame": seaGame(); break;
                case "revival_historycomic": showHistoryComic(); break;
                case "revival_heroking": heroKingSignUp(); break;
+               case "revival_virtualfight": showVirtualFight(); break;
                case "revival_vipgift":
                   ServiceContainer.instance.tryGetService("VipGiftService", function(svc:*, o:Object = null):void
                   {
@@ -1590,6 +1650,34 @@ package mmo.play.scene
          }, "DragonCup");
       }
 
+      /**
+       * The way back to 灵兽宫 from the halls its doors lead to (the copies of 2018: 玄武堂, 青龙堂, 寒冰王座, 烈焰宝塔,
+       * 灵兽圣殿). Their et1 lies off the room (below it, 烈焰宝塔's above): the later client scrolled the room, the
+       * 2013 one does not, and a player could not walk back. Drawn over the near edge of the floor (RECONSTRUCTED
+       * places), with the key each et1 sends: x, y, width, height, key.
+       */
+      private static const BEAST_BACK:Object = {
+         temple10: [400, 500, 160, 60, "fromtemple10"],
+         temple14: [400, 500, 160, 60, "temple14totemple6"],
+         temple17: [220, 440, 200, 80, "fromtemple17"],
+         temple5: [400, 500, 160, 60, "fromtemple5"],
+         temple18: [420, 500, 160, 60, "default"]
+      };
+
+      private static function beastHallBack(info:SceneInfo):void
+      {
+         var b:Array = BEAST_BACK[info.sceneName] as Array;
+         if (b != null) spot(info, new Rectangle(b[0], b[1], b[2], b[3]), "temple6", b[4], "灵兽宫");
+      }
+
+      /** The way from each 灵兽's hall to its own way's room: x, y, width, height, room, key, name. */
+      private static const BEAST_WAYS:Object = {
+         temple10: [50, 290, 150, 80, "temple11", "default", "青龙宝殿"],
+         temple14: [30, 360, 150, 80, "temple13", "tem14to13", "雪人村落"],
+         temple17: [0, 230, 120, 170, "temple16", "fromtemple17", "赤羽道场"],
+         temple5: [30, 290, 150, 80, "temple4", "default", "玄武大道"]
+      };
+
       private static function fourBeast(info:SceneInfo):void
       {
          var b:Array = FOUR_BEASTS[info.sceneName] as Array;
@@ -1890,6 +1978,242 @@ package mmo.play.scene
             var npc:ITaskNpcService = ServiceContainer.getService(ServiceNames.TaskNpcService) as ITaskNpcService;
             if (npc != null) npc.showNpcPanel(t[0], 989, t[1]);
          }, false, 10);
+      }
+
+      /** 挑战平台's own showLayerSelectPanel (its copy of 2014): 模拟对战's floors, not in a team. */
+      /** A class of the room's own file (its document's domain; the game's own if loaded there). */
+      private static function sceneClass(info:SceneInfo, cls:String):Class
+      {
+         try
+         {
+            var doc:* = Object(info).doc;
+            if (doc != null && doc.loaderInfo != null && doc.loaderInfo.applicationDomain.hasDefinition(cls)) return doc.loaderInfo.applicationDomain.getDefinition(cls) as Class;
+         }
+         catch (e0:Error) {}
+         return ApplicationDomain.currentDomain.hasDefinition(cls) ? ApplicationDomain.currentDomain.getDefinition(cls) as Class : null;
+      }
+
+      /** IYaYaLeService's panels: showActivityPanel, showAwardPanel, showExchangePanel, or showCommonPanel(panel). */
+      private static function yayale(what:String, panel:String = null):void
+      {
+         ProgressFullSprite.show();
+         ServiceContainer.instance.tryGetService("YaYaLeService", function(svc:*, o:Object = null):void
+         {
+            ProgressFullSprite.close();
+            try
+            {
+               if (svc == null) return;
+               if (panel != null) svc[what](panel);
+               else svc[what]();
+            }
+            catch (e:Error) { RLog.error("伢牙乐 " + what, e); }
+         });
+      }
+
+      /**
+       * 伢牙乐龙年大庙会 (February 2012; server yayale.ts). The room's code (Templefair) keeps what its buttons did, but
+       * its init and onJoinRoom were emptied when the activity ended: tied here as it tied them. 伢牙乐营养全席
+       * (btnGame), the activity's panel (btnMainPanel), the 转盘 (btnAward), 伢牙保卫战's notice (btnDanceNotice) and
+       * the three teeth (btnDance0–2: YayaDanceManager, its room variables loc0–2 and dance); while one stands on a
+       * tooth or dances, the room cannot be left (Templefair.onLoadScene).
+       */
+      private static function templeFair(info:SceneInfo):void
+      {
+         listen();
+         var intro:Function = function():void { yayale("showCommonPanel", "mmo.yayale.panel.Activity3IntroductionPanel"); };
+         takeOver(info, "btnGame", function():void { showGame(29); });
+         takeOver(info, "btnMainPanel", function():void { yayale("showActivityPanel"); });
+         takeOver(info, "btnAward", function():void { yayale("showAwardPanel"); });
+         takeOver(info, "btnDanceNotice", intro);
+         var cls:Class = sceneClass(info, "mmo.scene.amusementpark.yayadance.YayaDanceManager");
+         if (cls == null)
+         {
+            RLog.stub("templefair YayaDanceManager");
+            return;
+         }
+         var dance:* = cls["instance"];
+         try { dance.init(); }
+         catch (e0:Error)
+         {
+            RLog.error("templefair dance", e0);
+            return;
+         }
+         for (var i:int = 0; i < 3; i++)
+         {
+            (function(n:int):void
+            {
+               takeOver(info, "btnDance" + n, function():void
+               {
+                  try { PlayerManager.getInstance().myPlayer.stop(); } catch (e1:Error) {}
+                  if (dance.isDanceing) intro();
+                  else dance.setIn(n);
+               });
+            })(i);
+         }
+         var hold:Function = function(e:SceneManagerEvent):void
+         {
+            if (!dance.canJump) e.params.cancel = true;
+         };
+         var leave:Function = function(e:Event):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.ON_LOADING_SCENE, hold);
+            try
+            {
+               dance.dispose();
+               dance.isDanceing = false;
+            }
+            catch (e2:Error) {}
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.ON_LOADING_SCENE, hold);
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+      }
+
+      /**
+       * QQ星酸牛奶飞行棋 (QQ星酸牛奶乐园, 2011; server planechess.ts). The room's code (MilkPark) keeps the table's
+       * handling, but its onJoinRoom was emptied when the event ended, and the panels it showed before a seat was taken
+       * (game/planechesspanel's PlaneChessPanelSmall and PlaneChessPanel, its help, gift and 排行榜) are lost with that
+       * file's first weeks: the seats (plane<table><players><seat>) go straight to the table as its onCofirm did, with
+       * IMultiplayerGameService's waiting frame and then the game (game/planechess), and 离开 back to 星光游乐场.
+       * The 电脑 players' names come with their seats (the server's onGameTableUpdated nick).
+       */
+      private static function milkPark(info:SceneInfo):void
+      {
+         var svc:* = null;
+         var seat:DisplayObject = null;
+         var framed:Boolean = false;
+         var playing:Boolean = false;
+         var bg:DisplayObjectContainer = find(info.scene, "background", 2) as DisplayObjectContainer;
+         takeOver(info, "leaveBtn", function():void { SceneManager.getInstance().loadScene("amusementpark", "milkToAmuse"); });
+         // 迪士尼大奖名单 (MilkPark.onBigPrize: the surviving PlaneChessBigPrize); 玩法 and 排行榜 opened lost panels.
+         takeOver(info, "btnBigPrize", function():void
+         {
+            ResScheduler.getResource("game/planechesspanel", function(p:*):void
+            {
+               if (p is DisplayObject) ModalDialogManager.getInstance().addModalDialog(p as DisplayObject);
+            }, "mmo.game.planechesspanel.PlaneChessBigPrize");
+         });
+         takeOver(info, "btnIntro", soon);
+         takeOver(info, "btnRank", soon);
+         var table:Function = function():String { return seat.name.substr(0, seat.name.length - 1); };
+         var setFrame:Function = function():void
+         {
+            var t:Object = svc.getTables[table()];
+            if (t == null) return;
+            var players:Array = t.players as Array;
+            for (var k:int = 0; k < players.length; k++) svc.frame_SetName(players[k] != null ? players[k] : "", k);
+         };
+         var walkAway:Function = function(e:Event = null):void
+         {
+            playing = framed = false;
+            try { if (seat != null) PlayerManager.getInstance().myPlayer.walkTo(seat.x, seat.y + 30); } catch (e0:Error) {}
+         };
+         var nicks:Function = function(e:SocketClientEvent):void
+         {
+            if (e.params == null || !e.params.nick) return;
+            try { (ServiceContainer.getService("UserNameManager") as Object).setNickName(String(e.params.user), String(e.params.nick)); }
+            catch (e1:Error) {}
+         };
+         var updated:Function = function(e:Event):void
+         {
+            var p:Object = Object(e).params;
+            if (seat != null && framed && p != null && p.table == table()) setFrame();
+         };
+         var joined:Function = function(e:Event):void
+         {
+            var me:* = PlayerManager.getInstance().myPlayer;
+            var sit:Function = function(e2:Event):void
+            {
+               me.removeEventListener(MovableEvent.ARRIVED, sit);
+               try { new ActionHelper().doAction(["rddn", "lddn", "rudn", "rddn"][int(seat.name.charAt(seat.name.length - 1))], me); } catch (e3:Error) {}
+            };
+            me.addEventListener(MovableEvent.ARRIVED, sit);
+            me.walkTo(seat.x, seat.y + 10);
+            var t:String = table();
+            svc.frame_NewAndShow(int(t.charAt(t.length - 1)));
+            framed = true;
+            setFrame();
+         };
+         var refused:Function = function(e:Event):void
+         {
+            NewDialog.showFailMessage("这个位置已经有人，请换个位置");
+            walkAway();
+         };
+         var full:Function = function(e:Event):void
+         {
+            if (playing) return;
+            playing = true;
+            framed = false;
+            try { svc.frame_dispose(); } catch (e4:Error) {}
+            ResScheduler.getResource("game/planechess", function(doc:*):void {});
+         };
+         var closed:Function = function(e:Event):void
+         {
+            framed = false;
+            svc.exitTable();
+            walkAway();
+         };
+         var over:Function = function(e:Event):void { playing = false; };
+         var hit:Function = function(e:Event):void
+         {
+            if (svc == null || svc.myRole != 0 || inTeam("组队状态不能进行游戏")) return;
+            seat = e.currentTarget as DisplayObject;
+            var t:String = table();
+            var at:int = int(seat.name.charAt(seat.name.length - 1));
+            if (svc.canJoinGame(t, at)) svc.joinGame(t, at);
+            else refused(null);
+         };
+         var seats:Array = [];
+         for (var i:int = 0; bg != null && i < bg.numChildren; i++)
+         {
+            var c:InteractiveObject = bg.getChildAt(i) as InteractiveObject;
+            if (c == null || !/^plane\d\d\d$/.test(c.name)) continue;
+            seats.push(c);
+            c.addEventListener(ClickAndHitEvent.ON_CLICK_AND_HIT, hit);
+            ClickAndHitHelper.instance.registerTarget(c, true, 10);
+         }
+         SocketClient.instance.addEventListener("onGameTableUpdated", nicks, false, 100);
+         ServiceContainer.instance.tryGetService("MultiplayerGameService", function(s:*, o:Object = null):void
+         {
+            if (s == null || SceneManager.getInstance().loadedSceneInfo != info) return;
+            svc = s;
+            svc.initGameRoom("PlaneChess");
+            svc.addEventListener("onTableUpdated", updated);
+            svc.addEventListener("onJoinTableSuccess", joined);
+            svc.addEventListener("onJoinTableError", refused);
+            svc.addEventListener("onTableFull", full);
+            svc.addEventListener("onCloseMultiPlayerFrame", closed);
+            svc.addEventListener("onLeaveGame", walkAway);
+            svc.addEventListener("onGameOver", over);
+            svc.getTableList();
+         });
+         var leave:Function = function(e:Event):void
+         {
+            SceneManager.getInstance().removeEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+            SocketClient.instance.removeEventListener("onGameTableUpdated", nicks);
+            for each (var st:InteractiveObject in seats) ClickAndHitHelper.instance.remove(st);
+            if (svc == null) return;
+            for each (var ev:Array in [["onTableUpdated", updated], ["onJoinTableSuccess", joined], ["onJoinTableError", refused], ["onTableFull", full],
+               ["onCloseMultiPlayerFrame", closed], ["onLeaveGame", walkAway], ["onGameOver", over]]) svc.removeEventListener(ev[0], ev[1]);
+            try { svc.dispose(); } catch (e5:Error) {}
+         };
+         SceneManager.getInstance().addEventListener(SceneManagerEvent.UNLOAD_SCENE, leave);
+      }
+
+      private static function showVirtualFight():void
+      {
+         var team:ITeamService = ServiceContainer.getService(ITeamService) as ITeamService;
+         if (team != null && team.getMyTeam() != null)
+         {
+            NewDialog.showFailMessage("组队不能挑战哦！");
+            return;
+         }
+         ProgressFullSprite.show();
+         ResScheduler.getResource("virtualfight/virtualfight", function(p:MovieClip):void
+         {
+            ProgressFullSprite.close();
+            try { p["showPanel"](); } catch (e:Error) { RLog.error("模拟对战", e); }
+         }, "mmo.virtualfight.panel.LayerSelectPanel");
       }
 
       private static function seaGame():void
@@ -2344,9 +2668,9 @@ package mmo.play.scene
          // 光翼联盟's other tiles are activities of 2014 (光翼的召唤, 加比家族, 光翼大决战; its 光翼大联盟,
          // 光翼神兽兑换 and 排行榜 are the 联盟's: alliance.ts; 战斗力号: combat.ts).
          alliance: ["btncall", "btnFamily", "btngyfinal"],
-         // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记,
-         // 王者之塔 and 潜能试炼场; 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡牌达人馆's four).
-         spacetimechallenge4: ["btnaolafb", "btnkingtower", "btnPotential"],
+         // The rooms of 2013 added from the November 2013 config: their activities (王者之域's 奥拉战记 (its 王者之塔:
+         // below; its 潜能试炼场 opens with the room's own code); 蓝宝石神宠秘境's 布阵; 王子密语学院's 兑换 and 神射手; 卡牌达人馆's four).
+         spacetimechallenge4: ["btnaolafb"],
          blueaolatree: ["btndeploy"],
          princecollege: ["btnExchange", "btnShooter"],
          kapaidaren: ["btnPublicize", "btnExchange", "btnaolakapai", "btnCleanCard"],
@@ -2376,8 +2700,8 @@ package mmo.play.scene
          hexagrampalace3: ["mcHonortop"],
          // 六芒内殿 (2025): 光启召唤法阵.
          hexagrampalace4: ["btnGQSC"],
-         // 试炼平台 (2014): 勇者之路 (activity140313).
-         spacetimechallenge2: ["btnWarrior"],
+         // 试炼平台 (2014): its 勇者之路 (btnWarrior) opens (wayofwarrior.ts).
+         spacetimechallenge2: [],
          // 神宠殿堂 (the copy of 2025): its way to 传奇圣殿 (a later room), its tiles of 2015–16 (大闹天宫,
          // 天神宙斯) and the later ones its code wires to nothing (光启, 星辉, 祈愿, 神宠召唤 …).
          spacetimechallenge5: ["et3", "mcME", "btnGPSZ", "btnGQSC", "btnSupplication", "btnXHZHZ", "btncallofpet"],

@@ -546,7 +546,7 @@
       <!--r nm="fightkingwar8" rm="fightkingwar8" swf="scene/fightkingwar8" desc="占卜神坛" mu="music/fightkingwar.mp3" ms="fightkingwar" /-->
 
       <!--王子星球-->
-      <!--
+      <!-- aola-revival: 卡尔夫星 (王子星球, May–August 2012) had left the January 2013 config; its rooms, the 2012 copies, open again (the 工具箱's 地图 lists them). -->
       <r nm="princestar1" rm="princestar1" swf="scene/princestar1" desc="卡尔夫魔法学院" mu="music/starlandnew.mp3" ms="princestar" />
       <r nm="princestar2" rm="princestar2" swf="scene/princestar2" desc="王子图书馆" mu="music/starlandnew.mp3" ms="princestar" />
       <r nm="princestar3" rm="princestar3" swf="scene/princestar3" desc="公园" mu="music/starlandnew.mp3" ms="princestar" />
@@ -560,7 +560,6 @@
       <r nm="princestar11" rm="princestar11" swf="scene/princestar11" desc="萨丁小屋" mu="music/starlandnew.mp3" ms="princestar" />
       <r nm="princestar12" rm="princestar12" swf="scene/princestar12" desc="卡尔夫教室" mu="music/starlandnew.mp3" ms="princestar" />
       <r nm="princestar13" rm="princestar13" swf="scene/princestar13" desc="图书馆露台" mu="music/starlandnew.mp3" ms="princestar" />
-      -->
       <!--大地迷城-->
       <r desc="迷城河畔" ms="mysticearth" mu="music/mysticearth.mp3" nm="mysticearth1" rm="mysticearth1" swf="scene/mysticearth1"/>
       <r desc="雏菊平原" ms="mysticearth" mu="music/mysticearth.mp3" nm="mysticearth2" rm="mysticearth2" swf="scene/mysticearth2"/>
@@ -923,6 +922,19 @@
       <!-- aola-revival: 无双神兵塔's floors (the live config's rows): weapontower.ts. -->
       <r desc="盾之塔" ms="" mu="music/house.mp3" nm="fbshieldtower" rm="fbshieldtower" swf="scene/fbshieldtower"/>
       <r desc="刃之塔" ms="" mu="music/house.mp3" nm="fbswordtower" rm="fbswordtower" swf="scene/fbswordtower"/>
+      <!-- aola-revival: 王者之塔's floor (the live config's row): kingtower.ts. -->
+      <r desc="王者之塔" ms="" mu="music/spacetime.mp3" nm="fbkingtower" rm="fbkingtower" swf="scene/kingtower/fbkingtower"/>
+      <!-- aola-revival: 潜能试炼场's rooms (the live config's rows, their ms newheroking left out): potentialfield.ts. -->
+      <r desc="潜能试炼场" ms="" mu="music/newheroking.mp3" nm="potentialfield0" rm="potentialfield0" swf="scene/potentialfield/potentialfield0"/>
+      <r desc="潜能试炼场" ms="" mu="music/newheroking.mp3" nm="potentialfield1" rm="potentialfield1" swf="scene/potentialfield/potentialfield1"/>
+      <r desc="潜能试炼场" ms="" mu="music/newheroking.mp3" nm="potentialfield2" rm="potentialfield2" swf="scene/potentialfield/potentialfield2"/>
+      <r desc="雪漫大陆" ms="" mu="music/library.mp3" nm="wayofwarrior0" rm="wayofwarrior0" swf="scene/wayofwarrior/wayofwarrior0"/>
+      <r desc="幻水之域" ms="" mu="music/library.mp3" nm="wayofwarrior1" rm="wayofwarrior1" swf="scene/wayofwarrior/wayofwarrior1"/>
+      <r desc="熔岩之穴" ms="" mu="music/library.mp3" nm="wayofwarrior2" rm="wayofwarrior2" swf="scene/wayofwarrior/wayofwarrior2"/>
+      <r desc="绿野荒原" ms="" mu="music/library.mp3" nm="wayofwarrior3" rm="wayofwarrior3" swf="scene/wayofwarrior/wayofwarrior3"/>
+      <r desc="绝险之壁" ms="" mu="music/library.mp3" nm="wayofwarrior4" rm="wayofwarrior4" swf="scene/wayofwarrior/wayofwarrior4"/>
+      <r desc="铁血之城" ms="" mu="music/library.mp3" nm="wayofwarrior5" rm="wayofwarrior5" swf="scene/wayofwarrior/wayofwarrior5"/>
+      <r desc="勇者神殿" ms="" mu="music/library.mp3" nm="wayofwarrior6" rm="wayofwarrior6" swf="scene/wayofwarrior/wayofwarrior6"/>
       <!-- aola-revival: 大战星空间's floor (the live config's row): fightxspace.ts. -->
       <r desc="星空间" ms="" mu="music/themeparknew4.mp3" nm="fbfightxspace" rm="fbfightxspace" swf="scene/activitytempscene/fihgtxspace/fightxspacescene"/>
       <!-- aola-revival: rooms of 2014 before 超系 (the files of the CDN): 万王史诗's 万王之殿 and 蓝宝乐园 (beside 蓝宝石要塞), 战斗星域's 星辉圣战场 and 王者名人堂 (May–June 2014) -->

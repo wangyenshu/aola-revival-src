@@ -39,15 +39,16 @@
 //   startFight(99, {handler: "131129MNC_f"}): the 分身
 //   The 试炼: "经验升5级" 1 击碎冰块 (寒冰洞), 2 快速捡树叶, 3–7 列卡捕鸟 400分, 宇宙神射手 200, 大战TT兔
 //        300, 星星能量 600, 飞跃巨石阵 2000 (a game of that many points, game.ts hongMingGame); "经验升10级"
-//        from LV10: 1 勇士之塔 第5层, 2 时空隧道 第5层 (a win there), 3 模拟对战 第1层, 4 消灭鲁多; "天赋升1级"
+//        from LV10: 1 勇士之塔 第5层 (a layer from the 5th on passed, tally btower:0:<layer>), 2 时空隧道 第5层 (a win
+//        there), 3 模拟对战 第1层 (a floor won, tally vfight:<floor>), 4 消灭鲁多; "天赋升1级"
 //        from LV20: 1 冰拳艾司, 2 星光角斗士, 3 沙麒麟 beaten (守护者, battle.ts bossWins).
 //
 // The 2013 server is lost. RECONSTRUCTED: the levels (雷霆 and 万钧 Lv100, the 图腾 Lv80 with 雷霆's
 // own stats, their base being none), the 图腾's 绝技 as the panel names them (the later data swaps
 // them), no tries a day (the panels show none), 莫奈向前冲's wait from a run's end, its 鸣之封印 (one each
 // HM.game.pointsPerSeal points, at most HM.game.maxSeals a run) and 晶币 (those picked up, as 斑比向前冲's),
-// the 强者之路's first level (LV1 after the 分身), progress kept until 莫奈 is taken. 勇士之塔, 模拟对战 (activities of August 2013) and 鲁多's
-// 临时 island are not in this world: those 试炼 are not drawn.
+// the 强者之路's first level (LV1 after the 分身), progress kept until 莫奈 is taken. 鲁多's 临时 island is not in this world:
+// that 试炼 is not drawn.
 
 import { addHandlerFight, addTeamFight, type Battle, type Msg } from "./battle.ts";
 import { NINJA_PAY_CAP, NINJA_PAY_DAY } from "./minigames.ts";
@@ -56,6 +57,7 @@ import { nameOf, skillOf, speciesOf, statsOf, type PetOwner, type PetRecord, typ
 import { allSkillsAt } from "./pmdata.ts";
 import { eggNow } from "./sevenstar.ts";
 import type { World, XtContext } from "./server.ts";
+import { tallyFrom } from "./tally.ts";
 import { ALL_STATS, type StatKey } from "./skilltext.ts";
 import type { TeamSpec } from "./teambattle.ts";
 
@@ -102,13 +104,17 @@ export const HM = {
       [45, 51, 45, 45, 45, 45],
     ],
     /** The 试炼 drawn for each place (the others are not in this world). */
-    tasks: [[1, 2, 3, 4, 5, 6, 7], [2], [1, 2, 3]],
+    tasks: [[1, 2, 3, 4, 5, 6, 7], [1, 2, 3], [1, 2, 3]],
     /** The 试炼 the panel plays itself (place:task), told by 131129MNC_2. */
     played: ["0:1", "0:2", "1:4"],
     /** The games of the first place's 试炼 3–7 and their points. */
     games: { 3: ["gameEatBird", 400], 4: ["gameShootGame", 200], 5: ["gameChocolateRabbit", 300], 6: ["gameZuMa", 600], 7: ["gameFlyStone", 2000] } as Record<number, [string, number]>,
     /** 时空隧道 第5层: a win from this floor on. */
     tunnelFloor: 5,
+    /** 勇士之塔 第5层: a layer passed from this one on. */
+    warriorLayer: 5,
+    /** 模拟对战 第1层: a floor won from this one on. */
+    virtualFloor: 1,
     /** The 守护者 of the 天赋 试炼 1–3 (冰拳艾司, 星光角斗士, 沙麒麟). */
     bosses: { 1: 87, 2: 427, 3: 90 } as Record<number, number>,
   },
@@ -173,8 +179,17 @@ function addItem(o: HongMingOwner, id: number, n: number): Msg {
 const rec = (o: HongMingOwner): HongMingRec => (o.hongming ??= {});
 
 // ------------------------------------------------------------------ 莫奈的强者之路's 试炼
-/** The count a counted 试炼 waits to see grow: 时空隧道's wins from 第5层 on, the 守护者's wins. */
+/** The 试炼 done when a count grows (the others the panel plays itself, or a game's points tell). */
+function counted(place: number, task: number): boolean {
+  return (place === 1 && task >= 1 && task <= 3) || (place === 2 && !!HM.road.bosses[task]);
+}
+/**
+ * The count a counted 试炼 waits to see grow: 勇士之塔's layers passed from 第5层 on, 时空隧道's wins from 第5层 on,
+ * 模拟对战's floors won, the 守护者's wins.
+ */
 function roadCount(o: HongMingOwner, t: PetTables | undefined, place: number, task: number): number {
+  if (place === 1 && task === 1) return tallyFrom(o, "btower:0:", HM.road.warriorLayer);
+  if (place === 1 && task === 3) return tallyFrom(o, "vfight:", HM.road.virtualFloor);
   if (place === 1 && task === 2) {
     let n = 0;
     for (const [f, k] of Object.entries(o.towerWins ?? {})) if (Number(f) >= HM.road.tunnelFloor) n += k;
@@ -459,8 +474,7 @@ export function installHongMing(world: World, deps: HongMingDeps): void {
     const t = await deps.tables();
     const r = roadOf(o, t, rng);
     for (let i = 0; i < 3; i++) {
-      const counted = (i === 1 && r.tasks![1] === 2) || (i === 2 && !!HM.road.bosses[r.tasks![2]]);
-      if (!counted) continue;
+      if (!counted(i, r.tasks![i])) continue;
       const now = roadCount(o, t, i, r.tasks![i]);
       if (r.got === deps.today() || !placeOpen(r, i)) r.base![i] = now;
       else if (now > r.base![i]) finish(o, t, r, i, rng);

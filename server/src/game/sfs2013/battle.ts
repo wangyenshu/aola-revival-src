@@ -292,6 +292,10 @@ export interface Battle {
   lent?: PetRecord[];
   /** 最强防御PK战: the rounds to stand (won once they are over, the 亚比 standing); no switching. */
   insist?: number;
+  /** 潜能试炼场's 生存试炼 (potentialfield.ts: "抵御N回合攻击"): the rounds to stand, the side switching as usual; won once they are over. */
+  stand?: number;
+  /** Looked at as each round ends (潜能试炼场's 属性试炼: the opponent's statuses in the first five rounds); its messages go out. */
+  watch?: (b: Battle) => Msg[];
   /** 秒杀 (旋风桑吉, majicorsair.ts): after this round, the player's 亚比 out falls at each round's end. */
   deadline?: number;
   /**
@@ -348,7 +352,7 @@ export interface Battle {
     fearEvery?: number;
     stealEvery?: number;
     /** 幻象格杀者's 幻境: one of these on the player's 亚比 every `every` rounds (迷魂: 混乱; 冰火: 烧伤 or 冰冻). */
-    statusEvery?: { every: number; statuses: StatusName[] };
+    statusEvery?: { every: number; statuses: StatusName[]; all?: boolean };
     /** 春风幻境: the player's 亚比 gets this much 体力 back at each round's end. */
     mineHeal?: number;
     /**
@@ -487,7 +491,7 @@ const clampStage = (s: number) => Math.max(-6, Math.min(6, s));
 export const balOf = (st: Stages): string => [st.atk, st.def, st.satk, st.sdef, st.spd, st.acc, st.eva, st.crit].map(clampStage).join("#");
 
 /** Does f have that status (害怕 混乱 束缚 衰弱 寄生 beside the five)? */
-function hasStatus(f: Fighter, s: StatusName | "any"): boolean {
+export function hasStatus(f: Fighter, s: StatusName | "any"): boolean {
   if (s === "any") return !!f.status || f.confuse > 0 || f.bind > 0 || f.weak > 0 || f.seeded || f.fear > 0;
   if (s === "混乱") return f.confuse > 0;
   if (s === "束缚") return f.bind > 0;
@@ -4105,7 +4109,8 @@ export class BattleEngine {
       if (b.boss.fearEvery && round % b.boss.fearEvery === 0 && b.mine.pet.hp > 0) this.applyStatus(b.mine, "害怕", lineOf.get(b.mine)!);
       const se = b.boss.statusEvery;
       if (se && round % se.every === 0 && b.mine.pet.hp > 0) {
-        this.applyStatus(b.mine, se.statuses[Math.floor(this.rng() * se.statuses.length)], lineOf.get(b.mine)!);
+        // 突破试炼's "每5回合我方亚比麻痹，束缚和混乱" (potentialfield.ts): all of them.
+        for (const st of se.all ? se.statuses : [se.statuses[Math.floor(this.rng() * se.statuses.length)]]) this.applyStatus(b.mine, st, lineOf.get(b.mine)!);
       }
       const el = b.boss.element;
       if (el && el.kinds.length > 0 && b.mine.pet.hp > 0) {
@@ -6232,12 +6237,15 @@ export function installBattles(world: World, deps: BattleDeps): void {
       const desc = `${nameOf(t, gone.race)}倒下了！\n${nameOf(t, next.race)}出战了！`;
       out.push(["2413", { playerInfo: e.view(b, 1), extInfo: { desc, res: 1, forced: true, foe: true } }], ...e.arrivals(b));
     }
+    if (b.watch) out.push(...b.watch(b));
     if (b.wild.pet.hp > 0 && b.mine.pet.hp > 0) out.push(...e.endOfTurn(b));
+    if (b.watch) out.push(...b.watch(b));
     // 究极 ends with a fall or the battle's end: the record kept carries on.
     if (b.mine.pet.hp <= 0 || b.wild.pet.hp <= 0) e.unchange(b.mine);
     // 最强防御PK战: the rounds stood, the 局 is won.
     let stood = false;
-    if (b.insist && b.mine.pet.hp > 0 && b.wild.pet.hp > 0 && b.turn + 1 >= b.insist) {
+    const hold = b.insist ?? b.stand;
+    if (hold && b.mine.pet.hp > 0 && b.wild.pet.hp > 0 && b.turn + 1 >= hold) {
       b.wild.pet.hp = 0;
       stood = true;
     }
@@ -6271,7 +6279,7 @@ export function installBattles(world: World, deps: BattleDeps): void {
       // once the battle is closed ("1 个 …亚比蛋 已经放入你的亚比孵化器").
       const bn = won.filter(([c, m]) => c === NOTE && m.bn).map(([, m]) => m.bn);
       out.push(...won.filter(([c]) => c !== NOTE));
-      const desc = b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : (stood ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
+      const desc = b.hurt ? `挑战结束！你造成了${b.hurt.dealt ?? 0}点伤害！` : (stood && b.insist ? `坚持了${b.insist}回合，防御成功！` : "") + (b.noAward ? "战斗胜利！" : `战斗胜利！${nameOf(t, before)}获得了经验。${radarCoins ? `寻宝雷达找到了${radarCoins}晶币！` : ""}`) + autoRestore(b, o, t);
       // myFinalRaceId: the 亚比 that ended it (PetFightEvent.myFinalRaceId; the 道馆 panels give their stone for their own).
       out.push(["2403", { isWin: true, raceId: askedRace(b), id: b.copyId ?? 0, myTeamRaceIdArr: sideOf(b, o).map((x) => x.race), evolveFrom: r.evolvedTo ? before : 0, myFinalRaceId: before, desc, ...hurtOut, ...(notes.length ? { note: notes.join("\n") } : {}), ...(bn.length ? { bn } : {}), pmmList: e.views(b) }]);
       battles.delete(o.id);

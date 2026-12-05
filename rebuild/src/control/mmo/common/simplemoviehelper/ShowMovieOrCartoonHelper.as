@@ -57,7 +57,7 @@ package mmo.common.simplemoviehelper
             // A film of pages (a few frames, with its 上一页 / 下一页: 小心！桃乐丝！'s, 音弗欢乐颂's, 联盟守护者's
             // first films, 夜兰的故事) is turned by its buttons and closed by its 关闭; a film that plays (its own
             // stops waiting for 下一步) runs to its last frame.
-            var paged:Boolean = has(content, "btnPre") || has(content, "btnpre") || has(content, "btnPrevious") || ((has(content, "btnNext") || has(content, "btnnext")) && content.totalFrames <= 20);
+            var paged:Boolean = has(content, "btnPre") || has(content, "btnpre") || has(content, "btnPrevious") || has(content, "btnback") || ((has(content, "btnNext") || has(content, "btnnext")) && content.totalFrames <= 20);
             var onClick:Function = function(e:MouseEvent):void
             {
                var name:String = String(e.target.name).split("_")[0];
@@ -66,10 +66,16 @@ package mmo.common.simplemoviehelper
                if (name == "btnNext" || name == "btnnext" || name == "btnplay" || name == "btnPlay")
                {
                   if (!paged) content.play();
-                  else if (content.currentFrame < content.totalFrames) content.nextFrame();
+                  else if (content.currentFrame < content.totalFrames)
+                  {
+                     content.nextFrame();
+                     // 勇者之路's first film (activity140313/wayofwarrior/openmovie) has an empty frame after its last
+                     // page, whose 关闭 is a 下一页: a page without a button is the end.
+                     if (content.getChildByName("btnNext") == null && content.getChildByName("btnnext") == null && content.getChildByName("btnClose") == null && content.getChildByName("btnclose") == null) finish();
+                  }
                   else finish();
                }
-               else if (paged && (name == "btnPre" || name == "btnpre" || name == "btnPrevious")) content.prevFrame();
+               else if (paged && (name == "btnPre" || name == "btnpre" || name == "btnPrevious" || name == "btnback")) content.prevFrame();
                else if (name == "btnClose" || name == "btnclose" || name == "btnStartFight") finish();
             };
             content.gotoAndStop(1);

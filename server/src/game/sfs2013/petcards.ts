@@ -81,7 +81,7 @@ export const PET_CARDS: Record<number, CardDef> = {
 /**
  * Later cards whose numbers are known and fit the 2013 card, worn like the 2013 ones but not dropped by 亚比 BOSS:
  * 光翼联盟's 兑奖 (alliance.ts; the later table's rows of cards of June 2013 the January table lacks; LaterCards), 神龙重现's
- * 龙之秘藏 (sevendragon.ts) and 风暴龙's 专属装备 (stormdragon.ts).
+ * 龙之秘藏 (sevendragon.ts), 风暴龙's 专属装备 (stormdragon.ts) and 王者之塔's 兑换's (kingtower.ts).
  */
 export const WORN_LATER_CARDS: Record<number, CardDef> = {
   36: { name: "珍奇之虎啸宝刀", type: 1, color: 2, hp: 0, sp: 30, at: 25, de: 0, sa: 0, sd: 0 },
@@ -98,6 +98,10 @@ export const WORN_LATER_CARDS: Record<number, CardDef> = {
   167: { name: "风暴之御龙护盾", type: 2, color: 2, hp: 0, sp: 0, at: 0, de: 65, sa: 0, sd: 65 },
   168: { name: "风暴之永恒护符", type: 0, color: 2, hp: 116, sp: 0, at: 0, de: 0, sa: 0, sd: 0 },
   169: { name: "风暴之流星护靴", type: 0, color: 2, hp: 0, sp: 85, at: 0, de: 0, sa: 0, sd: 0 },
+  // 王者之塔's 兑换 (October 2013, kingtower.ts): the later table's; 传说之不朽护符 a 传说 card (grade 3 there), a 勇者 here.
+  38: { name: "珍奇之碧玉宝刀", type: 1, color: 2, hp: 40, sp: 0, at: 25, de: 0, sa: 0, sd: 0 },
+  39: { name: "珍奇之巨灵宝刀", type: 1, color: 2, hp: 40, sp: 0, at: 0, de: 0, sa: 25, sd: 0 },
+  71: { name: "传说之不朽护符", type: 0, color: 2, hp: 108, sp: 0, at: 0, de: 0, sa: 0, sd: 0 },
 };
 const cardDef = (id: number): CardDef | undefined => PET_CARDS[id] ?? WORN_LATER_CARDS[id];
 

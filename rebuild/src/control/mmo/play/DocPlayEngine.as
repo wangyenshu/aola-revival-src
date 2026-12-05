@@ -120,6 +120,8 @@ package mmo.play
    import mmo.play.activityfollow.ActFollowPlayerManager;
    import mmo.interfaces.weapontower.IWeaponTowerService;
    import mmo.interfaces.weapontower.WeaponTowerType;
+   import mmo.interfaces.kingtower.IKingTowerService;
+   import mmo.interfaces.kingtower.KingTowerType;
    import mmo.weapontower.*;
    import mmo.weapontower.movie.GainEnergyMovie_0;
    import mmo.weapontower.movie.GainEnergyMovie_1;
@@ -345,6 +347,8 @@ package mmo.play
          // SpecialMessageDialog of its 星币力量.
          var wt0:IWeaponTowerService;
          var wt1:WeaponTowerType;
+         var kt0:IKingTowerService;
+         var kt1:KingTowerType;
          var wt2:BtnControlSprite_0;
          var wt3:BtnControlSprite_1;
          var wt4:GainEnergyMovie_0;

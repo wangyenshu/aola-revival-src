@@ -221,7 +221,15 @@ package mmo.control
          [1209,"流星能量",9,0,7,999,0,false,true,9999,"在风暴龙挑战活动中可以打造风暴龙专属紫色护靴"],
          [1210,"永恒能量",9,0,7,999,0,false,true,9999,"在风暴龙挑战活动中可以打造风暴龙专属紫色护符"],
          [1211,"御龙能量",9,0,7,999,0,false,true,9999,"在风暴龙挑战活动中可以打造风暴龙专属紫色护盾"],
-         [1212,"破宇能量",9,0,7,999,0,false,true,9999,"在风暴龙挑战活动中可以打造风暴龙专属紫色武器"]
+         [1212,"破宇能量",9,0,7,999,0,false,true,9999,"在风暴龙挑战活动中可以打造风暴龙专属紫色武器"],
+         // 王者之塔's (October 2013; kingtower.ts): 霜炎法神's four 技能石, 霜炎之力 and 王者之印, the later table's rows;
+         // their icons item/view872–877.
+         [872,"霜炎二重天",7,0,0,999,0,false,false,9999,"霜炎法神的专属技能石。"],
+         [873,"浴火之灵",7,0,0,999,0,false,false,9999,"霜炎法神的专属技能石。"],
+         [874,"玄冰噬魂",7,0,0,999,0,false,false,9999,"霜炎法神的专属技能石。"],
+         [875,"焚尽十方",7,0,0,999,0,false,false,9999,"霜炎法神的专属技能石。"],
+         [876,"霜炎之力",9,0,0,999,10,false,true,9999,"凝结了霜炎法神力量的结晶，可以用于兑换王者之塔内相关奖励。"],
+         [877,"王者之印",9,0,0,999,10,false,true,9999,"奥拉星王者的证明，可以用于兑换王者之塔内相关奖励。"]
       ];
 
       /** The later PetStoneData's EvolutionStone (item, from, to), into the 2013 EVOLUTION_DATA (petitems.ts has the same). */
@@ -232,7 +240,7 @@ package mmo.control
          [934, 1826, 1837], [958, 1826, 1858], [996, 1826, 1876], [1127, 1826, 1842], [1128, 1826, 1843], [1129, 1826, 1937], [1130, 1826, 1908], [1131, 1826, 1899]];
 
       /**
-       * 天启七星's and 联盟挑战回归's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013
+       * 天启七星's, 联盟挑战回归's, 灵兽宫主's and 王者之塔's 技能石 (the later PetStoneData's SkillStone: item, 亚比, skill, level), added to the 2013
        * PetStoneData's SKILL_DATA so the 亚比 bag's 道具 page teaches them (petitems.ts has the same).
        */
       private static const STONES:Array = [
@@ -244,7 +252,9 @@ package mmo.control
          // 联盟挑战回归's: 永夜轮舞曲 (夜兰), 七重天堂 (啸天侠).
          [935, 1170, 17293, 40], [762, 1530, 19074, 60],
          // 灵兽宫主's: 苍穹瞬光 (苍穹圣龙).
-         [854, 1479, 16298, 60]
+         [854, 1479, 16298, 60],
+         // 王者之塔's: 霜炎二重天, 浴火之灵, 玄冰噬魂, 焚尽十方 (霜炎法神).
+         [872, 1767, 15299, 60], [873, 1767, 10320, 60], [874, 1767, 15300, 60], [875, 1767, 10321, 60]
       ];
 
       public static function install():void

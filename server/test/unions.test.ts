@@ -5,7 +5,7 @@ import { Emulator } from "../src/core/emulator.ts";
 import { MemoryRecorder } from "../src/core/recorder.ts";
 import { installSfs2013 } from "../src/game/sfs2013/game.ts";
 import { SFS2013_FRAMING, sfs2013Codec, type XtContext, type XtHandler } from "../src/game/sfs2013/server.ts";
-import { YABI, weekOf } from "../src/game/sfs2013/unions.ts";
+import { YABI, goalCount, weekOf } from "../src/game/sfs2013/unions.ts";
 
 const site = new URL("../../rebuild/static/www.9aola.com/", import.meta.url);
 
@@ -199,4 +199,12 @@ test("理想职业: each gives its 职业's 套装, which 联盟建设 asks to b
   const { WILD_DROPS } = await import("../src/game/sfs2013/planetacts.ts");
   assert.deepEqual(WILD_DROPS.suolide2[34], [56, 1], "黑玄石 from 小石怪");
   assert.deepEqual(WILD_DROPS.siwude2[40], [58, 1], "常青藤 from 小角虫");
+});
+
+test("亚比协会: 模拟对战第N层训练官 is that floor's 选手 beaten (tally vfight:<floor>), drawn now", () => {
+  const cards = YABI.daily.flat().filter((g) => g.k === "vfight");
+  assert.deepEqual(cards.map((g) => (g as { floor: number }).floor), [3, 8, 15]);
+  const o = { tally: { "vfight:3": 1, "vfight:4": 2 } };
+  assert.equal(goalCount(o as never, { k: "vfight", floor: 3 }), 1);
+  assert.equal(goalCount(o as never, { k: "vfight", floor: 8 }), 0);
 });

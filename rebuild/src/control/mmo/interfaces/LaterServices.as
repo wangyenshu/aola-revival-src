@@ -28,6 +28,7 @@ package mmo.interfaces
    import mmo.revival.alliance.LaterAllianceOccupation;
    import mmo.loader.LoadingSpriteType;
    import mmo.loader.SimpleCustomLoader;
+   import mmo.loader.scheduler.ResScheduler;
 
    /**
     * REVIVAL. The 2013 ServiceContainer for later panels that ask it for a service of a later
@@ -59,11 +60,14 @@ package mmo.interfaces
          return null;
       }
 
-      /** Later services of a module of their own: interface -> [module, class]. */
+      /** Later services of a module of their own: interface -> [module, class, a file loaded before it]. */
       private static const MODULES:Object = {
          "mmo.interfaces.herotower::IHeroTowerService": ["herotower/herotowerservice", "mmo.herotower.HeroTowerService"],
          "mmo.interfaces.battletower::IBattleTowerService": ["battletower/battletowerservice", "mmo.battletower.BattleTowerService"],
-         "mmo.interfaces.weapontower::IWeaponTowerService": ["weapontower/weapontowerservice", "mmo.weapontower.WeaponTowerService"]
+         "mmo.interfaces.weapontower::IWeaponTowerService": ["weapontower/weapontowerservice", "mmo.weapontower.WeaponTowerService"],
+         // 王者之塔 (October 2013): its floor's bar and the 霜炎法神's name plate are kingtower/sceners/fastscener's
+         // (FastKingTowerUI, FastKingTowerPetNameView, of 10 October 2013), which the service makes by name: loaded first.
+         "mmo.interfaces.kingtower::IKingTowerService": ["kingtower/kingtowerservice", "mmo.kingtower.service.KingTowerService", "kingtower/sceners/fastscener"]
       };
       private static var modules:Object = {};
 
@@ -97,11 +101,17 @@ package mmo.interfaces
                if (callback != null) callback.apply(thisObj, [modules[m[0]], params]);
                return modules[m[0]];
             }
-            SimpleCustomLoader.loadSingleResource(m[0], m[1], LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(svc:*):void
+            var load:Function = function(... _):void
             {
-               modules[m[0]] = svc;
-               if (callback != null) callback.apply(thisObj, [svc, params]);
-            });
+               SimpleCustomLoader.loadSingleResource(m[0], m[1], LoadingSpriteType.DIALOG_WITHOUT_CANCLE, "正在加载……", function(svc:*):void
+               {
+                  modules[m[0]] = svc;
+                  if (callback != null) callback.apply(thisObj, [svc, params]);
+               });
+            };
+            // A file of the module's pictures first (its classes into the domain), when it has one.
+            if (m.length > 2) ResScheduler.getResource(m[2], load, "", load);
+            else load();
             return null;
          }
          if (value === IPetPackageService) return ServiceContainer.tryGetService("PetPackage", callback, thisObj, params);

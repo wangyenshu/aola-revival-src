@@ -57,11 +57,39 @@ package mmo.control
          [169, "风暴之流星护靴", 0, 2, "速度+85", [0, 85, 0, 0, 0, 0]],
          [168, "风暴之永恒护符", 0, 2, "体力+116", [116, 0, 0, 0, 0, 0]],
          [167, "风暴之御龙护盾", 2, 2, "防御+65,特防+65", [0, 0, 0, 65, 0, 65]],
-         [166, "风暴之破宇狂刃", 1, 2, "速度+45,特攻+50", [0, 45, 0, 0, 50, 0]]
+         [166, "风暴之破宇狂刃", 1, 2, "速度+45,特攻+50", [0, 45, 0, 0, 50, 0]],
+         // 王者之塔's 兑换 (October 2013, kingtower.ts): the later table's, their numbers kept (worn: petcards.ts); 传说之不朽护符
+         // (a 传说 card there, a 勇者 here) without its picture (petcard/view71 is of 2018).
+         [38, "珍奇之碧玉宝刀", 1, 2, "体力+40,攻击+25", [40, 0, 25, 0, 0, 0]],
+         [39, "珍奇之巨灵宝刀", 1, 2, "体力+40,特攻+25", [40, 0, 0, 0, 25, 0]],
+         [71, "传说之不朽护符", 0, 2, "体力+108", [108, 0, 0, 0, 0, 0]]
+      ];
+
+      /**
+       * 特性卡 (PetCard2Data) of later activities the January 2013 table lacks: the 道馆's 火之印, 木之印 and 水之印
+       * (奖励兑换 of their copies of February 2014, which names them for its tips; herotower.ts): [id, name,
+       * quality, 系, its Lv. 1 description (the later PetCard2Descriptions' "20_1" …)], as the 2013 rows are.
+       */
+      private static const ROWS2:Array = [
+         [20, "火之印", 4, 9, "火系专用，火系技能威力+2%"],
+         [21, "木之印", 4, 11, "木系专用，木系技能威力+2%"],
+         [22, "水之印", 4, 10, "水系专用，水系技能威力+2%"]
       ];
 
       public static function install():void
       {
+         try
+         {
+            var data2:Object = Object(getDefinitionByName("mmo.materialdata.PetCard2Data")).data;
+            var Card2:Class = getDefinitionByName("mmo.interfaces.material.petcard2.PetCard2") as Class;
+            for each (var r2:Array in ROWS2)
+            {
+               if (data2[String(r2[0])] == null) data2[String(r2[0])] = new Card2(r2[0], r2[1], false, 0, false, 0, 0, r2[2], r2[2], r2[3], r2[4]);
+            }
+         }
+         catch (e2:Error)
+         {
+         }
          var data:Object, Card:Class;
          try
          {

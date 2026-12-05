@@ -8,7 +8,7 @@ package mmo.common.act_operation
    /**
     * REVIVAL. The later client's SceneItemClickHandler (not in the January 2013 library): a scene's
     * activity tile of late 2013 plays its film the first time (remembered by key, for the player)
-    * and then opens its panel (光翼联盟's 联盟守护者, 光石之阵's 迷阵, 迷宫冲关 …).
+    * and then opens its panel (光翼联盟's 联盟守护者, 光石之阵's 迷阵, 迷宫冲关, 勇者之路 …).
     */
    public class SceneItemClickHandler
    {
@@ -29,6 +29,14 @@ package mmo.common.act_operation
       public function setMovieEndPanelInfo(res:ResourceObject):void
       {
          panel = res;
+      }
+
+      /** The later shortcut (勇者之路's WayOfWarriorManager): the film the first time, then the panel. */
+      public function showFirstMovieEndAndShowPanel(filmPath:String, filmCls:String, panelPath:String, panelCls:String):void
+      {
+         film = new ResourceObject(filmPath, filmCls);
+         panel = new ResourceObject(panelPath, panelCls);
+         execute();
       }
 
       public function execute():void

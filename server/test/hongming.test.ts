@@ -5,6 +5,7 @@ import { installBattles, type Msg } from "../src/game/sfs2013/battle.ts";
 import { HM, hongMingGame, installHongMing, type HongMingOwner } from "../src/game/sfs2013/hongming.ts";
 import { makePet, statsOf, type PetTables } from "../src/game/sfs2013/pets.ts";
 import type { World, XtContext, XtHandler } from "../src/game/sfs2013/server.ts";
+import { tally } from "../src/game/sfs2013/tally.ts";
 
 const revival = new URL("../../rebuild/static/www.9aola.com/revival/", import.meta.url);
 const tables: PetTables = {
@@ -162,7 +163,7 @@ test("莫奈向前冲: 鸣之封印 and 晶币 of a run, three minutes between r
 test("莫奈的强者之路: the 分身, the 试炼 (played, games, 守护者, 时空隧道), 莫奈 taken once a day", async () => {
   const s = setup();
   const p0 = await s.last("131129MNC_1");
-  assert.deepEqual(p0, { genius: 0, level: 1, got: false, win: false, tasks: [1, 2, 1] }, "rng 0: the first of each");
+  assert.deepEqual(p0, { genius: 0, level: 1, got: false, win: false, tasks: [1, 1, 1] }, "rng 0: the first of each");
   assert.deepEqual(await s.last("131129MNC_4"), { suc: false }, "the 分身 first");
   const clone = await s.fight("131129MNC_f");
   assert.equal(clone.res, true);
@@ -182,6 +183,7 @@ test("莫奈的强者之路: the 分身, the 试炼 (played, games, 守护者, �
   assert.equal(hongMingGame(s.o, "gameEatBird", 400, s.clock.day), true);
   assert.equal((await s.last("131129MNC_1")).level, 11);
   // 时空隧道 第5层 (place 1, from LV10): a win from that floor on, after it was drawn.
+  s.o.hongming!.road!.tasks![1] = 2;
   s.o.towerWins = { "4": 3 };
   assert.equal((await s.last("131129MNC_1")).level, 11);
   s.o.towerWins["7"] = 1;
@@ -190,13 +192,13 @@ test("莫奈的强者之路: the 分身, the 试炼 (played, games, 守护者, �
   s.o.bossWins = { 冰拳艾司: 1 };
   p = await s.last("131129MNC_1");
   assert.equal(p.genius, 1);
-  // Another 试炼 for 1 星币; none for 时空隧道, the only one of its place here.
+  // Another 试炼 for 1 星币.
   const x = s.o.xingbi!;
   const ch = await s.last("131129MNC_3", { index: 2 });
   assert.equal(ch.res, 1);
   assert.notEqual(ch.task, p.tasks[2]);
   assert.equal(s.o.xingbi, x - 1);
-  assert.deepEqual(await s.last("131129MNC_3", { index: 1 }), { res: 0 });
+
   // Taken: 莫仔 below LV40, with the 天赋 of its stage.
   assert.deepEqual(await s.last("131129MNC_4"), { suc: true });
   const pet = s.o.pets!.at(-1)!;
@@ -209,6 +211,24 @@ test("莫奈的强者之路: the 分身, the 试炼 (played, games, 守护者, �
   s.clock.day = "2013-11-30";
   p = await s.last("131129MNC_1");
   assert.deepEqual([p.got, p.win, p.genius], [false, false, 0], "wins of the day it was taken do not count");
+});
+
+test("莫奈的强者之路's 经验升10级: 勇士之塔 第5层 (a layer passed from the 5th on), 模拟对战 第1层 (a floor won)", async () => {
+  const s = setup();
+  s.o.hongming = { road: { level: 10, genius: 0, win: true, tasks: [1, 2, 1], base: [0, 0, 0] } };
+  // Another 试炼 for 1 星币: rng 0, the first that is not the same.
+  assert.deepEqual(await s.last("131129MNC_3", { index: 1 }), { res: 1, task: 1 });
+  tally(s.o, "btower:0:4");
+  tally(s.o, "btower:1:9");
+  assert.equal((await s.last("131129MNC_1")).level, 10, "勇士之塔's 4th, 英雄之塔's: not it");
+  tally(s.o, "btower:0:5");
+  const p = await s.last("131129MNC_1");
+  assert.equal(p.level, 20, "经验升10级");
+  assert.notEqual(p.tasks[1], 1, "another drawn");
+  s.o.hongming.road!.tasks![1] = 3;
+  s.o.hongming.road!.base![1] = 0;
+  tally(s.o, "vfight:1");
+  assert.equal((await s.last("131129MNC_1")).level, 30);
 });
 
 test("时空隧道 beside 念之塔's seals in the one record: its floors filled in, a floor's win counted", async () => {

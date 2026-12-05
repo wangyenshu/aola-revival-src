@@ -81,6 +81,10 @@ package mmo.revival
          };
          // The films stop on their pages and wait for their own buttons: the arrow (next)
          // plays on to the next page, the close button (btnclose, end, ok …) ends the film.
+         // A comic of pages, one frame each and no stops of its own (it has a 上一页: 大战星空间's
+         // first comic, fightxspace/fightxspacefirst, the later ShowMovieOrCartoonHelper's cartoon), is
+         // turned page by page: played, it ran through its pages at once.
+         var paged:Boolean = has(mc, "btnPre") || has(mc, "btnpre") || has(mc, "btnPrevious");
          var wired:Dictionary = new Dictionary(true);
          var wire:Function = function(d:DisplayObject, depth:int):Boolean
          {
@@ -101,7 +105,12 @@ package mmo.revival
                      {
                         e.stopPropagation();
                         if (mc.currentFrame >= mc.totalFrames) close();
+                        else if (paged) mc.nextFrame();
                         else mc.play();
+                     } : kind == "pre" ? function(e:MouseEvent):void
+                     {
+                        e.stopPropagation();
+                        if (mc.currentFrame > 1) mc.prevFrame();
                      } : function(e:MouseEvent):void
                      {
                         e.stopPropagation();
@@ -115,7 +124,7 @@ package mmo.revival
          };
          var onFrame:Function = function(e:Event):void { wire(mc, 3); };
          box.addEventListener(Event.ENTER_FRAME, onFrame);
-         if (mc.totalFrames > 1)
+         if (mc.totalFrames > 1 && !paged)
          {
             // The last frame waits for its button when it has one.
             mc.addFrameScript(mc.totalFrames - 1, function():void { mc.stop(); if (!wire(mc, 3)) close(); });
@@ -146,12 +155,20 @@ package mmo.revival
          }
          box.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void { e.stopPropagation(); });
          top.addChild(box);
-         mc.gotoAndPlay(1);
+         if (paged) mc.gotoAndStop(1);
+         else mc.gotoAndPlay(1);
       }
 
-      /** The films' own buttons by name: next plays on, the others end the film. */
+      private static function has(mc:MovieClip, name:String):Boolean
+      {
+         try { return mc.hasOwnProperty(name) || mc.getChildByName(name) != null; } catch (e:Error) {}
+         return false;
+      }
+
+      /** The films' own buttons by name: next plays on (a comic of pages: the next page), pre turns back a page, the others end the film. */
       private static const BUTTONS:Object = {
          next: "next", btnNext: "next", btnnext: "next", nextBtn: "next",
+         btnPre: "pre", btnpre: "pre", btnPrevious: "pre",
          end: "end", btnclose: "end", btnClose: "end", BTNCLOSE: "end", closeBtn: "end", cloBtn: "end",
          btn_close: "end", ok: "end", btnOk: "end"
       };

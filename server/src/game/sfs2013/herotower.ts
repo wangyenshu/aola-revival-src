@@ -36,7 +36,8 @@
 //   fights: 130719woodtower, 130719woodhero (弗洛拉's 可兰: 麻痹 or 中毒 every 3 rounds)
 //   _FT7 {index 0 火/1 木/2 水} -> {tops, my…}  the 英雄排行榜 (herotower/ext/top)
 // 奖励兑换 (SynthesizeExtension 57_8 {id, num}, 57_10 {ids}): 50, 20, 10, 1 印 for 萨特/威杰/希特 (亚比), 速度/体力/铁壁 (战术卡
-// 24, 16, 29: the 2013 cards of those numbers), the 2014 特性卡 (not in the 2013 client: "这个奖励还在修复中哦！"), 摇摇果.
+// 24, 16, 29: the 2013 cards of those numbers), the 2014 特性卡 火之印, 木之印, 水之印 (LaterCards adds them to the client's
+// table for the panel's tips; the revival keeps no 特性卡: "这个奖励还在修复中哦！"), 摇摇果.
 //
 // The 2013 server is lost. RECONSTRUCTED: the floors' 亚比 (fire and wood finals of 2012–13 in turn), their levels and 积分,
 // the trainers' 亚比 (of the tower's own list, WaterTowerConfig's) and levels, the 印 won, the tries a day (3), the 神兵's

@@ -629,5 +629,31 @@ class PatchArtTest(unittest.TestCase):
         self.assertEqual(p._refs(sprite), {1})
 
 
+class DropArgTest(unittest.TestCase):
+    """abc_rename --drop-arg on the game's own files: a constant push (pushtrue) before a call, and a
+    construction whose last argument is a dup of the constant before it (pushbyte 0, dup, constructprop)."""
+
+    def _run(self, rel: str, spec: str) -> str:
+        import subprocess
+
+        src = ROOT / "game" / "www.9aola.com" / rel
+        if not src.exists():
+            self.skipTest(f"{rel} not in game/")
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out.swf"
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "abc_rename.py"), "--drop-arg", spec, "--note", "test",
+                                str(src), str(out)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertTrue(out.exists())
+            return r.stdout
+
+    def test_construction_with_a_dup(self):
+        self.assertIn("1 calls of UserPetCard2 one argument fewer",
+                      self._run("herotower/ext/firetower/firetowerextpanel.swf%3F1210", "UserPetCard2:4=1"))
+
+    def test_call_with_a_constant(self):
+        self.assertIn("recureAllPet one argument fewer", self._run("herotower/herotowerservice.swf%3F1210", "recureAllPet:2=1"))
+
+
 if __name__ == "__main__":
     unittest.main()

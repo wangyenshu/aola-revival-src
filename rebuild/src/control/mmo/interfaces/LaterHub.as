@@ -59,5 +59,14 @@ package mmo.interfaces
       {
          return ServiceContainer.instance.getServices(type);
       }
+      /** The 2013 container's events (onGetService: the 道馆's 兰丁的试炼 opens the 仓库 so). */
+      public function addEventListener(type:String, listener:Function, useCapture:Boolean = false, priority:int = 0, useWeakReference:Boolean = false):void
+      {
+         Object(ServiceContainer.instance).addEventListener(type, listener, useCapture, priority, useWeakReference);
+      }
+      public function removeEventListener(type:String, listener:Function, useCapture:Boolean = false):void
+      {
+         Object(ServiceContainer.instance).removeEventListener(type, listener, useCapture);
+      }
    }
 }

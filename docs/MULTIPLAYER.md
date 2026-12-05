@@ -353,6 +353,11 @@ invite.
   every skill's animation, 刷屏 and 震屏 included, plays for either side.
   The battle screen's chat line (bottom right, its 聊天 page) speaks to the
   room, so the two read each other while they fight; it works in any battle.
+- **QQ星酸牛奶飞行棋 and 伢牙保卫战** (节日活动's QQ星酸牛奶乐园 and 伢牙乐大庙会): players in the
+  room sit at one table and play one game (the 电脑 take the seats left free 6 seconds after
+  someone sat down); a player who leaves the game is out of it (one of players alone is won by
+  the last one there).
+  Up to three stand on the 河马宝宝's teeth and dance together.
 - **模组 together**: a team whose members have loaded the same mod (the same
   id and version) plays its rooms together: in a team a mod's room is one room
   for the team, and the leader going into one takes the others along. A mod

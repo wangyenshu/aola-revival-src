@@ -14,7 +14,9 @@ SWF (no method of the game's own of that name).
   tools/abc_rename.py --rename startGame=hasEventListener --note "…" in.swf out.swf
 
 --drop-arg NAME:ARGC=COUNT drops the last argument of COUNT calls of NAME with ARGC arguments,
-where that argument is a constant (true, false, null): the later panels heal with
+where that argument is a constant (true, false, null, or a small integer: pushbyte), calls or
+constructions (new NAME(…): the 道馆's 奖励兑换 builds the later UserPetCard2(id, card, count, exp),
+of three arguments in 2013): the later panels heal with
 IPetDataService.recureAllPet(callback, true), which the 2013 method (one argument) refuses
 (ArgumentError #1063). The constant's push becomes a nop and the call takes one argument fewer
 (same length, no offset moves). The build stops when the calls found are not COUNT.
@@ -127,7 +129,9 @@ def multinames_named(abc: bytes, name: str) -> tuple[set[int], int]:
 
 
 PUSH_CONSTANTS = {0x26, 0x27, 0x20}  # pushtrue, pushfalse, pushnull
-CALLS = {0x4F, 0x46}  # callpropvoid, callproperty
+PUSH_BYTE = 0x24  # pushbyte n (a small integer: one byte more)
+DUP = 0x2A
+CALLS = {0x4F, 0x46, 0x4A}  # callpropvoid, callproperty, constructprop
 
 
 def drop_args(abc: bytes, name: str, argc: int) -> tuple[bytes, int]:
@@ -137,10 +141,16 @@ def drop_args(abc: bytes, name: str, argc: int) -> tuple[bytes, int]:
     hits = 0
     p = start
     while p < len(b) - 3:
-        if b[p] in PUSH_CONSTANTS and b[p + 1] in CALLS:
-            idx, q = _u30(b, p + 2)
+        # The constant's push: one byte (true, false, null) or pushbyte n (two); or a dup of the constant
+        # just pushed (two equal constants last: new UserPetCard2(1, card, 0, 0) is "pushbyte 0, dup").
+        size = 1 if b[p] in PUSH_CONSTANTS else 2 if b[p] == PUSH_BYTE else 0
+        if b[p] == DUP and p >= 2 and (b[p - 1] in PUSH_CONSTANTS or b[p - 2] == PUSH_BYTE):
+            size = 1
+        if size and p + size < len(b) and b[p + size] in CALLS:
+            idx, q = _u30(b, p + size + 1)
             if idx in ids and q < len(b) and b[q] == argc and argc < 0x80:
-                b[p] = 0x02  # nop
+                for k in range(size):
+                    b[p + k] = 0x02  # nop
                 b[q] = argc - 1
                 hits += 1
                 p = q + 1

@@ -3,7 +3,8 @@
 // revivalSnapshot callback, grey, at twice its size). Two ways to read it, chosen beside the button
 // (kept in localStorage): Chrome's own Gemini Nano (the Prompt API, LanguageModel, with an image
 // input; the default where the browser has it), which is asked for each Chinese passage of four
-// overlapping quarters of the screen and where it is; or tesseract.js on this page, from ocr/ (its
+// overlapping quarters of the screen and where it is (streamed, each quarter time-boxed: limits in NANO);
+// or tesseract.js on this page, from ocr/ (its
 // worker, the LSTM cores and the chi_sim words: scripts/build-static.mjs copies them from
 // node_modules), which is also what is used when Gemini Nano cannot run. The translation is the
 // browser's own, on the computer: its Translator API where it has one (Chrome); else Gemini Nano
@@ -248,7 +249,14 @@
   }
 
   /** p, or a failure after ms. */
-  const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]);
+  /** p, or a "timeout" Error after ms (its timer let go when p settles first). */
+  const within = (p, ms) => {
+    let timer;
+    const late = new Promise((_, no) => {
+      timer = setTimeout(() => no(new Error("timeout")), ms);
+    });
+    return Promise.race([p, late]).finally(() => clearTimeout(timer));
+  };
 
   /**
    * The browser's own translator (the Translator API), or null. Called while the click still counts
@@ -330,12 +338,18 @@
     }
   }
 
-  /** What Gemini Nano is asked to give for each part of the screen: its Chinese passages and where they are. */
+  /**
+   * What Gemini Nano is asked to give for each part of the screen: its Chinese passages and where they are.
+   * Forty at most: an answer under a schema with an open-ended list can go on repeating itself until the
+   * model's output limit (Chrome's Prompt API of June 2026 hung so, its new LiteRT runtime).
+   */
+  const NANO_MOST_ITEMS = 40;
   const NANO_SCHEMA = {
     type: "object",
     properties: {
       items: {
         type: "array",
+        maxItems: NANO_MOST_ITEMS,
         items: {
           type: "object",
           properties: {
@@ -353,13 +367,100 @@
     "This picture is part of a screenshot of 奥拉星, a Chinese children's online game. Find every piece of Chinese text in it: " +
     "buttons, titles, names, numbers with Chinese words, dialogue and the text on signs and panels. For each, give the text exactly " +
     "as written (Simplified Chinese; do not translate it), its box as [ymin, xmin, ymax, xmax] scaled from 0 to 1000 over this " +
-    "picture, and how many lines it takes. Give the lines of one sentence or paragraph together as one item. Leave out text that is " +
-    "not Chinese, and text cut off at the picture's edge. If there is no Chinese text, give an empty list.";
+    "picture, and how many lines it takes. Give the lines of one sentence or paragraph together as one item, and each piece of " +
+    "text once. Leave out text that is not Chinese, and text cut off at the picture's edge. If there is no Chinese text, give an " +
+    "empty list.";
+  /**
+   * A quarter's limits: its whole answer (the first quarter's longer: the model takes up the picture then), a
+   * wait between two pieces of it, and its length (a runaway answer, the same passages over and over).
+   */
+  const NANO = { firstMs: 120000, tileMs: 60000, idleMs: 45000, mostChars: 8000, repeats: 3 };
+
+  /** The whole items in an answer, cut short or not (each a {…} of its own: they hold no braces). */
+  function nanoItems(out) {
+    try {
+      const all = JSON.parse(out);
+      if (all && Array.isArray(all.items)) return all.items;
+    } catch (e) {}
+    const items = [];
+    for (const m of String(out).matchAll(/\{[^{}]*\}/g)) {
+      try {
+        items.push(JSON.parse(m[0]));
+      } catch (e) {}
+    }
+    return items;
+  }
+
+  /**
+   * Gemini Nano's answer for one quarter (c, a canvas), streamed: { out, why } where why says why it was cut
+   * short ("time": past its time, "loop": repeating itself or too long) or is "" (whole). show(n) is told
+   * how much has come. A session that does not answer (its clone or its answer) is given up.
+   */
+  async function nanoAsk(session, c, first, show) {
+    const stop = new AbortController();
+    const until = Date.now() + (first ? NANO.firstMs : NANO.tileMs);
+    let one = null;
+    let out = "";
+    let why = "";
+    try {
+      one = await within(session.clone({ signal: stop.signal }), NANO.idleMs);
+      const msgs = [{ role: "user", content: [{ type: "text", value: NANO_ASK }, { type: "image", value: c }] }];
+      const opts = { responseConstraint: NANO_SCHEMA, signal: stop.signal };
+      if (typeof one.promptStreaming !== "function") {
+        out = String((await within(one.prompt(msgs, opts), until - Date.now())) || "");
+        return { out, why };
+      }
+      const reader = one.promptStreaming(msgs, opts).getReader();
+      for (;;) {
+        const left = until - Date.now();
+        if (left <= 0) {
+          why = "time";
+          break;
+        }
+        let r;
+        try {
+          r = await within(reader.read(), Math.min(left, NANO.idleMs));
+        } catch (e) {
+          if (e && e.message === "timeout") {
+            why = "time";
+            break;
+          }
+          throw e;
+        }
+        if (r.done) break;
+        const piece = String(r.value || "");
+        // Whole so far (as the API first streamed) or the new part (as it streams now).
+        out = out && piece.startsWith(out) ? piece : out + piece;
+        show(out.length);
+        if (out.length > NANO.mostChars) {
+          why = "loop";
+          break;
+        }
+        const seen = new Map();
+        for (const m of out.matchAll(/"text"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) seen.set(m[1], (seen.get(m[1]) || 0) + 1);
+        if ([...seen.values()].some((n) => n > NANO.repeats)) {
+          why = "loop";
+          break;
+        }
+      }
+      return { out, why };
+    } catch (e) {
+      if (e && e.message === "timeout") return { out, why: "time" };
+      // Its output limit reached ("The response exceeded output limits and was truncated"): a runaway answer.
+      if (e && e.name === "QuotaExceededError" && out) return { out, why: "loop" };
+      throw e;
+    } finally {
+      stop.abort();
+      if (one) one.destroy();
+    }
+  }
 
   /**
    * The passages Gemini Nano reads on the picture (grey, SCALE × the game's size): four overlapping quarters,
    * each asked on its own (the screen's small words read better so), in the picture's coordinates as
-   * passages() gives them; a passage two quarters both read, once.
+   * passages() gives them; a passage two quarters both read, once. A quarter cut short gives what came of it
+   * whole; one past its time ends the reading (the next would be as slow): with nothing read yet, it fails
+   * (an Error whose message says why), and tesseract.js reads the screen instead.
    */
   async function readNano(session, pic) {
     const W2 = pic.width;
@@ -369,30 +470,32 @@
     const tiles = [];
     for (const ty of [0, H2 - th]) for (const tx of [0, W2 - tw]) tiles.push([tx, ty]);
     let found = [];
+    const began = Date.now();
     for (let i = 0; i < tiles.length; i++) {
-      label(`识别中 ${i + 1}/${tiles.length}`);
       const [tx, ty] = tiles[i];
       const c = document.createElement("canvas");
       c.width = tw;
       c.height = th;
       c.getContext("2d").drawImage(pic, tx, ty, tw, th, 0, 0, tw, th);
-      const one = await session.clone();
-      let out;
+      // Its time so far and how much of its answer has come, so that a slow quarter is not taken for a stop.
+      let got = 0;
+      const shown = () => label(`识别中 ${i + 1}/${tiles.length} · ${Math.round((Date.now() - began) / 1000)}秒${got ? ` · ${got}字` : ""}`);
+      shown();
+      const tick = setInterval(shown, 1000);
+      let answer;
       try {
-        out = await within(
-          one.prompt([{ role: "user", content: [{ type: "text", value: NANO_ASK }, { type: "image", value: c }] }], { responseConstraint: NANO_SCHEMA }),
-          120000,
-        );
-      } finally {
-        one.destroy();
-      }
-      let items = [];
-      try {
-        items = JSON.parse(String(out || "{}")).items || [];
+        answer = await nanoAsk(session, c, i === 0, (n) => {
+          got = n;
+          shown();
+        });
       } catch (e) {
-        continue;
+        // A quarter that failed: the others' passages if there are any, else tesseract.js.
+        if (!found.length) throw e;
+        break;
+      } finally {
+        clearInterval(tick);
       }
-      for (const it of items) {
+      for (const it of nanoItems(answer.out)) {
         const text = clean(it && it.text);
         const b = it && it.box;
         if (!text || !CJK.test(text) || !Array.isArray(b) || b.length !== 4) continue;
@@ -406,6 +509,10 @@
           y1: ty + (ymax / 1000) * th,
           lines: Math.max(1, Math.min(20, Number(it.lines) | 0 || 1)),
         });
+      }
+      if (answer.why === "time") {
+        if (!found.length) throw new Error(`Gemini Nano 太慢（${Math.round((Date.now() - began) / 1000)} 秒没有读完第 ${i + 1} 块）`);
+        break;
       }
     }
     // The overlaps of the quarters: the same passage (or most of it) twice, the longer kept.
@@ -484,10 +591,11 @@
             found = await readNano(session, pics[0]);
           } catch (e) {
             found = null;
+            note = e && /Gemini Nano/.test(e.message || "") ? e.message : "";
           }
         }
-        // Gemini Nano could not read it (not on this computer, or it failed): tesseract.js reads it.
-        if (!found) note = "Gemini Nano 用不了，改用 Tesseract.js";
+        // Gemini Nano could not read it (not on this computer, too slow, or it failed): tesseract.js reads it.
+        if (!found) note = (note || "Gemini Nano 用不了") + "，改用 Tesseract.js";
       }
       if (!found) found = await readTesseract(pics);
       if (!found.length) {
@@ -498,15 +606,20 @@
       label("翻译中…");
       const t = (await tr) || (await (ntr || nanoTranslator(to)));
       let failed = 0;
+      for (const p of found) p.out = p.text;
       for (const p of found) {
-        p.out = p.text;
-        if (!t) continue;
+        if (!t) break;
         const key = to + "\n" + p.text;
         try {
           if (!cache.has(key)) cache.set(key, await t(p.text));
           p.out = cache.get(key);
         } catch (e) {
           failed++;
+          // A translator that no longer answers (its time up) is not waited for again for each passage.
+          if (e && e.message === "timeout") {
+            failed = found.filter((q) => q.out === q.text).length;
+            break;
+          }
         }
       }
       show(stage, found, to);
@@ -522,6 +635,6 @@
     }
   }
 
-  window.AolaTranslate = { install, run, close, grab, passages, readNano, method };
+  window.AolaTranslate = { install, run, close, grab, passages, readNano, method, NANO };
   install();
 })();

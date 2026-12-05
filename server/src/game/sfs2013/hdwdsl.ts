@@ -13,7 +13,7 @@
 //     完成航海任务: hdwdsl_jh1 抵挡3波海盗小兵 or hdwdsl_jh2 战胜海盗boss三次, three times (their
 //               HDWDSL_SUPER_INTER_FRIST_END {isWin}: _HZW2 {id: 0})
 //     the second: 通过任意5层单人时空隧道 (towerclear), 在魔方迷宫战胜任意5只亚比 (cube) or 通过任意3层
-//               模拟对战空间 (not in this world: never given); the server tells each step (_HZW9) and the
+//               模拟对战空间 (vfight:<floor>: virtualfight.ts); the server tells each step (_HZW9) and the
 //               last (_HZW5) as it happens, from _HZW3 {id: 1} on
 //     the third, scene items: Hdwds_SceneItem0 in 麻吉海盗船 (木桶小怪's "此树是我栽，此路是我开！想成为
 //               海盗王，先通过我木桶大军的考验！", FIGHT_WITH_NPC_TEAM 46), Hdwds_SceneItem1 in 龙之宝藏
@@ -66,8 +66,8 @@ export const HDWDSL = {
     [5, 5, 3],
     [1, 1, 3],
   ],
-  /** The types each row is drawn from: the second row's 模拟对战空间 (3) is not in this world. */
-  types: [2, 2, 3],
+  /** The types each row is drawn from. */
+  types: [2, 3, 3],
   exp: 30000,
   price: 10,
   /** 狗狗之家's four (game/catchanimal CAMapConfig map 3: bomei, hashiqi, tianyuan, qiutian). */
@@ -290,8 +290,8 @@ export function installHdwdsl(world: World, deps: HdwdslDeps): void {
       reply(ctx, "revival", { ok: true });
     });
 
-  // The told tasks: the 时空隧道's floors and the 魔方迷宫's wins (the second row), 狗狗之家's dogs (the
-  // third), each from its _HZW3 on; the caller saves the owner.
+  // The told tasks: the 时空隧道's floors, the 魔方迷宫's wins and 模拟对战's floors (the second row), 狗狗之家's
+  // dogs (the third), each from its _HZW3 on; the caller saves the owner.
   let tables: PetTables | undefined;
   void deps.tables().then((t) => (tables = t));
   const ROW_OF: Record<string, [number, number]> = {
@@ -300,7 +300,7 @@ export function installHdwdsl(world: World, deps: HdwdslDeps): void {
     ...Object.fromEntries(HDWDSL.dogs.map((d) => [`zoo:${d}`, [2, 3] as [number, number]])),
   };
   watchTally(world, (owner, key) => {
-    const at = Object.hasOwn(ROW_OF, key) ? ROW_OF[key] : undefined;
+    const at: [number, number] | undefined = key.startsWith("vfight:") ? [1, 3] : Object.hasOwn(ROW_OF, key) ? ROW_OF[key] : undefined;
     const h = (owner as HdwdslOwner).hdwdsl;
     if (!at || !h?.getpet || h.done || h.day !== deps.today() || !tables) return [];
     const [row, type] = at;

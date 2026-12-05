@@ -258,6 +258,13 @@ package mmo.play.scene
       public static const STAND_INS:Object = {maintown1copy: "maintown1", maintown2copy: "maintown2", yabistudycopy: "yabistudy"};
 
       /**
+       * Doors of later copies that lead out of their area of 2013, by room: where they lead then instead.
+       * 神宠殿堂 (spacetimechallenge5, the copy of 2025) opens onto 奥拉广场 and 奥拉之树; in November 2013 it
+       * was 王者之域's (whose btngodpet leads in): its ways out go back there (RECONSTRUCTED).
+       */
+      public static const WAY_OUTS:Object = {spacetimechallenge5: {starland: "spacetimechallenge4", aolatree: "spacetimechallenge4"}};
+
+      /**
        * Go to a scene. The 2013 signature (the era scenes and task scripts
        * call it with all six): reload even when already in that room, isEt,
        * the direction to face on arrival, and extra data the next scene reads
@@ -270,6 +277,13 @@ package mmo.play.scene
       {
          if (busy) return;
          if (STAND_INS[sceneName] != null) sceneName = STAND_INS[sceneName];
+         // A door (isEt) of a later copy leading out of its area of 2013.
+         var outs:Object = isEt && loadedSceneInfo != null ? WAY_OUTS[loadedSceneInfo.sceneName] : null;
+         if (outs != null && outs[sceneName] != null)
+         {
+            sceneName = outs[sceneName];
+            locationKey = "default";
+         }
          if (sceneName == BattleZoneHub.SCENE || sceneName == "spacetimechallenge8") // (the later 时空隧道 scene's way out names a later room)
          {
             // The lost 战斗星域 hub: its rooms to choose from instead.

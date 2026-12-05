@@ -123,9 +123,9 @@ test("海盗王的试炼's 高级试炼: three tasks a day, 30000 专属经验 e
   assert.equal((await s.last("HZW6")).res, false);
   // The next day (星币完成: 10 星币 a task; 狗狗之家's three dogs after its _HZW3).
   s.clock.day = "2014-01-04";
-  s.clock.draw = 0.99; // 战胜海盗boss三次, the 魔方迷宫, 狗狗之家
+  s.clock.draw = 0.99; // 战胜海盗boss三次, 模拟对战空间, 狗狗之家
   const next = await s.last("HZW1");
-  assert.deepEqual([next.task1type, next.task2type, next.task3type, next.task1scl], [2, 2, 3, 0]);
+  assert.deepEqual([next.task1type, next.task2type, next.task3type, next.task1scl], [2, 3, 3, 0]);
   assert.deepEqual(await s.last("HZW8", { id: 0 }), { res: 1 });
   assert.equal(s.o.xingbi, 90);
   assert.deepEqual(await s.last("HZW8", { id: 0 }), { res: 3 }, "done today");
@@ -162,6 +162,18 @@ test("海盗王的试炼's 高级试炼: three tasks a day, 30000 专属经验 e
   assert.equal((await s.last("HZW1")).haspet, 2);
   s.o.xingbi = 0;
   assert.deepEqual(await s.last("HZW8", { id: 1 }), { res: 0 }, "all done");
+});
+
+test("通过任意3层模拟对战空间: each floor of 模拟对战 won is told, the third ends the task", async () => {
+  const s = setup();
+  s.o.hdwdsl = { p: [8, 1, 1], seen: 0, getpet: true, lv: 1, exp: 0, total: 0, pend: 0, day: "2014-01-03", types: [1, 3, 1], scl: [0, 0, 0], on: [false, false, false] };
+  assert.deepEqual(tallyTold(s.world, s.o, "vfight:1"), [], "not begun (_HZW3)");
+  assert.deepEqual(await s.last("HZW3", { id: 1 }), { res: true });
+  assert.deepEqual(tallyTold(s.world, s.o, "cube"), [], "the 魔方迷宫 is not today's");
+  assert.deepEqual(tallyTold(s.world, s.o, "vfight:4"), [["20130531_HZW9", { taskid: 1, tasktype: 3, currentscl: 1, petget: true }]]);
+  tallyTold(s.world, s.o, "vfight:5");
+  assert.deepEqual(tallyTold(s.world, s.o, "vfight:6").at(-1), ["20130531_HZW5", { taskid: 1 }]);
+  assert.equal(s.o.hdwdsl.total, HDWDSL.exp);
 });
 
 test("时空隧道: a floor passed alone is counted (towerclear) and told to 海盗王的试炼", async () => {

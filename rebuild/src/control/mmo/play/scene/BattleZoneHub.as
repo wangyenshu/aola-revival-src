@@ -11,8 +11,9 @@ package mmo.play.scene
     * Going there (the map's 战斗星域, the 星战空间 doors of 试炼平台 and 挑战平台)
     * offers the rooms of the area in the January 2013 config.xml instead:
     * 试炼平台, 挑战平台, 亚比精英赛场, 时空隧道 and 堡垒外沿, the way to
-    * 黑星堡垒 (模拟空间, fightlab, is entered through the lost virtualfight
-    * panels, which set its floor first, so it is left out); and 王者之域 of
+    * 黑星堡垒 (模拟空间, fightlab, is entered through 模拟对战's panels,
+    * virtualfight, which set its floor first: 挑战平台's 裁判 offers them,
+    * ScenePatches; it is left out here); and 王者之域 of
     * the November 2013 config, whose 星战空间 door comes back here, and
     * 星辉圣战场 of May 2014 (its 天空竞技场 door too), and 神宠殿堂 of the November 2013 config (王者之域's
     * door to it goes there itself). The 道馆 of 幻灵之域 (their copies' way out names the later 训练师广场,
