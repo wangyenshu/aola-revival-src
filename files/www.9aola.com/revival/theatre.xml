@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The films of the 百田大剧场 (tools/theatre.py): the game's own FLVs and the videos of 奥拉星's site to 2013, played by control/TheatrePanel. -->
+<films>
+ <film id="anniversary2" title="奥拉星2周年" url="http://aola.100bt.com/shipin/img/1343327424744_.flv" uploaded="2012-07-26" origin="era" kind="奥拉视频" where="js/aola.js showAnniversaryVideo; v.100bt.com/video/aola/37591.html (Wayback, 15 Oct 2012)" />
+ <film id="warteam" title="奥拉星战队" url="http://aola.100bt.com/gwActivity/20121227/aola.flv" uploaded="2013-05-16" origin="later" kind="奥拉视频" where="js/aola.js showWarTeamVideo (aola.100bt.com/gwActivity/20121227/play.html)" />
+ <film id="poster1" title="奥拉星1周年海报" url="http://img2.a0bi.com/upload/articleResource/20160728/1469709048757.jpg" uploaded="2017-03-14" origin="later" kind="周年海报" pic="1" where="http://aola.100bt.com/zixun/245890.html" />
+ <film id="poster2" title="奥拉星2周年海报" url="http://img2.a0bi.com/upload/articleResource/20160728/1469709063261.jpg" uploaded="2017-03-14" origin="later" kind="周年海报" pic="1" where="http://aola.100bt.com/zixun/245890.html" />
+ <film id="poster3" title="奥拉星3周年海报" url="http://img3.a0bi.com/upload/articleResource/20160728/1469709077035.jpg" uploaded="2017-03-14" origin="later" kind="周年海报" pic="1" where="http://aola.100bt.com/zixun/245890.html" />
+ <film id="poster4" title="奥拉星4周年海报" url="http://img2.a0bi.com/upload/articleResource/20160728/1469709087649.jpg" uploaded="2017-03-14" origin="later" kind="周年海报" pic="1" where="http://aola.100bt.com/zixun/245890.html" />
+ <film id="v18985" title="爆焰吉拉打冰拳艾司" url="http://img2.a0bi.com/upload/old/web/1333246446299_.flv" uploaded="2012-04-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/18985.html" />
+ <film id="v19014" title="终结兔打金刚库巴" url="http://img3.a0bi.com/upload/old/web/1333252247884_.flv" uploaded="2012-04-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/19014.html" />
+ <film id="v19016" title="奥拉星神罗麦提怎么打 打法" url="http://img3.a0bi.com/upload/old/web/1333252578506_.flv" uploaded="2012-04-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/19016.html" />
+ <film id="v19018" title="爆焰吉拉击败合金猛将" url="http://img2.a0bi.com/upload/old/web/1333252888102_.flv" uploaded="2012-04-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/19018.html" />
+ <film id="v19167" title="冰拳艾司秒杀星光角斗士" url="http://img2.a0bi.com/upload/old/web/1333707308290_.flv" uploaded="2012-04-06" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/19167.html" />
+ <film id="v21153" title="金刚库巴单挑沙麒麟" url="http://img3.a0bi.com/upload/old/web/1334029411112_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21153.html" />
+ <film id="v21156" title="20秒过木面侠" url="http://img3.a0bi.com/upload/old/web/1334029931819_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21156.html" />
+ <film id="v21157" title="库巴击败火花龙" url="http://img3.a0bi.com/upload/old/web/1334030274267_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21157.html" />
+ <film id="v21158" title="轻松过山神" url="http://img3.a0bi.com/upload/old/web/1334030541161_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21158.html" />
+ <film id="v21159" title="终结兔PK远古灵龟" url="http://img3.a0bi.com/upload/old/web/1334040900718_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21159.html" />
+ <film id="v21160" title="卡布小问过山脉" url="http://img3.a0bi.com/upload/old/web/1334041265620_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21160.html" />
+ <film id="v21161" title="奥拉星天使莱特怎么打 打法攻略" url="http://img2.a0bi.com/upload/old/web/1334041509723_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21161.html" />
+ <film id="v21163" title="奥拉星超T兔怎么打 打法攻略" url="http://img2.a0bi.com/upload/old/web/1334042076411_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21163.html" />
+ <film id="v21164" title="燕尾怪盗过猪猪超人" url="http://img3.a0bi.com/upload/old/web/1334042341940_.flv" uploaded="2012-04-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21164.html" />
+ <film id="v21165" title="奥拉星幻影冰宫副本攻略（上）" url="http://img3.a0bi.com/upload/old/web/1334043380695_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21165.html" />
+ <film id="v21166" title="奥拉星幻影冰宫副本攻略（下）" url="http://img3.a0bi.com/upload/old/web/1334043412716_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21166.html" />
+ <film id="v21170" title="依诗过幻影拉贝尔" url="http://img3.a0bi.com/upload/old/web/1334054372115_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21170.html" />
+ <film id="v21171" title="终结兔过拉贝尔" url="http://img3.a0bi.com/upload/old/web/1334054479664_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21171.html" />
+ <film id="v21172" title="奥拉星蚁族王朝攻略（下）" url="http://img3.a0bi.com/upload/old/web/1334054643296_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21172.html" />
+ <film id="v21173" title="奥拉星蚁族王朝攻略（中）" url="http://img3.a0bi.com/upload/old/web/1334054777473_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21173.html" />
+ <film id="v21174" title="奥拉星蚁族王朝攻略（上）" url="http://img3.a0bi.com/upload/old/web/1334054880102_.flv" uploaded="2012-04-10" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21174.html" />
+ <film id="v21176" title="奥拉星倒立金字塔攻略（下）" url="http://img3.a0bi.com/upload/old/web/1334111530110_.flv" uploaded="2012-04-11" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21176.html" />
+ <film id="v21177" title="奥拉星倒立金字塔攻略（上）" url="http://img2.a0bi.com/upload/old/web/1334111987675_.flv" uploaded="2012-04-11" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21177.html" />
+ <film id="v21178" title="奥拉星恐龙博物馆攻略（下）" url="http://img3.a0bi.com/upload/old/web/1334112089058_.flv" uploaded="2012-04-11" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21178.html" />
+ <film id="v21179" title="奥拉星恐龙博物馆攻略（上）" url="http://img3.a0bi.com/upload/old/web/1334112142848_.flv" uploaded="2012-04-11" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21179.html" />
+ <film id="v21180" title="变异蚁将军打法" url="http://img3.a0bi.com/upload/old/web/1334112260638_.flv" uploaded="2012-04-11" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/21180.html" />
+ <film id="v21181" title="组队打浮云" url="http://img3.a0bi.com/upload/old/web/1334113764646_.flv" uploaded="2012-04-11" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21181.html" />
+ <film id="v21182" title="轻松过麦斗王" url="http://img3.a0bi.com/upload/old/web/1334113914029_.flv" uploaded="2012-04-11" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21182.html" />
+ <film id="v21183" title="魂斗鱼+雷纳德" url="http://img3.a0bi.com/upload/old/web/1334114376084_.flv" uploaded="2012-04-11" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21183.html" />
+ <film id="v21184" title="最大的糖果工厂" url="http://img3.a0bi.com/upload/old/web/1334114680322_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21184.html" />
+ <film id="v21185" title="糖爷爷的主意" url="http://img3.a0bi.com/upload/old/web/1334114758664_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21185.html" />
+ <film id="v21188" title="糖果工厂我们来了" url="http://img3.a0bi.com/upload/old/web/1334114866443_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21188.html" />
+ <film id="v21189" title="糖果博物馆的阴谋" url="http://img2.a0bi.com/upload/old/web/1334115076343_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21189.html" />
+ <film id="v21190" title="糖果博物馆开放了" url="http://img3.a0bi.com/upload/old/web/1334115181745_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21190.html" />
+ <film id="v21191" title="决战机器兔" url="http://img3.a0bi.com/upload/old/web/1334115286390_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21191.html" />
+ <film id="v21192" title="加入动物协会" url="http://img3.a0bi.com/upload/old/web/1334115422386_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21192.html" />
+ <film id="v21193" title="加入酷玩协会" url="http://img3.a0bi.com/upload/old/web/1334115522595_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21193.html" />
+ <film id="v21195" title="解开火之封印" url="http://img2.a0bi.com/upload/old/web/1334115898031_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21195.html" />
+ <film id="v21196" title="解开冰之封印" url="http://img3.a0bi.com/upload/old/web/1334116090094_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21196.html" />
+ <film id="v21197" title="解开雷之封印" url="http://img2.a0bi.com/upload/old/web/1334116186341_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21197.html" />
+ <film id="v21198" title="解开水之封印" url="http://img2.a0bi.com/upload/old/web/1334116235958_.flv" uploaded="2012-04-11" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21198.html" />
+ <film id="v21199" title="奥拉星白虎灵兽怎么打 打法攻略" url="http://img2.a0bi.com/upload/old/web/1334123006468_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21199.html" />
+ <film id="v21204" title="奥拉星青龙灵兽怎么打 打法攻略" url="http://img3.a0bi.com/upload/old/web/1334123129215_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21204.html" />
+ <film id="v21212" title="奥拉星玄武灵兽怎么打 打法攻略" url="http://img3.a0bi.com/upload/old/web/1334123468852_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21212.html" />
+ <film id="v21225" title="奥拉星炸弹流过朱雀" url="http://img3.a0bi.com/upload/old/web/1334124099943_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21225.html" />
+ <film id="v21226" title="奥拉星念怎么打 打法攻略" url="http://img3.a0bi.com/upload/old/web/1334126228530_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21226.html" />
+ <film id="v21238" title="时空隧道36层" url="http://img3.a0bi.com/upload/old/web/1334128512248_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21238.html" />
+ <film id="v21239" title="时空隧道37层" url="http://img3.a0bi.com/upload/old/web/1334128691945_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21239.html" />
+ <film id="v21240" title="时空隧道38层" url="http://img3.a0bi.com/upload/old/web/1334128783833_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21240.html" />
+ <film id="v21242" title="时空隧道39层" url="http://img3.a0bi.com/upload/old/web/1334128803091_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21242.html" />
+ <film id="v21243" title="时空隧道40层" url="http://img3.a0bi.com/upload/old/web/1334128869505_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21243.html" />
+ <film id="v21244" title="时空隧道41层" url="http://img2.a0bi.com/upload/old/web/1334128908092_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21244.html" />
+ <film id="v21245" title="时空隧道42层" url="http://img2.a0bi.com/upload/old/web/1334128978514_.flv" uploaded="2012-04-11" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21245.html" />
+ <film id="v21717" title="时空隧道43层" url="http://img3.a0bi.com/upload/old/web/1334203210355_.flv" uploaded="2012-04-12" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21717.html" />
+ <film id="v21720" title="时空隧道45层" url="http://img3.a0bi.com/upload/old/web/1334209307365_.flv" uploaded="2012-04-12" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21720.html" />
+ <film id="v21723" title="时空隧道44层" url="http://img2.a0bi.com/upload/old/web/1334209551239_.flv" uploaded="2012-04-12" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21723.html" />
+ <film id="v21726" title="快速过刀锋三侠" url="http://img3.a0bi.com/upload/old/web/1334209802968_.flv" uploaded="2012-04-12" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21726.html" />
+ <film id="v21760" title="丘比特PK星宇侠" url="http://img3.a0bi.com/upload/old/web/1334300745240_.flv" uploaded="2012-04-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/21760.html" />
+ <film id="v22078" title="神马过天之巨灵" url="http://img3.a0bi.com/upload/old/web/1336030351706_.flv" uploaded="2012-05-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/22078.html" />
+ <film id="v22079" title="轻松过时间之神" url="http://img2.a0bi.com/upload/old/web/1336030599389_.flv" uploaded="2012-05-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/22079.html" />
+ <film id="v22080" title="击败极速威锋" url="http://img3.a0bi.com/upload/old/web/1336030783278_.flv" uploaded="2012-05-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/22080.html" />
+ <film id="v22081" title="2分钟过凯撒" url="http://img3.a0bi.com/upload/old/web/1336031912153_.flv" uploaded="2012-05-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/22081.html" />
+ <film id="v22128" title="终结兔过赵云" url="http://img3.a0bi.com/upload/old/web/1336207857967_.flv" uploaded="2012-05-05" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/22128.html" />
+ <film id="v23799" title="碎风过邢风" url="http://img2.a0bi.com/upload/old/web/1337653146974_.flv" uploaded="2012-05-22" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/23799.html" />
+ <film id="v23977" title="奥拉星修罗挑战紫渊" url="http://img3.a0bi.com/upload/old/web/1337681397481_.flv" uploaded="2012-05-22" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/23977.html" />
+ <film id="v23981" title="惊险！挑战弗洛拉" url="http://img3.a0bi.com/upload/old/web/1337683009763_.flv" uploaded="2012-05-22" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/23981.html" />
+ <film id="v23993" title="精彩！战胜拉贝尔" url="http://img3.a0bi.com/upload/old/web/1337691982178_.flv" uploaded="2012-05-22" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/23993.html" />
+ <film id="v24501" title="终结兔过张飞" url="http://img3.a0bi.com/upload/old/web/1337915751781_.flv" uploaded="2012-05-25" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/24501.html" />
+ <film id="v25134" title="红魔平民打法" url="http://img3.a0bi.com/upload/old/web/1339149990964_.flv" uploaded="2012-06-08" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/25134.html" />
+ <film id="v25261" title="精彩！2人过刀锋" url="http://img3.a0bi.com/upload/old/web/1339554909919_.flv" uploaded="2012-06-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/25261.html" />
+ <film id="v25480" title="骰子大王战诸葛亮" url="http://img3.a0bi.com/upload/old/web/1339730968199_.flv" uploaded="2012-06-15" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/25480.html" />
+ <film id="v25897" title="张飞创意打翡冷翠" url="http://img3.a0bi.com/upload/old/web/1340344196341_.flv" uploaded="2012-06-22" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/25897.html" />
+ <film id="v26276" title="凯撒挑战绿焰打法" url="http://img3.a0bi.com/upload/old/web/1340947628903_.flv" uploaded="2012-06-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/26276.html" />
+ <film id="v26590" title="奥拉星英雄王之战" url="http://img3.a0bi.com/upload/old/web/1341377077660_.flv" uploaded="2012-07-04" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/26590.html" />
+ <film id="v26946" title="凯撒战吕布" url="http://img3.a0bi.com/upload/old/web/1341552903495_.flv" uploaded="2012-07-06" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/26946.html" />
+ <film id="v26983" title="奥拉星棕叶战熊单过修罗" url="http://img3.a0bi.com/upload/old/web/1341556738419_.flv" uploaded="2012-07-06" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/26983.html" />
+ <film id="v27252" title="修普曼森实用打法" url="http://img3.a0bi.com/upload/old/web/1341659348570_.flv" uploaded="2012-07-07" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/27252.html" />
+ <film id="v27738" title="幻影打法攻略" url="http://img3.a0bi.com/upload/old/web/1342142163791_.flv" uploaded="2012-07-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/27738.html" />
+ <film id="v27905" title="奇灵王终极试炼视频" url="http://img2.a0bi.com/upload/old/web/1342170380562_.flv" uploaded="2012-07-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/27905.html" />
+ <film id="v28202" title="奥拉星周年庆预告片" url="http://img3.a0bi.com/upload/old/web/1342493492089_.flv" uploaded="2012-07-17" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/28202.html" />
+ <film id="v28638" title="奥拉星夜王打法" url="http://img3.a0bi.com/upload/old/web/1342763809097_.flv" uploaded="2012-07-20" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/28638.html" />
+ <film id="v28719" title="暗黑英雄王之战" url="http://img3.a0bi.com/upload/old/web/1342836116603_.flv" uploaded="2012-07-21" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/28719.html" />
+ <film id="v28790" title="挑战黑王子" url="http://img3.a0bi.com/upload/old/web/1342850126124_.flv" uploaded="2012-07-21" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/28790.html" />
+ <film id="v29534" title="奥拉星七星神龙怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1343361490603_.flv" uploaded="2012-07-27" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29534.html" />
+ <film id="v29544" title="奥拉星玄武过七星神龙" url="http://img3.a0bi.com/upload/old/web/1343365565777_.flv" uploaded="2012-07-27" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29544.html" />
+ <film id="v29582" title="奥拉星两周年庆视频" url="http://img3.a0bi.com/upload/old/web/1343381217320_.flv" uploaded="2012-07-27" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29582.html" />
+ <film id="v29765" title="河豚打猪猪超人" url="http://img3.a0bi.com/upload/old/web/1343463151895_.flv" uploaded="2012-07-28" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29765.html" />
+ <film id="v29840" title="周年庆高清版视频" url="http://img3.a0bi.com/upload/old/web/1343526330693_.flv" uploaded="2012-07-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29840.html" />
+ <film id="v29889" title="奥拉星烈焰凤凰怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1343553514693_.flv" uploaded="2012-07-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29889.html" />
+ <film id="v29891" title="利克亚伦战凤凰" url="http://img3.a0bi.com/upload/old/web/1343556739685_.flv" uploaded="2012-07-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/29891.html" />
+ <film id="v31160" title="征服王决斗场PK" url="http://img2.a0bi.com/upload/old/web/1344325252507_.flv" uploaded="2012-08-07" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/31160.html" />
+ <film id="v31628" title="战熊挑战狼王" url="http://img3.a0bi.com/upload/old/web/1344565537551_.flv" uploaded="2012-08-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/31628.html" />
+ <film id="v31654" title="凤凰战极冰海牙" url="http://img3.a0bi.com/upload/old/web/1344568682895_.flv" uploaded="2012-08-10" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/31654.html" />
+ <film id="v31740" title="极冰海牙暴力打法" url="http://img3.a0bi.com/upload/old/web/1344582187860_.flv" uploaded="2012-08-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/31740.html" />
+ <film id="v32025" title="巧用空念打狼王" url="http://img3.a0bi.com/upload/old/web/1344742316292_.flv" uploaded="2012-08-12" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/32025.html" />
+ <film id="v32243" title="阿努单过狼王" url="http://img3.a0bi.com/upload/old/web/1344927211345_.flv" uploaded="2012-08-14" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/32243.html" />
+ <film id="v32748" title="玄武轻松过夜兰" url="http://img3.a0bi.com/upload/old/web/1345184728517_.flv" uploaded="2012-08-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/32748.html" />
+ <film id="v32753" title="解开暗之封印" url="http://img3.a0bi.com/upload/old/web/1345186886071_.flv" uploaded="2012-08-17" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/32753.html" />
+ <film id="v32961" title="挑战天女若希" url="http://img3.a0bi.com/upload/old/web/1345356907442_.flv" uploaded="2012-08-19" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/32961.html" />
+ <film id="v32963" title="天女若希平民打法" url="http://img2.a0bi.com/upload/old/web/1345361138844_.flv" uploaded="2012-08-19" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/32963.html" />
+ <film id="v33699" title="解开魂之封印" url="http://img3.a0bi.com/upload/old/web/1345796584797_.flv" uploaded="2012-08-24" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/33699.html" />
+ <film id="v34016" title="奥拉星战无炎怎么打 打法攻略视频" url="http://img3.a0bi.com/upload/old/web/1346051617751_.flv" uploaded="2012-08-27" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/34016.html" />
+ <film id="v34148" title="解开念之封印" url="http://img3.a0bi.com/upload/old/web/1346139901914_.flv" uploaded="2012-08-28" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/34148.html" />
+ <film id="v34650" title="征服王平民打法" url="http://img3.a0bi.com/upload/old/web/1346381344761_.flv" uploaded="2012-08-31" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/34650.html" />
+ <film id="v34724" title="修普暴力过鬼王" url="http://img3.a0bi.com/upload/old/web/1346400849962_.flv" uploaded="2012-08-31" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/34724.html" />
+ <film id="v35007" title="神龙大战焚浪" url="http://img3.a0bi.com/upload/old/web/1346566446643_.flv" uploaded="2012-09-02" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35007.html" />
+ <film id="v35782" title="射手快速过青龙" url="http://img3.a0bi.com/upload/old/web/1347004522423_.flv" uploaded="2012-09-07" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35782.html" />
+ <film id="v35795" title="修罗PK朱雀" url="http://img3.a0bi.com/upload/old/web/1347005506924_.flv" uploaded="2012-09-07" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35795.html" />
+ <film id="v35817" title="七星神龙大战玄武" url="http://img2.a0bi.com/upload/old/web/1347010298165_.flv" uploaded="2012-09-07" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35817.html" />
+ <film id="v35938" title="奥拉星白虎平民打法" url="http://img3.a0bi.com/upload/old/web/1347071156720_.flv" uploaded="2012-09-08" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35938.html" />
+ <film id="v35958" title="震惊！白虎超强打法" url="http://img2.a0bi.com/upload/old/web/1347076101552_.flv" uploaded="2012-09-08" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/35958.html" />
+ <film id="v37003" title="花冠单过斗魂者" url="http://img3.a0bi.com/upload/old/web/1347598444405_.flv" uploaded="2012-09-14" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/37003.html" />
+ <film id="v37972" title="修普变态打法" url="http://img2.a0bi.com/upload/old/web/1348195388016_.flv" uploaded="2012-09-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/37972.html" />
+ <film id="v38029" title="烈焰鸟轻松战刘备" url="http://img3.a0bi.com/upload/old/web/1348210044274_.flv" uploaded="2012-09-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/38029.html" />
+ <film id="v38196" title="征服王稳过刘备" url="http://img2.a0bi.com/upload/old/web/1348283676670_.flv" uploaded="2012-09-22" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/38196.html" />
+ <film id="v38330" title="刘备平民打法" url="http://img3.a0bi.com/upload/old/web/1348305778390_.flv" uploaded="2012-09-22" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/38330.html" />
+ <film id="v38673" title="多亚比PK战" url="http://img3.a0bi.com/upload/old/web/1348568255004_.flv" uploaded="2012-09-25" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/38673.html" />
+ <film id="v39129" title="骰子打法磨血" url="http://img2.a0bi.com/upload/old/web/1348805506338_.flv" uploaded="2012-09-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39129.html" />
+ <film id="v39209" title="天之巨灵打法" url="http://img2.a0bi.com/upload/old/web/1348822711423_.flv" uploaded="2012-09-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39209.html" />
+ <film id="v39243" title="海马灭魔星鲁曼" url="http://img3.a0bi.com/upload/old/web/1348826558040_.flv" uploaded="2012-09-28" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/39243.html" />
+ <film id="v39329" title="满月大挑战" url="http://img2.a0bi.com/upload/old/web/1348892068407_.flv" uploaded="2012-09-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39329.html" />
+ <film id="v39657" title="浑天盾高级打法" url="http://img3.a0bi.com/upload/old/web/1349063213287_.flv" uploaded="2012-10-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39657.html" />
+ <film id="v39668" title="天空之神平民打法" url="http://img3.a0bi.com/upload/old/web/1349064003780_.flv" uploaded="2012-10-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39668.html" />
+ <film id="v39693" title="满月巨灵贵族打法攻略" url="http://img3.a0bi.com/upload/old/web/1349073619303_.flv" uploaded="2012-10-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39693.html" />
+ <film id="v39696" title="平民神宠单过天空之神" url="http://img3.a0bi.com/upload/old/web/1349082188741_.flv" uploaded="2012-10-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/39696.html" />
+ <film id="v39803" title="奥拉星狼王挑战魔星鲁曼" url="http://img3.a0bi.com/upload/old/web/1349157013223_.flv" uploaded="2012-10-02" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/39803.html" />
+ <film id="v39807" title="第二届征服王PK视频" url="http://img3.a0bi.com/upload/old/web/1349158886608_.flv" uploaded="2012-10-02" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/39807.html" />
+ <film id="v39984" title="奥拉星3V3 PK实战观赏" url="http://img3.a0bi.com/upload/old/web/1349253371334_.flv" uploaded="2012-10-03" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/39984.html" />
+ <film id="v40294" title="征服王大赛实战PK欣赏" url="http://img3.a0bi.com/upload/old/web/1349507117628_.flv" uploaded="2012-10-06" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/40294.html" />
+ <film id="v40370" title="10月份神龙使雷泽实战" url="http://img3.a0bi.com/upload/old/web/1349517288354_.flv" uploaded="2012-10-06" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/40370.html" />
+ <film id="v21162" title="神武月过黑夜童心" url="http://img3.a0bi.com/upload/old/web/1349870444151_.flv" uploaded="2012-10-10" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/21162.html" />
+ <film id="v41279" title="奥拉星妖星打法攻略 妖星挑战攻略" url="http://img3.a0bi.com/upload/old/web/1350031998956_.flv" uploaded="2012-10-12" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41279.html" />
+ <film id="v41441" title="奥拉星妖星纳兹打法攻略" url="http://img3.a0bi.com/upload/old/web/1350108950272_.flv" uploaded="2012-10-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41441.html" />
+ <film id="v41504" title="奥拉星夜王挑战攻略" url="http://img3.a0bi.com/upload/old/web/1350115973568_.flv" uploaded="2012-10-13" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41504.html" />
+ <film id="v41720" title="奥拉星亚比对战视频" url="http://img3.a0bi.com/upload/old/web/1350359516134_.flv" uploaded="2012-10-16" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41720.html" />
+ <film id="v41918" title="奥拉星夜王磨血打法视频攻略" url="http://img3.a0bi.com/upload/old/web/1350453898405_.flv" uploaded="2012-10-17" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41918.html" />
+ <film id="v41927" title="奥拉星纳兹打法 纳兹挑战攻略" url="http://img3.a0bi.com/upload/old/web/1350455537455_.flv" uploaded="2012-10-17" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/41927.html" />
+ <film id="v42357" title="奥拉星友人契约书挑战攻略" url="http://img3.a0bi.com/upload/old/web/1350636705633_.flv" uploaded="2012-10-19" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/42357.html" />
+ <film id="v42436" title="奥拉星契约书挑战攻略" url="http://img3.a0bi.com/upload/old/web/1350650086359_.flv" uploaded="2012-10-19" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/42436.html" />
+ <film id="v42482" title="奥拉星友人契约书视频挑战攻略" url="http://img2.a0bi.com/upload/old/web/1350701533097_.flv" uploaded="2012-10-20" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/42482.html" />
+ <film id="v42545" title="奥拉星友人契约书视频攻略" url="http://img3.a0bi.com/upload/old/web/1350715895018_.flv" uploaded="2012-10-20" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/42545.html" />
+ <film id="v44214" title="奥拉星多古拉伯爵怎么打" url="http://img3.a0bi.com/upload/old/web/1351234132468_.flv" uploaded="2012-10-26" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/44214.html" />
+ <film id="v44292" title="奥拉星多古拉伯爵打法" url="http://img3.a0bi.com/upload/old/web/1351241495929_.flv" uploaded="2012-10-26" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/44292.html" />
+ <film id="v44293" title="奥拉星多古拉伯爵打法" url="http://img3.a0bi.com/upload/old/web/1351244831127_.flv" uploaded="2012-10-26" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/44293.html" />
+ <film id="v44822" title="奥拉星岩战实战视频" url="http://img3.a0bi.com/upload/old/web/1351501109504_.flv" uploaded="2012-10-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/44822.html" />
+ <film id="v44827" title="岩战打法视频攻略" url="http://img2.a0bi.com/upload/old/web/1351508000227_.flv" uploaded="2012-10-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/44827.html" />
+ <film id="v45090" title="奥拉星岩战打法视频" url="http://img3.a0bi.com/upload/old/web/1351687128603_.flv" uploaded="2012-10-31" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/45090.html" />
+ <film id="v45175" title="奥拉星多古拉伯爵怎么打 打法" url="http://img3.a0bi.com/upload/old/web/1351752046256_.flv" uploaded="2012-11-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/45175.html" />
+ <film id="v45558" title="奥拉星施瓦辛格视频攻略" url="http://img3.a0bi.com/upload/old/web/1351843620279_.flv" uploaded="2012-11-02" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/45558.html" />
+ <film id="v45664" title="奥拉星施瓦辛格怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1351910146503_.flv" uploaded="2012-11-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/45664.html" />
+ <film id="v45701" title="奥拉星施瓦辛格怎么打 视频打法" url="http://img3.a0bi.com/upload/old/web/1351924104114_.flv" uploaded="2012-11-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/45701.html" />
+ <film id="v45716" title="奥拉星亚比协会登场" url="http://img2.a0bi.com/upload/old/web/1351925618378_.flv" uploaded="2012-11-03" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/45716.html" />
+ <film id="v45767" title="奥拉星地之神兽快速打法" url="http://img3.a0bi.com/upload/old/web/1351933644936_.flv" uploaded="2012-11-03" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/45767.html" />
+ <film id="v45858" title="岩战打法视频欣赏" url="http://img3.a0bi.com/upload/old/web/1351996130000_.flv" uploaded="2012-11-04" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/45858.html" />
+ <film id="v46634" title="奥拉星幽星怎么打 打法" url="http://img3.a0bi.com/upload/old/web/1352444494096_.flv" uploaded="2012-11-09" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/46634.html" />
+ <film id="v46814" title="奥拉星幽星打法视频攻略" url="http://img3.a0bi.com/upload/old/web/1352456304788_.flv" uploaded="2012-11-09" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/46814.html" />
+ <film id="v46856" title="海洋幻境的奇遇视频攻略" url="http://img3.a0bi.com/upload/old/web/1352513336441_.flv" uploaded="2012-11-10" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/46856.html" />
+ <film id="v46919" title="奥拉星亚比训练师" url="http://img2.a0bi.com/upload/old/web/1352529127666_.flv" uploaded="2012-11-10" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/46919.html" />
+ <film id="v46946" title="奥拉星塞娅视频打法" url="http://img2.a0bi.com/upload/old/web/1352532948786_.flv" uploaded="2012-11-10" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/46946.html" />
+ <film id="v47990" title="奥拉星幻炎怎么打 视频攻略" url="http://img3.a0bi.com/upload/old/web/1353049713835_.flv" uploaded="2012-11-16" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/47990.html" />
+ <film id="v48029" title="奥拉星幻炎怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353053356838_.flv" uploaded="2012-11-16" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48029.html" />
+ <film id="v48105" title="奥拉星幻雷怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353064902961_.flv" uploaded="2012-11-16" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48105.html" />
+ <film id="v48133" title="奥拉星幻流怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353069593696_.flv" uploaded="2012-11-16" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48133.html" />
+ <film id="v48183" title="奥拉星幻流怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353121801830_.flv" uploaded="2012-11-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48183.html" />
+ <film id="v48203" title="奥拉星幻雷怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353125491702_.flv" uploaded="2012-11-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48203.html" />
+ <film id="v48255" title="奥拉星幻雷怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353138951703_.flv" uploaded="2012-11-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48255.html" />
+ <film id="v48276" title="奥拉星幻流怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353140945825_.flv" uploaded="2012-11-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48276.html" />
+ <film id="v48289" title="奥拉星幻炎怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353142885654_.flv" uploaded="2012-11-17" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48289.html" />
+ <film id="v48681" title="奥拉星幻流怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353477787845_.flv" uploaded="2012-11-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/48681.html" />
+ <film id="v49148" title="奥拉星幻光怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353658985997_.flv" uploaded="2012-11-23" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/49148.html" />
+ <film id="v49153" title="奥拉星幻冥怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353660245738_.flv" uploaded="2012-11-23" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/49153.html" />
+ <film id="v49174" title="奥拉星幻冥怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353662965458_.flv" uploaded="2012-11-23" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/49174.html" />
+ <film id="v49193" title="奥拉星幻光怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1353667506766_.flv" uploaded="2012-11-23" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/49193.html" />
+ <film id="v49356" title="奥拉星幻灵家族怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1353736307849_.flv" uploaded="2012-11-24" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/49356.html" />
+ <film id="v49448" title="奥拉星幻冥实战视频攻略" url="http://img2.a0bi.com/upload/old/web/1353753596839_.flv" uploaded="2012-11-24" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/49448.html" />
+ <film id="v50227" title="奥拉星幻极怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1354256120335_.flv" uploaded="2012-11-30" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/50227.html" />
+ <film id="v50352" title="奥拉星幻极怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1354282993875_.flv" uploaded="2012-11-30" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/50352.html" />
+ <film id="v50401" title="奥拉星幻极怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354327728971_.flv" uploaded="2012-12-01" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/50401.html" />
+ <film id="v50469" title="奥拉星试练塔33层怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354340333608_.flv" uploaded="2012-12-01" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/50469.html" />
+ <film id="v50489" title="奥拉星终极试练塔38层怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354345905570_.flv" uploaded="2012-12-01" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/50489.html" />
+ <film id="v50507" title="奥拉星终极试练塔39层怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354348315806_.flv" uploaded="2012-12-01" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/50507.html" />
+ <film id="v50531" title="奥拉星终极试练塔36层怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354351813510_.flv" uploaded="2012-12-01" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/50531.html" />
+ <film id="v50632" title="奥拉星终极试练塔40层怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1354360671499_.flv" uploaded="2012-12-01" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/50632.html" />
+ <film id="v51599" title="奥拉星波塞冬怎么打 海洋之神打法视频" url="http://img3.a0bi.com/upload/old/web/1354853546879_.flv" uploaded="2012-12-07" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/51599.html" />
+ <film id="v51675" title="奥拉星波塞冬怎么打 海洋之神打法视频" url="http://img2.a0bi.com/upload/old/web/1354859882724_.flv" uploaded="2012-12-07" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/51675.html" />
+ <film id="v51755" title="奥拉星迦娜伊泽怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354865600347_.flv" uploaded="2012-12-07" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/51755.html" />
+ <film id="v51816" title="奥拉星伊泽迦娜怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354873772984_.flv" uploaded="2012-12-07" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/51816.html" />
+ <film id="v51837" title="奥拉星海洋之怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354875683413_.flv" uploaded="2012-12-07" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/51837.html" />
+ <film id="v21194" title="加入冒险协会" url="http://img2.a0bi.com/upload/old/web/1354946022098_.flv" uploaded="2012-12-08" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/21194.html" />
+ <film id="v52189" title="奥拉星单过海洋守护者打法视频" url="http://img3.a0bi.com/upload/old/web/1354955608279_.flv" uploaded="2012-12-08" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/52189.html" />
+ <film id="v52223" title="奥拉星海洋守护者怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1354958290698_.flv" uploaded="2012-12-08" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/52223.html" />
+ <film id="v52754" title="奥拉星波塞冬怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1355211166509_.flv" uploaded="2012-12-11" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/52754.html" />
+ <film id="v53364" title="奥拉星魔洛怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1355457499216_.flv" uploaded="2012-12-14" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/53364.html" />
+ <film id="v53457" title="奥拉星魔洛怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1355472962867_.flv" uploaded="2012-12-14" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/53457.html" />
+ <film id="v53462" title="奥拉星魔洛怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1355474695662_.flv" uploaded="2012-12-14" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/53462.html" />
+ <film id="v53593" title="奥拉星魔洛怎么打 打法视频" url="http://img2.a0bi.com/upload/old/web/1355538204120_.flv" uploaded="2012-12-15" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/53593.html" />
+ <film id="v53616" title="奥拉星魔洛怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1355542632728_.flv" uploaded="2012-12-15" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/53616.html" />
+ <film id="v53682" title="奥拉星魔洛实战视频" url="http://img3.a0bi.com/upload/old/web/1355555059652_.flv" uploaded="2012-12-15" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/53682.html" />
+ <film id="v52709" title="奥拉星神龙使对战视频" url="http://img3.a0bi.com/upload/old/web/1355811437781_.flv" uploaded="2012-12-18" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/52709.html" />
+ <film id="v52710" title="奥拉星神龙使汇总视频" url="http://img3.a0bi.com/upload/old/web/1355820952729_.flv" uploaded="2012-12-18" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/52710.html" />
+ <film id="v54114" title="奥拉星魔洛多亚比实战视频" url="http://img2.a0bi.com/upload/old/web/1355819451467_.flv" uploaded="2012-12-18" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/54114.html" />
+ <film id="v54243" title="奥拉星怎么录制视频" url="http://img3.a0bi.com/upload/old/web/1355885499118_.flv" uploaded="2012-12-19" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/54243.html" />
+ <film id="v54811" title="奥拉星魔龙王怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356070971969_.flv" uploaded="2012-12-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/54811.html" />
+ <film id="v54834" title="奥拉星赤影飞狐怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356072782393_.flv" uploaded="2012-12-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/54834.html" />
+ <film id="v54950" title="奥拉星暗之魔魂怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356083880851_.flv" uploaded="2012-12-21" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/54950.html" />
+ <film id="v55299" title="奥拉星赤影飞狐怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356328482541_.flv" uploaded="2012-12-24" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/55299.html" />
+ <film id="v55304" title="奥拉星赤影飞狐怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356330255053_.flv" uploaded="2012-12-24" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/55304.html" />
+ <film id="v55319" title="奥拉星龙之魔魂怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356333300262_.flv" uploaded="2012-12-24" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/55319.html" />
+ <film id="v55368" title="奥拉星万物皆明怎么学习" url="http://img3.a0bi.com/upload/old/web/1356341013074_.flv" uploaded="2012-12-24" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/55368.html" />
+ <film id="v55372" title="奥拉星月影无踪怎么学习" url="http://img3.a0bi.com/upload/old/web/1356343606463_.flv" uploaded="2012-12-24" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/55372.html" />
+ <film id="v55516" title="奥拉星魔龙之魂怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356427240087_.flv" uploaded="2012-12-25" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/55516.html" />
+ <film id="v55526" title="奥拉星龙之魔魂怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356430640115_.flv" uploaded="2012-12-25" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/55526.html" />
+ <film id="v55961" title="奥拉战队预告片" url="http://img2.a0bi.com/upload/old/web/1356605884596_.flv" uploaded="2012-12-27" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/55961.html" />
+ <film id="v56135" title="雷神托尔登场视频" url="http://img2.a0bi.com/upload/old/web/1356666147249_.flv" uploaded="2012-12-28" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/56135.html" />
+ <film id="v56187" title="奥拉星星宇侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356679199847_.flv" uploaded="2012-12-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56187.html" />
+ <film id="v56196" title="奥拉星冰刃侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356679560579_.flv" uploaded="2012-12-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56196.html" />
+ <film id="v56330" title="奥拉星冰刃侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356688221594_.flv" uploaded="2012-12-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56330.html" />
+ <film id="v56331" title="奥拉星星宇侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356688875450_.flv" uploaded="2012-12-28" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56331.html" />
+ <film id="v56406" title="奥拉星末日之战视频" url="http://img3.a0bi.com/upload/old/web/1356746223147_.flv" uploaded="2012-12-29" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/56406.html" />
+ <film id="v56457" title="奥拉星星宇侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356752478279_.flv" uploaded="2012-12-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56457.html" />
+ <film id="v56458" title="奥拉星冰刃侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356752817458_.flv" uploaded="2012-12-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56458.html" />
+ <film id="v56530" title="奥拉星太阳神阿波罗实战视频" url="http://img2.a0bi.com/upload/old/web/1356770197449_.flv" uploaded="2012-12-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/56530.html" />
+ <film id="v56534" title="奥拉星星宇侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356772216068_.flv" uploaded="2012-12-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56534.html" />
+ <film id="v56536" title="奥拉星冰刃侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356772403229_.flv" uploaded="2012-12-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56536.html" />
+ <film id="v56537" title="奥拉星冰刃侠怎么打 打法视频" url="http://img3.a0bi.com/upload/old/web/1356772515911_.flv" uploaded="2012-12-29" origin="site" kind="BOSS打法" where="http://aola.100bt.com/shipin/56537.html" />
+ <film id="v56644" title="奥拉星阿波罗1V6视频" url="http://img3.a0bi.com/upload/old/web/1356782521042_.flv" uploaded="2012-12-29" origin="site" kind="亚比对战" where="http://aola.100bt.com/shipin/56644.html" />
+ <film id="v100022" title="奥拉星三周年庆预告视频" url="http://img3.a0bi.com/upload/old/web/1374559594579_.flv" uploaded="2013-07-23" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/100022.html" />
+ <film id="v100470" title="百田奥拉剧---三周年视频" url="http://img3.a0bi.com/upload/old/web/1374664490483_.flv" uploaded="2013-07-24" origin="site" kind="奥拉视频" where="http://aola.100bt.com/shipin/100470.html" />
+ <film id="v101801" title="百田奥拉星三周年庆典视频" url="http://img3.a0bi.com/upload/old/web/1375101803849_.flv" uploaded="2013-07-29" origin="site" kind="副本攻略" where="http://aola.100bt.com/shipin/101801.html" />
+</films>
